@@ -114,27 +114,9 @@
     }
   });
 
-  /* ── The hash route (index.html#offline etc.) ── */
-  (function hashRouter() {
-    const MAP = {
-      home: 'home', offline: 'offline', downloads: 'offline', progress: 'progress',
-      subjective: 'subj-qotd', written: 'subj-qotd', weekly: 'weekly',
-      chapters: 'online', wrong: 'wrong', bookmarks: 'bookmarks', library: 'library'
-    };
-    function applyHash() {
-      const key = String(location.hash || '').replace(/^#/, '').toLowerCase();
-      const view = MAP[key];
-      if (view && typeof UI !== 'undefined' && UI.go) UI.go(view);
-    }
-    window.addEventListener('hashchange', applyHash);
-    if (!location.hash) return;
-    let tries = 0;
-    (function wait() {
-      const app = document.getElementById('app');
-      if (app && app.classList.contains('on')) { applyHash(); return; }
-      if (++tries < 80) setTimeout(wait, 250);
-    })();
-  })();
+  /* Hash routing and the Back button live in js/core/router.js (UI._initHistory),
+     next to the only place that changes screens. Keeping a second listener here
+     would navigate twice for one hash change. */
 
   /* ── Image zoom (question figures) ── */
   document.addEventListener('click', function (e) {

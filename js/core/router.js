@@ -18,9 +18,61 @@ const UI = {
     UI._enterAny.push(fn); 
   },
   
-  _goRaw(v) {
+  /* ── History: Back returns to the screen you came from ───────────────
+     Every in-app move pushes one entry with the view id and mirrors it in the
+     URL hash, so Back (browser or Android) behaves and a link like
+     user.html#offline opens that screen. Scroll position per screen is kept
+     in memory, so coming back does not dump you at the top. */
+  _scroll: {},
+  _histTouched: false,
+  _replaying: false,
+
+  _viewForHash(h) {
+    const k = String(h || '').replace(/^#/, '').trim().toLowerCase();
+    if (!k) return '';
+    const v = UI.HASH_ALIAS[k] || k;
+    const canon = UI.ALIAS[v] || v;
+    return document.getElementById('view-' + canon) ? canon : '';
+  },
+
+  _initHistory() {
+    if (UI._histTouched) return;
+    UI._histTouched = true;
+    const start = UI._viewForHash(location.hash);
+    try {
+      if (start) history.replaceState({ view: start }, '', '#' + start);
+      else history.replaceState({ view: UI.cur }, '', location.href);
+    } catch (e) { window.warnCaught && window.warnCaught('js/core/router.js', e); }
+
+    window.addEventListener('popstate', e => {
+      const v = (e.state && e.state.view) || UI._viewForHash(location.hash);
+      if (!v) return;
+      UI._replaying = true;
+      try { UI.go(v); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
+      UI._replaying = false;
+    });
+
+    /* A hash typed or pasted by hand (not one of our pushState moves). */
+    window.addEventListener('hashchange', () => {
+      if (UI._replaying) return;
+      const v = UI._viewForHash(location.hash);
+      if (v && v !== UI.cur) UI.go(v);
+    });
+
+    if (start && start !== UI.cur) {
+      let tries = 0;
+      (function wait() {
+        const app = document.getElementById('app');
+        if (app && app.classList.contains('on')) { if (start !== UI.cur) UI.go(start); return; }
+        if (++tries < 80) setTimeout(wait, 250);
+      })();
+    }
+  },
+
+  _goRaw(v, opts) {
     v = UI.ALIAS[v] || v;
     const prev = UI.cur;
+    if (!UI._histTouched) UI._initHistory();
 
     // 1. Fire cleanup hooks for the view we are leaving
     if (prev && prev !== v) {
@@ -56,12 +108,21 @@ const UI = {
     }
 
     UI.cur = v;
+    if (!opts || opts.hash !== false) {
+      try {
+        if (UI._replaying) history.replaceState({ view: v }, '', '#' + v);
+        else if (prev === v || !UI._scrollDone) history.replaceState({ view: v }, '', '#' + v);
+        else history.pushState({ view: v }, '', '#' + v);
+        UI._scrollDone = true;
+      } catch (e) { window.warnCaught && window.warnCaught('js/core/router.js', e); }
+    }
     UI._syncViewTitle(v, el);
     UI.sidebarClose();
     
     const mainEl = document.getElementById('main');
     if (mainEl) {
-      mainEl.scrollTop = 0;
+      const back = Number(UI._scroll[v]) || 0;
+      mainEl.scrollTop = back > 0 ? back : 0;
       /* A route change should move the reading position too, not leave a
          keyboard or screen-reader user on the old screen's controls. */
       if (prev !== v) requestAnimationFrame(() => {
@@ -101,6 +162,13 @@ const UI = {
   },
 
   /* One <h1> per screen: Home has its own greeting; every other screen gets a visually-hidden title. */
+  /* Hash names people may already have bookmarked, plus the short words the
+     old hash router used. */
+  HASH_ALIAS: {
+    chapters: 'online', downloads: 'offline', written: 'subjective',
+    subjective: 'subj-qotd', weak: 'wrong', favourites: 'library', saved: 'library'
+  },
+
   _VIEW_TITLES: {
     home: 'Home', sprint: '60-day sprint', weekly: 'Weekly test', hourly: 'Hourly challenge', 'subj-qotd': 'Question of the day',
     'subj-mine': 'My submissions', studydocs: 'Model answers and notes', qna: 'Questions and answers', 'subj-exam': 'Full paper', 'subj-list': 'Browse questions',
@@ -117,6 +185,11 @@ const UI = {
   },
 
   go(v) {
+    /* Remember where this screen was scrolled to before we replace it. */
+    try {
+      const mainEl = document.getElementById('main');
+      if (mainEl && UI.cur) UI._scroll[UI.cur] = mainEl.scrollTop || 0;
+    } catch (e) { window.warnCaught && window.warnCaught('js/core/router.js', e); }
     /* Saved questions live in My library now. Old links, shortcuts and #bookmarks
        still work: they open the Saved tab. */
     if (v === 'bookmarks') {
@@ -169,3 +242,8 @@ const UI = {
 };
 
 window.UI = UI;
+
+/* Deep links and the Back button are wired before the first navigation, so a
+   URL like user.html#offline opens straight onto Downloads. */
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => UI._initHistory(), { once: true });
+else UI._initHistory();

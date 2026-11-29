@@ -13,6 +13,10 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.67', date: '2026-11-29', title: 'Back goes back, and links open the right screen', items: [
+      { icon: 'ph-arrow-u-up-left', title: 'The Back button now works', text: 'Browser Back, the Android Back gesture and the phone key all return to the screen you came from instead of leaving the app. Coming back keeps your place on that screen.' },
+      { icon: 'ph-link', title: 'Every screen has a link', text: 'The address bar shows the screen you are on (for example #offline), so you can reopen it, bookmark it or send it. Short names like #chapters and #written still work.' }
+    ] },
     { version: '2.66', date: '2026-11-29', title: 'One place to pick up, and one box to search', items: [
       { icon: 'ph-arrow-clockwise', title: 'One “Next up” card on Home', text: 'An unfinished exam, then unfinished practice, then a reading position, then the chapter you opened last — one card, one button, instead of three competing continue chips. An exam now comes back on the question that was on screen, not at question 1.' },
       { icon: 'ph-house', title: 'The bottom bar takes you straight there', text: 'Practice, Written and Progress now open their main screen on the first tap; tap the tab you are already on to see everything else in that section.' },
