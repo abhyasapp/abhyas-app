@@ -27,6 +27,23 @@ describe('home hero', () => {
     expect(html).toContain('hh-cta');
   });
 
+  it('skips a session whose file no longer resolves and continues the next one', async () => {
+    const html = await p.ev(`(() => {
+      S.user = { name: 'Sita', token: 't' };
+      S.stk = { days: [], last: '' };
+      /* A local-file session first, then a resolvable chapter session. */
+      S.prog = { total: 4, correct: 3, sessions: [{ fid: 'local-file-1' }, { fid: 'L7-4', lv: 'level7', ch: '4' }] };
+      ChapterData.allFileRefs = () => [{ fid: 'L7-4', lv: 'level7', ch: '4', key: 'L7-4' }];
+      ChapterData.chapterName = () => 'Hydrology';
+      HOME_HERO.render();
+      return document.getElementById('home-hero').innerHTML;
+    })()`);
+    expect(html).toContain('Continue');
+    expect(html).toContain('Hydrology');
+    expect(html).toContain('HOME_HERO.continueLast()');
+    expect(html).not.toContain("UI.go('online')");
+  });
+
   it('offers "Pick a chapter" when this device has no history at all', async () => {
     const html = await p.ev(`(() => {
       S.user = { name: 'Sita', token: 't' };

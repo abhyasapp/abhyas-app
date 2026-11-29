@@ -61,18 +61,23 @@ window.HOME_HERO = (function () {
     } catch (e) { return null; }
   }
 
-  /* The file whose session was most recent, resolved back to a chapter name. */
+  /* The most recent session whose file still resolves to a chapter. Skipping
+     unresolvable entries matters: a saved local-file session can sit first in
+     S.prog.sessions, and taking it blindly left the CTA saying "Pick a chapter"
+     and dropping the student on the chapter list instead of their quiz. */
   function lastRef() {
     try {
       const s = (S.prog && Array.isArray(S.prog.sessions)) ? S.prog.sessions : [];
-      const hit = s.find((x) => x && x.fid);
-      if (!hit) return null;
       const refs = (typeof ChapterData !== 'undefined' && ChapterData.allFileRefs) ? ChapterData.allFileRefs() : [];
-      const ref = refs.find((r) => r.fid === hit.fid);
-      if (!ref) return null;
-      let chapter = '';
-      try { chapter = ChapterData.chapterName(ref.lv, ref.ch) || ''; } catch (e) { chapter = ''; }
-      return { fid: ref.fid, chapter: chapter };
+      for (const hit of s) {
+        if (!hit || !hit.fid) continue;
+        const ref = refs.find((r) => r.fid === hit.fid);
+        if (!ref) continue;
+        let chapter = '';
+        try { chapter = ChapterData.chapterName(ref.lv, ref.ch) || ''; } catch (e) { chapter = ''; }
+        return { fid: ref.fid, chapter: chapter };
+      }
+      return null;
     } catch (e) { return null; }
   }
 
