@@ -35,7 +35,7 @@
     'subj-list':{ icon: 'ph-list-dashes',     label: 'Browse questions',         text: 'Every written question in the bank, grouped by chapter and topic.' },
     online:     { icon: 'ph-books',           label: 'Chapters',                 text: 'Pick a chapter, then a set of questions. Anything you open is saved to this device for offline study.' },
     sprint:     { icon: 'ph-rocket',          label: '60-day sprint',            text: 'A structured 60-day plan with daily targets — new topics, reviews and drills — plus an exam date to track your pace against.' },
-    local:      { icon: 'ph-folder-open',     label: 'Open a file',              text: 'Load a question bank saved on this device. Works with no connection at all.' },
+    local:      { icon: 'ph-folder-open',     label: 'Open a file',              text: 'Open question files — or the whole question-bank folder — from this computer. Works with no connection at all.' },
     psycho:     { icon: 'ph-lightning',       label: 'Mixed practice',           text: 'Draw from several chapters at once — closer to what the real paper feels like.' },
     library:    { icon: 'ph-books',           label: 'My library',               text: 'Your notes and the questions you starred, in one searchable place. Missed questions are in Weak spots.' },
     wrong:      { icon: 'ph-target',          label: 'Weak spots',               text: 'Your missed questions, grouped four ways. Due now is the default — nothing else needs your attention today.' },
@@ -74,7 +74,7 @@
     ]},
     { key: 'tools', label: 'Tools', tab: 'more', items: [
       { view: 'offline',  sub: 'Save sets for offline' },
-      { view: 'local',    sub: 'A question bank you have' },
+      { view: 'local',    sub: 'A question bank on your computer' },
       { view: 'data',     sub: 'Export or restore a file' },
       { view: 'tutorial', label: 'How this works', icon: 'ph-question', sub: 'A short tour', special: 'tutorial' }
     ]}

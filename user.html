@@ -506,32 +506,25 @@
       <div class="view" id="view-local">
         <div class="pg-head" data-head="local"></div>
         <div class="card">
-          <div class="card-hd"><h3>Choose a JSON file</h3><span class="ctag tp">JSON</span></div>
-          <p class="t-foot mb3">Each question needs <span class="mono">q</span>, <span class="mono">options</span> and <span class="mono">correct</span>. An <span class="mono">explanation</span> is optional.</p>
-          <label class="file-up" for="loc-file">
-            <input type="file" id="loc-file" accept=".json" data-on-change="LOC.onFile()" aria-label="Choose a question file">
-            <span class="file-up-btn"><i class="ph ph-upload-simple"></i> Choose file</span>
-            <span class="file-up-name" id="loc-file-name">No file chosen</span>
-          </label>
+          <div class="card-hd"><h3>Open from this computer</h3><span class="ctag tp">JSON</span></div>
+          <p class="t-foot mb3">Open one or more chapter files — or the whole <span class="mono">question bank</span> folder — from this computer. Each question needs <span class="mono">q</span>, <span class="mono">options</span> and <span class="mono">correct</span>; an <span class="mono">explanation</span> is optional. Nothing is uploaded.</p>
+          <div class="bg">
+            <label class="file-up grow" for="loc-file">
+              <input type="file" id="loc-file" accept=".json,application/json" multiple data-on-change="LOC.onFile(this)" aria-label="Choose one or more question files">
+              <span class="file-up-btn"><i class="ph ph-upload-simple"></i> Choose file(s)</span>
+              <span class="file-up-name" id="loc-file-name">No file chosen</span>
+            </label>
+            <label class="file-up grow" for="loc-dir">
+              <input type="file" id="loc-dir" webkitdirectory directory multiple data-on-change="LOC.onFile(this)" aria-label="Choose the question bank folder">
+              <span class="file-up-btn"><i class="ph ph-folder-open"></i> Choose folder</span>
+              <span class="file-up-name" id="loc-dir-name">the question bank folder</span>
+            </label>
+          </div>
           <div id="loc-info" class="t-foot mt3" style="display:none;color:var(--success);font-weight:600"></div>
           <hr>
           <div class="bg">
             <button class="btn btn-solid btn-lg grow" id="loc-pr" disabled data-on-click="LOC.start('flashcard')"><i class="ph ph-cards"></i> Practise</button>
             <button class="btn btn-a btn-lg grow" id="loc-ex" disabled data-on-click="LOC.start('exam')"><i class="ph ph-note-pencil"></i> Timed test</button>
-          </div>
-        </div>
-
-        <!-- Every file the app's own question bank holds (all levels, chapters, books and
-             subtopics), opened here read-only by js/features/local-file.js. -->
-        <div class="card" id="loc-bank-card">
-          <div class="card-hd"><h3><i class="ph ph-database"></i> From the question bank</h3></div>
-          <p class="t-foot mb3">Every question file the app already navigates — all levels, chapters, books and subtopics. Opening one here does not download it, so your chapters, downloads and progress stay exactly as they are.</p>
-          <div class="toolbar">
-            <input type="search" id="loc-bank-q" placeholder="Search a chapter, a book or a subtopic" autocomplete="off" data-on-input="LOC.fillBank(this.value)" aria-label="Search the question bank">
-            <select id="loc-bank-file" aria-label="Choose a question bank file"><option value="">Choose a file…</option></select>
-          </div>
-          <div class="bg">
-            <button class="btn btn-solid" type="button" data-on-click="LOC.openBank()"><i class="ph ph-folder-open"></i> Open the set</button>
           </div>
         </div>
       </div>
