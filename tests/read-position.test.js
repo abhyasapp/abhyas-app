@@ -34,8 +34,7 @@ describe('PDF reading positions', () => {
       pos['studydoc:d1'] = { page: 4, total: 12, at: 1 };
       pos['studydoc:d2'] = { page: 2, total: 3, at: 2 };
       localStorage.setItem('abhyas_pdf_positions', JSON.stringify(pos));
-      READING_RESUME.render();
-      const html = document.querySelector('#reading-resume-slot').innerHTML;
+      const html = READING_RESUME.html(READING_RESUME.recent());
       const orig = STUDYDOCS.open;
       let opened = null;
       STUDYDOCS.open = id => { opened = id; };

@@ -458,15 +458,9 @@ window.READING_RESUME = {
 
   chip(kind){ return this.html(this.recent(kind)); },
 
-  render(){
-    const slot = $('reading-resume-slot');
-    if (!slot) return;
-    slot.innerHTML = this.html(this.recent());
-  },
-
   open(){
     const r = this.recent();
-    if (!r) { this.render(); toast('Nothing to continue reading yet.'); return; }
+    if (!r) { toast('Nothing to continue reading yet.'); return; }
     if (typeof STUDYDOCS === 'undefined' || typeof STUDYDOCS.open !== 'function') return;
     STUDYDOCS.open(r.id);
   }

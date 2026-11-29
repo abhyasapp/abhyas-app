@@ -46,11 +46,13 @@ describe('Home next up', () => {
     expect(await p.ev(`document.querySelectorAll('#nextup-slot .card').length`)).toBe(1);
   });
 
-  it('does not repeat a card that the old resume slots also paint', async () => {
-    /* The legacy slots stay in the DOM for their tests, but Home must not show
-       three competing continue chips above the one card. */
-    expect(await p.ev(`document.getElementById('home-resume-legacy').hidden`)).toBe(true);
-    expect(await p.ev(`document.getElementById('practice-resume-slot').closest('#home-resume-legacy') !== null`)).toBe(true);
+  it('keeps the old resume slots out and dots the Practice tab instead', async () => {
+    await p.ev('RESUME_DOT.render()');
+    expect(await p.ev(`document.getElementById('home-resume-legacy')`)).toBeNull();
+    expect(await p.ev(`document.getElementById('bn-resume-dot').hidden`)).toBe(false);
+
+    await p.ev(`localStorage.removeItem('abhyas_practice_snap'); RESUME_DOT.render();`);
+    expect(await p.ev(`document.getElementById('bn-resume-dot').hidden`)).toBe(true);
   });
 
   it('keeps and restores the exam question position', async () => {

@@ -716,7 +716,11 @@ const QUIZ = {
     const liteQs = S.quiz.qs.map(q => { const { img, imgCaption, ...rest } = q; return rest; });
     _save(LS.EXAM_SNAP, { ...header, qs: liteQs });
   },
-  _clearExamSnapshot(){ localStorage.removeItem(LS.EXAM_SNAP); },
+  _clearExamSnapshot(){
+    localStorage.removeItem(LS.EXAM_SNAP);
+    try { if (typeof RESUME_DOT !== 'undefined') RESUME_DOT.render(); }
+    catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
+  },
 
   /* Read-only summary of a saved exam, for Home's "Next up" card. Returns
      null when there is nothing worth resuming. */
@@ -865,7 +869,7 @@ const QUIZ = {
         QUIZ._stopTimer();
         S.quiz.active = false;
         document.getElementById('quiz-wrap').style.display = 'none';
-        try { if(typeof PRACTICE_RESUME !== 'undefined') PRACTICE_RESUME.render(); }
+        try { if(typeof RESUME_DOT !== 'undefined') RESUME_DOT.render(); }
         catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
         if(afterQuit) afterQuit();
       };
@@ -877,7 +881,7 @@ const QUIZ = {
       if(canResume){ try { if(typeof PRACTICE_RESUME !== 'undefined') PRACTICE_RESUME.clear(); } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); } }
       S.quiz.active = false;
       document.getElementById('quiz-wrap').style.display = 'none';
-      try { if(typeof PRACTICE_RESUME !== 'undefined') PRACTICE_RESUME.render(); }
+      try { if(typeof RESUME_DOT !== 'undefined') RESUME_DOT.render(); }
       catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
       if(afterQuit) afterQuit();
     };

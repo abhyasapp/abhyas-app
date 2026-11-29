@@ -46,11 +46,11 @@ describe('practice continuity', () => {
     expect(snap).toMatchObject({ run: 2, bestRunBefore: 3, elapsed: 95, conf: { 0: 'sure' } });
     expect(snap.shown).toContain(0);
 
-    await p.ev('S.quiz = null; PRACTICE_RESUME.render();');
-    const card = p.w.document.getElementById('practice-resume-slot');
-    expect(card.textContent).toContain('Q2 of 3');
-    expect(card.textContent).toContain('2 in a row');
-    expect(card.textContent).toContain('Continue');
+    await p.ev('S.quiz = null; NEXTUP.render(); RESUME_DOT.render();');
+    const card = p.w.document.getElementById('nextup-slot');
+    expect(card.textContent).toContain('question 2 of 3');
+    expect(card.textContent).toContain('Continue at Q2');
+    expect(p.w.document.getElementById('bn-resume-dot').hidden).toBe(false);
 
     await p.ev('PRACTICE_RESUME.start()');
     expect(await p.ev('S.quiz.idx')).toBe(1);
@@ -73,7 +73,7 @@ describe('practice continuity', () => {
     expect(await p.ev('S.quiz.active')).toBe(false);
     expect(await p.ev(`document.getElementById('quiz-wrap').style.display`)).toBe('none');
     expect(await p.ev(`PRACTICE_RESUME.valid() !== null`)).toBe(true);
-    expect(p.w.document.getElementById('practice-resume-slot').textContent).toContain('Unfinished practice');
+    expect(p.w.document.getElementById('bn-resume-dot').hidden).toBe(false);
   });
 
   it('moves to the next question with Enter after answering', async () => {

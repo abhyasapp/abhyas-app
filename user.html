@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="abhyas-version" content="2.67">
+<meta name="abhyas-version" content="2.68">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://accounts.google.com https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.supabase.co https://script.googleusercontent.com https://accounts.google.com https://*.googleapis.com https://www.gstatic.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://fcm.googleapis.com https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://raw.githubusercontent.com; frame-src https://accounts.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080B14" media="(prefers-color-scheme: dark)">
@@ -161,15 +161,9 @@
           </div>
           <div class="due-strip" id="due-strip" hidden></div>
           <div id="recovery-slot"></div>
-          <!-- One ranked "Next up" card replaces the three separate continue
-               chips. The old slots stay in the DOM (hidden) because their
-               render functions are also used elsewhere. -->
+          <!-- One ranked "Next up" card is the only continue affordance on
+               Home; the bottom Practice tab carries a dot while a run is open. -->
           <div id="nextup-slot"></div>
-          <div id="home-resume-legacy" hidden>
-            <div id="resume-slot"></div>
-            <div id="practice-resume-slot"></div>
-            <div id="reading-resume-slot"></div>
-          </div>
           <div id="daily10-slot"></div>
           <div id="exam-mode-slot"></div>
         </div>
@@ -1038,7 +1032,7 @@
   <!-- BOTTOM TABS -->
   <nav id="bnav" role="navigation" aria-label="Main">
     <button class="bn-item active" id="bn-home" data-on-click="UI.go('home')"><span class="bn-ic"><i class="ph ph-house"></i></span>Home</button>
-    <button class="bn-item" id="bn-study" data-on-click="BN.tab('study')"><span class="bn-ic"><i class="ph ph-books"></i></span>Practice</button>
+    <button class="bn-item" id="bn-study" data-on-click="BN.tab('study')"><span class="bn-ic"><i class="ph ph-books"></i><span class="bn-dot" id="bn-resume-dot" hidden aria-hidden="true"></span></span>Practice</button>
     <button class="bn-item" id="bn-subjective" data-on-click="BN.tab('subjective')"><span class="bn-ic"><i class="ph ph-note-pencil"></i></span>Written</button>
     <button class="bn-item" id="bn-progress" data-on-click="BN.tab('progress')"><span class="bn-ic"><i class="ph ph-chart-bar"></i><span id="bn-badge" style="display:none"></span></span>Progress</button>
     <button class="bn-item" id="bn-more" data-on-click="BN.open('more')"><span class="bn-ic"><i class="ph ph-dots-three"></i></span>More</button>

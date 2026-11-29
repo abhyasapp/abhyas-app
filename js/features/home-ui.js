@@ -273,7 +273,6 @@ window.NEXTUP = {
 function _renderHomeExtras(){
   try { if (typeof RECOVERY !== 'undefined') RECOVERY.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof TODAY_PLAN !== 'undefined') TODAY_PLAN.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
-  try { if (typeof TODAY_PLAN !== 'undefined') TODAY_PLAN._renderResume(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof READINESS !== 'undefined') READINESS.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof PACE !== 'undefined') PACE.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof BADGES_UI !== 'undefined') BADGES_UI.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
@@ -290,9 +289,8 @@ function _refreshHints(){
   try { _renderHomeExtras(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { HARDQ.load(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof SYLLABUS_MOCK     !== 'undefined') SYLLABUS_MOCK.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
-  try { if (typeof PRACTICE_RESUME   !== 'undefined') PRACTICE_RESUME.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
-  try { if (typeof READING_RESUME    !== 'undefined') READING_RESUME.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof NEXTUP            !== 'undefined') NEXTUP.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
+  try { if (typeof RESUME_DOT        !== 'undefined') RESUME_DOT.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof SPRINT_PAGE !== 'undefined' && SPRINT_PAGE.renderHomeStrip) SPRINT_PAGE.renderHomeStrip(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof DAILY10           !== 'undefined') DAILY10.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof DIGEST            !== 'undefined') DIGEST.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }

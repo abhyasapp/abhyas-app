@@ -56,7 +56,8 @@
         DAILY10.markDone();
         DAILY10.render();
       }
-      if (typeof PRACTICE_RESUME !== 'undefined') { PRACTICE_RESUME.clear(); PRACTICE_RESUME.render(); }
+      if (typeof PRACTICE_RESUME !== 'undefined') PRACTICE_RESUME.clear();
+      if (typeof RESUME_DOT !== 'undefined') RESUME_DOT.render();
     } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-wrappers.js', e); }
     try {
       const stats = document.getElementById('res-stats');

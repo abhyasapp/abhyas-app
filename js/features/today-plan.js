@@ -196,24 +196,6 @@ window.TODAY_PLAN = {
     } catch(e){ return null; }
   },
 
-  _renderResume(){
-    const slot = $('resume-slot');
-    if (!slot) return;
-    const ctx = this._resumeCtx();
-    if (!ctx) { slot.innerHTML = ''; return; }
-    const mins = Math.max(1, Math.round((Date.now() - ctx.when) / 60000));
-    const when = mins < 60 ? mins + ' min ago' : Math.round(mins / 60) + ' h ago';
-    slot.innerHTML =
-      '<button class="resume-chip" data-on-click="TODAY_PLAN.resume()">' +
-        '<i class="ph ph-play"></i>' +
-        '<span class="grow">Continue <b>' + esc(ctx.title) + '</b>' +
-          (ctx.subtopic ? ' \u00b7 ' + esc(ctx.subtopic) : '') +
-          '<span class="t-cap" style="display:block;opacity:.7">Last opened ' + when + '</span>' +
-        '</span>' +
-        '<i class="ph ph-arrow-right arrow"></i>' +
-      '</button>';
-  },
-
   resume(){
     const ctx = this._resumeCtx();
     if (!ctx) { toast('Nothing to continue yet \u2014 pick a chapter to start.'); return; }

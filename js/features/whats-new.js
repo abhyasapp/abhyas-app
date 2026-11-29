@@ -13,6 +13,9 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.68', date: '2026-11-29', title: 'A dot says a run is waiting', items: [
+      { icon: 'ph-circle', title: 'A dot on the Practice tab', text: 'While an unfinished practice run or a timed exam is waiting, the Practice tab in the bottom bar carries a small dot, so you can see it from any screen. The Home card still says exactly where you stopped, and the dot goes away when you finish or discard the run.' }
+    ] },
     { version: '2.67', date: '2026-11-29', title: 'Back goes back, and links open the right screen', items: [
       { icon: 'ph-arrow-u-up-left', title: 'The Back button now works', text: 'Browser Back, the Android Back gesture and the phone key all return to the screen you came from instead of leaving the app. Coming back keeps your place on that screen.' },
       { icon: 'ph-link', title: 'Every screen has a link', text: 'The address bar shows the screen you are on (for example #offline), so you can reopen it, bookmark it or send it. Short names like #chapters and #written still work.' }

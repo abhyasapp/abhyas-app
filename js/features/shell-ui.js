@@ -90,6 +90,29 @@ window.BN = {
   }
 };
 
+/* A dot on the Practice tab while a practice run or a timed exam is still
+   waiting to be finished. Home's Next up card says what it is; this is the
+   only hint you get from the other screens. */
+window.RESUME_DOT = {
+  pending(){
+    try {
+      if (typeof QUIZ !== 'undefined' && QUIZ.examSnapshot && QUIZ.examSnapshot()) return true;
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
+    try {
+      if (typeof PRACTICE_RESUME !== 'undefined' && PRACTICE_RESUME.valid && PRACTICE_RESUME.valid()) return true;
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
+    return false;
+  },
+  render(){
+    const dot = $('bn-resume-dot');
+    if (!dot) return;
+    const on = this.pending();
+    dot.hidden = !on;
+    const tab = $('bn-study');
+    if (tab) tab.classList.toggle('has-resume', on);
+  }
+};
+
 window.APP_SWITCH = {
   _capable: false,
 

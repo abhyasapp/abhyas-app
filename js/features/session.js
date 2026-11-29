@@ -287,33 +287,9 @@ window.PRACTICE_RESUME = {
     return s;
   },
 
-  render() {
-    const box = document.getElementById('practice-resume-slot');
-    if (!box) return;
-    const s = this.valid();
-    if (!s) { box.innerHTML = ''; return; }
-    const answered = (s.ans || []).filter(a => a !== null && a !== undefined).length;
-    const mins = Math.max(1, Math.round((Date.now() - (s.savedAt || 0)) / 60000));
-    const when = mins < 60 ? mins + ' min ago' : Math.round(mins / 60) + ' h ago';
-    const at = Math.max(0, Math.min(Number(s.idx) || 0, s.qs.length - 1)) + 1;
-    const pct = Math.round((answered / s.qs.length) * 100);
-    const run = Number(s.run) || 0;
-    box.innerHTML =
-      '<section class="card" style="border-color:var(--accent-line);background:var(--accent-soft)">' +
-        '<div class="card-hd"><h3><i class="ph ph-arrow-clockwise"></i> Unfinished practice</h3></div>' +
-        '<p class="t-foot" style="margin-bottom:var(--sp-2);line-height:1.55;color:var(--ink-2)">' +
-          'You were on <b>Q' + at + ' of ' + s.qs.length + '</b> — ' + answered + ' answered in <b>' + esc(s.ch || 'a practice session') + '</b>, last touched ' + when + '.' +
-          (run >= 2 ? ' <span style="color:var(--warning);font-weight:700">🔥 ' + run + ' in a row</span>' : '') +
-        '</p>' +
-        '<div class="qprog" style="margin-bottom:var(--sp-3)" aria-hidden="true"><div class="qpf" style="width:' + pct + '%"></div></div>' +
-        '<div class="bg"><button class="btn btn-solid grow" data-on-click="PRACTICE_RESUME.start()"><i class="ph ph-play"></i> Continue</button>' +
-          '<button class="btn btn-quiet" data-on-click="PRACTICE_RESUME.discard()">Discard</button></div>' +
-      '</section>';
-  },
-
   start() {
     const s = this.valid();
-    if (!s) { toast('That session is no longer available.'); this.render(); return; }
+    if (!s) { toast('That session is no longer available.'); this._dot(); return; }
     while (s.ans.length < s.qs.length) s.ans.push(null);
     if (s.ans.length > s.qs.length) s.ans = s.ans.slice(0, s.qs.length);
     const elapsed = Math.max(0, Math.floor(Number(s.elapsed) || 0));
@@ -344,11 +320,18 @@ window.PRACTICE_RESUME = {
     } catch (e) { window.warnCaught && window.warnCaught('js/features/session.js', e); }
     window.scrollTo(0, 0);
     this.clear();
-    this.render();
+    this._dot();
     toast('Resumed where you left off', 3000);
   },
 
-  discard() { this.clear(); this.render(); toast('Practice session discarded'); }
+  discard() { this.clear(); this._dot(); toast('Practice session discarded'); },
+
+  /* The Home card and the bottom-bar dot are the only places an unfinished run
+     is announced; both read localStorage, which just changed. */
+  _dot() {
+    try { if (typeof NEXTUP !== 'undefined') NEXTUP.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/session.js', e); }
+    try { if (typeof RESUME_DOT !== 'undefined') RESUME_DOT.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/session.js', e); }
+  }
 };
 
 /* Page-hide and tab-switch are the two exits we cannot intercept. Save there
