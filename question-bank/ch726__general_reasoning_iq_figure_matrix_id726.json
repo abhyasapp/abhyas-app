@@ -1,0 +1,353 @@
+{
+  "subject": "General Reasoning (IQ)",
+  "chapter": "Figure Matrix",
+  "chapter_id": 726,
+  "count": 23,
+  "questions": [
+    {
+      "number": 1,
+      "id": 14590,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/He20bX5IvYDQKQb6wytofr39LdCKLqdAkQ2ixITe.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The third figure in each row comprises of parts which are not common to the first two figures.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 2,
+      "id": 14618,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.?(PSC).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/AnPYql3jF9d9qX1cbNpc7nFVulLNpWiwNBhkBIhS.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In each row, the third figure is a collection of the common elements (line segments) of the first and the second figures.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 3,
+      "id": 14619,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/CENfisTs83Gtizzd6pImtc0GoTE4c9srnJI6GE1n.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In each row, the second figure is obtained by removing the outermost element of the first figure and the third figure is obtained by removing the outermost element of the second figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 4,
+      "id": 17215,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix../</p>",
+      "question_image": "https://application.exametix.com/storage/questions/VSPjrTd96idoV5w7IGhlU7qLgNDb8vB19Xq7vq7P.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: There are 3 types of shadings in the triangles, 3 types of legs, 3 positions of circles, each of which is used only once in a single row. The circle is shaded in alternate figures.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 5,
+      "id": 17216,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/QbcrEuT4dMvFBNhI9eBTV7TnMCeMbcuvBSHCIRrl.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In each row, the third figure is a combination of the first and the second figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 6,
+      "id": 17217,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure .[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/HofHTQGhZ7oeqdrUwGqRIoKTOGqmTuPWTUKmmOEU.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In each row (as well as each column), the third figure is a combination of all the, elements of the first and the second figures.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 7,
+      "id": 17218,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.[PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/JhIjXCZF9RUs4WUDTDeXOH8rj4F6tUlDocV0PNqI.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: In each row, the triangle follows the circle, the square follows the triangle and the circle follows the square. In case of the third row, the above rule exists for the inner as well as the outer elements.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 8,
+      "id": 17219,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.,[PSC],</p>",
+      "question_image": "https://application.exametix.com/storage/questions/21kmCx8DrAWa1LciitE2XmORdcTWepe44TRqH4bg.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In each row, the second figure forms the innermost and the outermost elements of the third figure and the first figure forms the middle element of the third figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 9,
+      "id": 17220,
+      "question": "<p><strong>Select a suitable figure from the four alternatives that would complete the figure matrix./[PSC]</strong></p>",
+      "question_image": "https://application.exametix.com/storage/questions/kReFTqfE9Ee1kWoNb40WupBUoiBK8TFh38XeL44t.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: In each row, the second figure is obtained by shading one of the four parts of the first figure and the third figure is obtained by shading two out of the four parts of the first figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 10,
+      "id": 17221,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.,,?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/3Mv9YW96Q4W8KltIgIXmADUk8OGEVT6D5FB8w2qn.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The third figure in each row comprises of parts which are not common to the first two figures.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 11,
+      "id": 14617,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix? (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/fZvpuBYYJ5tCgnnP1xHZTBU18T93yCyQfnqDdzEO.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In each row, there are 3 types of shadings of circles - a circle is unshaded, another circle has its right half shaded with vertical lines and yet another circle has its upper half shaded with horizontal lines. There are three specified positions of the two triangles each of which is used only once in a row. Also, two of the figures in each row have one triangle shaded.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 12,
+      "id": 14616,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix… .(PSC).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/2KVUcimWmHZmp79s1nzdjA2BTaW2DCP7PDIHOtF1.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The second figure is obtained from the first figure by moving the line segment to the opposite side of the square boundary and replacing it with two similar line segments. Also, the element in the lower-left corner gets replaced by two similar elements - one placed in the upper-left and the other placed in the lower-right corner.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 14615,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix. ? (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/T9TFiyNt94rrKl5z3MiQeTRgkSzi06zuIdyzvqKO.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In each row, the second figure is obtained from the first figure by reversing the direction of the RHS arrow and the third figure is obtained from the second figure by reversing the direction of both the arrows.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 14591,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/W4VVqfDwFotmNiPu9HEdINBhYuY8UvrIbhQANyVc.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>In each row, the second figure is obtained from the first figure by adding two mutually perpendicular line segments at the centre and the third figure is obtained from the first figure by adding four circles outside the main figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 15,
+      "id": 14607,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.(PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/zXPrOgnsHZAKV7fnQDJaZDB9Nop695BVon2i9jmI.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In each row, the third figure comprises of a black circle and only those line segments which are not common to the first and the second figures.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 16,
+      "id": 14608,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.?(PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/W4rOsdhCH0sOvLFGJIccP1pvrjJNuH5EmPUcwVSV.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In each column, the second figure (middle figure) is obtained by removing the upper part of the first figure (uppermost figure) and the third figure (lowermost figure) is obtained by vertically inverting the upper part of the first figure.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 14609,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix..?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/RLDCCP8xgehCmlOswBWyFU3XOwQLI2s31p3FDNo1.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The third figure in each row comprises of the parts common to the first two figures.<br>&nbsp;</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 18,
+      "id": 14610,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix. ?.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/jJbqMI2fnpLB0ViXWW1qlQ2pfnZkNzpHYCKeDp5b.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The third figure in each row comprises of parts which are not common to the first two figures.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 19,
+      "id": 14611,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix. (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/4TNjBnj3U5yoFg4Zy7Z7BmF8ledBgvBgE3MZ4AjG.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The number of components in each row either increases or decreases from left to right. In the third row, it increases.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 14612,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix. (PSC).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/rTJUgPKGyF8O3WwGhINDaxOZAePsibd3UmHGX9I3.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In each row, the second figure is obtained from the first figure by increasing the number of smaller elements by one and the third figure is obtained from the second figure by increasing the number of smaller elements by one.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 14613,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.. (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/gj7Hi3uTfND18sU1ATNZxYC4PIUXqiRgDMqntfsz.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The third figure in each row comprises of parts which are not common to the first two figures.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 14614,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix. .(PSC).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/0Jas5rczI1rMpJhs2WDbiJ6QeGwGj8tu9aoQQ7Aj.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Each row (as well as each column) contains a figure consisting of a circle and two line segments, a figure consisting of a circle and three line segments and a figure consisting of a circle and four line segments.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 17222,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.,?[PSC],</p>",
+      "question_image": "https://application.exametix.com/storage/questions/H4YyJUBTWc2Ov2yD0oVtV1kKvQhZ0Ki1RTfJDvEH.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In each row, there are three types of outer elements (circle, triangle and square), three types of inner elements (circle, triangle and square) and three types of shadings in the inner elements (black, white and lines).</p>",
+      "difficulty": 2
+    }
+  ]
+}

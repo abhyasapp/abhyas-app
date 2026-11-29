@@ -1,0 +1,743 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Variation, alteration and omissions",
+  "chapter_id": 224,
+  "count": 49,
+  "questions": [
+    {
+      "number": 1,
+      "id": 34731,
+      "question": "Which principle is most important when administering variations in a public infrastructure project in Nepal? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Maintain technical justification, proper approval, transparent valuation and documentary evidence",
+        "B": "Approve all changes through verbal instructions",
+        "C": "Allow unlimited changes without budget review",
+        "D": "Ignore the applicable contract conditions"
+      },
+      "correct_answer": "A",
+      "solution": "Public project variations must be properly justified, authorized, valued and documented in accordance with applicable procurement requirements and contract conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 34718,
+      "question": "Which situation is most likely to result in a variation due to unforeseen physical conditions?",
+      "question_image": null,
+      "options": {
+        "A": "Discovery of unexpected rock during foundation excavation",
+        "B": "Routine payment of wages",
+        "C": "Preparation of monthly progress reports",
+        "D": "Regular site cleaning"
+      },
+      "correct_answer": "A",
+      "solution": "Unexpected subsurface conditions may require changes in excavation methods, quantities, foundation design or construction resources.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 34717,
+      "question": "What is a constructive variation in construction contract administration?",
+      "question_image": null,
+      "options": {
+        "A": "A change arising from the employer's or authorized representative's actions without a formally titled variation order",
+        "B": "A change made independently by a labourer",
+        "C": "An automatic increase in contract price",
+        "D": "A routine measurement of completed work"
+      },
+      "correct_answer": "A",
+      "solution": "A constructive variation may arise when an authorized instruction or action effectively changes the contractual scope or method of work, even without being formally labelled a variation. Its entitlement depends on the contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 34716,
+      "question": "Which principle should guide the management of variations in public construction projects in Nepal? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Changes should be technically justified, properly authorized and compliant with applicable procurement and contract provisions",
+        "B": "All changes should be approved verbally",
+        "C": "Variations should be made without cost assessment",
+        "D": "The contractor should independently change the scope"
+      },
+      "correct_answer": "A",
+      "solution": "Public construction variations require proper justification, approval, documentation and compliance with applicable procurement laws, regulations and contract conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 34715,
+      "question": "What is the main difference between a variation and a claim?",
+      "question_image": null,
+      "options": {
+        "A": "A variation is an authorized change to the work, whereas a claim is a request for contractual entitlement or relief",
+        "B": "Both always mean cancellation of the contract",
+        "C": "A claim is always a design change",
+        "D": "A variation is always a dispute"
+      },
+      "correct_answer": "A",
+      "solution": "A variation changes the contractual work through the applicable procedure, while a claim seeks an entitlement such as additional payment or extension of time.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 34714,
+      "question": "Which of the following best describes a provisional sum?",
+      "question_image": null,
+      "options": {
+        "A": "An allowance included in the contract for work or services that are not fully defined at the time of tender",
+        "B": "A fixed penalty for late completion",
+        "C": "The contractor's guaranteed profit",
+        "D": "A payment made only after final completion"
+      },
+      "correct_answer": "A",
+      "solution": "A provisional sum is an allowance for work or services that cannot be sufficiently detailed or priced at the time of contract preparation, and its use is governed by the contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 34713,
+      "question": "What is the main purpose of a revised BOQ following approved variations?",
+      "question_image": null,
+      "options": {
+        "A": "To reflect revised quantities and items for contract administration",
+        "B": "To remove all original contract records",
+        "C": "To change the contractor's legal status",
+        "D": "To replace the approved technical specifications"
+      },
+      "correct_answer": "A",
+      "solution": "A revised BOQ or updated quantity schedule records the effect of approved changes and supports cost control, measurement and payment.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 34712,
+      "question": "Which situation is most likely to require a design alteration?",
+      "question_image": null,
+      "options": {
+        "A": "Discovery of unexpected ground conditions affecting foundation design",
+        "B": "Routine worker attendance",
+        "C": "Submission of a monthly financial report",
+        "D": "Replacement of a site notice board"
+      },
+      "correct_answer": "A",
+      "solution": "Unexpected ground conditions may require changes to foundation dimensions, type or design to ensure structural safety and performance.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 34711,
+      "question": "What is the likely consequence of frequent unnecessary variations?",
+      "question_image": null,
+      "options": {
+        "A": "Increased project cost and possible delay",
+        "B": "Guaranteed reduction in project duration",
+        "C": "Elimination of construction risks",
+        "D": "Automatic improvement in quality"
+      },
+      "correct_answer": "A",
+      "solution": "Frequent unnecessary changes can cause rework, procurement disruption, additional costs and delays.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 34710,
+      "question": "Which of the following is an important control before approving a variation?",
+      "question_image": null,
+      "options": {
+        "A": "Assessing its technical necessity, cost and time implications",
+        "B": "Ignoring the original contract",
+        "C": "Avoiding consultation with the designer",
+        "D": "Approving it without supporting documents"
+      },
+      "correct_answer": "A",
+      "solution": "A proposed variation should be technically justified and assessed for financial, schedule, quality and contractual implications before authorization.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 34709,
+      "question": "What is the primary purpose of maintaining a variation register?",
+      "question_image": null,
+      "options": {
+        "A": "To track all proposed, approved and implemented variations",
+        "B": "To record only the names of workers",
+        "C": "To replace the BOQ",
+        "D": "To record only equipment maintenance"
+      },
+      "correct_answer": "A",
+      "solution": "A variation register tracks the description, status, approval, cost and time implications of changes throughout the project.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 34719,
+      "question": "What is the purpose of a variation proposal?",
+      "question_image": null,
+      "options": {
+        "A": "To present the proposed change and its technical, financial and time implications",
+        "B": "To certify the final completion of the project",
+        "C": "To replace the original contract automatically",
+        "D": "To record daily worker attendance"
+      },
+      "correct_answer": "A",
+      "solution": "A variation proposal provides the details and justification of a proposed change so that its implications can be evaluated before approval.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 34720,
+      "question": "What should be done when a variation changes the structural design of a building?",
+      "question_image": null,
+      "options": {
+        "A": "Implement the change without engineering review",
+        "B": "Obtain appropriate technical review and approval before implementation",
+        "C": "Allow the contractor to decide independently",
+        "D": "Ignore the revised design requirements"
+      },
+      "correct_answer": "B",
+      "solution": "Structural alterations require appropriate engineering assessment and approval to ensure safety, serviceability and compliance with design requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 34730,
+      "question": "Why should the Engineer distinguish between a variation and a contractor's responsibility to correct defective work?",
+      "question_image": null,
+      "options": {
+        "A": "Because correcting defective work is generally not an additional variation entitlement",
+        "B": "Because every defect automatically increases the contract price",
+        "C": "Because defective work must always be omitted",
+        "D": "Because variations never affect quality"
+      },
+      "correct_answer": "A",
+      "solution": "Rectification of work that fails to meet contractual requirements is generally the contractor's responsibility and should not automatically be treated as additional varied work.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 34729,
+      "question": "What is the main purpose of a variation approval limit?",
+      "question_image": null,
+      "options": {
+        "A": "To define the authority and financial limits within which changes may be approved",
+        "B": "To determine the contractor's working hours",
+        "C": "To establish the number of site inspections",
+        "D": "To eliminate technical review"
+      },
+      "correct_answer": "A",
+      "solution": "Approval limits establish financial and administrative authority for changes and help maintain control over contractual and budget commitments.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 34728,
+      "question": "Which situation is most likely to require an omission rather than an addition?",
+      "question_image": null,
+      "options": {
+        "A": "A drainage component is found unnecessary following an approved design review",
+        "B": "An additional culvert is required",
+        "C": "A pavement layer needs greater thickness",
+        "D": "An additional retaining structure is required"
+      },
+      "correct_answer": "A",
+      "solution": "If an originally specified component is no longer required and is formally deleted under the contract, it is an omission.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 34727,
+      "question": "What is the purpose of a revised construction programme following a significant variation?",
+      "question_image": null,
+      "options": {
+        "A": "To reflect changes in activities, dependencies and completion forecasts",
+        "B": "To remove all original project milestones",
+        "C": "To replace the contract agreement",
+        "D": "To record only material consumption"
+      },
+      "correct_answer": "A",
+      "solution": "A revised programme shows how the approved change affects construction sequencing, resources, activity durations and forecast completion.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 34726,
+      "question": "Which of the following may be a consequence of an improperly managed omission?",
+      "question_image": null,
+      "options": {
+        "A": "Disputes over payment, scope and contractual entitlement",
+        "B": "Automatic improvement in project quality",
+        "C": "Guaranteed reduction in construction risk",
+        "D": "Automatic extension of the defect liability period"
+      },
+      "correct_answer": "A",
+      "solution": "Unclear or unauthorized omissions can create disputes about deleted work, associated costs and the parties' contractual rights.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 34725,
+      "question": "What is the main purpose of a change control procedure?",
+      "question_image": null,
+      "options": {
+        "A": "To evaluate, approve, document and communicate proposed changes systematically",
+        "B": "To permit unrestricted changes by all workers",
+        "C": "To eliminate all contractual approvals",
+        "D": "To avoid updating project records"
+      },
+      "correct_answer": "A",
+      "solution": "Change control ensures that modifications are assessed, authorized, recorded and communicated to relevant project participants.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 34724,
+      "question": "If a variation increases the quantity of an existing BOQ item, which information is essential for its valuation?",
+      "question_image": null,
+      "options": {
+        "A": "Verified measurement and applicable contractual rate",
+        "B": "Contractor's annual turnover only",
+        "C": "Number of project meetings",
+        "D": "Original tender advertisement date only"
+      },
+      "correct_answer": "A",
+      "solution": "The additional quantity must be properly measured and valued using the applicable contractual rate or an appropriate new rate where permitted.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 34723,
+      "question": "What is the main purpose of a variation impact assessment?",
+      "question_image": null,
+      "options": {
+        "A": "To evaluate the effect of a proposed change on cost, time, quality and risk",
+        "B": "To calculate only the contractor's profit",
+        "C": "To determine the number of site visitors",
+        "D": "To eliminate the project schedule"
+      },
+      "correct_answer": "A",
+      "solution": "Impact assessment identifies the consequences of a proposed variation before it is approved and implemented.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 34722,
+      "question": "Why should an Engineer maintain a record of instructions related to variations?",
+      "question_image": null,
+      "options": {
+        "A": "To establish a clear record of authorization and contractual responsibility",
+        "B": "To avoid communication with the contractor",
+        "C": "To eliminate the need for measurement",
+        "D": "To increase the number of disputes"
+      },
+      "correct_answer": "A",
+      "solution": "Written records provide evidence of instructions, approvals, responsibilities and the basis for subsequent valuation.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 34721,
+      "question": "Which of the following is the best example of an omission in a road construction project?",
+      "question_image": null,
+      "options": {
+        "A": "Removing a specified retaining wall from the contractual scope",
+        "B": "Increasing the thickness of pavement",
+        "C": "Adding a new drainage structure",
+        "D": "Changing the pavement material"
+      },
+      "correct_answer": "A",
+      "solution": "Removing an originally included retaining wall is an omission because that portion of the contractual work is deleted.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 34708,
+      "question": "Which document is most useful for recording the measurement of varied work?",
+      "question_image": null,
+      "options": {
+        "A": "Measurement book or approved measurement records",
+        "B": "Site visitor register",
+        "C": "Personal diary",
+        "D": "Labour holiday list"
+      },
+      "correct_answer": "A",
+      "solution": "Measurement books and approved measurement records provide evidence of the quantities executed and form an important basis for valuation and payment.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 34707,
+      "question": "Under what circumstances may a variation justify an extension of time?",
+      "question_image": null,
+      "options": {
+        "A": "When the variation affects the critical path and delays completion, subject to the contract",
+        "B": "Whenever any variation is issued",
+        "C": "Whenever the contractor requests additional payment",
+        "D": "Whenever material prices increase"
+      },
+      "correct_answer": "A",
+      "solution": "An extension of time may be justified where an eligible variation causes delay to contractual completion, subject to notice and other contract requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 34706,
+      "question": "A variation that changes the construction sequence may primarily affect:",
+      "question_image": null,
+      "options": {
+        "A": "Project time and resource requirements",
+        "B": "Only the contractor's name",
+        "C": "Only the project location",
+        "D": "Only the project identification number"
+      },
+      "correct_answer": "A",
+      "solution": "Changes in construction sequence can affect activity dependencies, resource allocation, productivity and the project completion date.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 34693,
+      "question": "Which of the following is the most appropriate action when a contractor identifies a need for additional work?",
+      "question_image": null,
+      "options": {
+        "A": "Execute the work immediately without communication",
+        "B": "Notify the Engineer and seek instructions according to the contract",
+        "C": "Include the work in the bill without approval",
+        "D": "Stop all project activities permanently"
+      },
+      "correct_answer": "B",
+      "solution": "The contractor should notify the authorized representative and follow the contractual procedure for obtaining instructions before executing additional work.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 34692,
+      "question": "What is the main purpose of a variation order?",
+      "question_image": null,
+      "options": {
+        "A": "To formally authorize and document a change in contractual work",
+        "B": "To replace the original contract automatically",
+        "C": "To cancel all quality requirements",
+        "D": "To record daily labour attendance"
+      },
+      "correct_answer": "A",
+      "solution": "A variation order provides formal documentation of an authorized change, including its description, scope and relevant contractual implications.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 34691,
+      "question": "Which of the following may constitute a variation?",
+      "question_image": null,
+      "options": {
+        "A": "Changing the specified material",
+        "B": "Changing the contractor's personal address",
+        "C": "Changing the project office furniture",
+        "D": "Changing the worker's lunch break"
+      },
+      "correct_answer": "A",
+      "solution": "Changing the specified material may alter the contractual quality or technical requirements and therefore constitute a variation.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 34690,
+      "question": "Who is generally authorized to instruct a contractual variation?",
+      "question_image": null,
+      "options": {
+        "A": "Any site worker",
+        "B": "The authorized Engineer or contract administrator, as specified in the contract",
+        "C": "The material supplier",
+        "D": "Any member of the public"
+      },
+      "correct_answer": "B",
+      "solution": "The authority to instruct variations is defined by the contract. Site personnel without delegated authority cannot independently change contractual requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 34689,
+      "question": "Which document generally provides the contractual basis for ordering variations?",
+      "question_image": null,
+      "options": {
+        "A": "Conditions of Contract",
+        "B": "Labour attendance sheet",
+        "C": "Site visitor register",
+        "D": "Material delivery challan"
+      },
+      "correct_answer": "A",
+      "solution": "The Conditions of Contract specify the authority, procedures and rules governing variations and their valuation.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 34688,
+      "question": "What is an omission in a construction contract?",
+      "question_image": null,
+      "options": {
+        "A": "Addition of a new activity",
+        "B": "Removal of an originally included item or part of the work",
+        "C": "Increase in the quantity of an item",
+        "D": "Extension of the project duration"
+      },
+      "correct_answer": "B",
+      "solution": "An omission removes an item or portion of work that was originally included in the contract scope.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 34687,
+      "question": "What does alteration generally mean in construction contracts?",
+      "question_image": null,
+      "options": {
+        "A": "Modification of the originally specified design, dimensions or nature of work",
+        "B": "Cancellation of the entire contract",
+        "C": "Routine inspection of materials",
+        "D": "Preparation of the final bill"
+      },
+      "correct_answer": "A",
+      "solution": "Alteration involves modifying an existing contractual requirement, such as dimensions, design details, materials or construction methods, subject to contractual authority.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 34686,
+      "question": "What is a variation in a construction contract? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "A change to the originally agreed scope, quantity, quality or sequence of work",
+        "B": "A routine payment to the contractor",
+        "C": "A change in the contractor's ownership",
+        "D": "An increase in labour attendance"
+      },
+      "correct_answer": "A",
+      "solution": "A variation is an authorized change to the original contractual requirements, which may involve quantities, specifications, design, dimensions or execution of work.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 6272,
+      "question": "<p>Due to omission of any part of a project, the cost of project will ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>increase</p>",
+        "B": "<p>decrease</p>",
+        "C": "<p>constant</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>In the context of project management and engineering estimation, <strong>omission</strong> means the removal or exclusion of a specific task, material, or structural component from the original scope of work.</p><figure class=\"table\"><table><thead><tr><th><strong>Action</strong></th><th><strong>Impact on Cost</strong></th><th><strong>Example</strong></th></tr></thead><tbody><tr><td><strong>Omission</strong></td><td><strong>Decrease</strong></td><td>Removing a planned compound wall from a building project.</td></tr><tr><td><strong>Addition</strong></td><td><strong>Increase</strong></td><td>Adding an extra room that wasn't in the original plan.</td></tr><tr><td><strong>Substitution</strong></td><td><strong>Variable</strong></td><td>Changing marble flooring to tiles (Decrease) or vice versa (Increase).</td></tr></tbody></table></figure>",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 34694,
+      "question": "What is the primary reason for issuing a variation during construction?",
+      "question_image": null,
+      "options": {
+        "A": "To accommodate necessary changes in project requirements or site conditions",
+        "B": "To avoid maintaining project records",
+        "C": "To eliminate contractual obligations",
+        "D": "To increase the number of contractors"
+      },
+      "correct_answer": "A",
+      "solution": "Variations may be required due to unforeseen site conditions, design development, technical requirements or changes in project needs.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 34695,
+      "question": "Which of the following is an example of a quantity variation?",
+      "question_image": null,
+      "options": {
+        "A": "Increasing the measured excavation quantity from the original BOQ quantity",
+        "B": "Changing the contractor's name",
+        "C": "Changing the project manager's office",
+        "D": "Changing the payment bank"
+      },
+      "correct_answer": "A",
+      "solution": "A quantity variation occurs when the actual or instructed quantity of an item differs from the quantity originally provided in the contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 34696,
+      "question": "Which of the following is an example of a variation in quality?",
+      "question_image": null,
+      "options": {
+        "A": "Changing the specified concrete grade",
+        "B": "Increasing the number of workers",
+        "C": "Changing the project reporting format",
+        "D": "Changing the site meeting date"
+      },
+      "correct_answer": "A",
+      "solution": "Changing the specified concrete grade modifies the technical quality requirement and may require a formal variation.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 34705,
+      "question": "What is the main risk of carrying out unauthorized variation work?",
+      "question_image": null,
+      "options": {
+        "A": "Difficulty in obtaining contractual approval and payment",
+        "B": "Automatic improvement in project quality",
+        "C": "Guaranteed extension of time",
+        "D": "Automatic acceptance by the employer"
+      },
+      "correct_answer": "A",
+      "solution": "Unauthorized work may not be accepted or paid for if it does not comply with the contract's instruction and approval procedures.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 34704,
+      "question": "Why should the cumulative value of variations be monitored?",
+      "question_image": null,
+      "options": {
+        "A": "To control changes and assess their effect on the approved project budget",
+        "B": "To increase unnecessary construction activities",
+        "C": "To avoid financial reporting",
+        "D": "To eliminate the need for contract administration"
+      },
+      "correct_answer": "A",
+      "solution": "Monitoring cumulative variations helps control the revised project cost, identify budget overruns and ensure compliance with contractual approval limits.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 34703,
+      "question": "What is a cumulative variation?",
+      "question_image": null,
+      "options": {
+        "A": "The combined effect of multiple variations on the project",
+        "B": "A variation involving only one material",
+        "C": "An automatic cancellation of the contract",
+        "D": "A variation with no financial effect"
+      },
+      "correct_answer": "A",
+      "solution": "Cumulative variation refers to the overall effect of multiple changes on project cost, scope, time and other contractual requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 34702,
+      "question": "Can an omitted item of work generally be assigned to another contractor without considering the original contract?",
+      "question_image": null,
+      "options": {
+        "A": "Yes, in every situation",
+        "B": "No, the contract's variation and omission provisions must be followed",
+        "C": "Yes, without any formal instruction",
+        "D": "Only with the approval of site labourers"
+      },
+      "correct_answer": "B",
+      "solution": "Omitting work for execution by another party may be restricted by the contract. The applicable contractual provisions and legal requirements must be followed.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 34701,
+      "question": "What is the main financial effect of an omission from the original scope?",
+      "question_image": null,
+      "options": {
+        "A": "It generally results in a deduction from the contract value",
+        "B": "It always increases the contract value",
+        "C": "It has no possible financial effect",
+        "D": "It automatically doubles the contract value"
+      },
+      "correct_answer": "A",
+      "solution": "Omitting work generally reduces the payable value, subject to the contractual rules governing valuation and any associated costs or entitlements.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 34700,
+      "question": "Which factor should be considered when determining a new rate for varied work?",
+      "question_image": null,
+      "options": {
+        "A": "Cost of materials, labour, equipment and applicable overheads",
+        "B": "The contractor's unrelated business expenses",
+        "C": "The number of project visitors",
+        "D": "The personal preferences of workers"
+      },
+      "correct_answer": "A",
+      "solution": "Rate analysis considers relevant resource costs, including materials, labour, equipment and applicable overheads and profit, as permitted by the contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 34699,
+      "question": "When may a new rate be required for a varied item?",
+      "question_image": null,
+      "options": {
+        "A": "When no applicable contract rate exists or the existing rate is unsuitable under the contract",
+        "B": "Whenever the contractor requests a higher payment",
+        "C": "For every original BOQ item",
+        "D": "Whenever the project manager changes"
+      },
+      "correct_answer": "A",
+      "solution": "A new rate may be necessary where the work is not covered by existing rates or where the contract permits adjustment because the nature or conditions of work differ materially.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 34698,
+      "question": "When an applicable contract rate exists for a varied item, what is generally the preferred basis of valuation?",
+      "question_image": null,
+      "options": {
+        "A": "An entirely arbitrary rate",
+        "B": "The applicable existing contract rate, subject to contractual conditions",
+        "C": "The contractor's desired rate",
+        "D": "The lowest market rate without analysis"
+      },
+      "correct_answer": "B",
+      "solution": "Existing contract rates are generally used where the varied work is similar and performed under comparable conditions, subject to the contract's valuation provisions.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 34697,
+      "question": "What is the main purpose of valuing a variation?",
+      "question_image": null,
+      "options": {
+        "A": "To determine the financial adjustment arising from the change",
+        "B": "To determine the contractor's personal income",
+        "C": "To calculate worker attendance",
+        "D": "To eliminate the need for measurement"
+      },
+      "correct_answer": "A",
+      "solution": "Variation valuation determines the appropriate addition or deduction to the contract amount based on the applicable contractual rates and valuation rules.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 6391,
+      "question": "<p>With the usual notations, capital recovery factor is given by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>(1 + i)^n</p>",
+        "B": "<p>\\(\\frac{i}{(1 + i)^n - 1}\\)</p>",
+        "C": "<p>\\(\\frac{i (1 + i)^n}{(1 + i)^n - 1}\\)</p>",
+        "D": "<p>\\(\\frac{ (1 + i)^n}{(1 + i)^n - 1}\\)</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the capital recovery factor is given by the formula&nbsp;<br>\\[<br>\\frac{i(1+i)^n}{(1+i)^n - 1}<br>\\]<br>which calculates the annual payment required to recover an investment over a specified period at a given interest rate.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 49,
+      "id": 6408,
+      "question": "<p>The process of incorporating changes and rescheduling or preplanning is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>resource levelling</p>",
+        "B": "<p>resource smoothening</p>",
+        "C": "<p>updating</p>",
+        "D": "<p>critical path scheduling</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C.</p>",
+      "difficulty": 2
+    }
+  ]
+}

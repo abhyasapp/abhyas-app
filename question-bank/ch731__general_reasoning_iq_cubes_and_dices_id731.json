@@ -1,0 +1,308 @@
+{
+  "subject": "General Reasoning (IQ)",
+  "chapter": "Cubes and Dices",
+  "chapter_id": 731,
+  "count": 20,
+  "questions": [
+    {
+      "number": 1,
+      "id": 15402,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/UeW4GLVwcmSsN65O848URvKpjkp95gO25bjSRGKo.png",
+      "options": {
+        "A": "<p>1 and 2 only</p>",
+        "B": "<p>2 and 4 only</p>",
+        "C": "<p>2 and 3 only</p>",
+        "D": "<p>1 and 4 only</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The fig. (X) is similar to the Form VI. So, when a cube is formed by folding the sheet shown in fig. (X), then is one of the faces of the cube. However, the cube in fig. (1) has two such faces and fig. (4) has a face which is completely shaded. So, these two cubes cannot be formed. Hence, only the cubes in figures (2) and (3) can be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 2,
+      "id": 15413,
+      "question": "<p>Three different positions of a dice are shown below. How many dots lie opposite 2 dots?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/RxwG7e5T0V9U7awc3ejOxWmulhihTBH1UElbrj7C.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>5</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: From figures (ii) and (iii), we conclude that 1, 6, 3 and 4 dots lie adjacent to 5 dots. Therefore, 2 dots must lie opposite 5 dots. Conversely, 5 dots must lie opposite 2 dots.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 3,
+      "id": 15414,
+      "question": "<p>The six faces of a dice have been marked with alphabets A, B, C, D, E and F respectively. This dice is rolled down three times. what is the opposite of A? The three positions are shown as:</p>",
+      "question_image": "https://application.exametix.com/storage/questions/J6YAvLV2ng7TQli3QdX99vuEVkzKgR5tfaRnrplS.png",
+      "options": {
+        "A": "<p>C</p>",
+        "B": "<p>D</p>",
+        "C": "<p>E</p>",
+        "D": "<p>F</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: From figures (ii) and (iii), we conclude that the alphabets C, D, B and F appear adjacent to the alphabet E. Therefore, the alphabet A appears opposite E. Conversely, E appears opposite A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 4,
+      "id": 15415,
+      "question": "<p>Three positions of a dice are given. Based on them find out which number is found opposite the number 2 in the given cube.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/sGibEvLDMLIzdQi2rztSAtnndzcahylXjSsvsy5A.png",
+      "options": {
+        "A": "<p>6</p>",
+        "B": "<p>5</p>",
+        "C": "<p>3</p>",
+        "D": "<p>1</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: From figures (i) and (ii), we conclude that the numbers 1, 4, 3 and 5 lie adjacent to the number 6. Clearly, the number 2 lies opposite 6 and conversely 6 lies opposite 2.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 5,
+      "id": 15416,
+      "question": "<p>A dice is thrown four times and its four different positions are shown below. Find the number on the face opposite the face showing 2.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/QRmWAnCuSqdIbye3hZFRcRm8sPmiSIdp0MR0senf.png",
+      "options": {
+        "A": "<p>3</p>",
+        "B": "<p>4</p>",
+        "C": "<p>5</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: From figures (i), (ii) and (iv) We conclude that 6, 4, 3 and 1 lie adjacent to 2. Hence, 5 must lie opposite 2.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 6,
+      "id": 15417,
+      "question": "<p>Two positions of a dice are shown. When 4 is at the bottom, what number will be on the top?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/w8t5MiAiVIVyNmC9vTNbQKt2OaWqdikDNDAMhdCq.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>5</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: From figures (i) and (ii), we conclude that 2, 3, 5 and 6 he adjacent to 1. Therefore, 4 lies opposite 1. Hence, when 4 is at the bottom, then 1 must be on the top.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 7,
+      "id": 15418,
+      "question": "<p>A dice is rolled twice and the two positions are shown in the figure below. What is the number of dots at the bottom face when the dice is in position (i)?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/PlnP7ZsXUHTjwSQH5jxaOJ8pHm53tmh1Vkbk5oW7.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>5</p>",
+        "C": "<p>6</p>",
+        "D": "<p>Cannot be determined</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: From figures (i) and (ii) we conclude that 3, 4, 1 and 5 dots appear adjacent to 2 dots. Therefore, 6 dots must appear opposite 2 dots. Since, there are 2 dots on the top face when the dice is in position (i), therefore, the number of dots at the bottom face must be 6.1</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 8,
+      "id": 15419,
+      "question": "<p>Below are depicted the three different positions of a dice. Find the number of dots on the face opposite to the face with one dot.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Mxhxd8amb8cb1yDc34miTjFGsDUdntZfwFDi2XdK.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: From figures (i), (ii) and (iii), we conclude that 1, 3, 5 and 6 dots appear adjacent to the face with 2 dots. Therefore, 4 dots will appear opposite to 2 dots. Now, from figures (i) and (ii), we conclude that 2, 3 and 5 dots appear adjacent to 1 dot Therefore, either 4 or 6 dots will appear opposite to 1 dot. But since, 4 dots appear opposite to 2 dots it follows that 6 dots will appear opposite 1 dots.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 9,
+      "id": 15420,
+      "question": "<p>Two positions of a parallelepiped are shown below. When the number 3 will be on the top side, then which number will be at the bottom?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/ihTNYc8oD97mk32i6ZbxhDDhXo5oc3JcLkBV9gUV.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>4</p>",
+        "C": "<p>5</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The number 2 is common to both the figures. We assume the parallelepiped in fig. (ii) to be rotated so that 2 appears at the same position as in fig. (i) i.e., on the RHS face and the numbers 6 and 3 move to the faces hidden behind the numbers 1 and 5 respectively [in fig. (i)]. Then, the combined figure will have 1 opposite 6 and 5 opposite 3. Thus, when 3 will be on the top, then 5 will appear at the bottom.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 10,
+      "id": 15412,
+      "question": "<p>Observe the dots on a dice (one to six dots) in the following figures. How many dots are contained on the face opposite to that containing four dots?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/GZiqr7QghhOrGxaDIUumgn7iRm0tCzMynfNh7G4G.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>6</p>",
+        "D": "<p>Cannot be determined</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: We shall assume the dice in fig. (ii) to be rotated so that the 5 dots appear at the same position as in fig. (i) i.e., on RHS face (i.e., on face II as per activity 1) and 1 dot appears at the same position as in fig; (i) i.e., on Front face (i.e., on face I). Then, from the, two figures, 2 dots appear on the top face (i.e., on face V) and 4 dots appear on the Bottom face (i.e., on face VI). Since, these two faces are opposite to each other, therefore, two dots are contained on the face opposite to that containing four dots.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 15411,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/0B2QQTmT6V1ambXf1BR6eEKAryPGUs2m1e0XluSo.png",
+      "options": {
+        "A": "<p>2 and 3 only</p>",
+        "B": "<p>1, 3 and 4 only</p>",
+        "C": "<p>2 and 4 only</p>",
+        "D": "<p>1 and 4 only</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The fig. (X) is similar to the Form V. So, when the sheet in fig. (X) is folded to form a cube, then the face bearing a dot lies opposite to one of the shaded faces. Therefore, the cube shown in fig. (2) which has both the shaded faces adjacent to the face bearing the dot, cannot be formed. Hence, the cubes shown in figures (1), (2) and (4) can be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 12,
+      "id": 15403,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/J94VkzNVlFrXhbLaIIvRgvtHzD9bChA2WUu6AHro.png",
+      "options": {
+        "A": "<p>1 and 4 only</p>",
+        "B": "<p>3 and 4 only</p>",
+        "C": "<p>1 and 2 only</p>",
+        "D": "<p>2 and 3 only</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The fig. (X) is similar to the Form I. So, when the sheet shown in fig. (X) is folded to form a cube then one of the two half-shaded faces lies opposite to one of the blank faces and the other half-shaded face lies opposite to another blank face. The two remaining blank faces lie opposite to each other. Thus, both the cubes shown in figures (1).and (4) can be formed when the sheet shown in fig. (X) is folded. Also, though the cubes shown in figures (2) and (3) have faces that can appear adjacent to each other but the cube formed by folding the sheet in fig. (X) cannot be rotated to form either of the two. Hence, the cubes in figures (2) and (3) cannot be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 15404,
+      "question": "<p>How many dots lie opposite to the face having three dots, when the given figure is folded to form a cube?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/nKamheVK98zoKu1Wu6jH3Wbufc9cmX2R7dq9OdBv.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>5</p>",
+        "C": "<p>4</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The given figure is similar to Form V. Therefore, when this figure is folded to form a cube then the face bearing six dots will lie opposite the face bearing three dots.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 14,
+      "id": 15405,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/3W1CejzaiVuLFJRkl5Rh98dNxJOm2QIt3onG6vrt.png",
+      "options": {
+        "A": "<p>1 and 3 only</p>",
+        "B": "<p>1 and 4 only</p>",
+        "C": "<p>2 and 4 only</p>",
+        "D": "<p>3 and 4 only</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The fig. (X) is similar to Form II. So, when the sheet shown in fig. (X) is folded to form a cube then the two half-shaded faces lie opposite to each other, the face bearing a circle lies opposite to one of the two blank faces and the two remaining blank faces lie opposite to each other. Therefore, the cubes shown in fig. (4) which has the two half-shaded faces adjacent to each other, cannot be formed by folding the sheet shown in fig. (X). Also, the cube shown in fig. (2) has the face bearing a circle adjacent to two blank faces. This is not possible since there is one blank face opposite to the circle and one blank face opposite to the third blank face. Hence, only the cubes in figures (1) and (3) can be formed.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 15,
+      "id": 15406,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/qhO8jbtaswscgBTrHpho4phhoiodbSLh0DccZZd7.png",
+      "options": {
+        "A": "<p>1 and 2 only</p>",
+        "B": "<p>1 and 2 only</p>",
+        "C": "<p>2 and 4 only</p>",
+        "D": "<p>1, 2, 3 and 4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The fig. (X) is similar to Form II. So, when a cube is formed by folding the sheet shown in fig. (X), then the two half-shaded faces lie opposite to each other and one. of the three blank faces appears opposite to the face bearing a dot. Clearly, each one of the four cubes shown in figures (1), (2), (3) and (4) can be formed by folding the sheet shown in fig. (X).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 16,
+      "id": 15407,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/k3whq3RfgffmGhlHGtrFNrRmXW2jvZ3jZcDy0Ief.png",
+      "options": {
+        "A": "<p>1 only</p>",
+        "B": "<p>1 and 3 only</p>",
+        "C": "<p>1, 3 and 4 only</p>",
+        "D": "<p>1, 2, 3 and 4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: When the sheet in fig. (X) is folded, then one of the faces of the cube formed will be of the form and this face will lie opposite the face bearing a square. Also, one of the blank faces lies opposite another blank face and the third blank face lies opposite the face bearing an '=' sign. Clearly, all the three blank faces cannot appear adjacent to each other. So, the cube shown in fig. (2) which has all the three blank faces adjacent to each other cannot be formed. Hence, only the cubes shown in figures A, C and D can be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 17,
+      "id": 15408,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/qceAa7KYMOlrj31yQ9JMQbHN5YVhBHiUK5OtBIiZ.png",
+      "options": {
+        "A": "<p>1 only</p>",
+        "B": "<p>2 only</p>",
+        "C": "<p>1 and 3 only</p>",
+        "D": "<p>1, 2, 3 and 4 only</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The fig. (X) is similar to the Form III. So, when the sheet in fig. (X) is folded to form a cube, then 'F' appears opposite 'B', 'E' appears opposite 'C' and 'A' appears opposite 'D' Therefore, the cube in fig. (1) which shows 'F' adjacent to 'B' the cube in fig. (3) which shows 'E' adjacent to 'C' and the cube in fig. (4) which shows 'A' adjacent to 'D' cannot be formed. Hence, only the cube in fig.(2) can be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 18,
+      "id": 15409,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/zZjuSraaR3DpQ94wTn8qHLUaCYB9awI2hlCgEwej.png",
+      "options": {
+        "A": "<p>1 only</p>",
+        "B": "<p>2 only</p>",
+        "C": "<p>3 &nbsp;only</p>",
+        "D": "<p>4 only</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The fig. (X) is similar to the Form III. So, when the sheet in fig. (X) is folded to form a cube, then the half-shaded face appears opposite to the face bearing a rhombus, the face with a black circle appears opposite to one of the two blank faces and the face with a '+' sign appears opposite to the other blank face. Clearly, the cubes shown in figures (1) and (4) cannot be formed since they have the half-shaded face adjacent to the face bearing the rhombus. Also, though the cube shown in fig. (3) has faces that can appear adjacent to each other but the cube formed by folding the sheet in fig. (X) cannot be rotated to form fig. (3). Hence, the cube in fig. (3) cannot be formed. Thus, only the cube shown in fig. (2) can be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 19,
+      "id": 15410,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/0kFje2kY9JGCXefhIG78JSDx3eLvEieacEaWuUiJ.png",
+      "options": {
+        "A": "<p>1 only</p>",
+        "B": "<p>2 only</p>",
+        "C": "<p>3 only</p>",
+        "D": "<p>4 only</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The fig. (X) is similar to the Form II. So, when the sheet shown in fig. (X) is folded to form a cube then the two half-shaded faces lie opposite to each other, the face bearing a square lies opposite to one of the two blank faces and the face bearing a circle lies opposite to the other blank face. Therefore, the cubes shown in figures (2) and (3) which have the two half-shaded faces adjacent to each other, cannot be formed by folding the sheet shown in fig. (X). Also, though the cube shown in fig. (4) has faces that can appear adjacent to each other but the cube formed by folding the sheet in fig. (X) cannot be rotated to form the cube in fig. (4). Hence, only the cube in fig. (1) can be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 20,
+      "id": 15421,
+      "question": "<p>What will be the number at the bottom, if 5 is at the top; the two positions of the dice being as given below:</p>",
+      "question_image": "https://application.exametix.com/storage/questions/TjXLIo4s1k4g6WlOxQ9Nq3W8YCByJ0ds4ZMoBye4.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: From figures (i) and (ii), it is clear that 4, 1, 3 and 6 he adjacent to 2. Therefore, 5 must lie opposite 2. Thus, if 5 is at the top, then 2 must be at the bottom.</p>",
+      "difficulty": 2
+    }
+  ]
+}

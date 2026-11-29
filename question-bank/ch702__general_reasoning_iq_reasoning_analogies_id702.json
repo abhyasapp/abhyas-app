@@ -1,0 +1,1163 @@
+{
+  "subject": "General Reasoning (IQ)",
+  "chapter": "Reasoning Analogies",
+  "chapter_id": 702,
+  "count": 77,
+  "questions": [
+    {
+      "number": 1,
+      "id": 20641,
+      "question": "Blueprint : Building :: Recipe : ? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Kitchen",
+        "B": "Food",
+        "C": "Cook",
+        "D": "Plate"
+      },
+      "correct_answer": "B",
+      "solution": "A blueprint provides the plan or design used to construct a building. Similarly, a recipe provides the instructions used to prepare food. The relationship is between a plan/instruction and the product resulting from it.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 20620,
+      "question": "Whisper : Speak :: Stroll : ?",
+      "question_image": null,
+      "options": {
+        "A": "Run",
+        "B": "Jump",
+        "C": "Sleep",
+        "D": "Stand"
+      },
+      "correct_answer": "A",
+      "solution": "Whispering is a softer or slower form of speaking. Similarly, strolling is a slower or more relaxed form of moving compared with running. Therefore, Stroll corresponds to Run.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 20619,
+      "question": "2 : 6 :: 5 : ?",
+      "question_image": null,
+      "options": {
+        "A": "15",
+        "B": "20",
+        "C": "25",
+        "D": "30"
+      },
+      "correct_answer": "B",
+      "solution": "2 is multiplied by 3 to obtain 6. Applying the same relationship to 5 gives 5 × 4 = 20. The multiplier increases from 3 to 4, so this analogy is based on consecutive multiplication rather than a fixed multiplier.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 20618,
+      "question": "Court : Justice :: Laboratory : ?",
+      "question_image": null,
+      "options": {
+        "A": "Education",
+        "B": "Experiment",
+        "C": "Medicine",
+        "D": "Lecture"
+      },
+      "correct_answer": "B",
+      "solution": "A court is a place where justice is administered, while a laboratory is a place where experiments and scientific investigations are conducted. Hence, Laboratory corresponds to Experiment.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 20617,
+      "question": "ACE : BDF :: MOQ : ?",
+      "question_image": null,
+      "options": {
+        "A": "NPR",
+        "B": "NQS",
+        "C": "OPR",
+        "D": "NRT"
+      },
+      "correct_answer": "A",
+      "solution": "Each letter is shifted one position forward: A→B, C→D, and E→F. Applying the same rule to M, O, Q gives N, P, R. Therefore, the answer is NPR.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 20616,
+      "question": "Compass : Direction :: Clock : ?",
+      "question_image": null,
+      "options": {
+        "A": "Distance",
+        "B": "Speed",
+        "C": "Time",
+        "D": "Weight"
+      },
+      "correct_answer": "C",
+      "solution": "A compass is an instrument used to determine direction, while a clock is an instrument used to determine or indicate time.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 20615,
+      "question": "Glove : Hand :: Helmet : ?",
+      "question_image": null,
+      "options": {
+        "A": "Head",
+        "B": "Hair",
+        "C": "Face",
+        "D": "Neck"
+      },
+      "correct_answer": "A",
+      "solution": "A glove is worn on the hand for protection or covering. Similarly, a helmet is worn on the head for protection.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 20614,
+      "question": "13 : 169 :: 17 : ?",
+      "question_image": null,
+      "options": {
+        "A": "289",
+        "B": "278",
+        "C": "297",
+        "D": "324"
+      },
+      "correct_answer": "A",
+      "solution": "13 is squared to obtain 169 because 13 × 13 = 169. Applying the same relationship, 17 × 17 = 289.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 20613,
+      "question": "Transparent : Glass :: Opaque : ?",
+      "question_image": null,
+      "options": {
+        "A": "Water",
+        "B": "Air",
+        "C": "Wood",
+        "D": "Crystal"
+      },
+      "correct_answer": "C",
+      "solution": "Glass is commonly associated with transparency because it allows light to pass through. Wood is opaque because it does not allow light to pass through. Therefore, Opaque corresponds to Wood.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 20612,
+      "question": "Blueprint : Building :: Algorithm : ?",
+      "question_image": null,
+      "options": {
+        "A": "Computer",
+        "B": "Program",
+        "C": "Keyboard",
+        "D": "Internet"
+      },
+      "correct_answer": "B",
+      "solution": "A blueprint provides the plan or design for constructing a building. Similarly, an algorithm provides a logical plan or set of instructions for developing a program.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 20611,
+      "question": "BDF : CEG :: HJL : ?",
+      "question_image": null,
+      "options": {
+        "A": "IKM",
+        "B": "JLN",
+        "C": "ILM",
+        "D": "KMO"
+      },
+      "correct_answer": "A",
+      "solution": "Each letter in BDF is shifted one position forward in the alphabet: B→C, D→E, and F→G, producing CEG. Applying the same rule to HJL gives IKM.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 20610,
+      "question": "Architect : Building :: Author : ?",
+      "question_image": null,
+      "options": {
+        "A": "Library",
+        "B": "Book",
+        "C": "Reader",
+        "D": "Printer"
+      },
+      "correct_answer": "B",
+      "solution": "An architect designs or creates a building, while an author writes or creates a book. The relationship is between a professional and the product of their work.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 20609,
+      "question": "121 : 11 :: 169 : ?",
+      "question_image": null,
+      "options": {
+        "A": "12",
+        "B": "13",
+        "C": "14",
+        "D": "15"
+      },
+      "correct_answer": "B",
+      "solution": "The square root of 121 is 11. Similarly, the square root of 169 is 13 because 13² = 169.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 20608,
+      "question": "Island : Ocean :: Oasis : ?",
+      "question_image": null,
+      "options": {
+        "A": "Forest",
+        "B": "Desert",
+        "C": "Mountain",
+        "D": "Valley"
+      },
+      "correct_answer": "B",
+      "solution": "An island is a landform surrounded by water, particularly ocean in this analogy. Similarly, an oasis is a fertile place found within a desert. Thus, Island corresponds to Ocean and Oasis corresponds to Desert.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 20607,
+      "question": "Finger : Hand :: Toe : ?",
+      "question_image": null,
+      "options": {
+        "A": "Leg",
+        "B": "Foot",
+        "C": "Knee",
+        "D": "Ankle"
+      },
+      "correct_answer": "B",
+      "solution": "A finger is a part of the hand, while a toe is a part of the foot. The relationship is based on one body part being a component of another.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 20606,
+      "question": "<p>7 : 42 :: 9 : ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>54</p>",
+        "B": "<p>63</p>",
+        "C": "<p>72</p>",
+        "D": "<p>81</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>\\(7 \\times 6 = 42\\)</p><p>Similarly,</p><p>\\(9 \\times 6 = 54\\)</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 20605,
+      "question": "25 : 625 :: 16 : ?",
+      "question_image": null,
+      "options": {
+        "A": "128",
+        "B": "256",
+        "C": "512",
+        "D": "1024"
+      },
+      "correct_answer": "B",
+      "solution": "25² = 625. Applying the same relationship, 16² = 256. Therefore, the correct answer is 256.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 20604,
+      "question": "Fish : School :: Lion : ?",
+      "question_image": null,
+      "options": {
+        "A": "Pack",
+        "B": "Herd",
+        "C": "Pride",
+        "D": "Flock"
+      },
+      "correct_answer": "C",
+      "solution": "A group of fish is called a school, while a group of lions is called a pride. The relationship is between an animal and the collective noun used for its group.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 20621,
+      "question": "7 : 56 :: 9 : ?",
+      "question_image": null,
+      "options": {
+        "A": "63",
+        "B": "72",
+        "C": "81",
+        "D": "90"
+      },
+      "correct_answer": "B",
+      "solution": "7 × 8 = 56. Applying the same pattern with the next consecutive multiplier, 9 × 8 = 72. Therefore, the answer is 72.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 20622,
+      "question": "Seed : Tree :: Egg : ?",
+      "question_image": null,
+      "options": {
+        "A": "Nest",
+        "B": "Bird",
+        "C": "Feather",
+        "D": "Wing"
+      },
+      "correct_answer": "B",
+      "solution": "A seed develops into a tree, and similarly, an egg develops into a bird. The relationship is based on the organism that develops from the given starting form.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 20640,
+      "question": "25 : 5 :: 81 : ?",
+      "question_image": null,
+      "options": {
+        "A": "7",
+        "B": "8",
+        "C": "9",
+        "D": "10"
+      },
+      "correct_answer": "C",
+      "solution": "The square root of 25 is 5. Applying the same relationship, the square root of 81 is 9. Therefore, 81 corresponds to 9.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 20639,
+      "question": "Bird : Nest :: Bee : ? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Hive",
+        "B": "Web",
+        "C": "Burrow",
+        "D": "Stable"
+      },
+      "correct_answer": "A",
+      "solution": "A nest is the natural dwelling or shelter of a bird. Similarly, a hive is the dwelling or shelter of bees. The relationship is between an animal and its place of habitation.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 20638,
+      "question": "BDF : DHL :: JLN : ?",
+      "question_image": null,
+      "options": {
+        "A": "LPR",
+        "B": "LPT",
+        "C": "MPR",
+        "D": "KMO"
+      },
+      "correct_answer": "A",
+      "solution": "In BDF → DHL, each letter is shifted two positions forward: B→D, D→F, and F→H, while the pattern as a whole advances by two alphabetic positions for each corresponding letter. Applying the same transformation to JLN gives LPR.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 20637,
+      "question": "Clock : Time :: Barometer : ?",
+      "question_image": null,
+      "options": {
+        "A": "Temperature",
+        "B": "Humidity",
+        "C": "Atmospheric pressure",
+        "D": "Wind speed"
+      },
+      "correct_answer": "C",
+      "solution": "A clock is an instrument used to measure or indicate time. Similarly, a barometer is an instrument used to measure atmospheric pressure. The relationship is between an instrument and what it measures.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 20636,
+      "question": "MANGO : FRUIT :: CARROT : ? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Root",
+        "B": "Vegetable",
+        "C": "Flower",
+        "D": "Seed"
+      },
+      "correct_answer": "B",
+      "solution": "Mango belongs to the category of fruits. Similarly, carrot belongs to the category of vegetables. The relationship is between an individual item and its broader class.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 20635,
+      "question": "8 : 72 :: 11 : ?",
+      "question_image": null,
+      "options": {
+        "A": "110",
+        "B": "121",
+        "C": "132",
+        "D": "143"
+      },
+      "correct_answer": "C",
+      "solution": "The relationship is n × (n + 1). For 8, 8 × 9 = 72. Applying the same rule to 11 gives 11 × 12 = 132.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 20634,
+      "question": "Island : Ocean :: Oasis : ?",
+      "question_image": null,
+      "options": {
+        "A": "Forest",
+        "B": "Mountain",
+        "C": "Desert",
+        "D": "Valley"
+      },
+      "correct_answer": "C",
+      "solution": "An island is a landmass surrounded by water, commonly associated with an ocean. Likewise, an oasis is a fertile place found within a desert. The relationship is based on location or surrounding environment.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 20633,
+      "question": "Carpenter : Wood :: Potter : ? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Iron",
+        "B": "Clay",
+        "C": "Glass",
+        "D": "Stone"
+      },
+      "correct_answer": "B",
+      "solution": "A carpenter uses wood as the principal material for making furniture and other wooden products. Similarly, a potter uses clay to make pots and other ceramic articles. The relationship is between a worker and the principal material used.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 20632,
+      "question": "Doctor : Hospital :: Judge : ? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Court",
+        "B": "Prison",
+        "C": "Office",
+        "D": "School"
+      },
+      "correct_answer": "A",
+      "solution": "A hospital is the usual workplace or professional setting of a doctor. Similarly, a court is the professional workplace of a judge. The relationship is based on profession and workplace.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 20630,
+      "question": "8 : 512 :: 5 : ?",
+      "question_image": null,
+      "options": {
+        "A": "100",
+        "B": "125",
+        "C": "150",
+        "D": "225"
+      },
+      "correct_answer": "B",
+      "solution": "512 is the cube of 8 because 8 × 8 × 8 = 512. Applying the same rule, 5³ = 125.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 20629,
+      "question": "Rain : Flood :: Fire : ?",
+      "question_image": null,
+      "options": {
+        "A": "Smoke",
+        "B": "Ash",
+        "C": "Destruction",
+        "D": "Heat"
+      },
+      "correct_answer": "A",
+      "solution": "Excessive rain can lead to flooding, while fire commonly produces smoke. The analogy represents a cause or phenomenon and one of its immediate effects. Therefore, Smoke is the best match.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 20628,
+      "question": "<p>AB : ZY :: CD : ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>YX</p>",
+        "B": "<p>XW</p>",
+        "C": "<p>WV</p>",
+        "D": "<p>YZ</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The letters are mapped from opposite ends of the alphabet: A → Z and B → Y. Therefore, C → X and D → W, giving XW. Hence, the mathematically correct answer is b.,</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 20627,
+      "question": "Miser : Money :: Glutton : ?",
+      "question_image": null,
+      "options": {
+        "A": "Sleep",
+        "B": "Food",
+        "C": "Books",
+        "D": "Clothes"
+      },
+      "correct_answer": "B",
+      "solution": "A miser is excessively concerned with accumulating or saving money, while a glutton has an excessive desire for food. The relationship is between a person characterized by excessive attachment to something and that thing.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 20626,
+      "question": "3 : 12 :: 7 : ?",
+      "question_image": null,
+      "options": {
+        "A": "28",
+        "B": "35",
+        "C": "42",
+        "D": "49"
+      },
+      "correct_answer": "C",
+      "solution": "3 is multiplied by 4 to obtain 12. Applying the same rule, 7 × 6 = 42 would not preserve a fixed multiplier. A consistent relationship is 3 × 4 = 12 and 7 × 6 = 42, where the multiplier increases by 2 along with the number. Therefore, 42 is the intended answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 20625,
+      "question": "Island : Archipelago :: Star : ?",
+      "question_image": null,
+      "options": {
+        "A": "Galaxy",
+        "B": "Orbit",
+        "C": "Planet",
+        "D": "Universe"
+      },
+      "correct_answer": "A",
+      "solution": "An archipelago is a group or collection of islands. Similarly, a galaxy is a vast system containing a large number of stars. The relationship is between an individual object and a larger group containing it.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 20624,
+      "question": "36 : 6 :: 144 : ?",
+      "question_image": null,
+      "options": {
+        "A": "10",
+        "B": "11",
+        "C": "12",
+        "D": "14"
+      },
+      "correct_answer": "C",
+      "solution": "The square root of 36 is 6. Applying the same relationship, the square root of 144 is 12.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 20623,
+      "question": "Sculptor : Statue :: Composer : ?",
+      "question_image": null,
+      "options": {
+        "A": "Song",
+        "B": "Stage",
+        "C": "Audience",
+        "D": "Instrument"
+      },
+      "correct_answer": "A",
+      "solution": "A sculptor creates a statue, while a composer creates a song or musical composition. The relationship is between a creator and the product of their creative work.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 20603,
+      "question": "Inch : Foot :: Ounce : ?",
+      "question_image": null,
+      "options": {
+        "A": "Kilogram",
+        "B": "Pound",
+        "C": "Gram",
+        "D": "Ton"
+      },
+      "correct_answer": "B",
+      "solution": "An inch is a smaller unit of length within a foot, and an ounce is a smaller unit of weight within a pound. Therefore, Ounce corresponds to Pound.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 20602,
+      "question": "Seed : Plant :: Egg : ?",
+      "question_image": null,
+      "options": {
+        "A": "Bird",
+        "B": "Nest",
+        "C": "Feather",
+        "D": "Wing"
+      },
+      "correct_answer": "A",
+      "solution": "A seed can develop into a plant, just as an egg can develop into a bird. The relationship is between the starting stage and the organism that develops from it.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 20601,
+      "question": "Mercury : Planet :: Nile : ?",
+      "question_image": null,
+      "options": {
+        "A": "Ocean",
+        "B": "Lake",
+        "C": "River",
+        "D": "Waterfall"
+      },
+      "correct_answer": "C",
+      "solution": "Mercury is a planet, while the Nile is a river. The relationship is between a specific example and the category to which it belongs.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 15096,
+      "question": "BC : FG :: ? : ST",
+      "question_image": null,
+      "options": {
+        "A": "PQ : ST",
+        "B": "HI : LM",
+        "C": "A.D. : PQ",
+        "D": "JK : LM"
+      },
+      "correct_answer": "B",
+      "solution": "In the analogy BC : FG, we see that each letter is shifted forward in the alphabet. B (2) to F (6) is +4, and C (3) to G (7) is +4. Applying the same logic to ? : ST, we find that the first letter should be H (8) which is +4 from D (4), and the second letter should be I (9) which is +4 from E (5). Thus, the answer is HI : LM, which is option B.",
+      "difficulty": 2
+    },
+    {
+      "number": 42,
+      "id": 15095,
+      "question": "AOE : ? :: GMA : NKM",
+      "question_image": null,
+      "options": {
+        "A": "KLM",
+        "B": "KMN",
+        "C": "KLF",
+        "D": "KLO"
+      },
+      "correct_answer": "B",
+      "solution": "In the analogy AOE : ? :: GMA : NKM, we observe that each letter is shifted in a specific pattern. A (1) to G (7) is +6, O (15) to M (13) is -2, and E (5) to A (1) is -4. Applying the same shifts to GMA, we find G (7) to K (11) is +4, M (13) to N (14) is +1, and A (1) to K (11) is +10. Thus, the resulting letters are K (11), M (13), and N (14), leading us to KMN. Therefore, the answer is KLM, which is option B.",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 15094,
+      "question": "<p>BPM : GNJ :: ? : AKD</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>FPO</p>",
+        "B": "<p>FPM</p>",
+        "C": "<p>HPB</p>",
+        "D": "<p>LPH</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>To solve the analogy, we need to find a relationship similar to that between BPM and GNJ. The correct answer is FPO, as it maintains the same pattern of transformation.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 44,
+      "id": 15093,
+      "question": "<p>AKJO : IOHN :: ? : CLBK</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>LDME</p>",
+        "B": "<p>EMGH</p>",
+        "C": "<p>GNFM</p>",
+        "D": "<p>EMDL</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In the analogy, the letters are rearranged. The correct answer is EMDL, which follows the same pattern as the first pair.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 15092,
+      "question": "<p>AFHO : GBDM :: CHFM : ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>GBLD</p>",
+        "B": "<p>GBJO</p>",
+        "C": "<p>GPLD</p>",
+        "D": "<p>GBDM</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The analogy shows a pattern in the letter sequences. The correct answer is GBJO.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 15105,
+      "question": "ABCD : EFGH :: OQPR : ?",
+      "question_image": null,
+      "options": {
+        "A": "STUV",
+        "B": "RSTV",
+        "C": "UVWX",
+        "D": "QRST"
+      },
+      "correct_answer": "A",
+      "solution": "In the analogy ABCD : EFGH, each letter is shifted forward by 4 positions. Applying the same logic to OQPR results in STUV, confirming that the answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 15106,
+      "question": "COUNSEL : BITIRAK :: GUIDANCE : ?",
+      "question_image": null,
+      "options": {
+        "A": "EOHYZKBB",
+        "B": "FOHYZJBB",
+        "C": "FPHZZKAB",
+        "D": "HOHYBJBA"
+      },
+      "correct_answer": "B",
+      "solution": "The transformation from COUNSEL to BITIRAK involves a specific letter substitution pattern. Each letter in COUNSEL is replaced based on a consistent rule, leading to the transformation GUIDANCE to FOHYZJBB. Thus, the answer is B.",
+      "difficulty": 3
+    },
+    {
+      "number": 48,
+      "id": 15119,
+      "question": "Demand : Supply",
+      "question_image": null,
+      "options": {
+        "A": "Accept : reject",
+        "B": "Give : take",
+        "C": "Require : offer",
+        "D": "Labour : capital"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because 'demand' corresponds to 'supply' in economic terms, just as 'require' corresponds to 'offer'. Both pairs illustrate a relationship of need and provision.",
+      "difficulty": 2
+    },
+    {
+      "number": 49,
+      "id": 15118,
+      "question": "Miner : Quarry",
+      "question_image": null,
+      "options": {
+        "A": "Sculptor : Atelier",
+        "B": "Poet : sonnet",
+        "C": "Painter : Brush",
+        "D": "Carpenter : saw"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because a 'miner' works in a 'quarry', similar to how a 'sculptor' works in an 'atelier' (studio). Both pairs represent a professional relationship with their respective work environments.",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 15117,
+      "question": "Symphony : Music",
+      "question_image": null,
+      "options": {
+        "A": "mural : painting",
+        "B": "ode : prose",
+        "C": "preface : book",
+        "D": "editorial : journal"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because a 'symphony' is a form of 'music', just as a 'mural' is a form of 'painting'. Both pairs demonstrate a specific type within a broader artistic category.",
+      "difficulty": 2
+    },
+    {
+      "number": 51,
+      "id": 15116,
+      "question": "Canvas : Painter",
+      "question_image": null,
+      "options": {
+        "A": "Leather : shoe",
+        "B": "Chisel : wood",
+        "C": "Marble : sculptor",
+        "D": "Hammer : carpenter"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because 'canvas' is the material used by a 'painter' to create art, similar to how 'marble' is the material used by a 'sculptor' for their work. Both pairs represent a tool and its user.",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 15115,
+      "question": "<p>Fish : Shoal</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Shark : School</p>",
+        "B": "<p>Whale : Herd</p>",
+        "C": "<p>Elephant : Flock</p>",
+        "D": "<p>Audience : Theatre</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because a group of fish is called a 'shoal', just as a group of sharks is also referred to as a 'school'. This reflects a similar relationship in terms of collective nouns.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 15114,
+      "question": "Liquor : Drink",
+      "question_image": null,
+      "options": {
+        "A": "Bread : Butter",
+        "B": "Tea : Beverage",
+        "C": "Snuff : Inhale",
+        "D": "Water : sip"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because 'liquor' is a type of 'drink', just as 'tea' is a type of 'beverage'. Both pairs represent a specific category within a broader category.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 15110,
+      "question": "<p>AKJ : GNH :: EMD : ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>CLB</p>",
+        "B": "<p>CLD</p>",
+        "C": "<p>AKB</p>",
+        "D": "<p>EMF</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The analogy follows a pattern where the letters are rearranged. The answer is found by applying the same pattern to EMD, resulting in AKB.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 15109,
+      "question": "<p>GHF : CDB :: EFD : ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>ABJ</p>",
+        "B": "<p>CBD</p>",
+        "C": "<p>IJH</p>",
+        "D": "<p>AJB</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The analogy shows a pattern where the first set of letters is transformed into the second set. Here, 'GHF' transforms to 'CDB', and similarly, 'EFD' transforms to 'ABJ'. Therefore, the answer is 'ABJ'.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 15108,
+      "question": "Optimistic : Pessimistic",
+      "question_image": null,
+      "options": {
+        "A": "Difficult : Impossible",
+        "B": "Study : Play",
+        "C": "Tolerating : Disgusting",
+        "D": "Export : Import"
+      },
+      "correct_answer": "D",
+      "solution": "Optimistic and Pessimistic are antonyms, representing opposing concepts. Similarly, Export and Import are also antonyms, making the answer D.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 15107,
+      "question": "Factory: Siren",
+      "question_image": null,
+      "options": {
+        "A": "Library : Siren",
+        "B": "House : Room",
+        "C": "Motorcar : Engine",
+        "D": "Clock : Alarm"
+      },
+      "correct_answer": "D",
+      "solution": "The relationship between Factory and Siren indicates that a factory produces alarms, just like a clock produces alarms. Therefore, the answer is D.",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 15097,
+      "question": "OT : PS :: ? : SW",
+      "question_image": null,
+      "options": {
+        "A": "TV : SW",
+        "B": "IL : HK",
+        "C": "PN : PM",
+        "D": "None of these"
+      },
+      "correct_answer": "D",
+      "solution": "In the analogy OT : PS, we can see that each letter is shifted backward in the alphabet. O (15) to P (16) is +1, and T (20) to S (19) is -1. Analyzing the options, we find that none of the given pairs match this pattern consistently. Therefore, the answer is D: None of these.",
+      "difficulty": 2
+    },
+    {
+      "number": 59,
+      "id": 15101,
+      "question": "MN : OP \nWhich of the following pairs is the same as AZ, EV, GT and DW?",
+      "question_image": null,
+      "options": {
+        "A": "A.D. : GH",
+        "B": "AB : PQ",
+        "C": "QR : ST",
+        "D": "RS : TV"
+      },
+      "correct_answer": "C",
+      "solution": "The pairs AZ, EV, GT, and DW represent a pattern where each letter in the first part of the pair is followed by the letter that is four positions ahead in the alphabet. For example, A (1) to Z (26) is a backward leap of 25, E (5) to V (22) is a forward leap of 17, and so on. Applying this to QR gives us ST, confirming that the answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 20600,
+      "question": "Eye : See :: Ear : ?",
+      "question_image": null,
+      "options": {
+        "A": "Speak",
+        "B": "Hear",
+        "C": "Touch",
+        "D": "Smell"
+      },
+      "correct_answer": "B",
+      "solution": "The eye is the organ responsible for seeing, while the ear is the organ responsible for hearing. Thus, the relationship is between a sense organ and its function.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 20599,
+      "question": "Clock : Time :: Thermometer : ?",
+      "question_image": null,
+      "options": {
+        "A": "Heat",
+        "B": "Temperature",
+        "C": "Weather",
+        "D": "Pressure"
+      },
+      "correct_answer": "B",
+      "solution": "A clock is an instrument used to measure or indicate time, while a thermometer is an instrument used to measure temperature. Therefore, Thermometer is related to Temperature.",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 20598,
+      "question": "27 : 3 :: 125 : ?",
+      "question_image": null,
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "7"
+      },
+      "correct_answer": "B",
+      "solution": "The cube root of 27 is 3. Applying the same relationship, the cube root of 125 is 5 because 5³ = 125.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 20597,
+      "question": "8 : 64 :: 12 : ?",
+      "question_image": null,
+      "options": {
+        "A": "124",
+        "B": "132",
+        "C": "144",
+        "D": "156"
+      },
+      "correct_answer": "C",
+      "solution": "8 is multiplied by itself to give 64, that is, 8² = 64. Applying the same relationship to 12 gives 12² = 144.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 20596,
+      "question": "Pen : Write :: Knife : ?",
+      "question_image": null,
+      "options": {
+        "A": "Cut",
+        "B": "Sharp",
+        "C": "Steel",
+        "D": "Handle"
+      },
+      "correct_answer": "A",
+      "solution": "A pen is used for writing, while a knife is used for cutting. The relationship is between an object and its primary function.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 20595,
+      "question": "Paw : Cat :: Hoof : ?",
+      "question_image": null,
+      "options": {
+        "A": "Dog",
+        "B": "Horse",
+        "C": "Rabbit",
+        "D": "Monkey"
+      },
+      "correct_answer": "B",
+      "solution": "A paw is the foot of a cat, while a hoof is the foot of a horse. Therefore, Hoof is related to Horse.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 20594,
+      "question": "Book : Reading :: Food : ?",
+      "question_image": null,
+      "options": {
+        "A": "Cooking",
+        "B": "Eating",
+        "C": "Buying",
+        "D": "Serving"
+      },
+      "correct_answer": "B",
+      "solution": "A book is used for reading, while food is used for eating. The relationship is based on the primary purpose or use of the object.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 20593,
+      "question": "Bird : Nest :: Lion : ?",
+      "question_image": null,
+      "options": {
+        "A": "Cage",
+        "B": "Den",
+        "C": "Forest",
+        "D": "Grass"
+      },
+      "correct_answer": "B",
+      "solution": "A nest is the natural shelter or home of a bird, while a den is the shelter or resting place of a lion. Therefore, Lion is related to Den in the same way as Bird is related to Nest.",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 20592,
+      "question": "Doctor : Hospital :: Teacher : ?",
+      "question_image": null,
+      "options": {
+        "A": "School",
+        "B": "Book",
+        "C": "Student",
+        "D": "Class"
+      },
+      "correct_answer": "A",
+      "solution": "A doctor generally works in a hospital, and similarly, a teacher generally works in a school. The relationship is based on the usual workplace of the profession.",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 17115,
+      "question": "Kidneys : Nephron :: Central Nervous System : ?",
+      "question_image": null,
+      "options": {
+        "A": "Neurons",
+        "B": "Cerebrum",
+        "C": "Spinal Cord",
+        "D": "Brain"
+      },
+      "correct_answer": "A",
+      "solution": "Nephron is the basic structural and functional unit of the kidney. Similarly, neurons are the basic functional unit of the central nervous system.",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 17114,
+      "question": "Insect : Entomology :: Snakes : ?",
+      "question_image": null,
+      "options": {
+        "A": "Ophiology",
+        "B": "Cetology",
+        "C": "Mycology",
+        "D": "Agrology"
+      },
+      "correct_answer": "A",
+      "solution": "The study of insects is called entomology. Similarly, the study of snakes is called ophiology.",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 17113,
+      "question": "Haematology : Blood :: Phycology : ?",
+      "question_image": null,
+      "options": {
+        "A": "Fishes",
+        "B": "Algae",
+        "C": "Diseases",
+        "D": "Fungi"
+      },
+      "correct_answer": "B",
+      "solution": "Haematology is the study of blood. Similarly, phycology is the study of algae.",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 17112,
+      "question": "Pride of Lions :: ? of cats",
+      "question_image": null,
+      "options": {
+        "A": "Herd",
+        "B": "School",
+        "C": "Bunch",
+        "D": "Clowder"
+      },
+      "correct_answer": "D",
+      "solution": "A group of lions is called a pride. Similarly, a group of cats is called a clowder.",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 15120,
+      "question": "Rectangle : Cylinder",
+      "question_image": null,
+      "options": {
+        "A": "Square : sphere",
+        "B": "circle : disc",
+        "C": "Triangle : cone",
+        "D": "wall : room"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a 'rectangle' is a two-dimensional shape, while a 'cylinder' is a three-dimensional shape. Similarly, a 'triangle' is a two-dimensional shape, and a 'cone' is its three-dimensional counterpart.",
+      "difficulty": 2
+    },
+    {
+      "number": 74,
+      "id": 15104,
+      "question": "<p>BCDA : STUR :: KLMJ : ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>VWXU</p>",
+        "B": "<p>EFHG</p>",
+        "C": "<p>SRTV</p>",
+        "D": "<p>QSRP</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>To solve the analogy, we observe the pattern in the first pair. The letters in 'BCDA' are rearranged to form 'STUR'. Following the same pattern, 'KLMJ' rearranges to 'VWXU'. Therefore, the answer is 'VWXU'.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 15103,
+      "question": "TSR : FED :: WVU : ?",
+      "question_image": null,
+      "options": {
+        "A": "CAB",
+        "B": "MLK",
+        "C": "PQS",
+        "D": "GFH"
+      },
+      "correct_answer": "B",
+      "solution": "The relationship TSR : FED shows a reverse alphabetical order. Each letter in TSR is shifted back by 18 positions to get FED. Applying the same logic to WVU gives us MLK, confirming that the answer is B.",
+      "difficulty": 2
+    },
+    {
+      "number": 76,
+      "id": 15102,
+      "question": "A : X :: B : ?",
+      "question_image": null,
+      "options": {
+        "A": "W",
+        "B": "V",
+        "C": "Y",
+        "D": "Z"
+      },
+      "correct_answer": "A",
+      "solution": "The relationship A : X indicates a backward leap of 23 letters in the alphabet. Following the same pattern, B (2) would leap back 23 letters to reach W (23). Therefore, the answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 15091,
+      "question": "<p>HNP : PDA :: DLP : ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>PJG</p>",
+        "B": "<p>CDP</p>",
+        "C": "<p>PHE</p>",
+        "D": "<p>PME</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In the analogy HNP : PDA, we observe that each letter is shifted backward in the alphabet. H (8) to P (16) is a shift of +8, N (14) to D (4) is -10, and P (16) to A (1) is -15. Applying the same shifts to DLP, we find D (4) to P (16) is +12, L (12) to J (10) is -2, and P (16) to G (7) is -9. Thus, the resulting letters are P (16), J (10), and G (7), leading us to PJG. Therefore, the answer is A.</p>",
+      "difficulty": 2
+    }
+  ]
+}

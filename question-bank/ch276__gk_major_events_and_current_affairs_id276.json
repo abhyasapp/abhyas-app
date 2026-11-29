@@ -1,0 +1,1778 @@
+{
+  "subject": "GK",
+  "chapter": "Major events and Current Affairs",
+  "chapter_id": 276,
+  "count": 118,
+  "questions": [
+    {
+      "number": 1,
+      "id": 28117,
+      "question": "In the 20th Asian Games 2026, Nepal defeated which team 46–43 in the opening match of women’s kabaddi?",
+      "question_image": null,
+      "options": {
+        "A": "Sri Lanka",
+        "B": "Chinese Taipei",
+        "C": "Thailand",
+        "D": "Japan"
+      },
+      "correct_answer": "C",
+      "solution": "Nepal began its women’s kabaddi campaign with a 46–43 victory over Thailand.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 28133,
+      "question": "Nepal's public debt had reached approximately what amount by the end of Bhadra 2083?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 2.173 trillion",
+        "B": "Rs. 2.573 trillion",
+        "C": "Rs. 2.973 trillion",
+        "D": "Rs. 3.973 trillion"
+      },
+      "correct_answer": "C",
+      "solution": "Nepal's public debt was reported at approximately Rs. 2.973 trillion by the end of Bhadra, the second month of fiscal year 2083/84.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 28134,
+      "question": "The World Athletics Ultimate Championship 2026 was held in:",
+      "question_image": null,
+      "options": {
+        "A": "Budapest",
+        "B": "London",
+        "C": "Paris",
+        "D": "Berlin"
+      },
+      "correct_answer": "A",
+      "solution": "The inaugural World Athletics Ultimate Championship was held in Budapest from September 11 to 13, 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 28135,
+      "question": "Who won the men's 400 m hurdles at the inaugural World Athletics Ultimate Championship 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Rai Benjamin",
+        "B": "Karsten Warholm",
+        "C": "Alison dos Santos",
+        "D": "Josh Kerr"
+      },
+      "correct_answer": "C",
+      "solution": "Brazil's Alison dos Santos won the men's 400 m hurdles at the inaugural World Athletics Ultimate Championship in Budapest with a time of 45.98 seconds.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 28156,
+      "question": "When was the House of Representatives Election 2082 held in Nepal?",
+      "question_image": null,
+      "options": {
+        "A": "2082 Magh 21",
+        "B": "2082 Falgun 21",
+        "C": "2082 Chaitra 21",
+        "D": "2083 Baisakh 21"
+      },
+      "correct_answer": "B",
+      "solution": "The House of Representatives Election 2082 was held on 2082 Falgun 21, corresponding to March 5, 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 28157,
+      "question": "How many total members are there in the House of Representatives of Nepal?",
+      "question_image": null,
+      "options": {
+        "A": "245",
+        "B": "265",
+        "C": "275",
+        "D": "285"
+      },
+      "correct_answer": "C",
+      "solution": "The House of Representatives consists of 275 members.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 28158,
+      "question": "How many members of the House of Representatives are elected through the First-Past-the-Post system?",
+      "question_image": null,
+      "options": {
+        "A": "110",
+        "B": "125",
+        "C": "165",
+        "D": "175"
+      },
+      "correct_answer": "C",
+      "solution": "Under the First-Past-the-Post system, 165 members are elected from individual constituencies.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 28159,
+      "question": "How many members of the House of Representatives are elected through the proportional representation system?",
+      "question_image": null,
+      "options": {
+        "A": "100",
+        "B": "110",
+        "C": "120",
+        "D": "125"
+      },
+      "correct_answer": "B",
+      "solution": "The proportional representation system provides 110 seats in the 275-member House of Representatives.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 28160,
+      "question": "How many political parties participated in the House of Representatives Election 2082?",
+      "question_image": null,
+      "options": {
+        "A": "57",
+        "B": "67",
+        "C": "77",
+        "D": "87"
+      },
+      "correct_answer": "B",
+      "solution": "A total of 67 political parties participated in the House of Representatives Election 2082.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 28161,
+      "question": "How many candidates participated in the House of Representatives Election 2082?",
+      "question_image": null,
+      "options": {
+        "A": "2,406",
+        "B": "3,006",
+        "C": "3,406",
+        "D": "3,806"
+      },
+      "correct_answer": "C",
+      "solution": "The election had a total of 3,406 candidates.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 28162,
+      "question": "How many voters were registered for the House of Representatives Election 2082?",
+      "question_image": null,
+      "options": {
+        "A": "17,903,689",
+        "B": "18,903,689",
+        "C": "19,903,689",
+        "D": "20,903,689"
+      },
+      "correct_answer": "B",
+      "solution": "The total number of registered voters was 18,903,689.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 28163,
+      "question": "What was the voter turnout percentage under the First-Past-the-Post system in the House of Representatives Election 2082?",
+      "question_image": null,
+      "options": {
+        "A": "49.08%",
+        "B": "54.08%",
+        "C": "59.08%",
+        "D": "64.08%"
+      },
+      "correct_answer": "C",
+      "solution": "The voter turnout under the First-Past-the-Post system was 59.08%.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 28164,
+      "question": "What was the voter turnout percentage under the proportional representation system in the House of Representatives Election 2082?",
+      "question_image": null,
+      "options": {
+        "A": "57.67%",
+        "B": "58.67%",
+        "C": "59.67%",
+        "D": "60.67%"
+      },
+      "correct_answer": "C",
+      "solution": "The voter turnout recorded under the proportional representation system was 59.67%.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 28132,
+      "question": "Nepal Rastra Bank announced a one-month deposit collection auction of what amount on September 24, 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 10 billion",
+        "B": "Rs. 15 billion",
+        "C": "Rs. 20 billion",
+        "D": "Rs. 25 billion"
+      },
+      "correct_answer": "C",
+      "solution": "Nepal Rastra Bank announced a one-month deposit collection auction of Rs. 20 billion on September 24, 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 28131,
+      "question": "A specialized medical team was recently dispatched to which district to investigate a dengue outbreak?",
+      "question_image": null,
+      "options": {
+        "A": "Baglung",
+        "B": "Kaski",
+        "C": "Chitwan",
+        "D": "Jhapa"
+      },
+      "correct_answer": "A",
+      "solution": "A specialized team from the Epidemiology and Disease Control Division and the Regional Disease Control Division was dispatched to Baglung to investigate the dengue outbreak.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 28130,
+      "question": "The chemical-free water treatment plant handed over to Dhulikhel Municipality has a treatment capacity of:",
+      "question_image": null,
+      "options": {
+        "A": "50,000 litres per day",
+        "B": "100,000 litres per day",
+        "C": "150,000 litres per day",
+        "D": "250,000 litres per day"
+      },
+      "correct_answer": "C",
+      "solution": "The plant installed at the Thadokhola water source can treat up to 150,000 litres of water per day.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 28118,
+      "question": "In the 20th Asian Games 2026, Nepal lost its second women’s kabaddi match to Chinese Taipei by:",
+      "question_image": null,
+      "options": {
+        "A": "37–18",
+        "B": "34–25",
+        "C": "43–37",
+        "D": "32–20"
+      },
+      "correct_answer": "A",
+      "solution": "Chinese Taipei defeated Nepal 37–18 in their second group-stage match.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 28119,
+      "question": "How many athletes is Nepal participating with in the 20th Asian Games 2026?",
+      "question_image": null,
+      "options": {
+        "A": "105 athletes",
+        "B": "125 athletes",
+        "C": "135 athletes",
+        "D": "145 athletes"
+      },
+      "correct_answer": "C",
+      "solution": "Nepal is participating in the 20th Asian Games with 135 athletes competing across 21 sports.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 28120,
+      "question": "The 20th Asian Games Aichi–Nagoya 2026 officially began on:",
+      "question_image": null,
+      "options": {
+        "A": "September 17, 2026",
+        "B": "September 19, 2026",
+        "C": "September 21, 2026",
+        "D": "September 23, 2026"
+      },
+      "correct_answer": "B",
+      "solution": "The opening ceremony of the 20th Asian Games was held on September 19, 2026, at Nagoya City Mizuho Park Athletic Stadium.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 28121,
+      "question": "The 20th Asian Games Aichi–Nagoya 2026 are being hosted by:",
+      "question_image": null,
+      "options": {
+        "A": "China",
+        "B": "South Korea",
+        "C": "Japan",
+        "D": "Thailand"
+      },
+      "correct_answer": "C",
+      "solution": "The 20th Asian Games are being held in Japan, with Aichi and Nagoya serving as the host region and principal host city.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 28122,
+      "question": "How many countries and regions are participating in the 20th Asian Games Aichi–Nagoya 2026?",
+      "question_image": null,
+      "options": {
+        "A": "40",
+        "B": "43",
+        "C": "45",
+        "D": "48"
+      },
+      "correct_answer": "C",
+      "solution": "The official event information states that athletes from 45 countries and regions across Asia are participating.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 28123,
+      "question": "The 5th UN Police Chiefs Summit 2026 was held in:",
+      "question_image": null,
+      "options": {
+        "A": "Geneva",
+        "B": "New York",
+        "C": "Vienna",
+        "D": "Paris"
+      },
+      "correct_answer": "B",
+      "solution": "The 5th UN Police Chiefs Summit was held in New York on July 7–8, 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 28124,
+      "question": "The 81st session of the United Nations General Assembly opened on:",
+      "question_image": null,
+      "options": {
+        "A": "September 1, 2026",
+        "B": "September 5, 2026",
+        "C": "September 8, 2026",
+        "D": "September 10, 2026"
+      },
+      "correct_answer": "C",
+      "solution": "The 81st session of the UN General Assembly opened on September 8, 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 28125,
+      "question": "Who is the President of the 81st session of the United Nations General Assembly?",
+      "question_image": null,
+      "options": {
+        "A": "António Guterres",
+        "B": "Khalilur Rahman",
+        "C": "Doreen Bogdan-Martin",
+        "D": "Claver Gatete"
+      },
+      "correct_answer": "B",
+      "solution": "Dr. Khalilur Rahman of Bangladesh is the President of the 81st session of the UN General Assembly.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 28126,
+      "question": "The UN high-level meeting on pandemic prevention, preparedness and response in 2026 is being held on:",
+      "question_image": null,
+      "options": {
+        "A": "September 23",
+        "B": "September 24",
+        "C": "September 25",
+        "D": "September 28"
+      },
+      "correct_answer": "C",
+      "solution": "The UN General Assembly's high-level meeting on pandemic prevention, preparedness and response is scheduled for September 25, 2026, at UN Headquarters in New York.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 28127,
+      "question": "The UN high-level meeting held on September 24, 2026 focused on:",
+      "question_image": null,
+      "options": {
+        "A": "Nuclear disarmament",
+        "B": "Sea-level rise",
+        "C": "Global trade",
+        "D": "Food security"
+      },
+      "correct_answer": "B",
+      "solution": "The September 24 high-level plenary meeting of the UN General Assembly addressed the existential threats posed by sea-level rise.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 28128,
+      "question": "In September 2026, the UN General Assembly commemorated the 40th anniversary of the:",
+      "question_image": null,
+      "options": {
+        "A": "Universal Declaration of Human Rights",
+        "B": "Declaration on the Right to Development",
+        "C": "Paris Agreement",
+        "D": "Kyoto Protocol"
+      },
+      "correct_answer": "B",
+      "solution": "A high-level meeting on September 23, 2026 commemorated the 40th anniversary of the Declaration on the Right to Development, adopted by the UN General Assembly in 1986.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 28129,
+      "question": "The first-ever chemical-free water treatment plant in Nepal was recently handed over to:",
+      "question_image": null,
+      "options": {
+        "A": "Dhulikhel Municipality",
+        "B": "Banepa Municipality",
+        "C": "Panauti Municipality",
+        "D": "Kathmandu Metropolitan City"
+      },
+      "correct_answer": "A",
+      "solution": "The first-ever chemical-free water treatment plant was handed over to Dhulikhel Municipality in September 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 28165,
+      "question": "How many seats did the National Independent Party (RSP) win under the First-Past-the-Post system?",
+      "question_image": null,
+      "options": {
+        "A": "115",
+        "B": "120",
+        "C": "125",
+        "D": "130"
+      },
+      "correct_answer": "C",
+      "solution": "The National Independent Party won 125 seats under the First-Past-the-Post system.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 28166,
+      "question": "How many seats did the Nepali Congress win under the First-Past-the-Post system?",
+      "question_image": null,
+      "options": {
+        "A": "18",
+        "B": "20",
+        "C": "22",
+        "D": "25"
+      },
+      "correct_answer": "A",
+      "solution": "The Nepali Congress won 18 seats under the First-Past-the-Post system.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 28167,
+      "question": "How many seats did CPN (UML) win under the First-Past-the-Post system?",
+      "question_image": null,
+      "options": {
+        "A": "7",
+        "B": "9",
+        "C": "11",
+        "D": "13"
+      },
+      "correct_answer": "B",
+      "solution": "CPN (UML) won 9 seats under the First-Past-the-Post system.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 28183,
+      "question": "Who won the Best Actress award at the 98th Academy Awards in 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Amy Madigan",
+        "B": "Jessie Buckley",
+        "C": "Beyoncé",
+        "D": "Chappell Roan"
+      },
+      "correct_answer": "B",
+      "solution": "Jessie Buckley won the Best Actress award at the 98th Academy Awards for her performance in 'Hamnet'.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 28184,
+      "question": "Who won the Best Supporting Actor award at the 98th Academy Awards in 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Sean Penn",
+        "B": "Michael B. Jordan",
+        "C": "Paul Thomas Anderson",
+        "D": "Kendrick Lamar"
+      },
+      "correct_answer": "A",
+      "solution": "Sean Penn received the Best Supporting Actor award at the 98th Academy Awards.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 28185,
+      "question": "Who won the Best Supporting Actress award at the 98th Academy Awards in 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Jessie Buckley",
+        "B": "Amy Madigan",
+        "C": "Beyoncé",
+        "D": "Chappell Roan"
+      },
+      "correct_answer": "B",
+      "solution": "Amy Madigan won the Best Supporting Actress award at the 98th Academy Awards.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 28186,
+      "question": "Which film won the Best Animated Feature award at the 98th Academy Awards in 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Hamnet",
+        "B": "Sinners",
+        "C": "KPop Demon Hunters",
+        "D": "One Battle After Another"
+      },
+      "correct_answer": "C",
+      "solution": "'KPop Demon Hunters' won the Best Animated Feature award at the 98th Academy Awards.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 28187,
+      "question": "Who were among the recipients of the Fields Medal 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Hong Wang, Yu Deng, John Pardon and Jacob Tsimerman",
+        "B": "Joel Mokyr, Philippe Aghion and Peter Howitt",
+        "C": "John Clarke, Michel H. Devoret and John M. Martinis",
+        "D": "Susumu Kitagawa, Richard Robson and Omar M. Yaghi"
+      },
+      "correct_answer": "A",
+      "solution": "The Fields Medal 2026 was awarded to Hong Wang, Yu Deng, John Pardon and Jacob Tsimerman.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 28188,
+      "question": "Who was one of the 2026 Fields Medal recipients along with Hong Wang, Yu Deng and John Pardon?",
+      "question_image": null,
+      "options": {
+        "A": "Jacob Tsimerman",
+        "B": "Joel Mokyr",
+        "C": "John M. Martinis",
+        "D": "Omar M. Yaghi"
+      },
+      "correct_answer": "A",
+      "solution": "Jacob Tsimerman was one of the four recipients of the Fields Medal 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 28189,
+      "question": "On what date was the Booker Prize 2026 longlist announced?",
+      "question_image": null,
+      "options": {
+        "A": "28 June 2026",
+        "B": "28 July 2026",
+        "C": "28 August 2026",
+        "D": "28 September 2026"
+      },
+      "correct_answer": "B",
+      "solution": "The Booker Prize 2026 longlist was announced on 28 July 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 28190,
+      "question": "Which country received the first FIFA Peace Prize in 2025?",
+      "question_image": null,
+      "options": {
+        "A": "United States",
+        "B": "Brazil",
+        "C": "The award was given to an individual rather than a country",
+        "D": "Spain"
+      },
+      "correct_answer": "C",
+      "solution": "The inaugural FIFA Peace Prize was presented to an individual, Donald Trump, under the title 'Peace Prize – Football Unites the World'.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 28191,
+      "question": "What was the official title of the inaugural FIFA Peace Prize?",
+      "question_image": null,
+      "options": {
+        "A": "Football for Global Peace",
+        "B": "Peace Prize – Football Unites the World",
+        "C": "FIFA International Peace Award",
+        "D": "Football and Humanity Award"
+      },
+      "correct_answer": "B",
+      "solution": "The inaugural award was officially presented as 'Peace Prize – Football Unites the World'.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 28192,
+      "question": "Who received the Pulitzer Prize for Drama in 2025?",
+      "question_image": null,
+      "options": {
+        "A": "Percival Everett",
+        "B": "Branden Jacobs-Jenkins",
+        "C": "László Krasznahorkai",
+        "D": "Paul Thomas Anderson"
+      },
+      "correct_answer": "B",
+      "solution": "Branden Jacobs-Jenkins received the Pulitzer Prize for Drama in 2025 for 'Purpose'.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 28193,
+      "question": "Which work earned Percival Everett the Pulitzer Prize for Fiction in 2025?",
+      "question_image": null,
+      "options": {
+        "A": "Flashlight",
+        "B": "James",
+        "C": "Purpose",
+        "D": "Hamnet"
+      },
+      "correct_answer": "B",
+      "solution": "Percival Everett won the Pulitzer Prize for Fiction in 2025 for his novel 'James'.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 28194,
+      "question": "Which film won the Best Picture award at the 98th Academy Awards in 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Sinners",
+        "B": "Hamnet",
+        "C": "One Battle After Another",
+        "D": "KPop Demon Hunters"
+      },
+      "correct_answer": "C",
+      "solution": "'One Battle After Another' won the Best Picture award at the 98th Academy Awards in 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 28182,
+      "question": "Who won the Best Actor award at the 98th Academy Awards in 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Michael B. Jordan",
+        "B": "Paul Thomas Anderson",
+        "C": "Sean Penn",
+        "D": "Percival Everett"
+      },
+      "correct_answer": "A",
+      "solution": "Michael B. Jordan won the Best Actor award at the 98th Academy Awards for his performance in 'Sinners'.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 28181,
+      "question": "Who won the Best Director award at the 98th Academy Awards in 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Michael B. Jordan",
+        "B": "Paul Thomas Anderson",
+        "C": "Sean Penn",
+        "D": "Branden Jacobs-Jenkins"
+      },
+      "correct_answer": "B",
+      "solution": "Paul Thomas Anderson won the Best Director award at the 98th Academy Awards for the film 'One Battle After Another'.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 28180,
+      "question": "Who received the Nobel Prize in Economic Sciences in 2025?",
+      "question_image": null,
+      "options": {
+        "A": "Joel Mokyr, Philippe Aghion and Peter Howitt",
+        "B": "Susumu Kitagawa, Richard Robson and Omar M. Yaghi",
+        "C": "John Clarke, Michel H. Devoret and John M. Martinis",
+        "D": "Mary E. Brunkow, Fred Ramsdell and Shimon Sakaguchi"
+      },
+      "correct_answer": "A",
+      "solution": "Joel Mokyr, Philippe Aghion and Peter Howitt received the Nobel Prize in Economic Sciences in 2025.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 28168,
+      "question": "How many seats did the National Independent Party (RSP) secure through proportional representation?",
+      "question_image": null,
+      "options": {
+        "A": "47",
+        "B": "52",
+        "C": "57",
+        "D": "62"
+      },
+      "correct_answer": "C",
+      "solution": "The National Independent Party secured 57 seats through proportional representation.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 28169,
+      "question": "How many seats did the Nepali Congress secure through proportional representation?",
+      "question_image": null,
+      "options": {
+        "A": "16",
+        "B": "18",
+        "C": "20",
+        "D": "22"
+      },
+      "correct_answer": "C",
+      "solution": "The Nepali Congress secured 20 proportional representation seats.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 28170,
+      "question": "How many seats did CPN (UML) secure through proportional representation?",
+      "question_image": null,
+      "options": {
+        "A": "14",
+        "B": "16",
+        "C": "18",
+        "D": "20"
+      },
+      "correct_answer": "B",
+      "solution": "CPN (UML) secured 16 seats through proportional representation.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 28171,
+      "question": "Who was elected from Lalitpur-3 in the House of Representatives Election 2082?",
+      "question_image": null,
+      "options": {
+        "A": "Dr. Tosima Karki",
+        "B": "Sobita Gautam",
+        "C": "Rabi Lamichhane",
+        "D": "Swarnim Wagle"
+      },
+      "correct_answer": "A",
+      "solution": "Dr. Tosima Karki was elected from Lalitpur-3 in the House of Representatives Election 2082.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 28172,
+      "question": "Who was elected from Tanahun-1 in the House of Representatives Election 2082?",
+      "question_image": null,
+      "options": {
+        "A": "Mahabir Pun",
+        "B": "Balen Shah",
+        "C": "Dr. Swarnim Wagle",
+        "D": "Rabi Lamichhane"
+      },
+      "correct_answer": "C",
+      "solution": "Dr. Swarnim Wagle was elected from Tanahun-1.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 28173,
+      "question": "Who was elected as an independent candidate from Myagdi-1?",
+      "question_image": null,
+      "options": {
+        "A": "Rajan Dhakal",
+        "B": "Mahabir Pun",
+        "C": "Balen Shah",
+        "D": "Sobita Gautam"
+      },
+      "correct_answer": "B",
+      "solution": "Mahabir Pun was elected as an independent candidate from Myagdi-1.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 28174,
+      "question": "What amount was allocated for the Social Security Programme in the budget for fiscal year 2083/84?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 100 billion",
+        "B": "Rs. 110 billion",
+        "C": "Rs. 120 billion",
+        "D": "Rs. 130 billion"
+      },
+      "correct_answer": "C",
+      "solution": "Rs. 120 billion was allocated for the Social Security Programme in the budget for fiscal year 2083/84.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 28175,
+      "question": "What is the target for electricity generation capacity in Nepal under the budget for fiscal year 2083/84?",
+      "question_image": null,
+      "options": {
+        "A": "4,535 MW",
+        "B": "5,035 MW",
+        "C": "5,535 MW",
+        "D": "6,035 MW"
+      },
+      "correct_answer": "C",
+      "solution": "The budget sets a target of increasing Nepal's electricity generation capacity to 5,535 MW.",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 28176,
+      "question": "Who won the Nobel Prize in Literature in 2025?",
+      "question_image": null,
+      "options": {
+        "A": "László Krasznahorkai",
+        "B": "Susan Choi",
+        "C": "Percival Everett",
+        "D": "Paul Thomas Anderson"
+      },
+      "correct_answer": "A",
+      "solution": "László Krasznahorkai, a Hungarian writer, received the Nobel Prize in Literature in 2025.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 28177,
+      "question": "Who were the recipients of the Nobel Prize in Physics in 2025?",
+      "question_image": null,
+      "options": {
+        "A": "John Clarke, Michel H. Devoret and John M. Martinis",
+        "B": "Joel Mokyr, Philippe Aghion and Peter Howitt",
+        "C": "Susumu Kitagawa, Richard Robson and Omar M. Yaghi",
+        "D": "Mary E. Brunkow, Fred Ramsdell and Shimon Sakaguchi"
+      },
+      "correct_answer": "A",
+      "solution": "John Clarke, Michel H. Devoret and John M. Martinis were awarded the Nobel Prize in Physics in 2025.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 28178,
+      "question": "Who received the Nobel Prize in Chemistry in 2025?",
+      "question_image": null,
+      "options": {
+        "A": "John Clarke, Michel H. Devoret and John M. Martinis",
+        "B": "Susumu Kitagawa, Richard Robson and Omar M. Yaghi",
+        "C": "Mary E. Brunkow, Fred Ramsdell and Shimon Sakaguchi",
+        "D": "Joel Mokyr, Philippe Aghion and Peter Howitt"
+      },
+      "correct_answer": "B",
+      "solution": "Susumu Kitagawa, Richard Robson and Omar M. Yaghi received the Nobel Prize in Chemistry in 2025.",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 28179,
+      "question": "Who received the Nobel Prize in Physiology or Medicine in 2025?",
+      "question_image": null,
+      "options": {
+        "A": "Mary E. Brunkow, Fred Ramsdell and Shimon Sakaguchi",
+        "B": "Susumu Kitagawa, Richard Robson and Omar M. Yaghi",
+        "C": "Joel Mokyr, Philippe Aghion and Peter Howitt",
+        "D": "John Clarke, Michel H. Devoret and John M. Martinis"
+      },
+      "correct_answer": "A",
+      "solution": "Mary E. Brunkow, Fred Ramsdell and Shimon Sakaguchi were awarded the Nobel Prize in Physiology or Medicine in 2025.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 28195,
+      "question": "Which artist won both Record of the Year and Song of the Year at the 2025 Grammy Awards?",
+      "question_image": null,
+      "options": {
+        "A": "Beyoncé",
+        "B": "Kendrick Lamar",
+        "C": "Chappell Roan",
+        "D": "Susan Choi"
+      },
+      "correct_answer": "B",
+      "solution": "Kendrick Lamar won both Record of the Year and Song of the Year at the 2025 Grammy Awards with 'Not Like Us'.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 6797,
+      "question": "<p>हालै सुरु गरिएको आर्टिफिसियल इन्टेलिजेन्स कम्पनी DeepSeek का संस्थापक को हुन्? Who is the founder of the recently launched Artificial Intelligence Company DeepSeek?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Zhang Yiming</p>",
+        "B": "<p>Liang Wenfeng</p>",
+        "C": "<p>Allen Zhang</p>",
+        "D": "<p>Jack Ma</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Liang Wenfeng is the founder of DeepSeek, an Artificial Intelligence company. His innovative approach to AI technology positions option B as the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 11816,
+      "question": "<p>२०२६ को चुनावको सुरक्षाका लागि अन्तरिम सरकारले घोषणा गरेको विशेष अभियान के हो? What is the special operation announced by the interim government for the security of the 2026 elections?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Operation Peace</p>",
+        "B": "<p>Weapons Recovery and Fugitive Rearrest</p>",
+        "C": "<p>Gen Z Security Plan</p>",
+        "D": "<p>Border Lockdown</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B: Weapons Recovery and Fugitive Rearrest. This operation is specifically aimed at enhancing security measures for the upcoming 2026 elections by addressing potential threats from illegal weapons and fugitives. The interim government has prioritized this initiative to ensure a safe electoral environment, reflecting their commitment to maintaining law and order during the electoral process.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 28015,
+      "question": "Nagdhunga–Sisnekhola Tunnel Marg was formally inaugurated on:",
+      "question_image": null,
+      "options": {
+        "A": "2083 Shrawan 4",
+        "B": "2083 Shrawan 11",
+        "C": "2083 Ashadh 18",
+        "D": "2083 Bhadra 1"
+      },
+      "correct_answer": "B",
+      "solution": "The Nagdhunga–Sisnekhola Tunnel Marg was formally inaugurated on 2083 Shrawan 11.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 28016,
+      "question": "The length of the Nagdhunga–Sisnekhola Tunnel Marg is approximately:",
+      "question_image": null,
+      "options": {
+        "A": "1.688 km",
+        "B": "2.688 km",
+        "C": "3.688 km",
+        "D": "4.688 km"
+      },
+      "correct_answer": "B",
+      "solution": "The tunnel has an approximate length of 2.688 km and connects the Nagdhunga area of Kathmandu with Sisnekhola of Dhading.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 28017,
+      "question": "Which hotel became the first Nepali hotel to be included in Robb Report's 50 Greatest Luxury Hotels on Earth 2026?",
+      "question_image": null,
+      "options": {
+        "A": "The Dwarika's Hotel",
+        "B": "Shinta Mani Mustang",
+        "C": "Hotel Yak & Yeti",
+        "D": "Hyatt Regency Kathmandu"
+      },
+      "correct_answer": "B",
+      "solution": "Shinta Mani Mustang was listed as the first Nepali hotel included in Robb Report's 50 Greatest Luxury Hotels on Earth 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 28018,
+      "question": "Which municipality of Nepal was declared the country's first 'nutrition-friendly municipality'?",
+      "question_image": null,
+      "options": {
+        "A": "Besisahar Municipality",
+        "B": "Badigad Rural Municipality",
+        "C": "Tansen Municipality",
+        "D": "Putalibazar Municipality"
+      },
+      "correct_answer": "B",
+      "solution": "Badigad Rural Municipality of Baglung was declared Nepal's first nutrition-friendly rural municipality.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 28019,
+      "question": "Which team won the Prime Minister Cup National Cricket Championship 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Sudurpashchim Province",
+        "B": "Tribhuvan Army Club",
+        "C": "Koshi Province",
+        "D": "Nepal Police Club"
+      },
+      "correct_answer": "B",
+      "solution": "Tribhuvan Army Club won the men's Prime Minister Cup National Cricket Championship 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 28020,
+      "question": "The 213th birth anniversary of Bhanubhakta Acharya was observed in:",
+      "question_image": null,
+      "options": {
+        "A": "2081 B.S.",
+        "B": "2082 B.S.",
+        "C": "2083 B.S.",
+        "D": "2084 B.S."
+      },
+      "correct_answer": "C",
+      "solution": "The 213th birth anniversary of Bhanubhakta Acharya was observed in 2083 B.S. He is widely known as Adikavi of Nepali literature.",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 28021,
+      "question": "On which date did the first Nepal–India cargo train service arrive in Biratnagar?",
+      "question_image": null,
+      "options": {
+        "A": "2083 Shrawan 1",
+        "B": "2083 Shrawan 4",
+        "C": "2083 Shrawan 11",
+        "D": "2083 Ashadh 15"
+      },
+      "correct_answer": "B",
+      "solution": "The first Nepal–India cargo train service arrived in Biratnagar on 2083 Shrawan 4, strengthening the trade and cargo connectivity between the two countries.",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 28022,
+      "question": "How much revenue did Nepal Electricity Authority earn from electricity exports in fiscal year 2082/83?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 19 billion 32 crore 47 lakh",
+        "B": "Rs. 29 billion 32 crore 47 lakh",
+        "C": "Rs. 39 billion 32 crore 47 lakh",
+        "D": "Rs. 49 billion 32 crore 47 lakh"
+      },
+      "correct_answer": "B",
+      "solution": "Nepal Electricity Authority earned Rs. 29 billion 32 crore 47 lakh from electricity exports in fiscal year 2082/83.",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 28023,
+      "question": "Nepal's first fish sanctuary has been established in which area?",
+      "question_image": null,
+      "options": {
+        "A": "Koshi River",
+        "B": "Rapti River",
+        "C": "Shaktighat area of the Karnali River",
+        "D": "Gandaki River"
+      },
+      "correct_answer": "C",
+      "solution": "The country's first fish sanctuary was established in the Shaktighat area of the Karnali River, between Bardiya and Kailali.",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 28024,
+      "question": "Which Nepali bank received three awards at the Euromoney Awards for Excellence 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Nabil Bank Limited",
+        "B": "Nepal Investment Mega Bank",
+        "C": "Global IME Bank",
+        "D": "NIC Asia Bank"
+      },
+      "correct_answer": "A",
+      "solution": "Nabil Bank Limited received three Euromoney Awards for Excellence 2026, including Nepal's Best Bank, Best Bank for ESG, and Best Bank for SME.",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 28025,
+      "question": "The crater on Mercury named after the Nepali poet Mahananda Sapkota is called:",
+      "question_image": null,
+      "options": {
+        "A": "Sapkota Crater",
+        "B": "Bhanubhakta Crater",
+        "C": "Devkota Crater",
+        "D": "Rana Crater"
+      },
+      "correct_answer": "A",
+      "solution": "A crater on Mercury was named after Mahananda Sapkota, with the name recorded as Sapkota Crater.",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 13445,
+      "question": "<p>९७औँ ओस्कार अवार्ड, २०२५ को सर्वोत्कृष्ट चलचित्र कुन हो? &nbsp;[PSC-2081]</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>द ब्रुटलिस्ट</p>",
+        "B": "<p>फ्लो</p>",
+        "C": "<p>अनोरा</p>",
+        "D": "<p>ओपेनहाइमर</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>रोमान्टिक कमेडी फिल्म '<strong>अनोरा' ९७ औं अस्कर</strong>मा सर्वोत्कृष्ट फिल्म घोषित ।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 13446,
+      "question": "<p>नेपाल प्रिमियर लिग (क्रिकेट), २०८१ को विजेता टिम कुन हो? &nbsp; &nbsp;[PSC-2081]</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सुदूरपश्चिम रोयल्स&nbsp;</p>",
+        "B": "<p>जनकपुर बोल्ट्स</p>",
+        "C": "<p>कर्णाली याक्स</p>",
+        "D": "<p>पोखरा एभेन्जर्स</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>नेपाल प्रिमियर लिग (एनपीएल) २०८१ को <strong>पहिलो संस्करणको</strong> विजेता <strong>जनकपुर बोल्ट्स</strong> हो।&nbsp;</p><p>डिसेम्बर २०२४ मा सम्पन्न भएको फाइनल खेलमा जनकपुर बोल्ट्सले सुदूरपश्चिम रोयल्सलाई पराजित गर्दै उपाधि जितेको थियो। विजेता टिमले रु १ करोड १० लाख पुरस्कार प्राप्त गरेको थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 7458,
+      "question": "<p>पाराओलम्पिक खेलकुदको इतिहासमा कांस्य पदक जित्ने पहिलो नेपाली पारा तेक्वान्दो खेलाडी को बने? Who became the first Nepali Para Taekwondo to win a bronze medal in the history of Paralympics Games?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Arika Gurung</p>",
+        "B": "<p>Manita Shrestha</p>",
+        "C": "<p>Palesha Goverdhan</p>",
+        "D": "<p>Santoshi Shrestha</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Palesha Goverdhan made history by becoming the first Nepali Para Taekwondo athlete to win a bronze medal at the Paralympics Games. This achievement highlights the growing recognition and support for para-athletes in Nepal and their ability to compete on the world stage.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 76,
+      "id": 6802,
+      "question": "<p>हमास-इजरायल युद्धविराम घोषणा कहिलेदेखि लागू भयो? From when was the Hamas-Israel ceasefire declaration implemented?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>January 19, 2025</p>",
+        "B": "<p>January 21, 2025</p>",
+        "C": "<p>January 25, 2025</p>",
+        "D": "<p>January 29, 2025</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The Hamas-Israel ceasefire declaration was implemented on January 19, 2025. This date marks a significant moment in the ongoing conflict, making option A the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 6813,
+      "question": "<p>हालै लोकप्रिय आर्टिफिसियल इन्टेलिजेन्स च्याटजीपीटी कुन कम्पनीले विकास गरेको हो? Which company developed the recently popular Artificial Intelligence ChatGPT?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Google</p>",
+        "B": "<p>Meta Platforms</p>",
+        "C": "<p>Microsoft</p>",
+        "D": "<p>OpenAI</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>OpenAI developed the popular Artificial Intelligence ChatGPT, which has gained significant attention for its conversational abilities. This innovation in AI technology makes option D the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 7030,
+      "question": "<p>नेपालमा राष्ट्रिय परिचयपत्र पाउने पहिलो व्यक्ति को हुन्? Who is the first person to get a National Identity Card in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bhagawati Devi Bhandari</p>",
+        "B": "<p>Satya Mohan Joshi</p>",
+        "C": "<p>Madan Krishna Shrestha</p>",
+        "D": "<p>Jhamak Kumari Ghimire</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>सहि उत्तर A हो किनभने भगवती देवी भण्डारी नेपालमा राष्ट्रिय परिचयपत्र प्राप्त गर्ने पहिलो व्यक्ति थिइन्, जुन राष्ट्रिय परिचयपत्र कार्यक्रमको सुरुवातको प्रतीक हो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 79,
+      "id": 7054,
+      "question": "<p>नेपालको मानार्थ नागरिकता प्राप्त गर्ने पहिलो विदेशी नागरिक को हुन्? Who is the first foreign national to receive Honorary Citizenship of Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Sir Edmund Hillary</p>",
+        "B": "<p>Toni Hagen</p>",
+        "C": "<p>Collin Smith</p>",
+        "D": "<p>John Wood</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p><br>सही उत्तर A हो किनभने सर एडमन्ड हिलारी नेपालको मानार्थ नागरिकता प्राप्त गर्ने पहिलो विदेशी नागरिक थिए, जसले देश र जनताप्रति उनको योगदानलाई मान्यता दिए।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 7055,
+      "question": "<p>सहारा बिना र बोतलबन्द अक्सिजन बिना सगरमाथा आरोहण गर्ने कीर्तिमान कसले कायम गरे?Who set records of Climbing Mt. Everest unassisted and without bottled Oxygen?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Kami Rita Sherpa</p>",
+        "B": "<p>Kilian Jornet</p>",
+        "C": "<p>Alex Taxikon</p>",
+        "D": "<p>Appa Sherpa</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>सही उत्तर B हो किनभने किलियन जोर्नेटले सहायता बिना र बोतलबन्द अक्सिजन बिना सगरमाथा आरोहण गरेर कीर्तिमान कायम गरे, पर्वतारोहणमा असाधारण सहनशीलता र सीप प्रदर्शन गरे।.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 7087,
+      "question": "<p>संयुक्त राष्ट्र संघका महासचिव एन्टोनियो गुटेरेसले कहिले नेपालको भ्रमण गर्नुभयो? When did Secretary - General of United Nations, Antonio Guterres visit to Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2023, 29 Oct. - 01 Nov.</p>",
+        "B": "<p>2023, 28-31, October</p>",
+        "C": "<p>2023, 27-30, October</p>",
+        "D": "<p>2023, 30 Oct. - 02 Nov.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A as Secretary-General Antonio Guterres visited Nepal from October 29 to November 1, 2023, during which he engaged in discussions on various global issues.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 7291,
+      "question": "<p>ट्रान्सपरेन्सी इन्टरनेसनलको स्थापना कुन वर्षमा भएको थियो? Transparency International was founded in which year?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1987 A.D.</p>",
+        "B": "<p>1990 A.D.</p>",
+        "C": "<p>1993 A.D.</p>",
+        "D": "<p>1998 A.D.</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Transparency International was founded in 1993 A.D. This organization focuses on combating global corruption and promoting transparency in governance. Therefore, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 7314,
+      "question": "<p>अन्तर्राष्ट्रिय सगरमाथा दिवस प्रत्येक वर्ष कुन दिन मनाइन्छ? International Mt. Everest Day is observed every year on?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>08, December</p>",
+        "B": "<p>09, December</p>",
+        "C": "<p>10, December</p>",
+        "D": "<p>29, May</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D, May 29, which is observed as International Mt. Everest Day. This day honors the first successful ascent of Mount Everest and raises awareness about the importance of mountain conservation.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 7315,
+      "question": "<p>संयुक्त राष्ट्र संघ दिवस कहिले मनाइन्छ? When is the UN Day celebrated?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>October, 24</p>",
+        "B": "<p>September, 24</p>",
+        "C": "<p>June, 26</p>",
+        "D": "<p>August, 08</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A, October 24, which is celebrated as UN Day. This day marks the anniversary of the founding of the United Nations and is observed to promote international cooperation and peace.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 7323,
+      "question": "<p>उद्योगपति र परोपकारी रतन नवल टाटाको निधन कहिले भयो? When did Ratan Naval Tata, the Industrialist &amp; Philanthropist, pass away?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2024, September 16</p>",
+        "B": "<p>2024, November 06</p>",
+        "C": "<p>2024, October 06</p>",
+        "D": "<p>2024, October 09</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because Ratan Naval Tata, the renowned industrialist and philanthropist, passed away on 2024, October 09, as confirmed by multiple news sources.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 7398,
+      "question": "<p>हालसम्म नेपालसँग हवाई सम्झौता कायम गर्ने अन्तिम देश कुन हो? Which is the last country to maintain Air Agreement with Nepal till date?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Switzerland</p>",
+        "B": "<p>Australia</p>",
+        "C": "<p>Rwanda</p>",
+        "D": "<p>Indonesia</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The last country to maintain an air agreement with Nepal is A: Switzerland. This agreement was established to enhance connectivity and promote tourism between the two countries.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 87,
+      "id": 7457,
+      "question": "<p>२०२६ मा हुने शीतकालीन ओलम्पिक कुन देशले आयोजना गर्नेछ? Which country will host the Winter Olympics in 2026 AD?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>France</p>",
+        "B": "<p>Switzerland</p>",
+        "C": "<p>Italy</p>",
+        "D": "<p>Spain</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because Italy will host the Winter Olympics in 2026 AD. The event will take place in cities such as Milan and Cortina d'Ampezzo, marking a significant occasion for winter sports and showcasing Italy's rich sporting heritage.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 88,
+      "id": 28026,
+      "question": "The U.S.–Russia joint Soyuz MS-28 crew returned to Earth after an expedition lasting:",
+      "question_image": null,
+      "options": {
+        "A": "181 days",
+        "B": "210 days",
+        "C": "241 days",
+        "D": "301 days"
+      },
+      "correct_answer": "C",
+      "solution": "The Soyuz MS-28 mission lasted 241 days before the crew returned to Earth on July 26, 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 28027,
+      "question": "The 52nd G7 Summit in 2026 was held in:",
+      "question_image": null,
+      "options": {
+        "A": "Paris, France",
+        "B": "Évian-les-Bains, France",
+        "C": "Berlin, Germany",
+        "D": "Rome, Italy"
+      },
+      "correct_answer": "B",
+      "solution": "The 52nd G7 Summit was held from June 15 to 17, 2026, at Évian-les-Bains in France.",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 28028,
+      "question": "Nepal ranked what position in the Henley Passport Index 2026?",
+      "question_image": null,
+      "options": {
+        "A": "87th",
+        "B": "90th",
+        "C": "97th",
+        "D": "100th"
+      },
+      "correct_answer": "C",
+      "solution": "Nepal was placed 97th in the Henley Passport Index 2026, with the source noting access to 35 destinations under the stated conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 28104,
+      "question": "How many players participated in the FIFA World Cup 2026?",
+      "question_image": null,
+      "options": {
+        "A": "1,024",
+        "B": "1,148",
+        "C": "1,248",
+        "D": "1,448"
+      },
+      "correct_answer": "C",
+      "solution": "The source states that a total of 1,248 players participated in the FIFA World Cup 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 28105,
+      "question": "Which countries jointly hosted the FIFA World Cup 2026?",
+      "question_image": null,
+      "options": {
+        "A": "United States, Canada and Mexico",
+        "B": "United States, Brazil and Mexico",
+        "C": "Canada, Argentina and Mexico",
+        "D": "United States, Canada and Brazil"
+      },
+      "correct_answer": "A",
+      "solution": "The FIFA World Cup 2026 was jointly hosted by the United States, Canada, and Mexico.",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 28106,
+      "question": "Who won the Orange Cap in IPL 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Virat Kohli",
+        "B": "Shubman Gill",
+        "C": "Vaibhav Suryavanshi",
+        "D": "Kagiso Rabada"
+      },
+      "correct_answer": "C",
+      "solution": "Vaibhav Suryavanshi of Rajasthan Royals scored 776 runs in IPL 2026 and won the Orange Cap.",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 28107,
+      "question": "Who won the Purple Cap in IPL 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Jasprit Bumrah",
+        "B": "Kagiso Rabada",
+        "C": "Mohammed Siraj",
+        "D": "Rashid Khan"
+      },
+      "correct_answer": "B",
+      "solution": "Kagiso Rabada of Gujarat Titans took 29 wickets in IPL 2026 and won the Purple Cap.",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 28108,
+      "question": "Who received the Player of the Match award in the IPL 2026 final?",
+      "question_image": null,
+      "options": {
+        "A": "Vaibhav Suryavanshi",
+        "B": "Kagiso Rabada",
+        "C": "Virat Kohli",
+        "D": "Shubman Gill"
+      },
+      "correct_answer": "C",
+      "solution": "Virat Kohli scored 75 runs from 42 balls in the IPL 2026 final and received the Player of the Match award.",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 28109,
+      "question": "Where was the 5th UN Police Chiefs Summit 2026 held?",
+      "question_image": null,
+      "options": {
+        "A": "Geneva, Switzerland",
+        "B": "New York, United States",
+        "C": "Paris, France",
+        "D": "London, United Kingdom"
+      },
+      "correct_answer": "B",
+      "solution": "The 5th UN Police Chiefs Summit 2026 was held in New York, United States, on July 7–8, 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 28110,
+      "question": "What name did Nauru officially adopt in 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Republic of Nauru",
+        "B": "Republic of Naoero",
+        "C": "Naoero Federation",
+        "D": "United Republic of Naoero"
+      },
+      "correct_answer": "B",
+      "solution": "In 2026, Nauru adopted the name 'Republic of Naoero', reflecting its traditional local name.",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 28111,
+      "question": "Which was the first Arab country to receive full membership of FATF?",
+      "question_image": null,
+      "options": {
+        "A": "United Arab Emirates",
+        "B": "Qatar",
+        "C": "Saudi Arabia",
+        "D": "Egypt"
+      },
+      "correct_answer": "C",
+      "solution": "Saudi Arabia is identified in the source as the first Arab country to receive full membership of the Financial Action Task Force (FATF).",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 28112,
+      "question": "What was the main slogan of the national budget for fiscal year 2083/84 B.S.?",
+      "question_image": null,
+      "options": {
+        "A": "Prosperous Nepal, Happy Nepali",
+        "B": "Good Governance, Production-Oriented Economy, Technology-Friendly Transformation and Equitable Development",
+        "C": "Production, Employment and Export Growth",
+        "D": "Sustainable Development and Prosperity"
+      },
+      "correct_answer": "B",
+      "solution": "The main slogan of the budget for fiscal year 2083/84 B.S. focuses on good governance, a production-oriented economy, technology-friendly transformation, and equitable development.",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 28113,
+      "question": "According to the budget for fiscal year 2083/84 B.S., how many ministries were planned to remain?",
+      "question_image": null,
+      "options": {
+        "A": "16",
+        "B": "18",
+        "C": "20",
+        "D": "22"
+      },
+      "correct_answer": "B",
+      "solution": "The budget proposed reducing the number of ministries from 22 to 18 as part of government restructuring.",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 28114,
+      "question": "According to the budget for fiscal year 2083/84 B.S., how many government entities were proposed for dissolution?",
+      "question_image": null,
+      "options": {
+        "A": "21",
+        "B": "25",
+        "C": "31",
+        "D": "35"
+      },
+      "correct_answer": "C",
+      "solution": "The budget for fiscal year 2083/84 B.S. proposed dissolving 31 government entities as part of restructuring and streamlining the public sector.",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 28115,
+      "question": "As of September 24, 2026, Nepal's women’s kabaddi team in the 20th Asian Games advanced to the:",
+      "question_image": null,
+      "options": {
+        "A": "Quarter-finals",
+        "B": "Semi-finals",
+        "C": "Final",
+        "D": "Round of 16"
+      },
+      "correct_answer": "B",
+      "solution": "Nepal defeated Sri Lanka 34–25 and secured a place in the women’s kabaddi semi-finals, thereby also securing a medal opportunity.",
+      "difficulty": 1
+    },
+    {
+      "number": 103,
+      "id": 28103,
+      "question": "How many groups were formed in the FIFA World Cup 2026?",
+      "question_image": null,
+      "options": {
+        "A": "8",
+        "B": "10",
+        "C": "12",
+        "D": "16"
+      },
+      "correct_answer": "C",
+      "solution": "The 48 participating teams in the FIFA World Cup 2026 were divided into 12 groups.",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 28102,
+      "question": "In how many cities were matches of the FIFA World Cup 2026 played?",
+      "question_image": null,
+      "options": {
+        "A": "12",
+        "B": "16",
+        "C": "18",
+        "D": "20"
+      },
+      "correct_answer": "B",
+      "solution": "The FIFA World Cup 2026 matches were hosted across 16 cities in the United States, Canada, and Mexico.",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 28101,
+      "question": "How many matches were played in the FIFA World Cup 2026?",
+      "question_image": null,
+      "options": {
+        "A": "64",
+        "B": "96",
+        "C": "104",
+        "D": "112"
+      },
+      "correct_answer": "C",
+      "solution": "The expanded 48-team format of the FIFA World Cup 2026 featured a total of 104 matches.",
+      "difficulty": 1
+    },
+    {
+      "number": 106,
+      "id": 28029,
+      "question": "What was Nepal's position in the Sustainable Development Goals (SDG) Index 2026?",
+      "question_image": null,
+      "options": {
+        "A": "78th",
+        "B": "87th",
+        "C": "90th",
+        "D": "99th"
+      },
+      "correct_answer": "C",
+      "solution": "Nepal ranked 90th in the SDG Index 2026 with a score of 68.7 out of 100.",
+      "difficulty": 1
+    },
+    {
+      "number": 107,
+      "id": 28030,
+      "question": "What was the theme of World Population Day 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Population and Sustainable Development",
+        "B": "Realizing the Hopes and Aspirations of Young People",
+        "C": "Investing in Women and Children",
+        "D": "Youth for a Better Future"
+      },
+      "correct_answer": "B",
+      "solution": "The 2026 World Population Day theme focused on realizing the hopes and aspirations of young people for the present and future.",
+      "difficulty": 1
+    },
+    {
+      "number": 108,
+      "id": 28031,
+      "question": "How many teams participated in the FIFA World Cup 2026?",
+      "question_image": null,
+      "options": {
+        "A": "32",
+        "B": "40",
+        "C": "48",
+        "D": "64"
+      },
+      "correct_answer": "C",
+      "solution": "The FIFA World Cup 2026 featured 48 teams, marking the expanded tournament format.",
+      "difficulty": 1
+    },
+    {
+      "number": 109,
+      "id": 28032,
+      "question": "Which country won the FIFA World Cup 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Argentina",
+        "B": "Brazil",
+        "C": "Spain",
+        "D": "France"
+      },
+      "correct_answer": "C",
+      "solution": "Spain won the FIFA World Cup 2026 by defeating Argentina 1–0 after extra time in the final.",
+      "difficulty": 1
+    },
+    {
+      "number": 110,
+      "id": 28033,
+      "question": "Which team won the IPL 2026 title?",
+      "question_image": null,
+      "options": {
+        "A": "Gujarat Titans",
+        "B": "Mumbai Indians",
+        "C": "Chennai Super Kings",
+        "D": "Royal Challengers Bengaluru"
+      },
+      "correct_answer": "D",
+      "solution": "Royal Challengers Bengaluru won the IPL 2026 title by defeating Gujarat Titans in the final.",
+      "difficulty": 1
+    },
+    {
+      "number": 111,
+      "id": 28034,
+      "question": "Who won the Nobel Peace Prize 2025?",
+      "question_image": null,
+      "options": {
+        "A": "Maria Corina Machado",
+        "B": "László Krasznahorkai",
+        "C": "Joel Mokyr",
+        "D": "Peter Howitt"
+      },
+      "correct_answer": "A",
+      "solution": "Maria Corina Machado of Venezuela received the Nobel Peace Prize 2025.",
+      "difficulty": 1
+    },
+    {
+      "number": 112,
+      "id": 28095,
+      "question": "Which country won the Men's T20 Asian Games Qualifier 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Hong Kong",
+        "B": "Nepal",
+        "C": "Oman",
+        "D": "Malaysia"
+      },
+      "correct_answer": "B",
+      "solution": "Nepal won the Men's T20 Asian Games Qualifier 2026 by defeating Hong Kong by 19 runs in the final.",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 28096,
+      "question": "Who became the youngest player to score an international half-century in cricket?",
+      "question_image": null,
+      "options": {
+        "A": "Kushal Malla",
+        "B": "Vaibhav Suryavanshi",
+        "C": "Rohit Sharma",
+        "D": "Yashasvi Jaiswal"
+      },
+      "correct_answer": "B",
+      "solution": "India's Vaibhav Suryavanshi scored a T20 international half-century at the age of 15 years and 118 days, setting the record mentioned in the source.",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 28097,
+      "question": "Against which country did Vaibhav Suryavanshi make his record international half-century?",
+      "question_image": null,
+      "options": {
+        "A": "Sri Lanka",
+        "B": "Nepal",
+        "C": "Zimbabwe",
+        "D": "South Africa"
+      },
+      "correct_answer": "C",
+      "solution": "Vaibhav Suryavanshi made his record-breaking T20 international half-century against Zimbabwe.",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 28098,
+      "question": "Which country is scheduled to host the SAFF Men's Championship 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Nepal",
+        "B": "India",
+        "C": "Bangladesh",
+        "D": "Maldives"
+      },
+      "correct_answer": "C",
+      "solution": "Bangladesh is scheduled to host the SAFF Men's Championship 2026 from November 4 to 17, 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 116,
+      "id": 28099,
+      "question": "How many countries participated in the FIFA World Cup 2026 for the first time?",
+      "question_image": null,
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "correct_answer": "C",
+      "solution": "Four countries—Uzbekistan, Jordan, Cabo Verde, and Curaçao—participated in the men's FIFA World Cup for the first time in 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 117,
+      "id": 28100,
+      "question": "What was the official match ball of the FIFA World Cup 2026?",
+      "question_image": null,
+      "options": {
+        "A": "Al Rihla",
+        "B": "Telstar",
+        "C": "adidas TRIONDA",
+        "D": "Brazuca"
+      },
+      "correct_answer": "C",
+      "solution": "The official match ball of the FIFA World Cup 2026 was named adidas TRIONDA.",
+      "difficulty": 1
+    },
+    {
+      "number": 118,
+      "id": 28116,
+      "question": "At the 20th Asian Games 2026, Nepal defeated Sri Lanka in women’s kabaddi by:",
+      "question_image": null,
+      "options": {
+        "A": "29–25",
+        "B": "34–25",
+        "C": "36–28",
+        "D": "40–25"
+      },
+      "correct_answer": "B",
+      "solution": "Nepal defeated Sri Lanka 34–25 in the women’s kabaddi competition.",
+      "difficulty": 1
+    }
+  ]
+}

@@ -1,0 +1,2708 @@
+{
+  "subject": "GK",
+  "chapter": "Fundamentals of Management: planning, organizing, directing etc.",
+  "chapter_id": 270,
+  "count": 180,
+  "questions": [
+    {
+      "number": 1,
+      "id": 11533,
+      "question": "<p>कर्मचारी स्वास्थ्य बीमाको प्रस्तावले मास्लोको कुन आवश्यकतालाई सम्बोधन गर्छ? The offering of employee health insurance addresses which of Maslow's needs?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सामाजिक &nbsp;Social</p>",
+        "B": "<p>&nbsp; सुरक्षा &nbsp;Safety</p>",
+        "C": "<p>आत्म-वास्तविकता &nbsp;Self-actualization</p>",
+        "D": "<p>माथिका सबै &nbsp;All of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because employee health insurance primarily addresses the safety needs in Maslow's hierarchy. Safety needs include physical safety and financial security, which health insurance provides.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 6459,
+      "question": "<p>योजना, आयोजना, निर्देशन र नियन्त्रण ---- हुन्। Planning, Organizing, Directing and Controlling are the ----</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>व्यवस्थापनका कार्यहरू &nbsp;Functions of management</p>",
+        "B": "<p>व्यवस्थापनका लक्ष्यहरू &nbsp;Goals of management</p>",
+        "C": "<p>व्यवस्थापनका सिद्धान्तहरू &nbsp;Principles of management</p>",
+        "D": "<p>माथिका सबै &nbsp;All of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because Planning, Organizing, Directing, and Controlling are recognized as the core functions of management that guide organizational activities.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 6457,
+      "question": "<p>व्यवस्थापनको कुन कार्य अन्तर्गत, विभिन्न पदहरू बीचको सम्बन्धको व्याख्या गरिएको छ? Under what function of management, the relationship between different posts is explained?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>संगठन &nbsp;Organization</p>",
+        "C": "<p>सञ्चार &nbsp;Communication</p>",
+        "D": "<p>पर्यवेक्षण &nbsp;Supervision</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the organization function of management focuses on defining roles and relationships between different posts, ensuring clarity in the organizational structure.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 6456,
+      "question": "<p>मानव सम्बन्ध दृष्टिकोणका पिता कसलाई मानिन्छ? Who is considered as the father of the human relations approach?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>डब्लु.जे. डिक्सन &nbsp;W.J. Dickson</p>",
+        "B": "<p>एल्टन मेयो &nbsp;Elton Mayo</p>",
+        "C": "<p>एफ.डब्लु. टेलर &nbsp; F.W. Taylor</p>",
+        "D": "<p>हेनरी फेयोल &nbsp;Henry Fayal</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because Elton Mayo is recognized as the father of the human relations approach, focusing on the impact of social relations and employee morale on productivity.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 5,
+      "id": 6455,
+      "question": "<p>निर्णय सिद्धान्त प्रतिपादन गरिएको थियो Decision theory was propounded by</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>हर्बर्ट ए साइमन &nbsp;Herbert A. Simon</p>",
+        "B": "<p>टम बर्न्स &nbsp;Tom Burns</p>",
+        "C": "<p>एल.जे. हेन्डरसन &nbsp;L.J. Henderson</p>",
+        "D": "<p>एफ. हर्जबर्ग &nbsp;F. Herzberg</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because Herbert A. Simon is known for his contributions to decision theory, particularly in understanding how decisions are made in organizations.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 6453,
+      "question": "<p>तलका मध्ये कुन संगठनको सिद्धान्त अन्तर्गत पर्दैन? Which of the following does NOT fall under the principles of organizations?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>पदानुक्रम &nbsp;Hierarchy</p>",
+        "B": "<p>आदेशको एकता &nbsp;unity of command</p>",
+        "C": "<p>शक्ति पृथकीकरण &nbsp;Separation of power</p>",
+        "D": "<p>नियन्त्रण को अवधि &nbsp;span of control</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because 'Separation of power' refers to the distribution of authority among different branches of government, which is not a principle of organizational structure. In contrast, hierarchy, unity of command, and span of control are fundamental concepts in organizational theory that help define roles and responsibilities within an organization.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 7,
+      "id": 6451,
+      "question": "<p>संगठनात्मक लक्ष्यहरू प्राप्त गर्न निर्देशन कार्यमा तलका मध्ये कुन समावेश छ? Which of the following involves in the direction function to achieve organizational goals?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>पर्यवेक्षण &nbsp;Supervision</p>",
+        "B": "<p>आदेश &nbsp;orders</p>",
+        "C": "<p>नेतृत्व &nbsp;leadership</p>",
+        "D": "<p>माथिका सबै &nbsp;all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because all the options listed—supervision, orders, and leadership—are essential components of the direction function in management. Supervision ensures that tasks are carried out effectively, orders provide clear instructions, and leadership inspires and motivates employees towards achieving organizational goals. Therefore, all these elements work together to fulfill the direction function.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 8,
+      "id": 6450,
+      "question": "<p>\"काम, अधिकार र जिम्मेवारीको विभाजन, आदेशको एकता\" व्यवस्थापनका चौध सिद्धान्तहरूको अंशको रूपमा प्रस्ताव गरिएको थियो: \"Division of work, authority and responsibility, unity of command\" were proposed as part of the fourteen principles of management by:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>वेबर &nbsp;Weber</p>",
+        "B": "<p>फयाल &nbsp;Fayal</p>",
+        "C": "<p>विल्सन &nbsp;Wilson</p>",
+        "D": "<p>टेलर &nbsp;Taylor</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because Henri Fayol proposed the principles of management, which include division of work, authority, and responsibility, emphasizing organizational structure and efficiency.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 9,
+      "id": 6449,
+      "question": "<p>श्रम उत्पादकत्व र उत्पादकत्व र दक्षता बढाउनको लागि निम्न मध्ये कुन व्यवस्थापनको सबैभन्दा महत्त्वपूर्ण सिद्धान्त हो? Which of the following is the most important theory of management for increasing labour productivity and productivity and efficiency?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>वैज्ञानिक व्यवस्थापन सिद्धान्त &nbsp;Scientific Management Theory</p>",
+        "B": "<p>प्रशासनिक सिद्धान्त &nbsp;Administrative Theory</p>",
+        "C": "<p>नोकरशाही सिद्धान्त &nbsp;Bureaucracy Theory</p>",
+        "D": "<p>मानव सम्बन्ध सिद्धान्त &nbsp;Human Relation Theory</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the Scientific Management Theory, developed by Frederick Taylor, focuses on improving labor productivity through systematic study and optimization of work processes. This theory emphasizes efficiency, time studies, and standardization of tasks, which are crucial for enhancing productivity in organizations.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 10,
+      "id": 6448,
+      "question": "<p>सहभागितामूलक दृष्टिकोण केसँग सम्बन्धित छ? Participatory Approach is related to?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>डेनियल कट्ज &nbsp;Daniel Katz</p>",
+        "B": "<p>रेन्सिस लाइकर्ट &nbsp;Rensis Likert</p>",
+        "C": "<p>डब्लु. जी. स्कट &nbsp;W. G. Scott</p>",
+        "D": "<p>डब्ल्यू बकले &nbsp;W. Buckley</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The Participatory Approach is primarily associated with Rensis Likert, who developed the Likert Scale, which is used to measure attitudes and opinions.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 11,
+      "id": 6460,
+      "question": "<p>प्रबन्धकहरूले सामान्यतया कुन क्रममा व्यवस्थापकीय कार्यहरू गर्छन्? In what order do managers typically perform the managerial functions?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आयोजना, योजना, नियन्त्रण, निर्देशन/नेतृत्व &nbsp;Organizing, planning, controlling, directing/leading</p>",
+        "B": "<p>आयोजना, निर्देशन/नेतृत्व, योजना, नियन्त्रण &nbsp;Organizing, directing/leading, planning, controlling</p>",
+        "C": "<p>योजना, आयोजन, निर्देशन/नेतृत्व, नियन्त्रण &nbsp;Planning, organizing, directing/leading, controlling</p>",
+        "D": "<p>योजना, आयोजन, नियन्त्रण, निर्देशन/नेतृत्व &nbsp;Planning, organizing, controlling, directing/leading</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because managers typically perform their functions in the order of Planning, Organizing, Directing/Leading, and Controlling, which reflects the logical progression of management tasks.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 6462,
+      "question": "<p>दिइएको कार्यमध्ये कुनलाई व्यवस्थापनका अन्य सबै कार्यहरूमध्ये आधारभूत मानिएको छैन? Which one of the given function is not considered to be basic of all other function of management?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>आयोजना गर्दै &nbsp;organizing</p>",
+        "C": "<p>अग्रणी &nbsp;leading</p>",
+        "D": "<p>प्रेरणा &nbsp;motivation</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because motivation, while important, is not considered a basic function of management like Planning, Organizing, and Leading, which are essential for effective management.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 11534,
+      "question": "<p>निरंकुश नेतृत्वका फाइदाहरू के के हुन्? What are the advantages of autocratic leadership?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>बलियो नेतृत्व प्रदान गर्नुहोस् &nbsp;Provide strong leadership</p>",
+        "B": "<p>द्रुत निर्णय &nbsp;Quick decision</p>",
+        "C": "<p>कडा अनुशासन &nbsp;Strict discipline</p>",
+        "D": "<p>माथिका सबै &nbsp;All of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because autocratic leadership offers several advantages: it provides strong leadership, allows for quick decision-making, and enforces strict discipline. These traits can be beneficial in situations requiring decisive action.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 14,
+      "id": 11535,
+      "question": "<p>मास्लोको आवश्यकताको पदानुक्रममा, आवश्यकताको उच्चतम स्तर कुन हो? In Maslow's hierarchy of needs, which is the highest level of need?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सम्मान &nbsp;Esteem</p>",
+        "B": "<p>सुरक्षा &nbsp;Safety</p>",
+        "C": "<p>सामाजिक &nbsp;Social</p>",
+        "D": "<p>माथिको कुनै पनि छैन &nbsp;None of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the highest level of need in Maslow's hierarchy is self-actualization, which is not listed among the options A, B, or C. Self-actualization represents the fulfillment of personal potential.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 15,
+      "id": 11536,
+      "question": "<p>'मातहतका कर्मचारीहरूको व्यवहार र कार्यसम्पादन' लाई प्रभाव पार्ने कलालाई ............ भनिन्छ। The art of influencing 'the behavior and performance of the subordinates' is called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>पर्यवेक्षण &nbsp;supervision</p>",
+        "B": "<p>प्रेरणा &nbsp;motivation</p>",
+        "C": "<p>नेतृत्व &nbsp;leadership</p>",
+        "D": "<p>समन्वय &nbsp;coordination</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The art of influencing the behavior and performance of subordinates is defined as leadership. Leadership involves guiding and motivating individuals towards achieving organizational goals, making C the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 11537,
+      "question": "<p>शक्तिको विकेन्द्रीकरणमा विश्वास गर्ने र निर्णय प्रक्रियामा मातहतका कर्मचारीहरूलाई आमन्त्रित गर्ने नेता ............... हो। A leader which believes in decentralization of power and invites subordinates in decision making process is ..............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp;निरंकुश नेता &nbsp;autocratic leader</p>",
+        "B": "<p>लोकतान्त्रिक नेता &nbsp;democratic leader</p>",
+        "C": "<p>लेसेज-फेयर नेता &nbsp;laissez-faire leader</p>",
+        "D": "<p>माथिको कुनै पनि छैन &nbsp;none of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>A democratic leader believes in decentralization of power and actively involves subordinates in the decision-making process. This participative approach contrasts with autocratic leadership, making B the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 11538,
+      "question": "<p>सबै निर्णय लिने शक्ति नेतामा केन्द्रित हुन्छ ............ All decision-making power is centralized in the leader is under ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>निरंकुश नेता &nbsp;Autocratic leader</p>",
+        "B": "<p>उदारवादी नेता &nbsp;Liberal leader</p>",
+        "C": "<p>लोकतान्त्रिक नेता &nbsp;Democratic leader</p>",
+        "D": "<p>संस्थागत नेता &nbsp;Institutional leader</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>An autocratic leader centralizes all decision-making power, making unilateral decisions without input from subordinates. This leadership style is characterized by a lack of collaboration, thus A is the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 11539,
+      "question": "<p>सिद्धान्त X र Y ............ द्वारा दिइएको हो। Theory X and Y is given by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अब्राहम मास्लो &nbsp;Abraham Maslow</p>",
+        "B": "<p>&nbsp; डगलस म्याकग्रेगर &nbsp;Douglas McGregor</p>",
+        "C": "<p>फ्रेडरिक हर्जबर्ग &nbsp;Frederick Herzberg</p>",
+        "D": "<p>एल्टन मेयो &nbsp;Elton Mayo</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Douglas McGregor is the theorist who introduced Theory X and Theory Y in his 1960 book 'The Human Side of Enterprise'. Theory X assumes that employees are inherently lazy and require supervision, while Theory Y posits that employees are self-motivated. Therefore, the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 19,
+      "id": 11540,
+      "question": "<p>कुन सिद्धान्तले मानिसहरू स्वाभाविक रूपमा अल्छी हुन्छन् र सम्भव भएसम्म काम र जिम्मेवारीबाट बच्नेछन् भनेर मान्दछ? Which theory assumes that people are naturally lazy and will avoid work and responsibilities if possible?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Theory X</p>",
+        "B": "<p>Theory Y</p>",
+        "C": "<p>Theory Z</p>",
+        "D": "<p>None of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Theory X, proposed by Douglas McGregor, assumes that people are inherently lazy and will avoid work if they can. This perspective emphasizes the need for strict supervision and control to ensure productivity. Thus, the correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 20,
+      "id": 11541,
+      "question": "<p>मानव प्रकृतिप्रति सिद्धान्त X को दृष्टिकोण तलका मध्ये कुन हो? Which one of the following is the approach of theory X to human nature?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>काम भनेको खेल वा आराम जस्तै प्राकृतिक गतिविधि हो। &nbsp;Work is natural activity like play or rest.</p>",
+        "B": "<p>कर्मचारीहरू स्व-प्रेरित हुन्छन् र संगठनात्मक लक्ष्यहरू प्राप्त गर्न स्वयं-निर्देशित हुन्छन्। &nbsp;Employees are self-motivated and self-directed toward achieving organizational goals.</p>",
+        "C": "<p>मानिसहरूलाई कडा परिश्रम गर्न लगाउने एक मात्र तरिका भनेको उनीहरूलाई कडा दबाब दिनु हो। &nbsp;The only way to get people to work hard is to push them hard.</p>",
+        "D": "<p>माथिका कुनै पनि होइन। &nbsp;None of the above.</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Theory X suggests that the only way to motivate employees is through coercion and control, indicating that they require external pressure to work hard. This contrasts with Theory Y, which views employees as self-motivated. Therefore, the correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 21,
+      "id": 6084,
+      "question": "<p>यदि कुनै गतिविधिको लागि आशावादी समय १ दिन छ भने निराशावादी समय ८ दिन छ र सम्भवतः समय ३ दिन छ भने अपेक्षित समय .......... हो। If for a activity optimistic time is 1 day pessimistic times is 8 days and most likely time is 3 days then the expected time is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>3.5 days</p>",
+        "B": "<p>2.5 days</p>",
+        "C": "<p>3.75 days</p>",
+        "D": "<p>4 days</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>To calculate the expected time, we use the formula:</p><p>\\[<br>\\text{Expected Time} = \\frac{\\text{Optimistic} + 4 \\times \\text{Most Likely} + \\text{Pessimistic}}{6}<br>\\]</p><p>Substituting the given values:</p><p>\\[<br>\\text{Expected Time} = \\frac{1 + 4 \\times 3 + 8}{6}<br>= \\frac{1 + 12 + 8}{6}<br>= \\frac{21}{6}<br>= 3.5 \\text{ days}<br>\\]</p><p>Therefore, the correct answer is A.<br>&nbsp;</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 22,
+      "id": 6447,
+      "question": "<p>व्यवस्थापनका चार कार्यहरू पहिचान गर्ने पहिलो व्यक्ति को थिए? Who among the following was the first to identify four functions of management?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>हेनरी फेयोल &nbsp;Henry Fayol</p>",
+        "B": "<p>एफ.डब्लु. टेलर &nbsp;F.W. Taylor</p>",
+        "C": "<p>म्याक्स वेबर &nbsp;Max Weber</p>",
+        "D": "<p>हेराल्ड कोर्ट्ज &nbsp;Herald Koortz</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because Henry Fayol was the first to identify the four functions of management: planning, organizing, leading, and controlling. His contributions laid the foundation for modern management theory and practice.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 23,
+      "id": 6446,
+      "question": "<p>मानव संसाधन सहित सबै स्रोतहरूको अधिकतम उपयोग सुनिश्चित गर्न विभिन्न विभागहरू बीच समन्वय गर्ने व्यवस्थापकीय कार्यहरू तलका मध्ये कुन हो? Which of the following managerial functions involves coordination between different departments to ensure maximum utilization of all resources including human resources?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>(क) नियन्त्रण &nbsp;(a) Controlling</p>",
+        "B": "<p>(b) योजना &nbsp;(b) planning</p>",
+        "C": "<p>(c) नेतृत्व &nbsp;(c) leading</p>",
+        "D": "<p>(d) निर्देशन &nbsp;(d) directing</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because directing involves coordinating efforts across departments to ensure effective resource utilization, including human resources, to meet organizational objectives.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 24,
+      "id": 6445,
+      "question": "<p>निर्देशनको सिद्धान्त कुन होइन? Which one is not the principle of directing?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>उद्देश्यको सामंजस्य &nbsp;(Harmony of objective)</p>",
+        "B": "<p>निर्देशन सुपरिवेक्षण (Direction Supervision)</p>",
+        "C": "<p>सन्तुलन को सिद्धान्त &nbsp;(Principle of balance)</p>",
+        "D": "<p>आदेशको एकता (Unity of command)</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the principles of directing typically include harmony of objectives and unity of command. Directing and organizing are also essential functions in management. However, 'principle of balance' is not recognized as a core principle of directing, making it the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 25,
+      "id": 6371,
+      "question": "<p>नियन्त्रण भनेको -------- हो controlling is a --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>स्थिर गतिविधि &nbsp;Static activity</p>",
+        "B": "<p>योजना &nbsp;Plan</p>",
+        "C": "<p>व्यापक कार्य &nbsp;Pervasive function</p>",
+        "D": "<p>सबै &nbsp;All</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because controlling is a pervasive function in management. It applies to all levels and areas of an organization, ensuring that activities align with the established plans and objectives.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 6369,
+      "question": "<p>व्यवस्थापनमा नियन्त्रणका तत्वहरू तलका मध्ये के के हुन्? What are the elements of controlling in management among the following?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अधिकार, निर्देशन, व्यवस्थापन &nbsp;Authority, Direction, Management</p>",
+        "B": "<p>अधिकार, निर्देशन, जानकारी &nbsp;authority, direction, information</p>",
+        "C": "<p>अधिकार, आवेदन, व्यवस्थापन &nbsp;Authority, Application, Management</p>",
+        "D": "<p>अधिकार, आवेदन, जानकारी &nbsp;authority, application, information</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because controlling in management involves authority, direction, and information. Authority ensures that managers can enforce decisions, direction guides the team towards objectives, and information is crucial for monitoring progress and making adjustments.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 27,
+      "id": 6353,
+      "question": "<p>मास्लोको आवश्यकताको पदानुक्रममा ------- बाहेक निम्न सबै वर्गहरू समावेश छन्। Maslow's hierarchy of needs includes all of the following categories EXCEPT -------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सुरक्षा &nbsp;Safety</p>",
+        "B": "<p>सम्बन्ध &nbsp;relatedness</p>",
+        "C": "<p>शारीरिक &nbsp;Physiological</p>",
+        "D": "<p>आत्म वास्तविकता &nbsp;Self actualization</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because Maslow's hierarchy of needs includes categories such as safety, physiological, and self-actualization needs, but does not explicitly include relatedness, which is not a primary category in his model.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 28,
+      "id": 6331,
+      "question": "<p>फर्म अहिले कहाँ छ र कहाँ पुग्न चाहन्छ भन्ने बीचको खाडललाई कम गर्न निम्न मध्ये कुन व्यवस्थापन उपकरण प्रयोग गरिन्छ? Which of the following management tools is used to bridge the gap between where a firm is now and where it wants to reach?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>आयोजना गर्दै &nbsp;Organizing</p>",
+        "C": "<p>निर्देशन &nbsp;Directing</p>",
+        "D": "<p>नियन्त्रण गर्दै &nbsp;Controlling</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because planning is the management tool that bridges the gap between the current state of a firm and its desired future state. It involves setting objectives and outlining the steps necessary to achieve them.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 29,
+      "id": 6330,
+      "question": "<p>भविष्यको अध्ययन गर्नु र त्यससँग व्यवहार गर्ने साधनहरूको व्यवस्था गर्नु प्रक्रियाको एक भाग हो Studying the future and arranging the means for dealing with it is part of process of</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आयोजना गर्दै &nbsp;Organizing</p>",
+        "B": "<p>कमाण्डिङ &nbsp;Commanding</p>",
+        "C": "<p>नियन्त्रण गर्दै &nbsp;Controlling</p>",
+        "D": "<p>योजना &nbsp;Planning</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because planning involves studying the future and arranging resources to achieve desired outcomes. It is a proactive function that sets the foundation for all other management activities.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 30,
+      "id": 6329,
+      "question": "<p>POSDCORB को अर्थ ___________ हो। POSDCORB stands for __________</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>planning, organizing, staffing, directing, controlling, reporting, budgeting</p>",
+        "B": "<p>planning, organizing, staffing, directing, controlling, rectifying, budgeting</p>",
+        "C": "<p>planning, ordering, staffing, directing, controlling, reporting, budgeting</p>",
+        "D": "<p>planning, organizing, staffing, directing, controlling, recruiting, budgeting</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A: planning, organizing, staffing, directing, controlling, reporting, budgeting. This acronym, POSDCORB, represents the key functions of management, highlighting the comprehensive nature of managerial responsibilities.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 31,
+      "id": 6327,
+      "question": "<p>लुथर गुलिकले व्यवस्थापनको कार्यलाई यसरी वर्गीकृत गर्छन्; Luther Gullik classifies the function of management as;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>POSDCROB</p>",
+        "B": "<p>POSTCARD</p>",
+        "C": "<p>POSDCORB</p>",
+        "D": "<p>POSDORBC</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because POSDCORB is an acronym that stands for Planning, Organizing, Staffing, Directing, Controlling, Reporting, and Budgeting. This classification by Luther Gullik outlines the essential functions of management.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 6326,
+      "question": "<p>लक्ष्य र निष्कर्षहरू निर्धारण गर्ने र तिनीहरूलाई प्राप्त गर्ने उत्तम तरिकाहरू निर्णय गर्ने प्रक्रिया कुन व्यवस्थापकीय कार्यमा समावेश छ? Which managerial function involves the process of setting goals and findings and deciding on the best ways to achieve them?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>आयोजना गर्दै &nbsp;organizing</p>",
+        "C": "<p>कर्मचारी समायोजन &nbsp;staffing</p>",
+        "D": "<p>नियन्त्रण गर्दै &nbsp;controlling</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the managerial function of planning encompasses the process of setting goals and determining the best strategies to achieve them. This function is crucial for ensuring that resources are allocated efficiently to meet organizational objectives.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 33,
+      "id": 6325,
+      "question": "<p>योजना ________ मा आधारित छ। Planning is based on ________.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>निर्णय गर्ने &nbsp;Decision-making</p>",
+        "B": "<p>पूर्वानुमान &nbsp;forecasting</p>",
+        "C": "<p>कर्मचारी समायोजन &nbsp;staffing</p>",
+        "D": "<p>आयोजना गर्दै &nbsp;organizing</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because planning is fundamentally based on forecasting. It requires anticipating future conditions and trends to make informed decisions that guide the organization towards its goals.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 34,
+      "id": 6372,
+      "question": "<p>संगठनात्मक लक्ष्यहरू प्राप्त गर्न मानव संसाधनलाई प्रभाव पार्ने, उत्प्रेरित गर्ने र निर्देशित गर्ने व्यवस्थापन कार्यहरूलाई -------- भनिन्छ। The management Functions which involves influencing, motivating and directing human resources towards the achievement of organizational goals is known as --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अग्रणी &nbsp;Leading</p>",
+        "B": "<p>नियन्त्रण गर्दै &nbsp;Controlling</p>",
+        "C": "<p>योजना &nbsp;Planning</p>",
+        "D": "<p>स्टाफिङ &nbsp;Staffing</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because leading involves influencing, motivating, and directing human resources towards achieving organizational goals. This function is essential for effective management.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 6396,
+      "question": "<p>संस्थामा कर्मचारीहरूलाई राम्रो कार्यसम्पादनलाई उर्जा दिन प्रभाव पार्नु -------- हो। Influencing the employees in the organization for energizing greater performance is --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>निर्णय गर्ने &nbsp;Decision making</p>",
+        "B": "<p>समन्वय &nbsp;Co-ordination</p>",
+        "C": "<p>नियन्त्रण गर्दै &nbsp;Controlling</p>",
+        "D": "<p>प्रेरणा &nbsp;Motivation</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because motivation involves influencing employees to enhance their performance. It is a key aspect of management that energizes individuals to achieve organizational goals.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 36,
+      "id": 6444,
+      "question": "<p>योजना बनाउनुमा ___ के गर्ने, कहाँ, कसरी र कसले गर्ने भन्ने कुराको निर्णय गर्नु समावेश छ। Planning involves deciding in ___ what is to be done, where, how and by whom it is to be done.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Respect of</p>",
+        "B": "<p>Context of</p>",
+        "C": "<p>Advance</p>",
+        "D": "<p>Regard to</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because planning involves deciding in advance what tasks need to be accomplished, where they will take place, how they will be executed, and who will be responsible. This foresight is essential for effective management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 37,
+      "id": 6442,
+      "question": "<p>संगठनात्मक उद्देश्य प्राप्तिको लागि मातहतका कर्मचारीहरूलाई कार्यभार दिने, आदेश र निर्देशन जारी गर्ने, मार्गदर्शन र प्रेरणा प्रदान गर्ने कार्यलाई _ भनिन्छ। Making assignments, issuing orders and instructions, providing guidance and inspiration to subordinates for the achievement of organizational objective is called ________</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Planning</p>",
+        "B": "<p>organizing</p>",
+        "C": "<p>&nbsp;directing</p>",
+        "D": "<p>controlling</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because directing encompasses making assignments, issuing orders, and providing guidance, which are crucial for achieving organizational objectives effectively.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 38,
+      "id": 6441,
+      "question": "<p>तलका मध्ये कुन कार्य सशक्तिकरणसँग सम्बन्धित छ? Which of the following functions is related to empowerment?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अग्रणी &nbsp;Leading</p>",
+        "B": "<p>निर्देशन &nbsp;Directing</p>",
+        "C": "<p>आयोजना गर्दै &nbsp;Organizing</p>",
+        "D": "<p>योजना &nbsp;Planning</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because directing involves guiding and influencing employees towards achieving organizational goals, which is a key aspect of empowerment. Empowerment is about enabling individuals to take initiative and make decisions, which aligns closely with the function of directing in management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 39,
+      "id": 6440,
+      "question": "<p><br>संगठनात्मक लक्ष्यहरू प्राप्त गर्न निर्देशन कार्यमा तलका मध्ये कुन समावेश छ? Which of the following involves in the direction function to achieve organizational goals?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>पर्यवेक्षण</p>",
+        "B": "<p>आदेश</p>",
+        "C": "<p>नेतृत्व</p>",
+        "D": "<p>माथिका सबै</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>सही उत्तर D हो किनभने सूचीबद्ध सबै विकल्पहरू, जसमा पर्यवेक्षण, आदेश र नेतृत्व समावेश छन्, संगठनात्मक लक्ष्यहरू प्राप्त गर्ने उद्देश्यले निर्देशन कार्यको अभिन्न अंग हुन्।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 40,
+      "id": 6439,
+      "question": "<p>व्यवस्थापनका सिद्धान्तहरूको व्युत्पत्ति ______ को विषय हो र तिनीहरूको प्रयोग ______ को विषय हो। Derivation of principles of management is a matter of ______ and their application is a matter of ______.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>कला र विज्ञान &nbsp;art and science</p>",
+        "B": "<p>विज्ञान र कला &nbsp;science and art</p>",
+        "C": "<p>कला र अनुशासन &nbsp;art and discipline</p>",
+        "D": "<p>अनुशासन र विज्ञान &nbsp;discipline and science</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the derivation of principles of management is considered a science, as it relies on systematic study and empirical evidence. Their application is an art, as it requires creativity and judgment in real-world situations.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 41,
+      "id": 6405,
+      "question": "<p>नेतृत्व त्यो प्रक्रिया हो जसको महत्त्वपूर्ण घटक समूहका सदस्यहरूमा नेताहरूले प्रयोग गर्ने ____ हो। Leadership is the Process whose important ingredient is the ____ exercised by the leaders on the group members.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>मित्रता &nbsp;Friendship</p>",
+        "B": "<p>वफादारी &nbsp;loyalty</p>",
+        "C": "<p>भरोसा &nbsp;trust</p>",
+        "D": "<p>प्रभाव &nbsp;influence</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Influence is the key ingredient in leadership, as it enables leaders to guide and motivate group members towards achieving common goals. Without influence, leadership would lack effectiveness and direction.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 42,
+      "id": 6402,
+      "question": "<p>फर्मको उद्देश्य प्राप्त गर्न अरूलाई स्वेच्छाले काम गर्न प्रभावित गर्नु भनेको ________ हो। Influencing others to work willingly toward achieving the firm's objectives is ________.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आयोजना गर्दै &nbsp;Organizing</p>",
+        "B": "<p>प्रेरणा &nbsp;motivation</p>",
+        "C": "<p>नेतृत्व &nbsp;leadership</p>",
+        "D": "<p>व्यवस्थापन &nbsp;management</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Leadership involves influencing others to willingly work towards achieving organizational goals. This aligns closely with the definition of leadership, making option C the correct answer as it encapsulates the essence of effective leadership.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 6400,
+      "question": "<p>नेतृत्वको बारेमा तलका मध्ये कुन कथन गलत छ? Which of the following statements about leadership is false?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>नेतृत्व कुनै पनि संस्थाको पदानुक्रमिक संरचना भित्र हुनु आवश्यक छैन। Leadership does not necessarily take place within a hierarchical structure of an Organization</p>",
+        "B": "<p>हरेक नेता प्रबन्धक हुँदैनन् &nbsp;Not every leader is a manager</p>",
+        "C": "<p>जब मानिसहरू नेताको रूपमा काम गर्छन्, तिनीहरूको भूमिका सधैं स्पष्ट रूपमा स्थापित र परिभाषित हुन्छ। When people operate as leaders their role is always clearly established and defined</p>",
+        "D": "<p>माथिका सबै &nbsp;All the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The statement that when people operate as leaders their role is always clearly established and defined is false. Leadership can occur in informal settings and may not always have a defined role, making option C the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 44,
+      "id": 6398,
+      "question": "<p>नेतृत्वमा धेरै विशेषताहरू हुन्छन् र नेताले आफ्नो व्यवहारमा यो गुण कायम राख्नु हुँदैन: Leadership has a lot of characteristics and a leader must not maintain this trait in his behavior:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सहअस्तित्व &nbsp;Coexistence</p>",
+        "B": "<p>जिम्मेवारी लिँदै &nbsp;taking responsibility</p>",
+        "C": "<p>जिम्मेवारीबाट जोगिने &nbsp;Avoiding responsibility</p>",
+        "D": "<p>माथिका सबै &nbsp;all of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>A leader must exhibit traits that promote accountability and responsibility. Coexistence and taking responsibility are essential characteristics of effective leadership. However, avoiding responsibility is detrimental to leadership, as it undermines trust and accountability. Therefore, the correct answer is C, as it identifies a trait that a leader should not maintain.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 45,
+      "id": 6324,
+      "question": "<p>लक्ष्य र उद्देश्य निर्धारण गर्नु ___ प्रक्रियाको पहिलो चरण हो। Setting goals and objective is the first step in the ___ process.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Planning</p>",
+        "B": "<p>strategic planning</p>",
+        "C": "<p>Organizing</p>",
+        "D": "<p>staffing</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is &nbsp;B because setting goals and objectives is the foundational step in the Strategic planning process. It establishes the direction for all subsequent planning activities and ensures that all efforts are aligned towards achieving specific outcomes.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 11543,
+      "question": "<p>दुई कारक सिद्धान्त ............ द्वारा दिइएको छ। Two factor theory is given by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अब्राहम मास्लो &nbsp;Abraham Maslow</p>",
+        "B": "<p>डगलस म्याकग्रेगर &nbsp;Douglas McGregor</p>",
+        "C": "<p>फ्रेडरिक हर्जबर्ग &nbsp;Frederick Herzberg</p>",
+        "D": "<p>एल्टन मेयो &nbsp;Elton Mayo</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The Two-Factor Theory, developed by Frederick Herzberg, identifies two sets of factors that influence motivation: hygiene factors and motivators. Hygiene factors prevent dissatisfaction, while motivators enhance satisfaction. Therefore, the correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 47,
+      "id": 11544,
+      "question": "<p>फ्रेडरिक हर्ट्जबर्गका अनुसार, मानव व्यवहारलाई असर गर्ने सामान्यतया कति कारकहरू छन्? According to Frederick Hertzberg, how many factors are there in general that may affect human behavior?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Frederick Herzberg identified two main factors in his Two-Factor Theory that affect human behavior: hygiene factors and motivators. This classification indicates that there are essentially 2 categories affecting motivation. Thus, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 11545,
+      "question": "<p>पूर्वनिर्धारित लक्ष्यहरू प्राप्त गर्न मातहतका कर्मचारीहरूको नक्कल गर्ने प्रक्रियालाई ............ भनिन्छ। Process of simulating subordinates to achieve predetermined goals is called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>पर्यवेक्षण &nbsp;supervision</p>",
+        "B": "<p>प्रेरणा &nbsp;motivation</p>",
+        "C": "<p>नेतृत्व &nbsp;leadership</p>",
+        "D": "<p>संचार &nbsp;communication</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because motivation involves encouraging and stimulating subordinates to reach specific goals. It is essential for driving performance and achieving organizational objectives.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 49,
+      "id": 11546,
+      "question": "<p>मानिसहरूको सधैं आवश्यकता हुन्छ र जब एउटा आवश्यकता तुलनात्मक रूपमा पूरा हुन्छ, अरू आवश्यकताहरू अनुमानित क्रममा देखा पर्छन् भनेर कसले सुझाव दियो? Who suggested that people always have needs and when one need is relatively fulfilled, others emerge in a predictable sequence?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अब्राहम मास्लो &nbsp;Abraham Maslow</p>",
+        "B": "<p>डगलस म्याकग्रेगर &nbsp;Douglas McGregor</p>",
+        "C": "<p>फ्रेडरिक हर्ट्जबर्ग &nbsp;Frederick Hertzberg</p>",
+        "D": "<p>&nbsp;एल्टन मेयो &nbsp;Elton Mayo</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because Abraham Maslow proposed the Hierarchy of Needs, which states that individuals have a series of needs that emerge in a specific sequence as lower-level needs are satisfied.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 11547,
+      "question": "<p>फ्रेडरिक हर्ट्जबर्गका अनुसार कर्मचारीको लागि प्रेरणादायी कारक तलका मध्ये कुन हो? According to Frederick Hertzberg, which of the following is the motivating factor for employee?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>काम गर्ने अवस्थाहरू &nbsp;Working conditions</p>",
+        "B": "<p>तलब &nbsp;Salary</p>",
+        "C": "<p>व्यक्तिगत जीवन &nbsp;Personal life</p>",
+        "D": "<p>मान्यता &nbsp;Recognition</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Frederick Herzberg identified recognition as a key motivating factor in his Two-Factor Theory. Recognition fulfills employees' needs for achievement and appreciation, making D the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 11548,
+      "question": "<p>आवश्यकता पदानुक्रम सिद्धान्त अब्राहम मास्लोले ............... मा दिएका थिए। Need Hierarchy theory was given by Abraham Maslow in ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1943 A.D.</p>",
+        "B": "<p>1945 A.D.</p>",
+        "C": "<p>1911 A.D.</p>",
+        "D": "<p>1916 A.D.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Abraham Maslow introduced the Hierarchy of Needs theory in his 1943 paper titled 'A Theory of Human Motivation'. This theory outlines a five-tier model of human needs, starting from basic physiological needs to self-actualization. Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 11549,
+      "question": "<p>प्रेम र स्नेह ............ सँग सम्बन्धित छ। Love and affection is related with ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>शारीरिक आवश्यकता &nbsp;physiological need</p>",
+        "B": "<p>सुरक्षा आवश्यकता &nbsp;security need</p>",
+        "C": "<p>सामाजिक आवश्यकता &nbsp;social need</p>",
+        "D": "<p>माथिको कुनै पनि छैन &nbsp;none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because love and affection are categorized as social needs in Maslow's Hierarchy. These needs arise after physiological and safety needs are met, emphasizing the importance of relationships and belonging.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 53,
+      "id": 11550,
+      "question": "<p>योजना ............... मा आधारित हुन्छ। Planning is based on ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>निर्णय लिने &nbsp;decision making</p>",
+        "B": "<p>आयोजना गर्दै &nbsp;organizing</p>",
+        "C": "<p>पूर्वानुमान &nbsp;fore casting</p>",
+        "D": "<p>कर्मचारी समायोजन &nbsp; staffing</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Planning is fundamentally about forecasting, which involves predicting future conditions and trends to make informed decisions. Therefore, the correct answer is C, as it emphasizes the importance of anticipating future needs in the planning process.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 11551,
+      "question": "<p>धेरै उपलब्ध विकल्पहरू मध्येबाट उत्तम कार्यविधि छनौट गर्ने प्रक्रियालाई ............... भनिन्छ। The process of selecting a best course of action out of many available alternatives is called ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;planning</p>",
+        "B": "<p>आयोजना गर्दै &nbsp;organizing</p>",
+        "C": "<p>कर्मचारी समायोजन &nbsp;staffing</p>",
+        "D": "<p>निर्णय लिने &nbsp;decision making</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The process of selecting the best course of action from various alternatives is known as decision making. This involves evaluating options and choosing the most effective one to achieve desired outcomes, making D the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 11552,
+      "question": "<p>प्रमुख गतिविधिहरूको पहिचान गर्ने, तिनीहरूलाई एकाइहरूमा समूहबद्ध गर्ने, कर्मचारीहरूलाई काम तोक्ने र अधिकार प्रत्यायोजन गर्ने प्रक्रियालाई ............... भनिन्छ। The process of identification of major activities, grouping them into units, assignment of work to staff and delegation of authority is called ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;planning</p>",
+        "B": "<p>निर्णय लिने &nbsp;decision making</p>",
+        "C": "<p>आयोजना गर्दै &nbsp;organizing</p>",
+        "D": "<p>अग्रणी &nbsp;leading</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The process described involves organizing, which includes identifying major activities, grouping them into units, assigning work, and delegating authority. This systematic approach ensures efficient management of tasks, making C the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 56,
+      "id": 11553,
+      "question": "<p>कर्मचारीहरू समावेश छन् ............... Staffing includes ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आवश्यक पर्ने कुल जनशक्ति निर्धारण गर्ने। &nbsp;determining the total manpower required.</p>",
+        "B": "<p>सही काममा सही व्यक्तिको भर्ती, छनोट र नियुक्ति। &nbsp;recruitment, selection and appointment of right person to the right job.</p>",
+        "C": "<p>कर्मचारीहरूको कार्यसम्पादन मूल्याङ्कन, पदोन्नति र सरुवा। &nbsp;performance evaluation, promotion and transfer of employees.</p>",
+        "D": "<p>माथिका सबै। &nbsp;all of the above.</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Staffing encompasses a comprehensive range of activities, including determining manpower needs, recruiting, selecting, and appointing the right individuals, as well as evaluating performance and managing promotions. Thus, D is correct as it includes all aspects of staffing.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 57,
+      "id": 11554,
+      "question": "<p>संगठनात्मक उद्देश्यहरू प्राप्त गर्न मातहतका कर्मचारीहरूलाई निर्देशन, मार्गदर्शन र प्रेरणा दिनुलाई ............... भनिन्छ। Instructing, guiding and inspiring sub ordinates to achieve organizational objectives is called ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>आयोजना गर्दै &nbsp;organizing</p>",
+        "C": "<p>निर्देशन &nbsp;directing</p>",
+        "D": "<p>नियन्त्रण गर्दै &nbsp;controlling</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Instructing, guiding, and inspiring subordinates to achieve organizational objectives is referred to as directing. This function involves leadership and motivation, making C the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 11555,
+      "question": "<p>नोकरशाहीका पिता भनेर कसलाई चिनिन्छ? Who is known as father of bureaucracy?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>एफ.डब्लु. टेलर &nbsp;F.W. Taylor</p>",
+        "B": "<p>हेनरी फेयोल &nbsp;Henry Fayol</p>",
+        "C": "<p>म्याक्स वेबर &nbsp;Max Weber</p>",
+        "D": "<p>डगलस म्याकग्रेगर &nbsp;Douglas McGregor</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Max Weber is known as the father of bureaucracy due to his extensive work on organizational theory. He emphasized the importance of a structured hierarchical system and formal rules, which are foundational to modern bureaucratic organizations.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 59,
+      "id": 11556,
+      "question": "<p>लुथर गुलिकले व्यवस्थापनको कार्यलाई ............ मा वर्गीकृत गर्छन्। Luther Gullick classifies the function of management as ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>POSDCROB</p>",
+        "B": "<p>POSDCORB</p>",
+        "C": "<p>POSDRCOB</p>",
+        "D": "<p>POSDCBOR</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Luther Gullick classified the functions of management using the acronym POSDCORB, which stands for Planning, Organizing, Staffing, Directing, Coordinating, Reporting, and Budgeting. This framework highlights the essential roles of a manager in an organization.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 11557,
+      "question": "<p>व्यवस्थापनका सबैभन्दा व्यापक रूपमा स्वीकृत कार्यहरू जस्तै, योजना, संगठन, कर्मचारी, निर्देशन र नियन्त्रण ............ द्वारा दिइन्छ। The most widely accepted functions of management i.e., planning, organizing, staffing, directing and controlling are given by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>लुथर गुलिक &nbsp;Luther Gullick</p>",
+        "B": "<p>जर्ज र जेरी &nbsp;George and Jery</p>",
+        "C": "<p>हेनरी फेयोल &nbsp;Henry Fayol</p>",
+        "D": "<p>कोन्ट्ज र ओ'डोनेल &nbsp;KOONTZ and O'DONNEL</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The most widely accepted functions of management, which include planning, organizing, staffing, directing, and controlling, are attributed to KOONTZ and O'DONNEL. Their contributions helped formalize these functions as essential components of effective management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 61,
+      "id": 11558,
+      "question": "<p>व्यवस्थापनका चार आधारभूत कार्यहरू अर्थात् योजना बनाउने, व्यवस्थित गर्ने, प्रवर्तन गर्ने र नियन्त्रण गर्ने ............ द्वारा दिइएको छ। Four fundamental functions of management i.e., planning, organizing, actuating and controlling is given by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>लुथर गुलिक &nbsp;Luther Gullick</p>",
+        "B": "<p>जर्ज र जेरी &nbsp;George and Jerry</p>",
+        "C": "<p>हेनरी फेयोल &nbsp;Henry Fayol</p>",
+        "D": "<p>कोन्ट्ज र ओ'डोनेल &nbsp;KOONTZ and O'DONNEL</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The four fundamental functions of management, namely planning, organizing, actuating, and controlling, were articulated by George and Jerry. This classification provides a foundational understanding of how management operates within organizations.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 11559,
+      "question": "<p>एफडब्ल्यू टेलर द्वारा बनाईएको संस्था ............ थियो। The organization which was devised by FW Taylor was ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>कार्यात्मक संगठन &nbsp;Functional organization</p>",
+        "B": "<p>लाइन संगठन &nbsp;Line organization</p>",
+        "C": "<p>म्याट्रिक्स संगठन &nbsp;Matrix organization</p>",
+        "D": "<p>लाइन र कर्मचारी संगठन &nbsp;Line and staff organization</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>F.W. Taylor devised the functional organization, which emphasizes specialization and efficiency in tasks. His principles laid the groundwork for modern management practices, focusing on optimizing worker productivity through structured roles.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 63,
+      "id": 11560,
+      "question": "<p>कुन व्यवस्थापन कार्यमा लक्ष्यहरू निर्धारण गर्ने र तिनीहरूलाई पूरा गर्न विशेष योजनाहरू सिर्जना गर्ने समावेश छ? Which Management function involves setting goals and creating specific plans for completing them?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>पहल &nbsp;Initiation</p>",
+        "B": "<p>योजना &nbsp;Planning</p>",
+        "C": "<p>स्टाफिङ &nbsp;Staffing</p>",
+        "D": "<p>निर्देशन &nbsp;Directing</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The management function that involves setting goals and creating specific plans for achieving them is known as planning. This function is crucial as it provides direction and a roadmap for the organization to follow.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 11561,
+      "question": "<p>व्यवस्थापनको पहिलो र प्रमुख कार्य ............ हो। First and foremost function of management is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;planning</p>",
+        "B": "<p>निर्णय लिने &nbsp;decision making</p>",
+        "C": "<p>कर्मचारी समायोजन &nbsp;staffing</p>",
+        "D": "<p>आयोजना गर्दै &nbsp;organizing</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The first and foremost function of management is planning. This function involves defining objectives and determining the best course of action to achieve them, serving as the foundation for all other management activities.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 11562,
+      "question": "<p>व्यवस्थापकीय सीपहरूमा ............... समावेश छ। Managerial skills include ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>प्राविधिक सीपहरू &nbsp;technical skills</p>",
+        "B": "<p>मानव कौशल &nbsp;human skills</p>",
+        "C": "<p>वैचारिक कौशल &nbsp;conceptual skills</p>",
+        "D": "<p>माथिका सबै &nbsp;all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Managerial skills encompass a range of abilities essential for effective management. These include technical skills, which involve understanding specific tasks; human skills, which focus on interpersonal relationships; and conceptual skills, which involve understanding complex situations. Therefore, the correct answer is D: all of the above.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 66,
+      "id": 11570,
+      "question": "<p>योजना बनाउनु भनेको .............. के गर्ने, कहाँ, कसरी र कसले गर्ने भन्ने निर्णय गर्नु हो। Planning involves deciding in .............. what is to be done, where, how and by whom it is to be done.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>context of</p>",
+        "B": "<p>advance</p>",
+        "C": "<p>regard of</p>",
+        "D": "<p>respect of</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because planning involves deciding in advance what is to be done, where, how, and by whom. This foresight is essential for effective management and resource allocation.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 11571,
+      "question": "<p>तलका मध्ये कुन व्यवस्थापनको सिद्धान्त हो? Which one of the following is the principle of management?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>कामको विभाजन &nbsp;Division of work</p>",
+        "B": "<p>आदेशको एकता &nbsp;Unity of command</p>",
+        "C": "<p>एस्प्रिट डी कोर &nbsp;Esprit De corps</p>",
+        "D": "<p>माथिका सबै &nbsp;All of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the principles of management include division of work, unity of command, and esprit de corps. All these principles are essential for effective organizational functioning.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 68,
+      "id": 11578,
+      "question": "<p>एक व्यक्तिबाट अर्को व्यक्तिमा विचार र जानकारी प्रसारण गर्ने प्रक्रियालाई ............... भनिन्छ। Process of transmitting ideas and information from one person to another is called ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>प्रेरणा &nbsp;motivation</p>",
+        "B": "<p>नेतृत्व &nbsp;leadership</p>",
+        "C": "<p>कर्मचारी समायोजन &nbsp;staffing</p>",
+        "D": "<p>संचार &nbsp;communication</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because communication is defined as the process of transmitting ideas and information from one person to another. It is essential for effective interaction in any organization.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 11599,
+      "question": "<p>कुन व्यवस्थापन कार्यमा परिणामहरू मापन गर्ने, अपेक्षाहरूसँग परिणामहरूको तुलना गर्ने र सुधारात्मक कार्य गर्ने समावेश छ? Which management function involves measuring results, comparing results to expectations, and taking corrective action?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आयोजना गर्दै &nbsp;Organizing</p>",
+        "B": "<p>निर्देशन &nbsp;Directing</p>",
+        "C": "<p>समन्वय &nbsp;Coordination</p>",
+        "D": "<p>नियन्त्रण गर्दै &nbsp;Controlling</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because controlling is the management function that involves measuring results, comparing them to expectations, and taking corrective actions to ensure that organizational goals are met.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 70,
+      "id": 11581,
+      "question": "<p>एफ.डब्ल्यू. टेलरले आफ्नो पुस्तक \"वैज्ञानिक व्यवस्थापनको सिद्धान्त\" ............... मा प्रकाशित गरे। F.W. Taylor published his book \"Principle of scientific management\" in ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1909 A.D.</p>",
+        "B": "<p>1911 A.D.</p>",
+        "C": "<p>1914 A.D.</p>",
+        "D": "<p>1916 A.D.</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>F.W. Taylor published his influential book 'Principles of Scientific Management' in 1911 A.D. This work introduced key concepts of scientific management that transformed industrial practices, confirming that the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 11582,
+      "question": "<p>\"प्रशासनिक व्यवस्थापनको सिद्धान्त\" ............... द्वारा दिइएको हो। \"Theory of Administrative management\" is given by ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>एफ.डब्लु. टेलर &nbsp;F.W. Taylor</p>",
+        "B": "<p>हेनरी फेयोल &nbsp;Henry Fayol</p>",
+        "C": "<p>म्याक्स वेबर &nbsp;Max Weber</p>",
+        "D": "<p>डेभिड म्याक्लेल्याण्ड &nbsp;David McClelland</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The 'Theory of Administrative Management' was developed by Henry Fayol, who emphasized the importance of management principles and functions. His contributions significantly shaped modern management theory, making the correct answer B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 72,
+      "id": 11583,
+      "question": "<p>आधुनिक व्यवस्थापनका पिता भनेर कसलाई चिनिन्छ? Who is known as father of modern management?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>एफ.डब्लु. टेलर &nbsp;F.W. Taylor</p>",
+        "B": "<p>हेनरी फेयोल &nbsp;Henry Fayol</p>",
+        "C": "<p>म्याक्स वेबर &nbsp;Max Weber</p>",
+        "D": "<p>डगलस म्याकग्रेगर &nbsp;Douglas McGregor</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Henry Fayol is often referred to as the father of modern management due to his comprehensive framework of management principles and functions. His work established foundational concepts in management, confirming that the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 73,
+      "id": 11584,
+      "question": "<p>हेनरी फेयोलले व्यवस्थापनका ............... सिद्धान्तहरू विकास गरे। Henry Fayol developed ............... principles of management.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10</p>",
+        "B": "<p>12</p>",
+        "C": "<p>14</p>",
+        "D": "<p>16</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Henry Fayol developed 14 principles of management, which serve as guidelines for effective management practices. These principles cover various aspects of organizational management, making the correct answer C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 74,
+      "id": 11585,
+      "question": "<p>\"Esprit De Corps\" को अर्थ ............... \"Esprit De corps\" means ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आदेशको एकता &nbsp;unity of command</p>",
+        "B": "<p>दिशाको एकता &nbsp;unity of direction</p>",
+        "C": "<p>संघ शक्ति हो &nbsp;union is strength</p>",
+        "D": "<p>माथिको कुनै पनि छैन &nbsp;none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The term 'Esprit De corps' translates to 'union is strength,' emphasizing the importance of teamwork and unity within an organization. This principle promotes collaboration among team members, making the correct answer C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 75,
+      "id": 11586,
+      "question": "<p>योजना, संगठन, कर्मचारी, निर्देशन र नियन्त्रण .......... हुन्। Planning, organizing, staffing, directing and controlling are the ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>व्यवस्थापनका लक्ष्यहरू &nbsp;goals of management</p>",
+        "B": "<p>व्यवस्थापन को कार्यहरु &nbsp;functions of management</p>",
+        "C": "<p>'क' र 'ख' दुवै &nbsp;both 'a' and 'b'</p>",
+        "D": "<p>व्यवस्थापन को परिणाम &nbsp;results of management</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because planning, organizing, staffing, directing, and controlling are recognized as the core functions of management. These functions are essential for effective management practices and achieving organizational goals.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 11587,
+      "question": "<p>\"व्यवस्थापन गर्नु भनेको पूर्वानुमान गर्नु र योजना बनाउनु, व्यवस्थित गर्नु, आदेश दिनु, समन्वय गर्नु र नियन्त्रण गर्नु हो।\" यो कसको भनाइ हो? \"To manage is to forecast and to plan, to organize, to command, to coordinate and to control.\" Whose statement is this?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>हेनरी फेयोल &nbsp;Henry Fayol</p>",
+        "B": "<p>एफ.डब्लु. टेलर &nbsp;F.W. Taylor</p>",
+        "C": "<p>स्टीफन पी. रबिन्स &nbsp;Stephen P. Robbins</p>",
+        "D": "<p>म्याक्स वेबर &nbsp;Max Weber</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the statement 'To manage is to forecast and to plan, to organize, to command, to coordinate and to control' is attributed to Henry Fayol. He is known for his contributions to management theory, particularly in defining managerial functions.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 11588,
+      "question": "<p>\"सङ्गठनको लक्ष्य प्राप्तिको लागि कार्य गर्ने वा अरूलाई कार्य गर्न आदेश दिने अधिकार भनेको अधिकार हो।\" यो कसको भनाइ हो? \"Authority is the right to act, or command other to act, toward the attainment of organizational goal.\" Whose statement is this?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>हेनरी फेयोल &nbsp;Henry Fayol</p>",
+        "B": "<p>एफ.डब्लु. टेलर &nbsp;F.W. Taylor</p>",
+        "C": "<p>स्टीफन पी. रबिन्स &nbsp;Stephen P. Robbins</p>",
+        "D": "<p>म्याक्स वेबर &nbsp;Max Weber</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the statement 'Authority is the right to act, or command others to act, toward the attainment of organizational goals' is attributed to Stephen P. Robbins. He emphasizes the importance of authority in achieving organizational objectives.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 15295,
+      "question": "<p>POSDCORB सिद्धान्त कसले दिएका हुन्?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>A.V. Dicey</p>",
+        "B": "<p>Luther Gulick</p>",
+        "C": "<p>Elton Mayo</p>",
+        "D": "<p>Max Weber</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The POSDCORB theory was proposed by Luther Gulick, which stands for Planning, Organizing, Staffing, Directing, Coordinating, Reporting, and Budgeting.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 11579,
+      "question": "<p>संस्थाका सबै एकाइहरू र विभागहरूलाई एकीकृत गर्ने प्रक्रियालाई ............... भनिन्छ। Process of integrating all the units and departments of an organization is called ...............</p>",
+      "question_image": null,
+      "options": {
+        "D": "<p>नियन्त्रण गर्दै &nbsp;controlling</p>",
+        "A": "<p>उत्प्रेरक &nbsp;motivating</p>",
+        "B": "<p>कर्मचारी समायोजन &nbsp;staffing</p>",
+        "C": "<p>समन्वय &nbsp;coordination</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because coordination refers to the process of integrating all the units and departments of an organization to ensure they work together effectively towards common goals.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 80,
+      "id": 11589,
+      "question": "<p>व्यवस्थापन भनेको ............ हो। Management is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>एक निरन्तर प्रक्रिया &nbsp;a continuous process</p>",
+        "B": "<p>एक गतिशील कार्य &nbsp;a dynamic task</p>",
+        "C": "<p>लक्ष्य-उन्मुख प्रक्रिया &nbsp;a goal-oriented process</p>",
+        "D": "<p>माथिका सबै &nbsp;all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because management is indeed a continuous process, a dynamic task, and a goal-oriented process. All these aspects are integral to understanding the nature of management in organizations.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 11600,
+      "question": "<p>मानव सम्बन्धका पिता भनेर कसलाई चिनिन्छ? Who is known as father of human relation? (PSC, 2078)</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अब्राहम मास्लो &nbsp;Abraham Maslow</p>",
+        "B": "<p>डगलस म्याकग्रेगर &nbsp;Douglas McGregor</p>",
+        "C": "<p>फ्रेडरिक हर्ट्जबर्ग &nbsp;Frederick Hertzberg</p>",
+        "D": "<p>एल्टन मेयो &nbsp;Elton mayo</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because Elton Mayo is recognized as the father of human relations due to his pioneering work in the Hawthorne Studies, which highlighted the importance of social factors in the workplace.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 82,
+      "id": 11684,
+      "question": "<p>वैज्ञानिक व्यवस्थापनका पिता भनेर कसलाई चिनिन्छ? Who is known as father of scientific management?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>एफ.डब्लु. टेलर &nbsp;F.W. Taylor</p>",
+        "B": "<p>हेनरी फेयोल &nbsp;Henry Fayol</p>",
+        "C": "<p>म्याक्स वेबर &nbsp;Max Weber</p>",
+        "D": "<p>डेभिड म्याक्लेल्याण्ड &nbsp;David McClelland</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>F.W. Taylor is widely recognized as the father of scientific management due to his pioneering work in optimizing labor productivity and efficiency through scientific methods. His principles laid the foundation for modern management practices, making the correct answer A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 11688,
+      "question": "<p>व्यवस्थापनको काम कुन होइन? Which is not the function of management?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>आयोजना गर्दै &nbsp; Organizing</p>",
+        "C": "<p>सामाजिक उत्तरदायित्व &nbsp;Social responsibility</p>",
+        "D": "<p>नियन्त्रण गर्दै &nbsp;Controlling</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because social responsibility is not traditionally considered a core function of management, which typically includes planning, organizing, leading, and controlling.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 84,
+      "id": 11693,
+      "question": "<p>फ्रेडरिक हर्ट्जबर्गका अनुसार कर्मचारीको लागि कम्पनीको नीति र सुपरिवेक्षण ............... कारक हो। Company policy and supervision is .............. factor for employee, according to Frederick Hertzberg.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>उत्प्रेरक &nbsp;motivating</p>",
+        "B": "<p>स्वच्छता &nbsp;hygiene</p>",
+        "C": "<p>व्यक्तिगत &nbsp;personal</p>",
+        "D": "<p>माथिको कुनै पनि छैन &nbsp;none of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>According to Frederick Herzberg's Two-Factor Theory, hygiene factors, such as company policy and supervision, do not motivate employees but can lead to dissatisfaction if not addressed. Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 15181,
+      "question": "बल प्रयोग र सजाय कुन नेतृत्व शैलीमा प्रयोग हुन्छ?",
+      "question_image": null,
+      "options": {
+        "A": "Democratic",
+        "B": "Participative",
+        "C": "Authoritarian",
+        "D": "Laissez-faire"
+      },
+      "correct_answer": "C",
+      "solution": "The authoritarian leadership style is characterized by strong, directive control, where leaders make decisions unilaterally. This style is often used in situations where compliance and obedience are necessary.",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 15182,
+      "question": "Input → Process → Feedback व्यवस्थापनको कुन Approach हो?",
+      "question_image": null,
+      "options": {
+        "A": "Contingency",
+        "B": "System",
+        "C": "Human relation",
+        "D": "Administration"
+      },
+      "correct_answer": "B",
+      "solution": "The correct approach is the System approach, which emphasizes the interrelatedness of different components within the management process.",
+      "difficulty": 2
+    },
+    {
+      "number": 87,
+      "id": 15183,
+      "question": "<p>कस्तो नेतृत्वलाई निरंकुश (Autocratic) नेतृत्व भनिन्छ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सामूहिक छलफलबाट निर्णय लिन</p>",
+        "B": "<p>अधिकार प्रयोगजन गर्न</p>",
+        "C": "<p>निर्देशन र व्यवस्थापन बढी जोड दिने</p>",
+        "D": "<p>नवीनतमलाई प्रोत्साहन गर्न</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Autocratic leadership is characterized by a high degree of control by the leader, where decisions are made unilaterally without much input from team members. This often leads to a focus on direction and management.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 15294,
+      "question": "कानुनी शासन (Rule of Law) को अवधारणा कसले प्रतिपादन गरेको हो?",
+      "question_image": null,
+      "options": {
+        "A": "A.V. Dicey",
+        "B": "John Dalton",
+        "C": "Luther Gulick",
+        "D": "Max Weber"
+      },
+      "correct_answer": "A",
+      "solution": "A.V. Dicey is known for his contributions to the concept of the Rule of Law.",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 11590,
+      "question": "<p>प्रमुख कार्यकारी अधिकृत ............ हुनुहुन्छ। Chief executive officer is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>शीर्ष स्तरको व्यवस्थापन &nbsp;Top level management</p>",
+        "B": "<p>मध्यम स्तरको व्यवस्थापन &nbsp;Middle level management</p>",
+        "C": "<p>तल्लो तहको व्यवस्थापन &nbsp;Lower level management</p>",
+        "D": "<p>माथिको कुनै पनि छैन &nbsp;None of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the Chief Executive Officer (CEO) is typically considered part of top-level management. The CEO is responsible for making major corporate decisions and managing the overall operations and resources of a company.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 11542,
+      "question": "<p>मानव प्रकृतिको बारेमा आशावादी धारणाहरूको सेटमा आधारित तलका मध्ये कुन सिद्धान्त हो? Which one of the following theory is based on the set of optimistic assumption about human nature?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Theory X</p>",
+        "B": "<p>Theory Y</p>",
+        "C": "<p>Theory Z</p>",
+        "D": "<p>माथिका कुनै पनि होइन। &nbsp;None of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Theory Y is based on optimistic assumptions about human nature, suggesting that people are self-motivated and seek responsibility. This contrasts with Theory X, which assumes a more negative view of human behavior. Hence, the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 91,
+      "id": 6185,
+      "question": "<p>मास्लो र आवश्यकताको पदानुक्रम सिद्धान्तको कुन चरणले आफ्नो क्षमता हासिल गर्ने कुरासँग सम्बन्धित छ? Which step in Maslow &amp; Hierarchy of Needs Theory deals with achieving one's potential?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सम्मान &nbsp;Esteem</p>",
+        "B": "<p>शारीरिक &nbsp;Physiological</p>",
+        "C": "<p>आत्म-वास्तविकता &nbsp;Self-actualization</p>",
+        "D": "<p>सामाजिक &nbsp;Social</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The step in Maslow's Hierarchy that deals with achieving one's potential is called self-actualization. This is the highest level in the hierarchy, where individuals realize their full capabilities, making option C the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 6048,
+      "question": "<p>तलका मध्ये कुन व्यवस्थापन सिद्धान्त होइन? Which of the following is not management theory?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>नोकरशाही सिद्धान्त &nbsp;Bureaucratic theory</p>",
+        "B": "<p>व्यवहार सिद्धान्त &nbsp;behavioral theory</p>",
+        "C": "<p>मानव सम्बन्ध सिद्धान्त &nbsp;Human relations theory</p>",
+        "D": "<p>मानव संसाधन सिद्धान्त &nbsp;human resource theory</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because 'human resource theory' is not traditionally classified as a management theory like the others listed. Bureaucratic, behavioral, and human relations theories are established management theories, while human resource theory focuses more on personnel management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 93,
+      "id": 6047,
+      "question": "<p>व्यवस्थापनको सही अर्थ तलका मध्ये कुन हो? Which of the following is correct meaning of the management?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>उद्देश्य प्राप्त गर्न स्रोतहरूको समन्वय गर्ने व्यक्ति वा समूह &nbsp;Person or group who coordinates the resources to attain the objectives</p>",
+        "B": "<p>योजना, आयोजना, निर्देशन र नियन्त्रण कार्यहरू समावेश गर्ने प्रक्रिया &nbsp;Process which includes planning, organizing, directing and controlling functions</p>",
+        "C": "<p>उद्देश्य प्राप्त गर्न अन्य व्यक्तिहरू मार्फत कामहरू गराउनु &nbsp;Getting things done through other people to achieve objective</p>",
+        "D": "<p>माथिका सबै &nbsp;all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because all options accurately describe aspects of management. Management involves coordinating resources, planning, organizing, and achieving objectives through people, thus making 'all of the above' the best answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 94,
+      "id": 6046,
+      "question": "<p>व्यवस्थापनको रूपमा परिभाषित गरिएको छ Management is defined as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>बीउ निगमको हितमा नियुक्त गरिएका र संस्थाको गतिविधिहरू व्यवस्थापन गर्ने व्यक्तिहरू &nbsp;People who are hired to Seed Corporation's interest and administer the organization's activities</p>",
+        "B": "<p>विमान मर्मतसम्भारमा इच्छित लक्ष्य र उद्देश्यहरू प्राप्त गर्न मानिसहरूलाई एकसाथ ल्याउने कार्य। &nbsp;An act getting people together to accomplish the desired goals and objectives in aircraft maintenance</p>",
+        "C": "<p>चीजहरू र मानिसहरूसँग व्यवहार गर्ने वा नियन्त्रण गर्ने प्रक्रिया &nbsp;The process of dealing with or controlling things and people</p>",
+        "D": "<p>माथिका सबै &nbsp;all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because management encompasses various definitions that include coordinating activities, achieving goals, and administering resources. Each option highlights a different aspect of management, making 'all of the above' the most comprehensive choice.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 95,
+      "id": 6045,
+      "question": "<p>'यो सबै परिस्थितिको चरहरूमा निर्भर गर्दछ' ले राम्रोसँग वर्णन गर्दछ 'It all depends on the variables of a situation' best describes the</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>शास्त्रीय दृष्टिकोण &nbsp;Classical approach</p>",
+        "B": "<p>मानव सम्बन्ध दृष्टिकोण &nbsp;human relations approach</p>",
+        "C": "<p>प्रणाली दृष्टिकोण &nbsp;System approach</p>",
+        "D": "<p>आकस्मिक दृष्टिकोण &nbsp;contingency approach</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the contingency approach emphasizes that management strategies should depend on the specific variables and circumstances of each situation, advocating flexibility in management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 96,
+      "id": 6043,
+      "question": "<p>शारीरिक, सुरक्षा, सामाजिक, सम्मान र आत्म-वास्तविकता (५ स्तरहरू) हुन्: Physiological, security, social, esteem and self-actualization (5 levels) are:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>मास्लोको आवश्यकता प्रेरणा सिद्धान्तको पदानुक्रम &nbsp;Maslow's hierarchy of needs motivation theory</p>",
+        "B": "<p>म्याक ग्रेगरको सिद्धान्त X र Y &nbsp;Mac Gregor's theory X and Y</p>",
+        "C": "<p>हर्जबर्ग प्रेरणा-स्वच्छता सिद्धान्त &nbsp;Herzberg motivation-hygiene theory</p>",
+        "D": "<p>काम डिजाइन सिद्धान्त &nbsp;Job design theory</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because Maslow's hierarchy of needs outlines five levels of human needs, from physiological needs to self-actualization, and is a foundational theory in understanding motivation in the workplace.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 97,
+      "id": 6042,
+      "question": "<p>प्रेरणा भनेको मानिसहरूलाई निम्न कुराहरू पूरा गर्न उत्प्रेरित गर्ने प्रक्रिया हो: Motivation is the process of stimulating people to accomplish:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>इच्छित लक्ष्यहरू &nbsp; Desired goals</p>",
+        "B": "<p>इच्छित गृहकार्य &nbsp;desired homework</p>",
+        "C": "<p>इच्छित असाइनमेन्ट &nbsp;desired assignment</p>",
+        "D": "<p>इच्छित गृहकार्य र असाइनमेन्ट &nbsp;desired homework and assignment</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because motivation is fundamentally about stimulating individuals to achieve desired goals, which aligns with the definition of motivation in organizational behavior.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 6041,
+      "question": "<p>\"प्रेरणा\" भनेको संस्थाको लक्ष्य प्राप्त गर्न अतिरिक्त प्रयास गर्ने व्यक्तिको तत्परता हो। यो कसको भनाइ हो? \"Motivation\" is an individual's willingness to exert extra efforts to achieve the organization's goals. Whose statement is this?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>डेसेन्जो र रबिन्स &nbsp;Decenzo &amp; Robbins</p>",
+        "B": "<p>स्टीफन पी. रबिन्स &nbsp;Stephen P. Robbins</p>",
+        "C": "<p>एडम्स स्मिथ &nbsp;Adams Smith</p>",
+        "D": "<p>न्यूजस्ट्रम र डेभिस &nbsp;Newstrom &amp; Davis</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the statement about motivation reflects Stephen P. Robbins' perspective on how motivation drives individuals to put in extra effort to achieve organizational goals, highlighting its importance in management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 99,
+      "id": 6040,
+      "question": "<p>संगठनात्मक संरचना मुख्य तत्वहरू मिलेर बनेको हुन्छ। तलका मध्ये कुन यी तत्वहरू मध्ये एक होइन? Organizational structure is made up of key elements. Which of the following is not one of these elements?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p><br>केन्द्रीकरण</p>",
+        "B": "<p>समन्वय</p>",
+        "C": "<p><br>विकेन्द्रीकरण</p>",
+        "D": "<p>नियन्त्रणको अवधि</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p><br>सही उत्तर B हो ।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 100,
+      "id": 6039,
+      "question": "<p>संस्थाको उद्देश्य र गतिविधिहरूको एकीकरण -------- हो। The integration of objectives and activities of an organization is --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>नियन्त्रण &nbsp;Control</p>",
+        "B": "<p>समन्वय &nbsp;Co-ordination</p>",
+        "C": "<p>योजना &nbsp;Planning</p>",
+        "D": "<p>आयोजना गर्दै &nbsp;Organizing</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because coordination refers to the integration of various activities and objectives within an organization, ensuring that all parts work together effectively towards common goals.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 101,
+      "id": 6049,
+      "question": "<p>\"व्यवस्थापन भनेको मानिसहरू मार्फत चीजहरू प्राप्त गर्ने कला हो\" भन्ने व्यवस्थापनको यो परिभाषा कसले दियो? Who gave this definition of management, \"Management is an art of getting things through people\"?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>पिटर ड्रकर &nbsp;Peter Drunker</p>",
+        "B": "<p>मेरी पी. फोलेट &nbsp;Mary P. Follet</p>",
+        "C": "<p>एफ.डब्लु. टेलर &nbsp;F.W. Taylor</p>",
+        "D": "<p>हेनरी फेयोल &nbsp;Henry Fayol</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the definition 'Management is an art of getting things through people' is attributed to Mary P. Follet. She emphasized the importance of collaboration and teamwork in management, distinguishing her perspective from others.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 102,
+      "id": 6050,
+      "question": "<p>व्यवस्थापन विचारका मुख्य दृष्टिकोणहरू ________ हुन् The main approaches of management thought are ________</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>शास्त्रीय, मानव संसाधन, प्रणाली, आकस्मिकता &nbsp;Classical, human resources, systems, contingency</p>",
+        "B": "<p>शास्त्रीय, मानव संसाधन, प्रणाली, प्रासंगिक &nbsp;Classical, human resources, system, contextual</p>",
+        "C": "<p>शास्त्रीय, मानव सम्बन्ध, प्रणाली, आकस्मिकता &nbsp;Classical, human relations, system, contingency</p>",
+        "D": "<p>रचनात्मक, मानव सम्बन्ध, प्रणाली, आकस्मिकता &nbsp;Creative, human relations, systems, contingency</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the main approaches of management thought include classical, human relations, systems, and contingency approaches. This classification reflects the evolution of management theories over time, addressing different organizational needs.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 103,
+      "id": 6171,
+      "question": "<p>तलका मध्ये कुन कार्य सशक्तिकरणसँग सम्बन्धित छ? Which of the following functions is related to empowerment?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Planning</p>",
+        "B": "<p>Organizing</p>",
+        "C": "<p>Directing</p>",
+        "D": "<p>Controlling</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>व्यवस्थापनका कार्यहरूमध्ये <strong>Directing (निर्देशन)</strong> अन्तर्गत कर्मचारीलाई उत्प्रेरित गर्ने, नेतृत्व प्रदान गर्ने र <strong>सशक्तीकरण (Empowerment)</strong> गर्ने कार्य पर्दछ। कर्मचारीलाई निर्णय गर्न अधिकार, जिम्मेवारी र आत्मविश्वास प्रदान गर्नु सशक्तिकरण हो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 104,
+      "id": 6170,
+      "question": "<p>म्याकग्रेगरको थ्योरी एक्सको विशेषता तलका मध्ये कुन हो? Which of the following is a feature of McGregor's Theory X?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>कार्यकर्ताले जिम्मेवारी पाउँछन् &nbsp;Worker enjoy responsibility</p>",
+        "B": "<p>कामदारहरूले शारीरिक र मानसिक प्रयासलाई कामको प्रकृतिगत भागको रूपमा हेर्छन् &nbsp;Workers view physical and mental efforts as a nature part of the work</p>",
+        "C": "<p>कामदारहरू पहल देखाउन मन पराउँछन् &nbsp;Workers like to show initiatives</p>",
+        "D": "<p>कामदारहरू निर्देशित हुन मन पराउँछन् &nbsp;Workers like to be directed</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>McGregor's Theory X posits that workers inherently dislike work and require direction. This theory suggests that employees prefer to be directed rather than taking initiative or responsibility. Thus, the correct answer is D: Workers like to be directed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 105,
+      "id": 6169,
+      "question": "<p>हर्ट्जबर्गले कर्मचारीहरूलाई सुझाव दिएका प्रेरणादायी कारकहरू के के हुन्? What are the motivating factors of Hertzberg's suggested to employees?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>उपलब्धि &nbsp;Achievement</p>",
+        "B": "<p>मान्यता &nbsp;recognition</p>",
+        "C": "<p>आफै काम गर्नुहोस् &nbsp;Work itself</p>",
+        "D": "<p>माथिका सबै &nbsp;all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Hertzberg's motivation theory identifies several factors that drive employee satisfaction. These include achievement, recognition, and the nature of the work itself. Therefore, the correct answer is D: all of the above, as each factor contributes to motivating employees effectively.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 106,
+      "id": 6168,
+      "question": "<p>संस्थाले ___________ बीच सम्बन्ध स्थापित गर्यो Organization established relationship between __________</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>मानिसहरू, काम र स्रोतहरू &nbsp;People, work &amp; Resources</p>",
+        "B": "<p>ग्राहक, काम र स्रोतहरू &nbsp; Customer, work &amp; Resources</p>",
+        "C": "<p>मानिसहरू, काम र व्यवस्थापन &nbsp; People, work &amp; Management</p>",
+        "D": "<p>ग्राहक, काम र व्यवस्थापन &nbsp;Customer, work &amp; Management</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because an organization establishes relationships between people, work, and resources, facilitating coordination and efficiency in achieving objectives.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 107,
+      "id": 6167,
+      "question": "<p>तलका मध्ये कुन संगठनको सिद्धान्तको भाग हो? Which of the following is/are a part of principles of the Organizing?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>उद्देश्यहरूको एकता &nbsp;Unity of objectives</p>",
+        "B": "<p>अख्तियारको प्रतिनिधिमण्डल &nbsp;delegation of authority</p>",
+        "C": "<p>कमाण्डको एकता &nbsp;Unity of Command</p>",
+        "D": "<p>माथिका सबै &nbsp;all of above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because all options listed—Unity of objectives, delegation of authority, and Unity of Command—are essential principles of organizing that guide effective management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 108,
+      "id": 6165,
+      "question": "<p>'प्रेरणाको मार्ग लक्ष्य सिद्धान्त' कसले प्रतिपादन गरेका थिए? Who proposed 'Path goal theory of motivation'?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>रोबर्ट जे हाउस &nbsp;Robert J. House</p>",
+        "B": "<p>डब्ल्यू बकले &nbsp;W. Buckley</p>",
+        "C": "<p>रेन्सिस लाइकर्ट &nbsp;Rensis Likert</p>",
+        "D": "<p>Victor Vroom</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because Robert J. House is the theorist who proposed the Path-Goal Theory of Motivation. This theory emphasizes how leaders can motivate their followers by clarifying the path to their goals.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 109,
+      "id": 6164,
+      "question": "<p>प्रेरणाको अस्तित्व, सम्बन्ध, वृद्धि (ERG) सिद्धान्त कसले प्रतिपादन गरेका थिए? Who proposed the Existence, Relatedness, Growth (ERG) Theory of Motivation?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>फ्रेडरिक हर्जबर्ग &nbsp;Frederick Herzberg</p>",
+        "B": "<p>डेभिड म्याक्लेल्याण्ड &nbsp;David McClelland</p>",
+        "C": "<p>&nbsp; म्याकग्रेगर &nbsp;Douglas McGregor</p>",
+        "D": "<p>क्लेटन एल्डरफर &nbsp;Clayton Alderfer</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because Clayton Alderfer proposed the Existence, Relatedness, Growth (ERG) Theory of Motivation. This theory is an extension of Maslow's hierarchy, focusing on three core needs.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 110,
+      "id": 6162,
+      "question": "<p>'सबै परिस्थितिहरूको लागि एउटै उत्तम नेतृत्व शैली हुँदैन' भन्ने विचार कुन आधारभूत नेतृत्व अवधारणा अन्तर्गत पर्दछ? The idea that 'there is no single best leadership style for all situations' falls under which fundamental leadership concept?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आकस्मिक सिद्धान्त &nbsp;Contingency Theory</p>",
+        "B": "<p>समूह सिद्धान्त &nbsp;Group Theory</p>",
+        "C": "<p>विशेषता सिद्धान्त &nbsp;Trait Theory</p>",
+        "D": "<p>प्रेरणा सिद्धान्त &nbsp;Inspiration Theory</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the idea that 'there is no single best leadership style for all situations' is a key principle of Contingency Theory. This theory posits that effective leadership depends on various situational factors.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 111,
+      "id": 6051,
+      "question": "<p>वैज्ञानिक व्यवस्थापन सिद्धान्तका पिता को हुन्? Who is the father of Scientific Management theory?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Max Weber</p>",
+        "B": "<p>Henry Fayal</p>",
+        "C": "<p>F.W. Taylor</p>",
+        "D": "<p>Elton Mayo</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because F.W. Taylor is recognized as the father of Scientific Management theory. His principles focused on improving economic efficiency and labor productivity through systematic studies and standardization.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 112,
+      "id": 6038,
+      "question": "<p>व्यवस्थापन प्रक्रियाको कुन भागमा अपेक्षाहरू मापन गर्ने र परिणामहरूलाई सही दिशामा ल्याउन सुधारात्मक कार्य गर्ने समावेश छ? Which part of the management process includes measuring expectations, and taking corrective action to bring results in to line?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>आयोजना गर्दै &nbsp;organizing</p>",
+        "C": "<p>अग्रणी &nbsp;leading</p>",
+        "D": "<p>नियन्त्रण गर्दै &nbsp;controlling</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because controlling is the management function that involves measuring actual performance against planned performance and taking corrective actions as necessary to align results with expectations.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 113,
+      "id": 6037,
+      "question": "<p>मानव संसाधन विभागको निम्न मध्ये कुन व्यवस्थापकीय कार्यले घटनाहरू योजना अनुरूप छन् भनी सुनिश्चित गर्न गतिविधिहरूको मापन र सुधारलाई जनाउँछ? Which of the following managerial functions of the human resource department refers to the measurement and rectification of activities to ensure that events conform to plans?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>निर्देशन &nbsp;Directing</p>",
+        "B": "<p>कर्मचारी समायोजन &nbsp;staffing</p>",
+        "C": "<p>नियन्त्रण गर्दै &nbsp;controlling</p>",
+        "D": "<p>आयोजना गर्दै &nbsp;organizing</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because controlling involves measuring performance against goals and taking corrective actions to ensure that activities align with plans. This function ensures that the organization stays on track.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 114,
+      "id": 6031,
+      "question": "<p>प्रेरणाको स्वच्छता सिद्धान्त कसले प्रस्तुत गरेका थिए? Who introduced the Hygiene Theory of Motivation?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>फ्रेडरिक हर्जबर्ग &nbsp;Frederick Herzberg</p>",
+        "B": "<p>हेनरी फेयोल &nbsp;Henry Fayol</p>",
+        "C": "<p>वाई.के. भूषण &nbsp;Y.K. Bhusan</p>",
+        "D": "<p>अब्राहम मास्लो &nbsp;Abraham Maslow</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The Hygiene Theory of Motivation was introduced by Frederick Herzberg. He distinguished between hygiene factors and motivating factors, making option A the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 6004,
+      "question": "<p>धेरै विकल्पहरूबाट उत्तम विकल्पको छनोटलाई ___________ भनिन्छ। The selection of best alternative from many alternatives is known as __________</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>चयन &nbsp;Selection</p>",
+        "B": "<p>निर्णय लिने &nbsp;decision-making</p>",
+        "C": "<p>आयोजना गर्दै &nbsp;organizing</p>",
+        "D": "<p>बजेटिङ &nbsp;budgeting</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because decision-making involves selecting the best alternative from various options, which is a fundamental aspect of effective management.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 116,
+      "id": 6003,
+      "question": "<p>निर्णय प्रक्रियाको चरणहरू मध्ये कुन होइन? Which of the following is not one of the steps in the decision making process?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>समस्या पहिचान गर्दै &nbsp;Identifying the problem</p>",
+        "B": "<p>वैकल्पिक समाधानहरूको विश्लेषण गर्दै &nbsp;Analyzing alternative solutions</p>",
+        "C": "<p>निर्णय कार्यान्वयन गर्ने &nbsp;Implementation the decision</p>",
+        "D": "<p>निर्णय गर्ने अधिकार प्रत्यायोजन &nbsp;Delegating the decision making authority</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because delegating the decision-making authority is not a step in the decision-making process. The steps typically involve identifying the problem, analyzing alternatives, and implementing the decision, but delegation is a separate management function.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 117,
+      "id": 5989,
+      "question": "<p><strong>व्यवस्थापनको काम कुन होइन? </strong>Which is not the function of management?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सामाजिक उत्तरदायित्व &nbsp;Social Responsibility</p>",
+        "B": "<p>आयोजना गर्दै &nbsp;Organizing</p>",
+        "C": "<p>नियन्त्रण गर्दै &nbsp; Controlling</p>",
+        "D": "<p>योजना &nbsp;Planning</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because social responsibility is not a direct function of management. The primary functions of management include organizing, controlling, and planning, which focus on achieving organizational goals efficiently.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 118,
+      "id": 5985,
+      "question": "<p>फयाल र टेलरको योगदान एकअर्काको लागि -------- हो। The contribution of Fayal and Taylor are -------- to each other.</p>",
+      "question_image": null,
+      "options": {
+        "D": "<p>समन्वय गरिएको &nbsp;coordinated</p>",
+        "A": "<p>प्रतिस्पर्धी &nbsp;competitive</p>",
+        "B": "<p>सहकारी &nbsp;co-operative</p>",
+        "C": "<p>पूरक &nbsp;complementary</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The contributions of Fayol and Taylor are considered complementary, as Fayol focused on administrative theory while Taylor emphasized scientific management. Thus, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 119,
+      "id": 5984,
+      "question": "<p>व्यवस्थापनको कुन कार्य अन्तर्गत, पदहरू (पदहरू) बीचको सम्बन्ध व्याख्या गरिएको छ? Under what function of management, the relationship between posts (positions) is explained?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>संगठन &nbsp;organization</p>",
+        "C": "<p>संचार &nbsp;communication</p>",
+        "D": "<p>पर्यवेक्षण &nbsp;supervision</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The organization function of management explains the relationship between posts (positions) within a structure, defining roles and responsibilities. Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 120,
+      "id": 5983,
+      "question": "<p>नोकरशाही भन्नाले -------- द्वारा विशेषता भएको संगठनलाई बुझाउँछ। Bureaucracy implies an organization characterized by --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>नियम र नियमहरू &nbsp;Rules and regulations</p>",
+        "B": "<p>नीति र प्रक्रियाहरू &nbsp;policies and procedures</p>",
+        "C": "<p>कामको विभाजन &nbsp;Division of work</p>",
+        "D": "<p><strong>माथिका सबै &nbsp;</strong>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Bureaucracy implies an organization characterized by rules and regulations, policies and procedures, and division of work. Thus, the correct answer is D, as it includes all these aspects.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 121,
+      "id": 5982,
+      "question": "<p>नोकरशाही सिद्धान्तको अर्थ -------- हो Bureaucracy theory means --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>व्यवस्थापन कार्यहरू र प्रशासनिक सिद्धान्तहरूको विकास The development of management functions and administrative principles</p>",
+        "B": "<p>कामको वैज्ञानिक अध्ययन &nbsp;A scientific study of work</p>",
+        "C": "<p>अधिकार र प्रत्यायोजनको साझा जिम्मेवारी &nbsp;A shared responsibility of authority and delegation</p>",
+        "D": "<p>&nbsp;तर्कसंगत-कानूनी अधिकार संरचनामा आधारित आदेशको पदानुक्रम &nbsp;A hierarchy of command based on a rational - legal authority structure</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Bureaucracy theory refers to a hierarchy of command based on a rational-legal authority structure, emphasizing clear roles and responsibilities. Therefore, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 122,
+      "id": 5981,
+      "question": "<p>नोकरशाही सिद्धान्त -------- द्वारा प्रस्ताव गरिएको थियो। Bureaucracy theory was proposed by --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>एफ.डब्लु. टेलर &nbsp;F.W. Taylor</p>",
+        "B": "<p>हेनरी फेयोल &nbsp;Henry Fayal</p>",
+        "C": "<p>म्याक्स वेबर &nbsp;Max Weber</p>",
+        "D": "<p>एफ.एल. ब्रेच &nbsp;F.L. Brech</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Max Weber proposed the bureaucracy theory, focusing on structured organizational hierarchies and formal rules. Hence, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 123,
+      "id": 5980,
+      "question": "<p>पहिलो व्यवस्थापन सिद्धान्तहरू ------ द्वारा विकसित गरिएको थियो। The first management principles were developed by ------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>एफ.डब्लु. टेलर &nbsp;F.W. Taylor</p>",
+        "B": "<p>चार्ल्स ह्यान्डी &nbsp;Charles Handy</p>",
+        "C": "<p>हेनरी फेयोल &nbsp;Henry Fayal</p>",
+        "D": "<p>भिक्टर मेल्ड्र्यू &nbsp;Victor Meldrew</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Henry Fayol is credited with developing the first management principles, emphasizing administrative functions and management theory. Thus, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 124,
+      "id": 6005,
+      "question": "<p>सुरुमा कुनै निकायले गर्ने गतिविधिहरूको विस्तृत सूची बनाउने, त्यसपछि कामको प्रकृतिलाई विचार गरी गतिविधिहरूको वर्गीकरण गर्ने र त्यसपछि समान प्रकारको काम र कार्यभारलाई ध्यानमा राखेर पद तोक्ने काम व्यवस्थापनको __________ कार्य हो। At first making a detail list of activities to be performed by an entity, then classifying the activities thinking on the nature of the job and then assigning them to a position considering similar type of job and work load is __________ function of management.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>आयोजना गर्दै &nbsp;Organizing</p>",
+        "C": "<p>अग्रणी &nbsp;Leading</p>",
+        "D": "<p>नियन्त्रण गर्दै &nbsp;Controlling</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because organizing involves detailing activities, classifying them based on job nature, and assigning them to positions with similar workloads, ensuring efficient management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 125,
+      "id": 6010,
+      "question": "<p>निर्देशनका सिद्धान्तहरूमा -------- समावेश छन् The principles of direction includes --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>मार्फत पछ्याउनुहोस् &nbsp;Follow through</p>",
+        "B": "<p>आदेशको एकता &nbsp;unity of command</p>",
+        "C": "<p>उद्देश्यहरूको सामंजस्य &nbsp;Harmony of objectives</p>",
+        "D": "<p>माथिका सबै &nbsp;all of above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the principles of direction encompass various aspects including follow through, unity of command, and harmony of objectives. All these elements work together to ensure effective leadership and management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 126,
+      "id": 6029,
+      "question": "<p>फ्रेडरिक हर्जबर्गका अनुसार, _____ भनेको काम वरपरका अवस्थाहरूसँग सम्बन्धित तत्वहरू हुन्। According to Frederick Herzberg, _____ are elements associated with conditions surrounding the job.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>स्वच्छता कारकहरू &nbsp;Hygiene factors</p>",
+        "B": "<p>उत्प्रेरक कारकहरू &nbsp;Motivating factors</p>",
+        "C": "<p>&nbsp;आर्थिक कारकहरू &nbsp;Economic factors</p>",
+        "D": "<p>वातावरणीय कारकहरू &nbsp;Environmental factors</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Frederick Herzberg identified hygiene factors as elements associated with the conditions surrounding the job. These factors are essential for preventing dissatisfaction, making option A the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 127,
+      "id": 6028,
+      "question": "<p>हर्ट्जबर्गका अनुसार, मानिसका _____ प्रकारका आवश्यकताहरू हुन्छन्। According to Hertzberg's, man has _____ categories of needs.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp;तीन &nbsp;Three</p>",
+        "B": "<p>चार &nbsp;four</p>",
+        "C": "<p>छ &nbsp;six</p>",
+        "D": "<p>दुई &nbsp;two</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>According to Herzberg, there are two categories of needs: hygiene factors and motivating factors. Therefore, option D is correct as it refers to the two distinct categories he identified.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 128,
+      "id": 6027,
+      "question": "<p>मास्लोले आफ्नो पदानुक्रममा विचार गरेका छैनन्: Maslow in his hierarchy has not considered:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>मनोवैज्ञानिक आवश्यकताहरु &nbsp;psychological needs</p>",
+        "B": "<p>सुरक्षा आवश्यकताहरू &nbsp;security needs</p>",
+        "C": "<p>धनी आवश्यकताहरू &nbsp;wealthy needs</p>",
+        "D": "<p>अस्तित्व आवश्यकता &nbsp;existence needs</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Maslow's hierarchy does not include wealthy needs as a distinct category. Instead, it focuses on psychological, security, and existence needs, making option C the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 129,
+      "id": 6025,
+      "question": "<p>मास्लोको आवश्यकताको पदानुक्रम सिद्धान्त अनुसार, मानव आवश्यकताहरूलाई निम्न महत्वको पदानुक्रममा व्यवस्थित गरिनुपर्छ -------- According to Maslow's Hierarchy of needs theory, human needs are to be arranged in the following hierarchy of importance --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>शारीरिक आवश्यकताहरू, सामाजिक आवश्यकताहरू, सुरक्षा आवश्यकताहरू, सम्मान आवश्यकताहरू र आत्म-प्राप्ति आवश्यकताहरू Physiological needs, social needs, safety needs, esteem needs &amp; self actualization needs</p>",
+        "B": "<p>शारीरिक आवश्यकताहरू, सामाजिक आवश्यकताहरू, सुरक्षा आवश्यकताहरू, सम्मान आवश्यकताहरू र आत्म-प्राप्ति आवश्यकताहरू Physiological needs, safety needs, esteem needs, social needs &amp; self actualization needs</p>",
+        "C": "<p>सुरक्षा आवश्यकताहरू, शारीरिक आवश्यकताहरू, सामाजिक आवश्यकताहरू, सम्मान आवश्यकताहरू र आत्म-प्राप्ति आवश्यकताहरू &nbsp;Safety needs, physiological needs, social needs, esteem needs &amp; self actualization needs</p>",
+        "D": "<p>शारीरिक आवश्यकताहरू, सुरक्षा आवश्यकताहरू, सामाजिक आवश्यकताहरू, सम्मान आवश्यकताहरू र आत्म-प्राप्ति आवश्यकताहरू &nbsp;Physiological needs, safety needs, social needs, esteem needs &amp; self actualization needs</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Maslow's Hierarchy of Needs is structured as follows: physiological needs, safety needs, social needs, esteem needs, and finally self-actualization needs. This order reflects the progression from basic survival needs to higher-level psychological needs, making option D the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 130,
+      "id": 6016,
+      "question": "<p>कुन प्रकारको नेतृत्व करिश्मासँग सम्बन्धित छ? Which type of leadership is related to charisma?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>व्यवस्थापकीय &nbsp;Managerial</p>",
+        "B": "<p>परिवर्तनकारी &nbsp;Transformational</p>",
+        "C": "<p>साझेदारी गरियो &nbsp;Shared</p>",
+        "D": "<p>लाइसेज - फेयर &nbsp;Laissez - faire</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Transformational leadership is characterized by charisma, as it inspires and motivates followers to achieve higher levels of performance and personal development. Charismatic leaders create a strong emotional connection with their team, fostering an environment of trust and enthusiasm.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 131,
+      "id": 6015,
+      "question": "<p>व्यवस्थापन प्रक्रिया योजना, नियन्त्रण, संगठन र ________ को प्रक्रिया हो। Management Process is a process of planning, controlling, organizing &amp; ________</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अग्रणी &nbsp;Leading</p>",
+        "B": "<p>&nbsp; प्रेरणा &nbsp;Motivation</p>",
+        "C": "<p>निर्णय लिने &nbsp;Decision Making</p>",
+        "D": "<p>समन्वय &nbsp;Co-ordination</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the management process includes planning, controlling, organizing, and leading, which is essential for guiding teams and achieving objectives.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 132,
+      "id": 6013,
+      "question": "<p>&nbsp;निरंकुश नेतृत्व निम्न विशेषताहरूद्वारा विशेषता गरिएको छ: Autocratic leadership is characterized by:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अधिकारको अधिकतम केन्द्रीकरण &nbsp;Maximum Centralization of authority</p>",
+        "B": "<p>एकपक्षीय निर्णय<strong> &nbsp;</strong>unilateral decision making</p>",
+        "C": "<p>एकतर्फी सञ्चार &nbsp;One-way communication</p>",
+        "D": "<p>यी सबै &nbsp;all of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because autocratic leadership is characterized by maximum centralization of authority, unilateral decision making, and one-way communication. All these features define the autocratic style, making option D the most comprehensive choice.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 133,
+      "id": 6012,
+      "question": "<p>प्रत्येक सफल नेतामा हुनुपर्छ Every successful leader must have</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>नेतृत्व गर्ने चाहना &nbsp;The desire to lead</p>",
+        "B": "<p>संस्थाको लक्ष्य र दृष्टिकोणप्रति प्रतिबद्धता &nbsp;Commitment to the mission and vision of the organization</p>",
+        "C": "<p>निष्ठा &nbsp;Integrity</p>",
+        "D": "<p>माथिका सबै &nbsp;All of above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because every successful leader must possess the desire to lead, commitment to the mission and vision of the organization, and integrity. These qualities are essential for effective leadership and achieving organizational goals.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 134,
+      "id": 6011,
+      "question": "<p>नेतृत्व भनेको -------- होइन Leadership is not a --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>ऐन &nbsp;Act</p>",
+        "B": "<p>क्षमता &nbsp;Capacity</p>",
+        "C": "<p>कला &nbsp;Art</p>",
+        "D": "<p>पोस्ट &nbsp;Post</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because leadership is not merely a post; it involves actions, skills, and the ability to inspire others.&nbsp;</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 135,
+      "id": 5979,
+      "question": "<p>हेनरी फेयलको अनुभवमा आधारित व्यवस्थापनका सिद्धान्तहरू ------ हुन्। Principles of management based on Henry Fayal experience are ------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>काम को विभाजन &nbsp;division of work</p>",
+        "B": "<p>दिशाको एकता &nbsp;Unity of direction</p>",
+        "C": "<p>अधिकार र जिम्मेवारी &nbsp;authority and responsibility</p>",
+        "D": "<p>माथिका सबै &nbsp;all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Henry Fayol's principles of management include division of work, unity of direction, and authority and responsibility. Therefore, the correct answer is D, as it encompasses all these principles.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 136,
+      "id": 6323,
+      "question": "<p>तलका मध्ये कुन कथन सही छ? Which one of the following is correct statement?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना वास्तवमा भविष्यको कार्यक्रमको व्यवस्थित प्रतिनिधित्व हो। &nbsp;Planning actually is systematic representation of future program</p>",
+        "B": "<p>योजनाले प्रेरणालाई जनाउँछ &nbsp;Planning denotes motivation</p>",
+        "C": "<p>योजनाले पर्यवेक्षणलाई जनाउँछ &nbsp;Planning denotes supervision</p>",
+        "D": "<p>योजनाले नेतृत्व शैलीलाई जनाउँछ &nbsp;Planning denotes leadership style</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because planning is fundamentally about creating a systematic representation of future programs. It involves outlining objectives and the steps necessary to achieve them, ensuring a structured approach to future actions.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 137,
+      "id": 6234,
+      "question": "<p>व्यवस्थापनको पहिलो र प्रमुख कार्य -------- हो। The first and foremost function of management is --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>आयोजना गर्दै &nbsp;Organizing</p>",
+        "C": "<p>नियन्त्रण गर्दै &nbsp;Controlling</p>",
+        "D": "<p>समन्वय &nbsp;Coordination</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because planning is the first and foremost function of management. It involves setting objectives and determining the best course of action to achieve them, serving as the foundation for all subsequent management activities.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 138,
+      "id": 6228,
+      "question": "<p>मानव जातिप्रतिको सिद्धान्त X दृष्टिकोण ________ Theory X approach to human beings ________</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>संस्थामा ध्यान केन्द्रित गर्नुहोस् र मानिसहरूले आफ्नो ख्याल आफैं राख्नेछन्। &nbsp;Focus on the organization and people will take care of themselves</p>",
+        "B": "<p>हामीले सामना गरिरहेको परिस्थितिको आधारमा यसले मानिसहरूलाई फरक-फरक तरिकाले व्यवहार गर्छ। &nbsp;It treats people differently in different ways based on the situation we are facing</p>",
+        "C": "<p>मानिसहरूलाई कडा परिश्रम गर्न लगाउने एक मात्र तरिका भनेको उनीहरूलाई कडा दबाब दिनु हो। &nbsp;The only way to get people to work hard is to push them hard</p>",
+        "D": "<p>एक्लै छोड्दा मानिसहरूले राम्रो काम गर्छन् &nbsp;People work best if left alone</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the Theory X approach posits that the only way to get people to work hard is to push them hard. This reflects a belief that employees are inherently unmotivated and need external pressure to perform.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 139,
+      "id": 6227,
+      "question": "<p>सिद्धान्त X र सिद्धान्त Y, मानिसहरूको प्रकृतिको बारेमा दुई धारणाहरू, _____ द्वारा प्रस्तावित Theory X and Theory Y, two sets of assumptions about the nature of people, proposed by _____</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अब्राहम मास्लो &nbsp;Abraham Maslow</p>",
+        "B": "<p>म्याकग्रेगर &nbsp;McGregor</p>",
+        "C": "<p>हर्जबर्ग &nbsp;Herzberg</p>",
+        "D": "<p>म्याक्लेल्याण्ड &nbsp;McClelland</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because Theory X and Theory Y were proposed by Douglas McGregor. These theories describe two contrasting views of human motivation and management, with Theory X assuming that people are inherently lazy and require control.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 140,
+      "id": 6226,
+      "question": "<p>तलका मध्ये कुन आन्तरिक प्रेरक शक्ति होइन? Which of the following is not an internal motivational force?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>लक्ष्यहरू &nbsp;Goals</p>",
+        "B": "<p>मनोवृत्ति &nbsp;Attitude</p>",
+        "C": "<p>आवश्यकताहरू &nbsp;Needs</p>",
+        "D": "<p>प्रतिक्रिया &nbsp;Feedback</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because feedback is not considered an internal motivational force. Instead, it is an external factor that influences motivation, while goals, attitude, and needs are internal drivers that motivate individuals.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 141,
+      "id": 6224,
+      "question": "<p>डगलस म्याकग्रेगरको प्रेरणाको सिद्धान्त X र &nbsp;सिद्धान्त Y ले मानव जातिको बारेमा दुई फरक………. दृष्टिकोण प्रस्तुत गरे ? &nbsp;Douglas McGregor's theory X and Theory Y of motivation proposed two distinct views of Human beings, \\(...\\)</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सन्तुष्ट र असन्तुष्ट (Satisfied and dissatisfied)&nbsp;</p>",
+        "B": "<p>निराशावादी र आशावादी (pessimistic and optimistic)</p>",
+        "C": "<p>सकारात्मक र नकारात्मक (Positive and negative)</p>",
+        "D": "<p>खुशी र दुखी (happy and sad)</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Douglas McGregor's Theory X and Theory Y propose two distinct views of human beings: pessimistic and optimistic. Theory X views employees negatively, while Theory Y is more positive.&nbsp;</p><p>Douglas McGregor proposed:</p><h4>🔹 Theory X (Pessimistic view)</h4><ul><li>Employees are lazy</li><li>Avoid responsibility</li><li>Need strict control</li></ul><h4>🔹 Theory Y (Optimistic view)</h4><ul><li>Employees are self-motivated</li><li>Seek responsibility</li><li>Can be creative</li></ul><p>👉 Hence, it represents: <strong>Pessimistic vs Optimistic view of human behavior</strong></p><h4>&nbsp;Why others are incorrect:</h4><ul><li><strong>Satisfied / dissatisfied</strong> → Not the theory concept</li><li><strong>Positive / negative</strong> → Too vague</li><li><strong>Happy / sad</strong> → Emotional state, not management theory</li></ul><p>👉 <strong>Theory X = Negative/Pessimistic</strong><br>👉 <strong>Theory Y = Positive/Optimistic</strong></p>",
+      "difficulty": 2
+    },
+    {
+      "number": 142,
+      "id": 6223,
+      "question": "<p>सिद्धान्त ……… कामदारहरूको बारेमा सकारात्मक धारणाहरूमा आधारित छ। Theory ……… is based on positive assumptions about workers.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Z</p>",
+        "B": "<p>X</p>",
+        "C": "<p>Y</p>",
+        "D": "<p>C</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Theory Y is characterized by positive assumptions about workers, suggesting they are self-motivated and capable of self-direction. Therefore, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 143,
+      "id": 6222,
+      "question": "<p>एक सिद्धान्त \\(Y\\) प्रबन्धकको रूपमा, तपाईं विश्वास गर्नुहुन्छ कि तपाईंका कर्मचारीहरू \\(...\\) As a Theory \\(Y\\) manager, you believe that your employees \\(...\\)</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>काम मन पर्दैन र सम्भव भएसम्म त्यसबाट बच्नेछु। &nbsp;Dislike work and will avoid it if possible</p>",
+        "B": "<p>अधिकारको पदानुक्रम र धेरै नियम र विनियमहरू चाहिन्छ &nbsp;Need a hierarchy of authority and lots of rules and regulations</p>",
+        "C": "<p>आफ्ना सबै कार्यहरूमा मानक पद्धतिमा प्रशिक्षित हुनुपर्छ &nbsp;Should be trained to standard methodology in all their tasks</p>",
+        "D": "<p>संगठनात्मक लक्ष्यहरू प्राप्त गर्न आत्म-प्रेरित र आत्म-निर्देशित छन् &nbsp;Are self-motivated and self-directed toward achieving organizational goals</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>As a Theory Y manager, the belief is that employees are self-motivated and self-directed towards achieving organizational goals. This reflects a positive view of workers, making D the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 144,
+      "id": 6221,
+      "question": "<p>निरंकुश नेतृत्वका फाइदाहरू के के हुन्? &nbsp;What are the advantages of autocratic leadership?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>बलियो नेतृत्व &nbsp;Strong leadership</p>",
+        "B": "<p>द्रुत निर्णय &nbsp;quick decision</p>",
+        "C": "<p>कडा अनुशासन &nbsp;Strict discipline</p>",
+        "D": "<p>माथिका सबै &nbsp;all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because autocratic leadership has several advantages, including strong leadership, quick decision-making, and strict discipline, which can be beneficial in certain organizational contexts.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 145,
+      "id": 6220,
+      "question": "<p>कर्मचारीहरूलाई यसद्वारा सुझाव दिइएका उत्प्रेरक कारकहरू के के हुन्/छन्? What is/are the motivating factors of hereby suggested to employees?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>उपलब्धि &nbsp;Achievement</p>",
+        "B": "<p>मान्यता &nbsp;recognition</p>",
+        "C": "<p>आफै काम &nbsp;work itself</p>",
+        "D": "<p>माथिका सबै &nbsp;all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because all the options listed—achievement, recognition, and work itself—are motivating factors that can enhance employee satisfaction and drive performance.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 146,
+      "id": 6237,
+      "question": "<p>तलका मध्ये कुन व्यवस्थापनको विशेषता होइन? Which are of the following is not a characteristic of management?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>प्रकृतिमा गतिशील &nbsp;Dynamic in nature</p>",
+        "B": "<p>लक्ष्य उन्मुख &nbsp;goal oriented</p>",
+        "C": "<p>एकल मानिस गतिविधि &nbsp;Single man activity</p>",
+        "D": "<p>प्रकृतिमा विश्वव्यापी &nbsp;universal in nature</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because management is not a single man activity; it involves a team of individuals working together towards common goals. Management is inherently collaborative and requires diverse skills and perspectives.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 147,
+      "id": 6239,
+      "question": "<p>\"उद्देश्यद्वारा व्यवस्थापन (MBO)\" को सिद्धान्त कसले प्रस्तुत गरेका थिए? Who introduced the principle of \"Management by Objectives (MBO)\"?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>वुडरो विल्सन &nbsp;Woodrow Wilson</p>",
+        "B": "<p>म्याक्स वेबर &nbsp;Max Weber</p>",
+        "C": "<p>अब्राहम मास्लो &nbsp;Abraham Maslow</p>",
+        "D": "<p>पिटर ड्रकर &nbsp;Peter Drucker</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because Peter Drucker is credited with introducing the concept of Management by Objectives (MBO), emphasizing the importance of setting clear goals and objectives for effective management.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 148,
+      "id": 6321,
+      "question": "<p>विकल्पहरू मध्येबाट उत्तम कार्यविधि छनौट गर्नुलाई ________ भनिन्छ। Selecting a best course of action among the alternatives is called as ________.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>(क) निर्णय लिने &nbsp;(a) Decision making</p>",
+        "B": "<p>(b) योजना &nbsp;(b) planning</p>",
+        "C": "<p>(c) आयोजन &nbsp;(c) organizing</p>",
+        "D": "<p>(d) नियन्त्रण &nbsp;(d) controlling</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because decision making refers to the process of selecting the best course of action among alternatives. It is a critical management function that guides planning, organizing, and controlling efforts to achieve desired outcomes.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 149,
+      "id": 6316,
+      "question": "<p>कुन संगठनको सिद्धान्त होइन? Which one is not the principle of organizing?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>प्राधिकरणको सिद्धान्त &nbsp;Principle of Authority</p>",
+        "B": "<p>आदेशको एकताको सिद्धान्त &nbsp;principle of unity of command</p>",
+        "C": "<p>उद्देश्यहरूको एकताको सिद्धान्त &nbsp;Principle of unity of objectives</p>",
+        "D": "<p>प्रेरणा &nbsp;motivation</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because motivation is not a principle of organizing; rather, it is a separate function that influences employee performance and satisfaction.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 150,
+      "id": 6306,
+      "question": "<p>सहभागिता, मान्यता र शक्ति -------- का केही उदाहरणहरू हुन्। Participation, recognition and power are some of the examples of --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आर्थिक प्रेरणा &nbsp;Financial motivation</p>",
+        "B": "<p>गैर-आर्थिक प्रेरणा &nbsp;non-financial motivation</p>",
+        "C": "<p>बाह्य प्रेरणा &nbsp;Extrinsic motivation</p>",
+        "D": "<p>आन्तरिक प्रेरणा &nbsp;intrinsic motivation</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because participation, recognition, and power are examples of non-financial motivation, which focuses on intrinsic rewards rather than monetary incentives. Non-financial motivations enhance employee satisfaction and engagement.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 151,
+      "id": 6305,
+      "question": "<p>प्रेरणाको अपेक्षा सिद्धान्त प्रतिपादन गर्ने विद्वान को हुन्? Who is the scholar that propounded the Expectancy Theory of Motivation?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अब्राहम मास्लो &nbsp;Abraham Maslow</p>",
+        "B": "<p>फ्रेडरिक हर्जबर्ग &nbsp;Frederick Herzberg</p>",
+        "C": "<p>डगलस म्याकग्रेगर &nbsp;Douglas McGregor</p>",
+        "D": "<p>Victor Vroom</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because Victor Vroom is the scholar who developed the Expectancy Theory of Motivation. This theory focuses on the mental processes regarding choice and the expected outcomes of actions.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 152,
+      "id": 6304,
+      "question": "<p>ERG प्रेरणा सिद्धान्तमा, 'R' अक्षरले केलाई जनाउँछ? In the ERG Theory of Motivation, what does the letter 'R' stand for?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Readiness</p>",
+        "B": "<p>Rational</p>",
+        "C": "<p>Relatedness</p>",
+        "D": "<p>Responsiveness</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because in the ERG Theory of Motivation, 'R' stands for Relatedness. This aspect emphasizes the importance of interpersonal relationships and social connections in motivating individuals.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 153,
+      "id": 6303,
+      "question": "<p>प्रेरणाको लक्ष्य सिद्धान्तको बारेमा तलका मध्ये कुन कथन सत्य छ? Which of the following statements is true about the goal theory of motivation?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सजिलो लक्ष्य भएका मानिसहरूले कठिन लक्ष्य भएका मानिसहरू भन्दा राम्रो प्रदर्शन गर्नेछन्। &nbsp;People with easier goals will perform better than people with difficult goals.</p>",
+        "B": "<p>लक्ष्यप्रति व्यक्ति र प्रतिबद्धताको स्तरले खर्च गरिएको प्रयासको स्तरलाई नियन्त्रण गर्दैन। &nbsp;A person &amp; level of commitment to a goal will not regulate the level of effort expended.</p>",
+        "C": "<p>कठिन लक्ष्य भएका मानिसहरूले सजिलो लक्ष्य भएका मानिसहरू भन्दा राम्रो प्रदर्शन गर्नेछन्। &nbsp;People with difficult goals will perform better than people with easier goals.</p>",
+        "D": "<p>अनुसन्धानले देखाएको छ कि लक्ष्य-निर्धारण र कार्यसम्पादन बीचको सम्बन्धको सन्दर्भमा लक्ष्य सिद्धान्त र प्रेरणामा यसको प्रभावको लागि थोरै समर्थन छ। &nbsp;Research has shown that there is little support for the goal theory and its effects on motivation with regard to the relationship between goal-setting and performance.</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because research indicates that people with difficult goals tend to perform better than those with easier goals. This is due to the increased motivation and focus that challenging goals provide, leading to higher performance levels.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 154,
+      "id": 6250,
+      "question": "<p>प्रशासनिक सामान्य सिद्धान्त ___________ को अभिव्यक्ति हो। General theory of administrative is the expression of __________</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>वेबर &nbsp;Weber</p>",
+        "B": "<p>हेनरी फेयोल &nbsp;Henry Fayal</p>",
+        "C": "<p>म्याक्स वेबर &nbsp;Max Weber</p>",
+        "D": "<p>उपयोगी &nbsp;Handy</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the general theory of administration is primarily attributed to Henri Fayol, who emphasized principles such as planning, organizing, leading, and controlling in management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 155,
+      "id": 6246,
+      "question": "<p>तलका मध्ये कुन कार्यहरू व्यवस्थापनसँग नजिकबाट सम्बन्धित छन्? Which of the following functions are closely related to management?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना र आयोजन &nbsp;Planning &amp; Organizing</p>",
+        "B": "<p>योजना र नियन्त्रण &nbsp;Planning &amp; Controlling</p>",
+        "C": "<p>कर्मचारी व्यवस्थापन र नियन्त्रण &nbsp;Staffing &amp; Controlling</p>",
+        "D": "<p>योजना र कर्मचारी &nbsp;Planning &amp; Staffing</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because planning and controlling are closely related functions in management. Planning sets objectives and determines the means to achieve them, while controlling ensures that the plans are being followed and objectives are met.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 156,
+      "id": 6241,
+      "question": "<p>तलका मध्ये कुन संगठनको सिद्धान्त अन्तर्गत पर्दैन? Which of the following does not lie under principle of organization?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आदेशको एकता &nbsp;Unity of command</p>",
+        "B": "<p>व्यापकता &nbsp;pervasiveness</p>",
+        "C": "<p>शक्ति प्रत्यायोजन &nbsp;delegation of power</p>",
+        "D": "<p>पदानुक्रम &nbsp;hierarchy</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because pervasiveness does not specifically relate to the principles of organization, unlike unity of command, delegation of power, and hierarchy, which are foundational organizational principles.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 157,
+      "id": 6219,
+      "question": "<p>तलका मध्ये कुन प्रेरणासँग सम्बन्धित छ? Which of the following is related with Motivation?</p>",
+      "question_image": null,
+      "options": {
+        "D": "<p>अग्रणी &nbsp;Leading</p>",
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>विभागीय निर्णय &nbsp;Departmental decision</p>",
+        "C": "<p>नियन्त्रण गर्दै &nbsp;Controlling</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because leading is closely associated with motivation. Effective leaders inspire and motivate their teams to achieve high performance and foster a positive work environment.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 158,
+      "id": 6217,
+      "question": "<p>___ नेतृत्व शैली भनेको नेताको आफ्ना मातहतका कर्मचारीहरूको क्षमतामा विश्वासको अभिव्यक्ति हो। The ___ leadership style is an expression of the leader's trust in the abilities of his subordinates.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सहभागी &nbsp;Participative</p>",
+        "B": "<p>प्रतिनिधि &nbsp;delegative</p>",
+        "C": "<p>अधिनायकवादी &nbsp;authoritarian</p>",
+        "D": "<p>माथिका सबै &nbsp;all of above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the participative leadership style reflects a leader's trust in their subordinates' abilities by involving them in decision-making processes, promoting collaboration and empowerment.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 159,
+      "id": 6216,
+      "question": "<p>म्याकग्रेगरको सिद्धान्त X का धारणाहरू के के हुन्? What are the assumptions of Theory X of McGregor?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>औसत व्यक्तिलाई काम मन पर्दैन र यदि सम्भव भएमा उनी कामबाट टाढा रहन्छन्। &nbsp;The average person dislikes work and will avoid if she /he can.</p>",
+        "B": "<p>त्यसकारण धेरैजसो मानिसहरूलाई संगठनको वस्तुनिष्ठताप्रति सजायको धम्की दिन बाध्य पार्नुपर्छ। &nbsp;Therefore most people must be forced with the threat of punishment towards organization objectivities</p>",
+        "C": "<p>दुबै a र b &nbsp;both a and b</p>",
+        "D": "<p>माथिको कुनै पनि छैन &nbsp;none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The assumptions of Theory X include that the average person dislikes work and must be coerced to achieve organizational objectives. Both statements A and B are true, making C the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 160,
+      "id": 6203,
+      "question": "<p>संगठनात्मक लक्ष्यहरू पूरा गर्न मानिसहरू र मानव संसाधनहरूको समन्वय गर्नु भनेको निम्न प्रक्रिया हो; Coordinating people and human resources to accomplish organizational goals is the process of;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना</p>",
+        "B": "<p><br>योजना</p>",
+        "C": "<p><br>व्यवस्थापन</p>",
+        "D": "<p>नेतृत्व</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p><br>सही उत्तर D हो किनभने संगठनात्मक लक्ष्यहरू पूरा गर्न मानिसहरू र मानव संसाधनहरूको समन्वय गर्नु व्यवस्थापनको आधारभूत पक्ष हो, जसमा योजना, व्यवस्थापन, नेतृत्व र नियन्त्रण समावेश छ।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 161,
+      "id": 6202,
+      "question": "<p>कुन व्यवस्थापन कार्यमा लक्ष्य र उद्देश्यहरू निर्धारण गर्ने र तिनीहरूलाई पूरा गर्न विशेष योजनाहरू सिर्जना गर्ने समावेश छ?</p><p><br>&nbsp;Which management function involves setting goals and objectives and creating specific plans for completing them?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p><br>योजना</p>",
+        "B": "<p>आयोजना गर्दै</p>",
+        "C": "<p><br>नियन्त्रण गर्दै</p>",
+        "D": "<p>अग्रणी</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p><br>सही उत्तर A हो किनभने योजना भनेको एक व्यवस्थापन कार्य हो जसमा लक्ष्य र उद्देश्यहरू निर्धारण गर्नुका साथै ती प्राप्त गर्न विशिष्ट योजनाहरू सिर्जना गर्नु समावेश छ। यो प्रक्रिया संगठनात्मक प्रयासहरूलाई प्रभावकारी रूपमा मार्गदर्शन गर्न आवश्यक छ।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 162,
+      "id": 6201,
+      "question": "<p>व्यवस्थापकीय नेतृत्वको व्यक्तिगत गुण तलका मध्ये कुन हो? Which of the following is the personal quality of managerial leadership?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp;जिम्मेवारीको भावना &nbsp;Sense of responsibility</p>",
+        "B": "<p>निर्णय क्षमता। &nbsp;judgmental capacity.</p>",
+        "C": "<p>मनोवैज्ञानिक ज्ञान &nbsp;Psychological knowledge</p>",
+        "D": "<p>माथिका सबै &nbsp;all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because all the listed qualities—sense of responsibility, judgmental capacity, and psychological knowledge—are essential personal qualities of effective managerial leadership.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 163,
+      "id": 6200,
+      "question": "<p>सबै निर्णय लिने शक्ति नेतामा केन्द्रीकृत हुन्छ ------- All decision-making power is centralized in the leader is under -------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>निरंकुश शैली &nbsp;Autocratic style</p>",
+        "B": "<p>उदारवादी नेता &nbsp;liberal leader</p>",
+        "C": "<p>लोकतान्त्रिक नेता &nbsp;Democratic leader</p>",
+        "D": "<p>संस्थागत नेता &nbsp;institutional leader</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because in an autocratic style, all decision-making power is centralized in the leader, who makes decisions unilaterally without input from others.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 164,
+      "id": 6199,
+      "question": "<p>नेतृत्व व्यवहार व्यक्तिको केही गुणहरूबाट प्रभावित हुन्छ -------- Leadership behavior is influenced by certain qualities of a person is --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अनुयायी सिद्धान्त &nbsp;Followers theory</p>",
+        "B": "<p>विशेषता सिद्धान्त &nbsp;trait theory</p>",
+        "C": "<p>स्थिति सिद्धान्त &nbsp;Situational theory</p>",
+        "D": "<p>व्यवस्थापकीय ग्रिड &nbsp;managerial grid</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because trait theory emphasizes that leadership behavior is influenced by certain inherent qualities of a person, such as personality traits and characteristics.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 165,
+      "id": 6198,
+      "question": "<p>कार्यसम्पादनको अनुगमन गर्ने, लक्ष्यहरूसँग तुलना गर्ने र कुनै पनि महत्त्वपूर्ण विचलनलाई सच्याउने प्रक्रियालाई -------- भनिन्छ। The process of monitoring performance, comparing it with goals and correcting any significant deviations is known as, --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>आयोजना गर्दै &nbsp;organizing</p>",
+        "C": "<p>अग्रणी &nbsp;leading</p>",
+        "D": "<p>नियन्त्रण गर्दै &nbsp;controlling</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because controlling is defined as the process of monitoring performance, comparing it with goals, and correcting any significant deviations. This ensures that organizational objectives are met efficiently and effectively.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 166,
+      "id": 6197,
+      "question": "<p>अनियमितता पत्ता लगाउन -------- मार्फत सम्भव छ। Detecting irregularities is possible through --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>नियन्त्रण गर्दै</p>",
+        "B": "<p><br>स्टाफिङ</p>",
+        "C": "<p><br>निर्णय गर्ने</p>",
+        "D": "<p><br>निर्णय गर्ने</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p><br>सहि उत्तर A हो किनभने संस्था भित्र अनियमितताहरू पत्ता लगाउन नियन्त्रण आवश्यक छ। यसले प्रबन्धकहरूलाई कार्यसम्पादनको अनुगमन गर्न, योजनाहरूबाट विचलनहरू पहिचान गर्न र लक्ष्यहरूसँग गतिविधिहरू मिलाउन सुधारात्मक कार्यहरू गर्न अनुमति दिन्छ।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 167,
+      "id": 6196,
+      "question": "<p>सबै कुरा योजना अनुसार सम्पन्न भएको सुनिश्चित गर्नु प्रक्रियाको एक हिस्सा हो -------- Ensuring that everything is carried out according to plan is part of the process --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना</p>",
+        "B": "<p>नियन्त्रण गर्दै</p><p><br>&nbsp;</p>",
+        "C": "<p><br>आयोजना गर्दै</p>",
+        "D": "<p>समन्वय गर्दै</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p><br>सही उत्तर B हो किनभने सबै कुरा योजना अनुसार सम्पन्न भएको सुनिश्चित गर्ने प्रक्रिया नियन्त्रणको एक प्रमुख पक्ष हो। यसमा गतिविधिहरूको अनुगमन र संस्थालाई ट्रयाकमा राख्न आवश्यक समायोजनहरू समावेश छन्।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 168,
+      "id": 6194,
+      "question": "<p>निर्णय लिने प्रक्रियाले -------- को सुचारु कार्यमा मद्दत गर्छ। Decision making helps in the smooth function of the --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>समन्वय &nbsp;Coordination</p>",
+        "B": "<p>स्टाफिङ &nbsp;Staffing</p>",
+        "C": "<p>संगठन &nbsp;Organization</p>",
+        "D": "<p>योजना &nbsp;Planning</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Decision making is crucial for the smooth function of an organization because it involves choosing the best course of action to achieve objectives. Effective decision making ensures that resources are allocated efficiently, tasks are coordinated, and goals are met. Thus, the correct answer is C: Organization.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 169,
+      "id": 6204,
+      "question": "<p>नेतृत्वमा कस्ता गुणहरू आवश्यक पर्छन्? What are the qualities required in leadership?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आत्म-विश्वास &nbsp;Self confidence</p>",
+        "B": "<p>परिपक्व व्यवहार &nbsp;matured behavior</p>",
+        "C": "<p>शक्ति प्रयोग गर्ने क्षमता &nbsp;Ability to use power</p>",
+        "D": "<p>माथिका सबै &nbsp;all of above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because effective leadership requires qualities such as self-confidence, matured behavior, and the ability to use power appropriately, all of which contribute to successful leadership.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 170,
+      "id": 6205,
+      "question": "<p>योजना अनुसार सबै कुरा सम्पन्न भएको सुनिश्चित गर्नु प्रक्रियाको एक हिस्सा हो Ensuring everything is carried out according to plan is part of the process of</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>योजना &nbsp;Planning</p>",
+        "B": "<p>नियन्त्रण गर्दै &nbsp;controlling</p>",
+        "C": "<p>आयोजना गर्दै &nbsp;Organizing</p>",
+        "D": "<p>समन्वय गर्दै &nbsp;coordinating</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because ensuring everything is carried out according to plan is part of the controlling process, which involves monitoring and evaluating performance against established standards.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 171,
+      "id": 6215,
+      "question": "<p>कम्पनीको नीति, प्रशासन, सुपरिवेक्षण, पारस्परिक सम्बन्ध, काम गर्ने अवस्था र तलबलाई निम्न रूपमा चित्रण गरिएको छ: Company policy, administration, supervision, interpersonal relations, working conditions, and salary are characterized as:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>उपलब्धि कारकहरू &nbsp;Achievement factors</p>",
+        "B": "<p>वृद्धि कारकहरू &nbsp;Growth factors</p>",
+        "C": "<p>उत्प्रेरक कारकहरू &nbsp;Motivating factors</p>",
+        "D": "<p>स्वच्छता कारकहरू &nbsp;Hygiene factors</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because hygiene factors, according to Herzberg's Two-Factor Theory, include company policy, administration, supervision, interpersonal relations, working conditions, and salary. These factors do not lead to job satisfaction but can cause dissatisfaction if not adequately addressed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 172,
+      "id": 6214,
+      "question": "<p>संस्थामा गतिविधिहरू र स्रोतहरूको समूहीकरण निम्न कार्यहरू हुन्: Grouping activities and resources in an organization is a function of:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp;अग्रणी &nbsp;Leading</p>",
+        "B": "<p>आयोजना गर्दै &nbsp;Organizing</p>",
+        "C": "<p>समन्वय &nbsp;Coordination</p>",
+        "D": "<p>अनुगमन &nbsp;Monitoring</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because organizing is fundamentally about grouping activities and resources to achieve organizational goals, making it a key management function.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 173,
+      "id": 6213,
+      "question": "<p>\"प्रेरणाको मार्ग लक्ष्य सिद्धान्त\" यस सिद्धान्तको कसले प्रस्ताव गरिएको थियो; \"Path goal theory of motivation\" theory was proposed by;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>J.D. Thompson</p>",
+        "B": "<p>G.M. Stalker</p>",
+        "C": "<p>Robert House</p>",
+        "D": "<p>Abraham Maslow</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the Path Goal Theory of Motivation was developed by Robert House. This theory emphasizes how leaders can motivate their followers by defining goals and clarifying the path to achieve them.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 174,
+      "id": 6212,
+      "question": "<p>हर्जबर्गका अनुसार _____ कामको सन्तुष्टि कारक हो जसले कामको असन्तुष्टि निम्त्याउँछ। According to Herzberg _____ are job content factors which lead to job dis-satisfaction.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>उत्प्रेरकहरू। &nbsp;Motivators.</p>",
+        "B": "<p>सन्दर्भ कारकहरू &nbsp;Context factors</p>",
+        "C": "<p>स्वच्छता कारकहरू &nbsp;Hygiene factors</p>",
+        "D": "<p>मनोवैज्ञानिक कारकहरू &nbsp;Psychological factors</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because hygiene factors, as identified by Herzberg, are job content factors that lead to job dissatisfaction when they are inadequate. These include aspects like salary and working conditions, which do not motivate but can cause discontent.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 175,
+      "id": 6211,
+      "question": "<p>तलका मध्ये कुन गैर-वित्तीय प्रेरणा होइन? Which of the following is not a non-financial motivation?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>स्थिति &nbsp;Status</p>",
+        "B": "<p>रोजगारी संवर्धन &nbsp;job enrichment</p>",
+        "C": "<p>बोनस &nbsp;bonus</p>",
+        "D": "<p>&nbsp; कर्मचारी प्रगति &nbsp;employees progress</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>A bonus is a financial motivation, while status, job enrichment, and employee progress are non-financial. Therefore, the correct answer is C, as it identifies the financial motivation.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 176,
+      "id": 6210,
+      "question": "<p>कुन सिद्धान्तले मानिसहरू स्वाभाविक रूपमा अल्छी हुन्छन् र सम्भव भएसम्म काम र जिम्मेवारीबाट बच्नेछन् भनेर मान्दछ? Which theory assumes that people are naturally lazy and will avoid work and responsibilities if possible?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Theory X</p>",
+        "B": "<p>Theory Y</p>",
+        "C": "<p>Theory Z</p>",
+        "D": "<p>None</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because Theory X assumes that people are naturally lazy and will avoid work and responsibilities if possible. This theory suggests that strict supervision and control are necessary to ensure productivity.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 177,
+      "id": 6209,
+      "question": "<p>योजनाको अन्तिम परिणाम तलका मध्ये कुन हो? Which of the following is the ultimate end result of planning?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>लक्ष्य &nbsp;Target</p>",
+        "B": "<p>उपलब्धि &nbsp;achievement</p>",
+        "C": "<p>उद्देश्य &nbsp;objective</p>",
+        "D": "<p>लक्ष्य उपलब्धि &nbsp;goal achievement</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because planning culminates in goal achievement, which is the ultimate purpose of any planning process. A target, achievement, and objective are all components of planning, but they do not encompass the final result as comprehensively as goal achievement does.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 178,
+      "id": 6207,
+      "question": "<p>कुन व्यवस्थापकीय कार्यले कर्मचारीहरूलाई कार्यसम्पादन सुधार गर्न र कर्पोरेट उद्देश्यहरू प्राप्त गर्न प्रभाव पार्ने र उत्प्रेरित गर्ने कुरामा ध्यान दिन्छ? Which managerial function gives attention to influencing and motivating employees to improve performance and achieve corporate objectives?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अग्रणी &nbsp;Leading</p>",
+        "B": "<p>आयोजना गर्दै organizing</p>",
+        "C": "<p>कर्मचारी समायोजन &nbsp;staffing</p>",
+        "D": "<p>नियन्त्रण गर्दै &nbsp;controlling</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The leading function of management focuses on influencing and motivating employees to enhance their performance and align with corporate objectives. Effective leadership fosters a productive work environment and drives team success.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 179,
+      "id": 6206,
+      "question": "<p>________, मानिसहरूको व्यवहारलाई प्रभाव पार्ने प्रक्रिया हो जसले गर्दा उनीहरूलाई काम प्राप्त गर्न स्वेच्छाले प्रयास गर्न बाध्य पार्छ। ________, is the process of influencing the behavior of people making them strive voluntarily towards achievement of job.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>प्रेरणा &nbsp;Motivation</p>",
+        "B": "<p>संचार &nbsp;communication</p>",
+        "C": "<p>नेतृत्व &nbsp;leadership</p>",
+        "D": "<p>निर्देशन &nbsp;directing</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Leadership is the process of influencing others to strive voluntarily towards achieving organizational goals. It involves guiding and motivating individuals to work together effectively, making it a crucial aspect of management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 180,
+      "id": 6186,
+      "question": "<p><br>प्रेरणाको पदानुक्रम सिद्धान्त निम्न द्वारा दिइएको छ: Hierarchy Theory of Motivation is given by:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Wright Man राइट मान्छे</p>",
+        "B": "<p><br>FW टेलर</p>",
+        "C": "<p>मास्लो</p>",
+        "D": "<p>लुथर गुलिक</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p><br>प्रेरणाको पदानुक्रम सिद्धान्त अब्राहम मास्लो द्वारा विकसित गरिएको थियो। उनको सिद्धान्तले मानव आवश्यकताहरूको स्तरलाई रूपरेखा दिन्छ, जसले विकल्प C लाई सही उत्तर बनाउँछ।</p>",
+      "difficulty": 1
+    }
+  ]
+}

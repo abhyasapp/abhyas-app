@@ -1,0 +1,2963 @@
+{
+  "subject": "GK",
+  "chapter": "Current periodic plan of Nepal",
+  "chapter_id": 260,
+  "count": 197,
+  "questions": [
+    {
+      "number": 1,
+      "id": 41376,
+      "question": "What is the target set for birth registration of children under five years of age by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "85%",
+        "B": "90%",
+        "C": "95%",
+        "D": "100%"
+      },
+      "correct_answer": "D",
+      "solution": "The plan aims to achieve universal birth registration (100 percent) for children under five years of age, expanding from 74 percent recorded in FY 2022/23.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 41343,
+      "question": "What percentage of the population is targeted to be covered by health insurance by the end of the Sixteenth Plan period?",
+      "question_image": null,
+      "options": {
+        "A": "50%",
+        "B": "60%",
+        "C": "70%",
+        "D": "80%"
+      },
+      "correct_answer": "C",
+      "solution": "The Sixteenth Plan aims to expand health insurance coverage from 21% in FY 2022/23 to 70% of the population by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 41342,
+      "question": "The Sixteenth Plan aims to increase the percentage of households having registered houses or land in the name of women to what level by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "28.0%",
+        "B": "30.0%",
+        "C": "35.0%",
+        "D": "40.0%"
+      },
+      "correct_answer": "C",
+      "solution": "The plan aims to raise female property ownership (house, land, or both) from 23.8% in FY 2022/23 to 35% by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 41341,
+      "question": "What is the targeted limit for annual average consumer price inflation by the final year of the Sixteenth Plan (FY 2028/29)?",
+      "question_image": null,
+      "options": {
+        "A": "4.0%",
+        "B": "5.0%",
+        "C": "6.0%",
+        "D": "6.5%"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Plan targets maintaining consumer price inflation at or below 5.0% by FY 2028/29, down from 7.7% in FY 2022/23.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 41340,
+      "question": "What is the target set by the Sixteenth Plan for the percentage of total arable land receiving round-the-year irrigation facilities by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "35%",
+        "B": "40%",
+        "C": "50%",
+        "D": "65%"
+      },
+      "correct_answer": "C",
+      "solution": "The plan aims to increase the percentage of arable land receiving round-the-year irrigation from 25% in FY 2022/23 to 50% by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 41339,
+      "question": "What is the target for the percentage of the population with access to electricity by the end of the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "98.0%",
+        "B": "99.0%",
+        "C": "99.5%",
+        "D": "100%"
+      },
+      "correct_answer": "D",
+      "solution": "The Sixteenth Plan sets a target of achieving 100% population access to electricity by FY 2028/29, up from 96.7% in FY 2022/23.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 41338,
+      "question": "What percentage of the total gross investment required during the Sixteenth Plan period is projected to be contributed by the private sector?",
+      "question_image": null,
+      "options": {
+        "A": "30.2%",
+        "B": "55.0%",
+        "C": "67.2%",
+        "D": "75.5%"
+      },
+      "correct_answer": "C",
+      "solution": "Of the total gross investment of NPR 9,482 billion estimated at constant prices, the private sector is projected to contribute 67.2%, the public sector 30.2%, and cooperatives 2.6%.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 41337,
+      "question": "What percentage of the population is targeted to have access to the Internet by the final year of the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "80%",
+        "B": "85%",
+        "C": "90%",
+        "D": "95%"
+      },
+      "correct_answer": "C",
+      "solution": "The plan aims to expand Internet access to 90% of the population by FY 2028/29, up from 69.2% in FY 2022/23.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 41336,
+      "question": "What is the targeted contribution of the manufacturing industry to Nepal's Gross Domestic Product (GDP) by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "5.4%",
+        "B": "6.5%",
+        "C": "7.2%",
+        "D": "8.0%"
+      },
+      "correct_answer": "A",
+      "solution": "The Sixteenth Plan targets increasing the manufacturing sector's share of GDP from 5.2% in FY 2022/23 to 5.4% by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 41335,
+      "question": "What is the Sixteenth Plan's target for the under-five mortality rate per 1,000 live births by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "15",
+        "B": "18",
+        "C": "22",
+        "D": "28"
+      },
+      "correct_answer": "C",
+      "solution": "The plan aims to reduce the under-five mortality rate from 33 per 1,000 live births in FY 2022/23 to 22 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 41334,
+      "question": "To what number per 100,000 live births does the Sixteenth Plan aim to reduce the Maternal Mortality Ratio (MMR) by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "70",
+        "B": "85",
+        "C": "100",
+        "D": "120"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Plan aims to reduce the Maternal Mortality Ratio from 151 per 100,000 live births in FY 2022/23 to 85 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 41344,
+      "question": "What is the target set for the contribution of the forest sector to Nepal's Gross Domestic Product (GDP) by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "4.0%",
+        "B": "5.0%",
+        "C": "6.5%",
+        "D": "8.0%"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Plan targets raising the forest sector's contribution to GDP from 3% in FY 2022/23 to 5% by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 41345,
+      "question": "To what percentage does the Sixteenth Plan aim to increase the formal sector's share in total employment by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "40%",
+        "B": "45%",
+        "C": "50%",
+        "D": "60%"
+      },
+      "correct_answer": "C",
+      "solution": "The Sixteenth Plan aims to increase the formal sector's share in total employment from 36.5% in FY 2022/23 to 50% by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 41375,
+      "question": "What is the target for Gross National Savings as a percentage of GDP by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "32.5%",
+        "B": "36.0%",
+        "C": "39.0%",
+        "D": "45.0%"
+      },
+      "correct_answer": "C",
+      "solution": "The plan targets raising Gross National Savings from 33.8 percent of GDP in FY 2022/23 to 39.0 percent of GDP by FY 2028/29 to support domestic capital formation.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 41374,
+      "question": "To what level does the Sixteenth Plan aim to reduce electricity system leakage by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "8.5%",
+        "B": "10.8%",
+        "C": "12.0%",
+        "D": "14.5%"
+      },
+      "correct_answer": "B",
+      "solution": "Through transmission and distribution grid upgrades, the plan aims to bring total electricity system losses down from 13.46 percent to 10.8 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 41373,
+      "question": "What is the targeted Human Development Index (HDI) score by the final year of the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "0.625",
+        "B": "0.650",
+        "C": "0.700",
+        "D": "0.760"
+      },
+      "correct_answer": "B",
+      "solution": "The plan aims to raise Nepal's overall Human Development Index score from 0.601 in FY 2022/23 to 0.650 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 41372,
+      "question": "What is the target for road density by the end of the Sixteenth Plan period?",
+      "question_image": null,
+      "options": {
+        "A": "0.70 km per sq. km",
+        "B": "0.77 km per sq. km",
+        "C": "0.85 km per sq. km",
+        "D": "1.00 km per sq. km"
+      },
+      "correct_answer": "B",
+      "solution": "The plan sets a quantitative goal to expand national road density from 0.63 km per square kilometer in FY 2022/23 to 0.77 km per square kilometer by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 41371,
+      "question": "What percentage of households is targeted to have access to banks and financial institutions by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "75%",
+        "B": "80%",
+        "C": "85%",
+        "D": "95%"
+      },
+      "correct_answer": "C",
+      "solution": "To expand financial inclusion across all local levels, the plan targets raising household access to banks and financial institutions from 63 percent to 85 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 41370,
+      "question": "What is the target set for paddy productivity by the final year of the Sixteenth Plan (FY 2028/29)?",
+      "question_image": null,
+      "options": {
+        "A": "4.10 metric tons/hectare",
+        "B": "4.84 metric tons/hectare",
+        "C": "5.25 metric tons/hectare",
+        "D": "6.00 metric tons/hectare"
+      },
+      "correct_answer": "B",
+      "solution": "Through modernization and improved inputs, paddy productivity is targeted to increase from 3.79 metric tons per hectare in FY 2022/23 to 4.84 metric tons per hectare by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 41369,
+      "question": "To what percentage of GDP does the Sixteenth Plan target to limit total outstanding public debt by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "32.0%",
+        "B": "39.0%",
+        "C": "43.0%",
+        "D": "48.0%"
+      },
+      "correct_answer": "B",
+      "solution": "The plan aims to maintain fiscal discipline and reduce the ratio of total outstanding public debt from 43.0 percent of GDP in FY 2022/23 to 39.0 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 41368,
+      "question": "What is the targeted Corruption Perception Index score set for the end of the Sixteenth Plan period (FY 2028/29)?",
+      "question_image": null,
+      "options": {
+        "A": "40",
+        "B": "43",
+        "C": "50",
+        "D": "65"
+      },
+      "correct_answer": "B",
+      "solution": "Under its good governance targets, the plan aims to improve Nepal's score on the Corruption Perception Index from 35 in FY 2022/23 to 43 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 41367,
+      "question": "What is the targeted average annual growth rate for the Secondary sector over the Sixteenth Plan period?",
+      "question_image": null,
+      "options": {
+        "A": "7.2%",
+        "B": "9.4%",
+        "C": "11.3%",
+        "D": "15.2%"
+      },
+      "correct_answer": "C",
+      "solution": "To accelerate industrialization and construction, the plan targets an average annual growth rate of 11.3 percent for the secondary sector.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 41366,
+      "question": "How many major areas of structural transformation are identified in Nepal's Sixteenth Periodic Plan?",
+      "question_image": null,
+      "options": {
+        "A": "10",
+        "B": "12",
+        "C": "13",
+        "D": "15"
+      },
+      "correct_answer": "C",
+      "solution": "The Sixteenth Periodic Plan identifies 13 major areas of structural transformation ranging from strengthening macroeconomic fundamentals to green economy and smooth LDC graduation.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 41333,
+      "question": "What share of Nepal's Gross Domestic Product (GDP) is targeted to be contributed by the tourism sector by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "4%",
+        "B": "5%",
+        "C": "7%",
+        "D": "10%"
+      },
+      "correct_answer": "C",
+      "solution": "The plan aims to increase the tourism sector's contribution to GDP from 2% in FY 2022/23 to 7% by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 41332,
+      "question": "What is the target for average daily spending per tourist by FY 2028/29 under the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "USD 55",
+        "B": "USD 65",
+        "C": "USD 75",
+        "D": "USD 85"
+      },
+      "correct_answer": "D",
+      "solution": "The Sixteenth Plan sets a target to increase average daily spending per tourist from USD 40.5 to USD 85 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 41331,
+      "question": "What is the target for annual tourist arrivals by the end of the Sixteenth Plan period (FY 2028/29)?",
+      "question_image": null,
+      "options": {
+        "A": "1.5 million",
+        "B": "2.0 million",
+        "C": "2.5 million",
+        "D": "3.0 million"
+      },
+      "correct_answer": "C",
+      "solution": "The Sixteenth Plan targets increasing annual tourist arrivals to 2.5 million (25 lakh) by FY 2028/29, up from 820,000 in FY 2022/23.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 41308,
+      "question": "What is the targeted average annual economic growth rate at basic prices over the Sixteenth Plan period?",
+      "question_image": null,
+      "options": {
+        "A": "6.0%",
+        "B": "7.1%",
+        "C": "8.5%",
+        "D": "9.6%"
+      },
+      "correct_answer": "B",
+      "solution": "The plan aims to achieve an average annual economic growth rate of 7.1% at basic prices over its five-year implementation period.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 41307,
+      "question": "What is the implementation period (fiscal years) of Nepal's Sixteenth Periodic Plan?",
+      "question_image": null,
+      "options": {
+        "A": "FY 2023/24–2027/28",
+        "B": "FY 2024/25–2028/29",
+        "C": "FY 2025/26–2029/30",
+        "D": "FY 2022/23–2026/27"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Periodic Plan covers five years, from FY 2024/25 to FY 2028/29 (B.S. 2081/82–2085/86).",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 41306,
+      "question": "What is the core vision of Nepal's Sixteenth Periodic Plan (FY 2024/25–2028/29)?",
+      "question_image": null,
+      "options": {
+        "A": "Prosperous Nepal, Happy Nepali",
+        "B": "Good Governance, Social Justice and Prosperity",
+        "C": "Independent, Prosperous and Socialism-Oriented Economy",
+        "D": "Sustainable Growth, Social Inclusion and Poverty Reduction"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Periodic Plan adopts the overarching vision of 'Good Governance, Social Justice and Prosperity' to guide the nation's economic, social and environmental development.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 25425,
+      "question": "What is the target life expectancy at birth under the Long-Term Vision 2100?",
+      "question_image": null,
+      "options": {
+        "A": "73 years",
+        "B": "75 years",
+        "C": "78 years",
+        "D": "80 years"
+      },
+      "correct_answer": "D",
+      "solution": "The Long-Term Vision 2100 sets a target life expectancy at birth of 80 years.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 25424,
+      "question": "What is the target per capita electricity consumption under the Long-Term Vision 2100?",
+      "question_image": null,
+      "options": {
+        "A": "700 kWh",
+        "B": "1,500 kWh",
+        "C": "2,500 kWh",
+        "D": "3,500 kWh"
+      },
+      "correct_answer": "D",
+      "solution": "The Long-Term Vision 2100 targets per capita electricity consumption of 3,500 kWh.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 25423,
+      "question": "What is the Long-Term Vision 2100 target for the share of the service sector in GDP?",
+      "question_image": null,
+      "options": {
+        "A": "30%",
+        "B": "45%",
+        "C": "61%",
+        "D": "70%"
+      },
+      "correct_answer": "C",
+      "solution": "The Long-Term Vision 2100 targets the contribution of the service sector to increase to 61% of GDP.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 25422,
+      "question": "Which of the following is included under the 'Happiness' aspect of the Long-Term National Goal?",
+      "question_image": null,
+      "options": {
+        "A": "High and equitable national income",
+        "B": "Well-being and decent life",
+        "C": "High and sustainable productivity",
+        "D": "Full utilization of human capital"
+      },
+      "correct_answer": "B",
+      "solution": "Well-being and decent life is one of the goals under the Happiness aspect of the Long-Term National Goal.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 25421,
+      "question": "Which of the following is included under the 'Prosperity' aspect of the Long-Term National Goal?",
+      "question_image": null,
+      "options": {
+        "A": "Good governance",
+        "B": "Well-being and decent life",
+        "C": "Safe and civilized society",
+        "D": "Accessible modern infrastructure and intensive connectivity"
+      },
+      "correct_answer": "D",
+      "solution": "Accessible modern infrastructure and intensive connectivity is one of the goals under Prosperity.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 25420,
+      "question": "What is the slogan of Nepal's Long-Term Vision 2100?",
+      "question_image": null,
+      "options": {
+        "A": "Prosperous Nepal, Happy Nepali",
+        "B": "Developed Nepal, United Nepali",
+        "C": "Happy Nepal, Prosperous Citizens",
+        "D": "Strong Nepal, Skilled Nepali"
+      },
+      "correct_answer": "A",
+      "solution": "The Long-Term Vision 2100 is expressed through the vision 'Prosperous Nepal, Happy Nepali'.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 25419,
+      "question": "What was the GDP contribution of the manufacturing sector at the end of the Fifteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "6.5%",
+        "B": "15.2%",
+        "C": "22.3%",
+        "D": "30.0%"
+      },
+      "correct_answer": "A",
+      "solution": "The manufacturing sector contributed 6.5% of GDP by the end of the Fifteenth Plan.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 41309,
+      "question": "What is the target for Gross National Income (GNI) per capita by the final year of the Sixteenth Plan (FY 2028/29)?",
+      "question_image": null,
+      "options": {
+        "A": "USD 1,456",
+        "B": "USD 1,800",
+        "C": "USD 2,351",
+        "D": "USD 3,200"
+      },
+      "correct_answer": "C",
+      "solution": "The plan targets increasing Nepal's per capita Gross National Income from USD 1,456 in FY 2022/23 to USD 2,351 by the end of FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 41310,
+      "question": "To what percentage does the Sixteenth Plan aim to reduce the population living below the national absolute poverty line by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "5.0%",
+        "B": "8.5%",
+        "C": "12.0%",
+        "D": "15.0%"
+      },
+      "correct_answer": "C",
+      "solution": "The plan targets reducing absolute poverty from 20.3% in FY 2022/23 to 12.0% by the end of the plan period.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 41330,
+      "question": "What is the targeted literacy rate for the population aged 5 years and above by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "80%",
+        "B": "85%",
+        "C": "90%",
+        "D": "95%"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Plan aims to increase the literacy rate of the population aged 5 years and above from 76.2% in FY 2022/23 to 85% by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 41329,
+      "question": "What is the targeted life expectancy at birth by the final year of the Sixteenth Plan (FY 2028/29)?",
+      "question_image": null,
+      "options": {
+        "A": "72 years",
+        "B": "73 years",
+        "C": "75 years",
+        "D": "78 years"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Plan aims to increase life expectancy at birth from 71.3 years in FY 2022/23 to 73 years by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 41328,
+      "question": "By the end of the Sixteenth Plan period, what percentage of the population is targeted to be covered by basic social security?",
+      "question_image": null,
+      "options": {
+        "A": "45%",
+        "B": "50%",
+        "C": "60%",
+        "D": "75%"
+      },
+      "correct_answer": "C",
+      "solution": "The plan sets a target to expand basic social security coverage from 32% in FY 2022/23 to 60% of the total population by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 41327,
+      "question": "What is the targeted score for the Rule of Law Index by the final year of the Sixteenth Plan (FY 2028/29)?",
+      "question_image": null,
+      "options": {
+        "A": "0.60",
+        "B": "0.70",
+        "C": "0.80",
+        "D": "0.85"
+      },
+      "correct_answer": "C",
+      "solution": "The Sixteenth Plan aims to improve the Rule of Law Index score from 0.52 in FY 2022/23 to 0.80 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 41326,
+      "question": "What is the target set by the Sixteenth Plan for the E-Governance Development Index by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "0.550",
+        "B": "0.600",
+        "C": "0.650",
+        "D": "0.700"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Periodic Plan sets a target to raise the E-Governance Development Index from 0.512 in FY 2022/23 to 0.600 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 41315,
+      "question": "What unemployment rate does the Sixteenth Plan target for FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "3.0%",
+        "B": "5.0%",
+        "C": "7.5%",
+        "D": "11.4%"
+      },
+      "correct_answer": "B",
+      "solution": "The plan aims to reduce the national unemployment rate from 11.4% to 5.0% by FY 2028/29 through domestic job creation and skill development.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 41314,
+      "question": "What is the target for per capita electricity consumption by the final year of the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "380 kWh",
+        "B": "500 kWh",
+        "C": "700 kWh",
+        "D": "1,000 kWh"
+      },
+      "correct_answer": "C",
+      "solution": "The plan targets increasing annual per capita electricity consumption from 380 kWh to 700 kWh by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 41313,
+      "question": "What is the total estimated gross investment required during the Sixteenth Plan period at FY 2023/24 constant prices?",
+      "question_image": null,
+      "options": {
+        "A": "NPR 6,250 billion",
+        "B": "NPR 7,800 billion",
+        "C": "NPR 9,482 billion",
+        "D": "NPR 11,184 billion"
+      },
+      "correct_answer": "C",
+      "solution": "To achieve the targeted economic growth rate of 7.1%, the plan estimates gross investment of NPR 9,482 billion at FY 2023/24 constant prices, equivalent to NPR 11,184 billion at current prices.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 41312,
+      "question": "In which year is Nepal scheduled to graduate from Least Developed Country (LDC) status?",
+      "question_image": null,
+      "options": {
+        "A": "2024",
+        "B": "2026",
+        "C": "2028",
+        "D": "2030"
+      },
+      "correct_answer": "B",
+      "solution": "Nepal is scheduled to graduate from the Least Developed Country category in 2026.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 41311,
+      "question": "What is the target for total installed electricity generation capacity (hydroelectricity and alternative energy) by the end of the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "5,000 MW",
+        "B": "8,500 MW",
+        "C": "11,769 MW",
+        "D": "15,000 MW"
+      },
+      "correct_answer": "C",
+      "solution": "The plan aims to increase total installed electricity generation capacity to 11,769 MW by FY 2028/29, from 2,962 MW in FY 2022/23.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 25418,
+      "question": "What was the GDP contribution of agriculture, forestry and fisheries at the end of the Fifteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "15.2%",
+        "B": "22.3%",
+        "C": "27.0%",
+        "D": "30.0%"
+      },
+      "correct_answer": "B",
+      "solution": "By the end of the Fifteenth Plan, agriculture, forestry and fisheries contributed 22.3% to GDP.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 41445,
+      "question": "What is the targeted annual average growth rate of government revenue mobilization over the Sixteenth Plan period?",
+      "question_image": null,
+      "options": {
+        "A": "8.5%",
+        "B": "10.0%",
+        "C": "12.4%",
+        "D": "15.0%"
+      },
+      "correct_answer": "C",
+      "solution": "Under public finance targets, the plan projects an annual average revenue mobilization growth rate of 12.4 percent to finance national development priorities.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 41432,
+      "question": "What is the target share of students enrolled in technical streams in higher education by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "20.7%",
+        "B": "30.0%",
+        "C": "50.0%",
+        "D": "70.0%"
+      },
+      "correct_answer": "B",
+      "solution": "The plan aims to realign higher education with national labor demands by expanding technical stream enrolment from 20.7 percent to 30 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 41431,
+      "question": "What is the target set for Nepal's score on the Global Cyber Security Index by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "44.99",
+        "B": "55.00",
+        "C": "60.00",
+        "D": "75.00"
+      },
+      "correct_answer": "C",
+      "solution": "To protect digital systems and e-commerce, the plan targets raising Nepal's Global Cyber Security Index score from 44.99 in FY 2022/23 to 60.00 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 41430,
+      "question": "What is the target for employment generation in the Information Technology sector by the end of the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "100 thousand",
+        "B": "150 thousand",
+        "C": "250 thousand",
+        "D": "500 thousand"
+      },
+      "correct_answer": "C",
+      "solution": "The Sixteenth Plan targets creating 250 thousand direct jobs in the Information Technology sector over the plan period.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 41429,
+      "question": "What share of Nepal's Gross Domestic Product (GDP) is targeted to be contributed by the Information Technology (IT) sector by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "2.0%",
+        "B": "3.5%",
+        "C": "5.0%",
+        "D": "8.0%"
+      },
+      "correct_answer": "C",
+      "solution": "The plan establishes IT as a driver of modern growth, targeting its contribution to GDP to increase up to 5 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 41428,
+      "question": "What is the target for the total number of operational government data centers across Nepal by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "7",
+        "D": "14"
+      },
+      "correct_answer": "C",
+      "solution": "To ensure reliable data backup and digital service continuity across federal units, the plan aims to increase the number of government data centers from 1 to 7.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 41427,
+      "question": "What percentage of the population is targeted to have access to 5G mobile network services by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "25%",
+        "B": "35%",
+        "C": "50%",
+        "D": "75%"
+      },
+      "correct_answer": "C",
+      "solution": "As part of digital transformation infrastructure, the plan sets out to expand 5G mobile broadband service access to 50 percent of the population by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 41426,
+      "question": "What is the targeted annual volume of electricity export by the final year of the Sixteenth Plan (FY 2028/29)?",
+      "question_image": null,
+      "options": {
+        "A": "1,478 MWh",
+        "B": "3,000 MWh",
+        "C": "5,500 MWh",
+        "D": "10,000 MWh"
+      },
+      "correct_answer": "C",
+      "solution": "Under energy sector targets, the volume of electricity exported annually to neighboring markets is projected to reach 5,500 Megawatt Hours (MWh) by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 41425,
+      "question": "What is the target for the expansion of electricity transmission lines (66 kV and above) by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "5,742 circuit km",
+        "B": "7,237 circuit km",
+        "C": "9,356 circuit km",
+        "D": "11,682 circuit km"
+      },
+      "correct_answer": "C",
+      "solution": "To support domestic distribution and cross-border power trading, high-voltage electricity transmission line length is targeted to expand from 5,742 circuit km to 9,356 circuit km.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 41424,
+      "question": "What is the target for total constructed railway trackbeds in Nepal by the end of the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "59 km",
+        "B": "140 km",
+        "C": "209 km",
+        "D": "500 km"
+      },
+      "correct_answer": "C",
+      "solution": "The plan sets out to expand constructed railway trackbeds from 59 km in FY 2022/23 to 209 km by FY 2028/29, focusing on key sections of the East-West Railway and cross-border lines.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 41423,
+      "question": "What is the target length for national highways blacktopped to more than two lanes (including expressways) by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "230 km",
+        "B": "500 km",
+        "C": "1,080 km",
+        "D": "3,000 km"
+      },
+      "correct_answer": "C",
+      "solution": "The plan aims to expand high-capacity road infrastructure by increasing multi-lane blacktopped national highways and expressways from 230 km to 1,080 km by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 41433,
+      "question": "What is the target completion rate for basic level education (Grades 1 to 8) among the official age group by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "77.1%",
+        "B": "85.0%",
+        "C": "95.0%",
+        "D": "100%"
+      },
+      "correct_answer": "D",
+      "solution": "Under its educational transformation targets, the plan aims to achieve a 100 percent completion rate for basic level education, up from 77.1 percent in FY 2022/23.",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 41434,
+      "question": "What is the target completion rate for secondary education (up to Grade 12) among the official age group by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "35.6%",
+        "B": "45.0%",
+        "C": "55.0%",
+        "D": "75.0%"
+      },
+      "correct_answer": "C",
+      "solution": "The plan targets raising the secondary education completion rate among the official age population from 35.6 percent in FY 2022/23 to 55.0 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 41444,
+      "question": "What percentage of senior citizens is targeted to be covered by state social protection schemes by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "80%",
+        "B": "85%",
+        "C": "90%",
+        "D": "100%"
+      },
+      "correct_answer": "D",
+      "solution": "The Sixteenth Plan targets achieving 100 percent universal social protection coverage for senior citizens, expanding from 90 percent in FY 2022/23.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 41443,
+      "question": "What is the target share of gender-responsive budgeting across all three tiers of government by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "30%",
+        "B": "40%",
+        "C": "50%",
+        "D": "60%"
+      },
+      "correct_answer": "C",
+      "solution": "The plan sets a quantitative goal to raise the proportion of gender-responsive budget allocations across federal, provincial, and local levels from 40 percent to 50 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 41442,
+      "question": "What is the targeted share of female representation in Nepal's civil service by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "27.7%",
+        "B": "29.5%",
+        "C": "35.0%",
+        "D": "40.0%"
+      },
+      "correct_answer": "C",
+      "solution": "The plan aims to increase female representation across public administrative services from 29.5 percent in FY 2022/23 to 35.0 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 41441,
+      "question": "What is the targeted percentage of female representation in the Federal Parliament by the final year of the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "33.6%",
+        "B": "35.0%",
+        "C": "40.0%",
+        "D": "50.0%"
+      },
+      "correct_answer": "C",
+      "solution": "Under gender equality indicators, the plan aims to raise female representation in the Federal Parliament from 33.6 percent in FY 2022/23 to 40.0 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 41440,
+      "question": "What is the target for reducing stunting prevalence among children under five years of age by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "12%",
+        "B": "17%",
+        "C": "25%",
+        "D": "30%"
+      },
+      "correct_answer": "B",
+      "solution": "Through multi-sectoral nutrition interventions, the plan aims to reduce child stunting prevalence from 25 percent in FY 2022/23 down to 17 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 41439,
+      "question": "What is the targeted share of out-of-pocket health expenses in Nepal's total health expenditure by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "25.0%",
+        "B": "38.0%",
+        "C": "45.0%",
+        "D": "54.2%"
+      },
+      "correct_answer": "B",
+      "solution": "To reduce financial risks for citizens during illness, the plan targets lowering the out-of-pocket share of total health expenditure from 54.2 percent to 38.0 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 41438,
+      "question": "What is the target for the percentage of the population with access to high and medium quality (improved) drinking water by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "25.8%",
+        "B": "35.0%",
+        "C": "45.0%",
+        "D": "60.0%"
+      },
+      "correct_answer": "C",
+      "solution": "The plan targets expanding high and medium quality drinking water access from 25.8 percent in FY 2022/23 to 45.0 percent of the total population by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 41437,
+      "question": "How many cricket stadiums with international-standard facilities are targeted for construction by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "3",
+        "B": "5",
+        "C": "7",
+        "D": "10"
+      },
+      "correct_answer": "C",
+      "solution": "To promote international sports events and athlete training, the plan targets constructing 7 international-standard cricket stadiums across the country.",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 41436,
+      "question": "What is the target for the number of international-standard province-level stadiums to be constructed by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "1",
+        "B": "3",
+        "C": "7",
+        "D": "14"
+      },
+      "correct_answer": "C",
+      "solution": "Under youth and sports infrastructure development, the plan sets out to ensure at least one international-standard sports stadium in each of the 7 provinces.",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 41435,
+      "question": "What is the targeted total number of national and international patent registrations by FY 2028/29 under Science and Technology?",
+      "question_image": null,
+      "options": {
+        "A": "86",
+        "B": "150",
+        "C": "300",
+        "D": "500"
+      },
+      "correct_answer": "D",
+      "solution": "To foster scientific innovation and intellectual property, national and international patent registrations are targeted to grow from 86 in FY 2022/23 to 500 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 41422,
+      "question": "What is the target set specifically for paddy crop productivity by FY 2028/29 in the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "3.79 mt/ha",
+        "B": "4.10 mt/ha",
+        "C": "4.84 mt/ha",
+        "D": "5.50 mt/ha"
+      },
+      "correct_answer": "C",
+      "solution": "Paddy productivity is targeted to increase significantly from 3.79 metric tons per hectare in FY 2022/23 to 4.84 metric tons per hectare by the end of the plan.",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 41421,
+      "question": "What is the target for the average productivity of major staple crops by the end of the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "3.3 mt/ha",
+        "B": "3.7 mt/ha",
+        "C": "4.2 mt/ha",
+        "D": "4.84 mt/ha"
+      },
+      "correct_answer": "B",
+      "solution": "The plan sets a target to raise the average productivity of primary agricultural crops from 3.3 metric tons per hectare to 3.7 metric tons per hectare by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 41420,
+      "question": "What is the target for overall labor productivity per worker set under national prosperity indicators by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "NPR 245 thousand",
+        "B": "NPR 275 thousand",
+        "C": "NPR 350 thousand",
+        "D": "NPR 400 thousand"
+      },
+      "correct_answer": "B",
+      "solution": "The plan aims to increase average national labor productivity from NPR 245 thousand in FY 2022/23 to NPR 275 thousand per worker per year by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 41407,
+      "question": "In the history of planned development in Nepal, which fiscal years are recognized as 'Plan Holiday' years (years without a periodic plan)?",
+      "question_image": null,
+      "options": {
+        "A": "FY 1961/62, FY 1990/91, and FY 1991/92",
+        "B": "FY 1965/66, FY 1980/81, and FY 1995/96",
+        "C": "FY 2001/02, FY 2006/07, and FY 2015/16",
+        "D": "FY 1956/57, FY 1970/71, and FY 2007/08"
+      },
+      "correct_answer": "A",
+      "solution": "Nepal experienced three 'Plan Holiday' fiscal years during political transitions when no periodic plan was in effect: FY 1961/62 (2018 B.S.) and the two consecutive fiscal years 1990/91 and 1991/92 (2047–2049 B.S.).",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 41406,
+      "question": "What average annual economic growth rate was actually achieved during the Fifteenth Plan period against its target of 9.6%?",
+      "question_image": null,
+      "options": {
+        "A": "2.6%",
+        "B": "4.3%",
+        "C": "5.2%",
+        "D": "6.8%"
+      },
+      "correct_answer": "A",
+      "solution": "Due to the impact of the COVID-19 pandemic, global supply disruptions, and internal structural factors, the Fifteenth Plan achieved an average annual economic growth rate of only 2.6 percent against the set target of 9.6 percent.",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 41385,
+      "question": "What percentage of households is targeted to have access to health facilities within a 30-minute walk by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "80%",
+        "B": "85%",
+        "C": "90%",
+        "D": "95%"
+      },
+      "correct_answer": "C",
+      "solution": "Under national health accessibility targets, the plan aims to expand household access to basic health facilities within 30 minutes distance from 77 percent in FY 2022/23 to 90 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 41384,
+      "question": "What is the target for 4G/LTE mobile broadband service coverage in Nepal by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "85%",
+        "B": "90%",
+        "C": "95%",
+        "D": "100%"
+      },
+      "correct_answer": "D",
+      "solution": "The plan aims to expand 4G/LTE service coverage from 66 percent in FY 2022/23 to 100 percent of the target population by the end of the plan period.",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 41383,
+      "question": "What proportion of the total national budget is targeted to be climate-responsive by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "12.0%",
+        "B": "15.0%",
+        "C": "20.0%",
+        "D": "25.0%"
+      },
+      "correct_answer": "C",
+      "solution": "To promote green development and climate resilience, the plan targets increasing the share of the climate-responsive budget from 6.0 percent in FY 2022/23 to 20.0 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 41382,
+      "question": "What is the annual target for new job creation across all sectors under the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "1,000 thousand (10 lakh)",
+        "B": "1,200 thousand (12 lakh)",
+        "C": "1,500 thousand (15 lakh)",
+        "D": "2,000 thousand (20 lakh)"
+      },
+      "correct_answer": "C",
+      "solution": "The plan sets a quantitative target to generate 1,500 thousand (15 lakh) productive jobs annually by FY 2028/29, up from 931 thousand recorded in FY 2022/23.",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 41381,
+      "question": "What is the target share of students enrolled in the technical stream in higher education by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "25%",
+        "B": "30%",
+        "C": "40%",
+        "D": "50%"
+      },
+      "correct_answer": "B",
+      "solution": "To realign education with market demands, the plan sets a target to increase technical stream enrolment in higher education from 20.7 percent to 30 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 41380,
+      "question": "What is the Gross Enrolment Ratio (GER) target in higher education by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "20%",
+        "B": "25%",
+        "C": "32%",
+        "D": "40%"
+      },
+      "correct_answer": "B",
+      "solution": "The plan aims to raise the Gross Enrolment Ratio in higher education from 17.77 percent in FY 2022/23 to 25 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 41379,
+      "question": "What is the target for national investment in Research and Technology Development as a percentage of GDP by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "0.5%",
+        "B": "1.0%",
+        "C": "1.5%",
+        "D": "2.0%"
+      },
+      "correct_answer": "B",
+      "solution": "To foster innovation and scientific advancement, national expenditure on research and technology development is targeted to increase from 0.35 percent of GDP to 1.0 percent of GDP by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 41378,
+      "question": "To what percentage of GDP does the Sixteenth Plan aim to reduce the trade deficit in goods and services by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "18.0%",
+        "B": "20.5%",
+        "C": "22.5%",
+        "D": "25.0%"
+      },
+      "correct_answer": "C",
+      "solution": "Through export promotion and import substitution, the plan aims to reduce the trade deficit in goods and services from 27.7 percent of GDP to 22.5 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 41408,
+      "question": "What is the targeted contribution of the primary sector to Nepal's Gross Domestic Product (GDP) by FY 2028/29 under the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "15.2%",
+        "B": "21.4%",
+        "C": "24.6%",
+        "D": "63.4%"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Plan targets a gradual structural shift in GDP composition, projecting the primary sector's contribution to decline from 24.6 percent in FY 2022/23 to 21.4 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 41409,
+      "question": "What is the targeted contribution of the secondary sector to total Gross Domestic Product (GDP) by FY 2028/29 under the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "12.5%",
+        "B": "15.2%",
+        "C": "21.4%",
+        "D": "63.4%"
+      },
+      "correct_answer": "B",
+      "solution": "Driven by growth in manufacturing, energy, and construction, the secondary sector's contribution to GDP is targeted to increase from 12.5 percent to 15.2 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 41419,
+      "question": "To what score does the Sixteenth Plan aim to reduce the Economic and Environmental Vulnerability Index (EVI) by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "15.0",
+        "B": "24.0",
+        "C": "29.7",
+        "D": "32.0"
+      },
+      "correct_answer": "B",
+      "solution": "To ensure sustainable LDC graduation, the plan targets reducing the Economic and Environmental Vulnerability Index from 29.7 in FY 2022/23 down to 24.0 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 41418,
+      "question": "What is the target for the prevalence rate of forced labor (aged 15 years and above) by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "0 per thousand",
+        "B": "0.5 per thousand",
+        "C": "1.2 per thousand",
+        "D": "2.0 per thousand"
+      },
+      "correct_answer": "A",
+      "solution": "Under its fundamental social justice commitments, the Sixteenth Plan aims to completely eliminate forced labor, lowering the rate from 1.2 per thousand to 0.",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 41417,
+      "question": "What is the targeted ratio of female to male labor force participation in employment by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "1:1.0",
+        "B": "1:1.2",
+        "C": "1:1.5",
+        "D": "1:1.7"
+      },
+      "correct_answer": "B",
+      "solution": "To narrow the gender disparity in formal and informal employment, the plan targets improving the ratio of female to male employment participation from 1:1.7 to 1:1.2.",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 41416,
+      "question": "What is the targeted score for the Gender Inequality Index by the end of the Sixteenth Plan period?",
+      "question_image": null,
+      "options": {
+        "A": "0.100",
+        "B": "0.225",
+        "C": "0.350",
+        "D": "0.495"
+      },
+      "correct_answer": "B",
+      "solution": "The plan aims to reduce gender-based inequality by lowering the Gender Inequality Index score from 0.495 in FY 2022/23 to 0.225 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 41415,
+      "question": "What is the target set for the Gini coefficient based on consumption by the final year of the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "0.220",
+        "B": "0.250",
+        "C": "0.280",
+        "D": "0.300"
+      },
+      "correct_answer": "C",
+      "solution": "To foster equitable consumption distribution, the plan sets out to reduce the consumption-based Gini coefficient from 0.300 to 0.280 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 41414,
+      "question": "What is the targeted score for the Inequality-Adjusted Human Development Index (IHDI) by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "0.424",
+        "B": "0.520",
+        "C": "0.600",
+        "D": "0.760"
+      },
+      "correct_answer": "C",
+      "solution": "Under its social justice framework, the plan aims to raise the Inequality-Adjusted Human Development Index score from 0.424 in FY 2022/23 to 0.600 by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 41413,
+      "question": "What percentage of court cases registered in Nepal's judicial system is targeted for settlement annually by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "60%",
+        "B": "64%",
+        "C": "75%",
+        "D": "90%"
+      },
+      "correct_answer": "C",
+      "solution": "Under governance reforms, the Sixteenth Plan sets a target to improve the annual settlement rate of registered court cases from 64 percent to 75 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 41412,
+      "question": "What is the target for voter participation in elections set by the Sixteenth Plan for FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "62%",
+        "B": "70%",
+        "C": "75%",
+        "D": "85%"
+      },
+      "correct_answer": "D",
+      "solution": "To strengthen democratic practices and civic engagement, the plan targets increasing voter turnout in national elections from 62 percent to 85 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 41411,
+      "question": "To what percentage of GDP does the Sixteenth Plan target to reduce total financial irregularities (unregulated expenditure)?",
+      "question_image": null,
+      "options": {
+        "A": "2.5%",
+        "B": "5.0%",
+        "C": "8.0%",
+        "D": "10.9%"
+      },
+      "correct_answer": "B",
+      "solution": "Under its national good governance targets, the plan aims to reduce total financial irregularities from 10.9 percent of GDP in FY 2022/23 to 5.0 percent by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 41410,
+      "question": "What is the targeted share of the tertiary (service) sector in Nepal's total GDP by the final year of the Sixteenth Plan (FY 2028/29)?",
+      "question_image": null,
+      "options": {
+        "A": "50.0%",
+        "B": "58.3%",
+        "C": "63.4%",
+        "D": "75.9%"
+      },
+      "correct_answer": "C",
+      "solution": "The tertiary (service) sector is targeted to maintain the largest share of the national economy, contributing 63.4 percent to total GDP by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 41377,
+      "question": "What percentage of citizens is targeted to receive a National Identity Card number by FY 2028/29?",
+      "question_image": null,
+      "options": {
+        "A": "80%",
+        "B": "85%",
+        "C": "90%",
+        "D": "100%"
+      },
+      "correct_answer": "C",
+      "solution": "Under good governance indicators, the plan aims to expand National Identity Card coverage from 63.4 percent in FY 2022/23 to 90 percent of citizens by FY 2028/29.",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 25417,
+      "question": "By how much did poverty increase during the Fifteenth Plan due to the COVID-19 pandemic?",
+      "question_image": null,
+      "options": {
+        "A": "2%",
+        "B": "3%",
+        "C": "4%",
+        "D": "5%"
+      },
+      "correct_answer": "C",
+      "solution": "The chapter states that the pandemic increased poverty by 4%, with about 1.2 million additional people falling below the poverty line.",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 12526,
+      "question": "<p>१६ औं योजना जारी हुँदा राष्ट्रिय योजना आयोगको उपाध्यक्ष को थिए? Who was the Vice-Chairman of the National Planning Commission when the 16th Plan was issued?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>डा. मीन बहादुर श्रेष्ठ</p>",
+        "B": "<p>डा. विश्व पौडेल</p>",
+        "C": "<p>डा. पुष्पराज कँडेल</p>",
+        "D": "<p>डा. युवराज खतिवडा</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because डा. मीन बहादुर श्रेष्ठ served as the Vice-Chairman of the National Planning Commission during the issuance of the 16th Plan, playing a crucial role in its development and implementation.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 12513,
+      "question": "<p>१६ औं योजनाको अन्त्यसम्ममा कृषि क्षेत्रको औसत वृद्धिदर लक्ष्य कति तोकिएको छ? What is the targeted average growth rate for the agriculture sector?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>२.५%</p>",
+        "B": "<p>३.०%</p>",
+        "C": "<p>&nbsp;४.०%</p>",
+        "D": "<p>५.०%</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>१६औँ योजना (आर्थिक वर्ष २०८१/८२–२०८५/८६) को अन्त्यसम्ममा कृषि, वन तथा मत्स्यपालन क्षेत्रको औसत वार्षिक वृद्धिदर <strong>४.० प्रतिशत</strong> पुर्‍याउने लक्ष्य तोकिएको छ।&nbsp;</p><p>योजनाको मुख्य लक्ष्यहरू:</p><ul><li><strong>कृषि क्षेत्रको औसत वृद्धिदर:</strong> ४.० प्रतिशत।</li><li><strong>जीडीपीमा योगदान:</strong> योजनाको अन्त्यसम्ममा कृषि क्षेत्रको योगदान <strong>२१.० प्रतिशत</strong> पुर्‍याउने लक्ष्य छ।</li><li><strong>कुल गार्हस्थ्य उत्पादन (GDP) वृद्धि:</strong> समग्र अर्थतन्त्रको औसत आर्थिक वृद्धिदर <strong>७.१ प्रतिशत</strong> पुर्‍याउने लक्ष्य राखिएको छ।</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 102,
+      "id": 12512,
+      "question": "<p>श्रम उत्पादकत्वको लक्ष्य कति छ (हजार ने.रु.मा)? What is the target for labor productivity (in thousand NPR)?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>₹ 245</p>",
+        "B": "<p>₹ 275</p>",
+        "C": "<p>₹ 300</p>",
+        "D": "<p>₹ 260</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for labor productivity is set based on economic assessments and benchmarks. In this context, the figure of ₹ 275 thousand NPR is determined to be the optimal target for productivity, reflecting industry standards and growth expectations. Therefore, the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 103,
+      "id": 12511,
+      "question": "<p>निर्वाचनमा मतदाताको सहभागिता कति प्रतिशत पुर्याउने लक्ष्य राखिएको छ? What is the target for voter participation in elections?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>62%</p>",
+        "B": "<p>85%</p>",
+        "C": "<p>70%</p>",
+        "D": "<p>80%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for voter participation in elections is set at 85%. This goal is aimed at ensuring a higher level of civic engagement and representation in the democratic process, which is essential for a healthy electoral system.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 104,
+      "id": 12510,
+      "question": "<p>५ वर्ष माथिको साक्षरता दर कति प्रतिशत पुर्याउने लक्ष्य राखिएको छ? What is the target literacy rate (population above 5 years)?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>80%</p>",
+        "B": "<p>85%</p>",
+        "C": "<p>90%</p>",
+        "D": "<p>76.2%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target literacy rate for the population above 5 years is set at 85%. This figure is based on national educational goals aimed at improving literacy levels across the population, reflecting a commitment to enhancing educational access and quality.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 12509,
+      "question": "<p>विधिको शासन सूचकाङक (Rule of Law Index) कति पुर्याउने लक्ष्य राखिएको छ? What is the target for the Rule of Law Index?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.52</p>",
+        "B": "<p>0.80</p>",
+        "C": "<p>0.70</p>",
+        "D": "<p>0.75</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for the Rule of Law Index is set at 0.80. This target aims to strengthen legal frameworks and ensure justice and fairness in the application of laws, which is essential for maintaining a stable and equitable society.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 106,
+      "id": 12508,
+      "question": "<p>आधारभूत सामाजिक सुरक्षामा आबद्ध जनसंख्या कति प्रतिशत पुर्याउने लक्ष्य छ? What percentage of the population is targeted to be covered under basic social security?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>32%</p>",
+        "B": "<p>45%</p>",
+        "C": "<p>50%</p>",
+        "D": "<p>60%</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The goal is to cover 60% of the population under basic social security. This target indicates a strong focus on enhancing social safety nets to ensure that a majority of the population has access to essential social protections.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 107,
+      "id": 12507,
+      "question": "<p>प्रतिव्यक्ति बिजुली खपतको लक्ष्य कति छ? What is the target for per capita electricity consumption?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>380 किलोवाट-घण्टा</p>",
+        "B": "<p>700 किलोवाट-घण्टा</p>",
+        "C": "<p>500 किलोवाट-घण्टा</p>",
+        "D": "<p>600 किलोवाट-घण्टा</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for per capita electricity consumption is established at 700 किलोवाट-घण्टा. This target aims to improve the quality of life and support economic growth by ensuring adequate electricity access. Hence, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 108,
+      "id": 12506,
+      "question": "<p>१६ औं योजनाको अन्त्यसम्ममा स्थापित विद्युत उत्पादन क्षमता कति पुर्‍याउने लक्ष्य राखिएको छ? What is the target for installed electricity generation capacity by the end of the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>5,000 मेगावाट</p>",
+        "B": "<p>11,769 मेगावाट</p>",
+        "C": "<p>10,000 मेगावाट</p>",
+        "D": "<p>3,100 मेगावाट</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for installed electricity generation capacity by the end of the 16th Plan is set at 11,769 मेगावाट. This figure reflects the government's commitment to enhancing energy infrastructure and meeting growing demand. Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 109,
+      "id": 12505,
+      "question": "<p>कति प्रतिशत विद्यालयहरूमा इन्टरनेटको पहुँच हुनुपर्छ? What percentage of schools should have internet access?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>80%</p>",
+        "B": "<p>90%</p>",
+        "C": "<p>100%</p>",
+        "D": "<p>95%</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Achieving 100% internet access in schools is essential for ensuring equitable education and access to resources. This goal aligns with global educational standards and initiatives aimed at bridging the digital divide. Hence, the correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 110,
+      "id": 12504,
+      "question": "<p>१६ औं योजनामा ​​कतिवटा संरचनात्मक रूपान्तरण क्षेत्रहरू समावेश छन्? How many structural transformation areas are included in the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10</p>",
+        "B": "<p>13</p>",
+        "C": "<p>14</p>",
+        "D": "<p>16</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>नेपालको सोह्रौं योजना (आ.व. २०८१/८२–२०८५/८६) मा <strong>१3 वटा प्रमुख संरचनात्मक रूपान्तरण क्षेत्रहरू (Major Areas of Structural Transformation)</strong> समावेश गरिएका छन् । यी क्षेत्रहरूले उत्पादन, रोजगारी, सुशासन, र दिगो विकासमा जोड दिँदै अर्थतन्त्रको संरचनात्मक रूपान्तरण गर्ने लक्ष्य राखेका छन्</p><p><strong>संरचनात्मक रूपान्तरणका प्रमुख क्षेत्र</strong></p><p>(१) समष्टिगत आर्थिक आधारहरूको सुदृढीकरण र उच्च आर्थिक वृद्धि<br>(२) उत्पादन, उत्पादकत्व तथा प्रतिस्पर्धात्मक क्षमता अभिवृद्धि<br>(३) उत्पादनशील रोजगारी, मर्यादित श्रम र दिगो सामाजिक सुरक्षा<br>(४) स्वस्थ, शिक्षित र सीपयुक्त मानव पूँजी निर्माण<br>(५) गुणस्तरीय भौतिक पूर्वाधार विकास एवं सशक्त अन्तर–आवद्धता<br>(६) योजनाबद्ध, दिगो र उत्थानशील शहरीकरण तथा बस्ती विकास<br>(७) लैङ्गिक समानता, सामाजिक न्याय तथा समावेशी समाज<br>(८) प्रादेशिक तथा स्थानीय अर्थतन्त्रको सुदृढीकरण र सन्तुलित विकास<br>(९) गरिबी तथा असमानता न्यूनीकरण र समतामूलक समाज निर्माण<br>(१०) प्रभावकारी वित्त व्यवस्थापन तथा पूँजीगत खर्च क्षमता वृद्धि<br>(११) शासकीय सुधार तथा सुशासन प्रवर्द्धन<br>(१२) जैविक विविधता, जलवायु परिवर्तन र हरित अर्थतन्त्र</p><p>यी क्षेत्रहरूले 'सुशासन, सामाजिक न्याय र समृद्धि' को लक्ष्य हासिल गर्न मद्दत गर्ने र अति कम विकसित मुलुकबाट स्तरोन्नति (LDC Graduation) मा सघाउने राष्ट्रिय योजना आयोगको लक्ष्य छ।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 111,
+      "id": 12514,
+      "question": "<p>१६औँ आवधिक योजनामा उद्योग क्षेत्रको औसत वार्षिक वृद्धिदर लक्ष्य कति रहेको छ? What is the targeted average annual growth rate for the industrial sector?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>९.६%</p>",
+        "B": "<p>८.०%</p>",
+        "C": "<p>&nbsp;१०%</p>",
+        "D": "<p>७.५%</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>१६औँ आवधिक योजना (आर्थिक वर्ष २०८१/८२–२०८५/८६) ले उद्योग क्षेत्रको औसत वार्षिक वृद्धिदर लक्ष्य <strong>९.६ प्रतिशत</strong> रहने प्रक्षेपण गरेको छ ।</p><p><strong>मुख्य बुँदाहरू:</strong></p><ul><li><strong>अवधि:</strong> १६औँ योजना (आ.व. २०८१/८२–२०८५/८६)</li><li><strong>औसत वृद्धिदर लक्ष्य (उद्योग):</strong> ९.६ प्रतिशत&nbsp;</li><li><strong>कुल गार्हस्थ्य उत्पादन (GDP) वृद्धिदर लक्ष्य:</strong> ७.१ प्रतिशत (औसत)&nbsp;</li><li><strong>लक्ष्यको आधार:</strong> उत्पादनमूलक क्षेत्रको योगदान बढाउने, ऊर्जा उत्पादनमा वृद्धि, निर्माण क्षेत्रमा तीव्रता र खनिज तथा खानीजन्य वस्तुको उपयोगलाई प्राथमिकता दिइएको छ</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 112,
+      "id": 12515,
+      "question": "<p>१६ औं योजनाको अन्त्यमा मानव विकास सूचकांक (HDI) कति पुय्याउने लक्ष्य छ? What is the target for the Human Development Index (HDI)?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>र. ०.५०१</p>",
+        "B": "<p>र. ०.६५०</p>",
+        "C": "<p>र. ०.७००</p>",
+        "D": "<p>र. ०.६३०</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for the Human Development Index (HDI) at the end of the 16th plan is set at 0.640. This target is aimed at improving overall human development indicators, including education, health, and living standards.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 113,
+      "id": 12525,
+      "question": "<p>१६ औं योजनाको अवधारणा पत्र कहिले स्वीकृत भयो? When was the concept paper of the 16th Plan approved?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>२०८० साउन १७</p>",
+        "B": "<p>२०८१ वैशाख १५</p>",
+        "C": "<p>२०८० असार १</p>",
+        "D": "<p>२०८१ जेठ १</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the concept paper of the 16th Plan was officially approved on the date corresponding to २०८० साउन १७ in the Nepali calendar, which translates to a specific date in the Gregorian calendar that aligns with this event.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 12524,
+      "question": "<p>इन्टरनेट सेवामा पहुँच पुगेको जनसंख्या कति प्रतिशत पुग्याउने लक्ष्य राखिएको छ? What percentage of the population should have access to the internet?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>६९.२%</p>",
+        "B": "<p>९०%</p>",
+        "C": "<p>८५%</p>",
+        "D": "<p>८०%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The goal for internet access is aimed at 90% of the population. This target reflects the importance of digital connectivity in today's world, facilitating education, business, and communication. Thus, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 12523,
+      "question": "<p>भ्रष्टाचार न्यूनिकरण अनभूति सूचकाङ्क (Corruption Perception Index) कति पुर्याउने लक्ष्य छ? What is the target for the Corruption Perception Index (CPI)?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>३५</p>",
+        "B": "<p>४३</p>",
+        "C": "<p>४०</p>",
+        "D": "<p>४५</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for the Corruption Perception Index (CPI) is set at 43. This target is part of a broader strategy to improve governance and transparency in public institutions. Achieving a CPI of 43 indicates a commitment to reducing corruption and enhancing public trust. The CPI is a crucial measure for assessing the perceived levels of corruption in a country, reflecting the effectiveness of anti-corruption measures and policies.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 116,
+      "id": 12522,
+      "question": "<p>विधुत सेवामा पहुँच पुगेको जनसंख्या कति प्रतिशत पुग्याउने लक्ष्य छ? What percentage of the population is targeted to have access to electricity?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>९६.७%</p>",
+        "B": "<p>१००%</p>",
+        "C": "<p>९९%</p>",
+        "D": "<p>९८%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for electricity access is set at 100% to ensure that every individual in the population has access to this essential service. This goal is crucial for improving quality of life and supporting economic development. Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 117,
+      "id": 12521,
+      "question": "<p>१६ आँ योजनाको अन्त्यसम्ममा वार्षिक औसत आर्थिक वृद्धिदर कति पुर्याउने लक्ष्य छ? What is the target for the average annual economic growth rate by the end of the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>६.६%</p>",
+        "B": "<p>७.३%</p>",
+        "C": "<p>८.५%</p>",
+        "D": "<p>५.५%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for the average annual economic growth rate by the end of the 16th Plan is set at 7.3%. This figure is based on the strategic goals outlined in the plan to enhance economic development and sustainability.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 118,
+      "id": 12520,
+      "question": "सहकारी क्षेत्रबाट अनुमानित लगानी कति रहने अपेक्षा गरिएको छ? What is the estimated investment from the cooperative sector?",
+      "question_image": null,
+      "options": {
+        "A": "२ खर्ब १० अर्ब",
+        "B": "५ खर्ब",
+        "C": "१ खर्ब",
+        "D": "१० अर्ब"
+      },
+      "correct_answer": "A",
+      "solution": "The estimated investment from the cooperative sector is expected to be रु. २ खर्ब १० अर्ब. This investment is vital for promoting cooperative initiatives and enhancing community development.",
+      "difficulty": 2
+    },
+    {
+      "number": 119,
+      "id": 12519,
+      "question": "<p>कुल लगानीमध्यें निजी क्षेत्रबाट कति प्रतिशत लगानी हुने अनुमान गरिन्छ? What percentage of total investment is estimated to come from the private sector?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>30.2%</p>",
+        "B": "<p>67.2%</p>",
+        "C": "<p>50%</p>",
+        "D": "<p>75%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>It is estimated that 67.2% of the total investment will come from the private sector. This projection highlights the crucial role of private investment in driving economic growth.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 120,
+      "id": 12518,
+      "question": "<p>१६ औं योजनाको कुल अनुमानित लगानी कति रहेको छ? What is the total estimated investment of the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>रु. ९१ खर्ब</p>",
+        "B": "<p>रु. ११० खर्ब</p>",
+        "C": "<p>रु. १११ खर्ब ८४ अर्ब</p>",
+        "D": "<p>रु. ९५ खर्ब</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The total estimated investment of the 16th Plan is approximately रु. १११ खर्ब ८४ अर्ब. This amount reflects the government's commitment to enhancing infrastructure and development initiatives.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 121,
+      "id": 12517,
+      "question": "<p>योजनाको अन्त्यसम्ममा बेरोजगारी दर कति प्रतिशतमा झार्ने लक्ष्य राखिएको छ? What is the targeted unemployment rate by the end of the Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>९%</p>",
+        "B": "<p>११.७%</p>",
+        "C": "<p>५ %</p>",
+        "D": "<p>७%</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The targeted unemployment rate by the end of the Plan is set at &nbsp;५%. This figure is based on economic projections and labor market assessments aimed at achieving sustainable employment levels.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 122,
+      "id": 12516,
+      "question": "<p>जनमका बेला अपेक्षित आयु (Life Expectancy at Birth) कति वर्ष पुय्याउने लक्ष्य छ? What is the target for life expectancy at birth?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>७० वर्ष</p>",
+        "B": "<p>७३ वर्ष</p>",
+        "C": "<p>७५ वर्ष</p>",
+        "D": "<p>७२ वर्ष</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for life expectancy at birth is set at 73 years. This goal is part of broader health initiatives aimed at improving healthcare access and quality, ultimately leading to a healthier population.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 123,
+      "id": 12503,
+      "question": "<p>विश्वव्यापी प्रतिस्पर्धा सूचकाङ्क (Global Competitiveness Index) कति पुर्याउने लक्ष्य छ? What is the target for the Global Competitiveness Index (GCI)?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>52</p>",
+        "B": "<p>65</p>",
+        "C": "<p>60</p>",
+        "D": "<p>70</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for the Global Competitiveness Index (GCI) is set at 65. This figure is based on various assessments and benchmarks established by international organizations to enhance global competitiveness. Achieving this target is crucial for improving economic performance and attracting investments.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 124,
+      "id": 12502,
+      "question": "<p>सडक घनत्व (किमी प्रति वर्ग किलोमिटर) को लक्ष्य कति छ? What is the target for road density (km per square km)?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.63</p>",
+        "B": "<p>0.77</p>",
+        "C": "<p>0.80</p>",
+        "D": "<p>0.70</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for road density is typically set based on urban planning standards. In many regions, a road density of approximately 0.77 km per square km is considered optimal for ensuring accessibility and efficient transportation. Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 125,
+      "id": 12501,
+      "question": "<p>कति प्रतिशत घरपरिवारको बैंक तथा वित्तीय संस्थाहरूमा पहुँच हुनुपर्छ? What percentage of households should have access to banks and financial institutions?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>63%</p>",
+        "B": "<p>85%</p>",
+        "C": "<p>80%</p>",
+        "D": "<p>75%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Access to banks and financial institutions is crucial for economic development. A target of 85% of households having access is often set to promote financial inclusion and support local economies. Thus, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 126,
+      "id": 5534,
+      "question": "<p>नेपालमा पञ्चवर्षीय योजनाको अवधारणा निम्न व्यक्तिद्वारा प्रस्तुत गरिएको थियो: The concept of five year plan in Nepal was introduced by:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>B.P. Koirala</p>",
+        "B": "<p>Matrika Prasad Koirala</p>",
+        "C": "<p>Tanka Prasad Acharya</p>",
+        "D": "<p>Dr. Tulsi Giri</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने नेपालमा पञ्चवर्षीय योजनाको अवधारणा त्यतिबेलाका प्रधानमन्त्री टंकप्रसाद आचार्यको कार्यकालमा सुरु भएको थियो। उनको सरकारले १९५६ मा पहिलो पञ्चवर्षीय योजना सुरु गरेको थियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 127,
+      "id": 5533,
+      "question": "<p>पहिलो त्रिवर्षीय योजना -------- मा लागू भएको थियो। The first three year plan was introduced in --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2013 B.S.</p>",
+        "B": "<p>2018 B.S.</p>",
+        "C": "<p>2019 B.S.</p>",
+        "D": "<p>2064 B.S.</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने नेपालमा पहिलो त्रि-वर्षीय योजना २०१९ ईसा पूर्व (१९६२ ईस्वी) मा लागू गरिएको थियो, जसले योजना दृष्टिकोणमा उल्लेखनीय परिवर्तन ल्यायो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 128,
+      "id": 5531,
+      "question": "<p>पहिलो योजना बिदा कहिले घोषणा गरिएको थियो? When was the first plan holiday declared?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>तेस्रो योजना पछि</p>",
+        "B": "<p>चौथो योजना पछि</p>",
+        "C": "<p>पहिलो योजना पछि</p>",
+        "D": "<p>छैटौं योजना पछि</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने नेपालमा पहिलो योजना बिदा पहिलो पञ्चवर्षीय योजना (१९५६-१९६१) पूरा भएपछि घोषणा गरिएको थियो, जसले योजना प्रक्रियामा रोक लागेको संकेत गर्छ।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 129,
+      "id": 5521,
+      "question": "<p>\"सुखी नेपाली, समृद्ध नेपाल\" को नारा कुन पञ्चवर्षीय योजनामा ​​समावेश गरिएको थियो? The slogan \"Happy Nepali, prosperous Nepal\" was included in which five-year plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>12th</p>",
+        "B": "<p>13th</p>",
+        "C": "<p>14th</p>",
+        "D": "<p>15th</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>सहि उत्तर D हो किनभने \"सुखी नेपाली, समृद्ध नेपाल\" भन्ने नारा १५ औं पञ्चवर्षीय योजनामा ​​समावेश गरिएको थियो। यस योजनाले राष्ट्रिय खुशी र समृद्धिको महत्त्वलाई जोड दियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 130,
+      "id": 5519,
+      "question": "<p>१६ औं योजना अनुसार, साक्षरता दर (५ वर्ष माथि) को लक्ष्य तलका मध्ये कुन हो? According to 16th plan, which of the following is the target for literacy rate (above 5 year)?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>76.2 %</p>",
+        "B": "<p>80.0%</p>",
+        "C": "<p>85.0%</p>",
+        "D": "<p>90.6%</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>१६ औं योजनाले ५ वर्षभन्दा माथिका व्यक्तिहरूको शैक्षिक उपलब्धि बढाउने लक्ष्य राखेर ८५.०% साक्षरता दर निर्धारण गरेको हुनाले सही उत्तर C हो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 131,
+      "id": 5518,
+      "question": "<p>सोह्रौं योजनाको अन्त्यसम्ममा कति प्रतिशत जनसंख्यामा बिजुलीको पहुँच पुर्‍याउने लक्ष्य राखिएको छ? To what percentage of population is targeted to have access on electricity by the end of sixteenth plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>99%</p>",
+        "B": "<p>98.0%</p>",
+        "C": "<p>99.0%</p>",
+        "D": "<p>100%</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>सही उत्तर D हो किनभने १६ औं योजनाले जनसंख्याको लागि १००% बिजुली पहुँचको लक्ष्य राखेको छ, जसले विश्वव्यापी कभरेज र सुधारिएको जीवनस्तरको लक्ष्य राखेको छ।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 132,
+      "id": 5517,
+      "question": "<p>१६ औं पञ्चवर्षीय योजनाले प्रतिव्यक्ति आय बढाउने लक्ष्य राखेको छ; The 16th five-year plan aims to increase the per capita income to;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>$ 2351</p>",
+        "B": "<p>$ 2584</p>",
+        "C": "<p>$ 2660</p>",
+        "D": "<p>$ 2764</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>सही उत्तर A हो किनकि १६ औं पञ्चवर्षीय योजनाले प्रतिव्यक्ति आय $२३५१ मा वृद्धि गर्ने लक्ष्य राखेको छ, जसले आर्थिक वृद्धि र विकासमा ध्यान केन्द्रित गर्ने संकेत गर्दछ।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 133,
+      "id": 5516,
+      "question": "<p>सूचना तथा सञ्चार प्रविधि सम्बन्धी १६ औं आवधिक योजनाको दृष्टिकोण यस प्रकार छ: The vision of 16th periodic plan regarding information and Communication Technology is:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सुशासनलाई सहयोग गर्ने</p>",
+        "B": "<p>ज्ञानमा आधारित समाजको विकास गर्न</p>",
+        "C": "<p>डिजिटल नेपाल बनाउने</p>",
+        "D": "<p>माथिको कुनै पनि हइन</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने १६ औं आवधिक योजनाको दृष्टिकोणले डिजिटल नेपाल बनाउने कुरामा जोड दिन्छ, सबै नागरिकहरूको लागि डिजिटल पूर्वाधार र सेवाहरू अभिवृद्धि गर्ने कुरामा ध्यान केन्द्रित गर्दछ।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 134,
+      "id": 5297,
+      "question": "<p>\"प्लान हलिडे\" को अर्थ के हो? What does \"Plan Holiday\" mean?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>कर्मचारी बिदा योजना</p>",
+        "B": "<p>योजना बिनाको वर्ष</p>",
+        "C": "<p>योजना तयारीको लागि बिदा दिइएको</p>",
+        "D": "<p>वित्तीय व्यवस्था बिनाको योजना</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The term 'Plan Holiday' refers to a year without a plan, indicating a period where no new plans are implemented, which can affect development and resource allocation.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 135,
+      "id": 5291,
+      "question": "<p>राष्ट्रिय योजना आयोगको सचिवालय कहिले स्थापना भएको थियो? When was the secretariat of the National Planning Commission established?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2013 BS (1956 AD)</p>",
+        "B": "<p>2017 BS (1960 AD)</p>",
+        "C": "<p>2020 BS (1963 AD)</p>",
+        "D": "<p>2025 BS (1968 AD)</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the secretariat of the National Planning Commission was established in 2020 BS, which corresponds to 1963 AD. This date marks a significant point in Nepal's planning history.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 136,
+      "id": 5535,
+      "question": "<p>नेपालमा हालसम्म कतिवटा त्रिवर्षीय आवधिक योजनाहरू कार्यान्वयन भएका छन्? How many three year periodic plans have been implemented in Nepal so far?</p>",
+      "question_image": null,
+      "options": {
+        "D": "<p>5</p>",
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because Nepal has implemented five times &nbsp;three-year periodic plans so far, which were established to address various developmental goals in the country.</p><p><strong>The Five Three-Year Plans:</strong></p><ul><li><strong>Second Plan (1962–1965):</strong> The only three-year plan in the early stages, while others were five-year plans.</li><li><strong>Eleventh Plan (2007/08–2009/10):</strong> Often referred to as the Three-Year Interim Plan, designed for peace and reconstruction after the 2006 democratic movement.</li><li><strong>Twelfth Plan (2010/11–2012/13):</strong> A three-year plan focused on poverty reduction and economic growth.</li><li><strong>Thirteenth Plan (2013/14–2015/16):</strong> A three-year plan aimed at transitioning from a least-developed country to a developing country status.</li><li><strong>Fourteenth Plan (2016/17–2018/19):</strong> A three-year plan focusing on federalism implementation and post-earthquake reconstruction.</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 137,
+      "id": 5536,
+      "question": "<p>नेपालको अन्तिम आधिकारिक त्रिवर्षीय योजना तल दिइएका मध्ये कुन थियो? Which of the following three-year plan was the last official three year plan of Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>चौधौं</p>",
+        "B": "<p>तेर्हौं</p>",
+        "C": "<p>बार्हौँ</p>",
+        "D": "<p>आठौँ</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the Fourteenth three-year plan was the last official three-year plan of Nepal, which concluded in 2015, marking the end of the three-year planning cycle.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 138,
+      "id": 12500,
+      "question": "<p>खर्च-विनियोजन अनुपातको लक्ष्य कति छ? What is the target for the expenditure-to-allocation ratio?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>80%</p>",
+        "B": "<p>90%</p>",
+        "C": "<p>85%</p>",
+        "D": "<p>100%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The expenditure-to-allocation ratio is a critical measure for assessing financial management within organizations. A target of 90% indicates a balanced approach, ensuring that expenditures align closely with allocations, promoting fiscal responsibility. Thus, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 139,
+      "id": 12498,
+      "question": "<p>१६ औं योजनाको अन्त्यसम्ममा वार्षिक ऊर्जा निर्यात लक्ष्य कति छ? What is the annual energy export target by the end of the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>41 अर्ब रुपैयाँ</p>",
+        "B": "<p>50 अर्ब रुपैयाँ</p>",
+        "C": "<p>30 अर्ब रुपैयाँ</p>",
+        "D": "<p>25 अर्ब रुपैयाँ</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A, as the annual energy export target set by the end of the 16th Plan is 41 अर्ब रुपैयाँ. This target reflects the government's commitment to increasing energy production and export capabilities to boost the economy.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 140,
+      "id": 12497,
+      "question": "<p>ई-सरकार विकास सूचकांक (EGDI) को लक्ष्य के हो? What is the target for the E-Government Development Index (EGDI)?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.512</p>",
+        "B": "<p>0.600</p>",
+        "C": "<p>0.550</p>",
+        "D": "<p>0.650</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for the E-Government Development Index (EGDI) is 0.600. This benchmark reflects the government's commitment to enhancing digital services and improving online accessibility for citizens. Achieving this target is crucial for fostering transparency and efficiency in public administration.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 141,
+      "id": 12496,
+      "question": "<p>GDP को प्रतिशतको रूपमा बक्यौता घटाउने लक्ष्य कति छ? What is the target to reduce arrears as a percentage of GDP?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10.9%</p>",
+        "B": "<p>5.0%</p>",
+        "C": "<p>7%</p>",
+        "D": "<p>3%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>To determine the target for reducing arrears as a percentage of GDP, we analyze the economic indicators and fiscal policies. A target of 5.0% is often set to ensure fiscal sustainability and to manage public debt effectively. This percentage allows for a balance between reducing arrears and maintaining economic growth. Therefore, the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 142,
+      "id": 12495,
+      "question": "<p>१६ औं योजनाले कहिले सम्ममा नेपाललाई विकासशील राष्ट्रमा स्तरोन्नति गर्ने लक्ष्य राखेको छ? By when does the 16th Plan aim to upgrade Nepal to a developing country?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2083 BS (2026 AD)</p>",
+        "B": "<p>2085 BS</p>",
+        "C": "<p>2087 BS</p>",
+        "D": "<p>2089 BS</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the 16th Plan of Nepal is designed to upgrade the country to a developing status by 2083 BS (2026 AD). This timeline reflects the government's strategic goals for economic and social development.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 143,
+      "id": 12494,
+      "question": "<p>कति प्रतिशत नेपाली नागरिकले राष्ट्रिय परिचयपत्र प्राप्त गर्ने लक्ष्य राखेका छन्? What percentage of Nepali citizens are targeted to receive National ID cards?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>63.4%</p>",
+        "B": "<p>90%</p>",
+        "C": "<p>80%</p>",
+        "D": "<p>100%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the government of Nepal has set a target to issue National ID cards to 90% of its citizens. This initiative aims to enhance national identity verification and improve access to services. The percentage reflects the government's commitment to ensuring that a significant majority of the population is included in the national identification system, facilitating better governance and social services.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 144,
+      "id": 5576,
+      "question": "<p>नेपालको प्रथम पञ्चवर्षीय योजनाको बजेट कति थियोWhat was the budget allocation for Nepal's First Five-Year Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>23 Crore</p>",
+        "B": "<p>33 Crore</p>",
+        "C": "<p>35 Crore</p>",
+        "D": "<p>60 Crore</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>नेपालले आफ्नो पहिलो आवधिक योजनाबाटै वैदेशिक सहायता/सहायता प्राप्त गर्न थाल्यो। यो देशको विकासको लागि महत्त्वपूर्ण थियो किनकि यसले अर्थतन्त्र सुधार गर्ने उद्देश्यले विभिन्न परियोजनाहरू र पहलहरूलाई वित्तपोषण गर्न मद्दत गर्‍यो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 145,
+      "id": 5575,
+      "question": "<p>नेपालको पहिलो पञ्चवर्षीय योजना कहिले सुरु भएको थियो? When was the first five-year plan of Nepal started?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2008 BS</p>",
+        "B": "<p>2013 BS</p>",
+        "C": "<p>2016 BS</p>",
+        "D": "<p>2018 BS</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>नेपालको पहिलो पञ्चवर्षीय योजना २०१३ साल (१९५६ ईस्वी) मा सुरु भयो। यो योजनाले नेपालमा संगठित आर्थिक योजनाको सुरुवात गर्‍यो, जसले विकासलाई प्रवर्द्धन गर्न विभिन्न क्षेत्रहरूमा ध्यान केन्द्रित गर्‍यो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 146,
+      "id": 5573,
+      "question": "<p>&nbsp;पञ्चवर्षीय योजनाको अवधारणा --------- बाट लिइएको हो।The concept of five year plan was borrowed from ---------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>USA</p>",
+        "B": "<p>England</p>",
+        "C": "<p>Russia/USSR</p>",
+        "D": "<p>France</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>पञ्चवर्षीय योजनाको अवधारणा रूस/युएसएसआरबाट लिइएको थियो, जहाँ यसलाई पहिलो पटक द्रुत औद्योगिकीकरण र आर्थिक वृद्धिलाई प्रवर्द्धन गर्न लागू गरिएको थियो। यो मोडेलले धेरै अन्य देशहरूलाई उनीहरूको विकास रणनीतिहरूमा प्रभाव पारेको थियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 147,
+      "id": 5572,
+      "question": "<p>सोभियत संघ/रूस द्वारा अपनाइएको पहिलो आवधिक योजनाको नाम के थियो? What was the name of first periodic plan adopted by USSR/Russia?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Piatiletka</p>",
+        "B": "<p>Glasnost</p>",
+        "C": "<p>Perestroika</p>",
+        "D": "<p>Chetyri Goda</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>सोभियत संघ/रूसले अपनाएको पहिलो आवधिक योजनालाई 'पियाटिलेत्का' भनेर चिनिन्थ्यो, जसको अर्थ 'पञ्चवर्षीय योजना' हो। यो पहल केन्द्रीकृत योजना मार्फत आर्थिक विकासको लक्ष्य थियो र सोभियत आर्थिक नीतिको एक महत्वपूर्ण पक्ष थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 148,
+      "id": 5272,
+      "question": "<p>तलका मध्ये कुन नेपालको त्रिवर्षीय योजना हो? Which among the following is/are a three-year plan of Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>3rd, 11th, 12th</p>",
+        "B": "<p>5th, 11th, 14th</p>",
+        "C": "<p>2nd, 11th, 12th, 13th, 14th</p>",
+        "D": "<p>All of above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 149,
+      "id": 25416,
+      "question": "What was the average economic growth achieved during the Fifteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "2.6%",
+        "B": "5.0%",
+        "C": "7.3%",
+        "D": "9.6%"
+      },
+      "correct_answer": "A",
+      "solution": "The Fifteenth Plan achieved an average economic growth of 2.6%, against a target of 9.6%.",
+      "difficulty": 1
+    },
+    {
+      "number": 150,
+      "id": 25403,
+      "question": "What is the target for population below the absolute poverty line under the Long-Term Vision 2100?",
+      "question_image": null,
+      "options": {
+        "A": "5%",
+        "B": "3%",
+        "C": "1%",
+        "D": "0%"
+      },
+      "correct_answer": "D",
+      "solution": "The Long-Term Vision targets reducing the population under the absolute poverty line to 0%.",
+      "difficulty": 1
+    },
+    {
+      "number": 151,
+      "id": 25402,
+      "question": "According to the Long-Term Vision, by which year does Nepal aim to achieve upper middle-income country status through achieving the SDGs?",
+      "question_image": null,
+      "options": {
+        "A": "2022",
+        "B": "2025",
+        "C": "2030",
+        "D": "2035"
+      },
+      "correct_answer": "C",
+      "solution": "The Long-Term Vision envisages Nepal graduating to an upper middle-income country by 2030 through achievement of the Sustainable Development Goals.",
+      "difficulty": 1
+    },
+    {
+      "number": 152,
+      "id": 25401,
+      "question": "What is the long-term vision of Nepal expressed in the slogan:",
+      "question_image": null,
+      "options": {
+        "A": "Happy Citizens, Strong Government",
+        "B": "Prosperous Nepal, Happy Nepali",
+        "C": "Developed Nepal, United Nepali",
+        "D": "Socialist Nepal, Prosperous People"
+      },
+      "correct_answer": "B",
+      "solution": "The Long-Term Vision is expressed through the vision 'Prosperous Nepal, Happy Nepali.'",
+      "difficulty": 1
+    },
+    {
+      "number": 153,
+      "id": 25400,
+      "question": "What is the target economic growth rate in the Long-Term Vision 2100?",
+      "question_image": null,
+      "options": {
+        "A": "7.3%",
+        "B": "8.5%",
+        "C": "10.5%",
+        "D": "12.0%"
+      },
+      "correct_answer": "C",
+      "solution": "The Long-Term Vision 2100 targets an average economic growth rate of 10.5%.",
+      "difficulty": 1
+    },
+    {
+      "number": 154,
+      "id": 25399,
+      "question": "What is the target for population access to the internet under the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "75%",
+        "B": "80%",
+        "C": "90%",
+        "D": "100%"
+      },
+      "correct_answer": "C",
+      "solution": "The target is to increase population access to the internet to 90%.",
+      "difficulty": 1
+    },
+    {
+      "number": 155,
+      "id": 25398,
+      "question": "What is the target for population access to electricity under the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "90%",
+        "B": "95%",
+        "C": "99%",
+        "D": "100%"
+      },
+      "correct_answer": "D",
+      "solution": "The Sixteenth Plan targets 100% population access to electricity.",
+      "difficulty": 1
+    },
+    {
+      "number": 156,
+      "id": 25397,
+      "question": "What is the target literacy rate for people above 5 years under the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "80%",
+        "B": "85%",
+        "C": "90%",
+        "D": "95%"
+      },
+      "correct_answer": "B",
+      "solution": "The target literacy rate for the population above 5 years is 85%.",
+      "difficulty": 1
+    },
+    {
+      "number": 157,
+      "id": 25396,
+      "question": "What is the target unemployment rate under the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "3%",
+        "B": "5%",
+        "C": "7%",
+        "D": "10%"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Plan aims to reduce the unemployment rate from 11.4% to 5.0%.",
+      "difficulty": 1
+    },
+    {
+      "number": 158,
+      "id": 25395,
+      "question": "What is the target per capita income under the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "USD 1,456",
+        "B": "USD 2,351",
+        "C": "USD 3,500",
+        "D": "USD 5,000"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Plan sets the target per capita income at USD 2,351.",
+      "difficulty": 1
+    },
+    {
+      "number": 159,
+      "id": 25394,
+      "question": "What is the target economic growth rate under the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "5.0%",
+        "B": "6.0%",
+        "C": "7.3%",
+        "D": "8.5%"
+      },
+      "correct_answer": "C",
+      "solution": "The Sixteenth Plan targets an economic growth rate of 7.3% at base price.",
+      "difficulty": 1
+    },
+    {
+      "number": 160,
+      "id": 25404,
+      "question": "What is the target for installed capacity of hydroelectricity and renewable energy under the Long-Term Vision 2100?",
+      "question_image": null,
+      "options": {
+        "A": "10,000 MW",
+        "B": "20,000 MW",
+        "C": "30,000 MW",
+        "D": "40,000 MW"
+      },
+      "correct_answer": "D",
+      "solution": "The Long-Term Vision sets a target of 40,000 MW installed capacity for hydroelectricity and renewable energy.",
+      "difficulty": 1
+    },
+    {
+      "number": 161,
+      "id": 25405,
+      "question": "Which of the following is a principle emphasized by Nepal's current Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "Exclusive development",
+        "B": "Inclusive development",
+        "C": "Centralized development only",
+        "D": "Profit-oriented governance"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Plan emphasizes sustainable and inclusive prosperity along with good governance and social justice.",
+      "difficulty": 1
+    },
+    {
+      "number": 162,
+      "id": 25415,
+      "question": "How many five-year plans and three-year plans has Nepal implemented according to the chapter?",
+      "question_image": null,
+      "options": {
+        "A": "10 five-year and 6 three-year plans",
+        "B": "11 five-year and 5 three-year plans",
+        "C": "12 five-year and 4 three-year plans",
+        "D": "13 five-year and 3 three-year plans"
+      },
+      "correct_answer": "B",
+      "solution": "According to the chapter, Nepal has implemented eleven five-year plans and five three-year plans.",
+      "difficulty": 1
+    },
+    {
+      "number": 163,
+      "id": 25414,
+      "question": "Which periods were identified as plan holidays in Nepal?",
+      "question_image": null,
+      "options": {
+        "A": "2013–2014 B.S. and 2046–2047 B.S.",
+        "B": "2018–2019 B.S. and 2047–2049 B.S.",
+        "C": "2019–2020 B.S. and 2050–2051 B.S.",
+        "D": "2017–2018 B.S. and 2049–2050 B.S."
+      },
+      "correct_answer": "B",
+      "solution": "The chapter identifies 2018–2019 B.S. and 2047–2049 B.S. as plan holiday periods.",
+      "difficulty": 1
+    },
+    {
+      "number": 164,
+      "id": 25413,
+      "question": "Which development plan had the vision of upgrading Nepal from a least developed country to a developing country by 2022?",
+      "question_image": null,
+      "options": {
+        "A": "Twelfth Plan",
+        "B": "Thirteenth Plan",
+        "C": "Fourteenth Plan",
+        "D": "Fifteenth Plan"
+      },
+      "correct_answer": "B",
+      "solution": "The Thirteenth Plan (2070/71–2072/73) aimed to upgrade Nepal from a least developed country to a developing country by 2022.",
+      "difficulty": 1
+    },
+    {
+      "number": 165,
+      "id": 25412,
+      "question": "Since which development plan have cooperatives been considered one of the pillars of the economy?",
+      "question_image": null,
+      "options": {
+        "A": "Ninth Plan",
+        "B": "Tenth Plan",
+        "C": "Eleventh Plan",
+        "D": "Twelfth Plan"
+      },
+      "correct_answer": "C",
+      "solution": "Since the Eleventh Development Plan, cooperatives have been considered one of the pillars of the economy.",
+      "difficulty": 1
+    },
+    {
+      "number": 166,
+      "id": 25411,
+      "question": "Since which periodic plan did Nepal begin development planning with a long-term perspective and a vision of poverty alleviation?",
+      "question_image": null,
+      "options": {
+        "A": "Eighth Plan",
+        "B": "Ninth Plan",
+        "C": "Tenth Plan",
+        "D": "Eleventh Plan"
+      },
+      "correct_answer": "B",
+      "solution": "Long-term perspective in development planning started with the Ninth Periodic Plan, including long-term visions related to poverty alleviation.",
+      "difficulty": 1
+    },
+    {
+      "number": 167,
+      "id": 25410,
+      "question": "Since which periodic plan did the role and involvement of the private sector increase significantly in Nepal's development planning?",
+      "question_image": null,
+      "options": {
+        "A": "Sixth Plan",
+        "B": "Seventh Plan",
+        "C": "Eighth Plan",
+        "D": "Tenth Plan"
+      },
+      "correct_answer": "C",
+      "solution": "After the adoption of an open and liberal economic policy following 2046 B.S., private sector involvement increased from the Eighth Plan.",
+      "difficulty": 1
+    },
+    {
+      "number": 168,
+      "id": 25409,
+      "question": "Which periodic plan marked the beginning of a bottom-up approach in Nepal's planned development?",
+      "question_image": null,
+      "options": {
+        "A": "Sixth Plan",
+        "B": "Seventh Plan",
+        "C": "Eighth Plan",
+        "D": "Ninth Plan"
+      },
+      "correct_answer": "C",
+      "solution": "The bottom-up approach was initiated from the Eighth Periodic Plan.",
+      "difficulty": 1
+    },
+    {
+      "number": 169,
+      "id": 25408,
+      "question": "In which year was the first three-year plan of Nepal introduced?",
+      "question_image": null,
+      "options": {
+        "A": "2013 B.S.",
+        "B": "2017 B.S.",
+        "C": "2019 B.S.",
+        "D": "2022 B.S."
+      },
+      "correct_answer": "C",
+      "solution": "Nepal introduced its first three-year plan in 2019 B.S.",
+      "difficulty": 1
+    },
+    {
+      "number": 170,
+      "id": 25407,
+      "question": "Which country introduced the world's first five-year plan known as 'Piatiletka'?",
+      "question_image": null,
+      "options": {
+        "A": "United Kingdom",
+        "B": "China",
+        "C": "Russia/USSR",
+        "D": "United States"
+      },
+      "correct_answer": "C",
+      "solution": "The world's first five-year plan, called 'Piatiletka', was introduced by Russia/USSR in 1928 A.D.",
+      "difficulty": 1
+    },
+    {
+      "number": 171,
+      "id": 25406,
+      "question": "In which year did planned development efforts commence in Nepal? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "2007 B.S.",
+        "B": "2013 B.S.",
+        "C": "2019 B.S.",
+        "D": "2022 B.S."
+      },
+      "correct_answer": "B",
+      "solution": "Planned development efforts in Nepal commenced in 2013 B.S. with the introduction of the first five-year development plan.",
+      "difficulty": 1
+    },
+    {
+      "number": 172,
+      "id": 25393,
+      "question": "Which major structural transformation area focuses on reducing poverty and inequality?",
+      "question_image": null,
+      "options": {
+        "A": "Reducing poverty and inequality and building an equitable society",
+        "B": "Expanding only foreign trade",
+        "C": "Increasing administrative procedures",
+        "D": "Reducing public services"
+      },
+      "correct_answer": "A",
+      "solution": "Reducing poverty and inequality and building an equitable society is one of the listed structural transformation priorities.",
+      "difficulty": 1
+    },
+    {
+      "number": 173,
+      "id": 25392,
+      "question": "Which of the following is one of the major areas of structural transformation under the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "Increase production, productivity and competitiveness",
+        "B": "Reduce technological development",
+        "C": "Reduce human capital",
+        "D": "Discourage urban development"
+      },
+      "correct_answer": "A",
+      "solution": "Increasing production, productivity, and competitiveness is one of the major areas of structural transformation.",
+      "difficulty": 1
+    },
+    {
+      "number": 174,
+      "id": 25391,
+      "question": "Which approach does the Sixteenth Plan emphasize for policy making and development programmes?",
+      "question_image": null,
+      "options": {
+        "A": "Tradition-based approach",
+        "B": "Facts and evidence-based approach",
+        "C": "Political preference-based approach",
+        "D": "Trial-and-error approach only"
+      },
+      "correct_answer": "B",
+      "solution": "The holistic strategy emphasizes studying, researching, and implementing policy and development programmes based on facts and evidence.",
+      "difficulty": 1
+    },
+    {
+      "number": 175,
+      "id": 12537,
+      "question": "<p>16औं योजनाको अन्त्यसम्ममा प्रतिव्यक्ति आय कति पुग्याउने लक्ष्य राखिएको छ? What is the target per capita income by the end of the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>२४१३ अमेरिकी डलर</p>",
+        "B": "<p>२३५१ अमेरिकी डलर</p>",
+        "C": "<p>२०३५ अमेरिकी डलर</p>",
+        "D": "<p>२१०० अमेरिकी डलर</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>नेपालको १६औं आवधिक योजना (आर्थिक वर्ष २०८१/८२–२०८५/८६) को अन्त्यसम्ममा प्रतिव्यक्ति आय <strong>२,३५१ अमेरिकी डलर</strong> पुर्‍याउने लक्ष्य राखिएको छ।&nbsp;</p><p><strong>१६औं योजनाका मुख्य प्रतिव्यक्ति आय लक्ष्यहरू:</strong></p><ul><li><strong>आधार वर्ष (२०८०/८१):</strong> १,४१० अमेरिकी डलर (अनुमानित)।</li><li><strong>योजनाको अन्त्य (२०८५/८६):</strong> २,३५१ अमेरिकी डलर।</li><li><strong>दीर्घकालीन लक्ष्य (वि.सं. २१००/०१):</strong> १२,१०० अमेरिकी डलर।&nbsp;</li></ul><p>यस योजनाले ५ वर्षभित्र औसत आर्थिक वृद्धिदर ७.१ प्रतिशत कायम गर्ने र गरिबीको रेखामुनि रहेको जनसंख्यालाई २०.३ प्रतिशतबाट घटाएर १२ प्रतिशतमा झार्ने लक्ष्य राखेको छ।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 176,
+      "id": 12536,
+      "question": "<p>१६ आँ योजनाले निरपेक्ष गरिबी (Absolute Poverty) कति प्रतिशतमा झार्ने लक्ष्य राखेको छ? What is the target level for absolute poverty reduction?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>१५%</p>",
+        "B": "<p>१०%</p>",
+        "C": "<p>१२%</p>",
+        "D": "<p>२०.३%</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The target for absolute poverty reduction is set at 12%. This ambitious goal aims to significantly decrease the percentage of the population living in extreme poverty, aligning with broader development objectives.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 177,
+      "id": 12535,
+      "question": "<p>उपभोक्ता मुद्रास्फीतिलाई कति प्रतिशतमा सीमित राख्ने लक्ष्य छ? What is the target limit for consumer price inflation?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>६.०%</p>",
+        "B": "<p>५.०%</p>",
+        "C": "<p>७.०%</p>",
+        "D": "<p>४.५%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target limit for consumer price inflation is set at 5.0%. This target is crucial for maintaining economic stability and ensuring that inflation does not adversely affect consumers' purchasing power.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 178,
+      "id": 12534,
+      "question": "<p>१६ औं योजनाको अवधि कति रहेको छ? What is the duration of the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>५ वर्ष (२०८१/०८२ - २०८५/०८६)</p>",
+        "B": "<p>३ वर्ष (२०८०/०८१ - २०८२/०८३)</p>",
+        "C": "<p>५ वर्ष (२०८०/०८१ - २०८४/०८५)</p>",
+        "D": "<p>१० वर्ष (२०८१/०८२ - २०९१/०९२)</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The duration of the 16th Plan is 5 years, from (२०८१/०८२ - २०८५/०८६).This timeframe allows for the implementation of various development initiatives and policies outlined in the plan.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 179,
+      "id": 12533,
+      "question": "<p>१६ औं योजनाको नारा के रहेको छ? What is the slogan of the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>समृद्ध नेपाल, सुखी नेपाली (Prosperous Nepal, Happy Nepali)</p>",
+        "B": "<p>सुशासन, सामजिक न्याय र समृद्धि (Good Governance, Social Justice, and Prosperity)</p>",
+        "C": "<p>कृषि, जलविद्युत र पर्यटन (Agriculture, Hydropower, and Tourism)</p>",
+        "D": "<p>समाजवाद उन्मुख अर्थतन्त्र (Socialism-oriented Economy)</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The slogan of the 16th Plan is 'सुशासन, सामजिक न्याय र समृद्धि' (Good Governance, Social Justice, and Prosperity). This reflects the plan's focus on inclusive development and equitable growth for all citizens.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 180,
+      "id": 12532,
+      "question": "<p>नेपालको १६ औं आवधिक योजना कहिले पारित/स्वीकृत भएको हो? When was the 16th Periodic Plan of Nepal approved?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>२०८१ जेठ १ (May 14, 2024)</p>",
+        "B": "<p>२०८० साउन १७ (Aug 2, 2023)</p>",
+        "C": "<p>२०८१ वैशाख १० (April 22, 2024)</p>",
+        "D": "<p>२०८० चैत ३० (April 12, 2024)</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The 16th Periodic Plan of Nepal was approved on May 14, 2024 (२०८१ जेठ १). This date marks the formal acceptance of the plan, which outlines the country's development strategies and objectives for the specified period.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 181,
+      "id": 12531,
+      "question": "<p>१६ औं योजनामा ​​'सामाजिक न्याय' सँग कतिवटा लक्ष्यहरू सम्बन्धित छन्? How many goals are related to ‘Social Justice’ in the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10</p>",
+        "B": "<p>5</p>",
+        "C": "<p>12</p>",
+        "D": "<p>8</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The 16th Plan identifies 10 goals related to 'Social Justice'. These goals are aimed at promoting equality and ensuring that marginalized groups receive adequate support. Therefore, the correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 182,
+      "id": 12530,
+      "question": "<p>१६ औं योजनामा ​​'समृद्धि' सँग कतिवटा लक्ष्यहरू सम्बन्धित छन्? How many goals are related to ‘Prosperity’ in the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10</p>",
+        "B": "<p>25</p>",
+        "C": "<p>20</p>",
+        "D": "<p>25</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In the 16th Plan, there are 20 goals specifically related to 'Prosperity'. These goals focus on economic growth and improving the quality of life for citizens. Hence, the correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 183,
+      "id": 12529,
+      "question": "<p>१६ औं योजनामा ​​'सुशासन' सम्बन्धी कति लक्ष्यहरू समावेश छन्? How many goals related to ‘Good Governance’ are included in the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>5</p>",
+        "B": "<p>10</p>",
+        "C": "<p>15</p>",
+        "D": "<p>20</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The 16th Plan includes 10 specific goals related to 'Good Governance'. These goals aim to enhance transparency, accountability, and efficiency in governance. Thus, the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 184,
+      "id": 12528,
+      "question": "<p>१६ औं योजनामा ​​कुल कतिवटा राष्ट्रिय लक्ष्यहरू छन्? How many national goals are there in total in the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>25</p>",
+        "B": "<p>30</p>",
+        "C": "<p>40</p>",
+        "D": "<p>50</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The 16th Plan outlines a total of 40 national goals. This comprehensive framework is designed to address various sectors and ensure holistic development across the nation. Therefore, the correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 185,
+      "id": 12538,
+      "question": "<p>लैंगिक विकास सूचकाङ्क (Gender Development Index) कति पुग्याउने लक्ष्य छ? What is the target value for the Gender Development Index (GDI)?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.885</p>",
+        "B": "<p>0.967</p>",
+        "C": "<p>0.900</p>",
+        "D": "<p>0.940</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target value for the Gender Development Index (GDI) is set at 0.967. This target reflects the commitment to achieving gender equality and improving the overall well-being of women in society, aligning with international development goals.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 186,
+      "id": 12539,
+      "question": "<p>पाँच वर्षमुनिका बालबालिकाको जन्म दर्ता कति प्रतिशत पुग्याउने लक्ष्य राखिएको छ? What is the target for birth registration of children under five years of age?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>90%</p>",
+        "B": "<p>100%</p>",
+        "C": "<p>85%</p>",
+        "D": "<p>74%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for birth registration of children under five years of age is set at 100%. This goal aims to ensure that every child is officially registered at birth, which is crucial for accessing healthcare and education services.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 187,
+      "id": 25390,
+      "question": "Which of the following is a mission of the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "To achieve prosperity in human life and the national economy",
+        "B": "To reduce public participation",
+        "C": "To increase economic vulnerability",
+        "D": "To discourage private sector participation"
+      },
+      "correct_answer": "A",
+      "solution": "One of the missions of the Sixteenth Plan is to achieve prosperity in human life and the national economy.",
+      "difficulty": 1
+    },
+    {
+      "number": 188,
+      "id": 25389,
+      "question": "Which sector is specifically included in the mission of the Sixteenth Plan for establishing social justice?",
+      "question_image": null,
+      "options": {
+        "A": "Health",
+        "B": "Foreign trade only",
+        "C": "Tourism only",
+        "D": "Banking only"
+      },
+      "correct_answer": "A",
+      "solution": "The mission seeks to establish social justice in health, education, employment, housing, security, and public service delivery.",
+      "difficulty": 1
+    },
+    {
+      "number": 189,
+      "id": 25388,
+      "question": "Which three broad goals are emphasized by the Sixteenth Plan?",
+      "question_image": null,
+      "options": {
+        "A": "Equality, Security and Employment",
+        "B": "Good Governance, Social Justice and Prosperity",
+        "C": "Growth, Trade and Investment",
+        "D": "Education, Health and Tourism"
+      },
+      "correct_answer": "B",
+      "solution": "The core vision of the Sixteenth Plan is based on good governance, social justice, and prosperity.",
+      "difficulty": 1
+    },
+    {
+      "number": 190,
+      "id": 25387,
+      "question": "The Sixteenth Plan covers which fiscal years?",
+      "question_image": null,
+      "options": {
+        "A": "FY 2076/77–2080/81",
+        "B": "FY 2080/81–2084/85",
+        "C": "FY 2081/82–2085/86",
+        "D": "FY 2082/83–2086/87"
+      },
+      "correct_answer": "C",
+      "solution": "The Sixteenth Plan covers FY 2081/82 to FY 2085/86.",
+      "difficulty": 1
+    },
+    {
+      "number": 191,
+      "id": 25386,
+      "question": "What is the main vision of the Sixteenth Plan of Nepal?",
+      "question_image": null,
+      "options": {
+        "A": "Prosperous Nepal, Happy Nepali",
+        "B": "Good Governance, Social Justice and Prosperity",
+        "C": "Sustainable Development for All",
+        "D": "Socialism through Industrialization"
+      },
+      "correct_answer": "B",
+      "solution": "The Sixteenth Plan envisions 'Good Governance, Social Justice and Prosperity.'",
+      "difficulty": 1
+    },
+    {
+      "number": 192,
+      "id": 25385,
+      "question": "Which periodic plan of Nepal is currently in effect according to the chapter? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "14th Plan",
+        "B": "15th Plan",
+        "C": "16th Plan",
+        "D": "13th Plan"
+      },
+      "correct_answer": "C",
+      "solution": "The Sixteenth Plan (FY 2081/82–2085/86) is the current periodic plan according to the chapter.",
+      "difficulty": 1
+    },
+    {
+      "number": 193,
+      "id": 12543,
+      "question": "<p>लेङ्गिक असमानता सूचकांक (Gender Inequality Index) कति झार्ने लक्ष्य राखिएको छ? What is the target for reducing the Gender Inequality Index (GII)?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.496</p>",
+        "B": "<p>0.225</p>",
+        "C": "<p>0.300</p>",
+        "D": "<p>0.150</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for reducing the Gender Inequality Index (GII) is set at 0.225. This target reflects a commitment to addressing gender disparities in various sectors, aiming for significant improvements in gender equality metrics.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 194,
+      "id": 12542,
+      "question": "<p>उच्च/मध्यम स्तरको खानेपानीमा पहुँच भएको घरपरिवार कति प्रतिशत पुर्याउने लक्ष्य छ? What percentage of households should have access to high or medium-level drinking water services?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>25.8%</p>",
+        "B": "<p>45%</p>",
+        "C": "<p>50%</p>",
+        "D": "<p>35%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target is to ensure that 45% of households have access to high or medium-level drinking water services. This goal emphasizes the importance of improving water quality and accessibility for public health and well-being.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 195,
+      "id": 12541,
+      "question": "<p>असमानता–समायोजित मानव विकास सूचकाङ्क (Inequality-adjusted HDI) कति पुर्याउने लक्ष्य छ? What is the target for the Inequality-adjusted Human Development Index (IHDI)?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.424</p>",
+        "B": "<p>0.600</p>",
+        "C": "<p>0.550</p>",
+        "D": "<p>0.650</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for the Inequality-adjusted Human Development Index (IHDI) is set at 0.600. This reflects an aim to reduce inequalities in health, education, and income, ensuring a more equitable distribution of human development benefits.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 196,
+      "id": 12540,
+      "question": "<p>30 मिनेटको दूरीभित्र स्वास्थ्य संस्थामा पहुँच भएको परिवार कति प्रतिशत पुग्याउने लक्ष्य छ? What percentage of families should have access to health facilities within 30 minutes?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>80%</p>",
+        "B": "<p>90%</p>",
+        "C": "<p>85%</p>",
+        "D": "<p>77%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The target for families having access to health facilities within 30 minutes is set at 90%. This goal is established to ensure that a significant majority of the population can reach essential health services promptly, thereby improving overall health outcomes.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 197,
+      "id": 12527,
+      "question": "<p>१६ औं योजनाको प्रमुख प्राथमिकताको रूपमा कुन विषय राखिएको छ? Which subject has been kept as the main priority of the 16th Plan?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>डिजिटल डाटाबेस र ई-गभर्नन्स (Digital Database &amp; E-Governance)</p>",
+        "B": "<p>सडक पूर्वाधार (Road Infrastructure)</p>",
+        "C": "<p>पर्यटन प्रवर्द्धन (Tourism Promotion)</p>",
+        "D": "<p>कृषि आधुनिकीकरण (Agriculture Modernization)</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the main priority of the 16th Plan is focused on डिजिटल डाटाबेस र ई-गभर्नन्स (Digital Database &amp; E-Governance), reflecting the government's commitment to modernizing governance through technology and improving service delivery.</p>",
+      "difficulty": 1
+    }
+  ]
+}

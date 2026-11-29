@@ -1,0 +1,773 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Grade, Test and Strength of Concrete",
+  "chapter_id": 233,
+  "count": 51,
+  "questions": [
+    {
+      "number": 1,
+      "id": 4438,
+      "question": "<p>On grading curve, the gap grading is represented by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a horizontal line</p>",
+        "B": "<p>a vertical line</p>",
+        "C": "<p>NW inclined line</p>",
+        "D": "<p>NE inclined line</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In gap grading, the grading curve shows a horizontal line, indicating that certain sizes of aggregates are absent. This results in a gap in the distribution of particle sizes. Thus, the correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 2,
+      "id": 4593,
+      "question": "The compressive strength of 100 mm cube as compared to 150 mm cube is always ..........",
+      "question_image": null,
+      "options": {
+        "A": "less",
+        "B": "more",
+        "C": "equal",
+        "D": "none"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the compressive strength of a 100 mm cube is generally more than that of a 150 mm cube due to the effects of size and shape on strength distribution. Smaller cubes tend to have higher strength due to less volume and better compaction.",
+      "difficulty": 2
+    },
+    {
+      "number": 3,
+      "id": 4592,
+      "question": "The approximate value of the ratio between direct tensile strength and flexural strength is ..........",
+      "question_image": null,
+      "options": {
+        "A": "0.33",
+        "B": "0.5",
+        "C": "0.75",
+        "D": "1.0"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the approximate ratio of direct tensile strength to flexural strength in concrete is generally accepted to be around 0.5. This indicates that the direct tensile strength is about half of the flexural strength.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 4587,
+      "question": "To determine modulus of rupture, the size of test specimen used is ..........",
+      "question_image": null,
+      "options": {
+        "A": "150 × 150 × 500 mm",
+        "B": "150 × 150 × 700 mm",
+        "C": "100 × 100 × 500 mm",
+        "D": "100 × 100 × 700 mm"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the standard size for determining the modulus of rupture in concrete is typically 150 × 150 × 700 mm, which allows for accurate testing of the material's flexural strength.",
+      "difficulty": 2
+    },
+    {
+      "number": 5,
+      "id": 4585,
+      "question": "The increase in strength of concrete after 6 months ..........",
+      "question_image": null,
+      "options": {
+        "A": "5%",
+        "B": "10%",
+        "C": "15%",
+        "D": "20%"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the increase in strength of concrete after 6 months can be approximately 20%. This is due to continued hydration and the formation of additional cementitious compounds over time, which enhances the overall strength of the concrete.",
+      "difficulty": 2
+    },
+    {
+      "number": 6,
+      "id": 4556,
+      "question": "Which of the following grade is not recommended by IS 456:1978 ..........",
+      "question_image": null,
+      "options": {
+        "A": "M10",
+        "B": "M20",
+        "C": "M40",
+        "D": "M55"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because IS 456:1978 does not recommend the use of M55 grade concrete for general construction. Grades M10, M20, and M40 are commonly used and accepted in construction practices.",
+      "difficulty": 2
+    },
+    {
+      "number": 7,
+      "id": 4476,
+      "question": "<p>The initial and final setting time for OPC are approximately related as ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>T = 530 + t</p>",
+        "B": "<p>T = 270 + t</p>",
+        "C": "<p>T = 90 + 1.2t</p>",
+        "D": "<p>T = 600 - 1.2t</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the relationship between initial and final setting times for Ordinary Portland Cement (OPC) is approximately given by the formula: T = 530 + t, where T is the final setting time and t is the initial setting time.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 8,
+      "id": 4478,
+      "question": "<p>If the angularity number of aggregate is increased, then the workability of the concrete using this aggregate will ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>increase</p>",
+        "B": "<p>decrease</p>",
+        "C": "<p>doesn't change</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because an increase in the angularity number of aggregate leads to a decrease in the workability of concrete, as more angular particles create interlocking and resistance to flow.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 9,
+      "id": 4488,
+      "question": "<p>If the average compressive strength is 4000 kg/cm² and standard deviation is 500, the coefficient of variation is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10%</p>",
+        "B": "<p>12.5%</p>",
+        "C": "<p>15%</p>",
+        "D": "<p>20%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B. The coefficient of variation (CV) is calculated as {CV} = {Standard Deviation}/{ {Mean}} * 100&nbsp;</p><p>&nbsp;Substituting the values gives CV = {500}/{4000} * 100 = 12.5 %.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 10,
+      "id": 4470,
+      "question": "ISI has specified the full strength of concrete after ............",
+      "question_image": null,
+      "options": {
+        "A": "7 days",
+        "B": "14 days",
+        "C": "21 days",
+        "D": "28 days"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because ISI specifies that the full strength of concrete is achieved after 28 days. This duration allows for the complete hydration of cement and development of strength.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 4594,
+      "question": "The approximate value of the ratio between direct tensile strength and flexural strength is ..............",
+      "question_image": null,
+      "options": {
+        "A": "0.33",
+        "B": "0.5",
+        "C": "0.75",
+        "D": "1.0"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the approximate ratio of direct tensile strength to flexural strength is typically around 0.5. This relationship is derived from empirical observations in concrete behavior under different loading conditions.",
+      "difficulty": 2
+    },
+    {
+      "number": 12,
+      "id": 4611,
+      "question": "<p>For reinforced concrete exposed to sulphate attack minimum grade required is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>M10</p>",
+        "B": "<p>M15</p>",
+        "C": "<p>M20</p>",
+        "D": "<p>M25</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the minimum grade of concrete required for reinforced concrete exposed to sulphate attack is M20. This is specified to ensure adequate resistance against chemical attacks, which can compromise structural integrity.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 4737,
+      "question": "The strength and quality of concrete depends on __________.",
+      "question_image": null,
+      "options": {
+        "A": "grading of aggregate",
+        "B": "surface area of aggregate",
+        "C": "shape of aggregate",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The strength and quality of concrete are influenced by multiple factors including grading, surface area, and shape of aggregates.",
+      "difficulty": 2
+    },
+    {
+      "number": 14,
+      "id": 5682,
+      "question": "If the engineer in charge approves the 10 cm cubes may be used for the work test of concrete provided maximum nominal size of aggregate, does not exceed ..........",
+      "question_image": null,
+      "options": {
+        "A": "10 mm",
+        "B": "15 mm",
+        "C": "20 mm",
+        "D": "25 mm"
+      },
+      "correct_answer": "C",
+      "solution": "The engineer can approve the use of 10 cm cubes for concrete testing if the maximum nominal size of the aggregate does not exceed 20 mm. This is to ensure proper compaction and strength of the concrete. Therefore, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 5509,
+      "question": "<p>The preliminary test is repeated if the difference of compressive strength of three test specimen exceeds ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>8 kg/cm²</p>",
+        "B": "<p>10 kg/cm²</p>",
+        "C": "<p>12 kg/cm²</p>",
+        "D": "<p>15 kg/cm²</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The preliminary test for compressive strength is repeated if the difference between the strengths of three test specimens exceeds 15 kg/cm². This ensures consistency and reliability in test results. Thus, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 5495,
+      "question": "<p>The grade of concrete not recommended by IS 456 is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>M20</p>",
+        "B": "<p>M30</p>",
+        "C": "<p>M40</p>",
+        "D": "<p>M50</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>According to IS 456, the grade of concrete not recommended is M50. This is due to its high strength, which is not suitable for many applications, making D the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 17,
+      "id": 5211,
+      "question": "As per IS specifications, full strength of concrete is attained .......... days after casting.",
+      "question_image": null,
+      "options": {
+        "A": "7",
+        "B": "14",
+        "C": "21",
+        "D": "28"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because, as per IS specifications, full strength of concrete is typically attained 28 days after casting. This duration allows for adequate curing and hydration, ensuring the concrete reaches its designed strength.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 5117,
+      "question": "The compressive strength of 100 mm cube as compared to 150 mm cube is always ..............",
+      "question_image": null,
+      "options": {
+        "A": "less",
+        "B": "more",
+        "C": "equal",
+        "D": "none"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the compressive strength of a 100 mm cube is generally more than that of a 150 mm cube due to the size effect on strength. Smaller cubes tend to have higher strength due to reduced flaws and better compaction.",
+      "difficulty": 2
+    },
+    {
+      "number": 19,
+      "id": 5111,
+      "question": "<p>The modulus of elasticity \\(E\\) of concrete can be taken as ..............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(E = 5700 \\sqrt{f_{ck}}\\)</p>",
+        "B": "<p>\\(E = 570 \\sqrt{f_{ck}}\\)</p>",
+        "C": "<p>\\(E = 700 \\sqrt{f_{ck}}\\)</p>",
+        "D": "<p>\\(E = 700 \\sqrt{f_{ck}}\\)</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the modulus of elasticity \\((E)\\) of concrete is typically taken as \\(E = 5700 \\sqrt{f_{ck}}\\). This formula is widely accepted in structural engineering for estimating the elastic behavior of concrete.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 20,
+      "id": 5108,
+      "question": "<p>The relation between modulus of rupture \\(f_{cr}\\), splitting strength \\(f_{cs}\\), and direct tensile strength \\(f_{ct}\\) is given by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(f_{cr} = f_{cs} = f_{ct}\\)</p>",
+        "B": "<p>\\(f_{cr} &gt; f_{cs} &gt; f_{ct}\\)</p>",
+        "C": "<p>\\(f_{cr} &lt; f_{cs} &lt; f_{ct}\\)</p>",
+        "D": "<p>\\(f_{cr} &lt; f_{cs} &gt; f_{ct}\\)</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the modulus of rupture \\((f_{cr})\\) is typically greater than the splitting strength \\((f_{cs})\\) and both are greater than the direct tensile strength \\((f_{ct})\\). This relationship reflects the material's ability to resist different types of stresses.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 21,
+      "id": 5066,
+      "question": "<p>To obtain very high strength concrete, use very fine grained ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>granite</p>",
+        "B": "<p>magnate</p>",
+        "C": "<p>barite</p>",
+        "D": "<p>volcanic scoria</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A&nbsp;</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 22,
+      "id": 4985,
+      "question": "The number of bags of cement required per cubic meter of 1 : 2 : 4 concrete approximately ..........",
+      "question_image": null,
+      "options": {
+        "A": "2 to 3",
+        "B": "3 to 4",
+        "C": "4 to 5",
+        "D": "5 to 6"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because for 1:2:4 concrete, the approximate requirement is about 5 to 6 bags of cement per cubic meter. This is based on the volume of aggregates and the mix ratio, ensuring adequate strength and durability in the concrete.",
+      "difficulty": 2
+    },
+    {
+      "number": 23,
+      "id": 4447,
+      "question": "An ordinary Portland cement when tested for its fineness, should not leave any residue on I.S. sieve no. 9, more than ..........",
+      "question_image": null,
+      "options": {
+        "A": "5%",
+        "B": "10%",
+        "C": "15%",
+        "D": "20%"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because ordinary Portland cement should not leave more than 10% residue on I.S. sieve no. 9 when tested for fineness. This ensures the cement has the appropriate particle size for effective hydration.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 4441,
+      "question": "<p>The type of aggregates not suitable for high strength concrete and for pavements subjected to tension is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>rounded aggregate</p>",
+        "B": "<p>irregular aggregate</p>",
+        "C": "<p>flaky aggregate</p>",
+        "D": "<p>angular aggregate</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because rounded aggregates have a smooth surface and lower interlocking ability, which leads to reduced strength in concrete. High strength concrete requires aggregates that can provide better bonding and resistance to tensile forces. In contrast, angular aggregates offer better mechanical interlock and are preferred for high strength applications, making rounded aggregates unsuitable for pavements subjected to tension.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 25,
+      "id": 4424,
+      "question": "Strength of concrete with passage of time ..........",
+      "question_image": null,
+      "options": {
+        "A": "increases",
+        "B": "decreases",
+        "C": "fluctuates",
+        "D": "remains constant"
+      },
+      "correct_answer": "A",
+      "solution": "The strength of concrete increases over time due to the continued hydration of cement particles. This process allows for the formation of additional bonds and structures within the concrete matrix. Therefore, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 4302,
+      "question": "Cube strength of controlled concrete to be used for pre tensioned and post tensioned work respectively should not be less than ............",
+      "question_image": null,
+      "options": {
+        "A": "35 MPa and 42 MPa",
+        "B": "42 MPa and 35 MPa",
+        "C": "42 MPa and 53 MPa",
+        "D": "53 MPa and 42 MPa"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the required cube strength for pre-tensioned concrete is typically 42 MPa, while for post-tensioned concrete, it is 35 MPa. This ensures adequate performance under tension.",
+      "difficulty": 2
+    },
+    {
+      "number": 27,
+      "id": 4300,
+      "question": "High increase in temperature .......... the strength of concrete.",
+      "question_image": null,
+      "options": {
+        "A": "increases",
+        "B": "decreases",
+        "C": "has no effect",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "High increase in temperature \text{decreases} the strength of concrete due to thermal expansion and potential cracking. Elevated temperatures can lead to rapid moisture loss, which adversely affects the hydration process. Therefore, the answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 4292,
+      "question": "The removal of excess air after placing concrete helps in increasing the strength of concrete by ............",
+      "question_image": null,
+      "options": {
+        "A": "15 to 20 %",
+        "B": "20 to 30%",
+        "C": "30 to 50%",
+        "D": "50 to 70%"
+      },
+      "correct_answer": "A",
+      "solution": "The removal of excess air after placing concrete helps in increasing the strength of concrete by 15 to 20%. This reduction in air voids leads to a denser concrete matrix, which enhances the overall compressive strength and durability of the concrete structure.",
+      "difficulty": 2
+    },
+    {
+      "number": 29,
+      "id": 4273,
+      "question": "<p>Concrete gains strength due to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>chemical reaction of cement with sand and coarde aggregates</p>",
+        "B": "<p>evaporation of water from concrete</p>",
+        "C": "<p>hydration of cement</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 30,
+      "id": 4268,
+      "question": "According to IS specifications for the compressive strength test of cement, the cement and sand mortar in the ratio of ... is used.",
+      "question_image": null,
+      "options": {
+        "A": "1 : 1",
+        "B": "1 : 2",
+        "C": "1 : 3",
+        "D": "1 : 4"
+      },
+      "correct_answer": "C",
+      "solution": "According to IS specifications, the compressive strength test of cement uses a mortar ratio of 1 : 3 (cement to sand). This ratio provides the necessary strength and consistency for accurate testing, confirming option C as correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 31,
+      "id": 4267,
+      "question": "Initial setting time of ordinary Portland cement is ...",
+      "question_image": null,
+      "options": {
+        "A": "15 min",
+        "B": "30 min",
+        "C": "60 min",
+        "D": "10 hr"
+      },
+      "correct_answer": "B",
+      "solution": "The initial setting time of ordinary Portland cement is defined as 30 minutes. This is critical for ensuring that the cement can be worked with before it begins to set, making option B the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 4263,
+      "question": "Workability of concrete for a given water content is good if the aggregates are ............",
+      "question_image": null,
+      "options": {
+        "A": "rounded aggregate",
+        "B": "irregular aggregate",
+        "C": "angular aggregate",
+        "D": "flaky aggregate"
+      },
+      "correct_answer": "A",
+      "solution": "Rounded aggregates provide better workability due to their smooth surfaces and ability to roll over each other easily. This results in less friction and better flow of concrete. Therefore, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 4258,
+      "question": "<p>The compressive strength of concrete determined from 150 mm diameter cylinder as compared to that determined from 150 mm cube is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>more</p>",
+        "B": "<p>less</p>",
+        "C": "<p>equal</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The <strong>compressive strength of a standard concrete cylinder is generally less than that of a 150 mm cube</strong> made from the same concrete.</p><p>fcylinder​≈0.8fcube​​</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 34,
+      "id": 4257,
+      "question": "A construction joint is provided where ..........",
+      "question_image": null,
+      "options": {
+        "A": "bending moment is small",
+        "B": "shear force is small",
+        "C": "the member is supported by other member",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because a construction joint is provided where bending moments, shear forces, and support conditions are favorable. This ensures that the joint can effectively handle the stresses imposed on it.",
+      "difficulty": 2
+    },
+    {
+      "number": 35,
+      "id": 4251,
+      "question": "Specified compressive strength of concrete is obtained from cube tests at the end of ............",
+      "question_image": null,
+      "options": {
+        "A": "7 days",
+        "B": "14 days",
+        "C": "21 days",
+        "D": "28 days"
+      },
+      "correct_answer": "D",
+      "solution": "The specified compressive strength of concrete is determined from cube tests conducted at the end of 28 days. This period allows the concrete to achieve its designed strength, making option D the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 4310,
+      "question": "The strength of concrete using air entraining cement gets reduced by ............",
+      "question_image": null,
+      "options": {
+        "A": "5 to 10%",
+        "B": "10 to 15%",
+        "C": "15 to 20%",
+        "D": "20 to 25%"
+      },
+      "correct_answer": "B",
+      "solution": "The use of air entraining cement typically reduces the strength of concrete by about 10 to 15%. This reduction occurs due to the air bubbles introduced, which can weaken the overall structure. Therefore, option B is correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 37,
+      "id": 4311,
+      "question": "The ratio of various ingredients in concrete of grade M20 is ............",
+      "question_image": null,
+      "options": {
+        "A": "1 : 2 : 4",
+        "B": "1 : 3 : 4",
+        "C": "1 : 1.5 : 3",
+        "D": "1 : 1 : 2"
+      },
+      "correct_answer": "C",
+      "solution": "The mix ratio for concrete grade M20 is defined as 1:1.5:3, which indicates 1 part cement, 1.5 parts sand, and 3 parts aggregate. This ratio ensures the desired strength and workability, confirming that option C is correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 38,
+      "id": 4409,
+      "question": "The strength of concrete after one year as compared to 28 days strength is about ..........",
+      "question_image": null,
+      "options": {
+        "A": "10 to 15% more",
+        "B": "15 to 20% more",
+        "C": "20 to 25% more",
+        "D": "25 to 30% more"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the strength of concrete after one year is typically about 20 to 25% more than its strength at 28 days. This increase is due to continued hydration and hardening of the concrete over time.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 4372,
+      "question": "<p>The stressing losses in post tensioned and pre tensioned beams are respectively ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>15% and 20%</p>",
+        "B": "<p>20% and 15%</p>",
+        "C": "<p>15% and 15%</p>",
+        "D": "<p>20% and 20%</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 40,
+      "id": 4371,
+      "question": "Ultimate strength of cold drawn high steel wires ..........",
+      "question_image": null,
+      "options": {
+        "A": "increases with increase in diameter of bar",
+        "B": "decreases with increase in diameter of bar",
+        "C": "doesn't depend on diameter of bar",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the ultimate strength of cold drawn high steel wires decreases with an increase in the diameter of the bar. This is due to the fact that larger diameters can lead to reduced tensile strength due to manufacturing inconsistencies.",
+      "difficulty": 2
+    },
+    {
+      "number": 41,
+      "id": 4366,
+      "question": "The compressive strength of an ordinary Portland cement cube after 7 days test should not be less than ..........",
+      "question_image": null,
+      "options": {
+        "A": "11 N/mm²",
+        "B": "17.5 N/mm²",
+        "C": "22 N/mm²",
+        "D": "27.5 N/mm²"
+      },
+      "correct_answer": "B",
+      "solution": "The compressive strength of an ordinary Portland cement cube after 7 days should be at least 17.5 N/mm², which is a standard requirement for structural applications. Thus, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 4340,
+      "question": "In the manufacture of cement, the dry or wet mixture of calcareous and argillaceous materials is burnt in a ............",
+      "question_image": null,
+      "options": {
+        "A": "900°C to 1000°C",
+        "B": "1000°C to 1200°C",
+        "C": "1200°C to 1500°C",
+        "D": "1500°C to 1600°C"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the burning of the mixture in cement manufacturing occurs at temperatures ranging from 1500°C to 1600°C, which is essential for the formation of clinker.",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 4339,
+      "question": "In the manufacture of cement, the dry or wet mixture of calcareous and argillaceous materials is burnt in a ............",
+      "question_image": null,
+      "options": {
+        "A": "country kiln",
+        "B": "continuous flare kiln",
+        "C": "rotary kiln",
+        "D": "all of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the dry or wet mixture of calcareous and argillaceous materials is typically burnt in a rotary kiln, which provides the necessary heat for the chemical reactions to occur.",
+      "difficulty": 2
+    },
+    {
+      "number": 44,
+      "id": 4334,
+      "question": "<p>In order to obtain the best workability of concrete, the preferred shape of aggregate is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>rounded</p>",
+        "B": "<p>elongated</p>",
+        "C": "<p>angular</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>To achieve the best workability of concrete, aggregates should ideally be rounded.Thus, rounded shape can contribute to workability, making option A correct.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 45,
+      "id": 4333,
+      "question": "Modulus of rupture of concrete is a measure of ..........",
+      "question_image": null,
+      "options": {
+        "A": "flexural tensile strength",
+        "B": "direct tensile strength",
+        "C": "compressive strength",
+        "D": "split tensile strength"
+      },
+      "correct_answer": "A",
+      "solution": "The modulus of rupture of concrete is a measure of its flexural tensile strength, which indicates how well concrete can resist bending forces. Therefore, option A is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 4325,
+      "question": "Minimum grade of concrete to be used in RCC as per IS 456: 1978 is ..........",
+      "question_image": null,
+      "options": {
+        "A": "M10",
+        "B": "M15",
+        "C": "M20",
+        "D": "M25"
+      },
+      "correct_answer": "B",
+      "solution": "According to IS 456: 1978, the minimum grade of concrete to be used in RCC is M15. This grade ensures adequate strength and durability for reinforced concrete structures. Therefore, the answer is B.",
+      "difficulty": 2
+    },
+    {
+      "number": 47,
+      "id": 4313,
+      "question": "The individual variation between test strength of sample should not be more than ............",
+      "question_image": null,
+      "options": {
+        "A": "±5% of average",
+        "B": "±10% of average",
+        "C": "±15% of average",
+        "D": "±20% of average"
+      },
+      "correct_answer": "C",
+      "solution": "The individual variation between test strengths of samples should not exceed ±15% of the average. This standard ensures consistency and reliability in material performance, which is crucial for structural integrity.",
+      "difficulty": 2
+    },
+    {
+      "number": 48,
+      "id": 4458,
+      "question": "With increase in rate of loading during testing, compressive strength of concrete ..........",
+      "question_image": null,
+      "options": {
+        "A": "increases",
+        "B": "decreases",
+        "C": "remains constant",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The compressive strength of concrete increases with the rate of loading due to the reduced time for micro-cracks to propagate. Thus, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 4554,
+      "question": "<p>Which one of the following tests is used to test aggregate for its abrasion resistance?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Deval attrition test</p>",
+        "B": "<p>Dory abrasion test</p>",
+        "C": "<p>Los angeles test</p>",
+        "D": "<p>All of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p><strong>Abrasion test : </strong>This test is carried out to test the hardness property of Aggregates and to decide whether they are suitable for different pavement construction works.</p><p>Standard abrasion test are :</p><p>(i) Los Angel’s Abrasion test&nbsp;</p><p>(ii)Deval Abrasion test</p><p>(iii)Dorry Abrasion test</p><p>Hence, the correct option is (D).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 4599,
+      "question": "Ordinary concrete is not used for concrete grade ............",
+      "question_image": null,
+      "options": {
+        "A": "M15",
+        "B": "M20",
+        "C": "M25",
+        "D": "M40"
+      },
+      "correct_answer": "D",
+      "solution": "Ordinary concrete is typically not used for higher grades due to strength requirements. Grade M40 is a high-strength concrete mix, which necessitates specific materials and methods not found in ordinary concrete. Therefore, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 51,
+      "id": 4367,
+      "question": "The knowledge of standard consistency of a cement paste is essential to perform ..........",
+      "question_image": null,
+      "options": {
+        "A": "setting time test",
+        "B": "soundness test",
+        "C": "compressive strength test",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "Knowledge of standard consistency of a cement paste is essential for performing various tests, including setting time, soundness, and compressive strength tests. Therefore, the correct answer is D.",
+      "difficulty": 2
+    }
+  ]
+}

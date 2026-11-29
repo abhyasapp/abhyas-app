@@ -1,0 +1,3953 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Engineering Economics",
+  "chapter_id": 1517,
+  "count": 263,
+  "questions": [
+    {
+      "number": 1,
+      "id": 35134,
+      "question": "A machine has an original cost of Rs. 500,000, a salvage value of Rs. 50,000, and an estimated lifetime production of 90,000 units. If it produces 12,000 units in a year, what is its depreciation for that year under the units-of-production method?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 50,000",
+        "B": "Rs. 60,000",
+        "C": "Rs. 66,667",
+        "D": "Rs. 75,000"
+      },
+      "correct_answer": "B",
+      "solution": "Depreciation per unit is \\(d=\\frac{500000-50000}{90000}=Rs.\\ 5\\). Annual depreciation is \\(D=5\\times12000=Rs.\\ 60000\\). Thus, depreciation depends on actual production during the year.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 35117,
+      "question": "Which factor converts a present amount P into an equivalent uniform annual amount A over n years at interest rate i?",
+      "question_image": null,
+      "options": {
+        "A": "Present worth factor",
+        "B": "Capital recovery factor",
+        "C": "Sinking fund factor",
+        "D": "Compound amount factor"
+      },
+      "correct_answer": "B",
+      "solution": "The capital recovery factor converts a present investment into an equivalent uniform annual payment. It is expressed as \\(A=P\\left[\\frac{i(1+i)^n}{(1+i)^n-1}\\right]\\). It is commonly used to calculate annual ownership or capital costs.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 35116,
+      "question": "A public water-supply project requires an initial investment of Rs. 20 million and incurs a perpetual annual maintenance cost of Rs. 1 million. At an interest rate of 5% per year, what is its capitalized cost, assuming maintenance is paid at each year-end?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 20 million",
+        "B": "Rs. 21 million",
+        "C": "Rs. 40 million",
+        "D": "Rs. 41 million"
+      },
+      "correct_answer": "D",
+      "solution": "Capitalized cost is the present worth of all costs over an infinite period. For a perpetual year-end annual cost, \\(CC=C+ A/i\\). Thus, \\(CC=20+1/0.05=40\\) million. The correct capitalized cost is Rs. 40 million, so the listed options require correction: option_3 is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 35115,
+      "question": "Under continuous compounding at a constant annual rate r, which expression determines the future value of an investment P after t years?",
+      "question_image": null,
+      "options": {
+        "A": "\\(F=P(1+r)^t\\)",
+        "B": "\\(F=P(1+rt)\\)",
+        "C": "\\(F=Pe^{rt}\\)",
+        "D": "\\(F=P(1+r/t)^t\\)"
+      },
+      "correct_answer": "C",
+      "solution": "Continuous compounding assumes interest is compounded continuously rather than at fixed intervals. Its future value is \\(F=Pe^{rt}\\), where P is the principal, r is the continuous annual interest rate, and t is the time in years.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 35114,
+      "question": "The nominal annual interest rate is 10%, and the annual inflation rate is 4%. According to the exact Fisher relationship, what is the approximate real interest rate?",
+      "question_image": null,
+      "options": {
+        "A": "4.00%",
+        "B": "5.77%",
+        "C": "6.00%",
+        "D": "14.00%"
+      },
+      "correct_answer": "B",
+      "solution": "The exact Fisher relationship is \\(1+i_n=(1+i_r)(1+f)\\). Therefore, \\(i_r = \\frac{1.10}{1.04}-1 = 0.0577\\), or approximately 5.77%. The simple approximation \\(i_r \\approx i_n-f\\) gives 6%, but the exact result is slightly lower.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 35113,
+      "question": "Which relationship is used to convert a nominal interest rate into an effective annual interest rate when interest is compounded m times per year?",
+      "question_image": null,
+      "options": {
+        "A": "\\(i_{eff} = 1 + (r/m)^m\\)",
+        "B": "\\(i_{eff} = (1 + r)^m - 1\\)",
+        "C": "\\(i_{eff} = (1 + r/m)^m - 1\\)",
+        "D": "\\(i_{eff} = r/m\\)"
+      },
+      "correct_answer": "C",
+      "solution": "The effective annual rate accounts for all compounding periods within one year. The periodic rate is \\(r/m\\), and the amount grows by the factor \\((1 + r/m)^m\\). Subtracting 1 gives the effective annual rate.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 35112,
+      "question": "A bank quotes a nominal annual interest rate of 12% compounded monthly. Which statement correctly describes its effective annual interest rate?",
+      "question_image": null,
+      "options": {
+        "A": "It is exactly 12%",
+        "B": "It is greater than 12%",
+        "C": "It is less than 12%",
+        "D": "It depends only on the principal amount"
+      },
+      "correct_answer": "B",
+      "solution": "When interest is compounded more than once per year, interest is earned on previously accumulated interest. The effective annual rate is \\(i_{eff} = (1 + r/m)^m - 1\\). For a positive nominal rate, the effective rate is greater than the nominal rate when compounding occurs more than once annually.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 35111,
+      "question": "What is inflation?",
+      "question_image": null,
+      "options": {
+        "A": "A general increase in the price level over time",
+        "B": "A general decrease in the price level",
+        "C": "A reduction in the quantity of money only",
+        "D": "An increase in the useful life of assets"
+      },
+      "correct_answer": "A",
+      "solution": "Inflation is a sustained increase in the general price level, which reduces the purchasing power of money.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 35110,
+      "question": "Which cost remains constant in total over a relevant range of production?",
+      "question_image": null,
+      "options": {
+        "A": "Variable cost",
+        "B": "Fixed cost",
+        "C": "Marginal cost",
+        "D": "Direct material cost per unit"
+      },
+      "correct_answer": "B",
+      "solution": "Total fixed cost remains constant within the relevant range, although fixed cost per unit decreases as production increases.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 35109,
+      "question": "What is the main purpose of sensitivity analysis in engineering economics?",
+      "question_image": null,
+      "options": {
+        "A": "To examine how changes in input variables affect project results",
+        "B": "To calculate only the project location",
+        "C": "To eliminate all project risks",
+        "D": "To determine the structural dimensions"
+      },
+      "correct_answer": "A",
+      "solution": "Sensitivity analysis examines how changes in variables such as cost, revenue, interest rate and project life affect economic outcomes.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 35108,
+      "question": "What is opportunity cost?",
+      "question_image": null,
+      "options": {
+        "A": "The cost of the next best alternative sacrificed",
+        "B": "The total cost of all alternatives combined",
+        "C": "The cost of depreciation only",
+        "D": "The cost of borrowed money only"
+      },
+      "correct_answer": "A",
+      "solution": "Opportunity cost is the value of the best alternative that is given up when a particular choice is made.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 35107,
+      "question": "Under the conventional IRR decision rule, a project is generally acceptable when its IRR is:",
+      "question_image": null,
+      "options": {
+        "A": "Less than the required rate of return",
+        "B": "Greater than the required rate of return",
+        "C": "Always zero",
+        "D": "Equal to the depreciation rate"
+      },
+      "correct_answer": "B",
+      "solution": "A project is generally acceptable when its IRR exceeds the required rate of return, subject to the limitations of the IRR method.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 35106,
+      "question": "What is the internal rate of return (IRR)?",
+      "question_image": null,
+      "options": {
+        "A": "The interest rate at which NPV becomes zero",
+        "B": "The annual depreciation rate",
+        "C": "The rate of increase in construction quantity",
+        "D": "The rate at which fixed cost becomes zero"
+      },
+      "correct_answer": "A",
+      "solution": "IRR is the discount rate at which the net present value of a project's cash flows equals zero.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 35105,
+      "question": "Under the conventional benefit-cost ratio criterion, a project is generally considered economically acceptable when:",
+      "question_image": null,
+      "options": {
+        "A": "\\(BCR<1\\)",
+        "B": "\\(BCR=0\\)",
+        "C": "\\(BCR>1\\)",
+        "D": "\\(BCR<0\\)"
+      },
+      "correct_answer": "C",
+      "solution": "A BCR greater than 1 indicates that the present value of benefits exceeds the present value of costs.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 35104,
+      "question": "What is the benefit-cost ratio (BCR)?",
+      "question_image": null,
+      "options": {
+        "A": "Present value of benefits divided by present value of costs",
+        "B": "Present value of costs divided by annual income",
+        "C": "Total depreciation divided by initial cost",
+        "D": "Fixed cost divided by variable cost"
+      },
+      "correct_answer": "A",
+      "solution": "BCR is the ratio of the present value of benefits to the present value of costs.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 35118,
+      "question": "A project has a present investment of Rs. 100,000, a useful life of 5 years, and a salvage value of Rs. 10,000. Which expression gives its equivalent annual capital recovery at interest rate i?",
+      "question_image": null,
+      "options": {
+        "A": "\\(A=100000(A/P,i,5)-10000(A/F,i,5)\\)",
+        "B": "\\(A=100000(A/F,i,5)+10000(A/P,i,5)\\)",
+        "C": "\\(A=100000(P/A,i,5)-10000(F/A,i,5)\\)",
+        "D": "\\(A=\\frac{100000-10000}{5}\\)"
+      },
+      "correct_answer": "A",
+      "solution": "The annual capital recovery includes the annual equivalent of the initial investment minus the annual equivalent of the salvage value. Therefore, \\(A=P(A/P,i,n)-S(A/F,i,n)\\). This accounts for both the time value of money and the recovery of the asset's residual value.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 35119,
+      "question": "An arithmetic gradient series has a uniform increase G in each successive year, with no gradient amount in the first year. Which is the correct pattern of annual payments?",
+      "question_image": null,
+      "options": {
+        "A": "G, G, G, G, ...",
+        "B": "G, 2G, 3G, 4G, ...",
+        "C": "0, G, 2G, 3G, ...",
+        "D": "0, G, G, G, ..."
+      },
+      "correct_answer": "C",
+      "solution": "An arithmetic gradient represents a cash flow that increases or decreases by a constant amount in each period. For a standard positive gradient, the first-year gradient component is zero, followed by G in the second year, 2G in the third year, and so on.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 35133,
+      "question": "Under the units-of-production depreciation method, annual depreciation is primarily determined by:",
+      "question_image": null,
+      "options": {
+        "A": "The age of the asset alone",
+        "B": "The actual production or usage during the year",
+        "C": "The market interest rate",
+        "D": "The annual inflation rate"
+      },
+      "correct_answer": "B",
+      "solution": "The units-of-production method allocates depreciable cost according to actual usage or output. The depreciation rate per unit is \\(d=\\frac{C-S}{N}\\), where C is original cost, S is salvage value, and N is estimated total lifetime production. Annual depreciation equals this rate multiplied by actual annual production.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 35132,
+      "question": "Life-cycle cost analysis of a highway pavement should ideally include:",
+      "question_image": null,
+      "options": {
+        "A": "Only the initial construction cost",
+        "B": "Only the annual maintenance cost",
+        "C": "Initial, operation, maintenance, rehabilitation, and relevant end-of-life costs",
+        "D": "Only the cost of construction materials"
+      },
+      "correct_answer": "C",
+      "solution": "Life-cycle cost analysis considers the relevant costs incurred throughout an asset's service life. For highway pavement, this may include initial construction, routine maintenance, periodic rehabilitation, operating impacts, and end-of-life costs. Costs occurring at different times are normally converted to a common economic basis.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 35131,
+      "question": "In public project appraisal, a shadow price is used primarily to:",
+      "question_image": null,
+      "options": {
+        "A": "Represent the accounting price recorded in financial statements",
+        "B": "Reflect the economic value of a resource when its market price does not represent its true opportunity cost",
+        "C": "Calculate annual depreciation",
+        "D": "Determine the contractor's profit margin"
+      },
+      "correct_answer": "B",
+      "solution": "A shadow price represents the economic opportunity cost or social value of a resource. It is useful when market prices are distorted by taxes, subsidies, unemployment, price controls, or other market imperfections. It helps evaluate the actual impact of a public project on society.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 35130,
+      "question": "In the economic evaluation of a road project, reduced travel time for users is generally classified as:",
+      "question_image": null,
+      "options": {
+        "A": "A sunk cost",
+        "B": "An economic benefit",
+        "C": "A depreciation expense",
+        "D": "A financing cost"
+      },
+      "correct_answer": "B",
+      "solution": "Reduced travel time represents a benefit to road users because it saves time and may improve productivity and accessibility. In economic appraisal, such user benefits are considered where they can be reasonably estimated and valued.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 35129,
+      "question": "Why may the benefit-cost ratio give a misleading ranking when comparing mutually exclusive projects of substantially different sizes?",
+      "question_image": null,
+      "options": {
+        "A": "It never considers project benefits",
+        "B": "It always ignores project costs",
+        "C": "A smaller project may have a higher ratio but a lower total net benefit",
+        "D": "It cannot be calculated using present worth values"
+      },
+      "correct_answer": "C",
+      "solution": "The benefit-cost ratio measures benefits relative to costs, not the absolute magnitude of net benefits. A small project may have a higher ratio but contribute less total net benefit than a larger project. Incremental analysis or present worth comparison is generally more suitable for mutually exclusive alternatives.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 35128,
+      "question": "When the available capital is insufficient to undertake all economically desirable independent projects, the situation is known as:",
+      "question_image": null,
+      "options": {
+        "A": "Capital rationing",
+        "B": "Economic depreciation",
+        "C": "Cost escalation",
+        "D": "Replacement analysis"
+      },
+      "correct_answer": "A",
+      "solution": "Capital rationing occurs when the investment budget is limited and not all acceptable projects can be funded. Project selection must then consider the available budget and the relative economic contribution of competing investment opportunities.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 35127,
+      "question": "Two mutually exclusive construction alternatives are being evaluated. Which decision principle is generally appropriate when using the present worth method?",
+      "question_image": null,
+      "options": {
+        "A": "Select the alternative with the lowest initial cost in every case",
+        "B": "Select the alternative with the highest present worth of net benefits",
+        "C": "Select the alternative with the shortest physical life",
+        "D": "Select the alternative with the highest annual operating cost"
+      },
+      "correct_answer": "B",
+      "solution": "For mutually exclusive alternatives evaluated on a consistent basis, the preferred alternative is generally the one with the highest present worth of net benefits, provided the alternatives satisfy the required constraints. Initial cost alone cannot establish economic superiority.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 35126,
+      "question": "In economic comparison of two construction alternatives, incremental analysis primarily considers:",
+      "question_image": null,
+      "options": {
+        "A": "The total historical cost of both alternatives",
+        "B": "The difference in costs and benefits between alternatives",
+        "C": "Only the depreciation of the cheaper alternative",
+        "D": "Only the initial cost of the existing alternative"
+      },
+      "correct_answer": "B",
+      "solution": "Incremental analysis evaluates the additional investment and additional benefits associated with moving from one alternative to another. It helps determine whether the extra expenditure produces sufficient economic advantage. This is particularly useful for comparing mutually exclusive alternatives.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 35125,
+      "question": "A contractor purchased a machine several years ago. Its purchase price is no longer recoverable and cannot be changed by the current decision. How should this historical purchase cost be treated in a replacement decision?",
+      "question_image": null,
+      "options": {
+        "A": "As an opportunity cost",
+        "B": "As an incremental cost",
+        "C": "As a sunk cost",
+        "D": "As a recurring cost"
+      },
+      "correct_answer": "C",
+      "solution": "A sunk cost is an expenditure already incurred that cannot be recovered or altered by a current decision. Therefore, the original purchase price should generally be excluded from a forward-looking replacement comparison. Relevant future costs and the current market value of the existing asset should be considered instead.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 35124,
+      "question": "In replacement analysis, the existing asset that is being considered for replacement is called the:",
+      "question_image": null,
+      "options": {
+        "A": "Challenger",
+        "B": "Defender",
+        "C": "Incremental alternative",
+        "D": "Sunk asset"
+      },
+      "correct_answer": "B",
+      "solution": "In replacement analysis, the existing asset is called the defender, while the proposed replacement asset is called the challenger. The economic comparison determines whether retaining the defender or replacing it with the challenger is more beneficial.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 35123,
+      "question": "The economic life of a construction machine is best defined as the period during which:",
+      "question_image": null,
+      "options": {
+        "A": "Its physical components remain completely unchanged",
+        "B": "Its total equivalent annual cost is minimized",
+        "C": "Its accounting depreciation becomes zero",
+        "D": "Its initial purchase price is fully recovered through revenue"
+      },
+      "correct_answer": "B",
+      "solution": "Economic life is the service period that minimizes the equivalent annual cost of owning and operating an asset. It considers capital recovery, operating and maintenance expenses, and the asset's salvage value. It may be shorter than the machine's physical or useful life.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 35122,
+      "question": "How does the discounted payback period differ from the simple payback period?",
+      "question_image": null,
+      "options": {
+        "A": "It considers only accounting profit",
+        "B": "It discounts future cash inflows before calculating the recovery period",
+        "C": "It ignores the initial capital cost",
+        "D": "It considers salvage value only"
+      },
+      "correct_answer": "B",
+      "solution": "The discounted payback period uses the present worth of future cash inflows rather than their undiscounted values. Each inflow is discounted using the required interest rate. Therefore, it accounts for the time value of money, although it still ignores cash flows after the recovery period.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 35121,
+      "question": "Which limitation is associated with the conventional simple payback period method?",
+      "question_image": null,
+      "options": {
+        "A": "It requires estimation of depreciation",
+        "B": "It ignores all initial investment costs",
+        "C": "It generally ignores cash flows occurring after the payback period",
+        "D": "It always considers the time value of money"
+      },
+      "correct_answer": "C",
+      "solution": "The simple payback period measures how long it takes to recover the initial investment from cash inflows. Its major limitation is that it ignores cash flows received after the recovery point. It also does not account for the time value of money.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 35120,
+      "question": "For a standard arithmetic gradient series with first-year gradient component equal to zero, which expression gives its equivalent uniform annual gradient amount?",
+      "question_image": null,
+      "options": {
+        "A": "\\(A_G=G\\left[\\frac{n}{(1+i)^n-1}\\right]\\)",
+        "B": "\\(A_G=G\\left[\\frac{1}{i}-\\frac{n}{(1+i)^n-1}\\right]\\)",
+        "C": "\\(A_G=G\\left[\\frac{(1+i)^n-1}{i}\\right]\\)",
+        "D": "\\(A_G=G\\left[\\frac{i}{(1+i)^n-1}\\right]\\)"
+      },
+      "correct_answer": "B",
+      "solution": "The arithmetic gradient-to-uniform series factor is \\((A/G,i,n)=\\frac{1}{i}-\\frac{n}{(1+i)^n-1}\\). Hence, the equivalent annual gradient component is \\(A_G=G(A/G,i,n)\\). This is added to any separate uniform annual base amount.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 35103,
+      "question": "What does a positive NPV generally indicate?",
+      "question_image": null,
+      "options": {
+        "A": "The project is economically acceptable at the selected discount rate",
+        "B": "The project must be rejected",
+        "C": "The project has no benefits",
+        "D": "The project has zero initial investment"
+      },
+      "correct_answer": "A",
+      "solution": "A positive NPV indicates that the present value of benefits exceeds the present value of costs at the selected discount rate.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 35102,
+      "question": "What is net present value (NPV)?",
+      "question_image": null,
+      "options": {
+        "A": "The difference between present value of benefits and present value of costs",
+        "B": "The difference between annual depreciation and salvage value",
+        "C": "The total of all undiscounted costs",
+        "D": "The ratio of fixed cost to variable cost"
+      },
+      "correct_answer": "A",
+      "solution": "NPV is calculated by subtracting the present value of costs from the present value of benefits or cash inflows.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 35101,
+      "question": "If fixed cost is Rs. 50,000, selling price is Rs. 100 per unit and variable cost is Rs. 60 per unit, what is the break-even quantity?",
+      "question_image": null,
+      "options": {
+        "A": "1,000 units",
+        "B": "1,250 units",
+        "C": "1,500 units",
+        "D": "2,000 units"
+      },
+      "correct_answer": "B",
+      "solution": "Q = 50,000/(100-60) = 50,000/40 = 1,250 units.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 35084,
+      "question": "Which formula represents simple interest?",
+      "question_image": null,
+      "options": {
+        "A": "\\(SI = P \\times i \\times n\\)",
+        "B": "\\(SI = P(1+i)^n\\)",
+        "C": "\\(SI = P/i\\)",
+        "D": "\\(SI = P+n\\)"
+      },
+      "correct_answer": "A",
+      "solution": "Simple interest is calculated using SI = Pin, where P is principal, i is the interest rate per period and n is the number of periods.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 35083,
+      "question": "What is simple interest?",
+      "question_image": null,
+      "options": {
+        "A": "Interest calculated on principal only",
+        "B": "Interest calculated on principal and accumulated interest",
+        "C": "Interest calculated only on depreciation",
+        "D": "Interest calculated on future value only"
+      },
+      "correct_answer": "A",
+      "solution": "Simple interest is calculated only on the original principal throughout the specified period.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 35082,
+      "question": "What is the time value of money?",
+      "question_image": null,
+      "options": {
+        "A": "Money has the same value at all times",
+        "B": "Money available today is generally worth more than the same amount in the future",
+        "C": "Money loses value only during inflation",
+        "D": "Money has no relationship with interest"
+      },
+      "correct_answer": "B",
+      "solution": "Money available today can earn interest or generate returns, so it generally has greater value than the same amount received later.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 35081,
+      "question": "What is the primary objective of engineering economics?",
+      "question_image": null,
+      "options": {
+        "A": "To study only the technical design of projects",
+        "B": "To evaluate the economic feasibility of engineering alternatives",
+        "C": "To calculate only construction quantities",
+        "D": "To determine only the strength of materials"
+      },
+      "correct_answer": "B",
+      "solution": "Engineering economics evaluates costs, benefits and financial consequences to select economically feasible engineering alternatives.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 2895,
+      "question": "<p>The difference of discounted benefit and cost is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>NPV</p>",
+        "B": "<p>-ve</p>",
+        "C": "<p>0</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The difference between discounted benefits and costs is known as Net Present Value (NPV).</p><p>It is calculated as:<br>\\[<br>\\text{NPV} = \\text{PV(Benefits)} - \\text{PV(Costs)}.<br>\\]</p><p>A positive NPV indicates that the benefits exceed the costs, while a negative NPV indicates the opposite.</p><p>Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 2894,
+      "question": "<p>If NPV is \\(+ve\\) then, NFV is ..............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(+ve\\)</p>",
+        "B": "<p>\\(-ve\\)</p>",
+        "C": "<p>\\(0\\)</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because if the Net Present Value (NPV) is positive, it indicates that the investment is expected to generate more cash than it costs, leading to a positive Net Future Value (NFV) as well. Thus, NFV must also be positive, confirming that option A is correct.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 2893,
+      "question": "<p>If Interest rate is 1\\% per month then the effective interest rate is ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>12\\%</p>",
+        "B": "<p>&gt;12\\%</p>",
+        "C": "<p>&lt;12\\%</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>To find the effective annual interest rate (EAR) for a monthly interest rate of \\(1\\%\\), we use the formula:<br>\\[<br>\\text{EAR} = (1 + r)^n - 1,<br>\\]<br>where \\(r\\) is the monthly rate and \\(n\\) is the number of periods in a year.</p><p>Substituting the values:<br>\\[<br>\\text{EAR} = (1 + 0.01)^{12} - 1 \\approx 0.1268.<br>\\]</p><p>Thus, the effective annual rate is:<br>\\[<br>12.68\\%.<br>\\]</p><p>Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 2892,
+      "question": "<p>For the selection of any project the NPV should be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0</p>",
+        "B": "<p>less than zero</p>",
+        "C": "<p>both a and b</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 2891,
+      "question": "<p>The difference between actual cost of the project with the targeted cost is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>loss</p>",
+        "B": "<p>profit</p>",
+        "C": "<p>variance</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The term that describes the difference between the actual cost of a project and the targeted cost is known as variance. Specifically, variance quantifies how much the actual costs deviate from the planned or budgeted costs. If the actual costs exceed the targeted costs, it results in a negative variance, indicating a loss; conversely, if the actual costs are lower, it results in a positive variance, indicating a profit. Therefore, the correct answer is C, as it specifically refers to this difference.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 2890,
+      "question": "<p>Material cost is concerned with ..............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>direct cost</p>",
+        "B": "<p>indirect cost</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Material cost primarily refers to the expenses directly associated with the purchase of raw materials required for production. This includes costs like the price of materials, transportation, and handling, which are considered direct costs. Indirect costs, such as overhead or administrative expenses, do not directly relate to the material itself. Therefore, the correct answer is A, as material cost is fundamentally a direct cost incurred in the production process.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 2889,
+      "question": "<p>The type of indirect cost which cannot be measured and allocated to specific output or work activity is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>project cost</p>",
+        "B": "<p>prime cost</p>",
+        "C": "<p>overhead cost</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because overhead costs are indirect costs that cannot be directly traced to specific products or services. They include expenses like utilities and administrative salaries, which support overall operations but are not tied to a specific output. Unlike project or prime costs, which can be directly allocated, overhead costs are necessary for maintaining business functions but are not measurable in relation to specific activities.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 2888,
+      "question": "<p>Pay Back period is counted only after ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>tendering for the project</p>",
+        "B": "<p>starting of the construction of a project</p>",
+        "C": "<p>completion of the construction of project</p>",
+        "D": "<p>commissioning of the project</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the Pay Back period is defined as the time it takes for an investment to generate an amount of income sufficient to recover the initial investment cost. This period is calculated after the project has been commissioned and is operational, as only then can the cash inflows be accurately assessed. Therefore, the Pay Back period is counted only after the commissioning of the project.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 2887,
+      "question": "<p>The number of years required for the net operating benefit to pay back the initial cost of project is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>operating period</p>",
+        "B": "<p>service period</p>",
+        "C": "<p>payback period</p>",
+        "D": "<p>maintenance period</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the payback period is defined as the time it takes for an investment to generate an amount of income or cash equivalent to the cost of the investment. In project management and finance, the payback period is a crucial metric used to assess the risk and profitability of a project. It indicates how long it will take to recover the initial investment from net operating benefits. Therefore, the term that describes the number of years required for the net operating benefit to pay back the initial cost of a project is indeed the payback period.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 2886,
+      "question": "<p>The number of year from commissioning of the project at which net operating benefit equals to the investment is called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>payback period</p>",
+        "B": "<p>defect liability period</p>",
+        "C": "<p>useful period</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the payback period is defined as the time it takes for an investment to generate an amount of income equal to the initial investment. It is a crucial metric in project finance, indicating when the net operating benefit equals the investment made. Thus, the payback period helps investors assess the risk and liquidity of their investment. Other options do not relate to this specific financial concept.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 35085,
+      "question": "What is compound interest?",
+      "question_image": null,
+      "options": {
+        "A": "Interest calculated only on the original principal",
+        "B": "Interest calculated on principal plus previously accumulated interest",
+        "C": "Interest calculated only once",
+        "D": "Interest without a specified rate"
+      },
+      "correct_answer": "B",
+      "solution": "Compound interest is calculated on the original principal and accumulated interest from previous periods.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 35086,
+      "question": "What is the future value of an amount P invested at compound interest for n periods?",
+      "question_image": null,
+      "options": {
+        "A": "\\(F=P(1+i)^n\\)",
+        "B": "\\(F=P(1-i)^n\\)",
+        "C": "\\(F=P+in\\)",
+        "D": "\\(F=P/i\\)"
+      },
+      "correct_answer": "A",
+      "solution": "The compound amount formula is F = P(1+i)^n, where i is the interest rate per period.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 35100,
+      "question": "Which formula represents the break-even quantity?",
+      "question_image": null,
+      "options": {
+        "A": "\\(Q=\\frac{FC}{P-VC}\\)",
+        "B": "\\(Q=\\frac{P}{FC+VC}\\)",
+        "C": "\\(Q=FC(P-VC)\\)",
+        "D": "\\(Q=\\frac{VC}{P}\\)"
+      },
+      "correct_answer": "A",
+      "solution": "Break-even quantity is Q = FC/(P-VC), where FC is fixed cost, P is selling price per unit and VC is variable cost per unit.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 35099,
+      "question": "What is the break-even point?",
+      "question_image": null,
+      "options": {
+        "A": "The point where total revenue equals total cost",
+        "B": "The point where fixed cost becomes zero",
+        "C": "The point where profit is maximum",
+        "D": "The point where variable cost becomes zero"
+      },
+      "correct_answer": "A",
+      "solution": "At the break-even point, total revenue equals total cost and there is neither profit nor loss.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 35098,
+      "question": "What is salvage value?",
+      "question_image": null,
+      "options": {
+        "A": "The original purchase price of an asset",
+        "B": "The estimated value of an asset at the end of its useful life",
+        "C": "The annual maintenance cost",
+        "D": "The total interest paid on a loan"
+      },
+      "correct_answer": "B",
+      "solution": "Salvage value is the estimated residual value of an asset at the end of its useful life.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 35097,
+      "question": "Which depreciation method applies a constant percentage rate to the book value of an asset?",
+      "question_image": null,
+      "options": {
+        "A": "Straight-line method",
+        "B": "Diminishing balance method",
+        "C": "Sinking fund method",
+        "D": "Annuity method"
+      },
+      "correct_answer": "B",
+      "solution": "The diminishing balance method applies a fixed depreciation rate to the asset's opening book value each year.",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 35096,
+      "question": "A machine costs Rs. 100,000 and has a salvage value of Rs. 10,000 after 10 years. What is its annual depreciation by the straight-line method?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 8,000",
+        "B": "Rs. 9,000",
+        "C": "Rs. 10,000",
+        "D": "Rs. 11,000"
+      },
+      "correct_answer": "B",
+      "solution": "Annual depreciation = (100,000 - 10,000)/10 = Rs. 9,000.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 35095,
+      "question": "What is the annual depreciation under the straight-line method?",
+      "question_image": null,
+      "options": {
+        "A": "\\(D=\\frac{C-S}{n}\\)",
+        "B": "\\(D=\\frac{C+S}{n}\\)",
+        "C": "\\(D=C(1+i)^n\\)",
+        "D": "\\(D=\\frac{S}{C}\\)"
+      },
+      "correct_answer": "A",
+      "solution": "Annual depreciation is D = (C-S)/n, where C is initial cost, S is salvage value and n is useful life.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 35094,
+      "question": "Which method calculates equal depreciation charges every year?",
+      "question_image": null,
+      "options": {
+        "A": "Sinking fund method",
+        "B": "Straight-line method",
+        "C": "Diminishing balance method",
+        "D": "Sum-of-years-digits method"
+      },
+      "correct_answer": "B",
+      "solution": "The straight-line method distributes the depreciable amount equally over the useful life of an asset.",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 35093,
+      "question": "What is depreciation?",
+      "question_image": null,
+      "options": {
+        "A": "Increase in the value of an asset",
+        "B": "Decrease in the value of an asset over time",
+        "C": "Increase in construction cost",
+        "D": "Increase in annual income"
+      },
+      "correct_answer": "B",
+      "solution": "Depreciation represents the reduction in the value of an asset due to use, age, wear, obsolescence or other factors.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 35092,
+      "question": "Which formula is used to calculate the periodic deposit required to accumulate a future amount in a sinking fund?",
+      "question_image": null,
+      "options": {
+        "A": "\\(A=F\\left[\\frac{i}{(1+i)^n-1}\\right]\\)",
+        "B": "\\(A=F(1+i)^n\\)",
+        "C": "\\(A=Fi\\)",
+        "D": "\\(A=F/n\\)"
+      },
+      "correct_answer": "A",
+      "solution": "The sinking fund deposit formula is A = Fi/[(1+i)^n - 1] for equal deposits made at the end of each period.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 35091,
+      "question": "What is a sinking fund?",
+      "question_image": null,
+      "options": {
+        "A": "A fund created through periodic deposits to accumulate a required future amount",
+        "B": "A fund used only for daily expenses",
+        "C": "A loan taken for construction",
+        "D": "A fund used only for purchasing land"
+      },
+      "correct_answer": "A",
+      "solution": "A sinking fund accumulates money through regular deposits to meet a future financial obligation or replacement cost.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 35090,
+      "question": "Which formula represents the present worth of an ordinary annuity?",
+      "question_image": null,
+      "options": {
+        "A": "\\(P=A\\left[\\frac{(1+i)^n-1}{i(1+i)^n}\\right]\\)",
+        "B": "\\(P=A(1+i)^n\\)",
+        "C": "\\(P=An(1+i)\\)",
+        "D": "\\(P=A/i^n\\)"
+      },
+      "correct_answer": "A",
+      "solution": "The present worth of an ordinary annuity is P = A[(1+i)^n - 1]/[i(1+i)^n], where A is the periodic payment.",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 35089,
+      "question": "What is an annuity?",
+      "question_image": null,
+      "options": {
+        "A": "A single payment made at any time",
+        "B": "A series of equal payments made at equal time intervals",
+        "C": "A payment made only at the end of a project",
+        "D": "An irregular series of payments"
+      },
+      "correct_answer": "B",
+      "solution": "An annuity is a series of equal payments or receipts occurring at regular intervals.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 35088,
+      "question": "If Rs. 10,000 is invested at 10% annual compound interest for one year, what is the future value?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 10,500",
+        "B": "Rs. 11,000",
+        "C": "Rs. 12,000",
+        "D": "Rs. 9,000"
+      },
+      "correct_answer": "B",
+      "solution": "F = 10,000(1+0.10)^1 = Rs. 11,000.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 35087,
+      "question": "What is the present worth of a future amount F?",
+      "question_image": null,
+      "options": {
+        "A": "\\(P=F(1+i)^n\\)",
+        "B": "\\(P=\\frac{F}{(1+i)^n}\\)",
+        "C": "\\(P=F(1-i)^n\\)",
+        "D": "\\(P=Fn\\)"
+      },
+      "correct_answer": "B",
+      "solution": "Present worth is obtained by discounting the future amount using P = F/(1+i)^n.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 2885,
+      "question": "<p>Two projects having the same status expect payback period which project will be selected?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>The project having more payback period</p>",
+        "B": "<p>The project having less payback period</p>",
+        "C": "<p>The project having equal investment</p>",
+        "D": "<p>All off all of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>To determine which project to select based on the payback period, we need to understand that the payback period is the time it takes for an investment to generate an amount of income equal to the cost of the investment. A shorter payback period indicates a quicker return on investment, which is generally more favorable. Therefore, when comparing two projects with the same status, the project with the less payback period is preferred as it recoups the investment faster. Hence, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 35135,
+      "question": "Under the sum-of-years-digits depreciation method, which statement is correct?",
+      "question_image": null,
+      "options": {
+        "A": "Equal depreciation is charged every year",
+        "B": "Depreciation is generally higher in the early years",
+        "C": "Depreciation depends only on market interest rates",
+        "D": "The salvage value is ignored"
+      },
+      "correct_answer": "B",
+      "solution": "The sum-of-years-digits method is an accelerated depreciation method. The annual depreciation is calculated using a decreasing fraction of the depreciable base. For an asset with n years of life, the denominator is \\(1+2+\\cdots+n=\\frac{n(n+1)}{2}\\), and the remaining-life numerator decreases each year.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 35200,
+      "question": "A project has an initial investment of Rs. 300,000 and generates a uniform annual net cash inflow of Rs. 100,000 for 4 years. What is its simple payback period? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "2 years",
+        "B": "3 years",
+        "C": "4 years",
+        "D": "5 years"
+      },
+      "correct_answer": "B",
+      "solution": "For uniform annual cash inflows, the simple payback period is \\(PBP=\\frac{Initial\\ Investment}{Annual\\ Cash\\ Inflow}\\). Thus, \\(PBP=\\frac{300000}{100000}=3\\) years. This method does not consider the time value of money or cash flows after the payback period.",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 35183,
+      "question": "The total cost of producing 500 units is Rs. 180,000, while the total cost of producing 600 units is Rs. 210,000. What is the marginal cost per additional unit? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 200",
+        "B": "Rs. 250",
+        "C": "Rs. 300",
+        "D": "Rs. 350"
+      },
+      "correct_answer": "C",
+      "solution": "Marginal cost is \\(MC = \\frac{\\Delta TC}{\\Delta Q}\\). Here, \\(MC = \\frac{210000-180000}{600-500} = \\frac{30000}{100} = Rs.\\ 300\\) per unit.",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 35182,
+      "question": "A construction project has fixed costs of Rs. 200,000, a selling price of Rs. 500 per unit, and a variable cost of Rs. 300 per unit. What is the break-even production quantity? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "500 units",
+        "B": "750 units",
+        "C": "1,000 units",
+        "D": "1,500 units"
+      },
+      "correct_answer": "C",
+      "solution": "The break-even quantity is \\(Q_{BE} = \\frac{FC}{P-VC}\\). Therefore, \\(Q_{BE} = \\frac{200000}{500-300} = 1000\\) units. At this production level, total revenue equals total cost and profit is zero.",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 35181,
+      "question": "A project has a present worth of benefits of Rs. 24 million and a present worth of costs of Rs. 20 million. What is its benefit-cost ratio? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "0.80",
+        "B": "1.00",
+        "C": "1.20",
+        "D": "1.50"
+      },
+      "correct_answer": "C",
+      "solution": "The benefit-cost ratio is \\(BCR = \\frac{PW(B)}{PW(C)}\\). Substituting, \\(BCR = \\frac{24}{20} = 1.20\\). Since BCR is greater than 1, the project's present worth of benefits exceeds its present worth of costs.",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 35180,
+      "question": "In the economic evaluation of a public road project, which of the following is an example of a positive external benefit?",
+      "question_image": null,
+      "options": {
+        "A": "Increased noise experienced by nearby residents",
+        "B": "Air pollution caused by construction activities",
+        "C": "Improved access to markets and services for surrounding communities",
+        "D": "Additional maintenance expenditure incurred by the road agency"
+      },
+      "correct_answer": "C",
+      "solution": "A positive external benefit is a benefit received by people or groups beyond the direct project participants. Improved access to markets, education, healthcare, and other services can benefit surrounding communities. Such wider effects should be considered in economic evaluation where they can be reliably assessed.",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 35179,
+      "question": "In economic evaluation of a public infrastructure project, why may shadow prices be used instead of market prices?",
+      "question_image": null,
+      "options": {
+        "A": "To increase the recorded construction cost",
+        "B": "To reflect the actual economic opportunity cost of resources when market prices are distorted",
+        "C": "To eliminate the need for benefit-cost analysis",
+        "D": "To calculate only the contractor's profit"
+      },
+      "correct_answer": "B",
+      "solution": "Shadow prices are used to estimate the economic value or opportunity cost of resources when market prices do not reflect their true social value. Distortions such as taxes, subsidies, price controls, and market imperfections may cause market prices to differ from economic values.",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 35178,
+      "question": "Which statement best distinguishes financial evaluation from economic evaluation of a public infrastructure project?",
+      "question_image": null,
+      "options": {
+        "A": "Financial evaluation considers social costs, whereas economic evaluation considers only cash receipts",
+        "B": "Financial evaluation focuses on the project's cash flows, whereas economic evaluation considers its impact on society and the economy",
+        "C": "Both evaluations always use identical prices and costs",
+        "D": "Economic evaluation ignores project benefits"
+      },
+      "correct_answer": "B",
+      "solution": "Financial evaluation examines the project's financial viability from the perspective of the project owner or implementing organization. Economic evaluation considers the wider effects on society, including resource opportunity costs, externalities, and benefits or costs that may not appear in the project's financial accounts.",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 35177,
+      "question": "According to the law of diminishing marginal returns, when additional units of a variable input are applied to fixed quantities of other inputs, marginal product eventually:",
+      "question_image": null,
+      "options": {
+        "A": "Increases indefinitely",
+        "B": "Remains constant under all conditions",
+        "C": "Decreases",
+        "D": "Immediately becomes negative"
+      },
+      "correct_answer": "C",
+      "solution": "The law of diminishing marginal returns states that, beyond a certain level, adding more units of a variable input to fixed inputs causes the marginal product of the variable input to decline. Total output may still increase, but at a decreasing rate.",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 35176,
+      "question": "A production function primarily describes the relationship between:",
+      "question_image": null,
+      "options": {
+        "A": "Price and consumer income",
+        "B": "Inputs used and maximum output produced under a given technology",
+        "C": "Total revenue and market price only",
+        "D": "Fixed cost and selling price"
+      },
+      "correct_answer": "B",
+      "solution": "A production function expresses the technical relationship between inputs and output. It indicates the maximum quantity of output that can be produced from given quantities of inputs under a specified technology. A general form is \\(Q=f(L,K)\\), where L represents labour and K represents capital.",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 35175,
+      "question": "When the percentage change in quantity demanded is greater than the percentage change in price, the demand is:",
+      "question_image": null,
+      "options": {
+        "A": "Perfectly inelastic",
+        "B": "Relatively inelastic",
+        "C": "Unitary elastic",
+        "D": "Relatively elastic"
+      },
+      "correct_answer": "D",
+      "solution": "Price elasticity of demand measures the responsiveness of quantity demanded to a change in price. Its absolute value is \\(E_d = \\left|\\frac{\\%\\ change\\ in\\ quantity\\ demanded}{\\%\\ change\\ in\\ price}\\right|\\). When \\(|E_d|>1\\), demand is relatively elastic.",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 35174,
+      "question": "An improvement in production technology generally causes:",
+      "question_image": null,
+      "options": {
+        "A": "A leftward shift of the supply curve",
+        "B": "A rightward shift of the supply curve",
+        "C": "A reduction in market demand",
+        "D": "A movement upward along the same demand curve"
+      },
+      "correct_answer": "B",
+      "solution": "Improved technology generally reduces production costs or increases productive efficiency. Producers can then supply more output at each given price. This is represented by a rightward shift of the supply curve.",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 35173,
+      "question": "Which situation represents a movement along the same demand curve rather than a shift of the demand curve?",
+      "question_image": null,
+      "options": {
+        "A": "An increase in consumer income for a normal good",
+        "B": "A change in consumer preference",
+        "C": "A change in the price of the commodity itself",
+        "D": "An increase in the number of consumers"
+      },
+      "correct_answer": "C",
+      "solution": "A change in the commodity's own price causes a change in quantity demanded, represented by movement along the same demand curve. Changes in income, preferences, or the number of consumers generally shift the entire demand curve.",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 35172,
+      "question": "For a normal good, an increase in consumer income, with other factors unchanged, generally causes:",
+      "question_image": null,
+      "options": {
+        "A": "A movement downward along the same demand curve",
+        "B": "A leftward shift of the demand curve",
+        "C": "A rightward shift of the demand curve",
+        "D": "No change in demand"
+      },
+      "correct_answer": "C",
+      "solution": "For a normal good, higher consumer income increases demand at each given price. This is represented by a rightward shift of the demand curve. It is a change in demand rather than merely a change in quantity demanded.",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 35171,
+      "question": "If the market price is maintained above the equilibrium price, which situation is most likely?",
+      "question_image": null,
+      "options": {
+        "A": "Excess demand",
+        "B": "Excess supply",
+        "C": "Demand becomes perfectly inelastic",
+        "D": "Supply becomes zero"
+      },
+      "correct_answer": "B",
+      "solution": "At a price above equilibrium, producers generally supply more than consumers demand. This creates excess supply or a surplus. The resulting competition among sellers tends to put downward pressure on the price.",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 35170,
+      "question": "If the market price of a commodity is maintained below its equilibrium price, what is generally expected?",
+      "question_image": null,
+      "options": {
+        "A": "Excess supply",
+        "B": "Excess demand",
+        "C": "No change in demand or supply",
+        "D": "Equilibrium quantity becomes zero"
+      },
+      "correct_answer": "B",
+      "solution": "At a price below equilibrium, consumers generally demand more than producers are willing to supply. This creates excess demand or a shortage. Under normal competitive market conditions, the shortage puts upward pressure on the market price.",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 35184,
+      "question": "A sum of Rs. 80,000 is invested at 10% annual compound interest for 3 years. What is the accumulated amount? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 104,000",
+        "B": "Rs. 106,480",
+        "C": "Rs. 108,000",
+        "D": "Rs. 110,000"
+      },
+      "correct_answer": "B",
+      "solution": "The compound amount formula is \\(F=P(1+i)^n\\). Thus, \\(F=80000(1.10)^3=Rs.\\ 106480\\). Compound interest is calculated on both the principal and previously accumulated interest.",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 35185,
+      "question": "What is the present value of Rs. 146,410 receivable after 2 years at an annual discount rate of 10%? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 110,000",
+        "B": "Rs. 120,000",
+        "C": "Rs. 121,000",
+        "D": "Rs. 133,100"
+      },
+      "correct_answer": "C",
+      "solution": "Present value is calculated using \\(P = \\frac{F}{(1+i)^n}\\). Therefore, \\(P = \\frac{146410}{(1.10)^2} = \\frac{146410}{1.21} = Rs.\\ 121000\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 35199,
+      "question": "A project has a nominal annual interest rate of 12% and an annual inflation rate of 5%. Using the exact Fisher equation, what is the approximate real interest rate? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "5.00%",
+        "B": "6.67%",
+        "C": "7.00%",
+        "D": "17.00%"
+      },
+      "correct_answer": "B",
+      "solution": "The exact Fisher equation is \\(1+i_n=(1+i_r)(1+f)\\). Therefore, \\(i_r=\\frac{1+i_n}{1+f}-1=\\frac{1.12}{1.05}-1\\approx0.0667\\), or approximately 6.67%.",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 35198,
+      "question": "A machine costs Rs. 600,000, has a salvage value of Rs. 60,000, and an estimated total production of 90,000 units. If it produces 15,000 units in one year, what is its depreciation for that year under the units-of-production method? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 60,000",
+        "B": "Rs. 75,000",
+        "C": "Rs. 90,000",
+        "D": "Rs. 100,000"
+      },
+      "correct_answer": "C",
+      "solution": "Depreciation per unit is \\(d=\\frac{C-S}{N}=\\frac{600000-60000}{90000}=Rs.\\ 6\\). Annual depreciation is \\(D=6\\times15000=Rs.\\ 90000\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 35197,
+      "question": "A project has an initial investment of Rs. 500,000 and an estimated salvage value of Rs. 50,000 after 5 years. Using the straight-line method, what is the annual depreciation? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 80,000",
+        "B": "Rs. 90,000",
+        "C": "Rs. 100,000",
+        "D": "Rs. 110,000"
+      },
+      "correct_answer": "B",
+      "solution": "Straight-line depreciation is \\(D=\\frac{C-S}{n}\\). Substituting, \\(D=\\frac{500000-50000}{5}=Rs.\\ 90000\\) per year.",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 35196,
+      "question": "If the total cost of producing 400 units is Rs. 160,000, what is the average cost per unit? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 300",
+        "B": "Rs. 350",
+        "C": "Rs. 400",
+        "D": "Rs. 450"
+      },
+      "correct_answer": "C",
+      "solution": "Average cost is \\(AC=\\frac{TC}{Q}\\). Therefore, \\(AC=\\frac{160000}{400}=Rs.\\ 400\\) per unit.",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 35195,
+      "question": "A contractor's total cost function is \\(TC=50000+200Q\\). What is the total cost of producing 300 units? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 60,000",
+        "B": "Rs. 90,000",
+        "C": "Rs. 100,000",
+        "D": "Rs. 110,000"
+      },
+      "correct_answer": "D",
+      "solution": "The total cost function is \\(TC=FC+VC\\). Substituting \\(Q=300\\), \\(TC=50000+200(300)=50000+60000=Rs.\\ 110000\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 35194,
+      "question": "A firm's total product increases from 200 units to 260 units when labour increases from 10 to 12 workers. What is the marginal product of labour over this interval? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "20 units",
+        "B": "25 units",
+        "C": "30 units",
+        "D": "60 units"
+      },
+      "correct_answer": "C",
+      "solution": "Marginal product is \\(MP_L=\\frac{\\Delta Q}{\\Delta L}\\). Therefore, \\(MP_L=\\frac{260-200}{12-10}=\\frac{60}{2}=30\\) units per additional worker.",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 35193,
+      "question": "A production function is given by \\(Q=10L^{0.5}K^{0.5}\\). If labour \\(L=16\\) units and capital \\(K=9\\) units, what is the output? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "100 units",
+        "B": "120 units",
+        "C": "150 units",
+        "D": "180 units"
+      },
+      "correct_answer": "B",
+      "solution": "Substitute the input values into the production function: \\(Q=10\\sqrt{16}\\sqrt{9}\\). Therefore, \\(Q=10\\times4\\times3=120\\) units.",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 35192,
+      "question": "The price of a commodity increases by 10%, causing its quantity supplied to increase by 25%. What is the price elasticity of supply? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "0.4",
+        "B": "1.0",
+        "C": "2.0",
+        "D": "2.5"
+      },
+      "correct_answer": "D",
+      "solution": "Price elasticity of supply is \\(E_s=\\frac{\\%\\ change\\ in\\ quantity\\ supplied}{\\%\\ change\\ in\\ price}\\). Thus, \\(E_s=\\frac{25}{10}=2.5\\). Since elasticity is greater than 1, supply is relatively elastic.",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 35191,
+      "question": "The price of a material increases from Rs. 100 to Rs. 120 per unit, and its quantity demanded decreases from 500 to 400 units. Using the initial-value method, what is the absolute price elasticity of demand? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "0.5",
+        "B": "1.0",
+        "C": "1.5",
+        "D": "2.0"
+      },
+      "correct_answer": "B",
+      "solution": "Using the initial-value method, \\(|E_d|=\\frac{\\%\\ change\\ in\\ Q}{\\%\\ change\\ in\\ P}\\). The percentage change in quantity is \\(\\frac{400-500}{500}\\times100=-20\\%\\), while the percentage change in price is \\(\\frac{120-100}{100}\\times100=20\\%\\). Therefore, \\(|E_d|=\\frac{20}{20}=1\\), indicating unitary elastic demand.",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 35190,
+      "question": "The market demand and supply functions are \\(Q_d=120-2P\\) and \\(Q_s=20+3P\\), respectively. What is the equilibrium price? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 10",
+        "B": "Rs. 15",
+        "C": "Rs. 20",
+        "D": "Rs. 25"
+      },
+      "correct_answer": "C",
+      "solution": "At equilibrium, \\(Q_d=Q_s\\). Thus, \\(120-2P=20+3P\\), giving \\(100=5P\\) and \\(P=Rs.\\ 20\\). The equilibrium quantity is \\(Q=120-2(20)=80\\) units.",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 35189,
+      "question": "The NPV of a project is Rs. 30,000 at a discount rate of 10% and negative Rs. 10,000 at 20%. Using linear interpolation, what is the approximate IRR? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "15%",
+        "B": "16%",
+        "C": "17.5%",
+        "D": "18%"
+      },
+      "correct_answer": "C",
+      "solution": "The approximate IRR is \\(IRR=i_1+\\frac{NPV_1}{NPV_1-NPV_2}(i_2-i_1)\\). Substituting, \\(IRR=10+\\frac{30000}{30000-(-10000)}(20-10)\\). Therefore, \\(IRR=10+7.5=17.5\\%\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 35188,
+      "question": "A project has an initial investment of Rs. 100,000 and generates Rs. 60,000 at the end of each of the next two years. If the discount rate is 10%, what is its approximate NPV? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Negative Rs. 4,132",
+        "B": "Zero",
+        "C": "Rs. 4,132",
+        "D": "Rs. 10,000"
+      },
+      "correct_answer": "C",
+      "solution": "Using \\(NPV=-P+\\frac{A}{1+i}+\\frac{A}{(1+i)^2}\\), we get \\(NPV=-100000+\\frac{60000}{1.10}+\\frac{60000}{1.21}\\). Thus, \\(NPV=-100000+54545.45+49586.78=Rs.\\ 4132.23\\). The positive NPV indicates economic acceptability at the given discount rate.",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 35187,
+      "question": "A project requires an initial investment of Rs. 200,000 and generates Rs. 80,000 annually for 3 years. If the discount rate is 10%, what is its approximate NPV? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Negative Rs. 1,053",
+        "B": "Zero",
+        "C": "Rs. 8,944",
+        "D": "Rs. 20,000"
+      },
+      "correct_answer": "C",
+      "solution": "The NPV is \\(NPV=-P+\\sum_{t=1}^{n}\\frac{CF_t}{(1+i)^t}\\). Therefore, \\(NPV=-200000+\\frac{80000}{1.10}+\\frac{80000}{1.21}+\\frac{80000}{1.331}\\). This gives \\(NPV\\approx -200000+72727.27+66115.70+60100.68=Rs.\\ 8943.65\\). The correct value is approximately Rs. 8,944.",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 35186,
+      "question": "A person deposits Rs. 10,000 at the end of every year for 4 years in an account earning 10% annual compound interest. What is the future value immediately after the fourth deposit? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 40,000",
+        "B": "Rs. 44,100",
+        "C": "Rs. 46,410",
+        "D": "Rs. 48,000"
+      },
+      "correct_answer": "C",
+      "solution": "For an ordinary annuity, \\(F=A\\left[\\frac{(1+i)^n-1}{i}\\right]\\). Substituting, \\(F=10000\\left[\\frac{(1.10)^4-1}{0.10}\\right]=10000(4.641)=Rs.\\ 46410\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 35169,
+      "question": "If the demand and supply functions are \\(Q_d = 100 - 2P\\) and \\(Q_s = 20 + 2P\\), respectively, what is the equilibrium price?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 10",
+        "B": "Rs. 15",
+        "C": "Rs. 20",
+        "D": "Rs. 25"
+      },
+      "correct_answer": "C",
+      "solution": "At equilibrium, \\(Q_d = Q_s\\). Therefore, \\(100-2P=20+2P\\), which gives \\(80=4P\\) and \\(P=20\\). The equilibrium quantity is \\(Q=100-2(20)=60\\) units.",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 35168,
+      "question": "In a competitive market, economic equilibrium occurs when:",
+      "question_image": null,
+      "options": {
+        "A": "Total demand is zero",
+        "B": "Quantity demanded equals quantity supplied",
+        "C": "Price is at its maximum possible level",
+        "D": "Production cost equals fixed cost"
+      },
+      "correct_answer": "B",
+      "solution": "Market equilibrium is the situation in which quantity demanded equals quantity supplied at a particular price. It can be represented as \\(Q_d = Q_s\\). At this equilibrium, there is neither excess demand nor excess supply under the assumed market conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 35167,
+      "question": "A project requires an initial investment of Rs. 100,000 and generates Rs. 60,000 at the end of each of the next two years. If the discount rate is 10% per year, what is its approximate NPV?",
+      "question_image": null,
+      "options": {
+        "A": "Negative Rs. 4,132",
+        "B": "Zero",
+        "C": "Rs. 4,132",
+        "D": "Rs. 20,000"
+      },
+      "correct_answer": "C",
+      "solution": "The NPV is \\(NPV=-100000+\\frac{60000}{1.10}+\\frac{60000}{(1.10)^2}\\). Thus, \\(NPV=-100000+54545.45+49586.78\\approx Rs.\\ 4132\\). Since NPV is positive, the project is economically acceptable at the specified discount rate, subject to the assumptions.",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 35150,
+      "question": "When the total fixed cost of a project remains constant, what happens to the fixed cost per unit as production increases?",
+      "question_image": null,
+      "options": {
+        "A": "It increases proportionally",
+        "B": "It decreases",
+        "C": "It remains constant",
+        "D": "It becomes equal to the variable cost per unit"
+      },
+      "correct_answer": "B",
+      "solution": "Fixed cost per unit is obtained by dividing total fixed cost by output. Thus, \\(FC_{unit} = \\frac{Total\\ Fixed\\ Cost}{Quantity}\\). When output increases while total fixed cost remains unchanged, fixed cost per unit decreases due to the spreading of fixed expenses over more units.",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 35149,
+      "question": "Which of the following is an example of a fixed cost in a construction project, assuming the project capacity and contract arrangements remain unchanged?",
+      "question_image": null,
+      "options": {
+        "A": "Cost of cement consumed per cubic metre of concrete",
+        "B": "Fuel cost of operating an excavator",
+        "C": "Monthly rent of a site office",
+        "D": "Cost of reinforcement steel used in a slab"
+      },
+      "correct_answer": "C",
+      "solution": "A fixed cost remains constant in total over a specified range of activity and time. Monthly site-office rent is generally fixed during the rental period. Material consumption and equipment fuel costs usually vary with the volume of work or level of activity.",
+      "difficulty": 1
+    },
+    {
+      "number": 103,
+      "id": 35148,
+      "question": "Two mutually exclusive projects have different investment sizes. Why may selecting a project solely on the basis of the highest benefit-cost ratio be misleading?",
+      "question_image": null,
+      "options": {
+        "A": "The benefit-cost ratio does not consider project benefits",
+        "B": "A smaller project may have a higher ratio but produce a lower total net benefit",
+        "C": "The benefit-cost ratio cannot be calculated for public projects",
+        "D": "The benefit-cost ratio always gives the same ranking as the initial investment"
+      },
+      "correct_answer": "B",
+      "solution": "The benefit-cost ratio measures benefits relative to costs, whereas net benefit measures the absolute difference between them. A smaller project can have a higher ratio but generate less total net benefit. Incremental benefit-cost analysis or present worth comparison is therefore useful when evaluating mutually exclusive alternatives.",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 35147,
+      "question": "A public infrastructure project has a present worth of benefits of Rs. 15 million and a present worth of costs of Rs. 12 million. What is its benefit-cost ratio?",
+      "question_image": null,
+      "options": {
+        "A": "0.80",
+        "B": "1.00",
+        "C": "1.25",
+        "D": "3.00"
+      },
+      "correct_answer": "C",
+      "solution": "The benefit-cost ratio is calculated as \\(BCR = \\frac{PW(B)}{PW(C)}\\). Therefore, \\(BCR = \\frac{15}{12} = 1.25\\). Since the ratio is greater than 1, the project's discounted benefits exceed its discounted costs.",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 35146,
+      "question": "In benefit-cost analysis, the benefit-cost ratio is generally calculated as:",
+      "question_image": null,
+      "options": {
+        "A": "Present worth of costs divided by present worth of benefits",
+        "B": "Present worth of benefits divided by present worth of costs",
+        "C": "Total benefits minus total costs",
+        "D": "Initial investment divided by annual revenue"
+      },
+      "correct_answer": "B",
+      "solution": "The benefit-cost ratio (BCR) compares the present worth of project benefits with the present worth of project costs. It is expressed as \\(BCR = \\frac{PW(Benefits)}{PW(Costs)}\\). A consistent discount rate and evaluation period must be used for both benefits and costs.",
+      "difficulty": 1
+    },
+    {
+      "number": 106,
+      "id": 35145,
+      "question": "In a public infrastructure project, a negative externality is best described as:",
+      "question_image": null,
+      "options": {
+        "A": "A benefit received by users without payment",
+        "B": "A cost imposed on third parties that is not fully reflected in the market transaction",
+        "C": "An increase in the contractor's profit",
+        "D": "A reduction in the project's initial capital cost"
+      },
+      "correct_answer": "B",
+      "solution": "A negative externality is an adverse effect imposed on people who are not directly involved in the transaction and whose cost is not fully reflected in the market price. For example, construction-related dust, noise, and pollution may impose costs on nearby communities.",
+      "difficulty": 1
+    },
+    {
+      "number": 107,
+      "id": 35144,
+      "question": "A sensitivity analysis shows that a road project's NPV becomes negative when traffic volume decreases slightly below the forecast. What does this primarily indicate?",
+      "question_image": null,
+      "options": {
+        "A": "The project is completely risk-free",
+        "B": "The project's economic viability is highly sensitive to traffic assumptions",
+        "C": "The initial investment has no effect on project viability",
+        "D": "The discount rate must be zero"
+      },
+      "correct_answer": "B",
+      "solution": "Sensitivity analysis examines how changes in individual assumptions affect project outcomes. If a small reduction in traffic volume changes NPV from positive to negative, the project's viability is highly sensitive to traffic forecasts. This identifies a key variable requiring careful investigation and risk management.",
+      "difficulty": 1
+    },
+    {
+      "number": 108,
+      "id": 35143,
+      "question": "Which situation is the clearest example of an opportunity cost in a construction project?",
+      "question_image": null,
+      "options": {
+        "A": "The amount already spent on a completed feasibility study",
+        "B": "The expected rental income sacrificed by using owned land for a project",
+        "C": "The depreciation recorded in the previous year",
+        "D": "The historical purchase price of an unused machine that cannot be recovered"
+      },
+      "correct_answer": "B",
+      "solution": "Opportunity cost is the value of the best alternative forgone when a resource is used for a particular purpose. Using owned land for a project sacrifices the rental income that could have been earned from its alternative use. This sacrificed value is relevant to economic decision-making.",
+      "difficulty": 1
+    },
+    {
+      "number": 109,
+      "id": 35142,
+      "question": "A project has an initial investment of Rs. 1,000,000 and generates an annual net cash inflow of Rs. 300,000 for five years. Which factor is most directly used to calculate the present worth of these uniform annual inflows?",
+      "question_image": null,
+      "options": {
+        "A": "Sinking fund factor",
+        "B": "Present worth of annuity factor",
+        "C": "Capital recovery factor",
+        "D": "Single-payment compound amount factor"
+      },
+      "correct_answer": "B",
+      "solution": "The annual cash inflows form a uniform end-of-year series. Their present worth is calculated using \\(P=A(P/A,i,n)\\), where \\((P/A,i,n)=\\frac{(1+i)^n-1}{i(1+i)^n}\\). The initial investment can then be subtracted to determine the project's NPV.",
+      "difficulty": 1
+    },
+    {
+      "number": 110,
+      "id": 35141,
+      "question": "For conventional cash flows, what does a project IRR equal to the minimum attractive rate of return (MARR) indicate?",
+      "question_image": null,
+      "options": {
+        "A": "The project has a positive NPV",
+        "B": "The project has a negative NPV",
+        "C": "The project's NPV is zero at that rate",
+        "D": "The project has no initial investment"
+      },
+      "correct_answer": "C",
+      "solution": "The internal rate of return is the discount rate at which the project's NPV becomes zero. Therefore, when \\(IRR=MARR\\), \\(NPV=0\\) at the MARR. For a conventional project, the project is economically at the acceptance threshold.",
+      "difficulty": 1
+    },
+    {
+      "number": 111,
+      "id": 35140,
+      "question": "If two independent projects both have positive net present values at the required discount rate and there is no budget constraint, which decision is generally appropriate?",
+      "question_image": null,
+      "options": {
+        "A": "Reject both projects",
+        "B": "Accept only the project with the higher initial cost",
+        "C": "Accept both projects",
+        "D": "Accept only the project with the shorter life"
+      },
+      "correct_answer": "C",
+      "solution": "Independent projects do not exclude one another. If each project has a positive NPV at the required discount rate and all other necessary conditions are satisfied, each is economically acceptable. Both can be undertaken when sufficient resources are available.",
+      "difficulty": 1
+    },
+    {
+      "number": 112,
+      "id": 35139,
+      "question": "Two alternatives have different service lives but provide the same essential service indefinitely. Which approach is commonly used to compare their economic costs?",
+      "question_image": null,
+      "options": {
+        "A": "Compare only their first costs",
+        "B": "Use equivalent annual worth or a common study period with justified replacement assumptions",
+        "C": "Ignore the alternative with the longer life",
+        "D": "Compare their salvage values only"
+      },
+      "correct_answer": "B",
+      "solution": "When alternatives have different service lives but provide the same continuing service, equivalent annual worth provides a common annual basis for comparison. A common study period may also be used when replacement and service-life assumptions are justified. Comparing first costs alone would ignore differences in service life and future costs.",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 35138,
+      "question": "When evaluating an investment in nominal terms, which discount rate should normally be used?",
+      "question_image": null,
+      "options": {
+        "A": "A real interest rate",
+        "B": "A nominal interest rate",
+        "C": "A rate that excludes inflation under all circumstances",
+        "D": "The depreciation rate"
+      },
+      "correct_answer": "B",
+      "solution": "Nominal cash flows include the effects of expected inflation and should normally be discounted using a nominal interest rate. Real cash flows exclude general inflation and should be discounted using a real interest rate. Mixing nominal cash flows with a real discount rate, or vice versa, produces inconsistent results.",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 35137,
+      "question": "Why is depreciation generally considered a non-cash expense in project cash-flow analysis?",
+      "question_image": null,
+      "options": {
+        "A": "It represents an actual annual payment to the government",
+        "B": "It allocates the asset's depreciable cost without requiring a new cash payment in that period",
+        "C": "It always increases the market value of the asset",
+        "D": "It is equal to the annual maintenance cost"
+      },
+      "correct_answer": "B",
+      "solution": "Depreciation allocates an asset's depreciable cost over its useful life for accounting purposes. It does not normally represent a cash payment in the year it is charged. However, where tax rules permit, depreciation may reduce taxable income and create a tax shield.",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 35151,
+      "question": "The salary of a project manager working exclusively on a particular bridge construction project is generally classified as:",
+      "question_image": null,
+      "options": {
+        "A": "Direct cost",
+        "B": "Indirect cost",
+        "C": "Sunk cost",
+        "D": "Opportunity cost"
+      },
+      "correct_answer": "A",
+      "solution": "A direct cost can be specifically and economically traced to a particular project, activity, or cost object. Since the project manager works exclusively on the bridge project, the salary can be directly allocated to that project. Costs shared across several projects are generally classified as indirect costs.",
+      "difficulty": 1
+    },
+    {
+      "number": 116,
+      "id": 35152,
+      "question": "A contractor has already spent Rs. 500,000 on a feasibility study. During the subsequent project evaluation, the study cost cannot be recovered. How should this cost be treated?",
+      "question_image": null,
+      "options": {
+        "A": "Incremental cost",
+        "B": "Sunk cost",
+        "C": "Opportunity cost",
+        "D": "Marginal cost"
+      },
+      "correct_answer": "B",
+      "solution": "A sunk cost is an expenditure already incurred that cannot be recovered or changed by the current decision. The Rs. 500,000 feasibility-study expenditure should therefore not determine whether the contractor proceeds with the project. The decision should be based on relevant future costs and benefits.",
+      "difficulty": 1
+    },
+    {
+      "number": 117,
+      "id": 35166,
+      "question": "Which statement about net present value (NPV) is correct?",
+      "question_image": null,
+      "options": {
+        "A": "NPV is the difference between undiscounted total revenue and total cost",
+        "B": "NPV is the present worth of cash inflows minus the present worth of cash outflows",
+        "C": "NPV is always equal to the initial investment",
+        "D": "NPV does not depend on the discount rate"
+      },
+      "correct_answer": "B",
+      "solution": "Net present value measures the present value of all project cash inflows less the present value of all cash outflows. It is expressed as \\(NPV = \\sum_{t=0}^{n}\\frac{CF_t}{(1+i)^t}\\). A positive NPV indicates that the project generates value above the required return under the assumptions used.",
+      "difficulty": 1
+    },
+    {
+      "number": 118,
+      "id": 35165,
+      "question": "A nominal annual interest rate of 12% is compounded monthly. What is its approximate effective annual interest rate?",
+      "question_image": null,
+      "options": {
+        "A": "12.00%",
+        "B": "12.36%",
+        "C": "12.68%",
+        "D": "13.00%"
+      },
+      "correct_answer": "C",
+      "solution": "The effective annual rate is calculated using \\(i_{eff} = (1 + r/m)^m - 1\\). Here, \\(i_{eff} = (1 + 0.12/12)^{12} - 1 \\approx 0.1268\\), or approximately 12.68%. It is higher than the nominal rate because interest is compounded monthly.",
+      "difficulty": 1
+    },
+    {
+      "number": 119,
+      "id": 35164,
+      "question": "What is the present value of Rs. 121,000 receivable after 2 years at an annual discount rate of 10%?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 90,000",
+        "B": "Rs. 100,000",
+        "C": "Rs. 110,000",
+        "D": "Rs. 121,000"
+      },
+      "correct_answer": "B",
+      "solution": "The present value of a future amount is calculated using \\(P = \\frac{F}{(1+i)^n}\\). Therefore, \\(P = \\frac{121000}{(1.10)^2} = Rs.\\ 100000\\). Discounting converts a future cash flow into its equivalent value today.",
+      "difficulty": 1
+    },
+    {
+      "number": 120,
+      "id": 35163,
+      "question": "If Rs. 100,000 is invested at 10% annual compound interest for 2 years, what will be its future value?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 110,000",
+        "B": "Rs. 120,000",
+        "C": "Rs. 121,000",
+        "D": "Rs. 125,000"
+      },
+      "correct_answer": "C",
+      "solution": "The compound amount formula is \\(F=P(1+i)^n\\). Substituting the values, \\(F=100000(1.10)^2=Rs.\\ 121000\\). Compound interest is earned on both the original principal and the accumulated interest.",
+      "difficulty": 1
+    },
+    {
+      "number": 121,
+      "id": 35162,
+      "question": "The time value of money means that:",
+      "question_image": null,
+      "options": {
+        "A": "Money has the same value regardless of when it is received",
+        "B": "A sum of money available today is generally worth more than the same nominal sum received in the future",
+        "C": "Future money cannot be converted into present value",
+        "D": "Interest rate has no effect on investment decisions"
+      },
+      "correct_answer": "B",
+      "solution": "The time value of money recognizes that money available today can be invested to earn a return. Therefore, a present amount is generally more valuable than the same nominal amount received in the future. Interest rates and the timing of cash flows are essential in economic evaluation.",
+      "difficulty": 1
+    },
+    {
+      "number": 122,
+      "id": 35161,
+      "question": "Which situation may cause a project to have more than one internal rate of return?",
+      "question_image": null,
+      "options": {
+        "A": "Cash flows consist of only one initial investment followed by positive inflows",
+        "B": "The project's cash flows change signs more than once",
+        "C": "The project has no operating expenses",
+        "D": "The project has a constant annual revenue"
+      },
+      "correct_answer": "B",
+      "solution": "Non-conventional cash flows may change signs more than once, such as an initial investment followed by inflows and later major restoration costs. Such cash-flow patterns can produce multiple discount rates at which NPV equals zero. In these cases, IRR may be ambiguous, so NPV is generally a more reliable decision criterion.",
+      "difficulty": 1
+    },
+    {
+      "number": 123,
+      "id": 35160,
+      "question": "The NPV of a project is Rs. 20,000 at a discount rate of 10% and negative Rs. 10,000 at 20%. Using linear interpolation, the approximate IRR is:",
+      "question_image": null,
+      "options": {
+        "A": "13.33%",
+        "B": "15.00%",
+        "C": "16.67%",
+        "D": "18.33%"
+      },
+      "correct_answer": "C",
+      "solution": "Using linear interpolation, \\(IRR = i_1 + \\frac{NPV_1}{NPV_1-NPV_2}(i_2-i_1)\\). Therefore, \\(IRR = 10 + \\frac{20}{20-(-10)}(20-10) = 16.67\\%\\). This gives an approximate IRR between the two trial discount rates.",
+      "difficulty": 1
+    },
+    {
+      "number": 124,
+      "id": 35159,
+      "question": "A conventional investment project has an IRR of 15% and a minimum attractive rate of return (MARR) of 12%. Based on the conventional IRR decision rule, the project should be:",
+      "question_image": null,
+      "options": {
+        "A": "Rejected because IRR is greater than MARR",
+        "B": "Accepted because IRR is greater than MARR",
+        "C": "Rejected because NPV must be negative",
+        "D": "Accepted only when IRR is equal to zero"
+      },
+      "correct_answer": "B",
+      "solution": "For a conventional investment with an initial outflow followed by positive cash inflows, the usual decision rule is to accept the project when \\(IRR > MARR\\). Here, 15% exceeds 12%, indicating that the project's return is above the required minimum rate.",
+      "difficulty": 1
+    },
+    {
+      "number": 125,
+      "id": 35158,
+      "question": "The internal rate of return (IRR) of a conventional investment project is the discount rate at which:",
+      "question_image": null,
+      "options": {
+        "A": "Present worth of benefits becomes maximum",
+        "B": "Net present value becomes zero",
+        "C": "Annual operating cost becomes zero",
+        "D": "Initial investment becomes equal to annual revenue"
+      },
+      "correct_answer": "B",
+      "solution": "IRR is the discount rate that makes the present value of cash inflows equal to the present value of cash outflows. Mathematically, it is the rate satisfying \\(NPV = 0\\), where \\(NPV = \\sum_{t=0}^{n}\\frac{CF_t}{(1+i)^t}\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 126,
+      "id": 35157,
+      "question": "A sensitivity analysis shows that a small increase in construction cost causes a large reduction in project NPV. What does this indicate?",
+      "question_image": null,
+      "options": {
+        "A": "The project is insensitive to construction cost",
+        "B": "Construction cost is an important variable affecting project feasibility",
+        "C": "The project has no financial risk",
+        "D": "The discount rate has no effect on project value"
+      },
+      "correct_answer": "B",
+      "solution": "A large change in NPV resulting from a small change in an input variable indicates high sensitivity to that variable. In this case, construction cost is a critical project assumption and should be carefully estimated, monitored, and controlled.",
+      "difficulty": 1
+    },
+    {
+      "number": 127,
+      "id": 35156,
+      "question": "In sensitivity analysis, the switching value of a variable is the value at which:",
+      "question_image": null,
+      "options": {
+        "A": "The project's initial cost becomes zero",
+        "B": "The project changes from economically acceptable to unacceptable, or vice versa",
+        "C": "The depreciation rate becomes constant",
+        "D": "The project reaches its physical completion"
+      },
+      "correct_answer": "B",
+      "solution": "The switching value is the critical value of an uncertain variable at which the decision or acceptability of a project changes. For example, it may represent the maximum construction-cost increase or minimum traffic volume at which the project's NPV becomes zero.",
+      "difficulty": 1
+    },
+    {
+      "number": 128,
+      "id": 35155,
+      "question": "The primary purpose of sensitivity analysis in engineering project evaluation is to:",
+      "question_image": null,
+      "options": {
+        "A": "Determine the exact future value of all project variables",
+        "B": "Identify how changes in important assumptions affect project feasibility",
+        "C": "Eliminate all uncertainties associated with a project",
+        "D": "Calculate only the initial construction cost"
+      },
+      "correct_answer": "B",
+      "solution": "Sensitivity analysis examines how changes in selected input variables affect project outcomes such as NPV or BCR. Variables may include construction cost, traffic volume, operating cost, and project benefits. It helps identify assumptions that have a significant influence on project feasibility.",
+      "difficulty": 1
+    },
+    {
+      "number": 129,
+      "id": 35154,
+      "question": "The marginal cost of producing an additional unit of construction material is best represented by:",
+      "question_image": null,
+      "options": {
+        "A": "Total cost divided by total output",
+        "B": "Additional total cost divided by additional output",
+        "C": "Fixed cost divided by total output",
+        "D": "Total revenue divided by total output"
+      },
+      "correct_answer": "B",
+      "solution": "Marginal cost measures the additional cost incurred by producing one more unit of output. It is expressed as \\(MC = \\frac{\\Delta TC}{\\Delta Q}\\), where \\(\\Delta TC\\) is the change in total cost and \\(\\Delta Q\\) is the change in output. It helps assess the cost of increasing production.",
+      "difficulty": 1
+    },
+    {
+      "number": 130,
+      "id": 35153,
+      "question": "A government uses its own land for constructing a public hospital instead of leasing the land to a private company. The rental income sacrificed is an example of:",
+      "question_image": null,
+      "options": {
+        "A": "Sunk cost",
+        "B": "Depreciation cost",
+        "C": "Opportunity cost",
+        "D": "Variable cost"
+      },
+      "correct_answer": "C",
+      "solution": "Opportunity cost is the value of the best alternative forgone when a resource is used for a particular purpose. By using the land for the hospital, the government sacrifices the rental income it could have earned. This sacrificed value is relevant in economic evaluation.",
+      "difficulty": 1
+    },
+    {
+      "number": 131,
+      "id": 35136,
+      "question": "Which statement best distinguishes the book value of an asset from its market value?",
+      "question_image": null,
+      "options": {
+        "A": "Book value and market value are always equal",
+        "B": "Book value is based on accounting records, while market value reflects the price obtainable in the market",
+        "C": "Market value is always equal to original cost",
+        "D": "Book value depends only on current demand"
+      },
+      "correct_answer": "B",
+      "solution": "Book value is generally the original recorded cost less accumulated depreciation and applicable adjustments. Market value is the amount the asset could reasonably be sold for under current market conditions. The two values may differ considerably.",
+      "difficulty": 1
+    },
+    {
+      "number": 132,
+      "id": 2884,
+      "question": "<p>Financial closure of a project means ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>signing the letter of interest to finance</p>",
+        "B": "<p>signing of a due diligence</p>",
+        "C": "<p>signing for approval of a loan and commitment to fund the project</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Financial closure of a project refers to the point at which all necessary agreements and approvals are finalized, allowing for the disbursement of funds. This includes the signing of loan agreements and commitments to finance the project, ensuring that all financial resources are secured. Therefore, the correct answer is C, as it encompasses the essential actions required to achieve financial closure.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 133,
+      "id": 2817,
+      "question": "A decrease in asset's value caused by unfavorable market condition is called ............",
+      "question_image": null,
+      "options": {
+        "A": "deflation",
+        "B": "depreciation",
+        "C": "degradation",
+        "D": "decline"
+      },
+      "correct_answer": "B",
+      "solution": "Depreciation refers to the decrease in the value of an asset over time due to unfavorable market conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 134,
+      "id": 2800,
+      "question": "<p>For the road Project, the analysis carried out is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>financial analysis</p>",
+        "B": "<p>economic analysis</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because economic analysis evaluates the broader impacts of a project, including social and environmental factors, which are crucial for road projects. Financial analysis focuses solely on monetary aspects, while economic analysis encompasses both financial and non-financial benefits, making it essential for comprehensive project evaluation.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 135,
+      "id": 2799,
+      "question": "<p>Subsidy provided to private enterprises is taken as ............ for the financial analysis of any project.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>revenue</p>",
+        "B": "<p>cost</p>",
+        "C": "<p>profit</p>",
+        "D": "<p>All of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because subsidies provided to private enterprises are considered a form of revenue for the financial analysis of projects. They are treated as income that can offset costs, thus impacting the overall financial viability positively.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 136,
+      "id": 2798,
+      "question": "<p>If the interest rate is 6\\% per year then monthly interest rate is ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{1}{2}\\%\\)</p>",
+        "B": "<p>\\(&lt; \\frac{1}{2}\\%\\)</p>",
+        "C": "<p>\\(&gt; \\frac{1}{2}\\%\\)</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>To find the monthly interest rate from an annual interest rate of \\(6\\%\\), we divide by 12:</p><p>\\[<br>\\text{Monthly Rate} = \\frac{6\\%}{12} = 0.5\\% = \\frac{1}{2}\\%.<br>\\]</p><p>Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 137,
+      "id": 1456,
+      "question": "The economic system in which ownership and allocation of resources, goods and services produced lies on national government is called ............",
+      "question_image": null,
+      "options": {
+        "A": "capitalist economic system",
+        "B": "communist economic system",
+        "C": "mixed economic system",
+        "D": "all of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 138,
+      "id": 1455,
+      "question": "The exact interest earned during entire year is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "simple interest",
+        "B": "compound interest",
+        "C": "effective interest",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 139,
+      "id": 1454,
+      "question": "In some of the road Project connecting the district headquarters are implemented even its IRR is not satisfactory, because of ..........",
+      "question_image": null,
+      "options": {
+        "A": "pressure of interest groups",
+        "B": "social need",
+        "C": "easy to implement",
+        "D": "donor pressure"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 140,
+      "id": 1453,
+      "question": "<p>In CPM, the cost slope is determined by</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{\\text{Crash cost}}{\\text{Normal cost}}\\)</p>",
+        "B": "<p>\\(\\frac{\\text{Crash cost} - \\text{Normal cost}}{\\text{Normal time} - \\text{Crash time}}\\)</p>",
+        "C": "<p>\\(\\frac{\\text{Normal cost}}{\\text{Crash cost}}\\)</p>",
+        "D": "<p>\\(\\frac{\\text{Normal cost} - \\text{Crash cost}}{\\text{Normal time} - \\text{Crash time}}\\)</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 141,
+      "id": 1452,
+      "question": "<p>Private enterprises use ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>financial analysis</p>",
+        "B": "<p>economic analysis</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 142,
+      "id": 1451,
+      "question": "Supervisor's cost is ..........",
+      "question_image": null,
+      "options": {
+        "A": "direct cost",
+        "B": "indirect cost",
+        "C": "both 'a' and 'b'",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 143,
+      "id": 1450,
+      "question": "<p>Decreasing of purchasing power of money with time is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>inflation</p>",
+        "B": "<p>deflation</p>",
+        "C": "<p>cost escalation</p>",
+        "D": "<p>None</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p><strong>Inflation: </strong>Inflation is a persistent rise in the price levels of goods and services leading to a fall in the currency’s purchasing power.&nbsp;</p><p><strong>Causes of Inflation:</strong>&nbsp;</p><ul><li>Printing too much money.</li><li>&nbsp;Increase in production cost.&nbsp;</li><li>Tax rises.&nbsp;</li><li>A decline in exchange rates.&nbsp;</li><li>War or other events causing instability.&nbsp;</li><li><p>Increase in money supply in the economy&nbsp;</p><p><strong>Measures to Control Inflation:</strong>&nbsp;</p></li><li>Increasing the bank interest rates.&nbsp;</li><li>Regulating fixed exchange rates of the domestic currency.&nbsp;</li><li>Controlling prices and wages.&nbsp;</li><li>Providing cost of living allowances to citizens.&nbsp;</li><li>Regulating black and speculative market.</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 144,
+      "id": 1449,
+      "question": "The project risk that will encounter due to earthquake in which both contracting parties are unable to control the situation is ..........",
+      "question_image": null,
+      "options": {
+        "A": "force shutdown",
+        "B": "force amount",
+        "C": "force majeure",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 145,
+      "id": 1448,
+      "question": "<p>Cost benefit study are essential to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>to assess the total cost of work</p>",
+        "B": "<p>monitor the expenditure</p>",
+        "C": "<p>monitor the expenditure</p>",
+        "D": "<p>evaluate viability and worthwhileness of taking up the project</p>"
+      },
+      "correct_answer": "D",
+      "solution": "Cost benefit studies are essential for evaluating the viability and worthwhileness of taking up the project.",
+      "difficulty": 1
+    },
+    {
+      "number": 146,
+      "id": 1447,
+      "question": "<p>Project Appraisal means ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>selection of best option</p>",
+        "B": "<p>evaluation of a proposed option</p>",
+        "C": "<p>&nbsp;both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 147,
+      "id": 1446,
+      "question": "Donor funded projects are based on ..........",
+      "question_image": null,
+      "options": {
+        "A": "priority of government",
+        "B": "priority of users",
+        "C": "good IRR",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 148,
+      "id": 2801,
+      "question": "<p>Optimization of any project means selection of a project option corresponding to ….</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\text{optimal cost}\\)</p>",
+        "B": "<p>\\(\\text{minimum cost}\\)</p>",
+        "C": "<p>favorable cost</p>",
+        "D": "<p>\\(\\text{maximum cost}\\)</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Optimization in project management aims to select the option that minimizes costs. This aligns with the definition of optimization, which seeks to achieve the best outcome, in this case, the minimum cost. Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 149,
+      "id": 2802,
+      "question": "<p>Time value of money refers to relationship between</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>interest and time</p>",
+        "B": "<p>interest and amount</p>",
+        "C": "<p>amount and time</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The time value of money (TVM) is a fundamental financial principle that states that a sum of money has greater value now than it will in the future due to its potential earning capacity. This concept is primarily influenced by the relationship between interest and time. When money is invested, it can earn interest over time, making the initial amount grow. Therefore, the correct answer is A, as the relationship between interest and time is central to understanding the time value of money.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 150,
+      "id": 2816,
+      "question": "Company stock with dividends that are paid to stockholders before common stock dividends are paid out is called ............",
+      "question_image": null,
+      "options": {
+        "A": "share",
+        "B": "priority share",
+        "C": "preference share",
+        "D": "dividend fund"
+      },
+      "correct_answer": "C",
+      "solution": "Preference shares are paid dividends before common stock dividends.",
+      "difficulty": 1
+    },
+    {
+      "number": 151,
+      "id": 2815,
+      "question": "Company stock with dividends that are paid to stockholders after common stock dividends are paid out is called ............",
+      "question_image": null,
+      "options": {
+        "A": "share",
+        "B": "priority share",
+        "C": "preference share",
+        "D": "dividend fund"
+      },
+      "correct_answer": "A",
+      "solution": "A share refers to the basic unit of ownership in a company, with dividends paid after common stock dividends.",
+      "difficulty": 1
+    },
+    {
+      "number": 152,
+      "id": 2814,
+      "question": "The state at which economic forces are balanced is called ............",
+      "question_image": null,
+      "options": {
+        "A": "lost potential",
+        "B": "economical equilibrium",
+        "C": "profit potential",
+        "D": "demand business"
+      },
+      "correct_answer": "B",
+      "solution": "Economical equilibrium refers to a state where economic forces are balanced.",
+      "difficulty": 1
+    },
+    {
+      "number": 153,
+      "id": 2813,
+      "question": "A state in which the value of money is rising that is prices are falling is called ............",
+      "question_image": null,
+      "options": {
+        "A": "deflation",
+        "B": "depreciation",
+        "C": "degradation",
+        "D": "all of these"
+      },
+      "correct_answer": "A",
+      "solution": "Deflation occurs when the value of money increases and prices fall.",
+      "difficulty": 1
+    },
+    {
+      "number": 154,
+      "id": 2812,
+      "question": "A state in which the value of money is decreasing that is prices are rising is called ............",
+      "question_image": null,
+      "options": {
+        "A": "inflation",
+        "B": "depreciation",
+        "C": "degradation",
+        "D": "decline"
+      },
+      "correct_answer": "A",
+      "solution": "Inflation refers to the decrease in the value of money as prices rise.",
+      "difficulty": 1
+    },
+    {
+      "number": 155,
+      "id": 2811,
+      "question": "The fund gradually accumulated by periodic deposit for replacement of a structure at the end of its life cycle is called ............",
+      "question_image": null,
+      "options": {
+        "A": "sinking fund",
+        "B": "capital fund",
+        "C": "revolving fund",
+        "D": "treasury"
+      },
+      "correct_answer": "A",
+      "solution": "A sinking fund is used to accumulate money over time for the replacement of a structure.",
+      "difficulty": 1
+    },
+    {
+      "number": 156,
+      "id": 2810,
+      "question": "<p>Annuities involve ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>all payment of equal amount</p>",
+        "B": "<p>a series of payment</p>",
+        "C": "<p>payment at equal interval</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>An annuity is defined as a series of equal payments made at regular intervals over time. This means that it involves all payments of equal amounts (Option A), a series of payments (Option B), and payments made at equal intervals (Option C). Therefore, the most comprehensive answer is D: all of these, as it encompasses all the characteristics of an annuity.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 157,
+      "id": 2809,
+      "question": "<p>For selection of any project which of the following is mostly used ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\( \\frac{B}{C} \\) Ratio</p>",
+        "B": "<p>IRR</p>",
+        "C": "<p>NPV</p>",
+        "D": "<p>average worth method</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the Internal Rate of Return (IRR) is a widely used metric in project selection. It represents the discount rate at which the net present value (NPV) of all cash flows from a project equals zero. A higher IRR indicates a more profitable investment, making it a crucial factor in decision-making. While NPV and ratios are also important, IRR is often favored for its ability to provide a clear percentage return, allowing for easier comparison across projects.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 158,
+      "id": 2808,
+      "question": "<p>To critically examine the detail feasibility study report of any project is to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>review</p>",
+        "B": "<p>appraise</p>",
+        "C": "<p>check through readiness filter</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>To critically examine a feasibility study report involves evaluating its effectiveness and viability. The term 'appraise' specifically refers to assessing the value or quality of something, which aligns with the critical examination of a report. While 'review' (option A) and 'check through readiness filter' (option C) are relevant actions, 'appraise' encompasses a more comprehensive evaluation, making option B the most accurate choice. Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 159,
+      "id": 2807,
+      "question": "<p>The economic resources means ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>land</p>",
+        "B": "<p>labour</p>",
+        "C": "<p>capital</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because economic resources encompass all factors of production, which include land, labour, and capital. Land refers to natural resources, labour represents human effort, and capital includes tools and machinery used in production. Therefore, all these components are essential for economic activity, making 'all of these' the comprehensive answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 160,
+      "id": 2806,
+      "question": "<p>In the economic analysis, all the cost and benefit are analyzed keeping in the basket of</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>nation</p>",
+        "B": "<p>public entity</p>",
+        "C": "<p>private entity</p>",
+        "D": "<p>All of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In economic analysis, costs and benefits are typically assessed from the perspective of the nation as a whole. This includes evaluating how policies impact national welfare, making 'A' the correct choice. The analysis considers various factors such as social welfare, resource allocation, and overall economic efficiency.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 161,
+      "id": 2805,
+      "question": "<p>Market price is related to ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>financial analysis</p>",
+        "B": "<p>economic analysis</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because market price is primarily determined through financial analysis, which evaluates the supply and demand dynamics in the market. Economic analysis also plays a role, but financial analysis is more directly related to market pricing mechanisms.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 162,
+      "id": 2804,
+      "question": "<p>Shadow price is related to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>financial analysis</p>",
+        "B": "<p>economic analysis</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Shadow price is primarily associated with economic analysis as it reflects the value of resources in terms of opportunity costs. It helps in understanding the trade-offs in resource allocation and is crucial for assessing the efficiency of resource use in economic models. Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 163,
+      "id": 2803,
+      "question": "<p>In Nepal, the hydropower financing model in a power sector of a country is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>70 \\% debt and 30 \\% equity</p>",
+        "B": "<p>30 \\% debt and 70 \\% equity</p>",
+        "C": "<p>varies project wise</p>",
+        "D": "<p>depends on the types of financial closure</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In Nepal, the typical hydropower financing model consists of:<br>\\[<br>70\\% \\text{ debt} \\quad \\text{and} \\quad 30\\% \\text{ equity}.<br>\\]</p><p>This structure is commonly adopted because it allows developers to leverage debt for financing large infrastructure projects while minimizing the equity contribution.</p><p>It also helps in balancing risk and return, ensuring financial feasibility of the project.</p><p>Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 164,
+      "id": 1445,
+      "question": "<p>Engineer use following techniques while preparing the project appraisal ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>discounted cash flow</p>",
+        "B": "<p>payback period</p>",
+        "C": "<p>rate of return on book value</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 165,
+      "id": 1444,
+      "question": "Fundamental decision criteria for acceptability of a public project is ..........",
+      "question_image": null,
+      "options": {
+        "A": "financial analysis",
+        "B": "economic analysis",
+        "C": "both 'a' and 'b'",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 166,
+      "id": 1443,
+      "question": "<p>Inflation due to increase in electricity prices ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>demand pull</p>",
+        "B": "<p>cost push</p>",
+        "C": "<p>cost pull</p>",
+        "D": "<p>demand push</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Inflation caused by higher electricity prices happens because the cost to make things goes up, which forces businesses to raise their prices</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 167,
+      "id": 1426,
+      "question": "The project contractor relies on the cost of estimates ..........",
+      "question_image": null,
+      "options": {
+        "A": "for the submission of competitive bid for a lump sum contract",
+        "B": "for unit price contract",
+        "C": "for preparation of a definitive estimate to help negotiate contract",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "Cost estimates are crucial for various bidding processes, including lump sum and unit price contracts.",
+      "difficulty": 1
+    },
+    {
+      "number": 168,
+      "id": 1425,
+      "question": "Both architect and engineer make use of the cost estimate of the project ..........",
+      "question_image": null,
+      "options": {
+        "A": "for site selection",
+        "B": "for choosing alternatives",
+        "C": "for designing of the project",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The cost estimate is essential for various stages of project planning and execution, including site selection, choosing alternatives, and designing.",
+      "difficulty": 1
+    },
+    {
+      "number": 169,
+      "id": 1424,
+      "question": "Each financial ratio is generally compared by ..........",
+      "question_image": null,
+      "options": {
+        "A": "a past ratio calculated from the past financial standard of the firm",
+        "B": "a ratio developed by using the projected financial statement of the firm",
+        "C": "a ratio of some selected firms most progressive and successful at the point of consideration",
+        "D": "all of above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 170,
+      "id": 1423,
+      "question": "If \\(a\\) is the base amount expenditure is the increases in the operation cost each year over period of \\(n\\) years. The total cost of maintenance is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(a + (n + 1)b\\)",
+        "B": "\\(a + (n - 1)b\\)",
+        "C": "\\(a \\times (n - 1)b\\)",
+        "D": "\\(a \\div (n - 1)b\\)"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 171,
+      "id": 1422,
+      "question": "For a financial institution the most important study of the project to be taken for Risk Management is ............",
+      "question_image": null,
+      "options": {
+        "A": "appraisal",
+        "B": "environmental and social",
+        "C": "technical",
+        "D": "financial and economical"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 172,
+      "id": 1421,
+      "question": "If the percentage fall in the quantity demanded is greater than the percentage rise in the price changed ............",
+      "question_image": null,
+      "options": {
+        "A": "the revenue will rise",
+        "B": "the revenue will fall",
+        "C": "is not related with the discount rate",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 173,
+      "id": 1420,
+      "question": "The discount rate that makes the net present value equal to zero is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "breakeven point",
+        "B": "internal rate of return",
+        "C": "external rate of return",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 174,
+      "id": 1419,
+      "question": "For a government funded development project the most important factor to be considered is ..........",
+      "question_image": null,
+      "options": {
+        "A": "cost benefit",
+        "B": "social and political benefit",
+        "C": "job creation",
+        "D": "economic rate of return"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 175,
+      "id": 1418,
+      "question": "The ratio obtained by dividing quick assets by current liabilities is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "turnover ratio",
+        "B": "acid test ratio",
+        "C": "solvency ratio",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 176,
+      "id": 1417,
+      "question": "In a project equal investment is done to obtain a fixed amount in the future, this amount is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "sinking fund",
+        "B": "capital recovery",
+        "C": "uniform series",
+        "D": "all of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 177,
+      "id": 1416,
+      "question": "For the selection of any project which one is mostly used ..........",
+      "question_image": null,
+      "options": {
+        "A": "benefit cost ratio",
+        "B": "internal rate of return",
+        "C": "net present value",
+        "D": "average worth method"
+      },
+      "correct_answer": "B",
+      "solution": "The internal rate of return is the most commonly used criterion for the selection of projects.",
+      "difficulty": 1
+    },
+    {
+      "number": 178,
+      "id": 1415,
+      "question": "For the selection of any project which criteria is followed ..........",
+      "question_image": null,
+      "options": {
+        "A": "internal rate of return",
+        "B": "net present value",
+        "C": "benefit cost ratio",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The criteria for selecting a project typically includes the internal rate of return, net present value, and benefit cost ratio, thus the correct answer is 'all of the above'.",
+      "difficulty": 1
+    },
+    {
+      "number": 179,
+      "id": 1414,
+      "question": "If \\(P\\), \\(A\\) and \\(F\\) represents present value, annual payment and future value respectively, then the present worth factor is ............",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{P}{A}\\)",
+        "B": "\\(\\frac{A}{P}\\)",
+        "C": "both 'a' and 'b'",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 180,
+      "id": 1413,
+      "question": "Minimum NPV for selection of any project should be ..........",
+      "question_image": null,
+      "options": {
+        "A": "zero",
+        "B": "less than zero",
+        "C": "greater than zero",
+        "D": "all of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 181,
+      "id": 1427,
+      "question": "Which of the following is not a construction estimate?",
+      "question_image": null,
+      "options": {
+        "A": "Initial feasibility estimate",
+        "B": "Conceptual preliminary budget",
+        "C": "Definite estimate",
+        "D": "None of these"
+      },
+      "correct_answer": "D",
+      "solution": "All listed options are types of construction estimates, making 'None of these' the correct choice.",
+      "difficulty": 1
+    },
+    {
+      "number": 182,
+      "id": 1428,
+      "question": "<p>If net present value of a project is zero at a discount rate of 12% then IRR of project is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>13%</p>",
+        "B": "<p>12%</p>",
+        "C": "<p>10%</p>",
+        "D": "<p>difficult to tell</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 183,
+      "id": 1442,
+      "question": "Inflation due to increase in population ..........",
+      "question_image": null,
+      "options": {
+        "A": "demand pull",
+        "B": "demand push",
+        "C": "cost push inflation",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 184,
+      "id": 1441,
+      "question": "If % decrease in demand is less than % increase in the price, then sale ..........",
+      "question_image": null,
+      "options": {
+        "A": "increases",
+        "B": "decreases",
+        "C": "remain constant",
+        "D": "all of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 185,
+      "id": 1440,
+      "question": "Total cost is sum of ........",
+      "question_image": null,
+      "options": {
+        "A": "direct cost and indirect cost",
+        "B": "primary cost and overhead cost",
+        "C": "fixed cost and variable cost",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 186,
+      "id": 1439,
+      "question": "<p>Variable cost can be ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>direct cost</p>",
+        "B": "<p>indirect cost</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Variable costs can be classified as both direct and indirect costs. Direct costs are those that can be directly attributed to a specific product or service, while indirect costs are not directly tied to a single product but are necessary for the overall operation. Therefore, the correct answer is C, as variable costs can encompass both types.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 187,
+      "id": 1438,
+      "question": "<p>Fixed cost can be ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>direct cost</p>",
+        "B": "<p>indirect cost</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 188,
+      "id": 1437,
+      "question": "Insurance cost is ........",
+      "question_image": null,
+      "options": {
+        "A": "direct cost",
+        "B": "indirect cost",
+        "C": "both 'a' and 'b'",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 189,
+      "id": 1436,
+      "question": "According to law of supply if the price of goods increases then the supply of goods ..........",
+      "question_image": null,
+      "options": {
+        "A": "increases",
+        "B": "decreases",
+        "C": "constant",
+        "D": "all of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 190,
+      "id": 1435,
+      "question": "According to law of demand if the price of good increases then the demand of articles ..........",
+      "question_image": null,
+      "options": {
+        "A": "increases",
+        "B": "decreases",
+        "C": "constant",
+        "D": "all of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 191,
+      "id": 1434,
+      "question": "The change in any parameter of a project due to change in any factor is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "sensitivity",
+        "B": "resistivity",
+        "C": "variation",
+        "D": "costivity"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 192,
+      "id": 1433,
+      "question": "The estimate based on a detailed quantity survey and furnishes the most accurate and reliable estimate possible is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "conceptual estimate",
+        "B": "definitive estimate",
+        "C": "probabilistic estimate",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 193,
+      "id": 1432,
+      "question": "<p>The annual periodic payment for repayment of capital amount invested by party is known as ...........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>capital cost</p>",
+        "B": "<p>capitalized value</p>",
+        "C": "<p>depreciation</p>",
+        "D": "<p>annuity</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 194,
+      "id": 1431,
+      "question": "The annual periodic payment for repayment of capital invested over definite period is ...........",
+      "question_image": null,
+      "options": {
+        "A": "interest certain",
+        "B": "annuity certain",
+        "C": "due interest",
+        "D": "due annuity"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 195,
+      "id": 1430,
+      "question": "A stage when all the condition of a financing agreements are fulfilled prior to initial availability of a funds is called ............",
+      "question_image": null,
+      "options": {
+        "A": "Financial clearing",
+        "B": "financial closure",
+        "C": "financial cloud off",
+        "D": "financial wellbeing"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 196,
+      "id": 1429,
+      "question": "Construction company it sufficiently able to meet current obligation using liquid assets, then the acid test ratio of firm should be ............",
+      "question_image": null,
+      "options": {
+        "A": "1",
+        "B": "> 1",
+        "C": "< 1",
+        "D": "all of above"
+      },
+      "correct_answer": "B",
+      "solution": "The acid test ratio should be greater than 1 to ensure that the company can meet its current obligations.",
+      "difficulty": 1
+    },
+    {
+      "number": 197,
+      "id": 1411,
+      "question": "The minimum value of benefit cost ratio for selection of any project should .......... for acception of project.",
+      "question_image": null,
+      "options": {
+        "A": "less than 1",
+        "B": "equal to 1",
+        "C": "greater than 1",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 198,
+      "id": 2818,
+      "question": "<p>Total cost of project is sum of ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>fixed and variable cost</p>",
+        "B": "<p>average cost and fixed cost</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The total cost of a project includes both fixed and variable costs.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 199,
+      "id": 2883,
+      "question": "<p>Inflation is normally a phenomenon in which ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>nominal price of object is raised</p>",
+        "B": "<p>nominal price of objects is decreased</p>",
+        "C": "<p>nominal price of object is constant</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Inflation refers to the general increase in prices and fall in the purchasing value of money. This means that the nominal price of goods and services tends to rise over time, which aligns with option A. Therefore, the correct answer is A because inflation indicates that the nominal price of objects is raised.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 200,
+      "id": 2866,
+      "question": "<p>Net present value is defined as total present value of ............ of cash flows.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>fixed cost</p>",
+        "B": "<p>production</p>",
+        "C": "<p>net amount</p>",
+        "D": "<p>time series</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Net present value (NPV) is defined as the total present value of future cash flows, which considers the net amount received over time. NPV is calculated by discounting future cash flows back to their present value using a specific discount rate. This reflects the time value of money, where a dollar today is worth more than a dollar in the future. Therefore, the correct answer is C, as it emphasizes the net amount of cash flows considered in the NPV calculation.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 201,
+      "id": 2865,
+      "question": "<p>Cost which are independent of output and no alteration by the change in production level are called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>fixed cost</p>",
+        "B": "<p>production cost</p>",
+        "C": "<p>total cost</p>",
+        "D": "<p>variable cost</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because fixed costs are expenses that do not change with the level of output produced. These costs remain constant regardless of production levels, such as rent, salaries, and insurance. In contrast, variable costs fluctuate with production volume. Therefore, fixed costs are independent of output changes.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 202,
+      "id": 2864,
+      "question": "<p>Break even analysis is that limited form of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>sensitivity analysis</p>",
+        "B": "<p>cost analysis</p>",
+        "C": "<p>benefit analysis</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Break-even analysis is a financial calculation that determines the point at which total revenues equal total costs, resulting in neither profit nor loss.</p><p>The break-even condition is:<br>\\[<br>\\text{Total Revenue} = \\text{Total Cost}.<br>\\]</p><p>While break-even analysis is sometimes used within broader evaluations, it is not strictly a form of \\textbf{sensitivity analysis}. Instead, it is a specific tool used to assess the viability of a project by identifying the level of output or sales at which no profit or loss occurs.</p><p>It is essential for decision-making regarding pricing, budgeting, and financial planning.</p><p>Thus, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 203,
+      "id": 2863,
+      "question": "<p>In a project selection ERR should be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&gt;0</p>",
+        "B": "<p>-ve</p>",
+        "C": "<p>none of these</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In project selection, the Expected Rate of Return (ERR) should satisfy:<br>\\[<br>\\text{ERR} &gt; 0.<br>\\]</p><p>A positive ERR indicates that the project is expected to generate returns greater than its costs, making it financially viable.</p><p>If:<br>\\[<br>\\text{ERR} &lt; 0,<br>\\]<br>the project is expected to incur a loss and should not be selected.</p><p>Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 204,
+      "id": 2862,
+      "question": "<p>During the calculation of IRR, NPV should be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>positive</p>",
+        "B": "<p>negative</p>",
+        "C": "<p>zero</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The Internal Rate of Return (IRR) is defined as the discount rate that makes the Net Present Value (NPV) of all cash flows from a particular project equal to zero. Therefore, during the calculation of IRR, the NPV should be exactly zero. This means that at the IRR, the present value of cash inflows equals the present value of cash outflows, resulting in no net gain or loss. Hence, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 205,
+      "id": 2861,
+      "question": "<p>Discounting is the process of converting ..............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>present value to future</p>",
+        "B": "<p>future value to present</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Discounting is a financial process used to determine the present value of a future sum of money or stream of cash flows. It involves applying a discount rate to future cash flows to account for the time value of money. Thus, the correct answer is B: converting future value to present value, as it reflects the principle that money available today is worth more than the same amount in the future due to its potential earning capacity.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 206,
+      "id": 2860,
+      "question": "<p>Compounding is the process of converting ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>present value to future</p>",
+        "B": "<p>future value to present</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Compounding refers to the process of converting present value to future value by applying interest over time. This means that the initial amount grows as interest is added, leading to an increase in value. Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 207,
+      "id": 2859,
+      "question": "<p>The benefits that is forgone by engaging the same resource in chosen activity instead of another is known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>marginal cost</p>",
+        "B": "<p>opportunity cost</p>",
+        "C": "<p>incremental cost</p>",
+        "D": "<p>life cycle cost</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because opportunity cost refers to the benefits that are forgone when choosing one alternative over another. It emphasizes the potential gains that could have been achieved from the next best alternative that is not selected.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 208,
+      "id": 2858,
+      "question": "<p>Main objective of sensitivity analysis of a project is to examine the ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>productivity</p>",
+        "B": "<p>profitability</p>",
+        "C": "<p>uncertainly</p>",
+        "D": "<p>sustainability</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because sensitivity analysis focuses on how the uncertainty in the output of a project can be attributed to changes in input parameters. By examining the impact of varying key assumptions, such as costs and revenues, we can identify which factors have the most influence on project outcomes. This helps in understanding risks and making informed decisions. Thus, the main objective is to analyze uncertainty.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 209,
+      "id": 2857,
+      "question": "<p>Mostly used risk analysis technique in engineering is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>sensitivity analysis</p>",
+        "B": "<p>break even analysis</p>",
+        "C": "<p>scenario analysis</p>",
+        "D": "<p>Monte Carlo Simulation</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because Monte Carlo Simulation is a widely used risk analysis technique in engineering. It allows for the modeling of complex systems and the assessment of uncertainty by simulating a large number of scenarios. This technique uses random sampling to obtain numerical results, which helps in understanding the impact of risk and variability on project outcomes. Other methods like sensitivity analysis and scenario analysis are also useful, but they do not provide the same level of comprehensive insight as Monte Carlo Simulation, particularly in dealing with complex systems and uncertainties.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 210,
+      "id": 2856,
+      "question": "<p>Sensitivity analysis is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the ratio of benefit to cost using either present worth or annual cash flow calculation</p>",
+        "B": "<p>condition under which the alternative are equivalent</p>",
+        "C": "<p>examination of the range of values for some parameter determine their effect on particular decision</p>",
+        "D": "<p>to change one too many estimate to see what the result is</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Sensitivity analysis involves examining how the variation in input parameters affects the output of a model. Specifically, it assesses the range of values for certain parameters and determines their impact on decision-making. This allows decision-makers to understand which variables have the most influence on the outcome, thereby enabling more informed choices. Therefore, the correct answer is C, as it accurately describes the essence of sensitivity analysis.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 211,
+      "id": 2855,
+      "question": "<p>The ratio of current assets to current liabilities is known as ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>liquidity ratio</p>",
+        "B": "<p>current ratio</p>",
+        "C": "<p>\\(\\frac{B}{C}\\) ratio</p>",
+        "D": "<p>profit</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The current ratio is a financial metric that measures a company's short-term liquidity. It is defined as the ratio of current assets to current liabilities:</p><p>\\[<br>\\text{Current Ratio} = \\frac{\\text{Current Assets}}{\\text{Current Liabilities}}.<br>\\]</p><p>A higher current ratio indicates a better ability to meet short-term obligations.</p><p>Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 212,
+      "id": 2854,
+      "question": "<p>Net present value is a term widely used in ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>cost benefit ratio</p>",
+        "B": "<p>internal rate of return</p>",
+        "C": "<p>project cost analysis</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Net present value (NPV) is a financial metric used in project cost analysis to assess the profitability of an investment. It calculates the difference between the present value of cash inflows and outflows over a period of time, helping to determine whether a project is worth pursuing. By discounting future cash flows to their present value, NPV provides a clear picture of the project's financial viability. Thus, the correct answer is C, as NPV is fundamentally linked to project cost analysis.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 213,
+      "id": 2853,
+      "question": "<p>For any project to be feasible, ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>future work should be negative</p>",
+        "B": "<p>present worth should be positive</p>",
+        "C": "<p>annual worth should be equal to zero</p>",
+        "D": "<p>payback period should be equal to or less than 5 years</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because for a project to be considered feasible, the present worth should be positive. This implies that the project's revenues must at least cover its costs over time. If the annual worth is zero, it indicates that the project is breaking even, which is a minimum requirement for feasibility. Therefore, option B is the correct choice.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 214,
+      "id": 2867,
+      "question": "<p>Discounting is the process of ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>detecting the equal periodic payment</p>",
+        "B": "<p>determine the future value of a cash flow</p>",
+        "C": "<p>finding the present value of a cash flow</p>",
+        "D": "<p>find the series of equal periodic payment</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Discounting is a financial concept that involves determining the present value of a future cash flow by accounting for the time value of money.</p><p>The formula for present value is:<br>\\[<br>PV = \\frac{FV}{(1 + r)^n},<br>\\]<br>where:<br>\\begin{itemize}<br>&nbsp; &nbsp;\\item \\(PV\\) is the present value,<br>&nbsp; &nbsp;\\item \\(FV\\) is the future value,<br>&nbsp; &nbsp;\\item \\(r\\) is the discount rate, and<br>&nbsp; &nbsp;\\item \\(n\\) is the number of periods.<br>\\end{itemize}</p><p>Therefore, the correct answer is C, as discounting refers to finding the present value of a future cash flow.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 215,
+      "id": 2868,
+      "question": "<p>The financial analysis help to judge ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the operational efficiency of the firm</p>",
+        "B": "<p>the financial position of the firm</p>",
+        "C": "<p>both of the above</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because financial analysis evaluates both the operational efficiency and the financial position of a firm. Operational efficiency assesses how well a company utilizes its resources to generate profits, while financial position refers to the overall financial health, including assets, liabilities, and equity. Therefore, financial analysis encompasses both aspects, making option C the most comprehensive choice.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 216,
+      "id": 2882,
+      "question": "<p>At what condition project is good ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>IRR &gt; Discounted rate</p>",
+        "B": "<p>IRR &lt; discounted rate</p>",
+        "C": "<p>IRR &nbsp;equal to the discounted rate</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because a project is considered good when the Internal Rate of Return (IRR) exceeds the discounted rate, indicating that the project's returns are greater than the cost of capital. This means that the project is expected to generate value and provide a positive net present value (NPV), making it a favorable investment. If the IRR is less than or equal to the discounted rate, the project would not meet the required return criteria, thus making option A the only correct choice.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 217,
+      "id": 2881,
+      "question": "<p>Project is assumed as feasible if ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>IRR is greater than borrow rate</p>",
+        "B": "<p>IRR is lesser than borrow rate</p>",
+        "C": "<p>IRR is equal to borrow rate</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because a project is considered feasible when the Internal Rate of Return (IRR) exceeds the borrowing rate. This indicates that the project is expected to generate returns greater than the cost of financing, making it a worthwhile investment. If the IRR is less than or equal to the borrowing rate, the project may not cover its costs or provide adequate returns, thus being deemed unfeasible.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 218,
+      "id": 2880,
+      "question": "<p>Internal rate of return should ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>less than borrowing rate</p>",
+        "B": "<p>more than borrowing rate</p>",
+        "C": "<p>equal than borrowing rate</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The internal rate of return (IRR) is the discount rate that makes the net present value (NPV) of cash flows equal to zero. For an investment to be considered favorable, the IRR must be greater than the borrowing rate, as this indicates that the investment generates a return exceeding the cost of financing. If the IRR is less than or equal to the borrowing rate, the investment would not be profitable. Therefore, the correct answer is B, as the IRR should be more than the borrowing rate to justify the investment.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 219,
+      "id": 2879,
+      "question": "<p>For the selection of any project minimum future worth should be ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0</p>",
+        "B": "<p>1</p>",
+        "C": "<p>-1</p>",
+        "D": "<p>2</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the minimum future worth for any project should be at least 0. This ensures that the project covers its costs and provides a return on investment. If the future worth is less than 0, it indicates a loss, making the project undesirable.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 220,
+      "id": 2878,
+      "question": "<p>As the present worth of the project increases the project becomes more feasible ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>sociologically</p>",
+        "B": "<p>economically</p>",
+        "C": "<p>psychologically</p>",
+        "D": "<p>biologically</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because as the present worth of a project increases, it indicates a higher return on investment, making the project more economically viable. A project with greater economic feasibility is more likely to be pursued, as it aligns with financial goals and resource allocation.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 221,
+      "id": 2877,
+      "question": "<p>The capital recovery factor of capital recovery annuity is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\( \\frac{i(1 + i)^{n}}{(1 + i)^{n} - 1} \\)</p>",
+        "B": "<p>\\( \\frac{(1 + i)^{n}}{(1 + i)^{n} - 1} \\)</p>",
+        "C": "<p>\\( \\frac{i(1 + i)^{n} - 1}{(1 + i)^{n} - 1} \\)</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The capital recovery factor is given by the formula \\( \\frac{i(1 + i)^{n}}{(1 + i)^{n} - 1} \\).</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 222,
+      "id": 2876,
+      "question": "<p>If \\(P\\), \\(F\\) and \\(A\\) represent present value and annual payment and future value respectively, then the Capital recovery factor is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>A/P</p>",
+        "B": "<p>P/A</p>",
+        "C": "<p>F/A</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The Capital Recovery Factor (CRF) is used to determine the annual payment required to recover a present value over a specified period at a given interest rate.</p><p>It is given by:<br>\\[<br>A = P \\times \\frac{r(1+r)^n}{(1+r)^n - 1},<br>\\]<br>where:<br>\\begin{itemize}<br>&nbsp; &nbsp;\\item \\(P\\) is the present value,<br>&nbsp; &nbsp;\\item \\(A\\) is the annual payment,<br>&nbsp; &nbsp;\\item \\(r\\) is the interest rate, and<br>&nbsp; &nbsp;\\item \\(n\\) is the number of periods.<br>\\end{itemize}</p><p>Thus, the Capital Recovery Factor (CRF) is:<br>\\[<br>\\text{CRF} = \\frac{A}{P} = \\frac{r(1+r)^n}{(1+r)^n - 1}.<br>\\]</p><p>Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 223,
+      "id": 2875,
+      "question": "<p>If \\(P\\), \\(F\\) and \\(A\\) represents present value and annual payment and future value respectively, then the Sinking amount factor is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{A}{F}\\)</p>",
+        "B": "<p>\\(\\frac{F}{A}\\)</p>",
+        "C": "<p>\\(\\frac{P}{A}\\)</p>",
+        "D": "<p>both 'a' and 'c'</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>To determine the sinking fund factor, we use the relationship between future value (\\(F\\)) and annual payment (\\(A\\)).</p><p>The correct expression is:<br>\\[<br>A = F \\times \\frac{r}{(1+r)^n - 1}.<br>\\]</p><p>Thus, the sinking fund factor is:<br>\\[<br>\\text{Sinking Fund Factor} = \\frac{A}{F} = \\frac{r}{(1+r)^n - 1}.<br>\\]</p><p>This indicates how much annual payment is required to accumulate a given future value.</p><p>Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 224,
+      "id": 2874,
+      "question": "<p>If \\(P\\), \\(F\\) and \\(A\\) represents present value and annual payment and future value respectively, then the Compound amount factor is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{F}{P}\\)</p>",
+        "B": "<p>\\(\\frac{P}{F}\\)</p>",
+        "C": "<p>\\(\\frac{F}{A}\\)</p>",
+        "D": "<p>both 'a' and ‘c’</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>d</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 225,
+      "id": 2873,
+      "question": "<p>If \\(P\\), \\(A\\) and \\(F\\) represent present value, annual payment and future value respectively, then the present worth factor is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{P}{A}\\)</p>",
+        "B": "<p>\\(\\frac{A}{P}\\)</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>To determine the present worth factor, we use the relationship between present value (\\(P\\)) and annual payment (\\(A\\)).</p><p>It is given by:<br>\\[<br>P = A \\times \\left( \\frac{(1+r)^n - 1}{r(1+r)^n} \\right).<br>\\]</p><p>Thus, the present worth factor is:<br>\\[<br>\\text{Present Worth Factor} = \\frac{P}{A} = \\frac{(1+r)^n - 1}{r(1+r)^n}.<br>\\]</p><p>Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 226,
+      "id": 2872,
+      "question": "During analysis of any project, numerical value of net present worth is found negative then internal rate of return should be ..........",
+      "question_image": null,
+      "options": {
+        "A": "minimum discount rate",
+        "B": "medium discount rate",
+        "C": "maximum discount rate",
+        "D": "all of the above"
+      },
+      "correct_answer": "A",
+      "solution": "If the net present worth is negative, the internal rate of return should be less than the minimum discount rate.",
+      "difficulty": 1
+    },
+    {
+      "number": 227,
+      "id": 2871,
+      "question": "<p>For selection of the project net present value should be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>positive</p>",
+        "B": "<p>negative</p>",
+        "C": "<p>zero</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>For a project to be considered viable, the net present value should be positive.</p><p>A project should generally be selected when its Net Present Value (NPV) is positive, because the present value of its expected cash inflows exceeds the present value of its cash outflows.</p><ul><li>NPV &gt; 0: Accept the project.</li><li>NPV = 0: The project earns exactly the required rate of return.</li><li>NPV &lt; 0: Reject the project.</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 228,
+      "id": 2870,
+      "question": "For the analysis of any project net present value may be ..........",
+      "question_image": null,
+      "options": {
+        "A": "positive",
+        "B": "0",
+        "C": "negative",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The net present value can be positive, zero, or negative depending on the cash flows, hence the correct answer is 'all of the above'.",
+      "difficulty": 1
+    },
+    {
+      "number": 229,
+      "id": 2869,
+      "question": "<p>In the process of selecting public projects, the criteria usually adopted are ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>economic evaluation</p>",
+        "B": "<p>financial evaluation</p>",
+        "C": "<p>economic and financial evaluation</p>",
+        "D": "<p>profitability evaluation</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In selecting public projects, both economic and financial evaluations are essential. Economic evaluation assesses the overall impact on society, including benefits and costs, while financial evaluation focuses on the project's viability in terms of funding and returns. Thus, the correct answer is C, as it encompasses both evaluations necessary for informed decision-making.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 230,
+      "id": 2852,
+      "question": "<p>The benefit cost ratio is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>directly proportional to discount rate</p>",
+        "B": "<p>inversely proportional to discount rate</p>",
+        "C": "<p>not related to discount rate</p>",
+        "D": "<p>superior to all of the above method</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The benefit-cost ratio (BCR) is a measure used to evaluate the economic feasibility of a project. It is calculated by dividing the total benefits by the total costs. As the discount rate increases, the present value of future benefits decreases, leading to a lower BCR. Therefore, the BCR is inversely proportional to the discount rate, making option B the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 231,
+      "id": 2851,
+      "question": "<p>The cost that differs to alternatives is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>common cost</p>",
+        "B": "<p>variable cost</p>",
+        "C": "<p>differential cost</p>",
+        "D": "<p>Opportunity cost</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p><strong>Differential cost</strong> is the difference in total cost between two alternatives or decisions.</p><ul><li><strong>Common cost</strong> → shared by multiple products/activities</li><li><strong>Variable cost</strong> → changes with production level</li><li><strong>Differential cost</strong> → differs between alternatives&nbsp;</li><li><strong>Opportunity cost</strong> → benefit sacrificed by choosing one alternative over another</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 232,
+      "id": 2850,
+      "question": "<p>In economic marginal cost is change in total cost that arises when the quantity produced changes by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>100 unit</p>",
+        "B": "<p>0.01 unit</p>",
+        "C": "<p>0.1 unit</p>",
+        "D": "<p>1 unit</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because marginal cost is defined as the change in total cost that results from producing one additional unit of a good or service. This means that the quantity produced changes by 1 unit, which directly aligns with the definition of marginal cost in economics. Therefore, the answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 233,
+      "id": 2833,
+      "question": "Earnings per share is most important ratio for ..........",
+      "question_image": null,
+      "options": {
+        "A": "shareholder",
+        "B": "banks",
+        "C": "company's management",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 234,
+      "id": 2832,
+      "question": "<p>If benefit cost ratio of a proposed project is 0.95 then project is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>financially viable</p>",
+        "B": "<p>economically viable</p>",
+        "C": "<p>financially not feasible but may or may not economically viable</p>",
+        "D": "<p>difficult to tell</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 235,
+      "id": 2831,
+      "question": "<p>Engineering economics is mainly concerned with ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>IRR</p>",
+        "B": "<p>ERR</p>",
+        "C": "<p>\\( \\frac{B}{C} \\) ratio</p>",
+        "D": "<p>profit</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Engineering economics uses various financial metrics to evaluate projects, including:</p><p>\\begin{itemize}<br>&nbsp; &nbsp;\\item \\textbf{Internal Rate of Return (IRR)} – the discount rate at which the net present value of a project is zero.<br>&nbsp; &nbsp;\\item \\textbf{External Rate of Return (ERR)} – considers reinvestment of cash flows at an external rate of return.<br>&nbsp; &nbsp;\\item \\textbf{Benefit-Cost Ratio (B/C ratio)} – compares the present value of benefits to the present value of costs.<br>\\</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 236,
+      "id": 2830,
+      "question": "<p>The situation at which production of goods just sufficient to consumption is called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>satisfaction point</p>",
+        "B": "<p>breakeven point</p>",
+        "C": "<p>equivalent point</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the breakeven point refers to the situation where total revenue equals total costs, resulting in no profit or loss. At this point, production meets consumption exactly, making it a critical concept in economics and business.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 237,
+      "id": 2829,
+      "question": "<p>Current assets less inventories divided by current liabilities is known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>liquidity ratio</p>",
+        "B": "<p>current ratio</p>",
+        "C": "<p>acid test (or quick ratio) ratio</p>",
+        "D": "<p>debts ratio</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The acid test (or quick) ratio is a measure of a company's short-term liquidity that excludes inventories from current assets. It is defined as:</p><p>\\[<br>\\text{Acid Test Ratio} = \\frac{\\text{Current Assets} - \\text{Inventories}}{\\text{Current Liabilities}}.<br>\\]</p><p>This ratio indicates the company's ability to pay its current liabilities without relying on the sale of inventories, making it a more stringent liquidity measure than the current ratio.</p><p>Therefore, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 238,
+      "id": 2828,
+      "question": "<p>The more critical (or severe) test of the firm's liquidity can be judged by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>liquidity ratio</p>",
+        "B": "<p>current ratio</p>",
+        "C": "<p>acid test (or quick ratio) ratio</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the acid test (or quick ratio) is a more stringent measure of a firm's liquidity compared to the current ratio. The acid test excludes inventory from current assets, focusing on the most liquid assets. This provides a clearer picture of a firm's ability to meet short-term obligations without relying on the sale of inventory, making it a critical test of liquidity. In contrast, the liquidity ratio and current ratio may include less liquid assets, thus providing a less severe assessment of liquidity.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 239,
+      "id": 2827,
+      "question": "<p>Probabilistic estimate of a construction project includes ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>labour</p>",
+        "B": "<p>productivity</p>",
+        "C": "<p>wage scale</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>A probabilistic estimate of a construction project considers the uncertainty and variability in multiple factors, including:</p><p>\\begin{itemize}<br>&nbsp; &nbsp;\\item \\textbf{Labour} – availability, skill level, and efficiency of the workforce.<br>&nbsp; &nbsp;\\item \\textbf{Productivity} – the rate at which tasks are completed.<br>&nbsp; &nbsp;\\item \\textbf{Wage Scale} – the cost of labour over the project duration.<br>\\end{itemize}</p><p>Each of these factors influences the overall project cost and timeline, making them essential for accurate forecasting.</p><p>Therefore, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 240,
+      "id": 2826,
+      "question": "<p>Current assets that we presumably can be quickly converted to cash at a close to their book value is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>current assets</p>",
+        "B": "<p>stock</p>",
+        "C": "<p>inventory</p>",
+        "D": "<p>quick asset</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because quick assets are defined as current assets that can be quickly converted to cash, typically including cash, marketable securities, and accounts receivable. Unlike inventory, which may take longer to sell, quick assets provide liquidity and are valued close to their book value. Therefore, the term 'quick asset' accurately describes assets that can be readily converted to cash without significant loss in value.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 241,
+      "id": 2825,
+      "question": "<p>The equal investment is done in a ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>sinking fund</p>",
+        "B": "<p>capital recovery</p>",
+        "C": "<p>future annuity</p>",
+        "D": "<p>depreciation</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because a sinking fund is a financial strategy where equal investments are made over time to accumulate a specific amount for future obligations. This method ensures that the required funds are available when needed, making it a systematic approach to saving for future expenses.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 242,
+      "id": 2824,
+      "question": "<p>In a project equal investment is done for the future value then it is known as ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>sinking fund</p>",
+        "B": "<p>capital recovery</p>",
+        "C": "<p>future annuity</p>",
+        "D": "<p>deferred annuity</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because a sinking fund is a method used to accumulate money over time to meet future obligations. In this scenario, equal investments are made to ensure that there is sufficient capital available in the future. This aligns with the definition of a sinking fund, which focuses on regular contributions to achieve a specific financial goal. Other options like capital recovery and annuities do not specifically refer to equal investments for future value accumulation.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 243,
+      "id": 2823,
+      "question": "<p>Inflation is a normal phenomenon in which ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>normal price of goods is decreased</p>",
+        "B": "<p>normal price of goods is raised</p>",
+        "C": "<p>normal price of goods is remain constant</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Inflation refers to the general increase in prices and fall in the purchasing value of money. When inflation occurs, the normal price of goods is raised, meaning consumers need to spend more to purchase the same items. Therefore, the correct answer is B, as inflation directly correlates with rising prices.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 244,
+      "id": 2822,
+      "question": "<p>Material cost is concerned with ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>direct cost</p>",
+        "B": "<p>indirect cost</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>contingency cost</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Material cost is primarily concerned with direct costs, which are expenses that can be directly attributed to the production of goods. This includes the cost of raw materials and components used in manufacturing. Indirect costs, on the other hand, are not directly tied to a specific product, such as overhead expenses. Therefore, the correct answer is A because material costs fall under direct costs.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 245,
+      "id": 2821,
+      "question": "<p>Labour cost is concerned with ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>direct cost</p>",
+        "B": "<p>indirect cost</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>contingency cost</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Labour cost primarily refers to the direct costs associated with employing workers, such as wages and salaries. While it can also involve indirect costs related to labor, the term is most commonly associated with direct costs. Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 246,
+      "id": 2820,
+      "question": "<p>Investment less the discounted benefit is called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>PV</p>",
+        "B": "<p>NPV</p>",
+        "C": "<p>PW</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the Internal Rate of Return (NPV) is the discount rate that makes the net present value (NPV) of all cash flows from an investment equal to zero. In this context, the investment less the discounted benefit refers to the calculation of NPV, which assesses the profitability of potential investments.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 247,
+      "id": 2834,
+      "question": "<p>A project construction cost includes ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the labour and material cost</p>",
+        "B": "<p>the equivalent and overhead cost</p>",
+        "C": "<p>the profit of the contractor</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because a project's construction cost encompasses all relevant expenses. This includes the labour and material costs (A), the equivalent and overhead costs (B), and the profit margin of the contractor (C). Therefore, all these components are essential to determine the total cost of a construction project, making option D the most comprehensive choice.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 248,
+      "id": 2835,
+      "question": "<p>The construction estimate of project is used by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>owner of the facility</p>",
+        "B": "<p>the consulting architect/engineer</p>",
+        "C": "<p>the contractor of the project</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the construction estimate is a crucial document that serves multiple stakeholders in a project. The owner of the facility uses it to understand the financial implications, the consulting architect/engineer relies on it for design and planning, and the contractor needs it to prepare bids and manage costs. Therefore, all parties involved benefit from the construction estimate, making option D the most comprehensive choice.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 249,
+      "id": 2849,
+      "question": "<p>The annuity which refers to debt payment for recovering the initial amount or capital in equal periodical payments is known as ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>capital recovery annuity</p>",
+        "B": "<p>present worth annuity</p>",
+        "C": "<p>sinking fund annuity</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>A capital recovery annuity is designed to recover the initial principal (capital) through equal periodic payments over a specified period.</p><p>The payment is calculated as:<br>\\[<br>\\text{Payment} = \\frac{P \\, r}{1 - (1 + r)^{-n}},<br>\\]<br>where:<br>\\begin{itemize}<br>&nbsp; &nbsp;\\item \\(P\\) = principal amount,<br>&nbsp; &nbsp;\\item \\(r\\) = interest rate per period, and<br>&nbsp; &nbsp;\\item \\(n\\) = number of periods.<br>\\end{itemize}</p><p>This type of annuity ensures full recovery of the initial investment with interest.</p><p>Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 250,
+      "id": 2848,
+      "question": "<p>If P is the principle amount, i is the rate of interest and n is the number of periods in years then the interest factor is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1 + ni</p>",
+        "B": "<p>ni - 1</p>",
+        "C": "<p>ni</p>",
+        "D": "<p>not one single</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The interest factor represents the total accumulation of an investment, including both principal and interest. It is defined as:</p><p>\\[<br>\\text{Interest Factor} = 1 + n i,<br>\\]</p><p>This formula accounts for both the principal and the interest earned.</p><p>Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 251,
+      "id": 2847,
+      "question": "<p>The cost that varies with the level of output is called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>variable cost</p>",
+        "B": "<p>added cost</p>",
+        "C": "<p>marginal cost</p>",
+        "D": "<p>None of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Variable costs increase or decrease with the quantity of output produced.</p><p>Examples:</p><ul><li>Raw materials</li><li>Direct labor</li><li><p>Fuel used in production</p><p><strong>Common cost</strong> → shared by multiple products/activities</p><p><strong>Variable cost</strong> → changes with production level</p><p><strong>Differential cost</strong> → differs between alternatives&nbsp;</p><p><strong>Opportunity cost</strong> → benefit sacrificed by choosing one alternative over another</p></li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 252,
+      "id": 2846,
+      "question": "<p>In economic the change in total cost that arises when the quantity produced changes by 1 unit is called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>variable cost</p>",
+        "B": "<p>added cost</p>",
+        "C": "<p>marginal cost</p>",
+        "D": "<p>cost without profit</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the term 'marginal cost' refers to the additional cost incurred when producing one more unit of a good or service. It is calculated as the change in total cost divided by the change in quantity produced. Therefore, when the quantity produced increases by one unit, the change in total cost is specifically termed as the marginal cost, which is a fundamental concept in economics for understanding production efficiency and pricing strategies.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 253,
+      "id": 2845,
+      "question": "<p>The ratio analysis of construction firm is used for the analysis by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>financial analysis</p>",
+        "B": "<p>shareholder of the firm</p>",
+        "C": "<p>management group of construction firm</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because ratio analysis is primarily a tool used in financial analysis to evaluate the performance and financial health of a construction firm. It helps stakeholders, including shareholders and management, understand key metrics such as profitability, liquidity, and solvency. While shareholders and management may use these analyses, the primary context of the question focuses on financial analysis as the main application of ratio analysis in assessing a firm's operational effectiveness. Therefore, option A is the most accurate choice.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 254,
+      "id": 2844,
+      "question": "<p>Excessive spending power of consumers that pulls prices up is called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>demand pull inflation</p>",
+        "B": "<p>cost pull inflation</p>",
+        "C": "<p>cost push inflation</p>",
+        "D": "<p>demand push inflation</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because excessive spending by consumers increases demand for goods and services, leading to higher prices. This phenomenon is known as demand pull inflation, where the demand outpaces supply, causing prices to rise. In contrast, cost pull inflation refers to rising prices due to increased production costs, which is not applicable in this context.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 255,
+      "id": 2843,
+      "question": "For attractive project payback period must be ..........",
+      "question_image": null,
+      "options": {
+        "A": "Less as possible",
+        "B": "more as possible",
+        "C": "both 'a' and 'b'",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because a shorter payback period indicates that an investment will recover its initial cost more quickly, which is generally more attractive to investors. A payback period that is less as possible minimizes risk and allows for quicker reinvestment opportunities. Therefore, the goal is to achieve the shortest payback period possible to enhance the attractiveness of the project.",
+      "difficulty": 1
+    },
+    {
+      "number": 256,
+      "id": 2842,
+      "question": "<p>In a cash flow series ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>uniform gradient signifies that and income or disbursement changed by the same amount in each interest period</p>",
+        "B": "<p>either an increase or decrease in the amount of cash flow is called the gradient</p>",
+        "C": "<p>the gradient in a cash flow may be positive or negative</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In a cash flow series, a uniform gradient indicates that cash flows change consistently over time, whether increasing or decreasing. Option A states that the income or disbursement changes by the same amount, which is true for a uniform gradient. Option B correctly identifies that any increase or decrease in cash flow is referred to as a gradient. Option C notes that gradients can be positive or negative, which is also accurate. Since all statements A, B, and C are correct, the answer is D: all of these.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 257,
+      "id": 2841,
+      "question": "<p>The sunk cost include ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>past expenditure</p>",
+        "B": "<p>unrecovered balance</p>",
+        "C": "<p>an invested capital that cannot be retrieved</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because sunk costs refer to costs that have already been incurred and cannot be recovered. This includes past expenditures, unrecovered balances, and invested capital that cannot be retrieved. Therefore, all these aspects are included in the definition of sunk costs, making option D the most comprehensive and accurate choice.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 258,
+      "id": 2840,
+      "question": "<p>The wages of supervisor and material handlers are charged as ..............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>overhead</p>",
+        "B": "<p>direct labour cost</p>",
+        "C": "<p>indirect labour cost</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the wages of supervisors and material handlers are typically considered as overhead costs. Overhead costs are indirect costs that cannot be directly traced to a specific product or service. In contrast, direct labor costs refer to wages for workers directly involved in production, while indirect labor costs include wages for support staff that assist in the production process but are not directly involved. Therefore, supervisors and material handlers, who oversee and facilitate production rather than directly produce goods, fall under overhead costs.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 259,
+      "id": 2839,
+      "question": "<p>The inverse of sinking fund factor is ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>single payment present worth factor</p>",
+        "B": "<p>series compound amount factor</p>",
+        "C": "<p>series present worth factor</p>",
+        "D": "<p>sinking fund factor</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>To understand why the correct answer is B, we need to analyze the sinking fund factor and its inverse. The sinking fund factor is used to determine the amount that needs to be deposited at regular intervals to accumulate a specific future sum. Its inverse, which is the present worth factor, calculates the present value of a series of future payments. The series compound amount factor is used to find the future value of a series of payments. Therefore, the inverse of the sinking fund factor corresponds to the series present worth factor, making option B the correct choice. Thus, we conclude that the answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 260,
+      "id": 2838,
+      "question": "<p>Pick up the element of cost from the following ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>direct material</p>",
+        "B": "<p>direct labour</p>",
+        "C": "<p>overhead</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because cost elements in production include direct material, direct labour, and overhead. Direct material refers to the raw materials used in production, direct labour is the cost of workers directly involved in manufacturing, and overhead encompasses all indirect costs associated with production. Therefore, all these components contribute to the overall cost of a product.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 261,
+      "id": 2837,
+      "question": "<p>Present worth annuity (PWA) is generally known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>premium annuities</p>",
+        "B": "<p>income annuities</p>",
+        "C": "<p>future annuities</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Present worth annuity (PWA) refers to a series of equal payments made at regular intervals, which can be categorized into different types. Premium annuities involve regular payments made into an investment, while income annuities provide regular income from an investment. Future annuities represent the expected value of these payments at a future date. Since all these types relate to the concept of annuities, the correct answer is D: all of the above.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 262,
+      "id": 2836,
+      "question": "<p>In a cash flow diagram ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>time 0 is considered to be present</p>",
+        "B": "<p>time 1 is considered to be end of the past period 1</p>",
+        "C": "<p>a vertical arrow pointing up indicates a positive each cash flow</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In a cash flow diagram, time 0 is indeed considered to be the present, which corresponds to option A. Option B correctly states that time 1 is the end of the past period 1. Furthermore, option C is accurate as a vertical arrow pointing up typically indicates a positive cash flow. Since all statements A, B, and C are correct, the correct answer is D, which encompasses all of the above.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 263,
+      "id": 2819,
+      "question": "<h4>The interest rate corresponding to zero NPV is ..........</h4>",
+      "question_image": null,
+      "options": {
+        "A": "<p>MARR</p>",
+        "B": "<p>IRR</p>",
+        "C": "<p>SDR</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the Internal Rate of Return (IRR) is defined as the interest rate that makes the Net Present Value (NPV) of all cash flows from a particular investment equal to zero. Therefore, when the NPV is zero, the interest rate is precisely the IRR.</p>",
+      "difficulty": 1
+    }
+  ]
+}

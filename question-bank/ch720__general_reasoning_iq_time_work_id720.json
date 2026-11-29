@@ -1,0 +1,1583 @@
+{
+  "subject": "General Reasoning (IQ)",
+  "chapter": "Time & Work",
+  "chapter_id": 720,
+  "count": 105,
+  "questions": [
+    {
+      "number": 1,
+      "id": 40457,
+      "question": "A completes one-fourth of a work in 5 days, while B completes two-fifths of the same work in 8 days. How many days will they take together?",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "9 days",
+        "C": "10 days",
+        "D": "12 days"
+      },
+      "correct_answer": "C",
+      "solution": "A's daily work:\n\\[\\frac{1/4}{5}=\\frac{1}{20}\\]\nB's daily work:\n\\[\\frac{2/5}{8}=\\frac{1}{20}\\]\nCombined daily work:\n\\[\\frac{1}{20}+\\frac{1}{20}=\\frac{1}{10}\\]\nTime required = 10 days.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 40471,
+      "question": "Five men or eight women can complete a work in 20 days. How many days will 10 men and 8 women take to complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "5 days",
+        "B": "6\\(\\frac{2}{3}\\) days",
+        "C": "7 days",
+        "D": "8 days"
+      },
+      "correct_answer": "B",
+      "solution": "Five men and eight women have equal efficiency.\nTherefore, 8 women are equivalent to 5 men.\nThe combined workforce is equivalent to:\n\\[10+5=15\\text{ men}\\]\nTotal work:\n\\[5\\times20=100\\text{ man-days}\\]\nRequired time:\n\\[\\frac{100}{15}=6\\frac{2}{3}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 40472,
+      "question": "A and B can complete a work in 12 days and 18 days respectively. They work together for 6 days and earn Rs. 1,800. How much should A receive if wages are distributed according to work done?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 900",
+        "B": "Rs. 1,000",
+        "C": "Rs. 1,080",
+        "D": "Rs. 1,200"
+      },
+      "correct_answer": "C",
+      "solution": "Their daily efficiencies are:\n\\[\\frac{1}{12}:\\frac{1}{18}=3:2\\]\nWages are shared in the ratio 3 : 2.\nTotal parts:\n\\[3+2=5\\]\nA's share:\n\\[\\frac{3}{5}\\times1800=\\text{Rs. }1080\\]\nQuick trick: Share wages in the ratio of daily efficiencies.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 40473,
+      "question": "Six men complete \\(\\frac{2}{5}\\) of a work in 8 days. How many men are required to complete the remaining work in 12 days?",
+      "question_image": null,
+      "options": {
+        "A": "5 men",
+        "B": "6 men",
+        "C": "7 men",
+        "D": "8 men"
+      },
+      "correct_answer": "B",
+      "solution": "Six men complete \\(2/5\\) work in 8 days.\nTotal work in man-days:\n\\[6\\times8\\times\\frac{5}{2}=120\\]\nRemaining work = \\(3/5\\) of the total.\nRequired man-days:\n\\[120\\times\\frac{3}{5}=72\\]\nMen required for 12 days:\n\\[\\frac{72}{12}=6\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 40474,
+      "question": "Sixteen workers can construct \\(\\frac{3}{5}\\) of a wall in 12 days. How many workers are required to complete the remaining wall in 4 days?",
+      "question_image": null,
+      "options": {
+        "A": "24",
+        "B": "28",
+        "C": "32",
+        "D": "36"
+      },
+      "correct_answer": "C",
+      "solution": "Work completed:\n\\[16\\times12=192\\text{ worker-days}\\]\nThis represents \\(3/5\\) of the work.\nTotal work:\n\\[192\\times\\frac{5}{3}=320\\text{ worker-days}\\]\nRemaining work:\n\\[320\\times\\frac{2}{5}=128\\text{ worker-days}\\]\nWorkers required:\n\\[\\frac{128}{4}=32\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 40475,
+      "question": "Twenty men can complete a work in 15 days. After 6 days, 5 men leave. How many additional days will the remaining men need to finish the work?",
+      "question_image": null,
+      "options": {
+        "A": "10 days",
+        "B": "11 days",
+        "C": "12 days",
+        "D": "14 days"
+      },
+      "correct_answer": "C",
+      "solution": "Total work:\n\\[20\\times15=300\\text{ man-days}\\]\nWork completed in 6 days:\n\\[20\\times6=120\\text{ man-days}\\]\nRemaining work:\n\\[300-120=180\\text{ man-days}\\]\nRemaining men:\n\\[20-5=15\\]\nAdditional days:\n\\[\\frac{180}{15}=12\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 40476,
+      "question": "Ten workers working 8 hours per day can complete a work in 12 days. After 4 days, 2 workers leave. How many additional days will the remaining workers need, assuming working hours remain unchanged?",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "9 days",
+        "C": "10 days",
+        "D": "12 days"
+      },
+      "correct_answer": "C",
+      "solution": "Total work:\n\\[10\\times8\\times12=960\\text{ worker-hours}\\]\nWork completed in 4 days:\n\\[10\\times8\\times4=320\\]\nRemaining work:\n\\[960-320=640\\]\nRemaining workers = 8.\nDaily work:\n\\[8\\times8=64\\text{ worker-hours}\\]\nAdditional time:\n\\[\\frac{640}{64}=10\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 40477,
+      "question": "Eight machines working 6 hours per day can complete a job in 10 days. How many machines working 12 hours per day are required to finish the same job in 4 days?",
+      "question_image": null,
+      "options": {
+        "A": "8",
+        "B": "9",
+        "C": "10",
+        "D": "12"
+      },
+      "correct_answer": "C",
+      "solution": "Total machine-hours:\n\\[8\\times6\\times10=480\\]\nLet the required number of machines be x.\n\\[x\\times12\\times4=480\\]\n\\[48x=480\\]\n\\[x=10\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 40478,
+      "question": "A completes a work in 40 days. B is twice as efficient as A. How many days will they take to complete the work together?",
+      "question_image": null,
+      "options": {
+        "A": "10 days",
+        "B": "12\\(\\frac{2}{3}\\) days",
+        "C": "13\\(\\frac{1}{3}\\) days",
+        "D": "15 days"
+      },
+      "correct_answer": "C",
+      "solution": "If A's efficiency is 1 unit, B's efficiency is 2 units.\nCombined efficiency = 3 units.\nA takes 40 days, so total work = 40 units.\nTime taken together:\n\\[\\frac{40}{3}=13\\frac{1}{3}\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 40479,
+      "question": "A can complete a work in 40 days and B in 60 days. They work together for 10 days, after which A leaves. How many additional days will B take to finish the work?",
+      "question_image": null,
+      "options": {
+        "A": "25 days",
+        "B": "30 days",
+        "C": "35 days",
+        "D": "40 days"
+      },
+      "correct_answer": "C",
+      "solution": "Combined daily work:\n\\[\\frac{1}{40}+\\frac{1}{60}=\\frac{1}{24}\\]\nWork completed in 10 days:\n\\[\\frac{10}{24}=\\frac{5}{12}\\]\nRemaining work:\n\\[1-\\frac{5}{12}=\\frac{7}{12}\\]\nB's daily work = \\(1/60\\).\nAdditional time:\n\\[\\frac{7/12}{1/60}=35\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 40480,
+      "question": "A and B together complete a work in 9 days, B and C in 12 days, and C and A in 18 days. How many days will all three take together?",
+      "question_image": null,
+      "options": {
+        "A": "6 days",
+        "B": "7 days",
+        "C": "8 days",
+        "D": "9 days"
+      },
+      "correct_answer": "C",
+      "solution": "Add the pairwise daily work rates:\n\\[2(A+B+C)=\\frac{1}{9}+\\frac{1}{12}+\\frac{1}{18}\\]\n\\[=\\frac{4+3+2}{36}=\\frac{1}{4}\\]\nThus:\n\\[A+B+C=\\frac{1}{8}\\]\nTime required = 8 days.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 40481,
+      "question": "A can complete a work in 15 days, while B can complete it in 10 days. They work together for 6 days. What fraction of the work remains?",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{1}{5}\\)",
+        "B": "\\(\\frac{1}{4}\\)",
+        "C": "\\(\\frac{1}{3}\\)",
+        "D": "\\(\\frac{2}{5}\\)"
+      },
+      "correct_answer": "A",
+      "solution": "Combined daily work:\n\\[\\frac{1}{15}+\\frac{1}{10}=\\frac{2+3}{30}=\\frac{1}{6}\\]\nWork completed in 6 days:\n\\[6\\times\\frac{1}{6}=1\\]\nTherefore, the work is completely finished and no work remains.\nAnswer: The correct answer is not listed.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 40470,
+      "question": "A can complete a work in 15 days, B in 20 days and C in 30 days. A and B work together for 5 days, after which C joins them. How many additional days are needed to complete the work?",
+      "question_image": null,
+      "options": {
+        "A": "2\\(\\frac{1}{3}\\) days",
+        "B": "2\\(\\frac{7}{9}\\) days",
+        "C": "3 days",
+        "D": "3\\(\\frac{1}{3}\\) days"
+      },
+      "correct_answer": "B",
+      "solution": "A and B's combined daily work:\n\\[\\frac{1}{15}+\\frac{1}{20}=\\frac{7}{60}\\]\nWork done in 5 days:\n\\[5\\times\\frac{7}{60}=\\frac{7}{12}\\]\nRemaining work:\n\\[1-\\frac{7}{12}=\\frac{5}{12}\\]\nAll three's daily work:\n\\[\\frac{1}{15}+\\frac{1}{20}+\\frac{1}{30}=\\frac{9}{60}=\\frac{3}{20}\\]\nAdditional time:\n\\[\\frac{5/12}{3/20}=\\frac{25}{9}=2\\frac{7}{9}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 40469,
+      "question": "A and B have efficiencies in the ratio 3 : 2. Together they complete a work in 10 days. How many days will A alone take?",
+      "question_image": null,
+      "options": {
+        "A": "15 days",
+        "B": "16\\(\\frac{2}{3}\\) days",
+        "C": "18 days",
+        "D": "20 days"
+      },
+      "correct_answer": "B",
+      "solution": "Combined efficiency parts:\n\\[3+2=5\\]\nA's share of the combined daily work:\n\\[\\frac{3}{5}\\times\\frac{1}{10}=\\frac{3}{50}\\]\nA's individual time:\n\\[\\frac{1}{3/50}=\\frac{50}{3}\\]\n\\[=16\\frac{2}{3}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 40458,
+      "question": "A and B together complete a work in 15 days. A alone takes 25 days. How many days will B alone take?",
+      "question_image": null,
+      "options": {
+        "A": "30 days",
+        "B": "35 days",
+        "C": "37.5 days",
+        "D": "40 days"
+      },
+      "correct_answer": "C",
+      "solution": "B's one-day work:\n\\[\\frac{1}{15}-\\frac{1}{25}\\]\n\\[=\\frac{5-3}{75}=\\frac{2}{75}\\]\nTime required:\n\\[\\frac{75}{2}=37.5\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 40459,
+      "question": "A and B can complete a work in 24 days and 36 days respectively. They work together for 8 days, after which A alone completes the remaining work. How many additional days will A need?",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "9\\(\\frac{1}{3}\\) days",
+        "C": "10\\(\\frac{2}{3}\\) days",
+        "D": "12 days"
+      },
+      "correct_answer": "C",
+      "solution": "Combined daily work:\n\\[\\frac{1}{24}+\\frac{1}{36}=\\frac{5}{72}\\]\nWork completed in 8 days:\n\\[8\\times\\frac{5}{72}=\\frac{5}{9}\\]\nRemaining work:\n\\[1-\\frac{5}{9}=\\frac{4}{9}\\]\nA's daily work = \\(1/24\\).\nAdditional time:\n\\[\\frac{4/9}{1/24}=\\frac{32}{3}=10\\frac{2}{3}\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 40460,
+      "question": "Three pipes can fill a tank in 6, 8 and 24 hours respectively. If all three are opened together, how long will the tank take to fill?",
+      "question_image": null,
+      "options": {
+        "A": "4 hours",
+        "B": "5 hours",
+        "C": "6 hours",
+        "D": "8 hours"
+      },
+      "correct_answer": "C",
+      "solution": "Combined filling rate:\n\\[\\frac{1}{6}+\\frac{1}{8}+\\frac{1}{24}\\]\n\\[=\\frac{4+3+1}{24}=\\frac{8}{24}=\\frac{1}{3}\\]\nTime required = 3 hours.\nAnswer: The correct option is missing from the listed choices.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 40461,
+      "question": "A pipe fills a tank in 10 hours and another pipe fills it in 15 hours. Both are opened together for 3 hours, after which the first pipe is closed. How many hours in total are needed to fill the tank?",
+      "question_image": null,
+      "options": {
+        "A": "9 hours",
+        "B": "10 hours",
+        "C": "10.5 hours",
+        "D": "12 hours"
+      },
+      "correct_answer": "C",
+      "solution": "Combined daily rate:\n\\[\\frac{1}{10}+\\frac{1}{15}=\\frac{1}{6}\\]\nWork completed in 3 hours:\n\\[3\\times\\frac{1}{6}=\\frac{1}{2}\\]\nRemaining work = \\(1/2\\).\nThe second pipe fills \\(1/15\\) per hour.\nTime to complete the remaining work:\n\\[\\frac{1/2}{1/15}=7.5\\text{ hours}\\]\nTotal time:\n\\[3+7.5=10.5\\text{ hours}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 40462,
+      "question": "A pipe fills a tank in 12 hours, while a leak empties a full tank in 18 hours. If both operate together, how long will it take to fill the tank?",
+      "question_image": null,
+      "options": {
+        "A": "24 hours",
+        "B": "30 hours",
+        "C": "36 hours",
+        "D": "40 hours"
+      },
+      "correct_answer": "C",
+      "solution": "Filling rate:\n\\[\\frac{1}{12}\\]\nEmptying rate:\n\\[-\\frac{1}{18}\\]\nNet rate:\n\\[\\frac{1}{12}-\\frac{1}{18}=\\frac{3-2}{36}=\\frac{1}{36}\\]\nThe tank fills in 36 hours.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 40463,
+      "question": "Two pipes can fill a tank in 6 hours and 8 hours respectively. They are opened alternately for one hour each, starting with the first pipe. How long will the tank take to fill?",
+      "question_image": null,
+      "options": {
+        "A": "6 hours",
+        "B": "6.5 hours",
+        "C": "6.75 hours",
+        "D": "7 hours"
+      },
+      "correct_answer": "C",
+      "solution": "Work in one two-hour cycle:\n\\[\\frac{1}{6}+\\frac{1}{8}=\\frac{7}{24}\\]\nIn 6 hours, three cycles complete:\n\\[3\\times\\frac{7}{24}=\\frac{7}{8}\\]\nRemaining work:\n\\[1-\\frac{7}{8}=\\frac{1}{8}\\]\nThe first pipe works next and fills \\(1/6\\) in one hour.\nTime required for the remaining work:\n\\[\\frac{1/8}{1/6}=\\frac{3}{4}\\text{ hour}\\]\nTotal time:\n\\[6+\\frac{3}{4}=6.75\\text{ hours}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 40464,
+      "question": "A and B together can complete a work in 6 days, B and C in 8 days, and C and A in 12 days. How many days will all three take together?",
+      "question_image": null,
+      "options": {
+        "A": "4 days",
+        "B": "5\\(\\frac{1}{3}\\) days",
+        "C": "6 days",
+        "D": "8 days"
+      },
+      "correct_answer": "B",
+      "solution": "Add the pairwise daily work rates:\n\\[2(A+B+C)=\\frac{1}{6}+\\frac{1}{8}+\\frac{1}{12}\\]\n\\[=\\frac{4+3+2}{24}=\\frac{9}{24}=\\frac{3}{8}\\]\nTherefore:\n\\[A+B+C=\\frac{3}{16}\\]\nTime required:\n\\[\\frac{16}{3}=5\\frac{1}{3}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 40465,
+      "question": "B works alone for 5 days and then A joins him. A alone can complete the work in 15 days and B alone in 30 days. Find the total time required to finish the work.",
+      "question_image": null,
+      "options": {
+        "A": "12\\(\\frac{1}{3}\\) days",
+        "B": "13\\(\\frac{1}{3}\\) days",
+        "C": "14 days",
+        "D": "15 days"
+      },
+      "correct_answer": "B",
+      "solution": "B's work in 5 days:\n\\[5\\times\\frac{1}{30}=\\frac{1}{6}\\]\nRemaining work:\n\\[1-\\frac{1}{6}=\\frac{5}{6}\\]\nCombined daily work:\n\\[\\frac{1}{15}+\\frac{1}{30}=\\frac{1}{10}\\]\nTime taken by A and B together:\n\\[\\frac{5/6}{1/10}=\\frac{25}{3}=8\\frac{1}{3}\\text{ days}\\]\nTotal time:\n\\[5+8\\frac{1}{3}=13\\frac{1}{3}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 40466,
+      "question": "A is twice as efficient as B. Together they complete a work in 18 days. How many days will A alone take?",
+      "question_image": null,
+      "options": {
+        "A": "24 days",
+        "B": "27 days",
+        "C": "30 days",
+        "D": "36 days"
+      },
+      "correct_answer": "B",
+      "solution": "Let B's daily efficiency be 1 unit.\nA's efficiency = 2 units.\nCombined efficiency = 3 units.\nCombined time = 18 days, so total work is:\n\\[3\\times18=54\\text{ units}\\]\nA alone takes:\n\\[\\frac{54}{2}=27\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 40467,
+      "question": "A is 50% more efficient than B. If A can complete a work in 20 days, how many days will B take?",
+      "question_image": null,
+      "options": {
+        "A": "25 days",
+        "B": "28 days",
+        "C": "30 days",
+        "D": "32 days"
+      },
+      "correct_answer": "C",
+      "solution": "Let B's efficiency be 100 units.\nA's efficiency:\n\\[100\\times1.5=150\\]\nTime is inversely proportional to efficiency.\n\\[T_B=20\\times\\frac{150}{100}\\]\n\\[=30\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 40468,
+      "question": "B is 25% less efficient than A. If A can complete a work in 24 days, how many days will B take?",
+      "question_image": null,
+      "options": {
+        "A": "28 days",
+        "B": "30 days",
+        "C": "32 days",
+        "D": "36 days"
+      },
+      "correct_answer": "C",
+      "solution": "Let A's efficiency be 100 units.\nB's efficiency:\n\\[100\\times0.75=75\\]\nTime is inversely proportional to efficiency.\n\\[T_B=24\\times\\frac{100}{75}\\]\n\\[=32\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 40482,
+      "question": "A can complete a work in 15 days and B in 10 days. They work together for 4 days. What fraction of the work remains?",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{1}{5}\\)",
+        "B": "\\(\\frac{1}{3}\\)",
+        "C": "\\(\\frac{2}{5}\\)",
+        "D": "\\(\\frac{1}{2}\\)"
+      },
+      "correct_answer": "B",
+      "solution": "Combined daily work:\n\\[\\frac{1}{15}+\\frac{1}{10}=\\frac{1}{6}\\]\nWork completed in 4 days:\n\\[4\\times\\frac{1}{6}=\\frac{2}{3}\\]\nRemaining work:\n\\[1-\\frac{2}{3}=\\frac{1}{3}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 40483,
+      "question": "A can complete a work in 15 days, B in 20 days and C in 30 days. How many days will they take together?",
+      "question_image": null,
+      "options": {
+        "A": "6 days",
+        "B": "6\\(\\frac{2}{3}\\) days",
+        "C": "7 days",
+        "D": "8 days"
+      },
+      "correct_answer": "B",
+      "solution": "Combined one-day work:\n\\[\\frac{1}{15}+\\frac{1}{20}+\\frac{1}{30}\\]\n\\[=\\frac{4+3+2}{60}=\\frac{3}{20}\\]\nRequired time:\n\\[\\frac{20}{3}=6\\frac{2}{3}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 40497,
+      "question": "A and B can complete a work in 12 days, B and C in 15 days, and C and A in 20 days. How many days will all three take together?",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "9 days",
+        "C": "10 days",
+        "D": "12 days"
+      },
+      "correct_answer": "C",
+      "solution": "Add the three pairwise daily work rates:\n\\[2(A+B+C)=\\frac{1}{12}+\\frac{1}{15}+\\frac{1}{20}\\]\n\\[=\\frac{5+4+3}{60}=\\frac{1}{5}\\]\nTherefore:\n\\[A+B+C=\\frac{1}{10}\\]\nTime required = 10 days.\nShortcut: Add pairwise rates and divide by 2.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 40498,
+      "question": "A can complete a work in 30 days and B in 20 days. They work together for 5 days, after which B leaves. How many additional days will A take to finish the work?",
+      "question_image": null,
+      "options": {
+        "A": "15 days",
+        "B": "17.5 days",
+        "C": "20 days",
+        "D": "22.5 days"
+      },
+      "correct_answer": "B",
+      "solution": "Combined daily work:\n\\[\\frac{1}{30}+\\frac{1}{20}=\\frac{1}{12}\\]\nWork completed in 5 days:\n\\[5\\times\\frac{1}{12}=\\frac{5}{12}\\]\nRemaining work:\n\\[1-\\frac{5}{12}=\\frac{7}{12}\\]\nA's daily work = \\(1/30\\).\nAdditional time:\n\\[\\frac{7/12}{1/30}=\\frac{35}{2}=17.5\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 40499,
+      "question": "20 men can complete a work in 12 days. After working for 4 days, 5 more men join them. How many additional days are required to finish the work?",
+      "question_image": null,
+      "options": {
+        "A": "6 days",
+        "B": "6.4 days",
+        "C": "7 days",
+        "D": "8 days"
+      },
+      "correct_answer": "B",
+      "solution": "Total work:\n\\[20\\times12=240\\text{ man-days}\\]\nWork completed in 4 days:\n\\[20\\times4=80\\text{ man-days}\\]\nRemaining work:\n\\[240-80=160\\text{ man-days}\\]\nNew workforce:\n\\[20+5=25\\text{ men}\\]\nAdditional time:\n\\[\\frac{160}{25}=6.4\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 40500,
+      "question": "24 workers can finish a work in 15 days. After 5 days, 6 workers leave. How many more days will the remaining workers require?",
+      "question_image": null,
+      "options": {
+        "A": "10 days",
+        "B": "12 days",
+        "C": "13\\(\\frac{1}{3}\\) days",
+        "D": "15 days"
+      },
+      "correct_answer": "C",
+      "solution": "Total work:\n\\[24\\times15=360\\text{ worker-days}\\]\nWork completed in 5 days:\n\\[24\\times5=120\\]\nRemaining work:\n\\[360-120=240\\]\nRemaining workers:\n\\[24-6=18\\]\nRequired time:\n\\[\\frac{240}{18}=13\\frac{1}{3}\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 40501,
+      "question": "A is 25% more efficient than B. If B can complete a work in 20 days, how many days will A take?",
+      "question_image": null,
+      "options": {
+        "A": "15 days",
+        "B": "16 days",
+        "C": "18 days",
+        "D": "25 days"
+      },
+      "correct_answer": "B",
+      "solution": "Let B's efficiency be 100 units.\nA's efficiency:\n\\[100\\times1.25=125\\]\nTime is inversely proportional to efficiency.\n\\[T_A=20\\times\\frac{100}{125}\\]\n\\[=16\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 40502,
+      "question": "A is twice as efficient as B. Together they complete a work in 18 days. How many days will B alone take?",
+      "question_image": null,
+      "options": {
+        "A": "36 days",
+        "B": "45 days",
+        "C": "54 days",
+        "D": "60 days"
+      },
+      "correct_answer": "C",
+      "solution": "Let B's efficiency be 1 unit.\nA's efficiency = 2 units.\nCombined efficiency = 3 units.\nTotal work:\n\\[3\\times18=54\\text{ units}\\]\nB alone takes:\n\\[\\frac{54}{1}=54\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 40503,
+      "question": "Six men or eight women can complete a work in 12 days. How many days will 3 men and 4 women take to complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "6 days",
+        "B": "8 days",
+        "C": "12 days",
+        "D": "16 days"
+      },
+      "correct_answer": "C",
+      "solution": "Six men and eight women have equal efficiency.\nTherefore, 4 women are equivalent to 3 men.\nThe given group of 3 men and 4 women is equivalent to 6 men.\nSince 6 men complete the work in 12 days, the given group also takes 12 days.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 40504,
+      "question": "Four men can complete a work in 6 days, while six women can complete the same work in 8 days. Find the efficiency ratio of one man to one woman.",
+      "question_image": null,
+      "options": {
+        "A": "1 : 2",
+        "B": "2 : 1",
+        "C": "3 : 2",
+        "D": "4 : 3"
+      },
+      "correct_answer": "B",
+      "solution": "For equal work:\n\\[4\\times6\\times M=6\\times8\\times W\\]\n\\[24M=48W\\]\n\\[M:W=48:24=2:1\\]\nTherefore, one man is twice as efficient as one woman.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 40505,
+      "question": "A pipe fills a tank in 8 hours and another pipe fills it in 12 hours. How long will both pipes take to fill the tank together?",
+      "question_image": null,
+      "options": {
+        "A": "4 hours",
+        "B": "4.8 hours",
+        "C": "5 hours",
+        "D": "6 hours"
+      },
+      "correct_answer": "B",
+      "solution": "Combined filling rate:\n\\[\\frac{1}{8}+\\frac{1}{12}=\\frac{3+2}{24}=\\frac{5}{24}\\]\nTime required:\n\\[\\frac{24}{5}=4.8\\text{ hours}\\]\nQuick trick:\n\\[T=\\frac{8\\times12}{8+12}=4.8\\text{ hours}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 40506,
+      "question": "A pipe fills a tank in 10 hours, while a leak empties the full tank in 15 hours. If both operate together, how long will the tank take to fill?",
+      "question_image": null,
+      "options": {
+        "A": "20 hours",
+        "B": "25 hours",
+        "C": "30 hours",
+        "D": "35 hours"
+      },
+      "correct_answer": "C",
+      "solution": "Filling rate:\n\\[\\frac{1}{10}\\]\nEmptying rate:\n\\[-\\frac{1}{15}\\]\nNet rate:\n\\[\\frac{1}{10}-\\frac{1}{15}=\\frac{1}{30}\\]\nTime required = 30 hours.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 40507,
+      "question": "Three pipes can fill a tank in 6, 8 and 24 hours respectively. If all three are opened together, how long will the tank take to fill?",
+      "question_image": null,
+      "options": {
+        "A": "2 hours",
+        "B": "3 hours",
+        "C": "4 hours",
+        "D": "5 hours"
+      },
+      "correct_answer": "B",
+      "solution": "Combined filling rate:\n\\[\\frac{1}{6}+\\frac{1}{8}+\\frac{1}{24}\\]\n\\[=\\frac{4+3+1}{24}=\\frac{8}{24}=\\frac{1}{3}\\]\nTime required = 3 hours.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 40496,
+      "question": "A, B and C can complete a work individually in 12, 15 and 20 days respectively. How many days will they take together?",
+      "question_image": null,
+      "options": {
+        "A": "4 days",
+        "B": "5 days",
+        "C": "6 days",
+        "D": "8 days"
+      },
+      "correct_answer": "B",
+      "solution": "Combined daily work:\n\\[\\frac{1}{12}+\\frac{1}{15}+\\frac{1}{20}\\]\n\\[=\\frac{5+4+3}{60}=\\frac{12}{60}=\\frac{1}{5}\\]\nTherefore, they finish the work in 5 days.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 40495,
+      "question": "A can complete a work in 10 days and B in 15 days. They work on alternate days, starting with A. How many days will the work take?",
+      "question_image": null,
+      "options": {
+        "A": "10 days",
+        "B": "11 days",
+        "C": "12 days",
+        "D": "13 days"
+      },
+      "correct_answer": "C",
+      "solution": "Work in two days:\n\\[\\frac{1}{10}+\\frac{1}{15}=\\frac{1}{6}\\]\nIn 10 days, five cycles complete \\(5/6\\) of the work.\nRemaining work:\n\\[1-\\frac{5}{6}=\\frac{1}{6}\\]\nOn day 11, A completes \\(1/10\\).\nRemaining work:\n\\[\\frac{1}{6}-\\frac{1}{10}=\\frac{1}{15}\\]\nB completes this on day 12.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 40484,
+      "question": "A completes \\(\\frac{3}{5}\\) of a work in 12 days, while B completes \\(\\frac{2}{3}\\) of the same work in 10 days. How many days will they take together?",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "8\\(\\frac{4}{7}\\) days",
+        "C": "9 days",
+        "D": "10 days"
+      },
+      "correct_answer": "B",
+      "solution": "A's daily work:\n\\[\\frac{3/5}{12}=\\frac{1}{20}\\]\nB's daily work:\n\\[\\frac{2/3}{10}=\\frac{1}{15}\\]\nCombined daily work:\n\\[\\frac{1}{20}+\\frac{1}{15}=\\frac{7}{60}\\]\nRequired time:\n\\[\\frac{60}{7}=8\\frac{4}{7}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 40485,
+      "question": "A can complete a work in 24 days and B in 36 days. They work together for 6 days, after which A leaves. How many more days will B take to finish the remaining work?",
+      "question_image": null,
+      "options": {
+        "A": "18 days",
+        "B": "20 days",
+        "C": "21 days",
+        "D": "24 days"
+      },
+      "correct_answer": "C",
+      "solution": "Combined daily work:\n\\[\\frac{1}{24}+\\frac{1}{36}=\\frac{5}{72}\\]\nWork completed in 6 days:\n\\[6\\times\\frac{5}{72}=\\frac{5}{12}\\]\nRemaining work:\n\\[1-\\frac{5}{12}=\\frac{7}{12}\\]\nB's daily work = \\(1/36\\).\nTime required:\n\\[\\frac{7/12}{1/36}=21\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 40486,
+      "question": "Six men or nine women can complete a work in 18 days. How many days will 4 men and 6 women take to complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "12 days",
+        "B": "13.5 days",
+        "C": "15 days",
+        "D": "18 days"
+      },
+      "correct_answer": "D",
+      "solution": "Since 6 men and 9 women have equal efficiency:\n\\[6\\text{ men}=9\\text{ women}\\]\nTherefore, 6 women are equivalent to 4 men.\nThe combined workforce is equivalent to:\n\\[4+4=8\\text{ men}\\]\nTotal work:\n\\[6\\times18=108\\text{ man-days}\\]\nRequired time:\n\\[\\frac{108}{8}=13.5\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 40487,
+      "question": "A can complete a work in 12 days and B in 18 days. They work together and earn Rs. 1,500. How much should A receive if the money is divided according to their work contribution?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 600",
+        "B": "Rs. 750",
+        "C": "Rs. 900",
+        "D": "Rs. 1,000"
+      },
+      "correct_answer": "C",
+      "solution": "Their efficiencies are inversely proportional to the time taken.\n\\[A:B=\\frac{1}{12}:\\frac{1}{18}=3:2\\]\nTotal parts:\n\\[3+2=5\\]\nA's share:\n\\[\\frac{3}{5}\\times1500=\\text{Rs. }900\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 40488,
+      "question": "Four men can complete a work in 6 days, while six women can complete the same work in 8 days. Find the ratio of the efficiency of one man to one woman.",
+      "question_image": null,
+      "options": {
+        "A": "2 : 1",
+        "B": "3 : 2",
+        "C": "1 : 2",
+        "D": "4 : 3"
+      },
+      "correct_answer": "A",
+      "solution": "Total work is equal in both cases.\n\\[4\\times6\\times E_m=6\\times8\\times E_w\\]\n\\[24E_m=48E_w\\]\n\\[E_m:E_w=48:24=2:1\\]\nOne man is twice as efficient as one woman.\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 40489,
+      "question": "A can complete a work in 15 days and B in 10 days. How many days will they take to complete the work together?",
+      "question_image": null,
+      "options": {
+        "A": "5 days",
+        "B": "6 days",
+        "C": "7 days",
+        "D": "8 days"
+      },
+      "correct_answer": "B",
+      "solution": "A's efficiency = \\(1/15\\).\nB's efficiency = \\(1/10\\).\nCombined daily work:\n\\[\\frac{1}{15}+\\frac{1}{10}=\\frac{2+3}{30}=\\frac{1}{6}\\]\nTherefore, total time = 6 days.\nQuick trick: \\(T=\\frac{15\\times10}{15+10}=6\\) days.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 40490,
+      "question": "A and B together can complete a work in 8 days. A alone can complete it in 12 days. How many days will B alone take?",
+      "question_image": null,
+      "options": {
+        "A": "18 days",
+        "B": "20 days",
+        "C": "24 days",
+        "D": "30 days"
+      },
+      "correct_answer": "C",
+      "solution": "Combined daily work:\n\\[\\frac{1}{8}\\]\nA's daily work:\n\\[\\frac{1}{12}\\]\nB's daily work:\n\\[\\frac{1}{8}-\\frac{1}{12}=\\frac{1}{24}\\]\nTherefore, B alone takes 24 days.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 40491,
+      "question": "A can finish a work in 20 days and B in 30 days. They work together for 5 days. What fraction of the work remains?",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{5}{12}\\)",
+        "B": "\\(\\frac{7}{12}\\)",
+        "C": "\\(\\frac{2}{3}\\)",
+        "D": "\\(\\frac{3}{4}\\)"
+      },
+      "correct_answer": "B",
+      "solution": "Combined daily work:\n\\[\\frac{1}{20}+\\frac{1}{30}=\\frac{5}{60}=\\frac{1}{12}\\]\nWork completed in 5 days:\n\\[5\\times\\frac{1}{12}=\\frac{5}{12}\\]\nRemaining work:\n\\[1-\\frac{5}{12}=\\frac{7}{12}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 40492,
+      "question": "If 12 men can complete a work in 15 days, how many days will 18 men take to complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "9 days",
+        "C": "10 days",
+        "D": "12 days"
+      },
+      "correct_answer": "B",
+      "solution": "Men and days are inversely proportional.\n\\[12\\times15=18\\times x\\]\n\\[x=\\frac{12\\times15}{18}=10\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 40493,
+      "question": "15 workers working 8 hours per day can complete a work in 12 days. How many days will 20 workers working 6 hours per day take?",
+      "question_image": null,
+      "options": {
+        "A": "9 days",
+        "B": "10 days",
+        "C": "12 days",
+        "D": "15 days"
+      },
+      "correct_answer": "C",
+      "solution": "Total work is proportional to workers × hours × days.\n\\[15\\times8\\times12=20\\times6\\times x\\]\n\\[1440=120x\\]\n\\[x=12\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 40494,
+      "question": "A can complete a work in 12 days and B in 18 days. They work on alternate days, starting with A. In how many days will the work be completed?",
+      "question_image": null,
+      "options": {
+        "A": "13 days",
+        "B": "14 days",
+        "C": "14\\(\\frac{1}{3}\\) days",
+        "D": "15 days"
+      },
+      "correct_answer": "C",
+      "solution": "Work in a two-day cycle:\n\\[\\frac{1}{12}+\\frac{1}{18}=\\frac{5}{36}\\]\nIn 14 days, 7 cycles are completed:\n\\[7\\times\\frac{5}{36}=\\frac{35}{36}\\]\nRemaining work:\n\\[\\frac{1}{36}\\]\nA completes \\(1/12\\) of the work per day.\nTime required:\n\\[\\frac{1/36}{1/12}=\\frac{1}{3}\\text{ day}\\]\nTotal time:\n\\[14\\frac{1}{3}\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 40508,
+      "question": "A and B can complete a work in 12 days and 18 days respectively. They work together and receive Rs. 1,500. How much should A receive if wages are divided according to work contribution?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 600",
+        "B": "Rs. 750",
+        "C": "Rs. 900",
+        "D": "Rs. 1,000"
+      },
+      "correct_answer": "C",
+      "solution": "Their efficiency ratio is inversely proportional to their completion times.\n\\[A:B=\\frac{1}{12}:\\frac{1}{18}=3:2\\]\nTotal parts:\n\\[3+2=5\\]\nA's share:\n\\[\\frac{3}{5}\\times1500=\\text{Rs. }900\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 40456,
+      "question": "A completes one-third of a work in 6 days, while B completes half of the same work in 9 days. How many days will they take to finish the entire work together?",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "9 days",
+        "C": "10 days",
+        "D": "12 days"
+      },
+      "correct_answer": "B",
+      "solution": "A's daily work:\n\\[\\frac{1/3}{6}=\\frac{1}{18}\\]\nB's daily work:\n\\[\\frac{1/2}{9}=\\frac{1}{18}\\]\nCombined daily work:\n\\[\\frac{1}{18}+\\frac{1}{18}=\\frac{1}{9}\\]\nTotal time = 9 days.\nTrick: Both have equal daily efficiency, so together they work twice as fast as either one.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 14736,
+      "question": "<p>A complete \\(\\frac{7}{10}\\) of a work in 15 days. Then he completes the remaining work with the help of B in 4 days. The time required for A and B together to complete the entire work is;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(8 \\frac{1}{4}\\) days</p>",
+        "B": "<p>\\(10 \\frac{1}{2}\\) days</p>",
+        "C": "<p>\\(13 \\frac{1}{3}\\) days</p>",
+        "D": "<p>\\(8 \\frac{2}{3}\\) days</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>\\[<br>\\text{A completes } \\frac{7}{10} \\text{ of the work in } 15 \\text{ days.}<br>\\]</p><p>\\[<br>\\text{Remaining work}<br>=1-\\frac{7}{10}<br>=\\frac{3}{10}<br>\\]</p><p>\\[<br>\\text{A and B together complete } \\frac{3}{10}<br>\\text{ of the work in }4\\text{ days.}<br>\\]</p><p>\\[<br>\\text{Work done by A and B in 1 day}<br>=<br>\\frac{\\frac{3}{10}}{4}<br>=<br>\\frac{3}{40}<br>\\]</p><p>\\[<br>\\text{Time required to complete the entire work}<br>=<br>\\frac{1}{\\frac{3}{40}}<br>=<br>\\frac{40}{3}<br>\\]</p><p>\\[<br>\\frac{40}{3}<br>=<br>13\\frac{1}{3}\\text{ days}<br>\\]</p><p>\\[<br>\\boxed{\\therefore\\ \\text{Time required} = 13\\frac{1}{3}\\text{ days}}<br>\\]</p><p>\\[<br>\\boxed{\\text{Answer: C. }13\\frac{1}{3}\\text{ days}}<br>\\]</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 40418,
+      "question": "A can complete a work in 16 days and B in 24 days. A works alone for 4 days, after which B completes the remaining work. Find the total time taken.",
+      "question_image": null,
+      "options": {
+        "A": "18 days",
+        "B": "20 days",
+        "C": "22 days",
+        "D": "24 days"
+      },
+      "correct_answer": "C",
+      "solution": "A's work in 4 days:\n\\[4\\times\\frac{1}{16}=\\frac{1}{4}\\]\nRemaining work:\n\\[1-\\frac{1}{4}=\\frac{3}{4}\\]\nB's one-day work:\n\\[\\frac{1}{24}\\]\nTime taken by B:\n\\[\\frac{3/4}{1/24}=18\\text{ days}\\]\nTotal time:\n\\[4+18=22\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 40419,
+      "question": "A can complete a work in 15 days and B in 20 days. A works alone for 5 days, and then B joins A. Find the total time required to complete the work.",
+      "question_image": null,
+      "options": {
+        "A": "\\(10\\frac{2}{7}\\) days",
+        "B": "\\(10\\frac{5}{7}\\) days",
+        "C": "11 days",
+        "D": "\\(11\\frac{1}{7}\\) days"
+      },
+      "correct_answer": "B",
+      "solution": "Work completed by A in 5 days:\n\\[5\\times\\frac{1}{15}=\\frac{1}{3}\\]\nRemaining work:\n\\[1-\\frac{1}{3}=\\frac{2}{3}\\]\nCombined one-day work:\n\\[\\frac{1}{15}+\\frac{1}{20}=\\frac{7}{60}\\]\nTime after B joins:\n\\[\\frac{2/3}{7/60}=\\frac{40}{7}\\text{ days}\\]\nTotal time:\n\\[5+\\frac{40}{7}=\\frac{75}{7}=10\\frac{5}{7}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 40420,
+      "question": "A can complete a work in 12 days and B in 18 days. They work on alternate days, starting with A. In how many days will the work be completed?",
+      "question_image": null,
+      "options": {
+        "A": "13\\(\\frac{1}{3}\\) days",
+        "B": "14 days",
+        "C": "14\\(\\frac{1}{3}\\) days",
+        "D": "15 days"
+      },
+      "correct_answer": "C",
+      "solution": "Work done in two days:\n\\[\\frac{1}{12}+\\frac{1}{18}=\\frac{5}{36}\\]\nIn 14 days, there are 7 complete cycles.\n\\[7\\times\\frac{5}{36}=\\frac{35}{36}\\]\nRemaining work:\n\\[1-\\frac{35}{36}=\\frac{1}{36}\\]\nOn the 15th day, A works at \\(\\frac{1}{12}\\) per day.\nTime needed:\n\\[\\frac{1/36}{1/12}=\\frac{1}{3}\\text{ day}\\]\nTotal time:\n\\[14\\frac{1}{3}\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 40421,
+      "question": "A can complete a work in 10 days and B in 15 days. They work on alternate days, starting with A. How many days will be required to complete the work?",
+      "question_image": null,
+      "options": {
+        "A": "10 days",
+        "B": "11 days",
+        "C": "11.5 days",
+        "D": "12 days"
+      },
+      "correct_answer": "C",
+      "solution": "Work completed in two days:\n\\[\\frac{1}{10}+\\frac{1}{15}=\\frac{1}{6}\\]\nIn 10 days, five cycles are completed.\n\\[5\\times\\frac{1}{6}=\\frac{5}{6}\\]\nRemaining work:\n\\[1-\\frac{5}{6}=\\frac{1}{6}\\]\nOn day 11, A completes:\n\\[\\frac{1}{10}\\]\nRemaining work:\n\\[\\frac{1}{6}-\\frac{1}{10}=\\frac{1}{15}\\]\nB completes this in one day.\nTotal time = 12 days.\nAnswer: D.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 40422,
+      "question": "A and B together can complete a work in 8 days. A alone can complete it in 12 days. How many days will B alone take? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "18 days",
+        "B": "20 days",
+        "C": "24 days",
+        "D": "30 days"
+      },
+      "correct_answer": "C",
+      "solution": "Combined one-day work:\n\\[\\frac{1}{8}\\]\nA's one-day work:\n\\[\\frac{1}{12}\\]\nB's one-day work:\n\\[\\frac{1}{8}-\\frac{1}{12}\\]\n\\[=\\frac{3-2}{24}=\\frac{1}{24}\\]\nB alone takes 24 days.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 40423,
+      "question": "A and B can complete a work in 10 days and 15 days respectively. C can destroy the entire work in 30 days. If all three work together, how many days will the work take?",
+      "question_image": null,
+      "options": {
+        "A": "6 days",
+        "B": "7.5 days",
+        "C": "10 days",
+        "D": "12 days"
+      },
+      "correct_answer": "B",
+      "solution": "A's one-day work:\n\\[\\frac{1}{10}\\]\nB's one-day work:\n\\[\\frac{1}{15}\\]\nC's one-day destructive work:\n\\[-\\frac{1}{30}\\]\nNet one-day work:\n\\[\\frac{1}{10}+\\frac{1}{15}-\\frac{1}{30}\\]\n\\[=\\frac{3+2-1}{30}=\\frac{2}{15}\\]\nTime required:\n\\[\\frac{15}{2}=7.5\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 40424,
+      "question": "A can complete a work in 20 days and B in 30 days. They work together for 4 days, after which A leaves. How many days will B take to finish the remaining work?",
+      "question_image": null,
+      "options": {
+        "A": "16 days",
+        "B": "18 days",
+        "C": "20 days",
+        "D": "22 days"
+      },
+      "correct_answer": "C",
+      "solution": "Combined one-day work:\n\\[\\frac{1}{20}+\\frac{1}{30}=\\frac{1}{12}\\]\nWork completed in 4 days:\n\\[4\\times\\frac{1}{12}=\\frac{1}{3}\\]\nRemaining work:\n\\[1-\\frac{1}{3}=\\frac{2}{3}\\]\nB's one-day work:\n\\[\\frac{1}{30}\\]\nTime required by B:\n\\[\\frac{2/3}{1/30}=20\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 40425,
+      "question": "If 8 men can complete a work in 12 days, how many days will 4 men take to complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "18 days",
+        "B": "20 days",
+        "C": "24 days",
+        "D": "30 days"
+      },
+      "correct_answer": "C",
+      "solution": "For fixed work:\n\\[M_1D_1=M_2D_2\\]\n\\[8\\times12=4\\times x\\]\n\\[x=\\frac{96}{4}=24\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 40426,
+      "question": "A group of 20 men can complete a job in 18 days. After working for 6 days, 5 additional men join them. How many more days will be needed to finish the job?",
+      "question_image": null,
+      "options": {
+        "A": "9 days",
+        "B": "9.6 days",
+        "C": "10 days",
+        "D": "12 days"
+      },
+      "correct_answer": "B",
+      "solution": "Total work:\n\\[20\\times18=360\\text{ man-days}\\]\nWork completed in 6 days:\n\\[20\\times6=120\\text{ man-days}\\]\nRemaining work:\n\\[360-120=240\\text{ man-days}\\]\nNew workforce:\n\\[20+5=25\\text{ men}\\]\nRemaining time:\n\\[\\frac{240}{25}=9.6\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 40427,
+      "question": "Eight men can complete a work in 12 days. After working for 4 days, 4 men leave. How many more days will the remaining men take to complete the work?",
+      "question_image": null,
+      "options": {
+        "A": "12 days",
+        "B": "14 days",
+        "C": "16 days",
+        "D": "18 days"
+      },
+      "correct_answer": "C",
+      "solution": "Total work:\n\\[8\\times12=96\\text{ man-days}\\]\nWork completed in 4 days:\n\\[8\\times4=32\\text{ man-days}\\]\nRemaining work:\n\\[96-32=64\\text{ man-days}\\]\nRemaining workers:\n\\[8-4=4\\]\nRequired time:\n\\[\\frac{64}{4}=16\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 40428,
+      "question": "Twenty-four workers can complete a work in 20 days. After working for 5 days, 4 additional workers join. Find the additional time required to finish the work.",
+      "question_image": null,
+      "options": {
+        "A": "\\(11\\frac{5}{7}\\) days",
+        "B": "\\(12\\frac{6}{7}\\) days",
+        "C": "13 days",
+        "D": "\\(14\\frac{1}{7}\\) days"
+      },
+      "correct_answer": "B",
+      "solution": "Total work:\n\\[24\\times20=480\\text{ man-days}\\]\nWork completed in 5 days:\n\\[24\\times5=120\\text{ man-days}\\]\nRemaining work:\n\\[480-120=360\\text{ man-days}\\]\nNew workforce:\n\\[24+4=28\\]\nAdditional time:\n\\[\\frac{360}{28}=\\frac{90}{7}=12\\frac{6}{7}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 40417,
+      "question": "A and B can complete a work in 12 days, B and C in 15 days, and C and A in 20 days. In how many days can all three complete the work together? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "9 days",
+        "C": "10 days",
+        "D": "12 days"
+      },
+      "correct_answer": "C",
+      "solution": "Adding the three combined rates:\n\\[2(A+B+C)=\\frac{1}{12}+\\frac{1}{15}+\\frac{1}{20}\\]\n\\[=\\frac{5+4+3}{60}=\\frac{12}{60}=\\frac{1}{5}\\]\nTherefore:\n\\[A+B+C=\\frac{1}{10}\\]\nAll three together take 10 days.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 40416,
+      "question": "A, B and C can complete a work individually in 10, 15 and 30 days respectively. How many days will they take to complete the work together? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "4 days",
+        "B": "5 days",
+        "C": "6 days",
+        "D": "7 days"
+      },
+      "correct_answer": "B",
+      "solution": "Combined one-day work:\n\\[\\frac{1}{10}+\\frac{1}{15}+\\frac{1}{30}\\]\n\\[=\\frac{3+2+1}{30}=\\frac{1}{5}\\]\nTherefore, the entire work is completed in 5 days.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 14767,
+      "question": "A takes twice as much time as B or thrice as much time as C to finish a piece of work working together, they can finish the work in 2 days. B can do the work alone in:",
+      "question_image": null,
+      "options": {
+        "A": "4 days",
+        "B": "6 days",
+        "C": "8 days",
+        "D": "12 days"
+      },
+      "correct_answer": "D",
+      "solution": "Let B's time be \\(x\\) days. Then A's time is \\(2x\\) and C's time is \\(\\frac{x}{3}\\). Their combined rate is \\(\\frac{1}{x} + \\frac{1}{2x} + \\frac{3}{x} = \\frac{1}{2}\\). Thus, B can do the work alone in 12 days.",
+      "difficulty": 3
+    },
+    {
+      "number": 69,
+      "id": 20566,
+      "question": "<p>A, B and C can complete a work individually in 12, 18 and 36 days respectively. If A works every alternate day starting on the first day, while B and C work every day, in how many days will the work be completed?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>8 days</p>",
+        "B": "<p>9 days</p>",
+        "C": "<p>10 days</p>",
+        "D": "<p>11 days</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>On days when A, B and C all work, their combined rate = 1/12 + 1/18 + 1/36 = 3/36 + 2/36 + 1/36 = 1/6. On days when only B and C work, their combined rate = 1/18 + 1/36 = 1/12. In every two-day cycle, work done = 1/6 + 1/12 = 1/4. Therefore, 3 such cycles complete 3/4 of the work in 6 days. On day 7, A works, giving another 1/6, so total = 11/12. On day 8, only B and C work, completing 1/12 and finishing the work. Thus, the total time is 8 days.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 20569,
+      "question": "<p>A can complete a work in 24 days. He works for 8 days and then B completes the remaining work in 12 days. In how many days can B alone complete the entire work?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>16 days</p>",
+        "B": "<p>18 days</p>",
+        "C": "<p>20 days</p>",
+        "D": "<p>24 days</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>A completes 8/24 = 1/3 of the work in 8 days. Therefore, the remaining work is 2/3. B completes 2/3 of the work in 12 days, so B's daily work = 2/3 ÷ 12 = 1/18. Hence, B alone would complete the entire work in 18 days.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 20570,
+      "question": "<p>A and B can complete a work in 16 days, B and C in 24 days, and C and A in 48 days. If all three work together for 4 days, what fraction of the work remains?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1/2</p>",
+        "B": "<p>5/8</p>",
+        "C": "<p>2/3</p>",
+        "D": "<p>3/4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Let their rates be a, b and c. Then a + b = 1/16, b + c = 1/24, and c + a = 1/48. Adding these equations, 2(a + b + c) = 1/16 + 1/24 + 1/48. Using 48 as the denominator, the sum is 3/48 + 2/48 + 1/48 = 6/48 = 1/8. Therefore, a + b + c = 1/16. In 4 days they complete 4/16 = 1/4 of the work. Hence, remaining work = 3/4.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 40409,
+      "question": "A can complete a piece of work in 12 days and B can complete it in 18 days. In how many days can they complete the work together? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "6 days",
+        "B": "7.2 days",
+        "C": "7.5 days",
+        "D": "8 days"
+      },
+      "correct_answer": "B",
+      "solution": "A's one-day work:\n\\[\\frac{1}{12}\\]\nB's one-day work:\n\\[\\frac{1}{18}\\]\nCombined one-day work:\n\\[\\frac{1}{12}+\\frac{1}{18}=\\frac{3+2}{36}=\\frac{5}{36}\\]\nTotal time:\n\\[\\frac{1}{5/36}=\\frac{36}{5}=7.2\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 40410,
+      "question": "A and B together can complete a work in 10 days. If A alone can complete it in 15 days, how many days will B alone take?",
+      "question_image": null,
+      "options": {
+        "A": "20 days",
+        "B": "25 days",
+        "C": "30 days",
+        "D": "35 days"
+      },
+      "correct_answer": "C",
+      "solution": "Combined one-day work:\n\\[\\frac{1}{10}\\]\nA's one-day work:\n\\[\\frac{1}{15}\\]\nB's one-day work:\n\\[\\frac{1}{10}-\\frac{1}{15}\\]\n\\[=\\frac{3-2}{30}=\\frac{1}{30}\\]\nTherefore, B alone takes 30 days.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 40411,
+      "question": "A can complete a work in 20 days and B in 30 days. They work together for 6 days. How many additional days will A alone need to finish the remaining work?",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "10 days",
+        "C": "12 days",
+        "D": "14 days"
+      },
+      "correct_answer": "B",
+      "solution": "Combined one-day work:\n\\[\\frac{1}{20}+\\frac{1}{30}=\\frac{1}{12}\\]\nWork completed in 6 days:\n\\[6\\times\\frac{1}{12}=\\frac{1}{2}\\]\nRemaining work:\n\\[1-\\frac{1}{2}=\\frac{1}{2}\\]\nA's one-day work is \\(\\frac{1}{20}\\).\nTime required by A:\n\\[\\frac{1/2}{1/20}=10\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 40412,
+      "question": "A completes one-third of a work in 5 days, while B completes half of the same work in 10 days. How many days will they take to complete the entire work together? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "\\(8\\frac{2}{7}\\) days",
+        "B": "\\(8\\frac{4}{7}\\) days",
+        "C": "\\(9\\frac{1}{7}\\) days",
+        "D": "10 days"
+      },
+      "correct_answer": "B",
+      "solution": "A's one-day work:\n\\[\\frac{1/3}{5}=\\frac{1}{15}\\]\nB's one-day work:\n\\[\\frac{1/2}{10}=\\frac{1}{20}\\]\nCombined one-day work:\n\\[\\frac{1}{15}+\\frac{1}{20}=\\frac{7}{60}\\]\nTotal time:\n\\[\\frac{60}{7}=8\\frac{4}{7}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 40413,
+      "question": "If 15 men can complete a work in 12 days, how many days will 20 men take to complete the same work, assuming equal efficiency?",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "9 days",
+        "C": "10 days",
+        "D": "11 days"
+      },
+      "correct_answer": "B",
+      "solution": "For the same work:\n\\[M_1D_1=M_2D_2\\]\n\\[15\\times12=20\\times x\\]\n\\[x=\\frac{180}{20}=9\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 40414,
+      "question": "12 workers working 8 hours per day complete a job in 15 days. How many days will 20 workers working 6 hours per day take to complete the same job? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "10 days",
+        "B": "11 days",
+        "C": "12 days",
+        "D": "14 days"
+      },
+      "correct_answer": "C",
+      "solution": "Total work is proportional to workers × hours × days.\n\\[12\\times8\\times15=20\\times6\\times x\\]\n\\[1440=120x\\]\n\\[x=12\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 40415,
+      "question": "A can complete a work in 24 days and B in 8 days. How long will they take to complete the work together?",
+      "question_image": null,
+      "options": {
+        "A": "4 days",
+        "B": "5 days",
+        "C": "6 days",
+        "D": "8 days"
+      },
+      "correct_answer": "C",
+      "solution": "A's one-day work:\n\\[\\frac{1}{24}\\]\nB's one-day work:\n\\[\\frac{1}{8}\\]\nCombined one-day work:\n\\[\\frac{1}{24}+\\frac{3}{24}=\\frac{1}{6}\\]\nTotal time = 6 days.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 40429,
+      "question": "Six men or eight women can complete the same work in 12 days. How many days will 12 men and 8 women take to complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "2 days",
+        "B": "\\(2\\frac{2}{7}\\) days",
+        "C": "\\(2\\frac{4}{7}\\) days",
+        "D": "3 days"
+      },
+      "correct_answer": "B",
+      "solution": "Total work, expressed in man-days:\n\\[6\\times12=72\\text{ man-days}\\]\nSince 6 men and 8 women have equal efficiency as groups, 8 women equal 6 men.\nThus, 12 men and 8 women are equivalent to:\n\\[12+6=18\\text{ men}\\]\nRequired time:\n\\[\\frac{72}{18}=4\\text{ days}\\]\nAnswer: D.",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 40430,
+      "question": "A is twice as efficient as B. Together they can complete a work in 12 days. How many days will A alone take?",
+      "question_image": null,
+      "options": {
+        "A": "16 days",
+        "B": "18 days",
+        "C": "20 days",
+        "D": "24 days"
+      },
+      "correct_answer": "B",
+      "solution": "Let B's one-day work be x.\nA's one-day work is 2x.\nCombined one-day work:\n\\[2x+x=\\frac{1}{12}\\]\n\\[3x=\\frac{1}{12}\\]\n\\[x=\\frac{1}{36}\\]\nA's one-day work:\n\\[2x=\\frac{1}{18}\\]\nTherefore, A alone takes 18 days.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 40444,
+      "question": "A can complete a work in 15 days, B in 25 days and C in 30 days. A and B work together for 5 days, after which C joins them. How many additional days are needed to complete the work?",
+      "question_image": null,
+      "options": {
+        "A": "4 days",
+        "B": "\\(4\\frac{1}{3}\\) days",
+        "C": "\\(4\\frac{2}{3}\\) days",
+        "D": "5 days"
+      },
+      "correct_answer": "C",
+      "solution": "A and B's combined one-day work:\n\\[\\frac{1}{15}+\\frac{1}{25}=\\frac{8}{75}\\]\nWork completed in 5 days:\n\\[5\\times\\frac{8}{75}=\\frac{8}{15}\\]\nRemaining work:\n\\[1-\\frac{8}{15}=\\frac{7}{15}\\]\nAll three's one-day work:\n\\[\\frac{1}{15}+\\frac{1}{25}+\\frac{1}{30}=\\frac{15}{150}=\\frac{1}{10}\\]\nAdditional time:\n\\[\\frac{7/15}{1/10}=\\frac{14}{3}=4\\frac{2}{3}\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 40445,
+      "question": "A and B can complete a work in 8 days and 12 days respectively. They receive Rs. 2,500 for completing the work together. How much should A receive if payment is divided according to work done? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 1,000",
+        "B": "Rs. 1,250",
+        "C": "Rs. 1,500",
+        "D": "Rs. 1,750"
+      },
+      "correct_answer": "C",
+      "solution": "Their efficiencies are inversely related to the time taken.\n\\[A:B=\\frac{1}{8}:\\frac{1}{12}=3:2\\]\nTotal parts:\n\\[3+2=5\\]\nA's share:\n\\[\\frac{3}{5}\\times2500=\\text{Rs. }1500\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 40446,
+      "question": "A can complete a work in 18 days and B in 24 days. How many days will they take to complete the work together?",
+      "question_image": null,
+      "options": {
+        "A": "10 days",
+        "B": "10\\(\\frac{2}{7}\\) days",
+        "C": "11 days",
+        "D": "12 days"
+      },
+      "correct_answer": "B",
+      "solution": "Take the total work as LCM(18, 24) = 72 units.\nA's daily work = \\(72/18=4\\) units.\nB's daily work = \\(72/24=3\\) units.\nCombined daily work:\n\\[4+3=7\\text{ units}\\]\nRequired time:\n\\[\\frac{72}{7}=10\\frac{2}{7}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 40447,
+      "question": "A and B together can complete a work in 12 days. If A alone can complete it in 20 days, how many days will B alone take?",
+      "question_image": null,
+      "options": {
+        "A": "24 days",
+        "B": "25 days",
+        "C": "30 days",
+        "D": "36 days"
+      },
+      "correct_answer": "C",
+      "solution": "Combined one-day work:\n\\[\\frac{1}{12}\\]\nA's one-day work:\n\\[\\frac{1}{20}\\]\nB's one-day work:\n\\[\\frac{1}{12}-\\frac{1}{20}=\\frac{5-3}{60}=\\frac{1}{30}\\]\nTherefore, B alone takes 30 days.\nQuick trick: Subtract the daily work rates, not the number of days.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 40448,
+      "question": "A can complete a work in 16 days and B in 24 days. They work together for 4 days. How many additional days will B alone need to finish the remaining work?",
+      "question_image": null,
+      "options": {
+        "A": "12 days",
+        "B": "14 days",
+        "C": "16 days",
+        "D": "18 days"
+      },
+      "correct_answer": "B",
+      "solution": "Combined one-day work:\n\\[\\frac{1}{16}+\\frac{1}{24}=\\frac{5}{48}\\]\nWork completed in 4 days:\n\\[4\\times\\frac{5}{48}=\\frac{5}{12}\\]\nRemaining work:\n\\[1-\\frac{5}{12}=\\frac{7}{12}\\]\nB's one-day work = \\(1/24\\).\nTime required by B:\n\\[\\frac{7/12}{1/24}=14\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 40449,
+      "question": "A and B can complete a work in 8 days, B and C in 12 days, and C and A in 24 days. How many days will all three take together? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "6 days",
+        "B": "8 days",
+        "C": "10 days",
+        "D": "12 days"
+      },
+      "correct_answer": "B",
+      "solution": "Add the three pairwise daily work rates:\n\\[2(A+B+C)=\\frac{1}{8}+\\frac{1}{12}+\\frac{1}{24}\\]\n\\[=\\frac{3+2+1}{24}=\\frac{1}{4}\\]\nTherefore:\n\\[A+B+C=\\frac{1}{8}\\]\nAll three together take 8 days.\nQuick trick: Add the three pairwise rates and divide by 2.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 40450,
+      "question": "A can complete a work in 10 days and B in 15 days. They work on alternate days, starting with A. In how many days will the work be completed?",
+      "question_image": null,
+      "options": {
+        "A": "10 days",
+        "B": "11 days",
+        "C": "12 days",
+        "D": "13 days"
+      },
+      "correct_answer": "C",
+      "solution": "Work completed in one two-day cycle:\n\\[\\frac{1}{10}+\\frac{1}{15}=\\frac{1}{6}\\]\nIn 10 days, 5 cycles are completed:\n\\[5\\times\\frac{1}{6}=\\frac{5}{6}\\]\nRemaining work:\n\\[1-\\frac{5}{6}=\\frac{1}{6}\\]\nOn day 11, A completes \\(1/10\\).\nRemaining work:\n\\[\\frac{1}{6}-\\frac{1}{10}=\\frac{1}{15}\\]\nB completes this on day 12.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 40451,
+      "question": "A can complete a work in 12 days and B in 18 days. They work on alternate days, starting with B. How long will the work take?",
+      "question_image": null,
+      "options": {
+        "A": "13 days",
+        "B": "14 days",
+        "C": "14\\(\\frac{1}{3}\\) days",
+        "D": "15 days"
+      },
+      "correct_answer": "C",
+      "solution": "Work completed in a two-day cycle:\n\\[\\frac{1}{18}+\\frac{1}{12}=\\frac{5}{36}\\]\nIn 14 days, 7 complete cycles finish:\n\\[7\\times\\frac{5}{36}=\\frac{35}{36}\\]\nRemaining work:\n\\[\\frac{1}{36}\\]\nDay 15 belongs to A, whose daily work is \\(1/12\\).\nTime needed by A:\n\\[\\frac{1/36}{1/12}=\\frac{1}{3}\\text{ day}\\]\nTotal time = \\(14\\frac{1}{3}\\) days.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 40452,
+      "question": "Twenty men can complete a work in 18 days. After working for 6 days, 5 additional men join them. How many more days are required to finish the work?",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "9 days",
+        "C": "9.6 days",
+        "D": "10 days"
+      },
+      "correct_answer": "C",
+      "solution": "Total work:\n\\[20\\times18=360\\text{ man-days}\\]\nWork completed in 6 days:\n\\[20\\times6=120\\text{ man-days}\\]\nRemaining work:\n\\[360-120=240\\text{ man-days}\\]\nNew number of men:\n\\[20+5=25\\]\nRemaining time:\n\\[\\frac{240}{25}=9.6\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 40453,
+      "question": "Twenty-four men can complete a work in 15 days. After 6 days, 6 men leave. How many additional days will the remaining men take to finish the work?",
+      "question_image": null,
+      "options": {
+        "A": "9 days",
+        "B": "10 days",
+        "C": "12 days",
+        "D": "14 days"
+      },
+      "correct_answer": "C",
+      "solution": "Total work:\n\\[24\\times15=360\\text{ man-days}\\]\nWork completed in 6 days:\n\\[24\\times6=144\\text{ man-days}\\]\nRemaining work:\n\\[360-144=216\\text{ man-days}\\]\nRemaining men:\n\\[24-6=18\\]\nAdditional time:\n\\[\\frac{216}{18}=12\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 40454,
+      "question": "Eight men or twelve women can complete a work in 15 days. How many days will 4 men and 6 women take to complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "10 days",
+        "B": "12 days",
+        "C": "15 days",
+        "D": "18 days"
+      },
+      "correct_answer": "C",
+      "solution": "Since 8 men and 12 women have equal efficiency:\n\\[8\\text{ men}=12\\text{ women}\\]\nTherefore:\n\\[6\\text{ women}=4\\text{ men}\\]\nThus, 4 men and 6 women are equivalent to 8 men.\nSince 8 men complete the work in 15 days, the given group also takes 15 days.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 40443,
+      "question": "If 5 men or 8 women can complete a work in 16 days, in how many days can 10 men and 8 women complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "4 days",
+        "B": "\\(5\\frac{1}{3}\\) days",
+        "C": "\\(6\\frac{2}{3}\\) days",
+        "D": "8 days"
+      },
+      "correct_answer": "C",
+      "solution": "Since 5 men and 8 women have equal efficiency, 8 women are equivalent to 5 men.\nThus, 10 men and 8 women are equivalent to:\n\\[10+5=15\\text{ men}\\]\nTotal work:\n\\[5\\times16=80\\text{ man-days}\\]\nRequired time:\n\\[\\frac{80}{15}=\\frac{16}{3}=5\\frac{1}{3}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 40442,
+      "question": "A can complete a work in 40 days. B is 25% more efficient than A. How many days will B take to complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "30 days",
+        "B": "32 days",
+        "C": "35 days",
+        "D": "36 days"
+      },
+      "correct_answer": "B",
+      "solution": "Let A's efficiency be 100 units.\nB's efficiency:\n\\[100+25=125\\]\nTime is inversely proportional to efficiency.\n\\[T_B=40\\times\\frac{100}{125}\\]\n\\[=32\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 40431,
+      "question": "A is 50% more efficient than B. If B completes a work in 24 days, how many days will A take to complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "12 days",
+        "B": "14 days",
+        "C": "16 days",
+        "D": "18 days"
+      },
+      "correct_answer": "C",
+      "solution": "Let B's efficiency be 100 units.\nA's efficiency:\n\\[100+50=150\\]\nTime is inversely proportional to efficiency.\n\\[T_A=24\\times\\frac{100}{150}\\]\n\\[=16\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 40432,
+      "question": "A and B have efficiency ratios of 3 : 2. If they complete a work together in 10 days, how many days will A alone take?",
+      "question_image": null,
+      "options": {
+        "A": "\\(12\\frac{2}{3}\\) days",
+        "B": "\\(15\\frac{1}{3}\\) days",
+        "C": "\\(16\\frac{2}{3}\\) days",
+        "D": "20 days"
+      },
+      "correct_answer": "C",
+      "solution": "Combined efficiency parts:\n\\[3+2=5\\]\nA's share of the total work per day is:\n\\[\\frac{3}{5}\\times\\frac{1}{10}=\\frac{3}{50}\\]\nTime taken by A alone:\n\\[\\frac{1}{3/50}=\\frac{50}{3}\\]\n\\[=16\\frac{2}{3}\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 40433,
+      "question": "A can complete a work in 30 days and B in 20 days. They start together, but A leaves after 5 days. How many more days will B need to finish the work?",
+      "question_image": null,
+      "options": {
+        "A": "10 days",
+        "B": "11\\(\\frac{2}{3}\\) days",
+        "C": "12 days",
+        "D": "13\\(\\frac{1}{3}\\) days"
+      },
+      "correct_answer": "B",
+      "solution": "Combined one-day work:\n\\[\\frac{1}{30}+\\frac{1}{20}=\\frac{1}{12}\\]\nWork completed in 5 days:\n\\[5\\times\\frac{1}{12}=\\frac{5}{12}\\]\nRemaining work:\n\\[1-\\frac{5}{12}=\\frac{7}{12}\\]\nB's one-day work:\n\\[\\frac{1}{20}\\]\nTime needed by B:\n\\[\\frac{7/12}{1/20}=\\frac{35}{3}=11\\frac{2}{3}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 40434,
+      "question": "A can do a work in 15 days, B in 20 days and C in 30 days. How many days will they take to complete the work together?",
+      "question_image": null,
+      "options": {
+        "A": "6 days",
+        "B": "\\(6\\frac{2}{3}\\) days",
+        "C": "7 days",
+        "D": "8 days"
+      },
+      "correct_answer": "B",
+      "solution": "Combined one-day work:\n\\[\\frac{1}{15}+\\frac{1}{20}+\\frac{1}{30}\\]\n\\[=\\frac{4+3+2}{60}=\\frac{9}{60}=\\frac{3}{20}\\]\nTotal time:\n\\[\\frac{20}{3}=6\\frac{2}{3}\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 40435,
+      "question": "A and B together can complete a work in 6 days. A alone takes 10 days. If B works alone, how many days will B take?",
+      "question_image": null,
+      "options": {
+        "A": "12 days",
+        "B": "15 days",
+        "C": "18 days",
+        "D": "20 days"
+      },
+      "correct_answer": "B",
+      "solution": "Combined one-day work:\n\\[\\frac{1}{6}\\]\nA's one-day work:\n\\[\\frac{1}{10}\\]\nB's one-day work:\n\\[\\frac{1}{6}-\\frac{1}{10}\\]\n\\[=\\frac{5-3}{30}=\\frac{1}{15}\\]\nTherefore, B takes 15 days.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 40436,
+      "question": "A pipe can fill a tank in 6 hours and another pipe can fill it in 8 hours. A third pipe can empty the full tank in 12 hours. If all three pipes are opened together, how long will the tank take to fill? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "4 hours",
+        "B": "4.5 hours",
+        "C": "4.8 hours",
+        "D": "5 hours"
+      },
+      "correct_answer": "C",
+      "solution": "First pipe's rate:\n\\[\\frac{1}{6}\\]\nSecond pipe's rate:\n\\[\\frac{1}{8}\\]\nThird pipe's emptying rate:\n\\[-\\frac{1}{12}\\]\nNet rate:\n\\[\\frac{1}{6}+\\frac{1}{8}-\\frac{1}{12}\\]\n\\[=\\frac{4+3-2}{24}=\\frac{5}{24}\\]\nTime required:\n\\[\\frac{24}{5}=4.8\\text{ hours}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 40437,
+      "question": "A pipe fills a tank in 10 hours, while a leak empties the full tank in 15 hours. If both are opened together, in how many hours will the tank be filled?",
+      "question_image": null,
+      "options": {
+        "A": "20 hours",
+        "B": "25 hours",
+        "C": "30 hours",
+        "D": "35 hours"
+      },
+      "correct_answer": "C",
+      "solution": "Filling rate:\n\\[\\frac{1}{10}\\]\nEmptying rate:\n\\[-\\frac{1}{15}\\]\nNet rate:\n\\[\\frac{1}{10}-\\frac{1}{15}=\\frac{1}{30}\\]\nTherefore, the tank fills in 30 hours.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 40438,
+      "question": "Two pipes can fill a tank in 12 hours and 18 hours respectively. Both are opened together for 4 hours, after which the second pipe is closed. How much total time is needed to fill the tank?",
+      "question_image": null,
+      "options": {
+        "A": "8 hours",
+        "B": "9 hours",
+        "C": "\\(9\\frac{1}{3}\\) hours",
+        "D": "10 hours"
+      },
+      "correct_answer": "C",
+      "solution": "Combined rate:\n\\[\\frac{1}{12}+\\frac{1}{18}=\\frac{5}{36}\\]\nWork completed in 4 hours:\n\\[4\\times\\frac{5}{36}=\\frac{5}{9}\\]\nRemaining work:\n\\[1-\\frac{5}{9}=\\frac{4}{9}\\]\nThe first pipe fills \\(\\frac{1}{12}\\) per hour.\nTime for remaining work:\n\\[\\frac{4/9}{1/12}=\\frac{16}{3}\\text{ hours}\\]\nTotal time:\n\\[4+\\frac{16}{3}=9\\frac{1}{3}\\text{ hours}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 40439,
+      "question": "A pipe fills a tank in 20 minutes and a leak empties the full tank in 30 minutes. If both operate together, how long will it take to fill the tank?",
+      "question_image": null,
+      "options": {
+        "A": "40 minutes",
+        "B": "50 minutes",
+        "C": "60 minutes",
+        "D": "70 minutes"
+      },
+      "correct_answer": "C",
+      "solution": "Filling rate per minute:\n\\[\\frac{1}{20}\\]\nEmptying rate per minute:\n\\[-\\frac{1}{30}\\]\nNet rate:\n\\[\\frac{1}{20}-\\frac{1}{30}=\\frac{1}{60}\\]\nThe tank will fill in 60 minutes.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 103,
+      "id": 40440,
+      "question": "Three pipes can fill a tank in 6 hours, 8 hours and 12 hours respectively. If all three pipes are opened together, how long will the tank take to fill?",
+      "question_image": null,
+      "options": {
+        "A": "2 hours",
+        "B": "\\(2\\frac{2}{3}\\) hours",
+        "C": "3 hours",
+        "D": "\\(3\\frac{1}{3}\\) hours"
+      },
+      "correct_answer": "B",
+      "solution": "Combined filling rate:\n\\[\\frac{1}{6}+\\frac{1}{8}+\\frac{1}{12}\\]\n\\[=\\frac{4+3+2}{24}=\\frac{9}{24}=\\frac{3}{8}\\]\nTime required:\n\\[\\frac{1}{3/8}=\\frac{8}{3}\\]\n\\[=2\\frac{2}{3}\\text{ hours}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 40441,
+      "question": "A and B can complete a work in 12 days and 18 days respectively. They work together for 3 days. What fraction of the work remains unfinished? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{5}{12}\\)",
+        "B": "\\(\\frac{7}{12}\\)",
+        "C": "\\(\\frac{2}{3}\\)",
+        "D": "\\(\\frac{3}{4}\\)"
+      },
+      "correct_answer": "B",
+      "solution": "Combined one-day work:\n\\[\\frac{1}{12}+\\frac{1}{18}=\\frac{5}{36}\\]\nWork completed in 3 days:\n\\[3\\times\\frac{5}{36}=\\frac{5}{12}\\]\nRemaining work:\n\\[1-\\frac{5}{12}=\\frac{7}{12}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 40455,
+      "question": "Sixteen workers working 6 hours per day complete a work in 15 days. How many days will 20 workers working 8 hours per day take to complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "9 days",
+        "C": "10 days",
+        "D": "12 days"
+      },
+      "correct_answer": "B",
+      "solution": "Work is proportional to workers × hours × days.\n\\[16\\times6\\times15=20\\times8\\times x\\]\n\\[1440=160x\\]\n\\[x=9\\text{ days}\\]\nQuick trick: Keep total worker-hours constant.\nAnswer: B.",
+      "difficulty": 1
+    }
+  ]
+}

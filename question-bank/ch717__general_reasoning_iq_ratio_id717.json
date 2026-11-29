@@ -1,0 +1,1808 @@
+{
+  "subject": "General Reasoning (IQ)",
+  "chapter": "Ratio",
+  "chapter_id": 717,
+  "count": 120,
+  "questions": [
+    {
+      "number": 1,
+      "id": 35813,
+      "question": "A sum of Rs. 1,800 is divided among three persons in the ratio 2 : 3 : 4. Find the share of the second person.",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 400",
+        "B": "Rs. 500",
+        "C": "Rs. 600",
+        "D": "Rs. 800"
+      },
+      "correct_answer": "C",
+      "solution": "Total ratio parts:\n\\[2+3+4=9\\]\nValue of one part:\n\\[\\frac{1800}{9}=200\\]\nSecond person's share:\n\\[3\\times200=\\text{Rs. }600\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 35829,
+      "question": "A 30-litre mixture contains milk and water in the ratio 2 : 3. How many litres of pure milk must be added to make the ratio of milk to water 1 : 1?",
+      "question_image": null,
+      "options": {
+        "A": "4 litres",
+        "B": "5 litres",
+        "C": "6 litres",
+        "D": "8 litres"
+      },
+      "correct_answer": "C",
+      "solution": "Initial milk:\n\\[30\\times\\frac{2}{5}=12\\text{ litres}\\]\nInitial water:\n\\[30\\times\\frac{3}{5}=18\\text{ litres}\\]\nFor a 1 : 1 ratio, milk must equal 18 litres.\nMilk to be added:\n\\[18-12=6\\text{ litres}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 35830,
+      "question": "A 50-litre solution contains acid and water in the ratio 3 : 7. How much water must be added to make the acid concentration 20%?",
+      "question_image": null,
+      "options": {
+        "A": "15 litres",
+        "B": "20 litres",
+        "C": "25 litres",
+        "D": "30 litres"
+      },
+      "correct_answer": "C",
+      "solution": "Initial acid quantity:\n\\[50\\times\\frac{3}{10}=15\\text{ litres}\\]\nLet x litres of water be added.\nThe final volume is \\(50+x\\).\n\\[\\frac{15}{50+x}=\\frac{20}{100}\\]\n\\[1500=1000+20x\\]\n\\[20x=500\\Rightarrow x=25\\text{ litres}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 35831,
+      "question": "The present ages of a father and son are in the ratio 7 : 2. After 10 years, their ages will be in the ratio 9 : 4. Find the sum of their present ages.",
+      "question_image": null,
+      "options": {
+        "A": "40 years",
+        "B": "45 years",
+        "C": "50 years",
+        "D": "55 years"
+      },
+      "correct_answer": "B",
+      "solution": "Let their present ages be \\(7x\\) and \\(2x\\).\nAfter 10 years:\n\\[\\frac{7x+10}{2x+10}=\\frac{9}{4}\\]\nCross-multiplying:\n\\[28x+40=18x+90\\]\n\\[10x=50\\Rightarrow x=5\\]\nPresent ages are 35 and 10 years.\nTheir sum is 45 years.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 35832,
+      "question": "The present ages of two persons are in the ratio 5 : 7. Six years ago, their ages were in the ratio 2 : 3. Find the sum of their present ages.",
+      "question_image": null,
+      "options": {
+        "A": "66 years",
+        "B": "70 years",
+        "C": "72 years",
+        "D": "78 years"
+      },
+      "correct_answer": "C",
+      "solution": "Let present ages be \\(5x\\) and \\(7x\\).\nSix years ago:\n\\[\\frac{5x-6}{7x-6}=\\frac{2}{3}\\]\nCross-multiplying:\n\\[15x-18=14x-12\\]\n\\[x=6\\]\nPresent ages are 30 and 42 years.\n\\[30+42=72\\text{ years}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 35833,
+      "question": "Two numbers are in the ratio 4 : 5. By what percentage is the larger number greater than the smaller number?",
+      "question_image": null,
+      "options": {
+        "A": "20%",
+        "B": "25%",
+        "C": "30%",
+        "D": "40%"
+      },
+      "correct_answer": "B",
+      "solution": "Let the numbers be 4x and 5x.\nDifference:\n\\[5x-4x=x\\]\nPercentage by which the larger is greater than the smaller:\n\\[\\frac{x}{4x}\\times100=25\\%\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 35834,
+      "question": "If A : B = 2 : 3 and B : C = 3 : 4, and their total is Rs. 270, find B's share.",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 60",
+        "B": "Rs. 75",
+        "C": "Rs. 90",
+        "D": "Rs. 120"
+      },
+      "correct_answer": "C",
+      "solution": "The common term B is already equal.\n\\[A:B:C=2:3:4\\]\nTotal ratio parts:\n\\[2+3+4=9\\]\nOne part:\n\\[\\frac{270}{9}=30\\]\nB's share:\n\\[3\\times30=\\text{Rs. }90\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 35835,
+      "question": "Two numbers are in the ratio 7 : 11. If 20 is added to each number, the ratio becomes 3 : 4. Find the sum of the original numbers.",
+      "question_image": null,
+      "options": {
+        "A": "60",
+        "B": "68",
+        "C": "72",
+        "D": "80"
+      },
+      "correct_answer": "C",
+      "solution": "Let the original numbers be \\(7x\\) and \\(11x\\).\n\\[\\frac{7x+20}{11x+20}=\\frac{3}{4}\\]\nCross-multiplying:\n\\[28x+80=33x+60\\]\n\\[5x=20\\Rightarrow x=4\\]\nOriginal numbers are 28 and 44.\nTheir sum:\n\\[28+44=72\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 35836,
+      "question": "Two numbers are in the ratio 5 : 7. If 12 is transferred from the larger number to the smaller number, the two numbers become equal. Find their original sum.",
+      "question_image": null,
+      "options": {
+        "A": "120",
+        "B": "132",
+        "C": "144",
+        "D": "156"
+      },
+      "correct_answer": "C",
+      "solution": "Let the original numbers be \\(5x\\) and \\(7x\\).\nAfter transferring 12 from the larger to the smaller:\n\\[5x+12=7x-12\\]\n\\[24=2x\\Rightarrow x=12\\]\nOriginal numbers:\n\\[5x=60,\\quad7x=84\\]\nTheir sum:\n\\[60+84=144\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 35837,
+      "question": "If A : B = 4 : 7 and B : C = 14 : 9, find A : B : C. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "8 : 14 : 9",
+        "B": "4 : 14 : 9",
+        "C": "8 : 7 : 9",
+        "D": "4 : 7 : 9"
+      },
+      "correct_answer": "A",
+      "solution": "Given:\n\\[A:B=4:7,\\quad B:C=14:9\\]\nMake the common term B equal to 14.\n\\[A:B=8:14\\]\n\\[B:C=14:9\\]\nTherefore:\n\\[A:B:C=8:14:9\\]\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 35838,
+      "question": "Two numbers are in the ratio 3 : 5. If 8 is added to each number, their ratio becomes 5 : 7. Find the sum of the original numbers. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "28",
+        "B": "30",
+        "C": "32",
+        "D": "36"
+      },
+      "correct_answer": "C",
+      "solution": "Let the original numbers be \\(3x\\) and \\(5x\\).\n\\[\\frac{3x+8}{5x+8}=\\frac{5}{7}\\]\nCross-multiplying:\n\\[21x+56=25x+40\\]\n\\[4x=16\\Rightarrow x=4\\]\nOriginal sum:\n\\[3x+5x=8\\times4=32\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 35839,
+      "question": "Two numbers are in the ratio 5 : 8. If their difference is 39, find their sum.",
+      "question_image": null,
+      "options": {
+        "A": "143",
+        "B": "156",
+        "C": "169",
+        "D": "182"
+      },
+      "correct_answer": "C",
+      "solution": "Let the numbers be \\(5x\\) and \\(8x\\).\n\\[8x-5x=39\\]\n\\[3x=39\\Rightarrow x=13\\]\nTheir sum:\n\\[5x+8x=13\\times13=169\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 35840,
+      "question": "Two numbers are in the ratio 4 : 7. If 10 is added to each number, the ratio becomes 3 : 5. Find the sum of the original numbers. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "180",
+        "B": "200",
+        "C": "220",
+        "D": "240"
+      },
+      "correct_answer": "C",
+      "solution": "Let the numbers be \\(4x\\) and \\(7x\\).\n\\[\\frac{4x+10}{7x+10}=\\frac{3}{5}\\]\nCross-multiplying:\n\\[20x+50=21x+30\\]\n\\[x=20\\]\nOriginal sum:\n\\[4x+7x=11\\times20=220\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 35841,
+      "question": "The present ages of A and B are in the ratio 5 : 7. After 6 years, their ages will be in the ratio 3 : 4. Find the sum of their present ages. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "60 years",
+        "B": "66 years",
+        "C": "72 years",
+        "D": "78 years"
+      },
+      "correct_answer": "C",
+      "solution": "Let their present ages be \\(5x\\) and \\(7x\\).\nAfter 6 years:\n\\[\\frac{5x+6}{7x+6}=\\frac{3}{4}\\]\nCross-multiplying:\n\\[20x+24=21x+18\\]\n\\[x=6\\]\nPresent ages are 30 and 42 years.\n\\[30+42=72\\text{ years}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 35828,
+      "question": "Two vehicles cover the same distance. Their speeds are in the ratio 5 : 4. If the faster vehicle takes 40 minutes, how much time does the slower vehicle take?",
+      "question_image": null,
+      "options": {
+        "A": "45 minutes",
+        "B": "48 minutes",
+        "C": "50 minutes",
+        "D": "55 minutes"
+      },
+      "correct_answer": "C",
+      "solution": "For equal distances, time is inversely proportional to speed.\n\\[T_{\\text{fast}}:T_{\\text{slow}}=4:5\\]\nGiven faster vehicle's time = 40 minutes.\n\\[\\frac{40}{T_{\\text{slow}}}=\\frac{4}{5}\\]\n\\[T_{\\text{slow}}=\\frac{40\\times5}{4}=50\\text{ minutes}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 35827,
+      "question": "The sides of two squares are in the ratio 3 : 5. Find the ratio of their areas.",
+      "question_image": null,
+      "options": {
+        "A": "3 : 5",
+        "B": "6 : 10",
+        "C": "9 : 25",
+        "D": "27 : 125"
+      },
+      "correct_answer": "C",
+      "solution": "Area of a square is proportional to the square of its side.\n\\[\\text{Area ratio}=3^2:5^2\\]\n\\[=9:25\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 35814,
+      "question": "A invests Rs. 5,000 for 12 months and B invests Rs. 8,000 for 9 months. Find the ratio of their profits.",
+      "question_image": null,
+      "options": {
+        "A": "5 : 6",
+        "B": "6 : 5",
+        "C": "3 : 4",
+        "D": "4 : 3"
+      },
+      "correct_answer": "A",
+      "solution": "Profit-sharing ratio depends on capital multiplied by time.\nA's investment:\n\\[5000\\times12=60000\\]\nB's investment:\n\\[8000\\times9=72000\\]\nProfit ratio:\n\\[60000:72000=5:6\\]\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 35815,
+      "question": "A invests Rs. 12,000 for 12 months, B invests Rs. 15,000 for 8 months, and C invests Rs. 20,000 for 6 months. Find their profit-sharing ratio.",
+      "question_image": null,
+      "options": {
+        "A": "3 : 4 : 5",
+        "B": "6 : 5 : 5",
+        "C": "2 : 3 : 4",
+        "D": "4 : 5 : 6"
+      },
+      "correct_answer": "B",
+      "solution": "Profit ratio = Capital × Time.\nA:\n\\[12000\\times12=144000\\]\nB:\n\\[15000\\times8=120000\\]\nC:\n\\[20000\\times6=120000\\]\nRatio:\n\\[144000:120000:120000\\]\nDividing by 24000:\n\\[=6:5:5\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 35816,
+      "question": "A and B share a profit of Rs. 33,000 in the ratio 5 : 6. Find A's share.",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 12,000",
+        "B": "Rs. 15,000",
+        "C": "Rs. 18,000",
+        "D": "Rs. 20,000"
+      },
+      "correct_answer": "B",
+      "solution": "Total ratio parts:\n\\[5+6=11\\]\nA's share:\n\\[\\frac{5}{11}\\times33000\\]\n\\[=\\text{Rs. }15000\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 35817,
+      "question": "The speeds of two vehicles are in the ratio 3 : 4. If the first vehicle takes 20 minutes to cover a certain distance, how long will the second vehicle take to cover the same distance?",
+      "question_image": null,
+      "options": {
+        "A": "12 minutes",
+        "B": "15 minutes",
+        "C": "16 minutes",
+        "D": "18 minutes"
+      },
+      "correct_answer": "B",
+      "solution": "For the same distance, time is inversely proportional to speed.\n\\[T_1:T_2=4:3\\]\nGiven \\(T_1=20\\) minutes:\n\\[\\frac{20}{T_2}=\\frac{4}{3}\\]\n\\[T_2=\\frac{20\\times3}{4}=15\\text{ minutes}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 35818,
+      "question": "The efficiencies of A and B are in the ratio 5 : 3. If A can complete a work in 12 days, how many days will B take to complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "15 days",
+        "B": "18 days",
+        "C": "20 days",
+        "D": "24 days"
+      },
+      "correct_answer": "C",
+      "solution": "Time is inversely proportional to efficiency.\n\\[T_A:T_B=3:5\\]\nGiven A takes 12 days:\n\\[\\frac{12}{T_B}=\\frac{3}{5}\\]\n\\[T_B=\\frac{12\\times5}{3}=20\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 35819,
+      "question": "If 12 workers can complete a job in 15 days, how many days will 20 workers take to complete the same job, assuming equal efficiency?",
+      "question_image": null,
+      "options": {
+        "A": "8 days",
+        "B": "9 days",
+        "C": "10 days",
+        "D": "12 days"
+      },
+      "correct_answer": "B",
+      "solution": "Workers and days are inversely proportional.\n\\[12\\times15=20\\times x\\]\n\\[x=\\frac{12\\times15}{20}\\]\n\\[x=9\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 35820,
+      "question": "If 40% of A is equal to 60% of B, find the ratio A : B.",
+      "question_image": null,
+      "options": {
+        "A": "2 : 3",
+        "B": "3 : 2",
+        "C": "4 : 5",
+        "D": "5 : 4"
+      },
+      "correct_answer": "B",
+      "solution": "Given:\n\\[40\\%A=60\\%B\\]\n\\[40A=60B\\]\n\\[\\frac{A}{B}=\\frac{60}{40}=\\frac{3}{2}\\]\nTherefore, A : B = 3 : 2.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 35821,
+      "question": "Two quantities are in the ratio 7 : 9. If the first quantity is increased by 20% and the second is decreased by 20%, find the new ratio.",
+      "question_image": null,
+      "options": {
+        "A": "7 : 6",
+        "B": "6 : 7",
+        "C": "8 : 9",
+        "D": "9 : 8"
+      },
+      "correct_answer": "A",
+      "solution": "Original quantities are 7x and 9x.\nNew first quantity:\n\\[7x\\times1.20=8.4x\\]\nNew second quantity:\n\\[9x\\times0.80=7.2x\\]\nNew ratio:\n\\[8.4:7.2=84:72=7:6\\]\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 35822,
+      "question": "Two numbers are in the ratio 5 : 8. If 12 is added to the smaller number, the ratio becomes 7 : 8. Find the larger original number.",
+      "question_image": null,
+      "options": {
+        "A": "36",
+        "B": "42",
+        "C": "48",
+        "D": "54"
+      },
+      "correct_answer": "C",
+      "solution": "Let the numbers be \\(5x\\) and \\(8x\\).\n\\[\\frac{5x+12}{8x}=\\frac{7}{8}\\]\nCross-multiplying:\n\\[40x+96=56x\\]\n\\[16x=96\\Rightarrow x=6\\]\nLarger original number:\n\\[8x=8\\times6=48\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 35823,
+      "question": "Two numbers are in the ratio 3 : 5. If 9 is added to each number, the ratio becomes 2 : 3. Find the sum of the original numbers.",
+      "question_image": null,
+      "options": {
+        "A": "63",
+        "B": "72",
+        "C": "81",
+        "D": "90"
+      },
+      "correct_answer": "B",
+      "solution": "Let the numbers be \\(3x\\) and \\(5x\\).\n\\[\\frac{3x+9}{5x+9}=\\frac{2}{3}\\]\nCross-multiplying:\n\\[9x+27=10x+18\\]\n\\[x=9\\]\nOriginal sum:\n\\[3x+5x=8\\times9=72\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 35824,
+      "question": "Two numbers are in the ratio 3 : 4 and their sum is 84. If 6 is subtracted from the first number and 6 is added to the second number, find the new ratio.",
+      "question_image": null,
+      "options": {
+        "A": "5 : 7",
+        "B": "5 : 8",
+        "C": "5 : 9",
+        "D": "6 : 9"
+      },
+      "correct_answer": "C",
+      "solution": "Let the numbers be \\(3x\\) and \\(4x\\).\n\\[3x+4x=84\\]\n\\[7x=84\\Rightarrow x=12\\]\nOriginal numbers are 36 and 48.\nNew numbers:\n\\[36-6=30,\\quad48+6=54\\]\nNew ratio:\n\\[30:54=5:9\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 35825,
+      "question": "A sum of Rs. 1,260 is divided among three persons in the ratio 2 : 3 : 4. Find the largest share.",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 420",
+        "B": "Rs. 480",
+        "C": "Rs. 520",
+        "D": "Rs. 560"
+      },
+      "correct_answer": "D",
+      "solution": "Total ratio parts:\n\\[2+3+4=9\\]\nOne part:\n\\[\\frac{1260}{9}=140\\]\nLargest share:\n\\[4\\times140=\\text{Rs. }560\\]\nAnswer: D.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 35826,
+      "question": "A : B = 3 : 5 and B : C = 4 : 7. If the difference between C and A is 46, find B.",
+      "question_image": null,
+      "options": {
+        "A": "36",
+        "B": "38",
+        "C": "40",
+        "D": "42"
+      },
+      "correct_answer": "C",
+      "solution": "Make the common term B equal.\n\\[A:B:C=12:20:35\\]\nDifference between C and A:\n\\[35-12=23\\text{ parts}\\]\nGiven 23 parts = 46.\n\\[1\\text{ part}=2\\]\nTherefore:\n\\[B=20\\times2=40\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 35842,
+      "question": "The present ages of a father and son are in the ratio 7 : 2. After 10 years, their ages will be in the ratio 3 : 1. Find the sum of their present ages.",
+      "question_image": null,
+      "options": {
+        "A": "160 years",
+        "B": "170 years",
+        "C": "180 years",
+        "D": "190 years"
+      },
+      "correct_answer": "C",
+      "solution": "Let their present ages be \\(7x\\) and \\(2x\\).\nAfter 10 years:\n\\[\\frac{7x+10}{2x+10}=\\frac{3}{1}\\]\nCross-multiplying:\n\\[7x+10=6x+30\\]\n\\[x=20\\]\nPresent ages are 140 and 40 years.\nTheir sum:\n\\[140+40=180\\text{ years}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 35843,
+      "question": "The ratio of boys to girls in a class is 5 : 4. If 6 more girls join the class, the number of boys and girls becomes equal. Find the original total number of students.",
+      "question_image": null,
+      "options": {
+        "A": "45",
+        "B": "48",
+        "C": "54",
+        "D": "60"
+      },
+      "correct_answer": "C",
+      "solution": "Let boys and girls initially be \\(5x\\) and \\(4x\\).\nAfter 6 girls join:\n\\[5x=4x+6\\]\n\\[x=6\\]\nOriginal total students:\n\\[5x+4x=9\\times6=54\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 35859,
+      "question": "Two numbers are in the ratio 3 : 4 and their HCF is 6. Find their LCM.",
+      "question_image": null,
+      "options": {
+        "A": "48",
+        "B": "60",
+        "C": "72",
+        "D": "96"
+      },
+      "correct_answer": "C",
+      "solution": "Let the numbers be 3x and 4x.\nSince 3 and 4 are coprime, their HCF is x.\n\\[x=6\\]\nThe numbers are 18 and 24.\nTheir LCM is:\n\\[\\operatorname{LCM}(18,24)=72\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 35860,
+      "question": "Two numbers are in the ratio 4 : 7. If their LCM is 252, find their sum.",
+      "question_image": null,
+      "options": {
+        "A": "81",
+        "B": "90",
+        "C": "99",
+        "D": "108"
+      },
+      "correct_answer": "C",
+      "solution": "Let the numbers be 4x and 7x.\nSince 4 and 7 are coprime:\n\\[\\operatorname{LCM}=28x\\]\nGiven:\n\\[28x=252\\]\n\\[x=9\\]\nSum of the numbers:\n\\[4x+7x=11\\times9=99\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 35861,
+      "question": "Two numbers are in the ratio 5 : 8 and their HCF is 15. Find their LCM.",
+      "question_image": null,
+      "options": {
+        "A": "450",
+        "B": "525",
+        "C": "600",
+        "D": "750"
+      },
+      "correct_answer": "C",
+      "solution": "Let the numbers be 5x and 8x.\nSince 5 and 8 are coprime, their HCF is x.\n\\[x=15\\]\nNumbers:\n\\[5\\times15=75,\\quad8\\times15=120\\]\nTheir LCM:\n\\[75\\times120\\div15=600\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 35862,
+      "question": "If A : B = 4 : 5 and B : C = 10 : 9, and the sum of A, B and C is 540, find B.",
+      "question_image": null,
+      "options": {
+        "A": "160",
+        "B": "180",
+        "C": "200",
+        "D": "220"
+      },
+      "correct_answer": "C",
+      "solution": "Given:\n\\[A:B=4:5,\\quad B:C=10:9\\]\nMake B equal to 10.\n\\[A:B=8:10\\]\n\\[B:C=10:9\\]\nThus:\n\\[A:B:C=8:10:9\\]\nTotal parts:\n\\[8+10+9=27\\]\nOne part:\n\\[540\\div27=20\\]\nB:\n\\[10\\times20=200\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 35863,
+      "question": "If 40% of A is equal to \\(\\frac{2}{3}\\) of B, find A : B.",
+      "question_image": null,
+      "options": {
+        "A": "3 : 5",
+        "B": "5 : 3",
+        "C": "2 : 5",
+        "D": "5 : 2"
+      },
+      "correct_answer": "B",
+      "solution": "Given:\n\\[\\frac{40}{100}A=\\frac{2}{3}B\\]\n\\[\\frac{2}{5}A=\\frac{2}{3}B\\]\nDividing both sides by 2:\n\\[\\frac{A}{5}=\\frac{B}{3}\\]\nCross-multiplying:\n\\[3A=5B\\]\nTherefore:\n\\[A:B=5:3\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 35864,
+      "question": "If \\(\\frac{3}{5}\\) of A is equal to \\(\\frac{4}{7}\\) of B, find A : B. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "20 : 21",
+        "B": "21 : 20",
+        "C": "15 : 28",
+        "D": "28 : 15"
+      },
+      "correct_answer": "A",
+      "solution": "Given:\n\\[\\frac{3}{5}A=\\frac{4}{7}B\\]\nCross-multiplying:\n\\[21A=20B\\]\nTherefore:\n\\[\\frac{A}{B}=\\frac{20}{21}\\]\nHence:\n\\[A:B=20:21\\]\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 35865,
+      "question": "Two vehicles cover the same distance at speeds in the ratio 4 : 5. If the slower vehicle takes 15 minutes more than the faster vehicle, find the sum of their travelling times.",
+      "question_image": null,
+      "options": {
+        "A": "120 minutes",
+        "B": "125 minutes",
+        "C": "135 minutes",
+        "D": "150 minutes"
+      },
+      "correct_answer": "C",
+      "solution": "For the same distance, time is inversely proportional to speed.\n\\[T_{\\text{slow}}:T_{\\text{fast}}=5:4\\]\nLet their times be 5x and 4x.\n\\[5x-4x=15\\]\n\\[x=15\\]\nTimes are 75 and 60 minutes.\nTheir sum:\n\\[75+60=135\\text{ minutes}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 35866,
+      "question": "A 20% acid solution and a 50% acid solution are mixed to obtain a 32% acid solution. Find the ratio of the quantities of the 20% and 50% solutions.",
+      "question_image": null,
+      "options": {
+        "A": "2 : 3",
+        "B": "3 : 2",
+        "C": "4 : 5",
+        "D": "5 : 3"
+      },
+      "correct_answer": "B",
+      "solution": "Using the allegation method:\n\\[\\text{Ratio of 20\\% solution to 50\\% solution}\\]\n\\[=(50-32):(32-20)\\]\n\\[=18:12\\]\n\\[=3:2\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 35867,
+      "question": "An alloy contains copper and zinc in the ratio 5 : 3. If 8 kg of copper is added, the ratio becomes 3 : 1. Find the original weight of the alloy.",
+      "question_image": null,
+      "options": {
+        "A": "12 kg",
+        "B": "16 kg",
+        "C": "20 kg",
+        "D": "24 kg"
+      },
+      "correct_answer": "B",
+      "solution": "Let the initial copper and zinc quantities be 5x and 3x.\nAfter adding 8 kg copper:\n\\[\\frac{5x+8}{3x}=\\frac{3}{1}\\]\n\\[5x+8=9x\\]\n\\[4x=8\\Rightarrow x=2\\]\nOriginal alloy weight:\n\\[5x+3x=8\\times2=16\\text{ kg}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 35868,
+      "question": "Two numbers are in the ratio 4 : 9. If 5 is added to the smaller number and 5 is subtracted from the larger number, the new ratio becomes 1 : 2. Find the sum of the original numbers.",
+      "question_image": null,
+      "options": {
+        "A": "165",
+        "B": "180",
+        "C": "195",
+        "D": "210"
+      },
+      "correct_answer": "C",
+      "solution": "Let the numbers be 4x and 9x.\n\\[\\frac{4x+5}{9x-5}=\\frac{1}{2}\\]\nCross-multiplying:\n\\[8x+10=9x-5\\]\n\\[x=15\\]\nOriginal sum:\n\\[4x+9x=13\\times15=195\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 35869,
+      "question": "The sides of a rectangle are in the ratio 5 : 8. If its perimeter is 130 cm, find its area.",
+      "question_image": null,
+      "options": {
+        "A": "900 cm²",
+        "B": "950 cm²",
+        "C": "1,000 cm²",
+        "D": "1,050 cm²"
+      },
+      "correct_answer": "C",
+      "solution": "Let the length and breadth be 5x and 8x.\nPerimeter:\n\\[2(5x+8x)=130\\]\n\\[26x=130\\Rightarrow x=5\\]\nLength = 40 cm and breadth = 25 cm.\nArea:\n\\[40\\times25=1000\\text{ cm}^2\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 35870,
+      "question": "If A : B = 1 : 2 and B : C = 3 : 4, and their total is Rs. 340, find A's share.",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 30",
+        "B": "Rs. 40",
+        "C": "Rs. 60",
+        "D": "Rs. 80"
+      },
+      "correct_answer": "C",
+      "solution": "Given:\n\\[A:B=1:2,\\quad B:C=3:4\\]\nMake the common term B equal to 6.\n\\[A:B=3:6\\]\n\\[B:C=6:8\\]\nThus:\n\\[A:B:C=3:6:8\\]\nTotal parts:\n\\[3+6+8=17\\]\nOne part:\n\\[340\\div17=20\\]\nA's share:\n\\[3\\times20=60\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 35871,
+      "question": "If A : B = 2 : 3 and B : C = 4 : 5, find A : B : C.",
+      "question_image": null,
+      "options": {
+        "A": "6 : 12 : 15",
+        "B": "8 : 12 : 15",
+        "C": "8 : 10 : 15",
+        "D": "10 : 12 : 15"
+      },
+      "correct_answer": "B",
+      "solution": "Given:\n\\[A:B=2:3,\\quad B:C=4:5\\]\nThe LCM of 3 and 4 is 12.\n\\[A:B=8:12\\]\n\\[B:C=12:15\\]\nTherefore:\n\\[A:B:C=8:12:15\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 35858,
+      "question": "A sum of Rs. 1,800 is divided among three persons in the ratio 2 : 3 : 4. Find the largest share.",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 600",
+        "B": "Rs. 700",
+        "C": "Rs. 800",
+        "D": "Rs. 900"
+      },
+      "correct_answer": "C",
+      "solution": "Total ratio parts:\n\\[2+3+4=9\\]\nValue of one part:\n\\[\\frac{1800}{9}=200\\]\nLargest share:\n\\[4\\times200=\\text{Rs. }800\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 35857,
+      "question": "A invests Rs. 6,000 for 10 months, B invests Rs. 8,000 for 8 months, and C invests Rs. 10,000 for 6 months. Find their profit-sharing ratio.",
+      "question_image": null,
+      "options": {
+        "A": "15 : 16 : 15",
+        "B": "12 : 15 : 18",
+        "C": "3 : 4 : 5",
+        "D": "5 : 6 : 7"
+      },
+      "correct_answer": "A",
+      "solution": "Profit-sharing ratio depends on capital multiplied by time.\nA:\n\\[6000\\times10=60000\\]\nB:\n\\[8000\\times8=64000\\]\nC:\n\\[10000\\times6=60000\\]\nRatio:\n\\[60000:64000:60000\\]\nDividing by 4,000:\n\\[15:16:15\\]\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 35844,
+      "question": "A mixture contains milk and water in the ratio 7 : 5. If 15 litres of water are added, the ratio becomes 7 : 8. Find the original quantity of the mixture. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "48 litres",
+        "B": "54 litres",
+        "C": "60 litres",
+        "D": "72 litres"
+      },
+      "correct_answer": "C",
+      "solution": "Let milk and water initially be \\(7x\\) and \\(5x\\).\nAfter adding 15 litres of water:\n\\[\\frac{7x}{5x+15}=\\frac{7}{8}\\]\nCross-multiplying:\n\\[56x=35x+105\\]\n\\[21x=105\\Rightarrow x=5\\]\nOriginal mixture:\n\\[7x+5x=12\\times5=60\\text{ litres}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 35845,
+      "question": "A 48-litre mixture contains milk and water in the ratio 5 : 3. If 12 litres of the mixture are removed and replaced with pure water, find the final ratio of milk to water.",
+      "question_image": null,
+      "options": {
+        "A": "5 : 7",
+        "B": "15 : 17",
+        "C": "7 : 9",
+        "D": "3 : 5"
+      },
+      "correct_answer": "B",
+      "solution": "Initial milk:\n\\[48\\times\\frac{5}{8}=30\\text{ litres}\\]\nInitial water:\n\\[48\\times\\frac{3}{8}=18\\text{ litres}\\]\nThe 12 litres removed contain:\n\\[12\\times\\frac{5}{8}=7.5\\text{ litres of milk}\\]\n\\[12\\times\\frac{3}{8}=4.5\\text{ litres of water}\\]\nMilk remaining:\n\\[30-7.5=22.5\\]\nWater after replacement:\n\\[18-4.5+12=25.5\\]\nFinal ratio:\n\\[22.5:25.5=15:17\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 35846,
+      "question": "The efficiencies of A and B are in the ratio 3 : 5. If A completes a work in 20 days, how many days will B take to complete the same work?",
+      "question_image": null,
+      "options": {
+        "A": "10 days",
+        "B": "12 days",
+        "C": "15 days",
+        "D": "18 days"
+      },
+      "correct_answer": "B",
+      "solution": "Time is inversely proportional to efficiency.\n\\[T_A:T_B=5:3\\]\nGiven A takes 20 days:\n\\[\\frac{20}{T_B}=\\frac{5}{3}\\]\n\\[T_B=\\frac{20\\times3}{5}=12\\text{ days}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 35847,
+      "question": "A can complete a work in 20 days and B can complete the same work in 30 days. Find the ratio of their individual efficiencies and the time taken by them together.",
+      "question_image": null,
+      "options": {
+        "A": "2 : 3 and 10 days",
+        "B": "3 : 2 and 12 days",
+        "C": "2 : 3 and 15 days",
+        "D": "3 : 2 and 15 days"
+      },
+      "correct_answer": "B",
+      "solution": "Efficiency is inversely proportional to time.\n\\[E_A:E_B=\\frac{1}{20}:\\frac{1}{30}=3:2\\]\nCombined one-day work:\n\\[\\frac{1}{20}+\\frac{1}{30}=\\frac{3+2}{60}=\\frac{1}{12}\\]\nTherefore, they complete the work together in 12 days.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 35848,
+      "question": "Find the fourth proportional to 15, 20 and 27.",
+      "question_image": null,
+      "options": {
+        "A": "32",
+        "B": "34",
+        "C": "36",
+        "D": "40"
+      },
+      "correct_answer": "C",
+      "solution": "Let the fourth proportional be x.\n\\[15:20=27:x\\]\nCross-multiplying:\n\\[15x=20\\times27\\]\n\\[x=\\frac{540}{15}=36\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 35849,
+      "question": "Find the mean proportional between 8 and 18.",
+      "question_image": null,
+      "options": {
+        "A": "10",
+        "B": "12",
+        "C": "14",
+        "D": "16"
+      },
+      "correct_answer": "B",
+      "solution": "Let the mean proportional be x.\n\\[8:x=x:18\\]\n\\[x^2=8\\times18\\]\n\\[x^2=144\\]\n\\[x=12\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 35850,
+      "question": "Find the compound ratio of 2 : 3, 4 : 5 and 15 : 8.",
+      "question_image": null,
+      "options": {
+        "A": "1 : 1",
+        "B": "2 : 3",
+        "C": "3 : 5",
+        "D": "5 : 8"
+      },
+      "correct_answer": "A",
+      "solution": "Multiply all antecedents and all consequents.\n\\[2\\times4\\times15:3\\times5\\times8\\]\n\\[=120:120\\]\n\\[=1:1\\]\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 35851,
+      "question": "The duplicate ratio of 4 : 7 is:",
+      "question_image": null,
+      "options": {
+        "A": "8 : 14",
+        "B": "16 : 49",
+        "C": "4 : 49",
+        "D": "16 : 28"
+      },
+      "correct_answer": "B",
+      "solution": "The duplicate ratio is obtained by squaring both terms.\n\\[4^2:7^2\\]\n\\[=16:49\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 35852,
+      "question": "The triplicate ratio of 2 : 5 is:",
+      "question_image": null,
+      "options": {
+        "A": "4 : 25",
+        "B": "6 : 15",
+        "C": "8 : 125",
+        "D": "16 : 625"
+      },
+      "correct_answer": "C",
+      "solution": "The triplicate ratio is obtained by cubing both terms.\n\\[2^3:5^3\\]\n\\[=8:125\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 35853,
+      "question": "If A : B = 3 : 4, find the ratio of (A + B) to (A - B). [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "7 : 1",
+        "B": "1 : 7",
+        "C": "3 : 1",
+        "D": "4 : 1"
+      },
+      "correct_answer": "A",
+      "solution": "Let A = 3x and B = 4x.\nThen:\n\\[A+B=3x+4x=7x\\]\n\\[B-A=4x-3x=x\\]\nSince A - B is negative, the expression as written gives a negative ratio. However, for a positive ratio using the magnitude of the difference:\n\\[|A-B|=x\\]\nThus:\n\\[(A+B):|A-B|=7x:x=7:1\\]\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 35854,
+      "question": "If x : y = 2 : 3, find the ratio of (3x + 2y) to (4x + 5y).",
+      "question_image": null,
+      "options": {
+        "A": "10 : 19",
+        "B": "12 : 23",
+        "C": "13 : 21",
+        "D": "15 : 23"
+      },
+      "correct_answer": "B",
+      "solution": "Let x = 2k and y = 3k.\nFirst expression:\n\\[3x+2y=3(2k)+2(3k)=12k\\]\nSecond expression:\n\\[4x+5y=4(2k)+5(3k)=23k\\]\nRequired ratio:\n\\[12k:23k=12:23\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 35855,
+      "question": "If A : B = 5 : 6 and B : C = 9 : 10, find A : B : C.",
+      "question_image": null,
+      "options": {
+        "A": "15 : 18 : 20",
+        "B": "10 : 12 : 15",
+        "C": "15 : 20 : 18",
+        "D": "25 : 30 : 36"
+      },
+      "correct_answer": "A",
+      "solution": "Given:\n\\[A:B=5:6,\\quad B:C=9:10\\]\nThe LCM of 6 and 9 is 18.\n\\[A:B=15:18\\]\n\\[B:C=18:20\\]\nTherefore:\n\\[A:B:C=15:18:20\\]\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 35856,
+      "question": "The incomes of A and B are in the ratio 7 : 9, and their expenditures are in the ratio 4 : 5. If their incomes are Rs. 7,000 and Rs. 9,000 and their expenditures are Rs. 4,000 and Rs. 5,000 respectively, find the ratio of their savings.",
+      "question_image": null,
+      "options": {
+        "A": "2 : 3",
+        "B": "3 : 4",
+        "C": "4 : 5",
+        "D": "5 : 6"
+      },
+      "correct_answer": "B",
+      "solution": "A's savings:\n\\[7000-4000=3000\\]\nB's savings:\n\\[9000-5000=4000\\]\nSavings ratio:\n\\[3000:4000=3:4\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 35872,
+      "question": "If 12 workers working 8 hours per day complete a task in 15 days, how many days will 20 workers working 6 hours per day take to complete the same task?",
+      "question_image": null,
+      "options": {
+        "A": "9 days",
+        "B": "10 days",
+        "C": "12 days",
+        "D": "15 days"
+      },
+      "correct_answer": "C",
+      "solution": "Total work is proportional to workers × hours per day × days.\n\\[12\\times8\\times15=20\\times6\\times x\\]\n\\[1440=120x\\]\n\\[x=12\\text{ days}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 14797,
+      "question": "In a bag, there are coins of 25 P, 10 P and 5 P in the ratio of 1 : 2 : 3. If there is Rs. 30 in all, how many 5 P coins are there?",
+      "question_image": null,
+      "options": {
+        "A": "50",
+        "B": "100",
+        "C": "150",
+        "D": "200"
+      },
+      "correct_answer": "C",
+      "solution": "To find the number of 5 P coins, we first denote the number of coins as 1x (25 P), 2x (10 P), and 3x (5 P). The total value is given by: \\(1x \\times 25 + 2x \\times 10 + 3x \\times 5 = 3000\\) (in paise). This simplifies to \\(25x + 20x + 15x = 3000\\), or \\(60x = 3000\\), giving \\(x = 50\\). Therefore, the number of 5 P coins is \\(3x = 150\\). Thus, the answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 14803,
+      "question": "If the income of A is 10% more than that of B and the income of B is 20% less than that of C, then the incomes of A, B and C respectively are in the ratio:",
+      "question_image": null,
+      "options": {
+        "A": "11 : 10 : 8",
+        "B": "22 : 20 : 25",
+        "C": "10 : 9 : 7",
+        "D": "22 : 18 : 25"
+      },
+      "correct_answer": "B",
+      "solution": "Let B's income be x. Then A's income is \\(1.1x\\) (10% more), and C's income is \\(\\frac{x}{0.8} = 1.25x\\) (20% more than B). The ratio of incomes A : B : C is \\(1.1x : x : 1.25x\\), which simplifies to \\(11 : 10 : 12.5\\) or \\(22 : 20 : 25\\) when multiplied by 2. Therefore, the answer is B.",
+      "difficulty": 2
+    },
+    {
+      "number": 63,
+      "id": 14804,
+      "question": "<p>Sashi started a business investing Rs. 75,000. After 3 months, shikha joined with capital of Rs. 60,000. If at the end of the year total the profit was Rs. 16,000. Then, what will shikha's share in it?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Rs. 5,000</p>",
+        "B": "<p>Rs. 6,000</p>",
+        "C": "<p>Rs. 8,000</p>",
+        "D": "<p>Rs. 9,000</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>To find shikha's share, we first calculate the ratio of the investments. Sashi invested Rs. 75,000 for 12 months, and shikha invested Rs. 60,000 for 9 months. The total investment is Rs. 75,000 \\(\\\\times\\) 12 + Rs. 60,000 \\(\\\\times\\) 9. The share of profit is then distributed in the ratio of their investments.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 64,
+      "id": 14805,
+      "question": "<p>The sum of two numbers is 15 and their product is 50. Then find the ratio of first and second number.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>5 : 10</p>",
+        "B": "<p>10 : -5</p>",
+        "C": "<p>3 : 5</p>",
+        "D": "<p>15 : 50</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Let the two numbers be \\(x\\) and \\(y\\). We have the equations: \\(x + y = 15\\) and \\(xy = 50\\). Solving these, we find the numbers are \\(5\\) and \\(10\\). Thus, the ratio is \\(5 : 10\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 65,
+      "id": 14816,
+      "question": "<p>The ratio of the ages of A and B is 3 : 5; if B is 8 years elder to A then what is the ages of A?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>12</p>",
+        "B": "<p>14</p>",
+        "C": "<p>16</p>",
+        "D": "<p>18</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Let the ages of A and B be represented as \\(3x\\) and \\(5x\\) respectively. Given that B is 8 years older than A, we can set up the equation \\(5x - 3x = 8\\). Solving this gives \\(2x = 8\\) or \\(x = 4\\). Therefore, the age of A is \\(3x = 3 \\times 4 = 12\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 66,
+      "id": 20398,
+      "question": "If a:b = 2:3 and b:c = 4:5, then what is the ratio a:b:c?",
+      "question_image": null,
+      "options": {
+        "A": "2:3:5",
+        "B": "8:12:15",
+        "C": "6:8:10",
+        "D": "4:6:5"
+      },
+      "correct_answer": "B",
+      "solution": "Given a:b = 2:3 and b:c = 4:5. Make the common term b equal by multiplying the first ratio by 4 and the second by 3. Thus, a:b = 8:12 and b:c = 12:15. Therefore, a:b:c = 8:12:15.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 20435,
+      "question": "<p>A sum of Rs. 9,600 is divided among A, B, and C in the ratio 3:5:8. How much more does C receive than A?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Rs. 2,400</p>",
+        "B": "<p>Rs. 3,000</p>",
+        "C": "<p>Rs. 3,600</p>",
+        "D": "<p>Rs. 4,000</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The total ratio = 3 + 5 + 8 = 16. One part = 9,600/16 = Rs. 600. A receives 3 × 600 = Rs. 1,800, while C receives 8 × 600 = Rs. 4,800. Difference = 4,800 − 1,800 = Rs. 3,000.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 20436,
+      "question": "The ratio of two numbers is 7:9. If 12 is added to each number, the ratio becomes 9:11. What is the smaller number?",
+      "question_image": null,
+      "options": {
+        "A": "36",
+        "B": "42",
+        "C": "48",
+        "D": "54"
+      },
+      "correct_answer": "B",
+      "solution": "Let the numbers be 7x and 9x. After adding 12, (7x + 12)/(9x + 12) = 9/11. Therefore, 77x + 132 = 81x + 108. Hence, 24 = 4x, so x = 6. The smaller number is 7 × 6 = 42.",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 20437,
+      "question": "<p>Three numbers are in the ratio 2:3:5. If the difference between the largest and the smallest number is 36, what is the sum of the three numbers?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>72</p>",
+        "B": "<p>90</p>",
+        "C": "<p>108</p>",
+        "D": "<p>120</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Let the numbers be 2x, 3x, and 5x. The difference between the largest and smallest is 5x − 2x = 3x = 36. Therefore, x = 12. The sum is 2x + 3x + 5x = 10x = 120.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 20438,
+      "question": "If 40% of A = 2/5 of B, what is the ratio A:B?",
+      "question_image": null,
+      "options": {
+        "A": "1:1",
+        "B": "2:1",
+        "C": "1:2",
+        "D": "4:5"
+      },
+      "correct_answer": "A",
+      "solution": "Since 40% of A = 2/5 of B, we have 40A/100 = 2B/5. This simplifies to 2A/5 = 2B/5, giving A = B. Therefore, A:B = 1:1.",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 20439,
+      "question": "A person's expenditure and savings are in the ratio 7:3. If his income increases by 20% and his expenditure increases by 10%, by what percentage do his savings increase?",
+      "question_image": null,
+      "options": {
+        "A": "30%",
+        "B": "40%",
+        "C": "43⅓%",
+        "D": "50%"
+      },
+      "correct_answer": "C",
+      "solution": "Let expenditure = 7x and savings = 3x. Therefore, income = 10x. New income = 12x, while new expenditure = 7.7x. New savings = 12x − 7.7x = 4.3x. Increase in savings = 4.3x − 3x = 1.3x. Percentage increase = (1.3/3) × 100 = 43⅓%. Hence, option_3 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 20446,
+      "question": "The ratio of the present ages of A and B is 4:5. After 8 years, their ages will be in the ratio 5:6. What is the present age of A?",
+      "question_image": null,
+      "options": {
+        "A": "24 years",
+        "B": "28 years",
+        "C": "32 years",
+        "D": "36 years"
+      },
+      "correct_answer": "C",
+      "solution": "Let the present ages of A and B be 4x and 5x. After 8 years, (4x + 8)/(5x + 8) = 5/6. Therefore, 24x + 48 = 25x + 40, giving x = 8. Hence, A's present age = 4 × 8 = 32 years.",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 20447,
+      "question": "A sum of Rs. 18,000 is divided among A, B, and C in the ratio 2:3:4. How much does B receive?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 4,000",
+        "B": "Rs. 5,000",
+        "C": "Rs. 6,000",
+        "D": "Rs. 8,000"
+      },
+      "correct_answer": "C",
+      "solution": "The total ratio = 2 + 3 + 4 = 9. One part = Rs. 18,000/9 = Rs. 2,000. B's share = 3 × Rs. 2,000 = Rs. 6,000. Therefore, option_3 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 20448,
+      "question": "If x:y = 3:4 and y:z = 8:9, then what is x:z?",
+      "question_image": null,
+      "options": {
+        "A": "2:3",
+        "B": "3:2",
+        "C": "4:9",
+        "D": "6:9"
+      },
+      "correct_answer": "A",
+      "solution": "Given x:y = 3:4 and y:z = 8:9. Make the common term y equal to 8 by multiplying the first ratio by 2. Thus, x:y = 6:8. Since y:z = 8:9, we get x:y:z = 6:8:9. Therefore, x:z = 6:9 = 2:3.",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 14802,
+      "question": "In a mixture of 60 litres, the ratio of milk and water is 2 : 1. If this ratio is to be 1 : 2, then the quantity of water to be further added is:",
+      "question_image": null,
+      "options": {
+        "A": "20 litres",
+        "B": "30 litres",
+        "C": "40 litres",
+        "D": "60 litres"
+      },
+      "correct_answer": "D",
+      "solution": "In a mixture of 60 litres, the ratio of milk to water is 2:1, meaning there are 40 litres of milk and 20 litres of water. To change the ratio to 1:2, we need the amount of water to be double the milk, which means 40 litres of water. Therefore, we need to add \\(40 - 20 = 20\\) litres of water. Thus, the answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 76,
+      "id": 14801,
+      "question": "<p>The ratio of Rita's age to her mother's age is 3:83:8. The difference between their ages is <strong>35 years</strong>. What will be the ratio of their ages <strong>after 7 years</strong>?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>7 : 12</p>",
+        "B": "<p>4:9</p>",
+        "C": "<p>38 : 43</p>",
+        "D": "<p>42 : 47</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Let Rita's present age be \\(3x\\) years and her mother's present age be \\(8x\\) years.</p><p>Given,</p><p>\\[<br>8x-3x=35<br>\\]</p><p>\\[<br>5x=35<br>\\]</p><p>\\[<br>x=7<br>\\]</p><p>Therefore,</p><p>\\[<br>\\text{Rita's age}=3(7)=21\\text{ years}<br>\\]</p><p>\\[<br>\\text{Mother's age}=8(7)=56\\text{ years}<br>\\]</p><p>After \\(7\\) years,</p><p>\\[<br>\\text{Rita's age}=21+7=28\\text{ years}<br>\\]</p><p>\\[<br>\\text{Mother's age}=56+7=63\\text{ years}<br>\\]</p><p>Hence, the ratio of their ages after \\(7\\) years is</p><p>\\[<br>28:63<br>\\]</p><p>Dividing both terms by \\(7\\),</p><p>\\[<br>\\boxed{4:9}<br>\\]</p><p>Therefore, the correct answer is</p><p>\\[<br>\\boxed{4:9}<br>\\]</p><p>&nbsp;</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 77,
+      "id": 14808,
+      "question": "A businessman mixes two varieties of tea in the ratio 2 : 5 and sells the mixtures at Rs 40 per kg. If the cost of the two varieties respectively be Rs. 45 per kg, would be his profit percent?",
+      "question_image": null,
+      "options": {
+        "A": "13",
+        "B": "14.37",
+        "C": "16",
+        "D": "None of these"
+      },
+      "correct_answer": "D",
+      "solution": "The cost price of the mixture is calculated based on the ratio of tea varieties. The weighted average cost price is \\(\\frac{2 \\times 45 + 5 \\times 45}{2 + 5} = 45\\). Selling price is Rs. 40 per kg. Since the selling price is less than the cost price, there is no profit, thus the answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 78,
+      "id": 14809,
+      "question": "The salaries A, B, C are in the ratio 2 : 3 : 5. If the increments of 15%, 10% and 20% are allowed respectively in their salaries, then what will be new ratio of their salaries?",
+      "question_image": null,
+      "options": {
+        "A": "3 : 3 : 10",
+        "B": "10 : 11 : 20",
+        "C": "23 : 33 : 60",
+        "D": "Can't be determined"
+      },
+      "correct_answer": "C",
+      "solution": "Let the salaries of A, B, and C be \\(2x, 3x, 5x\\). After increments, their new salaries are \\(2x \\times 1.15, 3x \\times 1.10, 5x \\times 1.20\\). This gives new salaries of \\(2.3x, 3.3x, 6x\\). The new ratio is \\(2.3 : 3.3 : 6\\) which simplifies to \\(23 : 33 : 60\\). Hence, the answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 79,
+      "id": 14810,
+      "question": "<p>A sum of money is to be distributed among A, B, C, D in the proportion of 5 : 2 : 4 : 3. If C gets Rs. 1000 more than D, what is B's share?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Rs. 500</p>",
+        "B": "<p>Rs. 1500</p>",
+        "C": "<p>Rs. 2000</p>",
+        "D": "<p>Rs. 2500</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Let the shares of A, B, C, and D be represented as \\(5x, 2x, 4x,\\) and \\(3x\\) respectively. According to the problem, we have \\(4x = 3x + 1000\\). Solving this gives us \\(x = 1000\\). Therefore, B's share is \\(2x = 2 \\times 1000 = 2000\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 80,
+      "id": 14811,
+      "question": "<p>If Rs. 782 be divided into three parts, proportional to \\(\\frac{1}{2} : \\frac{2}{3} : \\frac{3}{4}\\), then the first part is;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Rs. 204</p>",
+        "B": "<p>Rs. 198</p>",
+        "C": "<p>Rs. 196</p>",
+        "D": "<p>None of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>To find the first part, we first calculate the total ratio. The ratios are converted to a common denominator and summed up. Then, we determine the first part by multiplying the total amount by the fraction of the first ratio. The calculations yield that the first part is Rs. 204.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 81,
+      "id": 14812,
+      "question": "<p>A, B, C did a work together and earned Rs. 195. If the ratio of work of A, B and C be as 4 : 6 : 3 the money obtained by C is;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Rs 90</p>",
+        "B": "<p>Rs 60</p>",
+        "C": "<p>Rs 45</p>",
+        "D": "<p>Rs 30</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To find the money obtained by C, we first calculate the total parts of the ratio: \\(4 + 6 + 3 = 13\\). The share of C is \\(\\frac{3}{13}\\) of the total earnings. Therefore, the money obtained by C is \\(\\frac{3}{13} \\times 195 = 45\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 82,
+      "id": 14813,
+      "question": "<p>Divide Rs. 53 among A, B and C so that A may receive Rs. 7 more than B and B may receive Rs. 8 more than C.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0, 15, 18</p>",
+        "B": "<p>18, 10, 25</p>",
+        "C": "<p>20, 12, 27</p>",
+        "D": "<p>25, 18, 10</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Let the amounts received by C be \\(x\\). Then, B receives \\(x + 8\\) and A receives \\(x + 8 + 7 = x + 15\\). The total is given by \\(x + (x + 8) + (x + 15) = 53\\). Simplifying gives \\(3x + 23 = 53\\), leading to \\(3x = 30\\) or \\(x = 10\\). Thus, C receives Rs. 10, B receives Rs. 18, and A receives Rs. 25.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 83,
+      "id": 14814,
+      "question": "If \\(\\frac{N + N}{N^2} = 1\\), then the value of N is;",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{1}{2}\\)",
+        "B": "1",
+        "C": "2",
+        "D": "3"
+      },
+      "correct_answer": "C",
+      "solution": "By simplifying the equation, we can find that \\(N = 2\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 14815,
+      "question": "<p>If \\(A : B = 5 : 7\\) and \\(B : C = 3 : 5\\), then \\(A : C\\) is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>15 : 21 : 35</p>",
+        "B": "<p>15 : 12 : 35</p>",
+        "C": "<p>14 : 20 : 34</p>",
+        "D": "<p>20 : 35 : 45</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>To find \\(A : C\\), we can use the given ratios. From \\(A : B = 5 : 7\\) and \\(B : C = 3 : 5\\), we can express \\(A\\) in terms of \\(C\\). First, we find a common term for \\(B\\). Let \\(B = 21\\) (the least common multiple of 7 and 3). Then, \\(A = \\frac{5}{7} \\times 21 = 15\\) and \\(C = \\frac{5}{3} \\times 21 = 35\\). Thus, \\(A : C = 15 : 35\\), and the combined ratio is \\(15 : 21 : 35\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 85,
+      "id": 14807,
+      "question": "The number of students in private and public campuses in BBA first semester is at the ratio 3 : 5. If 20 students are increased, the ratio changed to 5 : 7. The total number of students in two types of campuses before the increased was",
+      "question_image": null,
+      "options": {
+        "A": "70",
+        "B": "80",
+        "C": "60",
+        "D": "90"
+      },
+      "correct_answer": "B",
+      "solution": "Let the number of students in private and public campuses be \\(3x\\) and \\(5x\\) respectively. After adding 20 students, the new ratio becomes \\(5 : 7\\). Setting up the equation: \\(\\frac{3x + 20}{5x + 20} = \\frac{5}{7}\\) leads to \\(21x + 420 = 25x + 100\\). Solving gives \\(x = 10\\). Thus, the total number of students is \\(3x + 5x = 80\\), making the answer B.",
+      "difficulty": 2
+    },
+    {
+      "number": 86,
+      "id": 14806,
+      "question": "A mixture of 40 liters of milk and water contains 10%. The quantity of water that must be added to make water 20% in the new mixture is",
+      "question_image": null,
+      "options": {
+        "A": "10 liters",
+        "B": "12 liters",
+        "C": "5 liters",
+        "D": "15 liters"
+      },
+      "correct_answer": "C",
+      "solution": "In a 40-liter mixture with 10% water, the amount of water is \\(4\\) liters. To make the water 20% in the new mixture, let \\(x\\) be the amount of water added. The new total volume will be \\(40 + x\\) liters. We set up the equation: \\(\\frac{4 + x}{40 + x} = 0.2\\). Solving gives \\(x = 5\\) liters. Therefore, the answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 87,
+      "id": 14798,
+      "question": "<p>The sides of a triangle are in the ratio \\( \\frac{1}{2}\\) : \\(\\frac{1}{3}\\) : \\(\\frac{1}{4} \\) and its perimeter is 104 cm. The length of the longest side is:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>26 cm</p>",
+        "B": "<p>32 cm</p>",
+        "C": "<p>52 cm</p>",
+        "D": "<p>48 cm</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>To find the sides of the triangle, we first convert the ratios to a common denominator. The least common multiple of 2, 3, and 4 is 12. Thus, the ratios become: (6 : 4 : 3). Let the sides be ( 6x, 4x, 3x ). The perimeter is given by: ( 6x + 4x + 3x = 104) which simplifies to ( 13x = 104 ). Therefore, x = \\(\\frac{104}{13}\\) = 8 . The longest side is ( 6x = 6 \\times 8 = 48 &nbsp;cm).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 88,
+      "id": 14799,
+      "question": "<p>If 60% of A = 3/4 &nbsp;of B, then A : B is:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>4 : 5</p>",
+        "B": "<p>5 : 4</p>",
+        "C": "<p>9 : 20</p>",
+        "D": "<p>20 : 9</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Given \\(60\\% \\text{ of } A = \\frac{3}{4} B\\), we can express this as \\(0.6A = \\frac{3}{4}B\\). Rearranging gives \\(A = \\frac{3}{4 \\times 0.6}B = \\frac{3}{2.4}B = \\frac{5}{4}B\\). Thus, the ratio \\(A : B = 5 : 4\\). Therefore, the answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 89,
+      "id": 14800,
+      "question": "If 2A = 3B = 4C, then A : B : C is equal to:",
+      "question_image": null,
+      "options": {
+        "A": "2 : 3 : 4",
+        "B": "3 : 4 : 6",
+        "C": "6 : 4 : 3",
+        "D": "None of these"
+      },
+      "correct_answer": "C",
+      "solution": "From the equation \\(2A = 3B = 4C\\), we can express A, B, and C in terms of a common variable k: \\(A = \\frac{3}{2}k\\), \\(B = \\frac{2}{3}k\\), and \\(C = \\frac{1}{2}k\\). To find the ratio, we express them as \\(A : B : C = \\frac{3}{2}k : \\frac{2}{3}k : \\frac{1}{2}k\\). Simplifying gives us the ratio 6 : 4 : 3. Thus, the answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 90,
+      "id": 20449,
+      "question": "The incomes of A and B are in the ratio 5:7, while their expenditures are in the ratio 3:5. If both save Rs. 4,000 per month, what is the income of B?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 10,000",
+        "B": "Rs. 12,000",
+        "C": "Rs. 14,000",
+        "D": "Rs. 16,000"
+      },
+      "correct_answer": "C",
+      "solution": "Let the incomes be 5x and 7x, and expenditures be 3y and 5y. Since both save Rs. 4,000, we have 5x − 3y = 4,000 and 7x − 5y = 4,000. Subtracting gives 2x − 2y = 0, so x = y. Therefore, 5x − 3x = 4,000, giving 2x = 4,000 and x = 2,000. Hence, B's income = 7 × 2,000 = Rs. 14,000.",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 20450,
+      "question": "<p>Two numbers are in the ratio 3:7. If 12 is added to each number, their ratio becomes 5:9. What is the smaller number?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>15</p>",
+        "B": "<p>18</p>",
+        "C": "<p>21</p>",
+        "D": "<p>24</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Let the numbers be 3x and 7x. After adding 12, (3x + 12)/(7x + 12) = 5/9. Thus, 27x + 108 = 35x + 60, so 48 = 8x and x = 6. Therefore, the smaller number = 3 × 6 = 18.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 35799,
+      "question": "Two numbers are in the ratio 4 : 5. If their sum is 180, find the larger number.",
+      "question_image": null,
+      "options": {
+        "A": "80",
+        "B": "90",
+        "C": "100",
+        "D": "110"
+      },
+      "correct_answer": "C",
+      "solution": "Let the numbers be \\(4x\\) and \\(5x\\).\n\\[4x+5x=180\\]\n\\[9x=180\\Rightarrow x=20\\]\nLarger number:\n\\[5x=5\\times20=100\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 35800,
+      "question": "Two numbers are in the ratio 7 : 4. If their difference is 45, find the larger number.",
+      "question_image": null,
+      "options": {
+        "A": "90",
+        "B": "100",
+        "C": "105",
+        "D": "120"
+      },
+      "correct_answer": "C",
+      "solution": "Let the numbers be \\(7x\\) and \\(4x\\).\n\\[7x-4x=45\\]\n\\[3x=45\\Rightarrow x=15\\]\nLarger number:\n\\[7x=7\\times15=105\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 35801,
+      "question": "Two numbers are in the ratio 5 : 7. If 6 is added to each number, the ratio becomes 4 : 5. Find the smaller original number.",
+      "question_image": null,
+      "options": {
+        "A": "8",
+        "B": "10",
+        "C": "12",
+        "D": "14"
+      },
+      "correct_answer": "B",
+      "solution": "Let the original numbers be \\(5x\\) and \\(7x\\).\n\\[\\frac{5x+6}{7x+6}=\\frac{4}{5}\\]\nCross-multiplying:\n\\[25x+30=28x+24\\]\n\\[3x=6\\Rightarrow x=2\\]\nSmaller original number:\n\\[5x=5\\times2=10\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 35802,
+      "question": "The present ages of A and B are in the ratio 4 : 5. After 8 years, their ages will be in the ratio 6 : 7. Find the sum of their present ages.",
+      "question_image": null,
+      "options": {
+        "A": "32 years",
+        "B": "34 years",
+        "C": "36 years",
+        "D": "40 years"
+      },
+      "correct_answer": "C",
+      "solution": "Let their present ages be \\(4x\\) and \\(5x\\).\nAfter 8 years:\n\\[\\frac{4x+8}{5x+8}=\\frac{6}{7}\\]\nCross-multiplying:\n\\[28x+56=30x+48\\]\n\\[2x=8\\Rightarrow x=4\\]\nPresent ages are 16 and 20 years.\n\\[16+20=36\\text{ years}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 35803,
+      "question": "The present ages of two persons are in the ratio 3 : 4. Five years ago, their ages were in the ratio 2 : 3. Find the sum of their present ages.",
+      "question_image": null,
+      "options": {
+        "A": "30 years",
+        "B": "35 years",
+        "C": "40 years",
+        "D": "45 years"
+      },
+      "correct_answer": "B",
+      "solution": "Let their present ages be \\(3x\\) and \\(4x\\).\nFive years ago:\n\\[\\frac{3x-5}{4x-5}=\\frac{2}{3}\\]\nCross-multiplying:\n\\[9x-15=8x-10\\]\n\\[x=5\\]\nPresent ages are 15 and 20 years.\n\\[15+20=35\\text{ years}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 35804,
+      "question": "The ratio of boys to girls in a class is 7 : 5. If 8 more girls join the class, the ratio becomes 7 : 6. Find the original total number of students.",
+      "question_image": null,
+      "options": {
+        "A": "84",
+        "B": "90",
+        "C": "96",
+        "D": "104"
+      },
+      "correct_answer": "C",
+      "solution": "Let boys and girls initially be \\(7x\\) and \\(5x\\).\nAfter 8 girls join:\n\\[\\frac{7x}{5x+8}=\\frac{7}{6}\\]\nCross-multiplying:\n\\[42x=35x+56\\]\n\\[7x=56\\Rightarrow x=8\\]\nOriginal total students:\n\\[7x+5x=12\\times8=96\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 35805,
+      "question": "A mixture contains milk and water in the ratio 5 : 3. If 8 litres of water are added, the ratio becomes 5 : 4. Find the original quantity of the mixture.",
+      "question_image": null,
+      "options": {
+        "A": "48 litres",
+        "B": "56 litres",
+        "C": "64 litres",
+        "D": "72 litres"
+      },
+      "correct_answer": "C",
+      "solution": "Let milk and water initially be \\(5x\\) and \\(3x\\).\nAfter adding 8 litres of water:\n\\[\\frac{5x}{3x+8}=\\frac{5}{4}\\]\nCross-multiplying:\n\\[20x=15x+40\\]\n\\[5x=40\\Rightarrow x=8\\]\nOriginal mixture:\n\\[5x+3x=8\\times8=64\\text{ litres}\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 35806,
+      "question": "A 40-litre mixture contains milk and water in the ratio 3 : 2. Ten litres of the mixture are removed and replaced with 10 litres of water. Find the final ratio of milk to water.",
+      "question_image": null,
+      "options": {
+        "A": "3 : 4",
+        "B": "9 : 11",
+        "C": "4 : 5",
+        "D": "5 : 7"
+      },
+      "correct_answer": "B",
+      "solution": "Initial milk:\n\\[40\\times\\frac{3}{5}=24\\text{ litres}\\]\nInitial water:\n\\[40\\times\\frac{2}{5}=16\\text{ litres}\\]\nTen litres removed contain 6 litres of milk and 4 litres of water.\nMilk remaining:\n\\[24-6=18\\]\nWater after replacement:\n\\[16-4+10=22\\]\nFinal ratio:\n\\[18:22=9:11\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 35807,
+      "question": "Find the third proportional to 12 and 18.",
+      "question_image": null,
+      "options": {
+        "A": "24",
+        "B": "27",
+        "C": "30",
+        "D": "36"
+      },
+      "correct_answer": "B",
+      "solution": "Let the third proportional be x.\n\\[12:18=18:x\\]\n\\[12x=18\\times18\\]\n\\[x=\\frac{324}{12}=27\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 35808,
+      "question": "Find the fourth proportional to 8, 12 and 18.",
+      "question_image": null,
+      "options": {
+        "A": "24",
+        "B": "25",
+        "C": "27",
+        "D": "30"
+      },
+      "correct_answer": "C",
+      "solution": "Let the fourth proportional be x.\n\\[8:12=18:x\\]\nCross-multiplying:\n\\[8x=12\\times18\\]\n\\[x=\\frac{216}{8}=27\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 35809,
+      "question": "Find the mean proportional between 9 and 25.",
+      "question_image": null,
+      "options": {
+        "A": "12",
+        "B": "15",
+        "C": "18",
+        "D": "20"
+      },
+      "correct_answer": "B",
+      "solution": "Let the mean proportional be x.\n\\[9:x=x:25\\]\n\\[x^2=9\\times25\\]\n\\[x=\\sqrt{225}=15\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 103,
+      "id": 35810,
+      "question": "Find the compound ratio of 2 : 3, 4 : 5 and 5 : 8.",
+      "question_image": null,
+      "options": {
+        "A": "1 : 2",
+        "B": "1 : 3",
+        "C": "2 : 3",
+        "D": "3 : 4"
+      },
+      "correct_answer": "B",
+      "solution": "Multiply all antecedents together and all consequents together.\n\\[2\\times4\\times5:3\\times5\\times8\\]\n\\[=40:120\\]\nSimplifying:\n\\[=1:3\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 35811,
+      "question": "The duplicate ratio of 3 : 5 is:",
+      "question_image": null,
+      "options": {
+        "A": "6 : 10",
+        "B": "9 : 25",
+        "C": "3 : 25",
+        "D": "5 : 9"
+      },
+      "correct_answer": "B",
+      "solution": "The duplicate ratio is obtained by squaring both terms.\n\\[3^2:5^2\\]\n\\[=9:25\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 35798,
+      "question": "If \\(\\frac{3}{4}\\) of A is equal to \\(\\frac{5}{6}\\) of B, find the ratio A : B.",
+      "question_image": null,
+      "options": {
+        "A": "9 : 10",
+        "B": "10 : 9",
+        "C": "5 : 6",
+        "D": "6 : 5"
+      },
+      "correct_answer": "B",
+      "solution": "Given:\n\\[\\frac{3}{4}A=\\frac{5}{6}B\\]\nCross-multiplying:\n\\[18A=20B\\]\n\\[\\frac{A}{B}=\\frac{20}{18}=\\frac{10}{9}\\]\nTherefore, A : B = 10 : 9.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 106,
+      "id": 35797,
+      "question": "If A : B = 3 : 5 and B : C = 4 : 7, find A : B : C.",
+      "question_image": null,
+      "options": {
+        "A": "12 : 20 : 35",
+        "B": "12 : 15 : 28",
+        "C": "15 : 20 : 35",
+        "D": "12 : 20 : 28"
+      },
+      "correct_answer": "A",
+      "solution": "Given:\n\\[A:B=3:5,\\quad B:C=4:7\\]\nMake the common term B equal.\n\\[A:B=12:20\\]\n\\[B:C=20:35\\]\nTherefore:\n\\[A:B:C=12:20:35\\]\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 107,
+      "id": 20451,
+      "question": "The ratio of students who passed to those who failed in an examination is 7:2. If 20 more students had passed, the ratio would have been 9:2. How many students failed?",
+      "question_image": null,
+      "options": {
+        "A": "15",
+        "B": "20",
+        "C": "25",
+        "D": "30"
+      },
+      "correct_answer": "B",
+      "solution": "Let the numbers of passed and failed students be 7x and 2x. According to the second condition, (7x + 20)/(2x) = 9/2. Therefore, 14x + 40 = 18x, so 4x = 40 and x = 10. Hence, the number of failed students = 2 × 10 = 20.",
+      "difficulty": 1
+    },
+    {
+      "number": 108,
+      "id": 20452,
+      "question": "A and B invest money in a business in the ratio 3:5. A keeps his money invested for 8 months, while B keeps his money invested for 6 months. What is the ratio of their profits?",
+      "question_image": null,
+      "options": {
+        "A": "4:5",
+        "B": "3:4",
+        "C": "2:3",
+        "D": "5:6"
+      },
+      "correct_answer": "A",
+      "solution": "Profit is proportional to capital × time. Therefore, A:B = 3 × 8 : 5 × 6 = 24:30 = 4:5. Hence, the ratio of their profits is 4:5.",
+      "difficulty": 1
+    },
+    {
+      "number": 109,
+      "id": 20453,
+      "question": "The ratio of milk to water in a mixture is 5:3. If 16 litres of water are added, the ratio becomes 5:7. What was the original quantity of the mixture?",
+      "question_image": null,
+      "options": {
+        "A": "24 litres",
+        "B": "28 litres",
+        "C": "32 litres",
+        "D": "40 litres"
+      },
+      "correct_answer": "C",
+      "solution": "Let the quantities of milk and water be 5x and 3x. After adding 16 litres of water, the new ratio is 5:7. Thus, 5x/(3x + 16) = 5/7. Therefore, 35x = 15x + 80, so 20x = 80 and x = 4. Original mixture = 5x + 3x = 8x = 32 litres.",
+      "difficulty": 1
+    },
+    {
+      "number": 110,
+      "id": 20455,
+      "question": "The ratio of the sides of two squares is 3:5. What is the ratio of their areas?",
+      "question_image": null,
+      "options": {
+        "A": "3:5",
+        "B": "6:10",
+        "C": "9:25",
+        "D": "12:25"
+      },
+      "correct_answer": "C",
+      "solution": "The area of a square is proportional to the square of its side. Therefore, the ratio of areas = 3²:5² = 9:25. Hence, option_3 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 111,
+      "id": 20457,
+      "question": "A sum of Rs. 25,000 is divided among A, B and C in the ratio 2:3:5. What is the difference between C's share and A's share?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 5,000",
+        "B": "Rs. 7,500",
+        "C": "Rs. 8,000",
+        "D": "Rs. 10,000"
+      },
+      "correct_answer": "B",
+      "solution": "Total ratio = 2 + 3 + 5 = 10. One part = Rs. 25,000/10 = Rs. 2,500. A receives Rs. 5,000 and C receives Rs. 12,500. Difference = Rs. 12,500 − Rs. 5,000 = Rs. 7,500. Hence, option_2 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 112,
+      "id": 20458,
+      "question": "The ratio of the ages of a father and his son is 7:2. If the difference between their ages is 25 years, what will be the ratio of their ages after 5 years?",
+      "question_image": null,
+      "options": {
+        "A": "8:3",
+        "B": "4:3",
+        "C": "3:2",
+        "D": "9:4"
+      },
+      "correct_answer": "A",
+      "solution": "Let their ages be 7x and 2x. Their difference is 5x = 25, so x = 5. Therefore, their present ages are 35 and 10 years. After 5 years, their ages will be 40 and 15 years. Thus, the ratio is 40:15 = 8:3. Hence, option_1 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 20459,
+      "question": "If A:B = 5:6 and B:C = 9:10, then what is A:C?",
+      "question_image": null,
+      "options": {
+        "A": "3:4",
+        "B": "5:9",
+        "C": "15:20",
+        "D": "3:2"
+      },
+      "correct_answer": "A",
+      "solution": "Given A:B = 5:6 and B:C = 9:10. Make B common by multiplying the first ratio by 3 and the second ratio by 2. Thus, A:B = 15:18 and B:C = 18:20. Therefore, A:C = 15:20 = 3:4. Hence, option_1 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 20460,
+      "question": "<p>The ratio of boys to girls in a school is 7:5. If 24 boys and 12 girls join the school, the ratio becomes 3:2. How many boys were there originally?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>84</p>",
+        "B": "<p>98</p>",
+        "C": "<p>105</p>",
+        "D": "<p>112</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Let the original numbers be 7x and 5x. After the new admissions, (7x + 24)/(5x + 12) = 3/2. Therefore, 14x + 48 = 15x + 36, giving x = 12. Original number of boys = 7 × 12 = 84.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 20461,
+      "question": "A and B invest in a business in the ratio 4:5. A invests for 9 months and B invests for 6 months. What is the ratio of their profits?",
+      "question_image": null,
+      "options": {
+        "A": "4:5",
+        "B": "6:5",
+        "C": "5:6",
+        "D": "3:2"
+      },
+      "correct_answer": "B",
+      "solution": "Profit is proportional to capital multiplied by time. Therefore, A:B = 4 × 9 : 5 × 6 = 36:30 = 6:5. Hence, option_2 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 116,
+      "id": 20462,
+      "question": "The ratio of the lengths of two rectangular fields is 3:5 and the ratio of their breadths is 4:7. What is the ratio of their areas?",
+      "question_image": null,
+      "options": {
+        "A": "12:35",
+        "B": "15:28",
+        "C": "3:7",
+        "D": "4:5"
+      },
+      "correct_answer": "A",
+      "solution": "Area of a rectangle = length × breadth. Therefore, the ratio of areas = (3 × 4):(5 × 7) = 12:35. Hence, option_1 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 117,
+      "id": 20463,
+      "question": "The monthly incomes of A and B are in the ratio 3:4, while their expenditures are in the ratio 2:3. If both save Rs. 6,000 per month, what is B's income?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 18,000",
+        "B": "Rs. 20,000",
+        "C": "Rs. 24,000",
+        "D": "Rs. 30,000"
+      },
+      "correct_answer": "C",
+      "solution": "Let incomes be 3x and 4x, and expenditures be 2y and 3y. Since each saves Rs. 6,000, we have 3x − 2y = 6,000 and 4x − 3y = 6,000. Subtracting gives x = y. Therefore, 3x − 2x = 6,000, so x = 6,000. Hence, B's income = 4 × 6,000 = Rs. 24,000.",
+      "difficulty": 1
+    },
+    {
+      "number": 118,
+      "id": 20464,
+      "question": "Three numbers are in the ratio 3:4:7. If their sum is 98, what is the difference between the largest and the smallest number?",
+      "question_image": null,
+      "options": {
+        "A": "21",
+        "B": "28",
+        "C": "35",
+        "D": "42"
+      },
+      "correct_answer": "B",
+      "solution": "Total ratio = 3 + 4 + 7 = 14. One part = 98/14 = 7. Therefore, the numbers are 21, 28, and 49. The difference between the largest and smallest is 49 − 21 = 28. Hence, option_2 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 119,
+      "id": 20465,
+      "question": "A mixture contains milk and water in the ratio 7:3. If 20 litres of water are added, the ratio becomes 7:5. What was the original quantity of the mixture?",
+      "question_image": null,
+      "options": {
+        "A": "80 litres",
+        "B": "90 litres",
+        "C": "100 litres",
+        "D": "120 litres"
+      },
+      "correct_answer": "C",
+      "solution": "Let the quantities of milk and water be 7x and 3x. After adding 20 litres of water, the ratio becomes 7:5. Therefore, 7x/(3x + 20) = 7/5. Cross-multiplying gives 35x = 21x + 140, so 14x = 140 and x = 10. Original mixture = 7x + 3x = 10x = 100 litres. Hence, option_3 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 120,
+      "id": 35812,
+      "question": "If A : B = 2 : 3 and B : C = 5 : 7, find A : B : C.",
+      "question_image": null,
+      "options": {
+        "A": "10 : 15 : 21",
+        "B": "10 : 12 : 21",
+        "C": "8 : 15 : 21",
+        "D": "10 : 15 : 28"
+      },
+      "correct_answer": "A",
+      "solution": "Given:\n\\[A:B=2:3,\\quad B:C=5:7\\]\nMake the common term B equal to 15.\n\\[A:B=10:15\\]\n\\[B:C=15:21\\]\nTherefore:\n\\[A:B:C=10:15:21\\]\nAnswer: A.",
+      "difficulty": 1
+    }
+  ]
+}

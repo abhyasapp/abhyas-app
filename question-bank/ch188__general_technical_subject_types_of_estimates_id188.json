@@ -1,0 +1,2138 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Types of estimates",
+  "chapter_id": 188,
+  "count": 142,
+  "questions": [
+    {
+      "number": 1,
+      "id": 6673,
+      "question": "The floor area included the area of the balcony up to ............",
+      "question_image": null,
+      "options": {
+        "A": "100%",
+        "B": "75%",
+        "C": "50%",
+        "D": "25%"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the floor area typically includes the area of balconies up to 50%. This is a standard measurement in construction and real estate.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 6750,
+      "question": "The expected out turn of brick work in cement mortar in foundation and plinth per mason per day, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1.00 m³",
+        "B": "1.25 m³",
+        "C": "1.50 m³",
+        "D": "1.75 m³"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the expected output of brick work in cement mortar for a mason is approximately 1.25 m³ per day, based on industry standards and practices.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 6751,
+      "question": "The number of corrugations in a GCI sheet is ..........",
+      "question_image": null,
+      "options": {
+        "A": "5",
+        "B": "10",
+        "C": "8",
+        "D": "7"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because a standard GCI (Galvanized Corrugated Iron) sheet typically has 10 corrugations per sheet, which provides structural strength and durability.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 6770,
+      "question": "In the detailed estimate the areas are worked out to the nearest ..........",
+      "question_image": null,
+      "options": {
+        "A": "0.001 m²",
+        "B": "0.01 m²",
+        "C": "0.05 m²",
+        "D": "0.005 m²"
+      },
+      "correct_answer": "B",
+      "solution": "In detailed estimates, areas are typically rounded to the nearest practical value for accuracy. The nearest value commonly used is \text{0.01 m²}, making option B the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 6771,
+      "question": "In the detailed estimate the volumes are worked out to the nearest ..........",
+      "question_image": null,
+      "options": {
+        "A": "0.001 m³",
+        "B": "0.01 m³",
+        "C": "0.05 m³",
+        "D": "0.005 m³"
+      },
+      "correct_answer": "B",
+      "solution": "Volumes in detailed estimates are also rounded to the nearest practical value. The standard rounding is to \text{0.01 m³}, thus option B is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 6775,
+      "question": "The size of the standard modular brick is ..........",
+      "question_image": null,
+      "options": {
+        "A": "19 cm × 9 cm × 9 cm",
+        "B": "20 cm × 9 cm × 9 cm",
+        "C": "20 cm × 10 cm × 9 cm",
+        "D": "20 cm × 10 cm × 10 cm"
+      },
+      "correct_answer": "A",
+      "solution": "The standard modular brick size is defined as \text{19 cm × 9 cm × 9 cm}. This is a widely accepted dimension in construction, making option A the correct choice.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 6776,
+      "question": "<p>In the case of unsewered areas, an additional provision for septic tank is usually ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1% of the building cost</p>",
+        "B": "<p>3 to 4% of the building cost</p>",
+        "C": "<p>10% of the building cost</p>",
+        "D": "<p>12 to 15% of the building cost</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>In unsewered areas, the additional provision for a septic tank is typically estimated to be around 3 to 4% of the building cost. This percentage accounts for the necessary infrastructure and installation costs associated with septic systems, making option B the correct choice.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 8,
+      "id": 6777,
+      "question": "The plinth area method is also known as ............",
+      "question_image": null,
+      "options": {
+        "A": "square rate method",
+        "B": "rectangular rate method",
+        "C": "triangular rate method",
+        "D": "none"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the plinth area method is also known as the square rate method, which is used for estimating costs based on the area of the building's plinth.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 6806,
+      "question": "In the analysis of rates, the profit for the contractor is generally taken as ..........",
+      "question_image": null,
+      "options": {
+        "A": "20%",
+        "B": "15%",
+        "C": "10%",
+        "D": "5%"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because in the analysis of rates, the profit margin for the contractor is generally taken as 10%. This is a common practice in construction cost estimation.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 6811,
+      "question": "As a rule of thumb percentage of steel in RCC columns is taken as ..........",
+      "question_image": null,
+      "options": {
+        "A": "1.0 to 5.0 percent",
+        "B": "5.0 to 10.0 percent",
+        "C": "10.0 to 15.0 percent",
+        "D": "15.0 to 20.0 percent"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the standard percentage of steel reinforcement in RCC columns typically ranges from 1.0 to 5.0 percent of the total concrete volume. This ensures adequate strength and stability.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 6819,
+      "question": "The unit of measurement of brick work in flat soiling is ..........",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "kg",
+        "C": "m²",
+        "D": "per m"
+      },
+      "correct_answer": "C",
+      "solution": "The unit of measurement for brickwork in flat soiling is expressed in square meters (m²). This unit reflects the area covered by the brickwork. Therefore, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 6820,
+      "question": "The unit of supply of ordinary cement bag ..........",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "ltr",
+        "C": "no",
+        "D": "m²"
+      },
+      "correct_answer": "C",
+      "solution": "The unit of supply for an ordinary cement bag is typically counted as 'no', which stands for 'number'. This indicates the quantity of bags supplied rather than a volume or weight measurement. Thus, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 6824,
+      "question": "The unit of measurement of coping is ..........",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "m",
+        "C": "kg",
+        "D": "m²"
+      },
+      "correct_answer": "B",
+      "solution": "The unit of measurement for coping, which refers to the top covering of a wall, is typically measured in meters (m). This is because coping is a linear measurement along the length of the wall. Therefore, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 6825,
+      "question": "<p>The cross-sectional area of 16 mm steel bar is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>200 mm²</p>",
+        "B": "<p>100 mm²</p>",
+        "C": "<p>256 mm²</p>",
+        "D": "<p>64 mm²</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The cross-sectional area of a circular steel bar can be calculated using the formula \\( A = \\frac{\\pi d^2}{4} \\). For a diameter of 16 mm, the area is \\( A = \\frac{\\pi (16)^2}{4} = 64\\pi \\,\\text{mm}^2 \\approx 201.06 \\,\\text{mm}^2 \\). Therefore, the correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 15,
+      "id": 6828,
+      "question": "Revised estimate is warranted when the sanctioned estimate exceeds, for whatever reason, by more than ..........",
+      "question_image": null,
+      "options": {
+        "A": "50%",
+        "B": "25%",
+        "C": "10%",
+        "D": "5%"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because a revised estimate is warranted when the sanctioned estimate exceeds the original by more than 5%. This threshold ensures that significant deviations are formally addressed.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 6909,
+      "question": "<p>The quantum of work of any item a skilled labour is supposed to turnout in a day is known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>unit work</p>",
+        "B": "<p>task work</p>",
+        "C": "<p>target work</p>",
+        "D": "<p>basic work</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The quantum of work that a skilled laborer is expected to complete in a day is referred to as task work. This term helps in measuring productivity and setting performance standards. Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 6749,
+      "question": "The unit of measurement of supply of pipe (diameter and type specified) is ..........",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "kg",
+        "C": "m²",
+        "D": "per m"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D. The unit of measurement for the supply of pipe, when diameter and type are specified, is typically measured 'per meter' (per m) to account for linear dimensions.",
+      "difficulty": 2
+    },
+    {
+      "number": 18,
+      "id": 6748,
+      "question": "The unit of measurement of sawing timber is ..........",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "kg",
+        "C": "m²",
+        "D": "per m"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the unit of measurement for sawing timber is in square meters (m²), which reflects the area of the timber being processed.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 6675,
+      "question": "The order of booking dimensions is ............",
+      "question_image": null,
+      "options": {
+        "A": "length, breadth, height",
+        "B": "breadth, length, height",
+        "C": "height, breadth, length",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the standard order for booking dimensions in construction is length, breadth, and height. This order is widely accepted in architectural practices.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 6676,
+      "question": "The rate of payment is made for 100 cu m (per % cu m) in case of ............",
+      "question_image": null,
+      "options": {
+        "A": "earth work in excavation",
+        "B": "rock cutting",
+        "C": "excavation in trenches for foundation",
+        "D": "all these above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the rate of payment for excavation work, including earthwork, rock cutting, and trench excavation for foundations, is typically calculated per 100 cubic meters. Thus, all options are applicable.",
+      "difficulty": 2
+    },
+    {
+      "number": 21,
+      "id": 6677,
+      "question": "The brick work is not measured in cu m in case of ............",
+      "question_image": null,
+      "options": {
+        "A": "one or more than one brick wall",
+        "B": "brick work in arches",
+        "C": "reinforced brick work",
+        "D": "half brick wall"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because brickwork is not measured in cubic meters for half brick walls. This is due to the different measurement standards applied to various types of brickwork.",
+      "difficulty": 2
+    },
+    {
+      "number": 22,
+      "id": 6709,
+      "question": "Minimum side lap required for asbestos cement sheets is ..........",
+      "question_image": null,
+      "options": {
+        "A": "4 cm",
+        "B": "10 cm",
+        "C": "15 cm",
+        "D": "25 cm"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the minimum side lap required for asbestos cement sheets is generally 4 cm. This overlap is necessary to prevent water ingress and ensure structural integrity.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 6710,
+      "question": "The thickness of CGI sheet is ..........",
+      "question_image": null,
+      "options": {
+        "A": "0.13-4 mm",
+        "B": "0.8-0.9 mm",
+        "C": "4-8 mm",
+        "D": "6-10 mm"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the thickness of CGI sheets typically ranges from 0.13 to 4 mm. This range is important for ensuring durability and suitability for various applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 6712,
+      "question": "The pitch of CGI iron sheet is ..........",
+      "question_image": null,
+      "options": {
+        "A": "3\"",
+        "B": "4\"",
+        "C": "5\"",
+        "D": "6\""
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the standard pitch of CGI (Corrugated Galvanized Iron) sheets is commonly 3 inches. This measurement is essential for proper installation and water drainage.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 6713,
+      "question": "If bearing is not specified for lintel during estimation, then the thickness of lintel is subjective minimum value ..........",
+      "question_image": null,
+      "options": {
+        "A": "12 cm",
+        "B": "15 cm",
+        "C": "20 cm",
+        "D": "30 cm"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because if the bearing for a lintel is not specified, the subjective minimum thickness is typically set at 12 cm. This ensures adequate support and structural integrity.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 6714,
+      "question": "The standard width of asbestos cement corrugated sheet is ..........",
+      "question_image": null,
+      "options": {
+        "A": "0.9 m",
+        "B": "1.05 m",
+        "C": "1.2 m",
+        "D": "1.35 m"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the standard width of asbestos cement corrugated sheets is generally recognized as 1.05 m. This dimension is commonly used in construction and building applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 6716,
+      "question": "The explosive for blasting is usually expressed in terms of ..........",
+      "question_image": null,
+      "options": {
+        "A": "explosive power",
+        "B": "volume of earthwork that can be blasted",
+        "C": "kilograms",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because explosives are typically measured in kilograms, which quantifies the amount of explosive material used for blasting operations. This measurement is crucial for determining the explosive power and effectiveness in various applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 6720,
+      "question": "Which one is overhead expenditure of the following items?",
+      "question_image": null,
+      "options": {
+        "A": "Rent and taxes",
+        "B": "Establishment charges",
+        "C": "Office stationary items",
+        "D": "Workmen's compensation"
+      },
+      "correct_answer": "D",
+      "solution": "Overhead expenditure refers to costs that are not directly tied to production but are necessary for running the business. Workmen's compensation is a mandatory overhead cost related to employee safety and welfare, making option D the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 29,
+      "id": 6721,
+      "question": "A revised estimate is prepared if the sanctioned estimate exceeds ............",
+      "question_image": null,
+      "options": {
+        "A": "2%",
+        "B": "5%",
+        "C": "8%",
+        "D": "10%"
+      },
+      "correct_answer": "B",
+      "solution": "A revised estimate is prepared when the sanctioned estimate exceeds 5%. This threshold ensures that any significant changes in project costs are adequately addressed, thus option B is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 6722,
+      "question": "In a detailed estimate the provision for contingencies is usually ............",
+      "question_image": null,
+      "options": {
+        "A": "1%",
+        "B": "3 to 5%",
+        "C": "10%",
+        "D": "12 to 15%"
+      },
+      "correct_answer": "B",
+      "solution": "In a detailed estimate, the provision for contingencies is typically set between 3 to 5%. This range accounts for unforeseen expenses during project execution, making option B the correct choice.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 6744,
+      "question": "The life of brick work work is generally assumed to ..........",
+      "question_image": null,
+      "options": {
+        "A": "100 year",
+        "B": "50 year",
+        "C": "75 year",
+        "D": "20 year"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the life of brick work is generally assumed to be around 100 years, reflecting its durability and longevity in construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 6746,
+      "question": "<p>The volume of cement in one bag is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.067 m³</p>",
+        "B": "<p>0.050 m³</p>",
+        "C": "<p>0.035 m³</p>",
+        "D": "<p>0.025 m³</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the volume of cement in one standard bag is approximately 0.035 m³, which is a commonly accepted measurement in construction.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 33,
+      "id": 6747,
+      "question": "The unit of measurement of plantation of tree (diameter and type specified) is ..........",
+      "question_image": null,
+      "options": {
+        "A": "kg",
+        "B": "m³",
+        "C": "m²",
+        "D": "per m"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the unit of measurement for the plantation of trees, considering diameter and type, is typically expressed as 'per meter' (per m) to denote spacing and quantity.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 6910,
+      "question": "When engineering departments undertake the works of other departments the amount charged towards design, supervision and execution, etc. is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "work charged establishment",
+        "B": "contingencies",
+        "C": "service charges",
+        "D": "centage charges"
+      },
+      "correct_answer": "D",
+      "solution": "When engineering departments undertake work for other departments, the charges for design, supervision, and execution are referred to as centage charges. This term encompasses the additional costs incurred for these services. Hence, the correct answer is D.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 6913,
+      "question": "<p>The contingency during preparation of estimate of any project in Nepalese context is limited to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>5%</p>",
+        "B": "<p>10%</p>",
+        "C": "<p>15%</p>",
+        "D": "<p>2.5%</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In the Nepalese context, the contingency during project estimates is typically limited to 5% of the total project cost. This percentage is considered adequate to cover unforeseen expenses while maintaining budgetary constraints. Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 6979,
+      "question": "<p>The head of the division of public works department is ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>chief engineer</p>",
+        "B": "<p>superintending engineer</p>",
+        "C": "<p>executive engineer</p>",
+        "D": "<p>divisional engineer</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The head of the division of the public works department is typically referred to as the executive engineer. This position oversees the planning, execution, and management of engineering projects within the division. The executive engineer is responsible for ensuring that projects are completed on time and within budget, making this role pivotal in the public works hierarchy. Therefore, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 7126,
+      "question": "The unit of measurement of rainwater pipe heads fixed on position is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(m^3\\)",
+        "B": "m",
+        "C": "each",
+        "D": "m²"
+      },
+      "correct_answer": "C",
+      "solution": "Rainwater pipe heads are typically measured as individual units, hence the unit of measurement is 'each'. Therefore, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 7127,
+      "question": "The unit of measurement of holdfast is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(m^3\\)",
+        "B": "m",
+        "C": "kg",
+        "D": "m²"
+      },
+      "correct_answer": "C",
+      "solution": "The unit of measurement for holdfast is in kilograms (kg) as it refers to the weight capacity or load-bearing strength. Thus, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 7128,
+      "question": "In the estimation of plastering surface the deductions are not made for ..........",
+      "question_image": null,
+      "options": {
+        "A": "ends of beams",
+        "B": "end of rafters",
+        "C": "small openings upto \\(0.5 \\, m^2\\)",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "In plastering surface estimation, deductions are not made for the ends of beams, end of rafters, and small openings up to \text{0.5 m}^2. Therefore, the correct answer is D, as all options are included.",
+      "difficulty": 2
+    },
+    {
+      "number": 40,
+      "id": 7135,
+      "question": "<p>To account for the corrugations, the plain area of the semi-corrugated asbestos sheet is increased by (for white washing) ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1%</p>",
+        "B": "<p>10%</p>",
+        "C": "<p>20%</p>",
+        "D": "<p>30%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>When calculating surface areas for finishing work like white washing, painting, or color washing on corrugated roofs, the flat measured area is increased based on the type of sheet:&nbsp;</p><ul><li><strong>Semi-corrugated asbestos cement sheets:</strong> Increased by <strong>10%.</strong></li><li><strong>Corrugated steel (GI) sheets:</strong> Increased by <strong>14%.</strong></li><li><strong>Corrugated asbestos cement sheets:</strong> Increased by <strong>20%</strong> .</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 7137,
+      "question": "Berms are provided in canals if these are ..........",
+      "question_image": null,
+      "options": {
+        "A": "fully in excavation",
+        "B": "partly in excavation and partly in embankment",
+        "C": "fully in embankment",
+        "D": "all of the above"
+      },
+      "correct_answer": "B",
+      "solution": "Berms in canals are provided when the canal is partly in excavation and partly in embankment to ensure stability and proper water flow. This allows for effective management of water levels and structural integrity.",
+      "difficulty": 2
+    },
+    {
+      "number": 42,
+      "id": 7139,
+      "question": "The cross-sections for a highway is taken at ..........",
+      "question_image": null,
+      "options": {
+        "A": "right angle to the centre line",
+        "B": "30 metres apart",
+        "C": "the starting end points of the curves",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because cross-sections for a highway are typically taken at various points including right angles to the centre line, at specified intervals (like 30 metres apart), and at the starting end points of curves. Thus, all options are valid.",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 7140,
+      "question": "The diameter of a domestic sewer pipe laid at gradient 1 in 100 is recommended ..........",
+      "question_image": null,
+      "options": {
+        "A": "100 mm",
+        "B": "150 mm",
+        "C": "200 mm",
+        "D": "175 mm"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B. For domestic sewer pipes laid at a gradient of 1 in 100, a diameter of 150 mm is recommended to ensure proper flow and prevent blockages. This size is adequate for typical household wastewater management.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 7141,
+      "question": "<p>Pick up the excavation where measurements are made in square metres for payment ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>ordinary cuttings up to 1 m</p>",
+        "B": "<p>surface dressing up to 15 cm depths</p>",
+        "C": "<p>surface excavation up to 30 cm depths</p>",
+        "D": "<p>both 'b' and 'c' of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because both surface dressing up to 30 cm depths and ordinary cuttings up to 1 m are measured in square metres for payment. Therefore, the option that includes both 'b' and 'c' is correct.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 45,
+      "id": 7142,
+      "question": "<p>The excavation exceeding 1.5 m in width and 10 sq. m in plan area with a depth not exceeding 30 cm, is termed as in plan area with a depth not exceeding 30 cm, is termed as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>excavation</p>",
+        "B": "<p>surface dressing</p>",
+        "C": "<p>cutting</p>",
+        "D": "<p>surface excavation</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because surface excavation refers to the process of leveling and compacting the surface of the ground, particularly for excavations that meet the specified dimensions of width and depth. In this case, the excavation exceeding 1.5 m in width and having a plan area of 10 sq. m with a depth not exceeding 30 cm fits the definition of surface dressing.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 7160,
+      "question": "Which of the following is the most correct estimate?",
+      "question_image": null,
+      "options": {
+        "A": "Plinth area estimate",
+        "B": "Cube rate estimate",
+        "C": "Detailed estimate",
+        "D": "Building cost index estimate"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a detailed estimate provides the most accurate and comprehensive assessment of costs associated with a construction project. It includes all aspects of the project, ensuring that all potential expenses are accounted for.",
+      "difficulty": 2
+    },
+    {
+      "number": 47,
+      "id": 7161,
+      "question": "Estimate is ........",
+      "question_image": null,
+      "options": {
+        "A": "the actual cost of construction of a structure",
+        "B": "the probable cost arrived at before commencement of the structure",
+        "C": "a random guess of the cost of the structure",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because an estimate refers to the probable cost of construction determined before the actual commencement of a structure. It is a crucial step in project planning and budgeting.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 7162,
+      "question": "If the formation level of a highway has a uniform gradient for a particular length, and the ground is also having a longitudinal slope, the earthwork may be calculated by ..........",
+      "question_image": null,
+      "options": {
+        "A": "mid-section formula",
+        "B": "trapezoidal formula",
+        "C": "prismoidal formula",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because all the mentioned formulas—mid-section, trapezoidal, and prismoidal—can be used to calculate earthwork in scenarios where a highway has a uniform gradient and the ground has a longitudinal slope. Each formula has its applicability depending on the specific conditions of the earthwork involved.",
+      "difficulty": 2
+    },
+    {
+      "number": 49,
+      "id": 7163,
+      "question": "The item of steel work which is measured in sq. m is ..........",
+      "question_image": null,
+      "options": {
+        "A": "steel",
+        "B": "rolling shutters",
+        "C": "steels doors",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "Steel work items, including rolling shutters and steel doors, are typically measured in square meters (m²) due to their surface area. Therefore, option D is the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 7168,
+      "question": "In absence of detailed design the percentage of steel in concrete columns is usually taken as ..........",
+      "question_image": null,
+      "options": {
+        "A": "10 to 15 percent",
+        "B": "5 to 10 percent",
+        "C": "1 to 5 percent",
+        "D": "15 to 20 percent"
+      },
+      "correct_answer": "C",
+      "solution": "In the absence of detailed design specifications, the standard practice is to assume that the percentage of steel in concrete columns is typically between 1 to 5 percent. This is based on general guidelines for structural design, making option C the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 51,
+      "id": 3319,
+      "question": "<p>The head of the division of public works department is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>chief engineer</p>",
+        "B": "<p>superintending engineer</p>",
+        "C": "<p>executive engineer</p>",
+        "D": "<p>divisional engineer</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 3294,
+      "question": "How many kilo-litres are there in one cubic metre?",
+      "question_image": null,
+      "options": {
+        "A": "0.5",
+        "B": "1",
+        "C": "10",
+        "D": "100"
+      },
+      "correct_answer": "B",
+      "solution": "There is 1 kilo-litre in one cubic metre.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 7125,
+      "question": "If the payment of annuity beings after some years in future, it is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "deferred annuity",
+        "B": "delayed annuity",
+        "C": "readjusted annuity",
+        "D": "regulated annuity"
+      },
+      "correct_answer": "A",
+      "solution": "An annuity that begins payments after a certain period is termed a deferred annuity. Therefore, the correct answer is A.",
+      "difficulty": 2
+    },
+    {
+      "number": 54,
+      "id": 6980,
+      "question": "The weight of cement in one bag is ..........",
+      "question_image": null,
+      "options": {
+        "A": "45 kg",
+        "B": "50 kg",
+        "C": "60 kg",
+        "D": "65 kg"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because a standard bag of cement weighs 50 kg, which is widely accepted in the construction industry for ease of handling and calculation.",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 6981,
+      "question": "<p>The density of cement is generally taken as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1500 kg/m³</p>",
+        "B": "<p>1750 kg/m³</p>",
+        "C": "<p>1250 kg/m³</p>",
+        "D": "<p>2000 kg/m³</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the density of cement is typically taken as approximately 1500 kg/m³, which is a standard value used in construction and engineering calculations.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 7012,
+      "question": "One hectare-metre represents a volume of ..........",
+      "question_image": null,
+      "options": {
+        "A": "1000 m³",
+        "B": "10000 m³",
+        "C": "100000 m³",
+        "D": "1000000 m³"
+      },
+      "correct_answer": "B",
+      "solution": "One hectare-metre represents a volume of 10,000 cubic meters, as it combines an area of 10,000 m² with a height of 1 meter. Thus, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 7013,
+      "question": "An area of one hectare is equal to ..........",
+      "question_image": null,
+      "options": {
+        "A": "10 m²",
+        "B": "100 m²",
+        "C": "10000 m²",
+        "D": "1000 m²"
+      },
+      "correct_answer": "C",
+      "solution": "One hectare is defined as 10,000 square meters. This is derived from the metric system where 1 hectare equals 100 ares, and 1 are equals 100 m². Therefore, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 7062,
+      "question": "<p>When not specified, the volume of steel in RCC work is taken as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1% to 1.6% of RCC volume</p>",
+        "B": "<p>2% to 4% of RCC volume</p>",
+        "C": "<p>4% to 6% of RCC volume</p>",
+        "D": "<p>0.6% to 1.0% of RCC volume</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because when not specified, the volume of steel in reinforced cement concrete (RCC) work is typically taken as 0.6% to 1% of the RCC volume, ensuring structural integrity.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 59,
+      "id": 7067,
+      "question": "The depth of foundation for construction residential building in Kathmandu Valley is taken as ..........",
+      "question_image": null,
+      "options": {
+        "A": "5 ft",
+        "B": "10 ft",
+        "C": "8 ft",
+        "D": "15 ft"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the standard depth of foundation for residential buildings in Kathmandu Valley is typically taken as 5 ft to ensure stability and safety in the region's geological conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 7072,
+      "question": "While estimating for lintels over openings, if the dimension for bearing is not given, the bearing is usually taken as equal to ..........",
+      "question_image": null,
+      "options": {
+        "A": "half the thickness of lintel or 12 cm whichever is higher",
+        "B": "thickness of lintel with a minimum of 12 cm",
+        "C": "twice the thickness of lintel with a minimum of 12 cm",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because when estimating for lintels, if the bearing dimension is not specified, it is standard practice to assume the bearing to be equal to the thickness of the lintel with a minimum of 12 cm.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 7104,
+      "question": "The essential requirements to prepare a good estimate are ..........",
+      "question_image": null,
+      "options": {
+        "A": "a full dimensioned drawing to scale",
+        "B": "detailed specifications",
+        "C": "schedule of rates",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because a good estimate requires a full dimensioned drawing to scale, detailed specifications, and a schedule of rates, all of which are essential for accurate cost estimation.",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 7107,
+      "question": "The continued payment of annuity for indefinite period is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "deferred annuity",
+        "B": "annuity due",
+        "C": "annuity certain",
+        "D": "perpetual annuity"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the continued payment of an annuity for an indefinite period is referred to as a perpetual annuity. This type of annuity does not have a fixed end date and continues indefinitely.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 7108,
+      "question": "The amount of annuity paid for a definite number of years is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "deferred annuity",
+        "B": "annuity certain",
+        "C": "annuity due",
+        "D": "perpetual annuity"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because an annuity paid for a definite number of years is known as an annuity certain. This type of annuity guarantees payments for a specified term.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 7110,
+      "question": "The value of the dismantled material less the cost of dismantling is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "the scrap value",
+        "B": "salvation value",
+        "C": "rateable value",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the value of dismantled material after deducting the dismantling cost is referred to as the scrap value. This term is commonly used in accounting and asset management.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 7111,
+      "question": "The decrease in the value of the property due to structural deterioration, continuous use, wear and tear, decay and obsolescence is termed as ..........",
+      "question_image": null,
+      "options": {
+        "A": "years purchase",
+        "B": "salvage",
+        "C": "depreciation",
+        "D": "sinking"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because depreciation refers to the decrease in property value due to factors like wear and tear, obsolescence, and decay. This concept is essential in accounting and property valuation.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 7116,
+      "question": "The most reliable estimate is ..........",
+      "question_image": null,
+      "options": {
+        "A": "detailed estimate",
+        "B": "preliminary estimate",
+        "C": "none of these",
+        "D": "cube rate estimate"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because a detailed estimate provides the most accurate and comprehensive assessment of costs by considering all aspects of a project. This level of detail ensures reliability in budgeting and planning.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 7119,
+      "question": "1 Aana equals ............",
+      "question_image": null,
+      "options": {
+        "A": "5476 sq. ft.",
+        "B": "342.25 sq. ft.",
+        "C": "85.5625 sq. ft.",
+        "D": "21.4 sq. ft."
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because 1 Aana is equal to 342.25 square feet, a common unit of area measurement in Nepal.",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 7120,
+      "question": "1 Ropani equals ............",
+      "question_image": null,
+      "options": {
+        "A": "5476 sq. ft.",
+        "B": "342.25 sq. ft.",
+        "C": "85.5625 sq. ft.",
+        "D": "21.4 sq. ft."
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because 1 Ropani is equivalent to 5476 square feet, which is a standard measurement used in land area in Nepal.",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 3320,
+      "question": "<p>The head of the circle of public works department is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>assistant engineer</p>",
+        "B": "<p>circle engineer</p>",
+        "C": "<p>executive engineer</p>",
+        "D": "<p>superintending engineer</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 1333,
+      "question": "<p>Working out the exact quantities of various items of work is known as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>estimating</p>",
+        "B": "<p>mensuration</p>",
+        "C": "<p>quantity surveying</p>",
+        "D": "<p>valuation</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Estimating is the process of calculating the quantities of various items of work required for a project. It is essential for budgeting and planning. but here Working out the exact quantities of various items of work is known as Quantity surveying.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 3337,
+      "question": "The quantity of stone required to produce 10 m³ of rubble stone masonry will be",
+      "question_image": null,
+      "options": {
+        "A": "7.5 m³",
+        "B": "10 m³",
+        "C": "12.5 m³",
+        "D": "15 m³"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 3342,
+      "question": "<p>Working out the exact quantities of various items of work is known as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Estimating</p>",
+        "B": "<p>Measurement</p>",
+        "C": "<p>Quantity surveying</p>",
+        "D": "<p>Valuation</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 3357,
+      "question": "The weight of 10mm diameter mild steel rod per meter length is equal to",
+      "question_image": null,
+      "options": {
+        "A": "0.22kg",
+        "B": "0.32kg",
+        "C": "0.421kg",
+        "D": "0.62kg"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 3358,
+      "question": "Which department looks after the execution and maintenance of water supply and sanitary works?",
+      "question_image": null,
+      "options": {
+        "A": "Department of road",
+        "B": "Department of water supply and sanitation",
+        "C": "Department of irrigation",
+        "D": "Department of urban development and housing construction"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 3360,
+      "question": "<p>Form work is measured in</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>m</p>",
+        "B": "<p>m²</p>",
+        "C": "<p>m³</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 3361,
+      "question": "<p>Mass curve in road project is used to</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>show cumulative cut</p>",
+        "B": "<p>calculation of cost</p>",
+        "C": "<p>rough or detailed estimation</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 3362,
+      "question": "<p>Scaffolding is calculated in</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>m</p>",
+        "B": "<p>m²</p>",
+        "C": "<p>m³</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 3363,
+      "question": "<p>The main objective of the estimating is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>to find the probable cost of the work</p>",
+        "B": "<p>to find the quantity of various material and labour</p>",
+        "C": "<p>to find the time of completion of work</p>",
+        "D": "<p>to help the checking of the work done by the contractor</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 3365,
+      "question": "The expenses of items which do not come under any regular head of items and the cost of unforeseen items are called",
+      "question_image": null,
+      "options": {
+        "A": "Lump-sump",
+        "B": "Customary charges",
+        "C": "Contingencies",
+        "D": "Extras"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 3366,
+      "question": "The volume of cement in one bag is",
+      "question_image": null,
+      "options": {
+        "A": "0.067m³",
+        "B": "0.05m³",
+        "C": "0.033m³",
+        "D": "0.025m³"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 3368,
+      "question": "<p>Which one is incorrect with respect to measurement of area of land?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1bigha=20katha</p>",
+        "B": "<p>1 katha=365ft²</p>",
+        "C": "<p>1 ropani=5476 ft²</p>",
+        "D": "<p>None of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>\\[<br>1\\text{ Bigha}=20\\text{ Katha}<br>\\]</p><p>\\[<br>1\\text{ Katha}=20\\text{ Dhur}=3645\\,\\text{ft}^2<br>\\]</p><p>\\[<br>1\\text{ Ropani}=5476\\,\\text{ft}^2<br>\\]</p><p>\\[<br>\\boxed{\\text{Answer: B. }1\\text{ Katha}=365\\,\\text{ft}^2}<br>\\]</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 3369,
+      "question": "<p>1 he = ........Ropani</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>19</p>",
+        "B": "<p>24</p>",
+        "C": "<p>29</p>",
+        "D": "<p>34</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 3371,
+      "question": "Which one information is not found in specifications?",
+      "question_image": null,
+      "options": {
+        "A": "Nature of works",
+        "B": "Quality of materials",
+        "C": "Type of work man ship",
+        "D": "Dimensions"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 3372,
+      "question": "<p>Building material brick</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Absorb more heat than stone</p>",
+        "B": "<p>Absorb less heat than stone</p>",
+        "C": "<p>None of the above</p>",
+        "D": "<p>Both of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 3374,
+      "question": "Dismantle means",
+      "question_image": null,
+      "options": {
+        "A": "Breaking of the structure without care",
+        "B": "Breaking of the structure with care",
+        "C": "Both of the above",
+        "D": "None of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 3331,
+      "question": "The technique of finding the fair price of an existing building or properties is known as",
+      "question_image": null,
+      "options": {
+        "A": "Estimation",
+        "B": "Valuation",
+        "C": "Costing",
+        "D": "Pricing"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 3305,
+      "question": "<p>When contractor fails to complete the work, an agency is employed to execute a part or whole of the work at the cost of contractor. Such an agency is known as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>substitute agency</p>",
+        "B": "<p>debitable agency</p>",
+        "C": "<p>secondary agency</p>",
+        "D": "<p>creditable agency</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 88,
+      "id": 1349,
+      "question": "<p>A document containing detailed description of all the items of work (but their quantities are not mentioned) together with their current rates is called</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>tender</p>",
+        "B": "<p>schedule of rates</p>",
+        "C": "<p>analysis of rate</p>",
+        "D": "<p>abstract estimate.</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>A document containing detailed description of all the items of work (but their quantities are not mentioned) together with their current rates is called <strong>Schedule of rate</strong></p>",
+      "difficulty": 2
+    },
+    {
+      "number": 89,
+      "id": 1355,
+      "question": "<p>A layer of dry bricks put below the foundation concrete, in the case of soft soils, is called&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>soling</p>",
+        "B": "<p>shoring</p>",
+        "C": "<p>D.P.C.</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 1357,
+      "question": "<p>The essential requirements to prepare a good estimate are&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a full dimensioned drawing to scale</p>",
+        "B": "<p>detailed specifications</p>",
+        "C": "<p>schedule of rates</p>",
+        "D": "<p>all the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 1360,
+      "question": "<p>The size of the standard modular brick is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>19 cm × 9 cm × 9 cm</p>",
+        "B": "<p>20 cm × 9 cm × 9 cm</p>",
+        "C": "<p>20 cm × 10 cm × 9 cm</p>",
+        "D": "<p>20 cm × 10 cm × 10 cm.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 1362,
+      "question": "<p>In the detailed estimate the volumes are worked out to the nearest</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.001 m³</p>",
+        "B": "<p>0.005 m³</p>",
+        "C": "<p>0.01 m³</p>",
+        "D": "<p>0.05 m³</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<ol><li>All works shall be measured subject to the following tolerances:</li></ol><ul><li>Linear measurement shall be measured to the nearest <strong>0.01 m</strong> (meter) except for:</li></ul><ol><li>Thickness of slab RCC slab which shall be measured to nearest 0.005 m;</li><li>Woodwork to nearest 0.002 m;</li><li>Steelwork to nearest 0.001 m;</li><li>Reinforcement to nearest 0.005 m;</li><li>Thickness of roadwork where the thickness is less than 20 cm, the thickness shall be measured nearest to the 0.005 m.</li></ol><ul><li>Areas shall be measured to the nearest <strong>0.01 Sqm</strong> (Square meter) except for steelwork area excluding cross sectional measurement shall be worked out to nearest 0.001 Sqm.</li><li>Cubic contents <strong>(Volume)</strong> shall be worked out to the nearest<strong> 0.01 Cum</strong> (Cubic meter) except for woodwork shall be worked out to nearest 0.001 Cum.</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 1363,
+      "question": "In the detailed estimate the areas are worked out to the nearest",
+      "question_image": null,
+      "options": {
+        "A": "0.001 m²",
+        "B": "0.01 m²",
+        "C": "0.05 m²",
+        "D": "0.005 m²"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 1364,
+      "question": "<p>The technique of finding the fair price of an existing building or property is known as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>estimation</p>",
+        "B": "<p>valuation</p>",
+        "C": "<p>pricing</p>",
+        "D": "<p>costing</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The technique of finding the fair price of an existing building or property is known as <strong>Valuation.</strong></p>",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 1365,
+      "question": "In the analysis of rates, the profit for the contractor is generally taken as",
+      "question_image": null,
+      "options": {
+        "A": "20%",
+        "B": "15%",
+        "C": "10%",
+        "D": "5%"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 1369,
+      "question": "The quantity of damp proof course (D.P.C.) is worked out in",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "m²",
+        "C": "m",
+        "D": "lump-sum"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 1373,
+      "question": "<p>The gradual accumulation of amount by way of annual periodic deposits which is meant for the replacement of the structure at the end of its useful life period is known as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>annuity</p>",
+        "B": "<p>depreciation</p>",
+        "C": "<p>sinking fund</p>",
+        "D": "<p>solatium</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p><strong>Sinking Fund:</strong>- <i>A fund created by setting aside a fixed amount of money every year so that it becomes enough to replace a structure or equipment at the end of its useful life.</i></p><p><strong>Why is it used?</strong></p><p><i>Buildings and structures deteriorate over time. Instead of paying a huge amount at once in the future, a small amount is saved every year.</i></p><p><strong>Sinking fund =</strong><i><strong> </strong>A yearly saving made to recover the cost of replacement of a building or structure after its useful life.</i></p>",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 1374,
+      "question": "<p>The annual periodic payments made for the repayment of the capital invested is known as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>annuity</p>",
+        "B": "<p>depreciation</p>",
+        "C": "<p>sinking fund</p>",
+        "D": "<p>solatium</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<ol><li><strong>Annuity</strong>: - It is defined as the annual periodic payments for repayment of the capital amount&nbsp;invested&nbsp;in&nbsp;a property&nbsp;or&nbsp;in&nbsp;some&nbsp;other&nbsp;form of&nbsp;investment&nbsp;by a&nbsp;party.&nbsp;These&nbsp;annual&nbsp;payments&nbsp;are either paid at the beginning of the year or at the end of the year for a specified number of&nbsp;years.</li><li><strong>Perpetual&nbsp;Annuity</strong>:&nbsp;-&nbsp;If&nbsp;the&nbsp;payments&nbsp;of&nbsp;annuity&nbsp;continue for&nbsp;indefinite&nbsp;period,&nbsp;it&nbsp;is known&nbsp;as&nbsp;perpetual&nbsp;annuity. Example:-&nbsp;&nbsp;land leases from Guthi or community trusts.</li><li><strong>Differed&nbsp;Annuity</strong>:&nbsp;-&nbsp;If&nbsp;the&nbsp;payment&nbsp;of&nbsp;annuity&nbsp;begins&nbsp;at&nbsp;some future&nbsp;date&nbsp;after&nbsp;years,&nbsp;this&nbsp;is&nbsp;known&nbsp;as differed annuity.&nbsp;In Nepal, a practical example is: <strong>Employee Provident Fund (EPF)</strong> or <strong>Citizen Investment Trust (CIT)</strong> pension plans where a government employee retires at 60 but starts receiving pension after 2 years due to service rules or policy.</li></ol>",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 1498,
+      "question": "In the case of roof truss made of steel, rivets, bolts and nuts usually account for",
+      "question_image": null,
+      "options": {
+        "A": "1%",
+        "B": "5%",
+        "C": "15%",
+        "D": "20%"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 3295,
+      "question": "<p>Which department looks after the execution and maintenance of water supply and sanitary works?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>public works department</p>",
+        "B": "<p>social welfare department</p>",
+        "C": "<p>Department of Water Supply and Sewerage Management</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The Departmet of water supply and sewerage management is responsible for the execution and maintenance of water supply and sanitary works.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 3303,
+      "question": "The amount required to be deposited by a contractor while submitting a tender is known as",
+      "question_image": null,
+      "options": {
+        "A": "fixed deposit",
+        "B": "caution deposit",
+        "C": "security deposit",
+        "D": "earnest money deposit"
+      },
+      "correct_answer": "D",
+      "solution": "This is known as an earnest money deposit, which is typically required to secure a contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 3304,
+      "question": "<p>Actual cost of construction plus certain profit is paid to the contractor. Such a contract is known as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>unscheduled contract</p>",
+        "B": "<p>nominated contract</p>",
+        "C": "<p>cost + percentage contract</p>",
+        "D": "<p>work order</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 103,
+      "id": 3375,
+      "question": "Whenever colour washing on a.c corrugated sheets is done in the estimation the plane area of the sheets is increased by",
+      "question_image": null,
+      "options": {
+        "A": "5%",
+        "B": "10%",
+        "C": "15%",
+        "D": "20%"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 3376,
+      "question": "The amount required to be deposited by the contractor while submitting a tender is known as",
+      "question_image": null,
+      "options": {
+        "A": "Fixed deposit",
+        "B": "Caution deposit",
+        "C": "Security deposit",
+        "D": "Earnest money deposit"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 3377,
+      "question": "<p>Liquidated damage is directly related with</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Term of condition</p>",
+        "B": "<p>Real damage</p>",
+        "C": "<p>Cost of project</p>",
+        "D": "<p>Deprecation</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 106,
+      "id": 6603,
+      "question": "Estimate expected to be least accurate is ..........",
+      "question_image": null,
+      "options": {
+        "A": "supplementary estimate",
+        "B": "plinth area estimate",
+        "C": "detailed estimate",
+        "D": "revised estimate"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because a plinth area estimate is based on the overall dimensions of the building and does not account for detailed specifications. Therefore, it is generally considered the least accurate form of estimation.",
+      "difficulty": 2
+    },
+    {
+      "number": 107,
+      "id": 6604,
+      "question": "The useful part of liveable area of a building is also known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "carpet area",
+        "B": "circulating area",
+        "C": "horizontal circulation area",
+        "D": "plinth area"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the useful part of the liveable area of a building is referred to as the carpet area. This area excludes walls and other non-livable spaces, focusing on the actual usable space.",
+      "difficulty": 2
+    },
+    {
+      "number": 108,
+      "id": 6605,
+      "question": "Total expenditure on annual repair and special repairs to a building should not be more than .......... of the capital cost.",
+      "question_image": null,
+      "options": {
+        "A": "1.5%",
+        "B": "2%",
+        "C": "2.5%",
+        "D": "5%"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the total expenditure on annual repair and special repairs to a building should not exceed 2.5% of the capital cost. This guideline helps maintain the building's value and ensures financial sustainability.",
+      "difficulty": 2
+    },
+    {
+      "number": 109,
+      "id": 6614,
+      "question": "<p>The supply of paint, varnish and enamel is measured in ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>m³</p>",
+        "B": "<p>ltr</p>",
+        "C": "<p>kg</p>",
+        "D": "<p>m²</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the supply of paint, varnish, and enamel is typically measured in liters (ltr), which quantifies liquid volume effectively.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 110,
+      "id": 6615,
+      "question": "<p>The unit of measurement of aluminium partition is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>m³</p>",
+        "B": "<p>kg</p>",
+        "C": "<p>per m</p>",
+        "D": "<p>m²</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The unit of measurement of an aluminium partition is <strong>square meter (sq. m)</strong> (or square feet depending on regional building standards). It is calculated by taking the overall length and height of the partition assembly</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 111,
+      "id": 6618,
+      "question": "The head of the circle of public works department is ..........",
+      "question_image": null,
+      "options": {
+        "A": "assistant engineer",
+        "B": "circle engineer",
+        "C": "executive engineer",
+        "D": "superintending engineer"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the head of the circle of the public works department is typically referred to as the superintending engineer, overseeing various engineering projects.",
+      "difficulty": 2
+    },
+    {
+      "number": 112,
+      "id": 6626,
+      "question": "<p>Volume of sand carried in a truck is approximately ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>4 cu m</p>",
+        "B": "<p>6 cu m</p>",
+        "C": "<p>8 cu m</p>",
+        "D": "<p>10 cu m</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because a typical truck can carry approximately 4 cu m of sand. This volume is based on standard truck capacity and weight limits for sand transport. Therefore, option A is the most accurate estimate.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 6627,
+      "question": "<p>Number of bricks that can be carried by 8 tonne truck is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2500</p>",
+        "B": "<p>3000</p>",
+        "C": "<p>3500</p>",
+        "D": "<p>4000</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because an 8 tonne truck can typically carry around 2500 bricks, considering the average weight of a brick and the load capacity of the truck.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 6636,
+      "question": "The amount required to be deposited by a contractor while submitting a tender is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "fixed deposit",
+        "B": "caution deposit",
+        "C": "security deposit",
+        "D": "earnest money deposit"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the amount required to be deposited by a contractor while submitting a tender is referred to as an 'earnest money deposit'. This deposit ensures the contractor's commitment to the tender process.",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 6637,
+      "question": "Actual cost of construction plus certain profit is paid to the contractor. Such a contract is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "unscheduled contract",
+        "B": "nominated contract",
+        "C": "cost + percentage contract",
+        "D": "work order"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because in a cost plus percentage contract, the contractor is paid for the actual cost of construction plus an additional percentage as profit. This type of contract ensures that the contractor is compensated for all expenses incurred.",
+      "difficulty": 2
+    },
+    {
+      "number": 116,
+      "id": 6642,
+      "question": "Pick up the correct statement regarding the centre line method of estimating a building ..........",
+      "question_image": null,
+      "options": {
+        "A": "product of the centre line of the walls and area of cross-section of any item, gives total quantity of the item",
+        "B": "the centre line is worked out separately for different sections of walls of a building",
+        "C": "the centre line length is reduced by half the layer of main wall joining the partition wall",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because all statements about the centre line method are accurate. The method involves calculating the total quantity of items based on the product of the centre line of walls and the area of cross-sections, working out the centre line separately for different wall sections, and adjusting for the joining of walls. Thus, all options are valid.",
+      "difficulty": 2
+    },
+    {
+      "number": 117,
+      "id": 6643,
+      "question": "The 'centre line method' is specially adopted for estimating ..........",
+      "question_image": null,
+      "options": {
+        "A": "circular buildings",
+        "B": "hexagonal building",
+        "C": "octagonal buildings",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the 'centre line method' is versatile and can be applied to various geometrical shapes, including circular, hexagonal, and octagonal buildings. This method simplifies the estimation process for these complex shapes, making it applicable to all listed options.",
+      "difficulty": 2
+    },
+    {
+      "number": 118,
+      "id": 6645,
+      "question": "The measurement is made for stone work in square metre in case of ..........",
+      "question_image": null,
+      "options": {
+        "A": "wall facing",
+        "B": "columns, lintels, copings",
+        "C": "dressed stones in Chajjas",
+        "D": "'a' and 'c' of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because wall facing and dressed stones in Chajjas are both measured in square metres. Hence, both A and C are valid, making D the correct choice.",
+      "difficulty": 2
+    },
+    {
+      "number": 119,
+      "id": 6663,
+      "question": "The capacity of a flushing cistern is normally ..........",
+      "question_image": null,
+      "options": {
+        "A": "12 to 15 liters",
+        "B": "20 to 25 liters",
+        "C": "30 to 40 liters",
+        "D": "1 to 5 liters"
+      },
+      "correct_answer": "A",
+      "solution": "The capacity of a flushing cistern is normally between 12 to 15 liters. This range is standard for most residential toilets, ensuring adequate flushing while minimizing water usage.",
+      "difficulty": 1
+    },
+    {
+      "number": 120,
+      "id": 6665,
+      "question": "The minimum size of the pipe connected to septic tank is ..........",
+      "question_image": null,
+      "options": {
+        "A": "50 mm",
+        "B": "100 mm",
+        "C": "150 mm",
+        "D": "200 mm"
+      },
+      "correct_answer": "B",
+      "solution": "The minimum size of the pipe connected to a septic tank is typically 100 mm. This size ensures proper flow and prevents blockages, making option B the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 121,
+      "id": 6602,
+      "question": "Generally the provision for supervision is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1%",
+        "B": "2 to 3%",
+        "C": "3 to 5%",
+        "D": "5 to 10%"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the provision for supervision in construction projects typically ranges from 5% to 10% of the total project cost. This percentage ensures adequate oversight and management of the construction process.",
+      "difficulty": 2
+    },
+    {
+      "number": 122,
+      "id": 6601,
+      "question": "The main factor to be considered while preparing a detailed estimate is ..........",
+      "question_image": null,
+      "options": {
+        "A": "quantity of the materials",
+        "B": "availability of materials",
+        "C": "transportation of materials",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because preparing a detailed estimate requires consideration of all factors including the quantity of materials, their availability, and transportation. Each of these factors significantly impacts the overall cost and feasibility of a project.",
+      "difficulty": 2
+    },
+    {
+      "number": 123,
+      "id": 3378,
+      "question": "<p>Which of the following factors is a reason for the need to provide for contingency in the cost estimate of a project</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>unreliability</p>",
+        "B": "<p>uncertainty</p>",
+        "C": "<p>under estimate</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 124,
+      "id": 3379,
+      "question": "Specification of the works is required only when the work is carried by",
+      "question_image": null,
+      "options": {
+        "A": "contractor",
+        "B": "muster roll",
+        "C": "users committee",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 125,
+      "id": 3381,
+      "question": "The useful part of liveable area of a building is also known as",
+      "question_image": null,
+      "options": {
+        "A": "Carpet area",
+        "B": "Circulation area",
+        "C": "Horizontal circulation area",
+        "D": "Plinth area"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 126,
+      "id": 3382,
+      "question": "The volume of sand in a normal truck can carry per trip is approximately",
+      "question_image": null,
+      "options": {
+        "A": "20-25m²",
+        "B": "15-20m³",
+        "C": "10-15m³",
+        "D": "3-5m³"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 127,
+      "id": 3383,
+      "question": "\"Bill of the Quantities\" are prepared by",
+      "question_image": null,
+      "options": {
+        "A": "Quantities surveyors",
+        "B": "Vendors",
+        "C": "Geodetic surveyors",
+        "D": "Suppliers"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 128,
+      "id": 3385,
+      "question": "Rate column of bill of quantity is filled by",
+      "question_image": null,
+      "options": {
+        "A": "client",
+        "B": "client's engineer",
+        "C": "contractor",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 129,
+      "id": 3386,
+      "question": "Unit rate is only for",
+      "question_image": null,
+      "options": {
+        "A": "preparing document",
+        "B": "finding cost",
+        "C": "contractor",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 130,
+      "id": 3387,
+      "question": "The investment required for the completion of any project is obtained by",
+      "question_image": null,
+      "options": {
+        "A": "Planning",
+        "B": "Budgeting",
+        "C": "Estimating",
+        "D": "Management"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is estimating, as it involves calculating the investment needed for project completion.",
+      "difficulty": 1
+    },
+    {
+      "number": 131,
+      "id": 3389,
+      "question": "What is the purpose of a cost estimate in civil engineering projects?",
+      "question_image": null,
+      "options": {
+        "A": "To determine the budget for a project",
+        "B": "To evaluate the feasibility of a project",
+        "C": "To estimate the cost of a project",
+        "D": "All of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 132,
+      "id": 3406,
+      "question": "<p>While doing filling work in trenches, the thickness of each layer should not be</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Less than 20cm</p>",
+        "B": "<p>More than 20cm</p>",
+        "C": "<p>Less than 50cm</p>",
+        "D": "<p>More than 50cm</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the standard practice in filling work for trenches dictates that each layer should not exceed a thickness of 20 cm. This limit is set to ensure proper compaction and stability of the fill material, preventing issues such as settling or shifting that can occur with thicker layers. By adhering to this guideline, the integrity of the trench work is maintained, ensuring safety and durability in construction projects.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 133,
+      "id": 6672,
+      "question": "Carpet area does not include the area of ............",
+      "question_image": null,
+      "options": {
+        "A": "the walls along with doors and other openings",
+        "B": "verandah, corridor and passage",
+        "C": "bath room and lavatory",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because carpet area excludes the area of walls, doors, and other openings, as well as verandahs, corridors, passages, bathrooms, and lavatories. Therefore, all listed options are correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 134,
+      "id": 3405,
+      "question": "<p>For rolling shutters, the minimum depth of guide channels for and up to 3.5m wide shutter shall be</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>25mm</p>",
+        "B": "<p>40mm</p>",
+        "C": "<p>60mm</p>",
+        "D": "<p>75mm</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the minimum depth of guide channels for rolling shutters that are up to 3.5m wide is specified to be 60mm. This standard ensures adequate support and functionality of the shutter system, preventing issues such as misalignment or operational failure. The depth is crucial for maintaining structural integrity and ensuring smooth operation of the shutter mechanism.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 135,
+      "id": 3404,
+      "question": "<p>The loss of value of property by it becoming out date in style, in design, in structure etc, is called as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Obsolescence</p>",
+        "B": "<p>Distress value</p>",
+        "C": "<p>Salvage value</p>",
+        "D": "<p>Scrap value</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because obsolescence refers to the loss of value of property due to becoming outdated in style, design, or structure. This concept is crucial in real estate and asset management, as properties that do not keep up with current trends or standards can significantly decrease in market value. Unlike distress value, which relates to the condition of the property, or salvage value, which pertains to the remaining worth after depreciation, obsolescence specifically addresses the impact of outdated characteristics on property value.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 136,
+      "id": 3403,
+      "question": "The total estimated cost of a building electrification usually accounts for",
+      "question_image": null,
+      "options": {
+        "A": "1%",
+        "B": "2%",
+        "C": "8%",
+        "D": "15%"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 137,
+      "id": 3402,
+      "question": "The standard width of asbestos cement corrugated sheet is",
+      "question_image": null,
+      "options": {
+        "A": "0.9 m",
+        "B": "1 m",
+        "C": "1.05 m",
+        "D": "1.25 m"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 138,
+      "id": 3390,
+      "question": "The work costing less than Rs. 20,000 is term as",
+      "question_image": null,
+      "options": {
+        "A": "Petty work",
+        "B": "Minor work",
+        "C": "Major work",
+        "D": "Casual work"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 139,
+      "id": 3329,
+      "question": "Revised estimate is warranted when the sanctioned estimate exceeds, for whatever reason, by more than",
+      "question_image": null,
+      "options": {
+        "A": "(a) 50%",
+        "B": "(b) 25%",
+        "C": "(c) 10%",
+        "D": "(d) 5%"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 140,
+      "id": 1351,
+      "question": "<p>Estimate is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the actual cost of construction of a structure</p>",
+        "B": "<p>the probable cost arrived at before commencement of the structure</p>",
+        "C": "<p>a random guess of the cost of the structure</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 141,
+      "id": 1350,
+      "question": "<p>Which of the following is the most correct estimate?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>plinth area estimate</p>",
+        "B": "<p>cube rate estimate</p>",
+        "C": "<p>detailed estimate</p>",
+        "D": "<p>building cost index estimate.</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p><i><strong>Detailed Estimate</strong></i> is the most Accurate and most reliable estimate.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 142,
+      "id": 7069,
+      "question": "Due to change in price level, a revised estimate is prepared if the sanctioned estimate exceeds ..........",
+      "question_image": null,
+      "options": {
+        "A": "2.0%",
+        "B": "2.5%",
+        "C": "1.0%",
+        "D": "5.0%"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because a revised estimate is typically prepared when the sanctioned estimate exceeds 5.0% due to changes in price levels, indicating significant cost variations.",
+      "difficulty": 1
+    }
+  ]
+}

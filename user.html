@@ -527,6 +527,18 @@
             <button class="btn btn-a btn-lg grow" id="loc-ex" disabled data-on-click="LOC.start('exam')"><i class="ph ph-note-pencil"></i> Timed test</button>
           </div>
         </div>
+
+        <div class="card" id="loc-repo-card">
+          <div class="card-hd"><h3><i class="ph ph-database"></i> From the app's question bank</h3><span class="ctag tp">Hosted</span></div>
+          <p class="t-foot mb3">Every chapter file is hosted with the app, so you can open one without a file on this computer. It is fetched and loaded exactly like a local file — your chapters and downloads are not touched.</p>
+          <div class="toolbar">
+            <input type="search" id="loc-repo-q" placeholder="Search a chapter or subject" autocomplete="off" data-on-input="LOC.fillFiles(this.value)" aria-label="Search the hosted question bank">
+            <select id="loc-repo-file" aria-label="Choose a hosted chapter file"><option value="">Loading…</option></select>
+          </div>
+          <div class="bg">
+            <button class="btn btn-solid" type="button" data-on-click="LOC.openRepo()"><i class="ph ph-folder-open"></i> Open the set</button>
+          </div>
+        </div>
       </div>
 
       <!-- PSYCHO -->

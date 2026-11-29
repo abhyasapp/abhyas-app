@@ -1,0 +1,113 @@
+{
+  "subject": "सुदूरपश्चिम विशेष",
+  "chapter": "१.२ सार्वजनिक खरिद ऐन, २०६३ तथा नियमावली, २०६४",
+  "chapter_id": 952,
+  "count": 7,
+  "questions": [
+    {
+      "number": 1,
+      "id": 12262,
+      "question": "<p>\"Procurement\" under PPA, 2063 refers to: सार्वजनिक खरिद ऐन, २०६३ अनुसार \"Procurement\" भन्नाले के जनाउँछ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Purchase of goods only</p>",
+        "B": "<p>Acquisition of goods, services, or works by public entity</p>",
+        "C": "<p>Hiring manpower only</p>",
+        "D": "<p>Foreign aid utilization</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because 'Procurement' under the Public Procurement Act, 2063 refers to the acquisition of goods, services, or works by a public entity. This definition encompasses a broad range of activities necessary for public sector operations.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 12252,
+      "question": "<p>Maximum blacklisting period is: ( कालोसूची (Blacklisting) को अधिकतम अवधि कति हुन्छ?)</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1 year</p>",
+        "B": "<p>2 years</p>",
+        "C": "<p>3 years</p>",
+        "D": "<p>5 years</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the maximum blacklisting period is typically set at 3 years, allowing for a reasonable time frame for parties to rectify issues before being eligible for future contracts.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 12253,
+      "question": "<p>Financial proposals are opened only after: आर्थिक प्रस्ताव (Financial Proposals) कहिले मात्र खोलिन्छ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Submission deadline</p>",
+        "B": "<p>Bid opening</p>",
+        "C": "<p>Technical evaluation</p>",
+        "D": "<p>Contract signing</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because financial proposals are opened only after the technical evaluation is completed, ensuring that only qualified proposals are considered for financial assessment.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 4,
+      "id": 12257,
+      "question": "If discrepancy exists between figures and words, which prevails? \nअंक (Figures) र शब्द (Words) मा फरक परेमा कुन मान्य हुन्छ?",
+      "question_image": null,
+      "options": {
+        "A": "Figures",
+        "B": "Words",
+        "C": "Higher amount",
+        "D": "Lower amount"
+      },
+      "correct_answer": "B",
+      "solution": "In legal and formal contexts, when discrepancies arise between figures and words, the written words are considered authoritative. This is because words provide clarity and context that figures alone may not convey. Therefore, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 12260,
+      "question": "Which of the following is NOT a public entity? तलका मध्ये कुन सार्वजनिक निकाय (Public Entity) होईन?",
+      "question_image": null,
+      "options": {
+        "A": "Constitutional body",
+        "B": "Government owned bank",
+        "C": "Private company",
+        "D": "Development board"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a private company is not considered a public entity. Public entities are typically government-owned or established bodies, while private companies operate independently of government control.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 12261,
+      "question": "Consultancy services include: परामर्श (Consultancy) सेवामा के पर्दछन्?",
+      "question_image": null,
+      "options": {
+        "A": "Transport services",
+        "B": "Vehicle hiring",
+        "C": "Design and supervision",
+        "D": "Maintenance works"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because consultancy services primarily include specialized tasks such as design and supervision. Transport services, vehicle hiring, and maintenance works do not fall under consultancy services as they are more operational in nature.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 12275,
+      "question": "Maximum subcontracting allowed in construction works is: \nनिर्माण कार्यमा अधिकतम कति प्रतिसतसम्म उप-ठेक्का दिन पाइन्छ?",
+      "question_image": null,
+      "options": {
+        "A": "15%",
+        "B": "20%",
+        "C": "25%",
+        "D": "30%"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the maximum subcontracting allowed in construction works is 25%. This limit is put in place to ensure that the primary contractor retains a significant portion of the work and responsibility.",
+      "difficulty": 1
+    }
+  ]
+}

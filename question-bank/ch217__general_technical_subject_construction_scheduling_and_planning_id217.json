@@ -1,0 +1,2738 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Construction scheduling and planning",
+  "chapter_id": 217,
+  "count": 182,
+  "questions": [
+    {
+      "number": 1,
+      "id": 6308,
+      "question": "A dual role event ..........",
+      "question_image": null,
+      "options": {
+        "A": "is the head events as well as a tail event",
+        "B": "consumes no time",
+        "C": "is the beginning of one event and the end of another",
+        "D": "is any event other than the initial and final events"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because a dual role event is defined as any event that is not the initial or final event in a project. It serves both as a starting point for one activity and an endpoint for another.",
+      "difficulty": 2
+    },
+    {
+      "number": 2,
+      "id": 6355,
+      "question": "Of the following, the PERT event is ..........",
+      "question_image": null,
+      "options": {
+        "A": "fixing of doors",
+        "B": "concrete cured",
+        "C": "plastering of walls",
+        "D": "selection of sites"
+      },
+      "correct_answer": "B",
+      "solution": "In PERT (Program Evaluation and Review Technique), a PERT event represents a significant point in the project timeline, such as the completion of a phase. The option 'concrete cured' signifies a completed phase, making it the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 3,
+      "id": 6356,
+      "question": "An activity requires ..........",
+      "question_image": null,
+      "options": {
+        "A": "events",
+        "B": "time and resources",
+        "C": "resources",
+        "D": "energy and vigour"
+      },
+      "correct_answer": "B",
+      "solution": "An activity in project management requires both time and resources to be executed effectively. Thus, the correct answer is 'time and resources', as these are essential components for any activity to take place.",
+      "difficulty": 2
+    },
+    {
+      "number": 4,
+      "id": 6357,
+      "question": "Milestones are ..........",
+      "question_image": null,
+      "options": {
+        "A": "the events specifying the beginning and/or the end of subdivided activities",
+        "B": "the stones indicating the distance along a highway",
+        "C": "dates of important happenings in the history of any nation",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "Milestones in project management are defined as significant events that mark the beginning or end of activities. Thus, the correct answer is 'the events specifying the beginning and/or the end of subdivided activities'.",
+      "difficulty": 2
+    },
+    {
+      "number": 5,
+      "id": 6358,
+      "question": "<p>An event is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a definite job</p>",
+        "B": "<p>a definite time interval</p>",
+        "C": "<p>the terminals of an activity</p>",
+        "D": "<p>a definite position of an activity</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In PERT/CPM network analysis, an event represents the start or completion of an activity. It is a specific point in time that marks the beginning or ending of one or more activities and consumes neither time nor resources.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 6360,
+      "question": "The scheduled completion time of an operation in CPM chart is mentioned on ..........",
+      "question_image": null,
+      "options": {
+        "A": "left top corner outside the circle",
+        "B": "left top corner inside the circle",
+        "C": "both of the above",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The scheduled completion time of an operation in a CPM chart is indicated at the left top corner outside the circle. This placement allows for clear visibility of the completion time associated with each activity.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 6361,
+      "question": "If the probability factor is zero, the chances of completing the project in scheduled time are ..........",
+      "question_image": null,
+      "options": {
+        "A": "0%",
+        "B": "50%",
+        "C": "75%",
+        "D": "100%"
+      },
+      "correct_answer": "B",
+      "solution": "If the probability factor is zero, it indicates that the project is expected to be completed exactly on schedule. Thus, the chances of completing the project in scheduled time are 50%, making option B the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 6363,
+      "question": "Float may be defined as the difference between ..........",
+      "question_image": null,
+      "options": {
+        "A": "latest start time and the earliest start time",
+        "B": "latest finish time and the earliest finish time",
+        "C": "time available and the time required to complete the activity",
+        "D": "all the above"
+      },
+      "correct_answer": "D",
+      "solution": "Float can be defined as the difference between the latest start time and the earliest start time, the latest finish time and the earliest finish time, or the time available and the time required to complete the activity. Therefore, option D, 'all the above,' is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 6364,
+      "question": "Which of the following is a PERT event?",
+      "question_image": null,
+      "options": {
+        "A": "Transport of sand",
+        "B": "Transport of cement",
+        "C": "Concreting of roof completed",
+        "D": "Making of formwork continues"
+      },
+      "correct_answer": "C",
+      "solution": "In PERT, an event represents a significant milestone or completion point in a project. Therefore, 'Concreting of roof completed' (option C) is a PERT event, as it signifies the completion of a major task.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 6365,
+      "question": "Which of the following in an activity?",
+      "question_image": null,
+      "options": {
+        "A": "Concrete cured",
+        "B": "Excavation for foundation",
+        "C": "Walls plastered",
+        "D": "All of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The option 'Excavation for foundation' represents a specific activity that requires time and resources to complete. Therefore, it is the correct answer, as it involves a defined task within the project.",
+      "difficulty": 2
+    },
+    {
+      "number": 11,
+      "id": 6366,
+      "question": "<p>In PERT analysis, the actual performance of task is known is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>activity</p>",
+        "B": "<p>event</p>",
+        "C": "<p>task</p>",
+        "D": "<p>work</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In <strong>PERT (Program Evaluation and Review Technique)</strong>:</p><ul><li><strong>Activity</strong> → represents the <strong>actual performance/work/task</strong> that consumes time and resources.</li><li><strong>Event</strong> → represents a <strong>milestone or point in time</strong> indicating the start or completion of an activity.</li><li><strong>Task/Work</strong> → are general terms, but <strong>activity</strong> is the standard PERT terminology.</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 12,
+      "id": 6349,
+      "question": "Negative slack occurs ..........",
+      "question_image": null,
+      "options": {
+        "A": "when latest allowable time is greater than earliest expected time",
+        "B": "when events sticks to their schedule",
+        "C": "when deficiency of resource exist",
+        "D": "none of these."
+      },
+      "correct_answer": "C",
+      "solution": "Negative slack occurs when there is a deficiency of resources, causing delays in the project schedule. Thus, the correct answer is C, which indicates that resources are insufficient to meet the planned timeline.",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 6348,
+      "question": "In CPM method, the earliest finish is indicated by time on ............",
+      "question_image": null,
+      "options": {
+        "A": "top right, outside the circle, in triangle",
+        "B": "top right, outside the circle, in rectangle",
+        "C": "both of the above",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "In the CPM method, the earliest finish time is indicated at the top right, outside the circle, in a rectangle. This format helps in clearly displaying the timing of operations, confirming option B is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 6347,
+      "question": "Number of pre-operation associated with an operation may be ............",
+      "question_image": null,
+      "options": {
+        "A": "one only",
+        "B": "two only",
+        "C": "more than one",
+        "D": "three only"
+      },
+      "correct_answer": "C",
+      "solution": "An operation can have more than one pre-operation associated with it. This allows for complex dependencies in project scheduling, confirming that option C is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 6309,
+      "question": "If the path of activities leads back into itself, the resulting error in the network is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "looping",
+        "B": "dangling",
+        "C": "interfacing",
+        "D": "splicing"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because when the path of activities leads back into itself, it creates a looping error in the network. This can disrupt the flow of the project and cause delays.",
+      "difficulty": 2
+    },
+    {
+      "number": 16,
+      "id": 6310,
+      "question": "<p>The problem of developing, low cost housing for economically backward people in undeveloped region should be analysed by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Gantt chart</p>",
+        "B": "<p>CPM technique</p>",
+        "C": "<p>PERT technique</p>",
+        "D": "<p>zero or negative</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To analyze the problem of developing low-cost housing for economically backward people in undeveloped regions, we need to consider the nature of the project and the tools available for project management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 17,
+      "id": 6336,
+      "question": "Which of the following is not a PERT event?",
+      "question_image": null,
+      "options": {
+        "A": "Site investigation started",
+        "B": "Sessional work completed",
+        "C": "Bus starts from Janakpur",
+        "D": "Class is being attended"
+      },
+      "correct_answer": "D",
+      "solution": "In PERT (Program Evaluation Review Technique), events are defined as specific points in time marking the start or finish of activities. 'Class is being attended' describes an ongoing action rather than a distinct event, making D the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 18,
+      "id": 6339,
+      "question": "The post-operations in CPM are marked ............",
+      "question_image": null,
+      "options": {
+        "A": "right to an operation",
+        "B": "left to an operation",
+        "C": "in the middle",
+        "D": "at the end"
+      },
+      "correct_answer": "A",
+      "solution": "In CPM (Critical Path Method), post-operations are marked to the right of an operation. This convention helps in visualizing the flow of tasks, thus option A is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 6341,
+      "question": "<p>'Wait' in PERT, belongs to the category of ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>activity</p>",
+        "B": "<p>node</p>",
+        "C": "<p>event</p>",
+        "D": "<p>motion</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 6342,
+      "question": "An activity of the project is graphically represented by ............ on the network.",
+      "question_image": null,
+      "options": {
+        "A": "a circle",
+        "B": "a straight line",
+        "C": "an arrow",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "In project management, an activity is graphically represented by an arrow on the network diagram. This arrow indicates the direction of the activity flow, confirming that option C is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 6343,
+      "question": "Which of the following statement is correct about the network diagram?",
+      "question_image": null,
+      "options": {
+        "A": "The events are represented graphically by circles or nodes at the beginning and the end of activity by arrows.",
+        "B": "The tail end of the arrow represents the start of the activity",
+        "C": "The head of the arrow represents the end of an activity",
+        "D": "All of the above"
+      },
+      "correct_answer": "D",
+      "solution": "All statements about the network diagram are correct. Events are represented by circles or nodes, the tail of the arrow indicates the start, and the head indicates the end of an activity. Thus, option D is correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 22,
+      "id": 6344,
+      "question": "<p>Critical path ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>is the shortest path</p>",
+        "B": "<p>bad 'null' slack</p>",
+        "C": "<p>had the maximum slack</p>",
+        "D": "<p>had the minimum slack</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The critical path in project management is defined as the sequence of stages determining the minimum time needed for an operation. It has the minimum slack, meaning any delay in the critical path directly impacts the project's completion time. Therefore, the correct answer is D.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 23,
+      "id": 6345,
+      "question": "Which operation must complete first?",
+      "question_image": null,
+      "options": {
+        "A": "Right of the line joining two circles",
+        "B": "Left of the line joining two circle",
+        "C": "Both 'a' and 'b'",
+        "D": "None of the above"
+      },
+      "correct_answer": "B",
+      "solution": "In the context of operations, the left side of the line joining two circles must complete first. This indicates the sequence of operations, making option B the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 6346,
+      "question": "Crashing is ..........",
+      "question_image": null,
+      "options": {
+        "A": "reduction in duration",
+        "B": "reduction of resource",
+        "C": "reduction of cost",
+        "D": "reduction in project size"
+      },
+      "correct_answer": "A",
+      "solution": "Crashing is a project management technique used to reduce the duration of a project. This is typically achieved by allocating additional resources to critical path activities, making A the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 25,
+      "id": 6368,
+      "question": "<p>In PERT analysis, the start and end of &nbsp;a task is represented by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>activity</p>",
+        "B": "<p>event</p>",
+        "C": "<p>task</p>",
+        "D": "<p>work</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>In PERT analysis, an event is represented as a point that signifies the start and end of activities. Thus, the correct answer is 'event', which encapsulates these critical moments in project management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 26,
+      "id": 6370,
+      "question": "<p>A drawback of the bar chart is that ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>it is difficult to judge whether an activity is completed or not</p>",
+        "B": "<p>all the activities represented are independent of each other</p>",
+        "C": "<p>sequence of activities is not clearly defined</p>",
+        "D": "<p>it is not possible to judge whether the activity is ahead or behind schedule</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 27,
+      "id": 6519,
+      "question": "<p>The weakness in bar chart is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the various activities are interdependent</p>",
+        "B": "<p>uncertainty in duration for various activities</p>",
+        "C": "<p>the sequence of activities is not very clear</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because all listed weaknesses are valid. The various activities in a chart can be interdependent, leading to uncertainty in their durations, and the sequence of activities may not always be clear. Therefore, all of these factors contribute to the weaknesses in a chart.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 28,
+      "id": 6520,
+      "question": "<p>A milestone chart ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>shows the interdependence of various jobs</p>",
+        "B": "<p>shows the events in chronological, but not in a logical sequence</p>",
+        "C": "<p>depicts the delay of jobs</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 29,
+      "id": 6521,
+      "question": "<p>The interrelationship between the functional elements of a programme is achieve through ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>work breakdown structure</p>",
+        "B": "<p>bar charts</p>",
+        "C": "<p>Cantt chart</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the interrelationship between the functional elements of a programme is primarily achieved through a work breakdown structure (WBS). A WBS organizes project elements into manageable sections, clarifying how different components relate to each other. Bar charts do not provide this level of detail regarding interrelationships, making option A the most accurate.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 30,
+      "id": 6560,
+      "question": "<p>On a bar chart the various activities of a project are shown by __________.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>horizontal lines</p>",
+        "B": "<p>dot marks</p>",
+        "C": "<p>shaded area</p>",
+        "D": "<p>Vertical lines</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because on a bar chart, various activities of a project are represented by horizontal lines. These lines indicate the duration of each activity, allowing for a clear visual representation of the project timeline and progress.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 6561,
+      "question": "<p>Gantt chart indicates __________.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>balance work to be done</p>",
+        "B": "<p>comparison of actual progress with the scheduled progress</p>",
+        "C": "<p>progressive cost of projects</p>",
+        "D": "<p>efficiency of project work</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because a Gantt chart is designed to balance the work to be done by visually representing project tasks along a timeline. It helps in scheduling and tracking the progress of various activities, ensuring that resources are allocated efficiently.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 32,
+      "id": 6470,
+      "question": "<p>Expected project duration generally follows ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>normal distribution curve</p>",
+        "B": "<p>Poisson's distribution curve</p>",
+        "C": "<p>β-distribution curve</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Expected project duration generally follows a normal distribution curve, making A the correct answer. This distribution is commonly used in project management to represent uncertainties.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 33,
+      "id": 6424,
+      "question": "<p>The probability distribution to represent the completion time of the project as per the PERT analysis is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>gamma distribution</p>",
+        "B": "<p>normal distribution</p>",
+        "C": "<p>beta distribution</p>",
+        "D": "<p>log-normal distribution</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p><strong>PERT</strong> is almost identical to the critical path method (CPM) technique except it assumes each activity duration has a range that follows a statistical distribution.&nbsp;</p><ul><li>In PERT the Normal distribution is used for the completion time of Project.&nbsp;</li><li>PERT uses three-time estimates for each activity. Basically, this means each activity duration can range from an optimistic time to a pessimistic time, and a weighted avenge can be computed for each activity.</li><li>&nbsp;Because project activities usually represent work, and because work tends to stay behind once it gets behind, the PERT developers chose an approximation of the beta distribution to represent activity durations.&nbsp;</li><li>The activity durations can be skewed more toward the high or low end of the data range.</li></ul><h2><strong>Confusion Points</strong>&nbsp;</h2><p>In PERT, individual activities follows <strong>Beta distribution</strong> whereas whole project duration follows <strong>Normal distribution.</strong></p>",
+      "difficulty": 2
+    },
+    {
+      "number": 34,
+      "id": 1403,
+      "question": "<p>PERT …..</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>provides an approach for keeping planning up-to-date</p>",
+        "B": "<p>provides a way for management to require that planning be done on a uniform and logical basis</p>",
+        "C": "<p>permits management to foresee quickly the impact of variations from the plan</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>D</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 6112,
+      "question": "<p>Critical path is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>shortest path for the earliest completion of the project</p>",
+        "B": "<p>longest path of the network from the first event to the last event</p>",
+        "C": "<p>ideal path by preceding along which the project can be completed as per the schedule</p>",
+        "D": "<p>the path which takes into account the completion of all the parallel activities</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p><strong>The Critical Path in PERT&nbsp;</strong></p><ul><li>In PERT (Program Evaluation and Review Technique), the critical path is a sequence of project activities that determines the minimum project duration.&nbsp;</li><li>It is the longest path through the project network diagram, connecting the initial event to the final event.&nbsp;</li><li>The critical path highlights activities that cannot be delayed without extending the overall project duration.&nbsp;</li><li>The correct answer is Option 2: \"longest path of the network from initial to final event.\"&nbsp;</li><li>Option 1 is incorrect because it refers to the shortest path, which does not account for all critical activities.&nbsp;</li><li>Option 3 is incorrect as the critical path is not an ideal path but the actual longest path.&nbsp;</li><li>Option 4 is also incorrect because the critical path does not consider the completion of parallel activities.&nbsp;</li><li>Therefore, the critical path is identified as the longest path, ensuring timely completion of the project.</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 36,
+      "id": 6333,
+      "question": "<p>Select the incorrect statements ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a critical path always begins at the very first event</p>",
+        "B": "<p>a critical path always terminates at the last event</p>",
+        "C": "<p>critical activities control the project duration</p>",
+        "D": "<p>critical activity is the one for which free float is zero</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 37,
+      "id": 6435,
+      "question": "<p>If \\(t_0\\), \\(t_p\\) and \\(t_l\\) represent the optimistic, pessimistic and most likely time estimates, the expected time of completion of the activity is given by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(t_E = \\frac{t_0 + t_l + t_p}{3}\\)</p>",
+        "B": "<p>\\(t_E = \\frac{t_0 + 2t_l + t_p}{4}\\)</p>",
+        "C": "<p>\\(t_E = \\frac{t_0 + 3t_l + t_p}{5}\\)</p>",
+        "D": "<p>\\(t_E = \\frac{t_0 + 4t_l + t_p}{6}\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the expected time of completion, given as \\(t_E = \\frac{t_0 + 4t_l + t_p}{6}\\). This formula gives more weight to the most likely time estimate, providing a balanced prediction of the activity's duration.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 38,
+      "id": 6433,
+      "question": "The optimistic time estimate represents ..........",
+      "question_image": null,
+      "options": {
+        "A": "the shortest time required to complete the activity under favorable conditions",
+        "B": "the maximum time required to complete the activity under adverse conditions",
+        "C": "the time the activity would most often require if normal conditions prevail",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the optimistic time estimate reflects the shortest time needed to complete an activity under the best possible conditions. This estimate is crucial for planning and scheduling in project management.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 6431,
+      "question": "In PERT, the critical path represents the ..........",
+      "question_image": null,
+      "options": {
+        "A": "shortest path of the earliest completion of the project",
+        "B": "longest path of the network from the initial to final event",
+        "C": "ideal path by proceeding along which the project can be completed as per schedule",
+        "D": "path which takes into account the completion of the parallel activities"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the critical path in PERT (Program Evaluation and Review Technique) represents the longest path through the project network. It determines the shortest time in which the project can be completed, focusing on tasks that directly affect the project's duration.",
+      "difficulty": 2
+    },
+    {
+      "number": 40,
+      "id": 6374,
+      "question": "Crash project duration is obtained by summing the ..........",
+      "question_image": null,
+      "options": {
+        "A": "normal durations for all the activities",
+        "B": "crash durations for all activities",
+        "C": "crash durations for all the activities along the critical path obtained by taking into account the normal duration for the activities",
+        "D": "crash durations for all the activities along the critical path obtained by taking into account the crash duration for all the activities"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because crash durations are specifically calculated for activities along the critical path, which directly impacts project duration. This approach ensures that all activities are considered at their minimum durations, optimizing the overall project timeline.",
+      "difficulty": 2
+    },
+    {
+      "number": 41,
+      "id": 6375,
+      "question": "In CPM ..........",
+      "question_image": null,
+      "options": {
+        "A": "time optimisation is given prime importance",
+        "B": "cost optimisation is given prime importance",
+        "C": "cost is directly proportional to time",
+        "D": "all the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because in the Critical Path Method (CPM), the primary focus is on minimizing costs associated with project time. While time optimization is important, cost optimization takes precedence in CPM, making B the most accurate choice.",
+      "difficulty": 2
+    },
+    {
+      "number": 42,
+      "id": 6377,
+      "question": "At an event other than final event if no activity emerges, it results in an error called ..........",
+      "question_image": null,
+      "options": {
+        "A": "looping",
+        "B": "dangling",
+        "C": "interfacing",
+        "D": "splicing"
+      },
+      "correct_answer": "B",
+      "solution": "When no activity emerges at an event other than the final event, it leads to a situation known as a dangling error. This occurs because the project lacks continuity, making B the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 6379,
+      "question": "<p>Float is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the earliest time by which an activity may commence</p>",
+        "B": "<p>latest time by which an activity can be delayed without hapering the completion of the project</p>",
+        "C": "<p>latest allowable time - earliest expected time</p>",
+        "D": "<p>time available - time required for an activity</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Float, also known as slack, is the total time that you can delay a task without delaying the project. It is calculated as the latest allowable time minus the earliest expected time, which makes D the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 44,
+      "id": 6381,
+      "question": "Latest starts of an activity is always ..........",
+      "question_image": null,
+      "options": {
+        "A": "greater than or equal to latest event time of preceding node",
+        "B": "less than or equal to latest event tie of preceding node",
+        "C": "equal to latest event time of preceding node",
+        "D": "less than latest event time of preceding node"
+      },
+      "correct_answer": "A",
+      "solution": "The latest start of an activity must always be greater than or equal to the latest event time of the preceding node to ensure that the project schedule remains intact. Thus, the correct answer is A.",
+      "difficulty": 2
+    },
+    {
+      "number": 45,
+      "id": 6393,
+      "question": "Slack time refers to ..........",
+      "question_image": null,
+      "options": {
+        "A": "an activity",
+        "B": "an event",
+        "C": "both event and activity",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "Slack time refers to an event that indicates the amount of time that a task can be delayed without affecting the subsequent tasks or the project's overall timeline. Therefore, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 6395,
+      "question": "<p>Which of the following is the correct form of representation of an event?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>O</p>",
+        "B": "<p>X</p>",
+        "C": "<p>+</p>",
+        "D": "<p>⊗</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct representation of an event in project management is denoted by 'O'. This symbol indicates the occurrence of an event in a network diagram. Thus, the answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 6397,
+      "question": "Use of dummies is required for ..........",
+      "question_image": null,
+      "options": {
+        "A": "grammatical purpose only",
+        "B": "logical purpose only",
+        "C": "both 'a' and 'b'",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "Dummies are used in project management for both grammatical and logical purposes. They help clarify dependencies and ensure that the network diagram accurately represents the relationships among tasks. Hence, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 48,
+      "id": 6426,
+      "question": "The occurrence of the completion of an activity is called its ..........",
+      "question_image": null,
+      "options": {
+        "A": "head event",
+        "B": "tail event",
+        "C": "dual role event",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the completion of an activity is referred to as the head event in project management terminology. The head event signifies the start of an activity, while the tail event signifies its completion.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 6429,
+      "question": "The occurrence of the starting of an activity is called its ..........",
+      "question_image": null,
+      "options": {
+        "A": "head event",
+        "B": "tail event",
+        "C": "dual role event",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the starting point of an activity is known as the tail event. This term is used to denote the initiation of an activity in project management.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 6337,
+      "question": "<p>PERT technique of network analysis is mainly useful for ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>small projects</p>",
+        "B": "<p>large and complex projects</p>",
+        "C": "<p>research and development projects</p>",
+        "D": "<p>deterministic activities</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The PERT (Program Evaluation and Review Technique) is primarily designed for projects that involve uncertainty and variability in time estimates. It is particularly useful in research and development projects where the duration of tasks is not well-defined and can vary significantly. PERT helps in analyzing the time required to complete each task and in determining the minimum time needed to complete the entire project by using probabilistic time estimates. Therefore, the correct answer is C, as PERT is best suited for research and development projects that require flexibility and adaptability in planning.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 51,
+      "id": 6301,
+      "question": "A dummy activity ..........",
+      "question_image": null,
+      "options": {
+        "A": "has no tail event but only a head event",
+        "B": "has only head event but tail event",
+        "C": "does not require any resources or any time",
+        "D": "has no bearing on the network and can appear anywhere"
+      },
+      "correct_answer": "C",
+      "solution": "A dummy activity is defined as one that does not require any resources or time. Therefore, the correct answer is C, as it represents an activity that serves no purpose in terms of resource allocation or time management.",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 6018,
+      "question": "The amount of time by which the activity completion can be delayed without interfering with the start of succeeding activity, is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "earliest completion time",
+        "B": "total float",
+        "C": "free float",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because free float refers to the amount of time an activity can be delayed without affecting the start of any succeeding activities. It is a crucial concept in project management for scheduling.",
+      "difficulty": 2
+    },
+    {
+      "number": 53,
+      "id": 6091,
+      "question": "Slack is ..........",
+      "question_image": null,
+      "options": {
+        "A": "difference of lastest allowable time and earliest expected time",
+        "B": "least allowable time-earliest expected time",
+        "C": "earliest expected time - lastest allowable time",
+        "D": "time gained by an activity"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because slack is defined as the difference between the latest allowable time and the earliest expected time for an activity. This indicates how much delay can be tolerated without affecting the project timeline.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 6093,
+      "question": "Pick up the correct statement from the following ..........",
+      "question_image": null,
+      "options": {
+        "A": "events into which a number of activities enter and from which one or several activities emerge are called the merge nodes",
+        "B": "events into which one or several activities enter and from which a number of emerging activities are generated are called burst nodes",
+        "C": "in a network activities are represented by arrows and events are circled",
+        "D": "all the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because all statements are accurate. Merge nodes are where multiple activities converge, burst nodes are where activities diverge, and in network diagrams, activities are represented by arrows while events are shown as circles.",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 6094,
+      "question": "<p>Standard deviation when optimistic time and earliest expected time ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1.167 days</p>",
+        "B": "<p>2.5 days</p>",
+        "C": "<p>3.5 days</p>",
+        "D": "<p>4 days</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>&nbsp;The question appears to be a common multiple-choice problem where the specific time values are missing from the prompt but are implied by the options. A standard version of this problem uses an <strong>optimistic time</strong> of <strong>1 day</strong> and a <strong>pessimistic time</strong> of <strong>8 days.&nbsp;</strong>The correct answer is A because the standard deviation in project management is calculated using the formula&nbsp;<br>\\[<br>\\sigma = \\frac{P - O}{6},<br>\\]<br>where \\(P\\) is the pessimistic time and \\(O\\) is the optimistic time. Given the values, the result is approximately \\(1.167\\) days. So, 1.167 is the most frequent textbook answer for this specific set of options.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 56,
+      "id": 6096,
+      "question": "Negative float for any activity means that the activity is ..........",
+      "question_image": null,
+      "options": {
+        "A": "super-critical",
+        "B": "sub-critical",
+        "C": "critical",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because negative float indicates that an activity is super-critical. This means it is behind schedule and cannot be delayed without impacting the overall project completion date.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 6103,
+      "question": "<p>A drawback of the bar chart is that ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>all the activity are independent of each other</p>",
+        "B": "<p>it is difficult to judge whether an activity is completed or not</p>",
+        "C": "<p>the sequence of activity is not clearly defined</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p><strong>A bar chart or bar graph </strong>is a chart or graph that presents categorical data with rectangular bars with heights or lengths proportional to the values that they represent. In order to show the bar chart for activities the length of the bar represent the time required for completion of that activity.&nbsp;</p><p><strong>The main advantages of bar chart are&nbsp;</strong></p><ul><li>Bar charts are easy to read and understand&nbsp;</li><li>The clear relationship between size and value allows easy comparison&nbsp;</li></ul><p><strong>The main disadvantages of bar chart are:&nbsp;</strong></p><ul><li>It cannot show sufficient detail to enable timely detection of schedule slippages.&nbsp;</li><li>The bar chart does not show the dependency relationships among activities It is essentially a manual graphical presentations.&nbsp;</li><li>Bar graphs tend to be locked into a particular data set, making it hard to show multiple values or changes over time unless the chart is modified.&nbsp;</li><li>The sequence of activities not defined at all.&nbsp;</li><li>It is difficult to judge whether an activity is completed or not.</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 6104,
+      "question": "Interfering float is the difference between ..........",
+      "question_image": null,
+      "options": {
+        "A": "total float and independent float",
+        "B": "total float and free float",
+        "C": "free float and independent float",
+        "D": "independent float and free float"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the interfering float is defined as the difference between total float and free float. This indicates how much float is affected by other activities in the project.",
+      "difficulty": 2
+    },
+    {
+      "number": 59,
+      "id": 6105,
+      "question": "Zero float any activity means that the activity is ..........",
+      "question_image": null,
+      "options": {
+        "A": "super-critical",
+        "B": "sub-critical",
+        "C": "critical",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because zero float indicates that an activity is critical. This means any delay in this activity will directly affect the project's completion time.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 6106,
+      "question": "The total float for any activity along the critical path in CPM is ..........",
+      "question_image": null,
+      "options": {
+        "A": "positive",
+        "B": "negative",
+        "C": "zero",
+        "D": "any value"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the total float for any activity along the critical path in CPM is always zero. This indicates that any delay in these activities will directly affect the project completion.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 6120,
+      "question": "The first stage of a large construction work to ..........",
+      "question_image": null,
+      "options": {
+        "A": "contract",
+        "B": "design",
+        "C": "conception",
+        "D": "study and evaluation"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the first stage of a large construction work is conception. This stage involves the initial idea and planning necessary to outline the project.",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 6125,
+      "question": "Which of the following statement is correct?",
+      "question_image": null,
+      "options": {
+        "A": "When float of an activity is zero, it falls only on critical path",
+        "B": "CPM technique is useful to minimise the direct and indirect expenses",
+        "C": "critical path of a network represents the minimum time required for completion of project",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because all statements are true. A zero float indicates that the activity lies on the critical path, the CPM technique helps minimize costs, and the critical path determines the project's minimum completion time.",
+      "difficulty": 2
+    },
+    {
+      "number": 63,
+      "id": 6090,
+      "question": "Positive float for any activity means that the activity is ..........",
+      "question_image": null,
+      "options": {
+        "A": "super critical",
+        "B": "sub-critical",
+        "C": "critical",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because positive float indicates that the activity is sub-critical. This means there is some flexibility in the scheduling of this activity without impacting the overall project timeline.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 6088,
+      "question": "The time by which the completion of an activity can be delayed without affecting the start of succeeding activities is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "total float",
+        "B": "interfering float",
+        "C": "independent float",
+        "D": "free float"
+      },
+      "correct_answer": "D",
+      "solution": "Free float is defined as the amount of time an activity can be delayed without affecting the start of any succeeding activities. This concept is crucial for scheduling and resource management, confirming that option D is correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 65,
+      "id": 6087,
+      "question": "Which of the following is a dummy activity?",
+      "question_image": null,
+      "options": {
+        "A": "Excavate the foundations",
+        "B": "Await the arrival of concrete material",
+        "C": "Lay the foundation concrete",
+        "D": "Cure the foundation concrete"
+      },
+      "correct_answer": "B",
+      "solution": "A dummy activity is used in project management to represent a logical relationship between tasks without consuming resources. 'Await the arrival of concrete material' is a placeholder that does not require actual work, making option B the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 66,
+      "id": 6019,
+      "question": "The free float is equal to ..........",
+      "question_image": null,
+      "options": {
+        "A": "latest allowable event occurrence time + early finish time",
+        "B": "earliest event occurrence time + early finish time",
+        "C": "latest allowable event occurrence time - early finish time",
+        "D": "earliest event occurrence time - early finish time"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because free float is defined as the time that an activity can be delayed without affecting the early start of any subsequent activities. This is calculated as the earliest event occurrence time minus the early finish time of the activity. Therefore, option D accurately describes this relationship.",
+      "difficulty": 2
+    },
+    {
+      "number": 67,
+      "id": 6020,
+      "question": "The estimated time required to complete an activity is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "duration",
+        "B": "float",
+        "C": "restraint",
+        "D": "all of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the estimated time required to complete an activity is referred to as its duration. Duration is a key metric in project management that helps in planning and scheduling activities effectively. Therefore, option A is the most accurate choice.",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 6021,
+      "question": "When float or slack of an activity is positive ..........",
+      "question_image": null,
+      "options": {
+        "A": "it represents a situation where extra resources are available and the completion of project is not delayed",
+        "B": "it represents that a programme falls behind schedule and additional resources are required to complete the project in time",
+        "C": "the activity is critical and any delay in its performance will delay the completion of whole project",
+        "D": "any one of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because when the float or slack of an activity is positive, it indicates that there is extra time available for that activity without delaying the overall project completion. This means that resources can be allocated elsewhere without impacting the schedule. Thus, option A is correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 69,
+      "id": 6022,
+      "question": "Critical path method ..........",
+      "question_image": null,
+      "options": {
+        "A": "helps in ascertaining time schedules",
+        "B": "makes better and detailed planning possible",
+        "C": "provides a standard method for communication project plans, schedules tome and cost performance",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the Critical Path Method (CPM) is a comprehensive project management tool that assists in determining time schedules, enhances planning, and provides a standardized method for communicating project plans, schedules, and cost performance. Therefore, all options A, B, and C are valid, making D the correct choice.",
+      "difficulty": 2
+    },
+    {
+      "number": 70,
+      "id": 6024,
+      "question": "The total activity slack is equal to ..........",
+      "question_image": null,
+      "options": {
+        "A": "late start time - early start time",
+        "B": "late finish time - early finish time",
+        "C": "latest allowable event occurrence time - early finish time",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the total activity slack can be calculated using multiple methods. It can be derived from the difference between late and early start times, late and early finish times, or the latest allowable event occurrence time minus the early finish time. All these methods yield the same result, confirming that option D is correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 71,
+      "id": 6026,
+      "question": "The early finish time of an activity is the .......... of early start time and duration of activity.",
+      "question_image": null,
+      "options": {
+        "A": "sum",
+        "B": "difference",
+        "C": "product",
+        "D": "ratio"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the early finish time of an activity is calculated by taking the sum of the early start time and the duration of the activity. Therefore, it is expressed as: \text{Early Finish} = \text{Early Start} + \text{Duration}.",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 6030,
+      "question": "A Gantt chart indicates ..........",
+      "question_image": null,
+      "options": {
+        "A": "balance of work to be done",
+        "B": "efficiency of project work",
+        "C": "comparison of actual process with the scheduled progress",
+        "D": "progress cost of project"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a Gantt chart visually represents the progress of a project by comparing the actual progress against the scheduled timeline. It helps in tracking the completion of tasks over time.",
+      "difficulty": 2
+    },
+    {
+      "number": 73,
+      "id": 6044,
+      "question": "For all the events along the critical path, the slack is ............",
+      "question_image": null,
+      "options": {
+        "A": "maximum",
+        "B": "minimum",
+        "C": "minimum or zero",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "In project management, the critical path represents the longest sequence of dependent activities. Therefore, the slack for all events along this path is either minimum or zero, as any delay directly impacts the project completion time. Thus, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 74,
+      "id": 6085,
+      "question": "Resource smoothing means ..........",
+      "question_image": null,
+      "options": {
+        "A": "gradual increase in resources",
+        "B": "adjustment of resources to have the least variations",
+        "C": "complete revamping of resources to suit the requirement",
+        "D": "optimisation and economical utilisation of resources"
+      },
+      "correct_answer": "B",
+      "solution": "Resource smoothing refers to the adjustment of resources to minimize fluctuations and variations in resource allocation throughout a project. This approach ensures a more consistent and stable use of resources, which aligns with option B.",
+      "difficulty": 2
+    },
+    {
+      "number": 75,
+      "id": 6086,
+      "question": "When all the paths are arranged according to the descending order of the float, the path which is next to critical path is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "under-critical",
+        "B": "sub-critical",
+        "C": "semi-critical path",
+        "D": "secondary critical path"
+      },
+      "correct_answer": "C",
+      "solution": "The path that follows the critical path and has some float is known as the semi-critical path. This term is used to describe paths that are not critical but still have some importance in scheduling, making option C the correct choice.",
+      "difficulty": 2
+    },
+    {
+      "number": 76,
+      "id": 6126,
+      "question": "When float of an activity is negative ..........",
+      "question_image": null,
+      "options": {
+        "A": "it represents a situation where extra resources are available and the completion of project is delayed",
+        "B": "it represents that a programme falls behind schedule and additional resources are required to complete the project in time",
+        "C": "the activity is critical and any delay in its performance will delay the completion of whole project",
+        "D": "all of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because a negative float indicates that the project is behind schedule, requiring additional resources to ensure timely completion. This reflects the urgency of managing critical activities.",
+      "difficulty": 2
+    },
+    {
+      "number": 77,
+      "id": 6300,
+      "question": "Systematic reporting of work progress is the main objective of ..........",
+      "question_image": null,
+      "options": {
+        "A": "operation process chart",
+        "B": "man machine chart",
+        "C": "flow process chart",
+        "D": "two hand process chart"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a flow process chart systematically reports work progress by illustrating the sequence of operations and activities, making it easier to track and manage workflow.",
+      "difficulty": 2
+    },
+    {
+      "number": 78,
+      "id": 6238,
+      "question": "<p>Latest finish time in CPM technique is indicated by a ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>rectangle</p>",
+        "B": "<p>circle</p>",
+        "C": "<p>triangle</p>",
+        "D": "<p>line</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In the Critical Path Method (CPM), the latest finish time is represented by a rectangle. This indicates the latest time an activity can finish without delaying the project.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 6242,
+      "question": "The essential condition for the decompression of an activity is that ..........",
+      "question_image": null,
+      "options": {
+        "A": "the project time should change due to decompression",
+        "B": "after decompression, the time of an activity invariably exceeds its normal time",
+        "C": "an activity could be decompressed to the maximum extent of its normal time",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The essential condition for the decompression of an activity is that it can be decompressed to the maximum extent of its normal time. This means that the activity's duration can be reduced without exceeding its normal time limit. Hence, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 80,
+      "id": 6268,
+      "question": "Dummy activities are used to ..........",
+      "question_image": null,
+      "options": {
+        "A": "determine the critical path",
+        "B": "determine the project completion time",
+        "C": "maintain the required network",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "Dummy activities are used in project management to maintain the required network structure without consuming time or resources. They help clarify dependencies between tasks. Therefore, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 81,
+      "id": 6270,
+      "question": "Which of the following are the guidelines for the construction of a network diagram?",
+      "question_image": null,
+      "options": {
+        "A": "Each activity is represented by one only arrow in the network",
+        "B": "Dangling must be avoided in a network diagram",
+        "C": "Dummy activity consumes no time or resource",
+        "D": "All of the above"
+      },
+      "correct_answer": "D",
+      "solution": "All the options listed are guidelines for constructing a network diagram. Each activity must be represented by one arrow, dangling must be avoided, and dummy activities consume no time or resources. Thus, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 82,
+      "id": 6278,
+      "question": "<p>In PERT analysis, the time estimates of activities and probability of their occurrence follow ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>normal distribution curve</p>",
+        "B": "<p>Poisson's distribution curve</p>",
+        "C": "<p>β-distribution curve</p>",
+        "D": "<p>binomial distribution curve</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In PERT, the individual activity follows β – distribution but the total project duration follows normal distribution.&nbsp;β – distribution cannot be divided into equal halves by probable time. But the expected duration of the project divide the total project duration by two equal halves.</p><ul><li><p>&nbsp;PERT determines the probability for each duration, whereas CPM considers the most likely duration.&nbsp;</p><p>In the standard PERT analysis, the distribution assumed for the activity times <i><strong>is a Beta distribution.</strong></i></p></li></ul>",
+      "difficulty": 3
+    },
+    {
+      "number": 83,
+      "id": 6288,
+      "question": "<p>Free float is mainly used to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>identify the activities which can be delayed without affecting the total float of preceeding activity</p>",
+        "B": "<p>identify the activities, which can be delayed without affecting the total float of succeeding activity</p>",
+        "C": "<p>establish priorities</p>",
+        "D": "<p>identify the activities which can be delayed without affecting the total of either the preceding of succeeding activities.</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because free float specifically refers to the amount of time that an activity can be delayed without affecting the total float of succeeding activities. This allows for better scheduling and resource management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 84,
+      "id": 6289,
+      "question": "<p>Total float for any activity is defined as the difference between ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>its latest finish time and earliest start time for its successor activity</p>",
+        "B": "<p>its latest starts time and earliest start time</p>",
+        "C": "<p>its latest start time and earliest finish time</p>",
+        "D": "<p>its earliest finish time and earliest start time for its successor activity</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The total float for any activity is calculated as the difference between its latest start time and earliest start time. This indicates the amount of time that an activity can be delayed without affecting the project's overall timeline. Mathematically, it is expressed as ext{Total Float} = ext{Latest Start Time} - ext{Earliest Start Time}. Therefore, the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 85,
+      "id": 6291,
+      "question": "Select the correct statement ..........",
+      "question_image": null,
+      "options": {
+        "A": "activity arrows in a CPM network are drawn to scale",
+        "B": "the tail of an arrow represents the finish of an activity",
+        "C": "arrow bead represents the start of an activity",
+        "D": "none of the above"
+      },
+      "correct_answer": "D",
+      "solution": "In a Critical Path Method (CPM) network, the correct representation is that activity arrows indicate the duration of activities, not drawn to scale. The tail of an arrow represents the start, while the head represents the finish of an activity. Therefore, the statement that none of the options are correct is accurate, making D the correct choice.",
+      "difficulty": 2
+    },
+    {
+      "number": 86,
+      "id": 6292,
+      "question": "Which one of the following is associated with a critical activity in a A-O-A network?",
+      "question_image": null,
+      "options": {
+        "A": "Maximum float",
+        "B": "Minimum float",
+        "C": "Zero float",
+        "D": "Free float"
+      },
+      "correct_answer": "C",
+      "solution": "In a A-O-A network, a critical activity is associated with zero float. This means that any delay in a critical activity directly impacts the project completion date, as there is no available time to absorb delays.",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 6293,
+      "question": "Which of the following is a weakness of bar chart?",
+      "question_image": null,
+      "options": {
+        "A": "Interdependencies of activities",
+        "B": "Project progress",
+        "C": "Uncertainties",
+        "D": "All of the above"
+      },
+      "correct_answer": "D",
+      "solution": "Bar charts do not effectively represent interdependencies of activities, project progress, or uncertainties. They provide a visual timeline but lack detail on how activities relate to one another or the uncertainties involved. Thus, all listed weaknesses are valid, making D the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 88,
+      "id": 6190,
+      "question": "Which of the following is a dummy activity?",
+      "question_image": null,
+      "options": {
+        "A": "Excavation of foundations",
+        "B": "Laying the foundation concrete",
+        "C": "Awaiting the arrivals of concrete material",
+        "D": "Curing the foundation concrete"
+      },
+      "correct_answer": "C",
+      "solution": "A dummy activity, such as 'Awaiting the arrivals of concrete material', does not involve any physical work but is crucial for scheduling. It represents a waiting period that is necessary for project flow, making it a dummy activity. Hence, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 89,
+      "id": 6189,
+      "question": "In the critical path of construction planning, free float can be ............",
+      "question_image": null,
+      "options": {
+        "A": "greater than total float",
+        "B": "equal to total float",
+        "C": "greater than independent float",
+        "D": "less than independent float"
+      },
+      "correct_answer": "C",
+      "solution": "In project scheduling, free float is the amount of time that a task can be delayed without affecting the subsequent tasks. It can be greater than independent float, which is specific to a task's flexibility without impacting others. Thus, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 90,
+      "id": 6188,
+      "question": "A dummy activity in a network ............",
+      "question_image": null,
+      "options": {
+        "A": "is represented by a dotted line",
+        "B": "is an artificial activity",
+        "C": "does not consume time or resources",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "A dummy activity is used in network diagrams to represent dependencies without consuming time or resources. It is typically depicted by a dotted line and serves as an artificial activity to clarify relationships between tasks. Therefore, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 91,
+      "id": 6127,
+      "question": "Which of the following statement is wrong?",
+      "question_image": null,
+      "options": {
+        "A": "An activity consumes time and resources whereas an event do not consume time or resources",
+        "B": "The performance of a specific task is called an activity",
+        "C": "An event is an instantaneous point in time at which an activity begins or ends",
+        "D": "None of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because all statements are accurate. Activities consume time and resources, while events mark the start or end of activities, confirming that none of the options are wrong.",
+      "difficulty": 2
+    },
+    {
+      "number": 92,
+      "id": 6133,
+      "question": "The jobs going ahead of schedule are conveniently shown in ..........",
+      "question_image": null,
+      "options": {
+        "A": "gantt chart",
+        "B": "milestone chart",
+        "C": "pie chart",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because a Gantt chart effectively shows jobs that are ahead of schedule by displaying the planned versus actual progress of tasks. It allows project managers to visualize task timelines.",
+      "difficulty": 2
+    },
+    {
+      "number": 93,
+      "id": 6151,
+      "question": "Free float for any activity is defined as the difference between ............",
+      "question_image": null,
+      "options": {
+        "A": "its earliest finish time and earliest start time for its successor activity",
+        "B": "its latest start time and earliest start time",
+        "C": "its latest finish time and earliest start time for successor activity",
+        "D": "its earliest finish time and latest start time for its successor activity"
+      },
+      "correct_answer": "A",
+      "solution": "Free float is defined as the difference between the earliest finish time and the earliest start time for its successor activity. This allows an activity to be delayed without affecting the subsequent tasks, making option A the correct choice.",
+      "difficulty": 2
+    },
+    {
+      "number": 94,
+      "id": 6152,
+      "question": "Critical path ............",
+      "question_image": null,
+      "options": {
+        "A": "is always longest",
+        "B": "is always shortest",
+        "C": "may be longest",
+        "D": "may be shortest"
+      },
+      "correct_answer": "A",
+      "solution": "The critical path is the longest path through a project network, representing the minimum time required to complete the project. Therefore, option A is correct as it emphasizes the critical path's nature of being the longest.",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 6153,
+      "question": "The independent float affects only ............",
+      "question_image": null,
+      "options": {
+        "A": "preceding activities",
+        "B": "succeeding activities",
+        "C": "the particular activity involved",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "Independent float refers to the amount of time an activity can be delayed without affecting the start of any succeeding activities. Thus, it only affects the particular activity involved, making option C the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 96,
+      "id": 6154,
+      "question": "The time by which a particular activity can be delayed without affecting the preceding and succeeding activities is known as ............",
+      "question_image": null,
+      "options": {
+        "A": "total float",
+        "B": "free float",
+        "C": "interfering float",
+        "D": "independent float"
+      },
+      "correct_answer": "D",
+      "solution": "The time by which an activity can be delayed without impacting preceding and succeeding activities is known as independent float. This concept highlights the flexibility of the activity's timing, confirming option D as correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 97,
+      "id": 6156,
+      "question": "<p>Milestone chart is an improvement over ............</p>",
+      "question_image": null,
+      "options": {
+        "D": "<p>all of these</p>",
+        "A": "<p>Bar chart</p>",
+        "B": "<p>PERT</p>",
+        "C": "<p>CPM</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 98,
+      "id": 6159,
+      "question": "In PERT technique the critical path has slack equal to ..........",
+      "question_image": null,
+      "options": {
+        "A": "zero always",
+        "B": "positive",
+        "C": "negative",
+        "D": "zero or negative"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because in PERT, the critical path is defined as having zero or negative slack, indicating that any delay on this path directly affects the project completion time.",
+      "difficulty": 2
+    },
+    {
+      "number": 99,
+      "id": 6178,
+      "question": "<p>If the optimistic time, most likely time and pessimistic time for activity A are 4, 6 and 8 respectively and for activity B are 5, 5.5 and 9 respectively, then</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>expected time of activity A is greater than the expected time of activity B</p>",
+        "B": "<p>expected time of activity B is greater than the expected time of activity A</p>",
+        "C": "<p>expected time of both activities A and B are same</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Using the PERT expected time formula, \\(t_e = \\frac{a + 4m + b}{6}\\). For activity A, \\(t_e = \\frac{4 + 4(6) + 8}{6} = 6\\). For activity B, \\(t_e = \\frac{5 + 4(5.5) + 9}{6} = 6\\). Therefore, the expected \\(\\\\times\\) of both activities are the same.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 100,
+      "id": 6179,
+      "question": "<p>If an activity has its optimistic, If an activity has its optimistic, most likely and pessimistic times as 2, 3 and 7 respectively, than its expected time and variance are respectively ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>3.5 and \\(\\frac{5}{6}\\)</p>",
+        "B": "<p>5 and \\(\\frac{25}{36}\\)</p>",
+        "C": "<p>3.5 and \\(\\frac{25}{36}\\)</p>",
+        "D": "<p>4 and \\(\\frac{5}{6}\\)</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C. To find the expected time, we use the formula \\( \\text{Expected Time} = \\frac{O + 4M + P}{6} = \\frac{2 + 4 \\times 3 + 7}{6} = 3.5 \\). The variance is calculated using \\( \\text{Variance} = \\frac{(P - O)^2}{36} = \\frac{(7 - 2)^2}{36} = \\frac{25}{36} \\). Thus, the expected time and variance are \\( 3.5 \\) and \\( \\frac{25}{36} \\), respectively.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 101,
+      "id": 6184,
+      "question": "For the preparation of a construction schedule, the data required is ..........",
+      "question_image": null,
+      "options": {
+        "A": "number of operations",
+        "B": "number of activities",
+        "C": "output of labour",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because preparing a construction schedule requires comprehensive data, including the number of operations, number of activities, and output of labour. All these factors are essential for accurate scheduling.",
+      "difficulty": 2
+    },
+    {
+      "number": 102,
+      "id": 1407,
+      "question": "Dummy activities are used to",
+      "question_image": null,
+      "options": {
+        "A": "determine the critical path",
+        "B": "determine the project completion time",
+        "C": "maintain the required net work",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "Dummy activities help maintain the required net work in project scheduling, ensuring proper flow and dependencies.",
+      "difficulty": 1
+    },
+    {
+      "number": 103,
+      "id": 1406,
+      "question": "The essential condition for the decompression of an activity is that",
+      "question_image": null,
+      "options": {
+        "A": "the project time should change due to decompression",
+        "B": "after decompression, the time of an activity invariably exceeds its normal time",
+        "C": "an activity could be decompressed to the maximum extent of its normal time",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The essential condition for decompression allows an activity to be decompressed to its maximum extent, ensuring efficiency in project management.",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 1400,
+      "question": "<p>A dummy activity in a net work</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>is represented by a dotted line</p>",
+        "B": "<p>is an artificial activity</p>",
+        "C": "<p>does not consume time or resources</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 105,
+      "id": 1399,
+      "question": "Which of the following statement is correct about the net work diagram?",
+      "question_image": null,
+      "options": {
+        "A": "The events are represented graphically by circles or nodes at the beginning and the end of activity by arrows.",
+        "B": "The tail end of the arrow represents the start of an activity.",
+        "C": "The head of the arrow represents the end of an activity.",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 106,
+      "id": 1398,
+      "question": "Critical path method",
+      "question_image": null,
+      "options": {
+        "A": "helps in ascertaining time schedules",
+        "B": "makes better and detailed planning possible",
+        "C": "provides a standard method for communicating project plans, schedules time and cost performance",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The critical path method encompasses all aspects mentioned, making it a comprehensive tool for project management.",
+      "difficulty": 1
+    },
+    {
+      "number": 107,
+      "id": 1412,
+      "question": "<p>In the critical path of construction planning, free float can be</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>greater than total float</p>",
+        "B": "<p>equal to total float</p>",
+        "C": "<p>greater than independent float</p>",
+        "D": "<p>less than independent float</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The <strong>critical path</strong> is the sequence of activities that represents the longest path through a project. It determines the shortest possible project duration.&nbsp;</p><p>The critical path can be easily determined with the help of total float calculations. The activities on the critical path are those activities that have total float equal to zero i.e. TF = 0.&nbsp;</p><p><strong>Total float</strong>: The time span by which starting or finishing time of an activity can be delayed without affecting the overall completion time of the project. It refers to the amount of time by which completion of activity could be delayed beyond the earliest expected completion time without affecting overall project time.&nbsp;</p><p>Total Float is given by TF = LFT – EFT (or) LST – EST&nbsp;</p><p>Where, EST = Earliest start time, LST = Latest Start time</p><p>&nbsp;EFT = Earliest finish time, LFT = Latest finish time tij is activity duration from (Activity ‘i’ to Activity ‘j’)</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 108,
+      "id": 2896,
+      "question": "<p>Which of the following is a dummy activity?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Excavation of foundations</p>",
+        "B": "<p>Laying the foundation concrete</p>",
+        "C": "<p>Awaiting the arrival of concrete material</p>",
+        "D": "<p>Curing the foundation concrete</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In project management, a dummy activity is one that does not consume resources or time but is necessary for the logical flow of the project. Option C, 'Awaiting the arrival of concrete material,' fits this definition as it does not involve any active work being done on the project. Instead, it represents a waiting period that does not contribute to progress. Therefore, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 109,
+      "id": 2897,
+      "question": "<p>When float of an activity is negative</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>it represents a situation where extra resources are available and the completion of project is not delayed</p>",
+        "B": "<p>it represents that a programme falls behind schedule and additional resources are required to complete the project in time</p>",
+        "C": "<p>the activity is critical and any delay in its performance will delay the completion of whole project</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>When the float of an activity is negative, it indicates that the activity is behind schedule. This means that the project cannot afford any delays in this activity, as it would impact the overall project timeline. Therefore, additional resources may be necessary to ensure timely completion, making option B the correct choice. Options A and C are incorrect as they do not accurately describe the implications of negative float.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 110,
+      "id": 1408,
+      "question": "Which of the following are the guidelines for the construction of a network diagram?",
+      "question_image": null,
+      "options": {
+        "A": "Each activity is represented by one and only arrow in the network.",
+        "B": "Dangling must be avoided in a network diagram.",
+        "C": "Dummy activity consumes no time or resource.",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "All the listed guidelines are essential for creating an effective network diagram, ensuring clarity and efficiency in project planning.",
+      "difficulty": 1
+    },
+    {
+      "number": 111,
+      "id": 1409,
+      "question": "<p>The occurrence of the completion of an act is called its</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>head event</p>",
+        "B": "<p>tail event</p>",
+        "C": "<p>dual role event</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because in probability theory, the occurrence of the completion of an act is referred to as the 'head event'. This term signifies the initial point of an event sequence, marking the start of the event's occurrence. In contrast, a 'tail event' would refer to the conclusion or outcome of that event. Therefore, option A accurately describes the concept.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 112,
+      "id": 1410,
+      "question": "The occurrence of the starting of an activity, is called its",
+      "question_image": null,
+      "options": {
+        "A": "head event",
+        "B": "tail event",
+        "C": "dual role event",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 3166,
+      "question": "The jobs going ahead of schedule are conveniently shown in",
+      "question_image": null,
+      "options": {
+        "A": "Gantt chart",
+        "B": "milestone chart",
+        "C": "pie chart",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 3165,
+      "question": "A Gantt chart indicates",
+      "question_image": null,
+      "options": {
+        "A": "balance of work to be done",
+        "B": "efficiency of project work",
+        "C": "comparison of actual process with the scheduled progress",
+        "D": "progress cost of project"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 3164,
+      "question": "<p>Milestone chart is an improvement over</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>bar chart</p>",
+        "B": "<p>PERT</p>",
+        "C": "<p>CPM</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 116,
+      "id": 3163,
+      "question": "A milestone chart",
+      "question_image": null,
+      "options": {
+        "A": "depicts the delay of job",
+        "B": "shows the inter dependence of various jobs",
+        "C": "shows the events in chronological, but not in a logical sequence",
+        "D": "all of the above"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 117,
+      "id": 3114,
+      "question": "The optimistic time represents the",
+      "question_image": null,
+      "options": {
+        "A": "shortest possible time in which an activity can be completed if everything goes exceptionally well",
+        "B": "time in which the activity is normally expected to complete under normal contingencies",
+        "C": "longest time in which an activity can be completed",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The optimistic time is the shortest possible time for completion under ideal conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 118,
+      "id": 2917,
+      "question": "The estimated time required to complete an activity is known as",
+      "question_image": null,
+      "options": {
+        "A": "duration",
+        "B": "float",
+        "C": "restraint",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "Duration is defined as the estimated time required to complete an activity.",
+      "difficulty": 1
+    },
+    {
+      "number": 119,
+      "id": 2916,
+      "question": "The difference between the total float and free float is called",
+      "question_image": null,
+      "options": {
+        "A": "duration",
+        "B": "interfering float",
+        "C": "critical activity",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "The difference between total float and free float is referred to as interfering float.",
+      "difficulty": 2
+    },
+    {
+      "number": 120,
+      "id": 2915,
+      "question": "The free float is equal to",
+      "question_image": null,
+      "options": {
+        "A": "Latest allowable event occurrence time + Early finish time",
+        "B": "Earliest event occurrence time + Early finish time",
+        "C": "Latest allowable event occurrence time - Early finish time",
+        "D": "Earliest event occurrence time - Early finish time"
+      },
+      "correct_answer": "D",
+      "solution": "Free float is calculated as \\(Earliest\\, Event\\, Occurrence\\, Time - Early\\, Finish\\, Time\\).",
+      "difficulty": 2
+    },
+    {
+      "number": 121,
+      "id": 2914,
+      "question": "The total activity slack is equal to",
+      "question_image": null,
+      "options": {
+        "A": "Late start time - Early start time",
+        "B": "Late finish time - Early finish time",
+        "C": "Latest allowable event occurrence time - Early finish time",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "Total activity slack can be calculated using any of the formulas mentioned as they all yield the same result.",
+      "difficulty": 2
+    },
+    {
+      "number": 122,
+      "id": 2913,
+      "question": "The early finish time of an activity is the ............ of early start time and duration of activity.",
+      "question_image": null,
+      "options": {
+        "A": "sum",
+        "B": "difference",
+        "C": "product",
+        "D": "ratio"
+      },
+      "correct_answer": "A",
+      "solution": "The early finish time is calculated as \\(Early\\, Start\\, Time + Duration\\, of\\, Activity\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 123,
+      "id": 3181,
+      "question": "A bar chart is drawn for",
+      "question_image": null,
+      "options": {
+        "A": "time versus activity",
+        "B": "activity versus resources",
+        "C": "resources versus progress",
+        "D": "progress versus time"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 124,
+      "id": 3180,
+      "question": "The bar chart is also known as",
+      "question_image": null,
+      "options": {
+        "A": "flow chart",
+        "B": "time chart",
+        "C": "travel chart",
+        "D": "Gantt chart"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 125,
+      "id": 3178,
+      "question": "The use of bar chart is very popular in construction departments because",
+      "question_image": null,
+      "options": {
+        "A": "it is very simple to prepare and interpret",
+        "B": "each item of work or activity is shown separately",
+        "C": "modification to the chart, if required, can be carried out easily",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 126,
+      "id": 3177,
+      "question": "The various activities of a project, are shown on bar charts by",
+      "question_image": null,
+      "options": {
+        "A": "vertical lines",
+        "B": "horizontal lines",
+        "C": "dots",
+        "D": "crosses"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 127,
+      "id": 3176,
+      "question": "<p>Bar chart is suitable for</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>large project</p>",
+        "B": "<p>major work</p>",
+        "C": "<p>minor work</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 128,
+      "id": 3174,
+      "question": "An activity is",
+      "question_image": null,
+      "options": {
+        "A": "the beginning or end of a specified job",
+        "B": "an element of work entailed in the project",
+        "C": "the movement of heavy vehicles from one place to another",
+        "D": "the progress of work upto a certain limit"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 129,
+      "id": 3182,
+      "question": "A drawback of the bar chart is that",
+      "question_image": null,
+      "options": {
+        "A": "all the activity are independent of each other",
+        "B": "it is difficult to judge whether an activity is completed or not",
+        "C": "the sequence of activities is not clearly defined",
+        "D": "all of the above"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 130,
+      "id": 3189,
+      "question": "Time and progress chart are also known as",
+      "question_image": null,
+      "options": {
+        "A": "bar chart",
+        "B": "modified milestone chart",
+        "C": "critical path method chart",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 131,
+      "id": 3193,
+      "question": "For the preparation of a construction schedule, the data required is",
+      "question_image": null,
+      "options": {
+        "A": "number of operations",
+        "B": "number of activities",
+        "C": "output of labour",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 132,
+      "id": 3210,
+      "question": "Each work should be planned with respect to",
+      "question_image": null,
+      "options": {
+        "A": "manner of execution of the work",
+        "B": "urgency of the work",
+        "C": "availability of resources",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 133,
+      "id": 2912,
+      "question": "The amount of time by which the activity completion can be delayed without interfering with the start of succeeding activity, is known as",
+      "question_image": null,
+      "options": {
+        "A": "earliest completion time",
+        "B": "total float",
+        "C": "free float",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "Free float is the amount of time that an activity can be delayed without delaying the early start of any subsequent activity.",
+      "difficulty": 2
+    },
+    {
+      "number": 134,
+      "id": 2911,
+      "question": "Float or slack represents the difference between the",
+      "question_image": null,
+      "options": {
+        "A": "earliest completion time and latest allowable time",
+        "B": "latest allowable time and earliest completion time",
+        "C": "earliest completion time and normal expected time",
+        "D": "latest allowable time and normal allowable time"
+      },
+      "correct_answer": "A",
+      "solution": "Float is defined as the difference between the earliest completion time and the latest allowable time.",
+      "difficulty": 1
+    },
+    {
+      "number": 135,
+      "id": 2910,
+      "question": "<p>If an activity has its optimistic, most likely, and pessimistic times as 2, 3, and 7 days respectively, then its expected time and variance are respectively.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>3.5 and 5/6</p>",
+        "B": "<p>5 and 25/36</p>",
+        "C": "<p>3.5 and 25/36</p>",
+        "D": "<p>4 and 5/6</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The expected time is calculated using the formula \\(E = \\frac{a + 4m + b}{6}\\) and variance using \\(V = \\frac{(b - a)^2}{36}\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 136,
+      "id": 2909,
+      "question": "Which of the following statement is correct?",
+      "question_image": null,
+      "options": {
+        "A": "When float of an activity is zero, it falls only on critical path.",
+        "B": "CPM technique is useful to minimize the direct and indirect expenses.",
+        "C": "Critical path of a network represents the minimum required time to complete the project.",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "All statements are correct as they accurately describe the characteristics and implications of the critical path method.",
+      "difficulty": 1
+    },
+    {
+      "number": 137,
+      "id": 2908,
+      "question": "When float or slack of an activity is positive",
+      "question_image": null,
+      "options": {
+        "A": "it represents a situation where extra resources are available and the completion of project is not delayed",
+        "B": "it represents that a programme falls behind schedule and additional resources are required to complete the project in time",
+        "C": "the activity is critical and any delay in its performance will delay the completion of whole project",
+        "D": "any one of the above"
+      },
+      "correct_answer": "A",
+      "solution": "A positive float indicates that there are extra resources available, allowing the project to proceed without delay.",
+      "difficulty": 1
+    },
+    {
+      "number": 138,
+      "id": 2898,
+      "question": "<p>Which of the following statement is wrong?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>An activity consumes time and resources whereas an event do not consume time or resources.</p>",
+        "B": "<p>The performance of a specific task is called an activity.</p>",
+        "C": "<p>An event is an instantaneous point in time at which an activity begins or ends.</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>To analyze the statements, we find that option A is incorrect because both activities and events can involve time and resources, but activities typically consume more resources. Option B is correct as it accurately defines an activity. Option C is also correct, as it describes an event as a specific point in time marking the start or end of an activity. Therefore, since options A, B, and C contain inaccuracies or misinterpretations, the correct answer is D, indicating that none of the statements are entirely correct.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 139,
+      "id": 1392,
+      "question": "A critical activity has",
+      "question_image": null,
+      "options": {
+        "A": "maximum float",
+        "B": "minimum float",
+        "C": "zero float",
+        "D": "average float"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 140,
+      "id": 3171,
+      "question": "<p>The start or completion of task is called</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>an event</p>",
+        "B": "<p>an activity</p>",
+        "C": "<p>a duration</p>",
+        "D": "<p>any one of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In project management and network analysis (PERT/CPM), an event represents the start or completion of an activity. It is a point in time and does not consume time or resources.</p><ul><li>Event: Marks the start or completion of a task.</li><li>Activity: Represents the actual work performed and requires time.</li><li>Duration: The time required to complete an activity.</li></ul><p>\\[ \\boxed{\\text{Start or completion of a task}=\\text{Event}} \\]</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 141,
+      "id": 3172,
+      "question": "An activity requires",
+      "question_image": null,
+      "options": {
+        "A": "events",
+        "B": "resources",
+        "C": "time and resources",
+        "D": "energy"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 142,
+      "id": 3167,
+      "question": "The earliest method used for planning of projects was",
+      "question_image": null,
+      "options": {
+        "A": "CPM",
+        "B": "PERT",
+        "C": "bar chart",
+        "D": "milestone chart"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 143,
+      "id": 3168,
+      "question": "Travel charts are used to",
+      "question_image": null,
+      "options": {
+        "A": "analyse material handling",
+        "B": "determine inventory control difficulties",
+        "C": "plan material handling procedure and routes",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 144,
+      "id": 5994,
+      "question": "PERT adopts ..........",
+      "question_image": null,
+      "options": {
+        "A": "deterministic approach",
+        "B": "probabilistic approach",
+        "C": "stochastic approach",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because PERT adopts a probabilistic approach. This method accounts for uncertainty in project scheduling by using statistical techniques to estimate the duration of tasks, allowing for variations in project timelines.",
+      "difficulty": 2
+    },
+    {
+      "number": 145,
+      "id": 5993,
+      "question": "<p>CPM is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>activity oriented</p>",
+        "B": "<p>event oriented</p>",
+        "C": "<p>time oriented</p>",
+        "D": "<p>resource oriented</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because CPM, or Critical Path Method, is primarily activity oriented. It focuses on the individual tasks (activities) in a project, representing them in a network to find the longest path (critical path) that dictates the minimum project time</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 146,
+      "id": 5992,
+      "question": "PERT is ..........",
+      "question_image": null,
+      "options": {
+        "A": "activity oriented",
+        "B": "event oriented",
+        "C": "time oriented",
+        "D": "resource oriented"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because PERT, or Program Evaluation and Review Technique, is event oriented. It emphasizes the events or milestones in a project and helps in analyzing the time required to complete each task, focusing on the overall project timeline.",
+      "difficulty": 2
+    },
+    {
+      "number": 147,
+      "id": 5991,
+      "question": "<p>CPM stands for ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>computer programming mode</p>",
+        "B": "<p>critical project management</p>",
+        "C": "<p>controlling planning and maintenance</p>",
+        "D": "<p>critical path method</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because CPM, or Critical Path Method, focuses on controlling, planning, and maintaining project schedules. It identifies the longest stretch of dependent activities and measures the time required to complete them, ensuring efficient project management.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 148,
+      "id": 5951,
+      "question": "The use of bar chart is very popular in construction department because ..........",
+      "question_image": null,
+      "options": {
+        "A": "it is very simple to prepare and interpret",
+        "B": "each item of work or activity is shown separately",
+        "C": "modification to the chart, if required, can be carried out easily",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the use of bar charts in construction is favored due to their simplicity in preparation and interpretation, the clear representation of each activity, and the ease of making modifications when necessary.",
+      "difficulty": 2
+    },
+    {
+      "number": 149,
+      "id": 5949,
+      "question": "Time and progress chart are also known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "bar chart",
+        "B": "modified milestone chart",
+        "C": "critical path method chart",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because time and progress charts can be referred to as bar charts, modified milestone charts, or critical path method charts. All these terms describe tools used for project scheduling and tracking.",
+      "difficulty": 2
+    },
+    {
+      "number": 150,
+      "id": 6362,
+      "question": "Slack is given as the difference between ..........",
+      "question_image": null,
+      "options": {
+        "A": "latest allowable time and earliest expected time",
+        "B": "latest allowable time and the pessimistic time estimate",
+        "C": "earliest expected time and latest allowable time",
+        "D": "final event time and initial event time"
+      },
+      "correct_answer": "A",
+      "solution": "Slack is defined as the difference between the latest allowable time and the earliest expected time for an activity. It indicates how much delay can be tolerated without affecting the project schedule.",
+      "difficulty": 2
+    },
+    {
+      "number": 151,
+      "id": 6359,
+      "question": "Higher standard deviations means ..........",
+      "question_image": null,
+      "options": {
+        "A": "higher uncertainty",
+        "B": "lower uncertainty",
+        "C": "nothing to do with uncertainty",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "Higher standard deviations indicate higher uncertainty in data. This means that the values are more spread out from the mean, reflecting greater variability and unpredictability.",
+      "difficulty": 2
+    },
+    {
+      "number": 152,
+      "id": 5995,
+      "question": "CPM adopts ..........",
+      "question_image": null,
+      "options": {
+        "A": "deterministic approach",
+        "B": "probabilistic approach",
+        "C": "stochastic approach",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because CPM adopts a deterministic approach. This means that it assumes fixed durations for project activities, allowing for precise scheduling and resource allocation based on known activity times.",
+      "difficulty": 2
+    },
+    {
+      "number": 153,
+      "id": 5996,
+      "question": "Which of the following statements is true?",
+      "question_image": null,
+      "options": {
+        "A": "PERT is activity oriented and adopts deterministic approach",
+        "B": "CPM is event oriented and adopts probabilistic approach",
+        "C": "CPM is activity oriented and adopts probabilistic approach",
+        "D": "PERT is event oriented and adopts probabilistic approach"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because PERT is event oriented and adopts a probabilistic approach. It focuses on the completion of events and uses statistical methods to account for uncertainties in task durations, which is essential for effective project management.",
+      "difficulty": 2
+    },
+    {
+      "number": 154,
+      "id": 6007,
+      "question": "<p>The barchart technique is commonly used because it ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>is simple to draw and easy to understand</p>",
+        "B": "<p>indicates progress clearly</p>",
+        "C": "<p>is useful for cost and quality control</p>",
+        "D": "<p>all the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 155,
+      "id": 6006,
+      "question": "In a barchart the vertical axis represents ..........",
+      "question_image": null,
+      "options": {
+        "A": "time",
+        "B": "types of activities",
+        "C": "number of labours",
+        "D": "various activities of the project"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because a barchart typically represents various activities of a project on the vertical axis, allowing for a visual comparison of different activities. Each bar corresponds to a specific activity, making it clear and easy to interpret.",
+      "difficulty": 1
+    },
+    {
+      "number": 156,
+      "id": 6001,
+      "question": "PERT is an abbreviation for ..........",
+      "question_image": null,
+      "options": {
+        "A": "pertinent equation related to a task",
+        "B": "performance, evaluation, rating and timing",
+        "C": "programme evaluation and review technique",
+        "D": "periodical estimation of resource treasure"
+      },
+      "correct_answer": "C",
+      "solution": "PERT stands for 'programme evaluation and review technique', which is why the correct answer is C. This technique is used for analyzing the tasks involved in completing a given project.",
+      "difficulty": 1
+    },
+    {
+      "number": 157,
+      "id": 6000,
+      "question": "<p>Bar charts are suitable only for ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>minor projects</p>",
+        "B": "<p>medium projects</p>",
+        "C": "<p>major projects</p>",
+        "D": "<p>all the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Bar charts are suitable for minor projects only. Therefore, the correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 158,
+      "id": 5999,
+      "question": "The earliest method used for planning of projects was ..........",
+      "question_image": null,
+      "options": {
+        "A": "PERT",
+        "B": "CPM",
+        "C": "Bar chart",
+        "D": "Milestone chart"
+      },
+      "correct_answer": "C",
+      "solution": "The earliest method used for planning projects was the bar chart, which is why the correct answer is C. Bar charts provide a visual representation of project schedules.",
+      "difficulty": 1
+    },
+    {
+      "number": 159,
+      "id": 5998,
+      "question": "Milestone charts are developed around ..........",
+      "question_image": null,
+      "options": {
+        "A": "1800",
+        "B": "1840",
+        "C": "1900",
+        "D": "1940"
+      },
+      "correct_answer": "D",
+      "solution": "Milestone charts were developed around 1940, making D the correct answer. These charts help in tracking key events in project timelines.",
+      "difficulty": 1
+    },
+    {
+      "number": 160,
+      "id": 6014,
+      "question": "<p>According to Beta distribution, the standard deviation of the time of completion is given by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{t_p - t_0}{3}\\)</p>",
+        "B": "<p>\\(\\frac{t_p - t_0}{4}\\)</p>",
+        "C": "<p>\\(\\frac{t_p - t_0}{5}\\)</p>",
+        "D": "<p>\\(\\frac{t_p - t_0}{6}\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the standard deviation in a Beta distribution is calculated using the formula \\( \\text{Standard Deviation} = \\frac{t_p - t_o}{6} \\), where \\( t_p \\) is the pessimistic time and \\( t_o \\) is the optimistic time.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 161,
+      "id": 5997,
+      "question": "When the events are numbered in a network then the number of the head event of an activity is ..........",
+      "question_image": null,
+      "options": {
+        "A": "always larger than the number of the tail event of same activity",
+        "B": "always smaller than the number of the tail event of the same activity",
+        "C": "always equal to the number of the tail event of the same activity",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because in a network diagram, the head event of an activity is always larger than the tail event. This numbering convention helps in maintaining clarity and organization in project scheduling, ensuring that dependencies are properly managed.",
+      "difficulty": 2
+    },
+    {
+      "number": 162,
+      "id": 6354,
+      "question": "In PERT technique, completion of an activity is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "head activity",
+        "B": "head event",
+        "C": "tail activity",
+        "D": "tail event"
+      },
+      "correct_answer": "B",
+      "solution": "In the PERT technique, the completion of an activity is referred to as a head event. This signifies the point at which an activity is finished and can lead to subsequent activities.",
+      "difficulty": 2
+    },
+    {
+      "number": 163,
+      "id": 6352,
+      "question": "Henry Gantt developed the bar chart technique around ..........",
+      "question_image": null,
+      "options": {
+        "A": "1800",
+        "B": "1900",
+        "C": "1850",
+        "D": "1950"
+      },
+      "correct_answer": "B",
+      "solution": "Henry Gantt developed the bar chart technique around 1900, which is why the correct answer is B. Gantt charts became a significant tool for project management during this time.",
+      "difficulty": 1
+    },
+    {
+      "number": 164,
+      "id": 3097,
+      "question": "The time in which an activity will take to complete in case of difficulty, is called",
+      "question_image": null,
+      "options": {
+        "A": "optimistic time",
+        "B": "most likely time",
+        "C": "pessimistic time",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "In project management, the time estimates are categorized into optimistic, most likely, and pessimistic time to account for uncertainties.",
+      "difficulty": 1
+    },
+    {
+      "number": 165,
+      "id": 3087,
+      "question": "<p>Latest finish time in CPM technique is indicated by</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>rectangle</p>",
+        "B": "<p>circle</p>",
+        "C": "<p>triangle</p>",
+        "D": "<p>line</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In CPM technique, the latest finish time is indicated by a triangle.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 166,
+      "id": 3086,
+      "question": "<p>In CPM method, the earliest finish is indicated by time on&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>top right, outside the circle, in triangle</p>",
+        "B": "<p>top right, outside the circle, in rectangle</p>",
+        "C": "<p>both (a) and (b)</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The earliest finish in CPM method is indicated by time on the top right, outside the circle, in rectangle.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 167,
+      "id": 3085,
+      "question": "<p>The scheduled completion time of an operation in CPM chart is mentioned on</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp;left top corner outside the circle</p>",
+        "B": "<p>left top corner inside the circle</p>",
+        "C": "<p>both (a) and (b)</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In a CPM chart, the scheduled completion time is indicated at the left top corner outside the circle.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 168,
+      "id": 3111,
+      "question": "PERT requires",
+      "question_image": null,
+      "options": {
+        "A": "single time estimate",
+        "B": "double time estimate",
+        "C": "triple time estimate",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "PERT requires a triple time estimate.",
+      "difficulty": 1
+    },
+    {
+      "number": 169,
+      "id": 3112,
+      "question": "PERT analysis is based upon",
+      "question_image": null,
+      "options": {
+        "A": "optimistic time",
+        "B": "pessimistic time",
+        "C": "most likely time",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "PERT analysis is based upon optimistic, pessimistic, and most likely time.",
+      "difficulty": 1
+    },
+    {
+      "number": 170,
+      "id": 3113,
+      "question": "Probabilistic time for completion of any activity can be found out from",
+      "question_image": null,
+      "options": {
+        "A": "optimistic time",
+        "B": "pessimistic time",
+        "C": "most likely time",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "Probabilistic time can be derived from optimistic, pessimistic, and most likely time.",
+      "difficulty": 1
+    },
+    {
+      "number": 171,
+      "id": 3169,
+      "question": "PERT stands for",
+      "question_image": null,
+      "options": {
+        "A": "Programme Estimation and Reporting Technique",
+        "B": "Process Estimation and Review Technique",
+        "C": "Programme Evaluation and Review Technique",
+        "D": "Planning Estimation and Resulting Technique"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 172,
+      "id": 3107,
+      "question": "<p>PERT&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>provides an approach for keeping planning up-to-date.</p>",
+        "B": "<p>provides a way for management to require that planning be done on a uniform and logical basis.</p>",
+        "C": "<p>permits management to foresee quickly the impact of variations from the plan.</p>",
+        "D": "<p>all of the above.</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>All the statements about PERT are correct.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 173,
+      "id": 3108,
+      "question": "CPM is",
+      "question_image": null,
+      "options": {
+        "A": "activity oriented",
+        "B": "event oriented",
+        "C": "time oriented",
+        "D": "resource oriented"
+      },
+      "correct_answer": "A",
+      "solution": "CPM is primarily activity oriented.",
+      "difficulty": 1
+    },
+    {
+      "number": 174,
+      "id": 6350,
+      "question": "Which of the following does not represent an activity?",
+      "question_image": null,
+      "options": {
+        "A": "Site located",
+        "B": "Foundation is being dug",
+        "C": "The office area is being cleaned",
+        "D": "The invitations are being sent"
+      },
+      "correct_answer": "A",
+      "solution": "The option 'Site located' does not represent an activity, making A the correct answer. Activities are actions that require time and resources, unlike simply locating a site.",
+      "difficulty": 2
+    },
+    {
+      "number": 175,
+      "id": 6317,
+      "question": "<p>The probability of completion of any activity within its expected time is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>50%</p>",
+        "B": "<p>84.1%</p>",
+        "C": "<p>99.9%</p>",
+        "D": "<p>100%</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the probability of completing an activity within its expected time is typically represented by the normal distribution. In project management, approximately 50% of activities are expected to be completed within their average duration, which corresponds to the mean of the distribution.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 176,
+      "id": 6367,
+      "question": "Negative slack indicates ..........",
+      "question_image": null,
+      "options": {
+        "A": "ahead of schedule condition",
+        "B": "behind the schedule condition",
+        "C": "on schedule condition",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "Negative slack indicates a behind schedule condition. This means that the project is delayed and activities are not completing within the planned timeframe, requiring corrective actions.",
+      "difficulty": 2
+    },
+    {
+      "number": 177,
+      "id": 6438,
+      "question": "Which of the following is an example of parallel activities?",
+      "question_image": null,
+      "options": {
+        "A": "Construction of walls and casting of roof",
+        "B": "Construction of walls and carpentry work of doors and window",
+        "C": "Casting of roof and construction of septic tank",
+        "D": "Digging of well and construction of septic tank"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because parallel activities refer to tasks that can occur simultaneously without interfering with each other. In this case, the construction of walls and carpentry work for doors and windows can be performed at the same time, optimizing workflow and efficiency.",
+      "difficulty": 2
+    },
+    {
+      "number": 178,
+      "id": 6274,
+      "question": "The area under the β-distribution curve is divided into two equal parts by ..........",
+      "question_image": null,
+      "options": {
+        "A": "most likely time",
+        "B": "optimistic time",
+        "C": "pessimistic time",
+        "D": "expected time"
+      },
+      "correct_answer": "D",
+      "solution": "The area under the β-distribution curve is divided into two equal parts by the expected time, which is why the correct answer is D. This value represents the mean of the distribution.",
+      "difficulty": 2
+    },
+    {
+      "number": 179,
+      "id": 6256,
+      "question": "An activity is ..........",
+      "question_image": null,
+      "options": {
+        "A": "an element of work entailed in the project",
+        "B": "the movement of heavy vehicles from one place to another",
+        "C": "the beginning or the end of a specified job",
+        "D": "the progress of work up to certain limit"
+      },
+      "correct_answer": "A",
+      "solution": "An activity in project management refers to a specific element of work that contributes to the overall project. It is a fundamental component of project execution, thus option A is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 180,
+      "id": 3110,
+      "question": "CPM requires",
+      "question_image": null,
+      "options": {
+        "A": "single time estimate",
+        "B": "double time estimate",
+        "C": "triple time estimate",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "CPM requires a single time estimate.",
+      "difficulty": 1
+    },
+    {
+      "number": 181,
+      "id": 3109,
+      "question": "CPM stands for",
+      "question_image": null,
+      "options": {
+        "A": "Combined Process Method",
+        "B": "Critical Path Method",
+        "C": "Common Planning Method",
+        "D": "Critical Process Method"
+      },
+      "correct_answer": "B",
+      "solution": "CPM stands for Critical Path Method.",
+      "difficulty": 1
+    },
+    {
+      "number": 182,
+      "id": 6009,
+      "question": "Each work should be planned with respect to ..........",
+      "question_image": null,
+      "options": {
+        "A": "manner of execution of the work",
+        "B": "urgency of the work",
+        "C": "availability of resources",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because planning each work activity must consider the manner of execution, urgency, and availability of resources. These factors are interrelated and crucial for successful project management, ensuring that all aspects are addressed for optimal workflow.",
+      "difficulty": 2
+    }
+  ]
+}

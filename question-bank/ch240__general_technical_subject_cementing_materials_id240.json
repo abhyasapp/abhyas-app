@@ -1,0 +1,2933 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Cementing materials",
+  "chapter_id": 240,
+  "count": 195,
+  "questions": [
+    {
+      "number": 1,
+      "id": 4044,
+      "question": "The main constituents which imparts hydraulicity to hydraulic lime is ............",
+      "question_image": null,
+      "options": {
+        "A": "Calcium oxide",
+        "B": "Silica",
+        "C": "Clay",
+        "D": "Water"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the main constituents that impart hydraulicity to hydraulic lime are clay, which reacts with water to form a strong bond, enhancing the lime's properties.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 4018,
+      "question": "<p>The shrinkage of concrete ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>is proportional to contents of cement</p>",
+        "B": "<p>is directly proportional to water contents at the time of mixing</p>",
+        "C": "<p>increases with increase in the percentage of concrete</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Shrinkage of concrete is the reduction in volume of concrete due to loss of moisture and chemical changes after setting and hardening.</p><p>The shrinkage of concrete:</p><ol><li><strong>Is proportional to cement content</strong><ul><li>Higher cement content increases paste volume, leading to more shrinkage.</li></ul></li><li><strong>Is directly proportional to water content at mixing</strong><ul><li>Excess water evaporates after hardening, causing volume reduction.</li></ul></li><li><strong>Increases with increase in percentage of cement paste</strong><ul><li>More cement paste means greater drying shrinkage.</li></ul></li></ol><p>Therefore, all the given statements are correct.</p><p>&nbsp;<strong>Correct Option: D. All of the above</strong></p>",
+      "difficulty": 2
+    },
+    {
+      "number": 3,
+      "id": 4017,
+      "question": "The durability of cement concrete is usually improved by ..........",
+      "question_image": null,
+      "options": {
+        "A": "increasing the quantity of coarse sand",
+        "B": "increasing the quantity of cement",
+        "C": "decreasing the water-cement ratio",
+        "D": "decreasing the proportion of fine aggregate"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because increasing the quantity of cement enhances the durability of cement concrete. More cement leads to a denser mix, reducing permeability and improving resistance to environmental factors.",
+      "difficulty": 2
+    },
+    {
+      "number": 4,
+      "id": 4016,
+      "question": "The maximum water-cement ratio for durable concrete is ..........",
+      "question_image": null,
+      "options": {
+        "A": "0.2",
+        "B": "0.4",
+        "C": "0.6",
+        "D": "0.8"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the maximum water-cement ratio for durable concrete is typically recommended to be around 0.8. This ratio ensures adequate hydration of the cement while maintaining strength and durability.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 4015,
+      "question": "The most commonly used in cement is ..........",
+      "question_image": null,
+      "options": {
+        "A": "gypsum",
+        "B": "calcium chloride",
+        "C": "calcium carbonate",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because gypsum is the most commonly used additive in cement. It helps in regulating the setting time and improving the workability of the cement mix.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 4003,
+      "question": "Quick lime is ............",
+      "question_image": null,
+      "options": {
+        "A": "calcium carbonate",
+        "B": "calcium oxide",
+        "C": "calcium hydroxide",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because quick lime is chemically known as calcium oxide (\text{CaO}), which is produced by heating calcium carbonate and is used in various industrial applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 3994,
+      "question": "Hydraulic lime is obtained by ............",
+      "question_image": null,
+      "options": {
+        "A": "burning of limestone",
+        "B": "burning of kankar",
+        "C": "adding water to quick lime",
+        "D": "calcinations of pure clay"
+      },
+      "correct_answer": "B",
+      "solution": "Hydraulic lime is obtained by burning kankar, which is a form of limestone. This process involves heating limestone to produce quicklime, which, when mixed with water, becomes hydraulic lime. Therefore, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 3992,
+      "question": "The common type of stone used for railway ballast is ..........",
+      "question_image": null,
+      "options": {
+        "A": "basalt or trap granite",
+        "B": "marble",
+        "C": "slate",
+        "D": "sand stone"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because basalt or trap granite is commonly used for railway ballast due to its durability and ability to provide stability for railway tracks. These stones are effective in supporting the weight of trains and preventing movement.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 3986,
+      "question": "Quick setting cement is produced by adding ............",
+      "question_image": null,
+      "options": {
+        "A": "less amount of gypsum in very fine powdered form",
+        "B": "more amount of gypsum in very fine powdered form",
+        "C": "aluminum sulphate in very fine powdered form",
+        "D": "pozzolana in very fine powdered form"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because quick setting cement is produced by adding a lesser amount of gypsum in very fine powdered form. This accelerates the setting time of the cement.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 3981,
+      "question": "Slate in the form of tiles is used ..........",
+      "question_image": null,
+      "options": {
+        "A": "for paving",
+        "B": "as road metal",
+        "C": "as an excellent roof covering material",
+        "D": "for the manufacture of cement"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because slate tiles are highly durable and water-resistant, making them an excellent choice for roofing materials, providing long-lasting protection.",
+      "difficulty": 2
+    },
+    {
+      "number": 11,
+      "id": 3969,
+      "question": "<p>The fineness of cement is tested by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>air-permeability method</p>",
+        "B": "<p>Le-chatelier method</p>",
+        "C": "<p>Vicat's apparatus</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the it measures particle surface area by air flow, and also by sieve analysis, especially using a No. 200 sieve (or 75-micron sieve) to check residue percentage, with this method giving a more precise specific surface area value in cm²/g.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 12,
+      "id": 4019,
+      "question": "The shrinkage of concrete .......... its bond strength.",
+      "question_image": null,
+      "options": {
+        "A": "does not change",
+        "B": "increases",
+        "C": "decreases",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the shrinkage of concrete can lead to micro-cracking, which can enhance the bond strength by creating more surface area for adhesion. However, excessive shrinkage can also have adverse effects.",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 4020,
+      "question": "The shrinkage of ordinary concrete is about ..........",
+      "question_image": null,
+      "options": {
+        "A": "0.1 to 0.3 mm/m",
+        "B": "0.3 to 0.6 mm/m",
+        "C": "0.6 to 1.2 mm/m",
+        "D": "1.2 to 2.1 mm/m"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the shrinkage of ordinary concrete is typically in the range of 0.3 to 0.6 mm/m. This range is important for understanding the dimensional stability of concrete structures.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 4040,
+      "question": "Oilwell cement is generally used for ..........",
+      "question_image": null,
+      "options": {
+        "A": "road works",
+        "B": "plastering",
+        "C": "cementing oil wells",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "Oilwell cement is specifically designed for cementing oil wells, providing the necessary strength and durability required in such environments. Therefore, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 4039,
+      "question": "The fluxing agent in the manufacturing of white cement is ..........",
+      "question_image": null,
+      "options": {
+        "A": "bauxite",
+        "B": "gypsum",
+        "C": "gryolite",
+        "D": ""
+      },
+      "correct_answer": "C",
+      "solution": "The fluxing agent in the manufacturing of white cement is gryolite, which helps in lowering the melting point of the raw materials. Therefore, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 4038,
+      "question": "The mass of cement present in a standard cement bag is ..........",
+      "question_image": null,
+      "options": {
+        "A": "25 kg",
+        "B": "50 kg",
+        "C": "75 kg",
+        "D": "100 kg"
+      },
+      "correct_answer": "B",
+      "solution": "A standard cement bag typically contains 50 kg of cement, which is the industry standard for packaging. Thus, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 4037,
+      "question": "In the manufacturing of cement the nodules form the rotary kiln are called ..........",
+      "question_image": null,
+      "options": {
+        "A": "pallets",
+        "B": "fines",
+        "C": "balls",
+        "D": "clinkers"
+      },
+      "correct_answer": "D",
+      "solution": "In the manufacturing of cement, the nodules formed in the rotary kiln are called clinkers. These are the hard, nodular material produced during the cement production process. Therefore, the correct answer is D.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 4034,
+      "question": "The process of manufacturing steel by heating short lengths of wrought iron bars mixed with charcoal in the clay crucibles and collecting the molten iron into moulds, is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "cementation process",
+        "B": "crucible process",
+        "C": "bessemer process",
+        "D": "open hearth process"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the crucible process involves heating wrought iron bars with charcoal in clay crucibles, resulting in molten iron that is then cast into molds. This method allows for better control over the composition and quality of the steel produced.",
+      "difficulty": 2
+    },
+    {
+      "number": 19,
+      "id": 4033,
+      "question": "Bessemer process is used for the manufacture of ..........",
+      "question_image": null,
+      "options": {
+        "A": "pig iron",
+        "B": "cast iron",
+        "C": "wrought iron",
+        "D": "steel"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the Bessemer process is specifically designed for the manufacture of steel by blowing air through molten pig iron to remove impurities. This process significantly increases the carbon content, resulting in steel.",
+      "difficulty": 2
+    },
+    {
+      "number": 20,
+      "id": 4032,
+      "question": "<p>Softer variety of steel may be obtained by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>cementation process</p>",
+        "B": "<p>crucible process</p>",
+        "C": "<p>bessemer process</p>",
+        "D": "<p>open hearth process</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the Bessemer process is a method of converting molten pig iron into steel by blowing air through it. This process helps in reducing the carbon content, resulting in a softer variety of steel. The Bessemer process is known for producing steel with improved malleability and ductility.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 21,
+      "id": 4031,
+      "question": "<p>The steel which contains fissures and cavities manufactured by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>cementation process</p>",
+        "B": "<p>bessemer process</p>",
+        "C": "<p>crucible process</p>",
+        "D": "<p>open hearth process</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the cementation process involves heating steel in the presence of carbon, which can lead to the formation of fissures and cavities. This method allows for the absorption of carbon into the steel, affecting its properties.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 22,
+      "id": 4029,
+      "question": "For high grade instruments the steel preferred to, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "cast steel",
+        "B": "Bessemer stool",
+        "C": "mild steel",
+        "D": "whitworth compressed steel"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because cast steel is preferred for high-grade instruments due to its superior strength, durability, and ability to be finely machined, making it ideal for precision applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 23,
+      "id": 4021,
+      "question": "According to Indian standard specifications, the concrete should be cured under a humidity of ..........",
+      "question_image": null,
+      "options": {
+        "A": "30%",
+        "B": "50%",
+        "C": "70%",
+        "D": "90%"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because according to Indian standard specifications, concrete should be cured under a humidity of 90%. This high humidity level is crucial for ensuring proper hydration and strength development in the concrete.",
+      "difficulty": 2
+    },
+    {
+      "number": 24,
+      "id": 3938,
+      "question": "The rapid hardening Portland cement is obtained by ..........",
+      "question_image": null,
+      "options": {
+        "A": "grinding the clinker to a high degree of fineness",
+        "B": "adding calcium sulphate to the mixture",
+        "C": "adding gypsum after grinding",
+        "D": "burning the mixture at a lower temperature"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because rapid hardening Portland cement is achieved by grinding the clinker to a high degree of fineness. This increases the surface area for hydration, leading to faster setting times.",
+      "difficulty": 2
+    },
+    {
+      "number": 25,
+      "id": 3839,
+      "question": "The rate of hydration and hydrolysis of cement depends upon its ............",
+      "question_image": null,
+      "options": {
+        "A": "soundness",
+        "B": "fineness",
+        "C": "setting time",
+        "D": "tensile strength"
+      },
+      "correct_answer": "B",
+      "solution": "The rate of hydration and hydrolysis of cement is significantly influenced by its fineness; finer particles react more quickly with water. Thus, the correct answer is B.",
+      "difficulty": 2
+    },
+    {
+      "number": 26,
+      "id": 3729,
+      "question": "The quick lime as it comes from kilns is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "milk lime",
+        "B": "hydraulic lime",
+        "C": "lump lime",
+        "D": "hydrated lime"
+      },
+      "correct_answer": "C",
+      "solution": "Quick lime as it comes from kilns is referred to as lump lime. This is the form of lime that has not yet been hydrated and retains its solid, granular structure.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 3728,
+      "question": "The lime which has high calcium oxide content and which sets only in the presence carbon dioxide is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "fat lime",
+        "B": "hydraulic lime",
+        "C": "magnesium lime",
+        "D": "lean lime"
+      },
+      "correct_answer": "A",
+      "solution": "The lime with high calcium oxide content that sets only in the presence of carbon dioxide is known as fat lime. It is characterized by its ability to absorb moisture and carbon dioxide from the air, leading to hardening.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 3725,
+      "question": "The slump test of concrete is used to measure its ............",
+      "question_image": null,
+      "options": {
+        "A": "Consistency",
+        "B": "tensile and compressive strength",
+        "C": "impact value",
+        "D": "homogeneity"
+      },
+      "correct_answer": "A",
+      "solution": "The slump test of concrete is used to measure its consistency. This test assesses the workability of concrete by determining how much it slumps when a cone is removed, indicating the fluidity and ease of handling.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 3714,
+      "question": "The commonly used cement in cement paints is ............",
+      "question_image": null,
+      "options": {
+        "A": "white cement",
+        "B": "Portland cement",
+        "C": "alumina cement",
+        "D": "rapid hardening cement"
+      },
+      "correct_answer": "A",
+      "solution": "The commonly used cement in cement paints is white cement, which provides a bright finish and is ideal for decorative applications. Its properties allow for better adhesion and durability in paint formulations.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 3692,
+      "question": "The solvent used in cement paints is ..........",
+      "question_image": null,
+      "options": {
+        "A": "turpentine",
+        "B": "water",
+        "C": "spirit",
+        "D": "kerosene"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because water is the primary solvent used in cement paints. It helps in mixing and application, allowing the paint to adhere effectively to surfaces.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 3691,
+      "question": "The coefficient of linear expansion of concrete is ..........",
+      "question_image": null,
+      "options": {
+        "A": "less than that of steel",
+        "B": "more than that of steel",
+        "C": "almost same as that of steel",
+        "D": "many times more than that of steel"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the coefficient of linear expansion of concrete is almost the same as that of steel. This similarity helps to minimize issues related to thermal expansion in composite structures.",
+      "difficulty": 2
+    },
+    {
+      "number": 32,
+      "id": 3690,
+      "question": "The operation of removal of impurities of clay adhering to iron ore is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "calcinations",
+        "B": "purification",
+        "C": "dressing",
+        "D": "refining"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the operation of removing impurities from iron ore is known as dressing. This process enhances the quality of the ore for further processing.",
+      "difficulty": 2
+    },
+    {
+      "number": 33,
+      "id": 3689,
+      "question": "When a bitumen is graded \\(\\frac{75}{15}\\), the figure 75 represents ..........",
+      "question_image": null,
+      "options": {
+        "A": "viscosity in centipoises",
+        "B": "softening point in °C",
+        "C": "fire point in °C",
+        "D": "flash point in °C"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because in the grading of bitumen, the figure 75 indicates the softening point in °C. This is crucial for determining the temperature range in which the bitumen remains workable.",
+      "difficulty": 2
+    },
+    {
+      "number": 34,
+      "id": 3687,
+      "question": "A badly mixed cement concrete may lead to ..........",
+      "question_image": null,
+      "options": {
+        "A": "cracks",
+        "B": "bleeding",
+        "C": "segregation",
+        "D": "honey-combing"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because honey-combing refers to the formation of voids or air pockets in concrete due to improper mixing. This leads to a weak structure, making it susceptible to damage.",
+      "difficulty": 2
+    },
+    {
+      "number": 35,
+      "id": 3681,
+      "question": "The commonly used cement in making cement paints is ............",
+      "question_image": null,
+      "options": {
+        "A": "portland cement",
+        "B": "alumina cement",
+        "C": "white cement",
+        "D": "any of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because white cement is commonly used in making cement paints due to its aesthetic appeal and ability to provide a smooth finish. It is specifically formulated for decorative applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 3730,
+      "question": "<p>A dry powder obtained on treating quick lime with just enough water to satisfy its chemical affinity for water under the condition of its hydration is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>hydraulic lime</p>",
+        "B": "<p>hydrated lime</p>",
+        "C": "<p>milk of lime</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>A dry powder obtained by treating quick lime with just enough water during hydration is called hydrated lime. This process results in a fine powder that is useful in various construction applications.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 3731,
+      "question": "<p>The process of adding water to lime to convert it into a hydrated lime is termed as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>watering</p>",
+        "B": "<p>baking</p>",
+        "C": "<p>hydration</p>",
+        "D": "<p>slaking</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The process of adding water to lime to convert it into hydrated lime is termed slaking. This process is crucial for making lime usable in construction and other applications.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 3837,
+      "question": "The final setting time of ordinary cement should not be more than ............",
+      "question_image": null,
+      "options": {
+        "A": "2 hours",
+        "B": "4 hours",
+        "C": "8 hours",
+        "D": "10 hours"
+      },
+      "correct_answer": "D",
+      "solution": "The final setting time of ordinary cement should not exceed 10 hours to ensure timely construction processes. Therefore, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 39,
+      "id": 3834,
+      "question": "The normal consistency of Portland cement is about ............",
+      "question_image": null,
+      "options": {
+        "A": "10%",
+        "B": "5%",
+        "C": "20%",
+        "D": "25%"
+      },
+      "correct_answer": "D",
+      "solution": "The normal consistency of Portland cement is typically around 25%. This value is crucial for ensuring proper hydration and setting characteristics. Hence, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 40,
+      "id": 3832,
+      "question": "The expansion of cement should not exceed ............ for any type of Portland cement.",
+      "question_image": null,
+      "options": {
+        "A": "5 mm",
+        "B": "10 mm",
+        "C": "15 mm",
+        "D": "20 mm"
+      },
+      "correct_answer": "B",
+      "solution": "For any type of Portland cement, the expansion should not exceed 10 mm to ensure structural integrity and prevent cracking. Therefore, the correct answer is B.",
+      "difficulty": 2
+    },
+    {
+      "number": 41,
+      "id": 3831,
+      "question": "Le-chatelier method is used to determine ............",
+      "question_image": null,
+      "options": {
+        "A": "initial setting of cement",
+        "B": "fineness of cement",
+        "C": "soundness of cement",
+        "D": "normal consistency of cement"
+      },
+      "correct_answer": "C",
+      "solution": "The Le-chatelier method is specifically designed to assess the soundness of cement by measuring its expansion when subjected to heat. Thus, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 42,
+      "id": 3830,
+      "question": "Vicat's apparatus is used to determine the ............",
+      "question_image": null,
+      "options": {
+        "A": "initial setting time of cement",
+        "B": "final setting time of cement",
+        "C": "normal consistency of cement",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "Vicat's apparatus is a versatile tool used to determine the initial setting time, final setting time, and normal consistency of cement. Therefore, the correct answer is D, as it encompasses all these aspects.",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 3822,
+      "question": "Gypsum is ..........",
+      "question_image": null,
+      "options": {
+        "A": "mechanically formed sedimentary rock",
+        "B": "igneous rock",
+        "C": "chemically precipitated sedimentary rock",
+        "D": "metamorphic rock"
+      },
+      "correct_answer": "C",
+      "solution": "Gypsum is classified as a chemically precipitated sedimentary rock, formed from the evaporation of water containing dissolved calcium sulfate. This process leads to the formation of gypsum deposits. Thus, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 3820,
+      "question": "The colour of statuary marble used for sculptor's work is ..........",
+      "question_image": null,
+      "options": {
+        "A": "red",
+        "B": "blue",
+        "C": "white",
+        "D": "green"
+      },
+      "correct_answer": "C",
+      "solution": "Statuary marble used for sculptor's work is typically white, as it allows for fine detailing and a smooth finish. This color is preferred for its aesthetic qualities and ability to reflect light. Therefore, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 3818,
+      "question": "For railway ballast, the stone should be ..........",
+      "question_image": null,
+      "options": {
+        "A": "soft with a uniform texture",
+        "B": "hard, heavy, strong and durable",
+        "C": "hard, tough, resistant to abrasion and workable",
+        "D": "hard, dense, durable, tough and easily workable"
+      },
+      "correct_answer": "D",
+      "solution": "For railway ballast, the stone must be hard, dense, durable, tough, and easily workable to withstand the weight and pressure of trains. These properties ensure stability and longevity in track support. Hence, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 3809,
+      "question": "Refractory bricks resist ..........",
+      "question_image": null,
+      "options": {
+        "A": "high temperature",
+        "B": "chemical action",
+        "C": "dampness",
+        "D": "all of the above"
+      },
+      "correct_answer": "A",
+      "solution": "Refractory bricks are designed to withstand high temperatures, making them suitable for use in furnaces and kilns. They also resist chemical action and dampness, but their primary characteristic is their ability to endure extreme heat. Therefore, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 3732,
+      "question": "<p>For the manufacture of portland cement, the proportions of raw materials used, are ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>lime 63%, silica 22%, other ingredients 15%</p>",
+        "B": "<p>silica 22%, lime 63%, other ingredients 15%</p>",
+        "C": "<p>silica 40%, lime 40%, other ingredients 20%</p>",
+        "D": "<p>silica 70%, lime 20%, other ingredients 10%</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>For the manufacture of Portland cement, the correct proportions of raw materials are lime 63%, silica 22%, and other ingredients 15%. This composition is essential for achieving the desired properties of the cement.</p><p>option B is incorrect because Ingredients should be in sequence order.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 3680,
+      "question": "The advantage of adding pozzolana (or surkhi) to lime is to ............",
+      "question_image": null,
+      "options": {
+        "A": "reduce shrinkage",
+        "B": "increase resistance to cracking",
+        "C": "increase resistance to chemical attack",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because adding pozzolana (or surkhi) to lime enhances its properties by reducing shrinkage, increasing resistance to cracking, and improving resistance to chemical attacks. This makes the composite material more durable and effective in construction.",
+      "difficulty": 2
+    },
+    {
+      "number": 49,
+      "id": 4049,
+      "question": "Minimum required water cement ratio for a workable concrete is ............",
+      "question_image": null,
+      "options": {
+        "A": "0.30",
+        "B": "0.40",
+        "C": "0.50",
+        "D": "0.60"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the minimum required water-cement ratio for workable concrete is typically around 0.40, ensuring sufficient hydration without excessive water that can weaken the mix.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 4349,
+      "question": "Mastic asphalt is ............",
+      "question_image": null,
+      "options": {
+        "A": "acid resisting material",
+        "B": "non-corrosive material",
+        "C": "corrosive material",
+        "D": "heating-resisting material"
+      },
+      "correct_answer": "B",
+      "solution": "Mastic asphalt is considered a non-corrosive material, which means it does not react adversely with environmental elements. This property makes it suitable for various applications, including roofing and flooring. Hence, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 4197,
+      "question": "After storage, strength of cement ...",
+      "question_image": null,
+      "options": {
+        "A": "increases",
+        "B": "decreases",
+        "C": "remains same",
+        "D": "may increase or decrease"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because after storage, the strength of cement typically decreases due to moisture absorption and chemical changes. This can lead to a reduction in its effectiveness.",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 4196,
+      "question": "Early attainment of strength in rapid hardening cement is mainly due to ...",
+      "question_image": null,
+      "options": {
+        "A": "gypsum",
+        "B": "tricalcium silicate",
+        "C": "finer grinding",
+        "D": "tri calcium aluminate"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because finer grinding of cement increases the surface area, which accelerates the hydration process. This results in early strength gain in rapid hardening cement.",
+      "difficulty": 2
+    },
+    {
+      "number": 53,
+      "id": 4195,
+      "question": "The constituent of cement which is responsible for all the undesirable properties of cement is ...",
+      "question_image": null,
+      "options": {
+        "A": "dicalcium silicate",
+        "B": "tricalcium silicate",
+        "C": "tricalcium aluminate",
+        "D": "tetra calcium alumino ferrite"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because tricalcium aluminate is responsible for undesirable properties in cement, such as increased susceptibility to sulfate attack and rapid setting, which can lead to cracking.",
+      "difficulty": 2
+    },
+    {
+      "number": 54,
+      "id": 4194,
+      "question": "The durability of concrete is proportional to ..........",
+      "question_image": null,
+      "options": {
+        "A": "sand content",
+        "B": "water-cement ratio",
+        "C": "cement-aggregate ratio",
+        "D": "aggregate-water ratio"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the durability of concrete is inversely proportional to the water-cement ratio. A lower water-cement ratio leads to higher strength and durability, making it a critical factor in concrete quality.",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 4193,
+      "question": "The main ingredients of Portland cement are ...",
+      "question_image": null,
+      "options": {
+        "A": "lime and silica",
+        "B": "lime and alumina",
+        "C": "silica and alumina",
+        "D": "lime and iron"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the main ingredients of Portland cement are lime and silica. These components are essential for the chemical reactions that occur during cement hydration.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 4191,
+      "question": "Consolidation of concrete should proceed ..........",
+      "question_image": null,
+      "options": {
+        "A": "before mixing",
+        "B": "before placing",
+        "C": "immediately after mixing",
+        "D": "immediately after placing"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because consolidation of concrete should occur immediately after placing to eliminate air pockets and ensure proper density. This is crucial for achieving the desired strength and durability of the concrete.",
+      "difficulty": 2
+    },
+    {
+      "number": 57,
+      "id": 4189,
+      "question": "<p>For R.C.C. construction, the maximum size of coarse aggregate is limited to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10 mm</p>",
+        "B": "<p>15 mm</p>",
+        "C": "<p>20 mm</p>",
+        "D": "<p>25 mm</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>For <strong>R.C.C. construction</strong>, the commonly specified maximum size of coarse aggregate is <strong>20 mm</strong>, unless special conditions permit the use of larger aggregate.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 4180,
+      "question": "<p>The slump recommended for mass concrete is about ...</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>25 mm to 50 mm</p>",
+        "B": "<p>50 mm to 100 mm</p>",
+        "C": "<p>100 mm to 125 mm</p>",
+        "D": "<p>125 mm to 150 mm</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the recommended slump for mass concrete is typically between 25 mm to 50 mm. This range ensures adequate workability while maintaining the integrity of the mass concrete structure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 59,
+      "id": 4179,
+      "question": "Addition of pozzolana to ordinary Portland cement increases ...",
+      "question_image": null,
+      "options": {
+        "A": "bleeding",
+        "B": "shrinkage",
+        "C": "permeability",
+        "D": "heat of hydration"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the addition of pozzolana to ordinary Portland cement increases shrinkage. This is due to the pozzolanic reaction that occurs, which can lead to greater volume changes.",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 4157,
+      "question": "Rapid hardening cement contains ............",
+      "question_image": null,
+      "options": {
+        "A": "tri-calcium silicate",
+        "B": "tri-calcium aluminate",
+        "C": "tetra-calcium alumino-ferrite",
+        "D": "dicalcium silicate"
+      },
+      "correct_answer": "A",
+      "solution": "Rapid hardening cement contains tri-calcium silicate, which reacts quickly with water to provide early strength. This property makes it suitable for projects requiring fast setting times. Thus, the correct answer is A.",
+      "difficulty": 2
+    },
+    {
+      "number": 61,
+      "id": 4198,
+      "question": "<p>The melting point of silica is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1570°C</p>",
+        "B": "<p>1630°C</p>",
+        "C": "<p>1730°C</p>",
+        "D": "<p>1850°C</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the melting point of silica, also known as silicon dioxide \\(SiO_2\\), is approximately 1730°C. This temperature is critical in various applications, including glass manufacturing and ceramics.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 4200,
+      "question": "The cementing property in cement is mainly due to ..........",
+      "question_image": null,
+      "options": {
+        "A": "lime",
+        "B": "silica",
+        "C": "iron oxide",
+        "D": "alumina"
+      },
+      "correct_answer": "A",
+      "solution": "The cementing property in cement is primarily due to lime, which reacts with water to form calcium silicate hydrates. These compounds provide the binding properties essential for cement.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 4343,
+      "question": "Granite is not suitable for ordinary building purpose because ..........",
+      "question_image": null,
+      "options": {
+        "A": "it cannot be polished",
+        "B": "it is not a fire proof material",
+        "C": "it is costly",
+        "D": "it has less crushing strength"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because granite is often considered costly due to its extraction and processing requirements. This makes it less suitable for ordinary building purposes compared to other materials.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 4247,
+      "question": "Mastic asphalt is normally used for ............",
+      "question_image": null,
+      "options": {
+        "A": "sound insulation",
+        "B": "water proofing",
+        "C": "fire proofing",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "Mastic asphalt is widely used for waterproofing due to its impermeable nature. It effectively prevents water ingress, making it ideal for roofs and foundations. Thus, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 4246,
+      "question": "Asphalt is obtained from ............",
+      "question_image": null,
+      "options": {
+        "A": "petroleum distillation",
+        "B": "bitumen distillation",
+        "C": "plastic distillation",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "Asphalt is primarily obtained from the distillation of petroleum. During this process, heavier fractions are separated, resulting in asphalt, which is used in road construction and roofing. Therefore, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 4225,
+      "question": "The percentage of the slag component of Portland-slag cement varies from ............",
+      "question_image": null,
+      "options": {
+        "A": "10 to 40%",
+        "B": "40 to 70%",
+        "C": "70 to 80%",
+        "D": "80 to 90%"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because Portland-slag cement typically contains a slag component that varies from 40% to 70%. This range allows for improved durability and strength in the cement.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 4217,
+      "question": "The amount of gypsum, usually, added in the manufacture of cement is ..........",
+      "question_image": null,
+      "options": {
+        "A": "0.1 to 0.5%",
+        "B": "0.5 to 1%",
+        "C": "1 to 3%",
+        "D": "3 to 5%"
+      },
+      "correct_answer": "C",
+      "solution": "Typically, 1 to 3% of gypsum is added during cement manufacturing to control the setting time. Gypsum helps to prevent flash setting and allows for better workability of the cement.",
+      "difficulty": 2
+    },
+    {
+      "number": 68,
+      "id": 4216,
+      "question": "<p>The clinker is formed at a temperature of ...</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>500°C</p>",
+        "B": "<p>1000°C</p>",
+        "C": "<p>1200°C</p>",
+        "D": "<p>1500°C</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The clinker is formed at a temperature of approximately 1500°C during the cement manufacturing process. This high temperature is essential for the chemical reactions that produce the necessary compounds in cement.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 4211,
+      "question": "Which of the following cement is suitable for use in massive concrete structures such as large dams?",
+      "question_image": null,
+      "options": {
+        "A": "Ordinary Portland cement",
+        "B": "Low heat cement",
+        "C": "Rapid hardening cement",
+        "D": "Sulphate resisting cement"
+      },
+      "correct_answer": "B",
+      "solution": "Low heat cement is suitable for massive concrete structures like large dams because it generates less heat during hydration, reducing the risk of thermal cracking. This property is crucial in large volumes of concrete where heat can lead to structural issues.",
+      "difficulty": 2
+    },
+    {
+      "number": 70,
+      "id": 4208,
+      "question": "For testing compressive strength of cement, the size of cube used is ...",
+      "question_image": null,
+      "options": {
+        "A": "50 mm",
+        "B": "70.6 mm",
+        "C": "100 mm",
+        "D": "150 mm"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the standard size for testing the compressive strength of cement is 70.6 mm cubes. This size is commonly used in laboratory testing to ensure consistency.",
+      "difficulty": 2
+    },
+    {
+      "number": 71,
+      "id": 4207,
+      "question": "The usual percentages of clay and metal in cermet are ............",
+      "question_image": null,
+      "options": {
+        "A": "50%, 50%",
+        "B": "60%, 40%",
+        "C": "70%, 30%",
+        "D": "80%, 20%"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because cermets typically consist of about 80% ceramic material and 20% metal. This composition provides the desired properties of high hardness and thermal resistance, making them suitable for cutting tools and wear-resistant applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 72,
+      "id": 4201,
+      "question": "<p>The compound responsible for the initial setting of cement, is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>tri-calcium aluminate</p>",
+        "B": "<p>tetra-calcium alumino ferrite</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p><strong>&nbsp;tri-calcium aluminate (\\(C_{3}A\\)):</strong> This Bogue's compound reacts fastest when water is mixed with cement. It hydrates rapidly, produces high heat of hydration, and is primarily responsible for the <strong>initial setting</strong> (or flash setting) of Portland cement. Gypsum is typically added to cement clinkers to slow down this exact rapid reaction</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 73,
+      "id": 4146,
+      "question": "The most common admixture which is used to accelerate the initial set of concrete is ..........",
+      "question_image": null,
+      "options": {
+        "A": "gypsum",
+        "B": "calcium chloride",
+        "C": "calcium carbonate",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because calcium chloride is a well-known admixture that accelerates the initial setting time of concrete, making it useful in cold weather conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 4144,
+      "question": "A limestone containing about 30% of alumina and silica is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "granular limestone",
+        "B": "compact limestone",
+        "C": "magnesium limestone",
+        "D": "kankar"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because kankar is a type of limestone that contains about 30% alumina and silica, making it distinct from other types of limestone.",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 4102,
+      "question": "The commonly used lime in white-washing is ..........",
+      "question_image": null,
+      "options": {
+        "A": "white lime",
+        "B": "fat lime",
+        "C": "hydraulic lime",
+        "D": "lime"
+      },
+      "correct_answer": "B",
+      "solution": "The commonly used lime in white-washing is fat lime, known for its smooth texture and workability. This confirms option B as the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 4101,
+      "question": "Lime mortar is generally made with ..........",
+      "question_image": null,
+      "options": {
+        "A": "quick lime",
+        "B": "fat lime",
+        "C": "hydraulic lime",
+        "D": "plain lime"
+      },
+      "correct_answer": "C",
+      "solution": "Lime mortar is generally made with hydraulic lime, which sets under water and provides strength. Therefore, option C is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 4100,
+      "question": "Slacking of lime is affected by ..........",
+      "question_image": null,
+      "options": {
+        "A": "keeping it exposed to air",
+        "B": "immersing the lime in water",
+        "C": "crushing the lime lumps",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "Slacking of lime is primarily affected by immersing the lime in water, which causes it to expand and become hydrated. Thus, option B is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 4084,
+      "question": "For a good building stone, its specific gravity should be greater than ...",
+      "question_image": null,
+      "options": {
+        "A": "1.5",
+        "B": "1.7",
+        "C": "2.2",
+        "D": "2.7"
+      },
+      "correct_answer": "D",
+      "solution": "For a good building stone, a specific gravity greater than 2.7 indicates sufficient density and strength, making it suitable for construction. Hence, the correct answer is D.",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 4076,
+      "question": "For construction of structures under water, the type of lime used, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "hydraulic lime",
+        "B": "fat lime",
+        "C": "quick lime",
+        "D": "pure lime"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because hydraulic lime is specifically formulated to set and harden under water, making it suitable for underwater construction. It contains a higher proportion of clay and silica, which allows it to react with water and gain strength.",
+      "difficulty": 2
+    },
+    {
+      "number": 80,
+      "id": 4075,
+      "question": "Pozzolana (or surkhi) is used in lime ..........",
+      "question_image": null,
+      "options": {
+        "A": "to impart hydraulicity",
+        "B": "to prevent shrinkage",
+        "C": "to decrease the cost of construction",
+        "D": "to decrease the setting time"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because pozzolana, or surkhi, is added to lime to impart hydraulicity, allowing the mixture to set and harden in the presence of water. This property enhances the durability and strength of the cementitious material.",
+      "difficulty": 2
+    },
+    {
+      "number": 81,
+      "id": 4072,
+      "question": "Portland cement manufactured from pure white chalk and clay but free from iron oxide, is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "low heat Portland cement",
+        "B": "quick setting cement",
+        "C": "white cement",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because Portland cement manufactured from pure white chalk and clay, free from iron oxide, is known as white cement. This type of cement is used for aesthetic purposes where color is important.",
+      "difficulty": 2
+    },
+    {
+      "number": 82,
+      "id": 4055,
+      "question": "<p>Which of the following cement contains maximum percentage of di-calcium silicate?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Ordinary Portland cement</p>",
+        "B": "<p>Low heat cement</p>",
+        "C": "<p>Rapid hardening cement</p>",
+        "D": "<p>Sulphate resisting cement</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because Low Heat Cement is formulated to contain a higher percentage of di-calcium silicate \\({C}_2 S\\) compared to other types of cement. This composition results in a slower rate of heat generation during hydration, making it suitable for large structures where heat control is critical. Ordinary Portland Cement typically has about 20-25% \\({C}_2 S\\), while Low Heat Cement can contain up to 30-35%. Therefore, the increased \\({C}_2 S\\) content in Low Heat Cement is what distinguishes it from the others listed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 83,
+      "id": 4054,
+      "question": "<p>The lime which contains high percentage of calcium oxide, is generally called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>fat lime</p>",
+        "B": "<p>rich lime</p>",
+        "C": "<p>white lime</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>all</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 84,
+      "id": 4053,
+      "question": "The property by virtue of which lime sets under water, is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "slacking",
+        "B": "setting",
+        "C": "hydraulicity",
+        "D": "calcinating"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the property of lime that allows it to set under water is known as hydraulicity. This characteristic is essential for using lime in underwater construction and applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 85,
+      "id": 4103,
+      "question": "<p>Lime concrete is generally used for ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>wall foundations</p>",
+        "B": "<p>flooring at ground level</p>",
+        "C": "<p>neither 'a' and 'b'</p>",
+        "D": "<p>both 'a' and 'b'</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p><strong>Lime concrete</strong> is a mixture of lime, aggregate, and water used in construction for various purposes.<br><strong>Wall foundations</strong> often utilize lime concrete due to its strength and durability, especially in older or traditional buildings.<br><strong>Flooring at ground level</strong> also commonly uses lime concrete as it provides a smooth, durable surface.<br>Thus, <strong>both (A) and (B)</strong> are correct applications of lime concrete.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 4105,
+      "question": "The process of applying cement mortar under pressure through a nozzle is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "pressuring",
+        "B": "prestressing",
+        "C": "guniting",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because guniting is the process of applying cement mortar under pressure through a nozzle, commonly used for repairing and reinforcing structures.",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 4143,
+      "question": "A limestone found in seams of great thickness in non-crystalline texture with earthy appearance is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "granular limestone",
+        "B": "compact limestone",
+        "C": "magnesium limestone",
+        "D": "kankar"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because a limestone with a non-crystalline texture and great thickness is classified as compact limestone, which is dense and suitable for various uses.",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 4139,
+      "question": "The Specific gravity of marble is ..........",
+      "question_image": null,
+      "options": {
+        "A": "2.50",
+        "B": "2.60",
+        "C": "2.66",
+        "D": "2.72"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the specific gravity of marble typically ranges from 2.60 to 2.72, with 2.72 being a common value for high-quality marble.",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 4138,
+      "question": "<p>The filler used in plastic bitumen, is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>shale powder</p>",
+        "B": "<p>tale powder</p>",
+        "C": "<p>asbestos powder</p>",
+        "D": "<p>plastic powder</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 4127,
+      "question": "The initial setting time of lime-pozzolana, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "30 minutes",
+        "B": "60 minutes",
+        "C": "90 minutes",
+        "D": "120 minutes"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the initial setting time of lime-pozzolana is approximately 120 minutes, which is necessary for proper curing and strength development.",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 4126,
+      "question": "<p>The initial setting time of hydraulic lime, is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>30 minutes</p>",
+        "B": "<p>60 minutes</p>",
+        "C": "<p>90 minutes</p>",
+        "D": "<p>120 minutes</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the initial setting time of hydraulic lime is typically around 120 minutes, which allows for adequate time for setting before further processing.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 4121,
+      "question": "Rapid hardening cement attains early strength due to ..........",
+      "question_image": null,
+      "options": {
+        "A": "larger proportion of lime grounded liner than normal cement",
+        "B": "lesser proportion of lime grounded coarser than normal cement",
+        "C": "lesser proportion of lime grounded finer than normal cement",
+        "D": "larger proportion of lime grounded coarser than normal cement"
+      },
+      "correct_answer": "A",
+      "solution": "Rapid hardening cement attains early strength due to a larger proportion of lime grounded finer than normal cement. This finer grinding increases the surface area for hydration, leading to quicker strength development.",
+      "difficulty": 2
+    },
+    {
+      "number": 93,
+      "id": 4120,
+      "question": "The compound of Portland cement which contributes to the strength after two to three years is ..........",
+      "question_image": null,
+      "options": {
+        "A": "tri calcium silicate",
+        "B": "di-calcium silicate",
+        "C": "tri calcium aluminate",
+        "D": "Tri calcium aluminum ferrite"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because di-calcium silicate contributes to the long-term strength of Portland cement, particularly after two to three years.",
+      "difficulty": 2
+    },
+    {
+      "number": 94,
+      "id": 4119,
+      "question": "The commonly used raw material in the manufacture of cement, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "slate",
+        "B": "sand stone",
+        "C": "lime stone",
+        "D": "basalt"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because limestone is the primary raw material used in the manufacture of cement, providing essential calcium content.",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 4107,
+      "question": "The concrete mix used for general R.C.C. work is ............",
+      "question_image": null,
+      "options": {
+        "A": "1 : 2 : 4",
+        "B": "1 : 1 : 2",
+        "C": "1 : 4 : 8",
+        "D": "1 : 5 : 10"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the concrete mix ratio of 1:2:4 is commonly used for general reinforced cement concrete (R.C.C.) work, providing a good balance of strength and workability.",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 4106,
+      "question": "Slump test facilitates ............",
+      "question_image": null,
+      "options": {
+        "A": "controlling of water-cement ratio of concrete during construction",
+        "B": "the determination of initial and final setting times of cement",
+        "C": "the determination of workability of concrete",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the slump test is used to control the water-cement ratio of concrete during construction, ensuring the desired workability and strength of the mix.",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 4050,
+      "question": "For a 50 kg cement bag water required, is ............",
+      "question_image": null,
+      "options": {
+        "A": "16.5 litres",
+        "B": "18.5 litres",
+        "C": "20.5 litres",
+        "D": "22.5 litres"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because for a 50 kg cement bag, the recommended water requirement is approximately 22.5 litres to achieve optimal hydration and workability.",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 3230,
+      "question": "The percentage of water for normal consistency, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "5% to 15%",
+        "B": "10% to 25%",
+        "C": "15% to 25%",
+        "D": "25% to 35%"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the percentage of water for normal consistency in cement is typically between 25% to 35%, which ensures proper workability and strength.",
+      "difficulty": 2
+    },
+    {
+      "number": 99,
+      "id": 3067,
+      "question": "Snowcem is ............",
+      "question_image": null,
+      "options": {
+        "A": "mixture of lime and pigment",
+        "B": "chalk powder",
+        "C": "coloured cement",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because Snowcem is a type of coloured cement that includes pigments to achieve various colors, making it suitable for decorative applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 3066,
+      "question": "Excessive free lime and excessive magnesia present in the cement make the cement ............",
+      "question_image": null,
+      "options": {
+        "A": "unsound",
+        "B": "to have very low compressive strength",
+        "C": "to have very low initial setting time",
+        "D": "gain strength faster"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A. Excessive free lime and magnesia in cement can lead to unsoundness, causing expansion and cracking in the hardened cement, which adversely affects its durability.",
+      "difficulty": 2
+    },
+    {
+      "number": 101,
+      "id": 3065,
+      "question": "The insoluble residues in good cement should be ............",
+      "question_image": null,
+      "options": {
+        "A": "between 4 and 8%",
+        "B": "less than 8%",
+        "C": "between 8 and 10%",
+        "D": "less than 1.5%"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the insoluble residues in good cement should be less than 1.5% to ensure that the cement has a high degree of purity and optimal performance in construction.",
+      "difficulty": 2
+    },
+    {
+      "number": 102,
+      "id": 3064,
+      "question": "Loss on ignition in cement should not exceed ............",
+      "question_image": null,
+      "options": {
+        "A": "1%",
+        "B": "4%",
+        "C": "8%",
+        "D": "12%"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the loss on ignition in cement should not exceed 4% to ensure the quality and performance of the cement in construction applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 103,
+      "id": 3063,
+      "question": "In the chemical composition test for loss on ignition, the cement is heated to a temperature of ............",
+      "question_image": null,
+      "options": {
+        "A": "100°C",
+        "B": "200°C",
+        "C": "500°C",
+        "D": "1000°C"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D. In the chemical composition test for loss on ignition, cement is typically heated to a temperature of 1000°C to determine the amount of volatile substances and uncombined materials present.",
+      "difficulty": 2
+    },
+    {
+      "number": 104,
+      "id": 3054,
+      "question": "<p>Pick up the compound responsible for early strength of cement from the following ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>tetra-calcium alumino-ferrite</p>",
+        "B": "<p>tricalcium silicate</p>",
+        "C": "<p>dicalcium silicate</p>",
+        "D": "<p>tricalcium aluminate</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The compound responsible for the early strength of cement is tricalcium silicate. It hydrates quickly and contributes significantly to the initial strength gain. Thus, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 3053,
+      "question": "For slaking of 10 kg of CaO, the theoretical amount of water is ............",
+      "question_image": null,
+      "options": {
+        "A": "2.2 kg",
+        "B": "1.5 kg",
+        "C": "3.2 kg",
+        "D": "None of these"
+      },
+      "correct_answer": "C",
+      "solution": "For the slaking of 10 kg of CaO, the theoretical amount of water required is 3.2 kg, based on the stoichiometry of the reaction between calcium oxide and water. Therefore, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 106,
+      "id": 3052,
+      "question": "<p>The percentage of alumina and silica in good fire clay vary respectively is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>25, 75</p>",
+        "B": "<p>30, 70</p>",
+        "C": "<p>35, 65</p>",
+        "D": "<p>All of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Good fire clay generally contains about</p><p>\\[<br>\\boxed{<br>\\begin{aligned}<br>\\text{Alumina (Al}_2\\text{O}_3\\text{)} &amp;= 25\\%,\\\\<br>\\text{Silica (SiO}_2\\text{)} &amp;= 75\\%.<br>\\end{aligned}<br>}<br>\\]</p><p>Hence,</p><p>\\[<br>\\boxed{\\text{Correct Answer: A. }25,\\;75}<br>\\]</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 107,
+      "id": 3037,
+      "question": "Which of the following rocks is used in cement manufacturing?",
+      "question_image": null,
+      "options": {
+        "A": "Granite",
+        "B": "Limestone",
+        "C": "Sandstone",
+        "D": "Quartzite"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because limestone is a primary raw material used in cement manufacturing. It provides calcium carbonate, which is essential for the chemical reactions during cement production.",
+      "difficulty": 1
+    },
+    {
+      "number": 108,
+      "id": 3035,
+      "question": "The sand is mixed with lime mortar to ..........",
+      "question_image": null,
+      "options": {
+        "A": "reduce cost",
+        "B": "reduce setting time",
+        "C": "improve strength",
+        "D": "prevent shrinkage and cracking"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because mixing sand with lime mortar helps to prevent shrinkage and cracking. The sand acts as a filler, improving the overall durability and stability of the mortar.",
+      "difficulty": 1
+    },
+    {
+      "number": 109,
+      "id": 3069,
+      "question": "The consistency test is performed to find ..........",
+      "question_image": null,
+      "options": {
+        "A": "the correct water-cement ratio",
+        "B": "the fineness of the cement",
+        "C": "the compressive strength",
+        "D": "tensile strength"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the consistency test is performed to determine the correct water-cement ratio, ensuring the proper workability of the cement mix.",
+      "difficulty": 1
+    },
+    {
+      "number": 110,
+      "id": 3070,
+      "question": "For normal consistency, the penetration in Vicat apparatus should be between ..........",
+      "question_image": null,
+      "options": {
+        "A": "20 to 30 mm",
+        "B": "33 to 35 mm",
+        "C": "35 to 38 mm",
+        "D": "> 40 mm"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because for normal consistency, the penetration in the Vicat apparatus should be between 33 to 35 mm, indicating the proper consistency of the cement paste.",
+      "difficulty": 1
+    },
+    {
+      "number": 111,
+      "id": 3229,
+      "question": "Portland cement manufactured from pure white chalk and clay but free from iron-oxide, is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "quick setting cement",
+        "B": "rapid hardening cement",
+        "C": "white cement",
+        "D": "low heat Portland cement"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because Portland cement made from pure white chalk and clay, free from iron-oxide, is known as white cement, which is used for aesthetic purposes.",
+      "difficulty": 1
+    },
+    {
+      "number": 112,
+      "id": 3228,
+      "question": "The lime which contains mainly calcium oxide and slacks with water is ...........",
+      "question_image": null,
+      "options": {
+        "A": "fat lime",
+        "B": "quick lime",
+        "C": "hydraulic lime",
+        "D": "poor lime"
+      },
+      "correct_answer": "B",
+      "solution": "Quick lime primarily consists of calcium oxide. When it reacts with water, it slakes to form calcium hydroxide, which is a key property of quick lime, making it essential in various construction applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 3227,
+      "question": "The kiln which may work throughout the year, is ...........",
+      "question_image": null,
+      "options": {
+        "A": "clamp",
+        "B": "bull's kiln",
+        "C": "hoffman's kiln",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "Hoffman's kiln is designed for continuous operation throughout the year. It allows for efficient drying and firing of bricks, making it suitable for large-scale production, unlike other types of kilns.",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 3219,
+      "question": "The minimum percentage of silica, alumina and ferric oxide in lime for white washing, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "20",
+        "B": "15",
+        "C": "10",
+        "D": "0"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because for lime used in whitewashing, the minimum percentage of silica, alumina, and ferric oxide is not required, thus it can be 0%.",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 3076,
+      "question": "The pozzolana Portland cement gains the strength ..........",
+      "question_image": null,
+      "options": {
+        "A": "in the same time as ordinary Portland cement",
+        "B": "in less time than ordinary Portland cement",
+        "C": "in more time than ordinary Portland cement",
+        "D": "difficult to tell"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because pozzolana Portland cement gains strength in more time than ordinary Portland cement, as it relies on the pozzolanic reaction which takes longer to develop strength.",
+      "difficulty": 2
+    },
+    {
+      "number": 116,
+      "id": 3075,
+      "question": "The initial and final setting times of quick setting cement are ..........",
+      "question_image": null,
+      "options": {
+        "A": "15 minutes and 45 minutes",
+        "B": "20 minutes and 1 hour",
+        "C": "10 minutes and 30 minutes",
+        "D": "5 minutes and 30 minutes"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the initial and final setting times of quick setting cement are 5 minutes and 30 minutes, respectively, indicating its rapid setting characteristics.",
+      "difficulty": 1
+    },
+    {
+      "number": 117,
+      "id": 3074,
+      "question": "Quick setting cement is used ..........",
+      "question_image": null,
+      "options": {
+        "A": "for the construction of structures under water",
+        "B": "to obtain very high strength",
+        "C": "where resistance to acidic water is required",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because quick setting cement is specifically used for the construction of structures under water, where rapid setting is essential to prevent washout.",
+      "difficulty": 1
+    },
+    {
+      "number": 118,
+      "id": 3073,
+      "question": "The final setting time of ordinary Portland cement should not be less than ..........",
+      "question_image": null,
+      "options": {
+        "A": "5 h",
+        "B": "7.5 h",
+        "C": "10 h",
+        "D": "12.5 h"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the final setting time of ordinary Portland cement should not be less than 10 hours, allowing sufficient time for the cement to set properly.",
+      "difficulty": 1
+    },
+    {
+      "number": 119,
+      "id": 3072,
+      "question": "<p>The seven day compressive strength of a good Portland cement, as obtained from the compressive test on cement-sand mortar cubes, should not be less than ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>125 kg/cm²</p>",
+        "B": "<p>150 kg/cm²</p>",
+        "C": "<p>175 kg/cm²</p>",
+        "D": "<p>200 kg/cm²</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the seven-day compressive strength of a good Portland cement should not be less than 175 kg/cm², ensuring adequate strength for structural applications.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 120,
+      "id": 3071,
+      "question": "In briquette test, the seven day tensile strength of good Portland cement should not be less than ..........",
+      "question_image": null,
+      "options": {
+        "A": "20 kg/cm²",
+        "B": "30 kg/cm²",
+        "C": "25 kg/cm²",
+        "D": "35 kg/cm²"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the seven-day tensile strength of good Portland cement should not be less than 25 kg/cm², which is a standard requirement for quality assurance.",
+      "difficulty": 1
+    },
+    {
+      "number": 121,
+      "id": 3034,
+      "question": "<p>The compressive strength of a good Portland cement and standards and mortar after 3 days of curing should not be less than ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>7 MN/m²</p>",
+        "B": "<p>11.5 MN/m²</p>",
+        "C": "<p>17.5 MN/m²</p>",
+        "D": "<p>21 MN/m²</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the compressive strength of good Portland cement should reach at least 11.5 MN/m² after 3 days of curing. This is a standard requirement to ensure adequate strength development.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 122,
+      "id": 3033,
+      "question": "The expansion in portland cement can be tested by ..........",
+      "question_image": null,
+      "options": {
+        "A": "fineness test",
+        "B": "soundness test",
+        "C": "setting time test",
+        "D": "normal consistency test"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the soundness test measures the expansion of cement when it reacts with water. This is crucial to ensure that the cement does not undergo excessive expansion, which could lead to cracking.",
+      "difficulty": 1
+    },
+    {
+      "number": 123,
+      "id": 2979,
+      "question": "To retard the initial setting time of cement, the compound responsible is ..........",
+      "question_image": null,
+      "options": {
+        "A": "tricalcium silicate",
+        "B": "gypsum",
+        "C": "tri-calcium aluminate",
+        "D": "di-calcium silicate"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because gypsum is the compound that retards the initial setting time of cement. It helps to control the setting process, allowing for better workability.",
+      "difficulty": 1
+    },
+    {
+      "number": 124,
+      "id": 2978,
+      "question": "Ultimate strength to cement is provided by ..........",
+      "question_image": null,
+      "options": {
+        "A": "tricalcium silicate",
+        "B": "di-calcium silicate",
+        "C": "tri-calcium aluminate",
+        "D": "terra calcium alumino ferrite"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because di-calcium silicate is primarily responsible for providing ultimate strength to cement. It contributes to the hardness and durability of the final product.",
+      "difficulty": 1
+    },
+    {
+      "number": 125,
+      "id": 2977,
+      "question": "Dolomite is a lime stone which contains carbonate of magnesia upto ..........",
+      "question_image": null,
+      "options": {
+        "A": "15%",
+        "B": "20%",
+        "C": "25%",
+        "D": "45%"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because dolomite is a limestone that contains carbonate of magnesia up to 45%. This high percentage is characteristic of dolomitic limestone, differentiating it from regular limestone.",
+      "difficulty": 1
+    },
+    {
+      "number": 126,
+      "id": 2963,
+      "question": "The compound of Portland cement which reacts immediately with water and also sets first is ..........",
+      "question_image": null,
+      "options": {
+        "A": "tri-calcium silicate",
+        "B": "di-calcium silicate",
+        "C": "tri-calcium aluminate",
+        "D": "tetra calcium aluminate forite"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because tri-calcium aluminate reacts quickly with water, leading to rapid setting of the cement. This compound is crucial in the initial stages of cement hydration.",
+      "difficulty": 2
+    },
+    {
+      "number": 127,
+      "id": 2962,
+      "question": "<p>The dry process of mixing is usually employed in the manufacture of Portland cement when the raw material is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>blast furnace slag</p>",
+        "B": "<p>chalk</p>",
+        "C": "<p>clay</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The <strong>dry process</strong> of manufacturing Portland cement is generally adopted when the raw materials are <strong>hard and contain little moisture</strong>. In this process, the raw materials are dried, finely ground, and mixed in the dry state before being fed into the kiln.</p><ul><li><strong>Blast furnace slag</strong> is a hard material and is suitable for dry grinding and mixing.</li><li><strong>Chalk</strong> contains high moisture and is usually processed by the <strong>wet process</strong>.</li><li><strong>Clay</strong> also generally contains considerable moisture and is commonly associated with the <strong>wet process</strong>.</li></ul><p>Therefore, the correct answer is: <strong>A. Blast furnace slag</strong>&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 128,
+      "id": 2961,
+      "question": "<p>The silica in Portland cement should be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10 to 20%</p>",
+        "B": "<p>20 to 25%</p>",
+        "C": "<p>25 to 40%</p>",
+        "D": "<p>40 to 60%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The silica in Portland cement should be <strong>17 to 25 percent</strong> of the total composition.&nbsp;</p><p><strong>Role of Silica</strong></p><ul><li><strong>Imparts strength</strong>: Forms dicalcium and tricalcium silicates.</li><li><strong>Provides stability</strong>: Helps bind the materials together</li></ul><p><strong>Effects of Excess Silica</strong></p><ul><li><strong>Slow setting</strong>: Causes the cement to set very slowly.</li><li><strong>High durability</strong>: Makes the cement take longer to cure but resistant to heat</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 129,
+      "id": 2951,
+      "question": "Sewer pipes are made of ............",
+      "question_image": null,
+      "options": {
+        "A": "earthen ware",
+        "B": "stone ware",
+        "C": "refractory clay",
+        "D": "terracotta"
+      },
+      "correct_answer": "B",
+      "solution": "Sewer pipes are typically made of stoneware due to its durability and resistance to chemicals. Stoneware is ideal for sewer applications as it can withstand harsh conditions. Hence, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 130,
+      "id": 2948,
+      "question": "In low heat cement, the proportion of the following compound is kept at low value ............",
+      "question_image": null,
+      "options": {
+        "A": "tricalcium aluminate",
+        "B": "tricalcium silicate",
+        "C": "both 'a' and 'b'",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because low heat cement is designed to reduce the heat of hydration, which is achieved by keeping the proportion of both tricalcium aluminate and tricalcium silicate at low values.",
+      "difficulty": 2
+    },
+    {
+      "number": 131,
+      "id": 2947,
+      "question": "Compared to the ordinary Portland cement, the ultimate strength of the pozzolana Portland cement is ............",
+      "question_image": null,
+      "options": {
+        "A": "same",
+        "B": "more",
+        "C": "less",
+        "D": "very much less"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because pozzolana Portland cement generally exhibits higher ultimate strength compared to ordinary Portland cement due to the pozzolanic reactions that enhance its properties over time.",
+      "difficulty": 2
+    },
+    {
+      "number": 132,
+      "id": 2631,
+      "question": "After the addition of water to it, the cement sets and hardens due to ........",
+      "question_image": null,
+      "options": {
+        "A": "the heat produced by the chemical action",
+        "B": "the hydration and hydrolysis of the constituent compounds of cement",
+        "C": "binding action of water",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 133,
+      "id": 2990,
+      "question": "<p>The aggregate is called fine aggregate if it is completely retained on ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.15 mm sieve</p>",
+        "B": "<p>0.30 mm sieve</p>",
+        "C": "<p>75 mm sieve</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Fine aggregate is defined as material that is completely retained on a 0.075mm sieve. This classification is essential for ensuring proper concrete mix and workability. Therefore, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 134,
+      "id": 2991,
+      "question": "The aggregate is called coarse aggregate if it is completely retained on ..........",
+      "question_image": null,
+      "options": {
+        "A": "10 mm sieve",
+        "B": "15 mm sieve",
+        "C": "29 mm sieve",
+        "D": "4.75 mm sieve"
+      },
+      "correct_answer": "D",
+      "solution": "Coarse aggregate is classified as material that is completely retained on a 4.75 mm sieve. This size ensures that the aggregate is suitable for structural applications. Thus, the correct answer is D.",
+      "difficulty": 1
+    },
+    {
+      "number": 135,
+      "id": 3032,
+      "question": "<p>The percentage of the residue left after sieving good Portland cement in 90 micron sieve should not exceed ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>5%</p>",
+        "B": "<p>10%</p>",
+        "C": "<p>20%</p>",
+        "D": "<p>30%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the standard for Portland cement specifies that the residue after sieving through a 90 micron sieve should not exceed 10%. This ensures the quality and fineness of the cement.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 136,
+      "id": 3028,
+      "question": "Varnish is a transparent or semi-transparent solution of resinous substances in ..........",
+      "question_image": null,
+      "options": {
+        "A": "alcohol",
+        "B": "linseed",
+        "C": "turpentine",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because varnish can be a solution of resinous substances in alcohol, linseed oil, or turpentine, making all options valid.",
+      "difficulty": 1
+    },
+    {
+      "number": 137,
+      "id": 3027,
+      "question": "Linseed oil is used in paints as ..........",
+      "question_image": null,
+      "options": {
+        "A": "thinner",
+        "B": "vehicle",
+        "C": "base",
+        "D": "drier"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because linseed oil serves as a vehicle in paints, providing a medium for pigment dispersion and enhancing durability.",
+      "difficulty": 1
+    },
+    {
+      "number": 138,
+      "id": 3026,
+      "question": "Turpentine oil is used in paints as ..........",
+      "question_image": null,
+      "options": {
+        "A": "thinner",
+        "B": "vehicle",
+        "C": "base",
+        "D": "drier"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because turpentine oil acts as a thinner in paints, helping to reduce viscosity and improve application.",
+      "difficulty": 1
+    },
+    {
+      "number": 139,
+      "id": 3024,
+      "question": "A volatile substance added to a paint to make its application easy and smooth, is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "base",
+        "B": "solvent",
+        "C": "vehicle",
+        "D": "none to these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because a solvent is a volatile substance added to paint to facilitate its application and improve smoothness.",
+      "difficulty": 1
+    },
+    {
+      "number": 140,
+      "id": 3023,
+      "question": "The commonly used base for iron and steel work, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "red lead",
+        "B": "zinc white",
+        "C": "white lead",
+        "D": "titanium white"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because red lead is commonly used as a base for iron and steel work due to its protective properties against corrosion.",
+      "difficulty": 1
+    },
+    {
+      "number": 141,
+      "id": 3018,
+      "question": "The rocks formed due to solidification of molten mass laying below or above the earth surface are called ............",
+      "question_image": null,
+      "options": {
+        "A": "aqueous rocks",
+        "B": "sedimentary rocks",
+        "C": "metamorphic rocks",
+        "D": "igneous rocks"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because igneous rocks are formed from the solidification of molten mass, which can occur either below or above the Earth's surface. This process is fundamental to the rock cycle.",
+      "difficulty": 1
+    },
+    {
+      "number": 142,
+      "id": 3000,
+      "question": "In a rock calcium carbonate pre-dominates. State whether it is ...........",
+      "question_image": null,
+      "options": {
+        "A": "silicious rock",
+        "B": "argillaceous rock",
+        "C": "calcareous rock",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "Calcareous rocks are characterized by a predominance of calcium carbonate. This composition differentiates them from silicious and argillaceous rocks, making option C the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 143,
+      "id": 2994,
+      "question": "The cement mortar mix generally used for internal plastering is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1 : 3",
+        "B": "1 : 5",
+        "C": "1 : 6",
+        "D": "1 : 10"
+      },
+      "correct_answer": "B",
+      "solution": "For internal plastering, the commonly used cement mortar mix is 1 : 5. This mix offers sufficient adhesion and durability for plastering purposes. Thus, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 144,
+      "id": 2993,
+      "question": "The cement mortar mix generally used for masonry work is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1 : 3",
+        "B": "1 : 5",
+        "C": "1 : 6",
+        "D": "1 : 10"
+      },
+      "correct_answer": "C",
+      "solution": "The cement mortar mix generally used for masonry work is typically 1 : 6. This ratio provides a good balance of strength and workability for masonry applications. Therefore, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 145,
+      "id": 2603,
+      "question": "Quick lime is a ........",
+      "question_image": null,
+      "options": {
+        "A": "carbonate of lime",
+        "B": "oxide of calcium",
+        "C": "product left immediately after the calcinations of pure limestone",
+        "D": "lime quickly treated with water"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 146,
+      "id": 3231,
+      "question": "<p>If P is the percentage of water required for normal consistency, water to be added for determination of initial setting time, is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.70 P</p>",
+        "B": "<p>0.75 P</p>",
+        "C": "<p>0.80 P</p>",
+        "D": "<p>0.85 P</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because for determining the initial setting time, the water to be added is 0.85 P, where P is the percentage of water required for normal consistency.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 147,
+      "id": 3679,
+      "question": "The process of adding the required quantity of water to quick lime in order to convert it in ............ hydrated lime, is known as ............",
+      "question_image": null,
+      "options": {
+        "A": "calcinatons",
+        "B": "hydration",
+        "C": "slaking",
+        "D": "quenching"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C, as the process of adding water to quick lime to convert it into hydrated lime is known as slaking. This process is crucial for making lime usable in construction and other applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 148,
+      "id": 3661,
+      "question": "The process of heating the lime stone to redness in contact with air is termed ..........",
+      "question_image": null,
+      "options": {
+        "A": "carbonation",
+        "B": "oxidation",
+        "C": "hydration",
+        "D": "calcinations"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the process of heating limestone to redness in contact with air is known as calcination. This process decomposes calcium carbonate into calcium oxide and carbon dioxide, which is essential in cement production.",
+      "difficulty": 2
+    },
+    {
+      "number": 149,
+      "id": 3654,
+      "question": "For what purpose are fire bricks used ..........",
+      "question_image": null,
+      "options": {
+        "A": "to increase the heat flow",
+        "B": "to decrease the heat flow",
+        "C": "to reflect heat",
+        "D": "to protect the building against lightning"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because fire bricks are designed to decrease heat flow, providing insulation and protecting structures from high temperatures, making them ideal for use in kilns and fireplaces.",
+      "difficulty": 2
+    },
+    {
+      "number": 150,
+      "id": 3653,
+      "question": "The limit of proportionality is applicable more in the case of ..........",
+      "question_image": null,
+      "options": {
+        "A": "concrete",
+        "B": "wood",
+        "C": "cast iron",
+        "D": "mild steel"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the limit of proportionality is most applicable in materials like mild steel, where the stress-strain relationship remains linear until a certain point before yielding.",
+      "difficulty": 2
+    },
+    {
+      "number": 151,
+      "id": 3652,
+      "question": "Putty is made up of ..........",
+      "question_image": null,
+      "options": {
+        "A": "white lead and turpentine",
+        "B": "powdered chalk and raw linseed oil",
+        "C": "red lead and linseed oil",
+        "D": "zinc oxide and boiled linseed oil"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because putty is primarily made from powdered chalk and raw linseed oil, which create a malleable substance used for sealing and filling gaps in construction.",
+      "difficulty": 2
+    },
+    {
+      "number": 152,
+      "id": 3649,
+      "question": "The coefficient of linear expansion of granite is in the range of ..........",
+      "question_image": null,
+      "options": {
+        "A": "glass",
+        "B": "mild steel",
+        "C": "high carbon steel",
+        "D": "bamboo"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because granite has a coefficient of linear expansion similar to that of glass, which is relatively low compared to metals. This property makes granite suitable for various construction applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 153,
+      "id": 3644,
+      "question": "The ingredient which accounts for the least in cement is ............",
+      "question_image": null,
+      "options": {
+        "A": "silica",
+        "B": "iron oxide",
+        "C": "lime",
+        "D": "aluminium"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because iron oxide is present in the smallest amounts in cement, typically around 5%. It contributes to the color and some properties but is not a major component.",
+      "difficulty": 2
+    },
+    {
+      "number": 154,
+      "id": 3643,
+      "question": "The ingredient which accounts for the most in cement is ............",
+      "question_image": null,
+      "options": {
+        "A": "silica",
+        "B": "iron oxide",
+        "C": "lime",
+        "D": "aluminium"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because lime is the primary ingredient in cement, comprising about 60-70% of its composition. It plays a crucial role in the hydration process, forming calcium silicate hydrates which are essential for strength.",
+      "difficulty": 2
+    },
+    {
+      "number": 155,
+      "id": 3632,
+      "question": "Upto a maximum of 72% of iron, is available in ..........",
+      "question_image": null,
+      "options": {
+        "A": "Magnetite",
+        "B": "Red haematite",
+        "C": "Limonite",
+        "D": "Siderite"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because magnetite is an iron ore that can contain up to 72% iron, making it one of the richest sources of iron. This high iron content is essential for efficient extraction and processing in metallurgy.",
+      "difficulty": 1
+    },
+    {
+      "number": 156,
+      "id": 3626,
+      "question": "<p>The maximum quantity of calcium chloride used as an accelerator in cement in percentage weight of cement is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the maximum quantity of calcium chloride used as an accelerator in cement is typically limited to 2%. This ensures that the properties of the cement are not adversely affected while still enhancing the setting time.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 157,
+      "id": 3625,
+      "question": "Lime is used for ..........",
+      "question_image": null,
+      "options": {
+        "A": "cementation",
+        "B": "fertiliser",
+        "C": "grouting",
+        "D": "pointing"
+      },
+      "correct_answer": "A",
+      "solution": "Lime is primarily used for cementation in construction and other applications. Its chemical properties make it essential in binding materials, thus A is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 158,
+      "id": 3662,
+      "question": "<p>The raw materials having more than 10% proportion in the manufacture of cement are ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>calcium oxide and magnesium oxide</p>",
+        "B": "<p>calcium oxide and silica</p>",
+        "C": "<p>magnesium oxide and ferrous oxide</p>",
+        "D": "<p>silica and ferrous oxide</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the primary raw materials in cement manufacturing are calcium oxide and silica. Calcium oxide, derived from limestone, and silica, from clay or sand, are crucial for forming the cement compound.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 159,
+      "id": 3666,
+      "question": "A thin pourable suspension of slaked lime in water is known as ........",
+      "question_image": null,
+      "options": {
+        "A": "lime water",
+        "B": "lime paint",
+        "C": "milk of lime",
+        "D": "lime lotion"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a thin pourable suspension of slaked lime in water is commonly referred to as \text{milk of lime}, which is used in various applications including construction and agriculture.",
+      "difficulty": 1
+    },
+    {
+      "number": 160,
+      "id": 3678,
+      "question": "The fuel generally used for burning limestone is ............",
+      "question_image": null,
+      "options": {
+        "A": "coal",
+        "B": "charcoal",
+        "C": "firewood",
+        "D": "any one of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because limestone can be burned using various fuels, including coal, charcoal, and firewood. Each of these fuels can effectively provide the necessary heat for the calcination process, making any of them suitable for this purpose.",
+      "difficulty": 2
+    },
+    {
+      "number": 161,
+      "id": 3677,
+      "question": "<p>The commonly used lime for works under water or in damp situation is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>fat lime</p>",
+        "B": "<p>lean lime</p>",
+        "C": "<p>feebly hydraulic lime</p>",
+        "D": "<p>eminently hydraulic lime</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D, as eminently hydraulic lime is specifically designed for use in damp situations or underwater works. Its properties allow it to set and harden effectively in such environments, making it suitable for these applications.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 162,
+      "id": 3676,
+      "question": "<p>Poor or lean lime ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>slakes rapidly with considerable evolution of heat</p>",
+        "B": "<p>takes very long time to develop adequate strength</p>",
+        "C": "<p>has high plasticity</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 163,
+      "id": 3675,
+      "question": "<p>The hydraulic lime which resembles very much with Portland cement in its chemical composition is called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>feebly hydraulic lime</p>",
+        "B": "<p>moderately hydraulic lime</p>",
+        "C": "<p>eminently hydraulic lime</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Eminent hydraulic lime is chemically similar to Portland cement, making it suitable for various construction applications. It has properties that allow it to set and harden in the presence of water, similar to Portland cement, which is why option C is correct.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 164,
+      "id": 3672,
+      "question": "The main constituent of a Portland cement is ............",
+      "question_image": null,
+      "options": {
+        "A": "lime",
+        "B": "alumina",
+        "C": "iron oxide",
+        "D": "alkalies"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because lime is the main constituent of Portland cement, providing essential properties such as strength and durability. It reacts with silica and alumina to form the cement's structure.",
+      "difficulty": 2
+    },
+    {
+      "number": 165,
+      "id": 3671,
+      "question": "The constituent in lime which retard the slaking action and increase the rapidity of setting, is ............",
+      "question_image": null,
+      "options": {
+        "A": "silica",
+        "B": "sulphate",
+        "C": "alkalies",
+        "D": "alumina"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because silica is known to retard the slaking action of lime, which helps in increasing the rapidity of setting. Silica interacts with lime to form silicates that enhance the setting process.",
+      "difficulty": 2
+    },
+    {
+      "number": 166,
+      "id": 3670,
+      "question": "<p>Quick lime on reaction with water gives ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>hydraulic lime</p>",
+        "B": "<p>slaked lime</p>",
+        "C": "<p>hydrated lime</p>",
+        "D": "<p>poor lime</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because when quick lime reacts with water, it undergoes a process called slaking, resulting in slaked lime, which is also known as calcium hydroxide. This reaction is exothermic and produces a useful material for construction.</p><p>When <strong>Quick Lime (CaO)</strong> reacts with water, it forms <strong>Slaked Lime [Calcium Hydroxide, Ca(OH)₂]</strong>.</p><p>CaO+H2O→Ca(OH)2+Heat</p><p>This process is called <strong>slaking of lime</strong>.</p><ul><li><strong>Quick Lime (CaO)</strong> + Water → <strong>Slaked Lime [Ca(OH)₂]</strong></li><li>Slaked lime is also known as <strong>Hydrated Lime</strong>.</li></ul><p>However, in standard objective questions, the direct product of the reaction is usually answered as <strong>Slaked Lime</strong>.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 167,
+      "id": 3669,
+      "question": "The lime-mortar is made from ............",
+      "question_image": null,
+      "options": {
+        "A": "quick lime",
+        "B": "fat lime",
+        "C": "lean lime",
+        "D": "hydraulic lime"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because hydraulic lime is used to make lime-mortar, which is known for its strength and ability to set under water. This property makes it suitable for various construction applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 168,
+      "id": 3668,
+      "question": "<p>The commonly used lime in white washing is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>quick lime</p>",
+        "B": "<p>fat lime</p>",
+        "C": "<p>lean lime</p>",
+        "D": "<p>hydraulic lime</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because fat lime contains high amount of (93 to 95%) of CaO.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 169,
+      "id": 3667,
+      "question": "The silicious and aluminous minerals, which do not have cementitious qualities by themselves but which react with lime in the presence of water at normal temperature to form cementitious compounds, are known as ........",
+      "question_image": null,
+      "options": {
+        "A": "glazed materials",
+        "B": "porcelains",
+        "C": "pozzolonic materials",
+        "D": "carbonaceous materials"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because pozzolonic materials are silicious and aluminous minerals that react with lime in the presence of water, forming cementitious compounds that enhance the strength and durability of concrete.",
+      "difficulty": 2
+    },
+    {
+      "number": 170,
+      "id": 3624,
+      "question": "In continuous flame type kiln, the maximum diameter of the kiln is at ..........",
+      "question_image": null,
+      "options": {
+        "A": "bottom",
+        "B": "mid-height",
+        "C": "top",
+        "D": "quarter height from top"
+      },
+      "correct_answer": "B",
+      "solution": "In a continuous flame type kiln, the maximum diameter is typically found at mid-height. This design facilitates optimal airflow and heat distribution, making B the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 171,
+      "id": 3623,
+      "question": "In lime manufacturing, if the fuel is allowed to have direct contact with lime, then the kiln is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "flare kiln",
+        "B": "flame kiln",
+        "C": "hybrid kiln",
+        "D": "clamp kiln"
+      },
+      "correct_answer": "B",
+      "solution": "When the fuel is allowed to have direct contact with lime in the kiln, it is called a flame kiln. This method enhances the efficiency of the lime production process, confirming that B is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 172,
+      "id": 3286,
+      "question": "<p>If water required for 1 bag of cement is 30 litres, the water cement ratio is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.40</p>",
+        "B": "<p>0.50</p>",
+        "C": "<p>0.60</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because if 30 litres of water is required for 1 bag of cement (which is typically 50 kg), the water-cement ratio is calculated as 30/50 = 0.60.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 173,
+      "id": 3285,
+      "question": "Sea sand used in structures causes ..........",
+      "question_image": null,
+      "options": {
+        "A": "dampness",
+        "B": "efflorescence",
+        "C": "disintegration",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because sea sand can cause dampness, efflorescence, and disintegration in structures due to its salt content and impurities.",
+      "difficulty": 2
+    },
+    {
+      "number": 174,
+      "id": 3284,
+      "question": "Name the type of cement from the following for canal linings ..........",
+      "question_image": null,
+      "options": {
+        "A": "sulphate resisting cement",
+        "B": "rapid hardening cement",
+        "C": "quick setting cement",
+        "D": "pozzolana cement"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because sulphate resisting cement is specifically designed to withstand the aggressive environment of canal linings, preventing damage from sulphates.",
+      "difficulty": 2
+    },
+    {
+      "number": 175,
+      "id": 3283,
+      "question": "Slump test for concrete is carried out, to determine ..........",
+      "question_image": null,
+      "options": {
+        "A": "strength",
+        "B": "durability",
+        "C": "workability",
+        "D": "water content"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the slump test is used to determine the workability of concrete, which indicates how easily it can be mixed, placed, and finished.",
+      "difficulty": 2
+    },
+    {
+      "number": 176,
+      "id": 3282,
+      "question": "Strength of cement concrete primarily depends upon ..........",
+      "question_image": null,
+      "options": {
+        "A": "quality of water",
+        "B": "quantity of aggregate",
+        "C": "quantity of cement",
+        "D": "water-cement ratio"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the strength of cement concrete primarily depends on the water-cement ratio, which influences hydration and the overall strength of the concrete.",
+      "difficulty": 2
+    },
+    {
+      "number": 177,
+      "id": 3280,
+      "question": "Index number expressing the relative sizes of both coarse and fine aggregates, is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "proportioning of aggregates",
+        "B": "fineness modulus",
+        "C": "grading of aggregates",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the fineness modulus is an index number that expresses the relative sizes of both coarse and fine aggregates, helping in the grading process.",
+      "difficulty": 2
+    },
+    {
+      "number": 178,
+      "id": 3279,
+      "question": "Good quality sand is never obtained from ..........",
+      "question_image": null,
+      "options": {
+        "A": "river",
+        "B": "nala",
+        "C": "sea",
+        "D": "gravel powder"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because good quality sand is typically not obtained from the sea due to its high salt content, which can adversely affect concrete properties.",
+      "difficulty": 2
+    },
+    {
+      "number": 179,
+      "id": 3278,
+      "question": "In a mortar, the binding material is ..........",
+      "question_image": null,
+      "options": {
+        "A": "cement",
+        "B": "sand",
+        "C": "surkhi",
+        "D": "cinder"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because cement is the primary binding material used in mortar. It provides the necessary strength and adhesion to hold the aggregates together.",
+      "difficulty": 1
+    },
+    {
+      "number": 180,
+      "id": 3233,
+      "question": "Soundness test of cement determines ..........",
+      "question_image": null,
+      "options": {
+        "A": "quality of free lime",
+        "B": "ultimate strength",
+        "C": "durability",
+        "D": "initial setting"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the soundness test of cement determines the quality of free lime, which affects the stability and durability of the cement over time.",
+      "difficulty": 2
+    },
+    {
+      "number": 181,
+      "id": 3232,
+      "question": "Soundness of cement is tested by ..........",
+      "question_image": null,
+      "options": {
+        "A": "Vicats apparatus",
+        "B": "Le-chatelier apparatus",
+        "C": "compressive strength testing apparatus",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the soundness of cement is tested using Le-chatelier apparatus, which checks for the expansion of cement due to free lime.",
+      "difficulty": 2
+    },
+    {
+      "number": 182,
+      "id": 3418,
+      "question": "High alumina cement is produced by fusing together a mixture of ............",
+      "question_image": null,
+      "options": {
+        "A": "limestone and bauxite",
+        "B": "limestone, bauxite and gypsum",
+        "C": "limestone, gypsum and clay",
+        "D": "limestone, gypsum, bauxite, clay and chalk"
+      },
+      "correct_answer": "A",
+      "solution": "High alumina cement is produced by fusing together a mixture of limestone and bauxite. This combination results in a cement that has high strength and resistance to chemical attack. Thus, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 183,
+      "id": 3420,
+      "question": "<p>Surkhi is added to lime mortar to ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>prevent shrinkage</p>",
+        "B": "<p>decreases setting time</p>",
+        "C": "<p>increase bulk</p>",
+        "D": "<p>impart hydraulicity</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Surkhi is added to lime mortar primarily to impart hydraulicity. It helps the mortar set and gain strength in the presence of water, not just air, making it more durable and waterproof, while also reducing shrinkage and increasing strength compared to plain lime mortar.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 184,
+      "id": 3421,
+      "question": "The role of super plasticizers in a cement paste is to ............",
+      "question_image": null,
+      "options": {
+        "A": "disperse the particles",
+        "B": "disperse the particles and to remove air bubbles",
+        "C": "disperse the particles, removes air bubbles and to retard setting",
+        "D": "retard setting"
+      },
+      "correct_answer": "C",
+      "solution": "Super plasticizers in cement paste serve multiple roles: they disperse particles, remove air bubbles, and retard setting time. This enhances workability and strength of the concrete. Therefore, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 185,
+      "id": 3622,
+      "question": "<p>In lime manufacturing, if the fuel is not allowed to have direct contact with lime, then the kiln is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>flare kiln</p>",
+        "B": "<p>flame kiln</p>",
+        "C": "<p>hybrid kiln</p>",
+        "D": "<p>clamp kiln</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In lime manufacturing, if the fuel does not come into direct contact with the lime, the kiln is referred to as a flare kiln. This design helps in controlling the quality of lime produced, hence A is correct.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 186,
+      "id": 3585,
+      "question": "Percentage content of silica in window glass, is ............",
+      "question_image": null,
+      "options": {
+        "A": "40 to 45",
+        "B": "50 to 55",
+        "C": "60 to 65",
+        "D": "70 to 75"
+      },
+      "correct_answer": "D",
+      "solution": "Window glass typically contains about 70 to 75% silica, which is crucial for its transparency and strength. This high silica content is what makes option D the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 187,
+      "id": 3580,
+      "question": "Bitumen may be dissolved in ............",
+      "question_image": null,
+      "options": {
+        "A": "carbon-dioxide",
+        "B": "water",
+        "C": "sodium chloride",
+        "D": "carbon disulphide"
+      },
+      "correct_answer": "D",
+      "solution": "Bitumen can be dissolved in carbon disulphide, which is a non-polar solvent. This property allows for the effective use of carbon disulphide in testing and analyzing bitumen, making D the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 188,
+      "id": 3579,
+      "question": "Bitumen is generally obtained from ............",
+      "question_image": null,
+      "options": {
+        "A": "organic material",
+        "B": "synthetic material",
+        "C": "petroleum product",
+        "D": "coal"
+      },
+      "correct_answer": "C",
+      "solution": "Bitumen is primarily obtained from petroleum products through the refining process. It is a viscous, black material that is a byproduct of crude oil distillation, confirming that the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 189,
+      "id": 3578,
+      "question": "According to ISI bitumen is classified into ............",
+      "question_image": null,
+      "options": {
+        "A": "2 grades",
+        "B": "4 grades",
+        "C": "6 grades",
+        "D": "10 grades"
+      },
+      "correct_answer": "D",
+      "solution": "According to ISI standards, bitumen is classified into 10 grades based on its physical properties and performance characteristics. This classification helps in selecting the appropriate grade for various applications, making D the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 190,
+      "id": 3553,
+      "question": "Eminently hydraulic lime is one in which the percentage of silica, alumina and iron oxide is ............",
+      "question_image": null,
+      "options": {
+        "A": "5 to 10%",
+        "B": "10 to 25%",
+        "C": "25 to 30%",
+        "D": "30 to 40%"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because eminently hydraulic lime contains 25 to 30% of silica, alumina, and iron oxide. This composition allows it to set and harden in the presence of water, making it suitable for use in damp environments.",
+      "difficulty": 1
+    },
+    {
+      "number": 191,
+      "id": 3552,
+      "question": "<p>The lime which contains more than 30% of clayey impurities in the form of silica, alumina and iron oxide is known as ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>poor lime</p>",
+        "B": "<p>rich lime</p>",
+        "C": "<p>hydraulic lime</p>",
+        "D": "<p>limestone</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because poor lime contains more than 30% clayey impurities, which sets very slowly by absorbing atmospheric Carbon Dioxide and has poor plasticity, making it suitable for thick walls or lime concrete.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 192,
+      "id": 3551,
+      "question": "The lime which consists almost entirely of calcium oxide, is called ............",
+      "question_image": null,
+      "options": {
+        "A": "poor lime",
+        "B": "rich lime",
+        "C": "hydraulic lime",
+        "D": "limestone"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because rich lime, which consists almost entirely of calcium oxide, is highly reactive and can be used in various applications, including construction and soil stabilization. Its high purity makes it effective for producing lime-based products.",
+      "difficulty": 1
+    },
+    {
+      "number": 193,
+      "id": 3519,
+      "question": "The normal curing period for lime mortar, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "one day",
+        "B": "3 days",
+        "C": "7 days",
+        "D": "10 days"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the normal curing period for lime mortar is typically 7 days. This duration allows the mortar to gain sufficient strength and durability through proper hydration.",
+      "difficulty": 2
+    },
+    {
+      "number": 194,
+      "id": 3422,
+      "question": "In the cement the compound quickest to react with water, is ............",
+      "question_image": null,
+      "options": {
+        "A": "tricalcium aluminate",
+        "B": "tetra-calcium alumino-ferrite",
+        "C": "tricalcium silicate",
+        "D": "dicalcium silicate"
+      },
+      "correct_answer": "A",
+      "solution": "In cement, the compound that reacts quickest with water is tricalcium aluminate. This compound contributes to the early strength development of cement. Hence, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 195,
+      "id": 4011,
+      "question": "According to Indian standard specifications, the temperature for curing is ..........",
+      "question_image": null,
+      "options": {
+        "A": "5°C",
+        "B": "10°C",
+        "C": "27°C",
+        "D": "42°C"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because according to Indian standard specifications, the optimal temperature for curing concrete is typically around 27°C. This temperature ensures proper hydration and strength development in the concrete mix.",
+      "difficulty": 1
+    }
+  ]
+}

@@ -1,0 +1,1013 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Quality assurance plan",
+  "chapter_id": 223,
+  "count": 67,
+  "questions": [
+    {
+      "number": 1,
+      "id": 34685,
+      "question": "Which statement about ISO 9001 certification is correct?",
+      "question_image": null,
+      "options": {
+        "A": "It certifies that every product manufactured by an organization is defect-free",
+        "B": "It demonstrates that an organization's quality management system conforms to specified requirements",
+        "C": "It replaces all statutory approvals",
+        "D": "It guarantees that a construction project will never be delayed"
+      },
+      "correct_answer": "B",
+      "solution": "ISO 9001 certification relates to an organization's quality management system; it does not guarantee that every individual product or project outcome is defect-free.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 34667,
+      "question": "Which instrument is commonly used to check the horizontal level of a construction surface?",
+      "question_image": null,
+      "options": {
+        "A": "Spirit level",
+        "B": "Sound level meter",
+        "C": "Hydrometer",
+        "D": "Sieve shaker"
+      },
+      "correct_answer": "A",
+      "solution": "A spirit level is used to check whether a surface is horizontal or vertical within its measurement capability.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 34666,
+      "question": "What does the term tolerance mean in construction quality control?",
+      "question_image": null,
+      "options": {
+        "A": "The permissible variation from a specified value",
+        "B": "The total cost of defective work",
+        "C": "The expected project duration",
+        "D": "The quantity of rejected materials"
+      },
+      "correct_answer": "A",
+      "solution": "Tolerance defines the allowable deviation from a specified dimension, position, level or other requirement.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 34665,
+      "question": "What is the main purpose of acceptance sampling?",
+      "question_image": null,
+      "options": {
+        "A": "To decide whether a lot should be accepted or rejected based on sample results",
+        "B": "To test every item without exception",
+        "C": "To determine project completion time",
+        "D": "To calculate the contractor's profit"
+      },
+      "correct_answer": "A",
+      "solution": "Acceptance sampling uses results from a selected sample to make a decision about the acceptability of a production or material lot.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 34664,
+      "question": "Which sampling method gives each item in a population an equal chance of selection?",
+      "question_image": null,
+      "options": {
+        "A": "Convenience sampling",
+        "B": "Random sampling",
+        "C": "Judgmental sampling",
+        "D": "Selective sampling"
+      },
+      "correct_answer": "B",
+      "solution": "Random sampling gives each population item an equal probability of selection and helps reduce selection bias.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 34663,
+      "question": "What is the primary purpose of a source inspection?",
+      "question_image": null,
+      "options": {
+        "A": "To inspect materials or products at the supplier's or manufacturer's premises",
+        "B": "To inspect only completed buildings",
+        "C": "To calculate project overhead costs",
+        "D": "To verify labour attendance"
+      },
+      "correct_answer": "A",
+      "solution": "Source inspection verifies product quality and manufacturing compliance before materials or equipment are dispatched to the project site.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 34662,
+      "question": "Which inspection is conducted to verify the quality of work before it is concealed by subsequent construction?",
+      "question_image": null,
+      "options": {
+        "A": "Final inspection",
+        "B": "Pre-concealment inspection",
+        "C": "Financial inspection",
+        "D": "Post-project evaluation"
+      },
+      "correct_answer": "B",
+      "solution": "Pre-concealment inspection checks items such as reinforcement, embedded services and waterproofing before they become inaccessible.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 34661,
+      "question": "What is the purpose of a work inspection request (WIR)?",
+      "question_image": null,
+      "options": {
+        "A": "To request inspection of completed or prepared construction work",
+        "B": "To purchase construction equipment",
+        "C": "To recruit additional labour",
+        "D": "To revise the project budget"
+      },
+      "correct_answer": "A",
+      "solution": "A WIR notifies the designated inspector that a work activity or stage is ready for inspection before proceeding.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 34660,
+      "question": "What is the main purpose of a material inspection request (MIR)?",
+      "question_image": null,
+      "options": {
+        "A": "To request inspection and approval of materials delivered to the site",
+        "B": "To request additional project funds",
+        "C": "To record worker attendance",
+        "D": "To approve contractor payment automatically"
+      },
+      "correct_answer": "A",
+      "solution": "An MIR formally requests inspection of delivered materials to verify their identity, quantity, condition and conformity with approved requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 34659,
+      "question": "What should be done when a revised construction drawing is approved?",
+      "question_image": null,
+      "options": {
+        "A": "Continue using the previous drawing",
+        "B": "Distribute the approved revision and withdraw obsolete copies from use",
+        "C": "Destroy all project drawings",
+        "D": "Allow workers to choose any drawing version"
+      },
+      "correct_answer": "B",
+      "solution": "Approved revisions must be communicated to relevant personnel, while obsolete copies should be identified and controlled to prevent unintended use.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 34658,
+      "question": "Why is document control important in a construction quality management system?",
+      "question_image": null,
+      "options": {
+        "A": "To ensure that current approved documents are used",
+        "B": "To allow unrestricted use of outdated drawings",
+        "C": "To eliminate construction records",
+        "D": "To increase unnecessary paperwork"
+      },
+      "correct_answer": "A",
+      "solution": "Document control prevents errors caused by using obsolete, unapproved or incorrect drawings, specifications and procedures.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 34657,
+      "question": "Which of the following is an example of a quality record?",
+      "question_image": null,
+      "options": {
+        "A": "Concrete compressive strength test report",
+        "B": "Unapproved verbal instruction",
+        "C": "Personal opinion of a worker",
+        "D": "Unverified material advertisement"
+      },
+      "correct_answer": "A",
+      "solution": "A concrete test report provides documented evidence of test results and compliance with specified strength requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 34656,
+      "question": "What is the main purpose of a quality manual?",
+      "question_image": null,
+      "options": {
+        "A": "To describe the organization's quality management system",
+        "B": "To record daily material consumption only",
+        "C": "To calculate project quantities",
+        "D": "To replace all construction specifications"
+      },
+      "correct_answer": "A",
+      "solution": "A quality manual describes the scope, structure and key processes of an organization's quality management system, where such a manual is maintained.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 34655,
+      "question": "Which document establishes the quality requirements that construction work must satisfy?",
+      "question_image": null,
+      "options": {
+        "A": "Technical specifications",
+        "B": "Labour attendance register",
+        "C": "Cash book",
+        "D": "Site visitor register"
+      },
+      "correct_answer": "A",
+      "solution": "Technical specifications define the required materials, workmanship, testing methods and acceptance criteria for construction work.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 34654,
+      "question": "What is the main purpose of a quality handover dossier at project completion?",
+      "question_image": null,
+      "options": {
+        "A": "To provide quality records and evidence of completed work",
+        "B": "To replace the completed structure",
+        "C": "To record only the contractor's expenses",
+        "D": "To remove all maintenance information"
+      },
+      "correct_answer": "A",
+      "solution": "A quality handover dossier contains relevant inspection and test records, approvals, certificates, as-built information and other evidence required for project handover.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 34668,
+      "question": "Why is a trial mix conducted before large-scale concrete production?",
+      "question_image": null,
+      "options": {
+        "A": "To verify that the proposed mix achieves the required properties",
+        "B": "To avoid all concrete testing",
+        "C": "To increase the water-cement ratio without control",
+        "D": "To determine reinforcement spacing"
+      },
+      "correct_answer": "A",
+      "solution": "Trial mixes help verify workability, strength and other specified properties before the mix is adopted for production.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 34669,
+      "question": "What is the primary purpose of a slump test?",
+      "question_image": null,
+      "options": {
+        "A": "To measure the workability or consistency of fresh concrete",
+        "B": "To determine the compressive strength of hardened concrete",
+        "C": "To measure the tensile strength of steel",
+        "D": "To determine cement fineness"
+      },
+      "correct_answer": "A",
+      "solution": "The slump test provides an indication of the consistency and workability of fresh concrete.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 34670,
+      "question": "Which test is commonly used to assess the compressive strength of cement?",
+      "question_image": null,
+      "options": {
+        "A": "Soundness test",
+        "B": "Compressive strength test of cement mortar",
+        "C": "Slump test",
+        "D": "Impact test"
+      },
+      "correct_answer": "B",
+      "solution": "Cement compressive strength is commonly assessed by testing standardized cement mortar specimens.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 34684,
+      "question": "What is the main purpose of as-built drawings in project quality documentation?",
+      "question_image": null,
+      "options": {
+        "A": "To show the actual constructed condition and approved changes",
+        "B": "To show only the original design concept",
+        "C": "To replace material test certificates",
+        "D": "To record daily labour attendance"
+      },
+      "correct_answer": "A",
+      "solution": "As-built drawings document the actual completed work, including relevant deviations and approved changes from the original design.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 34683,
+      "question": "What is the main difference between internal and external failure costs?",
+      "question_image": null,
+      "options": {
+        "A": "Internal failures are identified before delivery, while external failures are identified after delivery",
+        "B": "Internal failures are always cheaper than prevention costs",
+        "C": "External failures occur only during design",
+        "D": "There is no difference"
+      },
+      "correct_answer": "A",
+      "solution": "Internal failure costs arise from defects identified before delivery or handover, whereas external failure costs arise from defects discovered afterward.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 34682,
+      "question": "Which of the following is an example of appraisal cost?",
+      "question_image": null,
+      "options": {
+        "A": "Material inspection and testing",
+        "B": "Reconstruction of defective masonry",
+        "C": "Compensation for structural failure",
+        "D": "Repair of leaking pipes after handover"
+      },
+      "correct_answer": "A",
+      "solution": "Appraisal costs involve evaluating whether products and construction work conform to specified quality requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 34681,
+      "question": "Which of the following is an example of prevention cost in quality management?",
+      "question_image": null,
+      "options": {
+        "A": "Worker quality training",
+        "B": "Repairing defective concrete",
+        "C": "Replacing rejected tiles",
+        "D": "Handling customer complaints"
+      },
+      "correct_answer": "A",
+      "solution": "Prevention costs are incurred to avoid defects, including training, quality planning and process improvement.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 34680,
+      "question": "What does the term rework mean in construction quality management?",
+      "question_image": null,
+      "options": {
+        "A": "Repeating or correcting work that does not meet specified requirements",
+        "B": "Starting a new project",
+        "C": "Preparing a project budget",
+        "D": "Inspecting approved materials"
+      },
+      "correct_answer": "A",
+      "solution": "Rework involves correcting or repeating construction activities because the original work failed to satisfy requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 34679,
+      "question": "Which quality tool is most suitable for identifying the few major causes responsible for most defects?",
+      "question_image": null,
+      "options": {
+        "A": "Pareto chart",
+        "B": "Gantt chart",
+        "C": "Organization chart",
+        "D": "Network diagram"
+      },
+      "correct_answer": "A",
+      "solution": "A Pareto chart ranks causes by frequency or impact and helps prioritize the most significant contributors to defects.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 34678,
+      "question": "What is the main objective of continual improvement in a quality management system?",
+      "question_image": null,
+      "options": {
+        "A": "To continually enhance process performance and effectiveness",
+        "B": "To maintain the same defects permanently",
+        "C": "To eliminate all inspections",
+        "D": "To increase unnecessary procedures"
+      },
+      "correct_answer": "A",
+      "solution": "Continual improvement uses performance information, audits and corrective actions to improve the effectiveness of the quality management system.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 34677,
+      "question": "Which quality management principle emphasizes understanding and satisfying customer requirements?",
+      "question_image": null,
+      "options": {
+        "A": "Customer focus",
+        "B": "Random decision-making",
+        "C": "Avoidance of communication",
+        "D": "Minimum documentation"
+      },
+      "correct_answer": "A",
+      "solution": "Customer focus emphasizes understanding present and future customer needs and striving to meet applicable requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 34676,
+      "question": "What is the purpose of a defect liability period from a quality perspective?",
+      "question_image": null,
+      "options": {
+        "A": "To provide a contractual period for addressing specified defects after completion",
+        "B": "To eliminate all maintenance requirements",
+        "C": "To permit unrestricted design changes",
+        "D": "To avoid final inspection"
+      },
+      "correct_answer": "A",
+      "solution": "During the defect liability period, the contractor is generally required to rectify defects covered by the contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 34675,
+      "question": "Which of the following best describes a quality control checklist?",
+      "question_image": null,
+      "options": {
+        "A": "A structured list of items to be verified during inspection",
+        "B": "A list of contractor profits",
+        "C": "A record of project financing",
+        "D": "A list of worker holidays"
+      },
+      "correct_answer": "A",
+      "solution": "A checklist helps inspectors systematically verify required dimensions, materials, workmanship and other acceptance requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 34674,
+      "question": "What is the purpose of a mock-up in construction quality management?",
+      "question_image": null,
+      "options": {
+        "A": "To demonstrate and approve the expected workmanship or finish before full-scale execution",
+        "B": "To replace the structural design",
+        "C": "To calculate the total project cost",
+        "D": "To store rejected materials"
+      },
+      "correct_answer": "A",
+      "solution": "A mock-up is a sample installation or construction section used to evaluate appearance, workmanship and compliance before wider execution.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 34673,
+      "question": "Why is proper curing included in the concrete quality plan?",
+      "question_image": null,
+      "options": {
+        "A": "To maintain adequate moisture and temperature for hydration",
+        "B": "To increase evaporation immediately after placing",
+        "C": "To reduce cement hydration",
+        "D": "To eliminate the need for compaction"
+      },
+      "correct_answer": "A",
+      "solution": "Proper curing supports cement hydration and helps concrete develop the required strength and durability.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 34672,
+      "question": "Which test is commonly used to determine the ductility of reinforcing steel?",
+      "question_image": null,
+      "options": {
+        "A": "Tensile test",
+        "B": "Slump test",
+        "C": "Sieve analysis",
+        "D": "Soundness test"
+      },
+      "correct_answer": "A",
+      "solution": "A tensile test determines properties such as yield strength, ultimate tensile strength and elongation of reinforcing steel.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 34671,
+      "question": "What is the main purpose of a sieve analysis of aggregates?",
+      "question_image": null,
+      "options": {
+        "A": "To determine particle-size distribution",
+        "B": "To determine cement setting time",
+        "C": "To measure concrete temperature",
+        "D": "To determine steel yield strength"
+      },
+      "correct_answer": "A",
+      "solution": "Sieve analysis determines the grading of aggregates by measuring the proportion retained on different sieve sizes.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 34653,
+      "question": "What is the purpose of traceability in construction quality management?",
+      "question_image": null,
+      "options": {
+        "A": "To identify the origin, history and status of materials or work",
+        "B": "To reduce the number of construction activities",
+        "C": "To avoid recording material sources",
+        "D": "To replace quality inspections"
+      },
+      "correct_answer": "A",
+      "solution": "Traceability connects materials, test results, inspection records and construction activities to their sources and relevant identification details.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 34652,
+      "question": "Why should reinforcement be inspected before concrete placement? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "To verify bar size, spacing, cover, position and cleanliness",
+        "B": "To increase concrete water content",
+        "C": "To avoid checking formwork",
+        "D": "To eliminate concrete curing"
+      },
+      "correct_answer": "A",
+      "solution": "Pre-pour inspection verifies that reinforcement placement and related details conform to approved drawings and specifications before they become concealed.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 34651,
+      "question": "What is the main purpose of concrete cube testing in construction?",
+      "question_image": null,
+      "options": {
+        "A": "To determine the compressive strength of concrete",
+        "B": "To determine the colour of concrete",
+        "C": "To measure reinforcement spacing",
+        "D": "To determine the cement setting time"
+      },
+      "correct_answer": "A",
+      "solution": "Concrete cube testing determines compressive strength at a specified testing age and helps assess compliance with strength requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 34633,
+      "question": "A witness point allows:",
+      "question_image": null,
+      "options": {
+        "A": "The contractor to avoid all inspections",
+        "B": "The designated representative to observe a specified inspection or test",
+        "C": "Work to proceed without quality records",
+        "D": "Automatic acceptance of defective work"
+      },
+      "correct_answer": "B",
+      "solution": "A witness point provides an opportunity for the designated party to witness an inspection or test according to the agreed procedure.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 34632,
+      "question": "What is a hold point in an inspection and test plan?",
+      "question_image": null,
+      "options": {
+        "A": "A stage where work must stop until the required inspection or approval is completed",
+        "B": "A stage where inspection is optional",
+        "C": "A stage where materials are automatically accepted",
+        "D": "A stage where construction records are destroyed"
+      },
+      "correct_answer": "A",
+      "solution": "A hold point prevents further work from proceeding until the specified inspection, verification or approval has been completed.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 34631,
+      "question": "What is the main purpose of an Inspection and Test Plan (ITP)? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "To define inspection stages, tests, acceptance criteria and responsibilities",
+        "B": "To calculate the contractor's profit",
+        "C": "To determine the project location",
+        "D": "To replace technical specifications"
+      },
+      "correct_answer": "A",
+      "solution": "An ITP identifies required inspections and tests, their frequency, acceptance criteria, responsible parties and relevant inspection stages.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 34630,
+      "question": "Which of the following should be established before construction begins as part of a QAP?",
+      "question_image": null,
+      "options": {
+        "A": "Quality objectives and acceptance criteria",
+        "B": "Final maintenance expenditure only",
+        "C": "Workers' personal preferences",
+        "D": "Contractor's profit margin"
+      },
+      "correct_answer": "A",
+      "solution": "Quality objectives and acceptance criteria provide measurable standards against which construction work can be assessed.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 34629,
+      "question": "Who is primarily responsible for implementing the project's quality management system?",
+      "question_image": null,
+      "options": {
+        "A": "Only the material supplier",
+        "B": "The project organization and its assigned personnel",
+        "C": "Only the equipment operator",
+        "D": "Only the local community"
+      },
+      "correct_answer": "B",
+      "solution": "Quality implementation requires coordinated responsibilities among project management, engineers, supervisors, contractors and quality personnel.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 34628,
+      "question": "Which document normally defines quality objectives, responsibilities, procedures and inspection arrangements for a project?",
+      "question_image": null,
+      "options": {
+        "A": "Quality Assurance Plan",
+        "B": "Labour attendance sheet",
+        "C": "Cash book",
+        "D": "Material requisition note"
+      },
+      "correct_answer": "A",
+      "solution": "The QAP documents the project's quality objectives, organizational responsibilities, procedures, inspection and testing arrangements.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 34627,
+      "question": "Which statement best distinguishes Quality Assurance (QA) from Quality Control (QC)? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "QA is process-oriented, whereas QC is product-oriented",
+        "B": "QA is performed only after completion",
+        "C": "QC eliminates the need for testing",
+        "D": "Both are concerned only with project cost"
+      },
+      "correct_answer": "A",
+      "solution": "QA focuses on preventing defects through proper processes, while QC examines and tests actual work or products to identify defects.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 34626,
+      "question": "Quality assurance is primarily concerned with:",
+      "question_image": null,
+      "options": {
+        "A": "Preventing defects through planned processes",
+        "B": "Finding defects only after completion",
+        "C": "Increasing the quantity of materials",
+        "D": "Reducing the number of inspections"
+      },
+      "correct_answer": "A",
+      "solution": "Quality assurance focuses on systematic processes that prevent defects and provide confidence that quality requirements will be fulfilled.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 34625,
+      "question": "What is the primary purpose of a Quality Assurance Plan (QAP)? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "To minimize the number of construction workers",
+        "B": "To ensure that project activities consistently meet specified quality requirements",
+        "C": "To increase the project cost",
+        "D": "To replace construction drawings"
+      },
+      "correct_answer": "B",
+      "solution": "A QAP establishes planned procedures, responsibilities and controls to ensure that project work complies with specified quality requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 6558,
+      "question": "Work study comprises ..........",
+      "question_image": null,
+      "options": {
+        "A": "motion study",
+        "B": "work measurement",
+        "C": "probabilistic analysis",
+        "D": "method study and work measurement"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because work study includes both method study and work measurement. These components are essential for analyzing and improving work processes, confirming that option D encompasses the full scope of work study.",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 6307,
+      "question": "Quality assurance is achieved by ...........",
+      "question_image": null,
+      "options": {
+        "A": "contractor",
+        "B": "engineer",
+        "C": "overseer",
+        "D": "all of these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because quality assurance is primarily the responsibility of the engineer. The engineer ensures that the project meets specified quality standards through various checks and processes.",
+      "difficulty": 2
+    },
+    {
+      "number": 47,
+      "id": 6266,
+      "question": "Maximum amount that can be paid to the contractor as a prize for the early finishing of the works is equal to .......... % of the contract amount.",
+      "question_image": null,
+      "options": {
+        "A": "7",
+        "B": "10",
+        "C": "14",
+        "D": "15"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the maximum amount that can be awarded to a contractor for early completion of work is typically set at 10% of the contract amount, incentivizing timely project delivery.",
+      "difficulty": 2
+    },
+    {
+      "number": 48,
+      "id": 6240,
+      "question": "The quality assurance plan is prepared and submitted by ..........",
+      "question_image": null,
+      "options": {
+        "A": "chief of department",
+        "B": "project manager",
+        "C": "contractor",
+        "D": "consultant"
+      },
+      "correct_answer": "C",
+      "solution": "The quality assurance plan is typically prepared and submitted by the contractor, as they are responsible for ensuring that the project meets quality standards throughout its execution. Thus, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 6166,
+      "question": "The process of inspiring the subordinates to do work or achieve an objective is called as ..........",
+      "question_image": null,
+      "options": {
+        "A": "management",
+        "B": "supervision",
+        "C": "motivation",
+        "D": "communication"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the process of inspiring subordinates to work towards achieving objectives is defined as motivation, a key aspect of effective management.",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 34634,
+      "question": "Which of the following is an essential part of a construction QAP?",
+      "question_image": null,
+      "options": {
+        "A": "Inspection and testing procedures",
+        "B": "Personal opinions of workers",
+        "C": "Unapproved construction methods",
+        "D": "Unverified material sources"
+      },
+      "correct_answer": "A",
+      "solution": "Inspection and testing procedures establish how materials and completed work will be checked against specified requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 34635,
+      "question": "What is the main purpose of material approval before use in construction?",
+      "question_image": null,
+      "options": {
+        "A": "To ensure materials comply with specified requirements",
+        "B": "To increase material wastage",
+        "C": "To avoid laboratory testing",
+        "D": "To allow unrestricted material substitution"
+      },
+      "correct_answer": "A",
+      "solution": "Material approval verifies that proposed materials, manufacturers and sources satisfy the contract specifications and applicable standards.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 34636,
+      "question": "Why is calibration of testing equipment necessary?",
+      "question_image": null,
+      "options": {
+        "A": "To increase the equipment's physical weight",
+        "B": "To ensure reliable and accurate measurement results",
+        "C": "To eliminate the need for inspection",
+        "D": "To reduce the strength of materials"
+      },
+      "correct_answer": "B",
+      "solution": "Calibration establishes the relationship between instrument readings and known reference standards, supporting measurement accuracy and reliability.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 34650,
+      "question": "In a control chart, a process point outside the control limits generally indicates:",
+      "question_image": null,
+      "options": {
+        "A": "A possible special cause of variation",
+        "B": "Guaranteed compliance with specifications",
+        "C": "No need for investigation",
+        "D": "Automatic acceptance of the process"
+      },
+      "correct_answer": "A",
+      "solution": "A point outside the control limits signals possible special-cause variation and should be investigated.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 34649,
+      "question": "What is the primary purpose of statistical process control (SPC)?",
+      "question_image": null,
+      "options": {
+        "A": "To monitor process variation and identify unusual changes",
+        "B": "To eliminate all construction records",
+        "C": "To calculate project financing",
+        "D": "To determine the project location"
+      },
+      "correct_answer": "A",
+      "solution": "SPC uses statistical methods, including control charts, to monitor process performance and distinguish common-cause from special-cause variation.",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 34648,
+      "question": "Which phase of the PDCA cycle involves comparing actual results with planned quality objectives?",
+      "question_image": null,
+      "options": {
+        "A": "Plan",
+        "B": "Do",
+        "C": "Check",
+        "D": "Act"
+      },
+      "correct_answer": "C",
+      "solution": "The Check phase evaluates results and compares actual performance with planned requirements and objectives.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 34647,
+      "question": "What does the PDCA cycle stand for? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Plan, Do, Check, Act",
+        "B": "Prepare, Design, Construct, Approve",
+        "C": "Plan, Develop, Calculate, Assess",
+        "D": "Prepare, Do, Control, Audit"
+      },
+      "correct_answer": "A",
+      "solution": "PDCA is a continuous improvement cycle involving planning, implementation, checking results and taking action.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 34646,
+      "question": "Which ISO standard specifies requirements for a Quality Management System?",
+      "question_image": null,
+      "options": {
+        "A": "ISO 9001",
+        "B": "ISO 14001",
+        "C": "ISO 45001",
+        "D": "ISO 31000"
+      },
+      "correct_answer": "A",
+      "solution": "ISO 9001 specifies requirements for establishing, implementing, maintaining and continually improving a quality management system.",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 34645,
+      "question": "An internal quality audit is generally conducted by:",
+      "question_image": null,
+      "options": {
+        "A": "The organization itself or personnel acting on its behalf",
+        "B": "Only the material manufacturer",
+        "C": "Only the general public",
+        "D": "An unrelated construction supplier"
+      },
+      "correct_answer": "A",
+      "solution": "An internal audit is conducted by or on behalf of the organization to evaluate its own quality management system.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 34644,
+      "question": "What is the primary purpose of a quality audit?",
+      "question_image": null,
+      "options": {
+        "A": "To assess whether quality activities comply with planned arrangements and requirements",
+        "B": "To calculate the total project length",
+        "C": "To determine the market price of cement",
+        "D": "To replace material testing"
+      },
+      "correct_answer": "A",
+      "solution": "A quality audit systematically examines quality processes, records and practices to assess conformity and effectiveness.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 34643,
+      "question": "Which quality management tool is commonly used to identify possible causes of a defect?",
+      "question_image": null,
+      "options": {
+        "A": "Fishbone diagram",
+        "B": "Bar chart",
+        "C": "Organization chart",
+        "D": "Site layout plan"
+      },
+      "correct_answer": "A",
+      "solution": "A fishbone or cause-and-effect diagram organizes possible causes of a problem into categories for systematic investigation.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 34642,
+      "question": "What is the main objective of a root cause analysis?",
+      "question_image": null,
+      "options": {
+        "A": "To identify the underlying cause of a problem",
+        "B": "To identify only the person responsible",
+        "C": "To increase inspection costs",
+        "D": "To prepare the final payment certificate"
+      },
+      "correct_answer": "A",
+      "solution": "Root cause analysis investigates the underlying reasons for a failure rather than addressing only its visible symptoms.",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 34641,
+      "question": "Corrective action is primarily intended to:",
+      "question_image": null,
+      "options": {
+        "A": "Remove the cause of an existing non-conformity",
+        "B": "Increase the number of defects",
+        "C": "Ignore repeated failures",
+        "D": "Replace quality objectives"
+      },
+      "correct_answer": "A",
+      "solution": "Corrective action addresses the root cause of an identified non-conformity to prevent its recurrence.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 34640,
+      "question": "What should be the first step after identifying non-conforming construction work?",
+      "question_image": null,
+      "options": {
+        "A": "Conceal the defective work",
+        "B": "Identify, document and control the non-conformity",
+        "C": "Immediately approve the work",
+        "D": "Delete the inspection record"
+      },
+      "correct_answer": "B",
+      "solution": "The non-conformity should be documented and controlled to prevent unintended use or continuation before an appropriate disposition is decided.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 34639,
+      "question": "What is the primary function of a Non-Conformance Report (NCR)? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "To record work or materials that do not meet specified requirements",
+        "B": "To approve additional project funds",
+        "C": "To record worker attendance",
+        "D": "To certify project completion"
+      },
+      "correct_answer": "A",
+      "solution": "An NCR formally records a deviation from specified requirements and initiates evaluation and appropriate corrective action.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 34638,
+      "question": "What is the purpose of a method statement in construction quality management?",
+      "question_image": null,
+      "options": {
+        "A": "To describe how a particular construction activity will be performed",
+        "B": "To calculate the annual profit",
+        "C": "To replace the approved design",
+        "D": "To determine the contractor's classification"
+      },
+      "correct_answer": "A",
+      "solution": "A method statement describes the proposed sequence, resources, equipment, safety measures and quality controls for carrying out specific work.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 34637,
+      "question": "Which record provides evidence that an inspection or test has been carried out?",
+      "question_image": null,
+      "options": {
+        "A": "Inspection and test report",
+        "B": "Personal diary",
+        "C": "Purchase advertisement",
+        "D": "Site visitor register"
+      },
+      "correct_answer": "A",
+      "solution": "Inspection and test reports record the activity, results, acceptance status and relevant observations.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 6089,
+      "question": "Quality control during construction consists largely of ensuring ..........",
+      "question_image": null,
+      "options": {
+        "A": "Laboratory test",
+        "B": "Field test",
+        "C": "Conformance",
+        "D": "Time control"
+      },
+      "correct_answer": "C",
+      "solution": "Quality control during construction primarily focuses on ensuring that the work conforms to the specified standards and requirements. This makes option C the correct choice, as it encapsulates the essence of quality assurance.",
+      "difficulty": 2
+    }
+  ]
+}

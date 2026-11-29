@@ -1,0 +1,1883 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Project management, Project monitoring and evaluation",
+  "chapter_id": 221,
+  "count": 125,
+  "questions": [
+    {
+      "number": 1,
+      "id": 6550,
+      "question": "<p>The salient feature of the organization evolved by F.W. Taylor is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>strict adherence to specification</p>",
+        "B": "<p>separation of planning and design part for field work</p>",
+        "C": "<p>each individual maintains functional efficiency</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>F.W. Taylor's organizational principles emphasize strict adherence to specifications, separation of planning and execution, and maintaining functional efficiency. All these features are integral to his approach, making D the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 2,
+      "id": 34521,
+      "question": "Which quality tool is most suitable for identifying the frequency distribution of test results?",
+      "question_image": null,
+      "options": {
+        "A": "Histogram",
+        "B": "Gantt chart",
+        "C": "Network diagram",
+        "D": "Flowchart"
+      },
+      "correct_answer": "A",
+      "solution": "A histogram displays the frequency distribution of measured data using adjoining bars. It helps understand variation in properties such as concrete compressive strength.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 34522,
+      "question": "A scatter diagram is primarily used to identify:",
+      "question_image": null,
+      "options": {
+        "A": "The relationship between two variables",
+        "B": "The critical path of a project",
+        "C": "The sequence of construction activities",
+        "D": "The total project budget"
+      },
+      "correct_answer": "A",
+      "solution": "A scatter diagram plots paired observations of two variables. It helps identify whether a relationship or correlation exists, although correlation alone does not establish causation.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 34523,
+      "question": "Which quality tool helps identify the most significant causes of defects by frequency?",
+      "question_image": null,
+      "options": {
+        "A": "Pareto chart",
+        "B": "Network diagram",
+        "C": "S-curve",
+        "D": "Gantt chart"
+      },
+      "correct_answer": "A",
+      "solution": "A Pareto chart arranges categories in descending order of frequency or impact. It helps prioritize the few major causes responsible for a large proportion of quality problems.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 34524,
+      "question": "What is the main purpose of acceptance sampling?",
+      "question_image": null,
+      "options": {
+        "A": "To inspect every unit without exception",
+        "B": "To decide whether a batch should be accepted or rejected based on a sample",
+        "C": "To calculate project duration",
+        "D": "To determine the contractor's profit"
+      },
+      "correct_answer": "B",
+      "solution": "Acceptance sampling involves inspecting a representative sample from a lot and using the results to decide whether the entire lot should be accepted or rejected according to an established sampling plan.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 34525,
+      "question": "Which sampling method gives each unit in a defined population an equal chance of selection?",
+      "question_image": null,
+      "options": {
+        "A": "Convenience sampling",
+        "B": "Simple random sampling",
+        "C": "Judgmental sampling",
+        "D": "Purposive sampling"
+      },
+      "correct_answer": "B",
+      "solution": "Simple random sampling selects units so that each unit in the defined population has an equal probability of selection. It reduces selection bias when properly implemented.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 34526,
+      "question": "A project quality plan primarily defines:",
+      "question_image": null,
+      "options": {
+        "A": "Quality standards, responsibilities and inspection procedures",
+        "B": "Only the contractor's profit",
+        "C": "Only the project completion date",
+        "D": "Only the number of workers"
+      },
+      "correct_answer": "A",
+      "solution": "A project quality plan establishes how quality requirements will be achieved. It identifies applicable standards, responsibilities, procedures, inspection and testing arrangements, documentation and acceptance criteria.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 34527,
+      "question": "A hold point in an inspection and test plan means:",
+      "question_image": null,
+      "options": {
+        "A": "Work may continue without inspection",
+        "B": "Work must not proceed until the designated inspection or approval is completed",
+        "C": "The contractor can remove all quality records",
+        "D": "Testing is optional"
+      },
+      "correct_answer": "B",
+      "solution": "A hold point is a mandatory inspection or approval stage beyond which work cannot proceed without the required release. It is used to prevent critical work from being covered or concealed before verification.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 34528,
+      "question": "Which activity is most appropriate for verifying the quality of reinforcement before concrete casting?",
+      "question_image": null,
+      "options": {
+        "A": "Checking bar diameter, spacing, cover and placement",
+        "B": "Checking the colour of formwork",
+        "C": "Measuring the building's external height only",
+        "D": "Checking the contractor's office records only"
+      },
+      "correct_answer": "A",
+      "solution": "Before concrete placement, reinforcement inspection verifies bar size, spacing, location, lap lengths, anchorage, cleanliness and concrete cover against drawings and specifications.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 34520,
+      "question": "The principle of zero defects is most closely associated with:",
+      "question_image": null,
+      "options": {
+        "A": "Philip Crosby",
+        "B": "Henry Gantt",
+        "C": "Frank Gilbreth",
+        "D": "Frederick Taylor"
+      },
+      "correct_answer": "A",
+      "solution": "Philip Crosby emphasized the concept of zero defects and the importance of doing things right the first time. His approach focuses on preventing non-conformities rather than relying only on inspection.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 34519,
+      "question": "Which ISO standard specifies requirements for occupational health and safety management systems?",
+      "question_image": null,
+      "options": {
+        "A": "ISO 9001",
+        "B": "ISO 14001",
+        "C": "ISO 45001",
+        "D": "ISO 50001"
+      },
+      "correct_answer": "C",
+      "solution": "ISO 45001 provides a framework for managing occupational health and safety risks and improving workplace safety performance.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 34518,
+      "question": "Which ISO standard is associated with environmental management systems?",
+      "question_image": null,
+      "options": {
+        "A": "ISO 9001",
+        "B": "ISO 14001",
+        "C": "ISO 45001",
+        "D": "ISO 31000"
+      },
+      "correct_answer": "B",
+      "solution": "ISO 14001 provides requirements for an environmental management system. It helps organizations manage environmental responsibilities and improve environmental performance.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 34537,
+      "question": "Which relationship is represented by a finish-to-start dependency?",
+      "question_image": null,
+      "options": {
+        "A": "The successor starts after the predecessor finishes",
+        "B": "Both activities must start simultaneously",
+        "C": "The predecessor starts after the successor finishes",
+        "D": "Both activities must finish simultaneously"
+      },
+      "correct_answer": "A",
+      "solution": "In a finish-to-start relationship, the successor activity cannot start until its predecessor has finished, unless a lead or lag modifies the relationship.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 34511,
+      "question": "Which cost is incurred to prevent construction defects before they occur?",
+      "question_image": null,
+      "options": {
+        "A": "Failure cost",
+        "B": "Prevention cost",
+        "C": "Rework cost",
+        "D": "Repair cost"
+      },
+      "correct_answer": "B",
+      "solution": "Prevention costs are incurred to avoid defects before they occur. Examples include quality planning, staff training, procedure development and supplier quality evaluation.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 34512,
+      "question": "Testing and inspection of construction materials before acceptance are classified as:",
+      "question_image": null,
+      "options": {
+        "A": "Prevention costs",
+        "B": "Appraisal costs",
+        "C": "External failure costs",
+        "D": "Indirect labour costs"
+      },
+      "correct_answer": "B",
+      "solution": "Appraisal costs are incurred to assess whether materials, processes and completed work conform to specified quality requirements. Inspection and testing are common examples.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 34513,
+      "question": "Repairing defective concrete before handing over a building represents:",
+      "question_image": null,
+      "options": {
+        "A": "Prevention cost",
+        "B": "Internal failure cost",
+        "C": "External failure cost",
+        "D": "Appraisal cost"
+      },
+      "correct_answer": "B",
+      "solution": "Internal failure costs arise when defects are detected before the product or work is handed over to the client. Rework, repair and material rejection are typical examples.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 34514,
+      "question": "A structural defect discovered after handing over a building represents:",
+      "question_image": null,
+      "options": {
+        "A": "Prevention cost",
+        "B": "Appraisal cost",
+        "C": "External failure cost",
+        "D": "Planning cost"
+      },
+      "correct_answer": "C",
+      "solution": "External failure costs occur when defects are identified after delivery or handover. They may include warranty repairs, compensation, legal expenses and damage to reputation.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 34515,
+      "question": "Which quality management approach emphasizes continuous improvement throughout an organization?",
+      "question_image": null,
+      "options": {
+        "A": "TQM",
+        "B": "EOQ",
+        "C": "CPM",
+        "D": "ABC analysis"
+      },
+      "correct_answer": "A",
+      "solution": "Total Quality Management (TQM) is an organization-wide approach emphasizing customer satisfaction, employee involvement, process improvement and continuous improvement in quality.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 34516,
+      "question": "The PDCA cycle stands for:",
+      "question_image": null,
+      "options": {
+        "A": "Plan, Do, Check, Act",
+        "B": "Prepare, Design, Construct, Approve",
+        "C": "Plan, Develop, Control, Assess",
+        "D": "Prepare, Do, Calculate, Apply"
+      },
+      "correct_answer": "A",
+      "solution": "The PDCA cycle is a continuous improvement method. Plan establishes objectives, Do implements the plan, Check evaluates results and Act introduces improvements based on the findings.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 34517,
+      "question": "Which ISO standard is primarily associated with quality management systems?",
+      "question_image": null,
+      "options": {
+        "A": "ISO 9001",
+        "B": "ISO 14001",
+        "C": "ISO 45001",
+        "D": "ISO 27001"
+      },
+      "correct_answer": "A",
+      "solution": "ISO 9001 specifies requirements for a quality management system. It focuses on consistent delivery of products and services that meet customer and applicable regulatory requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 34529,
+      "question": "Which type of maintenance is performed to reduce the likelihood of equipment failure?",
+      "question_image": null,
+      "options": {
+        "A": "Preventive maintenance",
+        "B": "Breakdown maintenance",
+        "C": "Emergency repair only",
+        "D": "Corrective maintenance after failure only"
+      },
+      "correct_answer": "A",
+      "solution": "Preventive maintenance is planned at predetermined intervals or according to usage to reduce the probability of equipment failure. It improves reliability and reduces unexpected construction interruptions.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 34530,
+      "question": "The main objective of a project baseline is to:",
+      "question_image": null,
+      "options": {
+        "A": "Provide an approved reference for measuring project performance",
+        "B": "Replace all project monitoring",
+        "C": "Record only completed activities",
+        "D": "Eliminate project changes"
+      },
+      "correct_answer": "A",
+      "solution": "A baseline is an approved reference against which actual project performance is measured. Scope, schedule and cost baselines provide a basis for identifying deviations and controlling changes.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 34531,
+      "question": "Which project scheduling technique uses three time estimates for each activity?",
+      "question_image": null,
+      "options": {
+        "A": "CPM",
+        "B": "PERT",
+        "C": "Gantt chart",
+        "D": "Line of balance"
+      },
+      "correct_answer": "B",
+      "solution": "PERT uses optimistic, most likely and pessimistic time estimates to account for uncertainty in activity durations. It is particularly useful for projects where activity durations are uncertain.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 34544,
+      "question": "Which action is most appropriate when a non-critical activity consumes part of its available float?",
+      "question_image": null,
+      "options": {
+        "A": "Immediately declare the project delayed",
+        "B": "Monitor the remaining float and its effect on successor activities",
+        "C": "Cancel the activity",
+        "D": "Increase the project budget automatically"
+      },
+      "correct_answer": "B",
+      "solution": "A non-critical activity can be delayed within its available float without affecting project completion. However, the remaining float should be monitored because excessive delay can make the activity critical.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 34545,
+      "question": "Which factor is most likely to cause a delay in a Nepal hill-road construction project during the monsoon?",
+      "question_image": null,
+      "options": {
+        "A": "Landslides and rainfall-related access disruption",
+        "B": "Reduced daylight during winter",
+        "C": "Increase in cement strength",
+        "D": "Improved road accessibility"
+      },
+      "correct_answer": "A",
+      "solution": "Heavy rainfall can trigger landslides, slope failures, erosion and road blockages in hilly terrain. These conditions can restrict material transportation, equipment movement and construction activities.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 34546,
+      "question": "What is the main purpose of a time extension in a construction contract?",
+      "question_image": null,
+      "options": {
+        "A": "To adjust the contractual completion date when justified under the contract",
+        "B": "To increase the contractor's profit automatically",
+        "C": "To remove all quality requirements",
+        "D": "To eliminate the need for progress monitoring"
+      },
+      "correct_answer": "A",
+      "solution": "An extension of time adjusts the contractual completion date when a qualifying delay occurs under the contract. The contractor must follow the required notice, substantiation and approval procedures.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 34547,
+      "question": "Liquidated damages are primarily intended to:",
+      "question_image": null,
+      "options": {
+        "A": "Compensate the employer for specified delay-related loss under the contract",
+        "B": "Reward early completion",
+        "C": "Pay for additional materials",
+        "D": "Replace performance security"
+      },
+      "correct_answer": "A",
+      "solution": "Liquidated damages are a contractually agreed amount or rate payable for specified breaches, commonly delay in completion. They provide a predetermined basis for compensation, subject to the contract and applicable law.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 34548,
+      "question": "Which is the most appropriate basis for granting an extension of time?",
+      "question_image": null,
+      "options": {
+        "A": "Any delay, regardless of its cause",
+        "B": "A qualifying delay supported by contractual provisions and evidence",
+        "C": "A contractor's verbal request without records",
+        "D": "An increase in the contractor's profit target"
+      },
+      "correct_answer": "B",
+      "solution": "An extension of time should be assessed against the contract's provisions, the cause and effect of delay, supporting records and the effect on the completion date. Not every delay automatically justifies an extension.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 34549,
+      "question": "Which document is most useful for recording actual daily construction progress, labour and equipment deployment?",
+      "question_image": null,
+      "options": {
+        "A": "Daily site report",
+        "B": "Tender notice",
+        "C": "Bid security",
+        "D": "Performance guarantee"
+      },
+      "correct_answer": "A",
+      "solution": "A daily site report records work completed, labour and equipment deployment, weather, materials received, instructions and site issues. These records are important for progress monitoring and delay analysis.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 34550,
+      "question": "What is the main objective of change control in a construction project?",
+      "question_image": null,
+      "options": {
+        "A": "To assess, approve and document changes to the project baseline",
+        "B": "To permit uncontrolled changes",
+        "C": "To eliminate contract administration",
+        "D": "To avoid recording revised drawings"
+      },
+      "correct_answer": "A",
+      "solution": "Change control ensures that proposed changes to scope, cost, schedule or technical requirements are evaluated, authorized and documented. It prevents uncontrolled scope changes and helps maintain an accurate project baseline.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 34551,
+      "question": "Which condition is most likely to increase the indirect cost of a delayed construction project?",
+      "question_image": null,
+      "options": {
+        "A": "Longer site supervision and equipment standby periods",
+        "B": "Reduced project duration",
+        "C": "Early completion of critical activities",
+        "D": "Lower site administration requirements"
+      },
+      "correct_answer": "A",
+      "solution": "Project delays can extend site overheads such as supervision, security, temporary facilities, utilities and equipment standby. These additional time-related expenses increase indirect project costs.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 34543,
+      "question": "What is the main limitation of a traditional bar chart in project scheduling?",
+      "question_image": null,
+      "options": {
+        "A": "It cannot show activity durations",
+        "B": "It does not clearly represent complex activity interdependencies",
+        "C": "It cannot display project dates",
+        "D": "It cannot show project milestones"
+      },
+      "correct_answer": "B",
+      "solution": "A traditional bar chart clearly displays activity timing and duration but does not inherently show complex logical dependencies or identify the critical path. Network-based methods are more suitable for analyzing such relationships.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 34542,
+      "question": "Which technique is most appropriate for comparing planned and actual progress of individual construction activities visually?",
+      "question_image": null,
+      "options": {
+        "A": "Gantt chart",
+        "B": "Pie chart",
+        "C": "Histogram only",
+        "D": "Fishbone diagram"
+      },
+      "correct_answer": "A",
+      "solution": "A Gantt chart displays activities against a time scale using horizontal bars. Planned and actual progress can be compared visually to identify delays and schedule deviations.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 34541,
+      "question": "Which scheduling method is especially suitable for repetitive construction projects such as highways and multistorey buildings?",
+      "question_image": null,
+      "options": {
+        "A": "Line of Balance",
+        "B": "Simple cash-flow analysis",
+        "C": "ABC analysis",
+        "D": "Pareto analysis"
+      },
+      "correct_answer": "A",
+      "solution": "Line of Balance is useful for repetitive activities and projects. It helps coordinate the movement of work crews through repeated units or locations while maintaining production continuity.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 34532,
+      "question": "The expected activity duration in PERT is calculated by:",
+      "question_image": null,
+      "options": {
+        "A": "\\(t_e=\\frac{a+m+b}{3}\\)",
+        "B": "\\(t_e=\\frac{a+4m+b}{6}\\)",
+        "C": "\\(t_e=\\frac{a+2m+b}{4}\\)",
+        "D": "\\(t_e=\\frac{a+b}{2}\\)"
+      },
+      "correct_answer": "B",
+      "solution": "PERT expected duration is calculated using \\(t_e=\\frac{a+4m+b}{6}\\), where a is optimistic time, m is most likely time and b is pessimistic time. The most likely estimate receives four times the weight of each extreme estimate.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 34533,
+      "question": "In PERT, activity variance is calculated as:",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\left(\\frac{b-a}{6}\\right)^2\\)",
+        "B": "\\(\\frac{a+4m+b}{6}\\)",
+        "C": "\\(\\frac{b-a}{3}\\)",
+        "D": "\\(\\frac{a+b}{2}\\)"
+      },
+      "correct_answer": "A",
+      "solution": "PERT activity variance is calculated as \\(\\sigma^2=\\left(\\frac{b-a}{6}\\right)^2\\), where a and b are optimistic and pessimistic duration estimates. A wider range between these estimates indicates greater uncertainty.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 34534,
+      "question": "Which scheduling method is generally based on deterministic activity durations?",
+      "question_image": null,
+      "options": {
+        "A": "PERT",
+        "B": "CPM",
+        "C": "Monte Carlo simulation only",
+        "D": "Probability distribution analysis"
+      },
+      "correct_answer": "B",
+      "solution": "The Critical Path Method traditionally uses a single estimated duration for each activity. PERT, in contrast, uses three time estimates to account for uncertainty.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 34535,
+      "question": "What is the total float of an activity?",
+      "question_image": null,
+      "options": {
+        "A": "Time by which an activity can be delayed without delaying project completion",
+        "B": "Time required to complete the entire project",
+        "C": "Time spent only on material procurement",
+        "D": "Difference between direct and indirect cost"
+      },
+      "correct_answer": "A",
+      "solution": "Total float is the amount of time an activity can be delayed without delaying the overall project completion date. It is commonly calculated as LS − ES or LF − EF.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 34536,
+      "question": "Free float of an activity is the delay possible without delaying:",
+      "question_image": null,
+      "options": {
+        "A": "The project completion date only",
+        "B": "The earliest start of any immediate successor activity",
+        "C": "The project approval date",
+        "D": "The contractor's payment"
+      },
+      "correct_answer": "B",
+      "solution": "Free float is the time an activity can be delayed without delaying the earliest start of any immediate successor. It is generally equal to the minimum earliest start of successors minus the activity's earliest finish.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 34538,
+      "question": "A lag in project scheduling represents:",
+      "question_image": null,
+      "options": {
+        "A": "A mandatory waiting period between linked activities",
+        "B": "An increase in project quality",
+        "C": "The total project budget",
+        "D": "The number of project milestones"
+      },
+      "correct_answer": "A",
+      "solution": "A lag is a specified delay between two logically linked activities. For example, a curing period may be required after concrete placement before a subsequent activity can begin.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 34539,
+      "question": "A lead in project scheduling allows:",
+      "question_image": null,
+      "options": {
+        "A": "The successor activity to begin before the predecessor is completely finished",
+        "B": "All activities to be delayed",
+        "C": "The project budget to increase automatically",
+        "D": "The predecessor activity to be cancelled"
+      },
+      "correct_answer": "A",
+      "solution": "A lead permits a successor activity to overlap with its predecessor. For example, backfilling may begin in a completed section while excavation continues in another section, provided the work is technically safe.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 34540,
+      "question": "A milestone in a construction schedule represents:",
+      "question_image": null,
+      "options": {
+        "A": "A significant event or achievement with zero duration",
+        "B": "An activity requiring maximum labour",
+        "C": "A period of equipment maintenance",
+        "D": "A material storage location"
+      },
+      "correct_answer": "A",
+      "solution": "A milestone is a significant point or event in the project schedule, such as contract signing, completion of foundation work or commissioning. It normally has zero duration.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 34552,
+      "question": "Which principle should guide the selection of corrective action when cost, time and quality objectives conflict?",
+      "question_image": null,
+      "options": {
+        "A": "Reduce quality without considering specifications",
+        "B": "Evaluate the impact on all project objectives and contractual requirements",
+        "C": "Focus only on the lowest immediate cost",
+        "D": "Ignore the approved project scope"
+      },
+      "correct_answer": "B",
+      "solution": "Cost, time and quality are interrelated project objectives. A corrective action should be evaluated for its overall effect on safety, quality, budget, schedule and contractual obligations rather than optimizing one objective at the expense of the others.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 6422,
+      "question": "The project technical audit is done ..........",
+      "question_image": null,
+      "options": {
+        "A": "after project completion",
+        "B": "during project completion",
+        "C": "after defect liability period",
+        "D": "all of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the project technical audit is conducted after project completion to evaluate the overall performance and adherence to standards and specifications.",
+      "difficulty": 2
+    },
+    {
+      "number": 45,
+      "id": 5564,
+      "question": "<p>&nbsp;ERT विश्लेषणमा ढिलो समय .......... हो। Slack time in PERT analysis is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>कहिल्यै शून्य भन्दा ठूलो हुन सक्दैन</p>",
+        "B": "<p>महत्वपूर्ण गतिविधिहरूको लागि सधैं शून्य हुन्छ</p>",
+        "C": "<p>कहिल्यै शून्य भन्दा कम हुन सक्दैन</p>",
+        "D": "<p>महत्वपूर्ण घटनाहरूको लागि न्यूनतम हो</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>सही उत्तर D ।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 6244,
+      "question": "In the time-cost optimisation, using CPM method for network analysis, the crashing of the activities along the critical path is done starting with the activity having ..........",
+      "question_image": null,
+      "options": {
+        "A": "longest duration",
+        "B": "highest cost slope",
+        "C": "least cost slope",
+        "D": "shortest duration"
+      },
+      "correct_answer": "C",
+      "solution": "In the Critical Path Method (CPM), crashing activities focuses on minimizing costs. The activity with the least cost slope is prioritized for crashing, as it provides the most cost-effective way to reduce project duration. Hence, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 47,
+      "id": 6245,
+      "question": "The flow of time in a net work is generally ..........",
+      "question_image": null,
+      "options": {
+        "A": "from left to right",
+        "B": "from right to left",
+        "C": "both ways",
+        "D": "of no importance"
+      },
+      "correct_answer": "A",
+      "solution": "In project management, the flow of time in a network is generally from left to right. This convention helps in visualizing the sequence of activities and their dependencies, making option A the correct choice.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 6247,
+      "question": "Bar chart is also known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "histogram chart",
+        "B": "flow chart",
+        "C": "time chart",
+        "D": "gantt chart"
+      },
+      "correct_answer": "D",
+      "solution": "A bar chart is commonly referred to as a Gantt chart, which visually represents project timelines and tasks. Thus, option D is correct as it identifies the alternative name for a bar chart.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 6248,
+      "question": "Bar chart is drawn for ..........",
+      "question_image": null,
+      "options": {
+        "A": "time versus activity",
+        "B": "activity versus resources",
+        "C": "resources versus progress",
+        "D": "progress versus time"
+      },
+      "correct_answer": "A",
+      "solution": "A bar chart is drawn to represent time versus activity, illustrating how long each activity takes over a specified period. Therefore, option A is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 6249,
+      "question": "Policy is ..........",
+      "question_image": null,
+      "options": {
+        "A": "a rule or a set of rules never to be violated",
+        "B": "a definite route along which one has to proceed",
+        "C": "a procedure for preparing the project report",
+        "D": "a set of board guidelines stipulated by management"
+      },
+      "correct_answer": "D",
+      "solution": "A policy is defined as a set of board guidelines stipulated by management that directs decision-making and actions within an organization. Hence, option D is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 6251,
+      "question": "An event is ..........",
+      "question_image": null,
+      "options": {
+        "A": "a dummy activity",
+        "B": "the useful criterion",
+        "C": "the start and/or finish of an activity or the group of activities",
+        "D": "a definite time interval"
+      },
+      "correct_answer": "C",
+      "solution": "An event in project management refers to the start and/or finish of an activity or a group of activities. Therefore, option C is correct as it accurately describes what an event is in this context.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 6252,
+      "question": "The pictorial representation of activities and events of a project is known as the ..........",
+      "question_image": null,
+      "options": {
+        "A": "flow chart",
+        "B": "flow net",
+        "C": "algorithm",
+        "D": "net work"
+      },
+      "correct_answer": "D",
+      "solution": "The pictorial representation of activities and events in a project is known as a network. This visual format helps in understanding the relationships and sequences of tasks, making option D the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 6265,
+      "question": "The employer shall pay the interim bill within .......... days after the bill submitted by the contractor.",
+      "question_image": null,
+      "options": {
+        "A": "7",
+        "B": "15",
+        "C": "30",
+        "D": "45"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the employer is required to pay the interim bill within 30 days after it is submitted by the contractor, ensuring timely financial transactions.",
+      "difficulty": 2
+    },
+    {
+      "number": 54,
+      "id": 6281,
+      "question": "PERT requires ..........",
+      "question_image": null,
+      "options": {
+        "A": "single time estimate",
+        "B": "double time estimate",
+        "C": "triple time estimate",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because PERT (Program Evaluation and Review Technique) requires a triple time estimate: optimistic, pessimistic, and most likely. This allows for a more comprehensive analysis of project timelines and uncertainties.",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 6282,
+      "question": "The variance of the PERT critical path is equal to ..........",
+      "question_image": null,
+      "options": {
+        "A": "sum of variance of activities lying on critical path",
+        "B": "maximum of sum of variance upto end event",
+        "C": "minimum of sum of variances upto end event",
+        "D": "none of above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the variance of the PERT critical path is calculated by summing the variances of all activities that lie on the critical path. This reflects the total uncertainty in the project's duration.",
+      "difficulty": 2
+    },
+    {
+      "number": 56,
+      "id": 6285,
+      "question": "Whenever an activity has zero total float, then ..........",
+      "question_image": null,
+      "options": {
+        "A": "free float of the activity must be zero but independent float need not be zero",
+        "B": "independent float must be zero but free float need not be zero",
+        "C": "free float and independent float both must be zero",
+        "D": "free float and independent float both need not be zero"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because whenever an activity has zero total float, both free float and independent float must also be zero. This indicates that the activity is critical and cannot be delayed without affecting the project timeline.",
+      "difficulty": 2
+    },
+    {
+      "number": 57,
+      "id": 6286,
+      "question": "A milestone chart ..........",
+      "question_image": null,
+      "options": {
+        "A": "depicts the delay of job",
+        "B": "shows the inter dependence of various jobs",
+        "C": "shows the events in chronological, but in a logical sequence",
+        "D": "all of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a milestone chart shows events in chronological order while maintaining a logical sequence. This helps in tracking project progress and identifying key deliverables.",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 6287,
+      "question": "Time estimated time required to complete an activity is termed as ..........",
+      "question_image": null,
+      "options": {
+        "A": "event",
+        "B": "duration",
+        "C": "activate time",
+        "D": "float"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the estimated time required to complete an activity is referred to as duration. This term specifically quantifies the time span needed for task completion in project management.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 6290,
+      "question": "CPM requires ..........",
+      "question_image": null,
+      "options": {
+        "A": "single time estimate",
+        "B": "double time estimate",
+        "C": "triple time estimate",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because CPM (Critical Path Method) requires a single time estimate for each activity to determine the longest path through the project and to identify critical tasks. This simplifies scheduling and resource allocation.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 6313,
+      "question": "The CPM network is updated ..........",
+      "question_image": null,
+      "options": {
+        "A": "at regular intervals",
+        "B": "at fixed times",
+        "C": "at any time",
+        "D": "whenever there is difference in the planned and actual performance"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the CPM network should be updated whenever there is a difference between the planned and actual performance, ensuring accurate project tracking.",
+      "difficulty": 2
+    },
+    {
+      "number": 61,
+      "id": 6314,
+      "question": "The scheduling of project activities is done in such a way that it consumes resources ..........",
+      "question_image": null,
+      "options": {
+        "A": "greater at the start, lesser at the end",
+        "B": "lesser at the start, greater at the end",
+        "C": "uniform throughout the project",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because scheduling project activities uniformly throughout the project helps in efficient resource utilization and management.",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 6318,
+      "question": "In resources levelling ............",
+      "question_image": null,
+      "options": {
+        "A": "total duration of project",
+        "B": "total duration of project is increased",
+        "C": "uniform demand of resources is achieved",
+        "D": "cost of project is controlled"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because resource leveling aims to achieve a uniform demand for resources throughout the project, which helps in optimizing resource allocation and minimizing fluctuations.",
+      "difficulty": 2
+    },
+    {
+      "number": 63,
+      "id": 6236,
+      "question": "<p>Sensitivity analysis is a study of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>comparison of profit and loss</p>",
+        "B": "<p>comparison of assets and liabilities</p>",
+        "C": "<p>change in output due to change in input</p>",
+        "D": "<p>economics of cost and benefits of the project</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 64,
+      "id": 6182,
+      "question": "<p>Any delay in starting, that involves consumption of any of the interfering floats of an activity will result in ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>retarding of some following activity</p>",
+        "B": "<p>delaying the overall project time</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 65,
+      "id": 6149,
+      "question": "PERT ..........",
+      "question_image": null,
+      "options": {
+        "A": "provides an approach for keeping planning up-to-date",
+        "B": "provides a way for management to require that planning be done on a uniform and logical basis",
+        "C": "permits management to foresee quickly the impact of variations from the plan",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because PERT (Program Evaluation and Review Technique) encompasses all the listed functions: it helps keep planning up-to-date, ensures uniform planning, and allows management to quickly assess the impact of variations.",
+      "difficulty": 2
+    },
+    {
+      "number": 66,
+      "id": 5565,
+      "question": "If the completion time for a particular project is 20 weeks and its earliest expected time is 22 weeks, then the slack time for the project is ..........",
+      "question_image": null,
+      "options": {
+        "A": "2 weeks",
+        "B": "0",
+        "C": "-2 weeks",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because slack time is calculated as the difference between the latest expected time and the earliest expected time. Here, it is calculated as 20 weeks - 22 weeks = -2 weeks.",
+      "difficulty": 2
+    },
+    {
+      "number": 67,
+      "id": 5566,
+      "question": "<p>Interfering float is the difference between ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>total float and free float</p>",
+        "B": "<p>total float and independent float</p>",
+        "C": "<p>free float</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because interfering float is defined as the difference between total float and free float. This distinction is crucial in project scheduling.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 68,
+      "id": 5990,
+      "question": "Earliest finish of an activity is always ..........",
+      "question_image": null,
+      "options": {
+        "A": "greater than earliest event time of the following node",
+        "B": "less than earliest event time of the following node",
+        "C": "less than or equal to earliest event time of the following node",
+        "D": "greater than or equal to earliest event time of the following node"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the earliest finish of an activity must be less than or equal to the earliest event time of the following node, ensuring logical sequencing in project scheduling.",
+      "difficulty": 2
+    },
+    {
+      "number": 69,
+      "id": 6076,
+      "question": "<p>Crashing to the project means ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>reducing the time of completion by spending more resources</p>",
+        "B": "<p>reducing the cost of project by delaying the time of completion</p>",
+        "C": "<p>reducing the project size to save the resources</p>",
+        "D": "<p>all the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 70,
+      "id": 6080,
+      "question": "The bid review committee consists of .......... members of persons.",
+      "question_image": null,
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the bid review committee typically consists of 3 members. This number allows for a balanced evaluation of bids, ensuring diverse perspectives while maintaining decision-making efficiency.",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 6113,
+      "question": "<p>Select the incorrect statement ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a critical path always begins at the very first event</p>",
+        "B": "<p>a critical path always terminates at the last event</p>",
+        "C": "<p>critical activities control the project duration</p>",
+        "D": "<p>critical activity is the one for which free float is zero</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<ul><li><strong>A</strong> → Correct. A critical path starts from the initial event of the network.</li><li><strong>B</strong> → Correct. It ends at the terminal (last) event.</li><li><strong>C</strong> → Correct. Critical activities determine the total project duration. Any delay in them delays the project.</li><li><strong>D</strong> → Incorrect. A critical activity is the one for which <strong>Total Float (TF) = 0</strong>, not necessarily Free Float.</li></ul><p>👉 Free float may be zero for non-critical activities as well, but criticality is defined based on <strong>Total Float = 0</strong>.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 72,
+      "id": 6114,
+      "question": "<p>Select the incorrect statements ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Earliest start of an activity is the early event time of the node it leaves</p>",
+        "B": "<p>Latest finish of an activity is the late event time of the node it enters</p>",
+        "C": "<p>Latest start of an activity is its latest finish minus its duration</p>",
+        "D": "<p>Earliest finish of an activity is the late event time of the node it enters minus its duration</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>a. Earliest start of an activity is the early event time of the node it leaves&nbsp;</p><p>Correct.</p><p>In CPM/PERT:</p><ul><li>Earliest Start (ES) = Earliest event time of starting node.</li></ul><p>b. Latest finish of an activity is the late event time of the node it enters&nbsp;</p><p>Correct.</p><ul><li>Latest Finish (LF) = Latest event time of ending node.</li></ul><p>c. Latest start of an activity is its latest finish minus its duration&nbsp;</p><p>Correct.</p><p>The relation is:</p><p>LS=LF−dLS = LF - dLS=LF−d</p><p>Where:</p><ul><li>LSLSLS = Latest Start</li><li>LFLFLF = Latest Finish</li><li>ddd = Duration of activity</li></ul><p>d. Earliest finish of an activity is the late event time of the node it enters minus its duration&nbsp;</p><p>Incorrect statement.</p><p>Actually:</p><p>EF=ES+dEF = ES + dEF=ES+d</p><p>Where:</p><ul><li>EFEFEF = Earliest Finish</li><li>ESESES = Earliest Start</li><li>ddd = Duration</li></ul><p>The given statement incorrectly uses late event time.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 73,
+      "id": 6115,
+      "question": "Free float is the ..........",
+      "question_image": null,
+      "options": {
+        "A": "portion of independent float",
+        "B": "portion of positive total float",
+        "C": "portion of interfering float",
+        "D": "all the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because free float is defined as the portion of total float that can be used without affecting the early start of any successor activities. It specifically refers to the positive total float available.",
+      "difficulty": 2
+    },
+    {
+      "number": 74,
+      "id": 6118,
+      "question": "When the time of earliest finish and the latest finish are equal in an operation, the operation is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "critical",
+        "B": "float",
+        "C": "free float",
+        "D": "all of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because when the earliest finish and latest finish times are equal, it indicates that the operation is critical. This means any delay in this operation will directly impact the project completion date.",
+      "difficulty": 2
+    },
+    {
+      "number": 75,
+      "id": 6136,
+      "question": "Actual performance of a task is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "an event",
+        "B": "an activity",
+        "C": "a duration",
+        "D": "any one of these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the actual performance of a task is referred to as an activity. Activities are the fundamental units of work in project management that contribute to project completion.",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 6139,
+      "question": "PERT analysis is based upon ..........",
+      "question_image": null,
+      "options": {
+        "A": "optimistic time",
+        "B": "pessimistic time",
+        "C": "most likely time",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because PERT analysis incorporates optimistic time, pessimistic time, and most likely time to assess the duration of project activities, allowing for a comprehensive evaluation of project timelines.",
+      "difficulty": 2
+    },
+    {
+      "number": 77,
+      "id": 6140,
+      "question": "Probabilistic time for completion of any activity can be found from ..........",
+      "question_image": null,
+      "options": {
+        "A": "optimistic time",
+        "B": "pessimistic time",
+        "C": "most likely time",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the probabilistic time for completion of any activity can be derived from optimistic time, pessimistic time, and most likely time, reflecting the uncertainty in project scheduling.",
+      "difficulty": 2
+    },
+    {
+      "number": 78,
+      "id": 6141,
+      "question": "The optimistic time represent the ..........",
+      "question_image": null,
+      "options": {
+        "A": "shortest possible time in which an activity can be completed if everything goes exceptionally well",
+        "B": "time in which the activity is normally expected to complete",
+        "C": "time in which an activity will take to complete in case of difficulty",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the optimistic time represents the shortest possible duration in which an activity can be completed, assuming ideal conditions and no unforeseen delays.",
+      "difficulty": 2
+    },
+    {
+      "number": 79,
+      "id": 6142,
+      "question": "The time in which an activity will take to complete in case of difficulty, is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "optimistic time",
+        "B": "most likely time",
+        "C": "pessimistic time",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the time in which an activity will take to complete in case of difficulty is referred to as pessimistic time, accounting for potential setbacks and challenges.",
+      "difficulty": 2
+    },
+    {
+      "number": 80,
+      "id": 6143,
+      "question": "Float or slack represent the difference between the ..........",
+      "question_image": null,
+      "options": {
+        "A": "earliest completion time and latest allowable time",
+        "B": "latest allowable time and earliest completion time",
+        "C": "earliest completion time and normal expected time",
+        "D": "latest allowable time and normal allowable time"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because float or slack represents the difference between the latest allowable time and the earliest completion time, indicating the flexibility in scheduling activities without delaying the project.",
+      "difficulty": 2
+    },
+    {
+      "number": 81,
+      "id": 6147,
+      "question": "The start or completion of task is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "an event",
+        "B": "an activity",
+        "C": "a duration",
+        "D": "any one of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the start or completion of a task is defined as an event in project management. Events mark significant points in the timeline of a project.",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 6148,
+      "question": "An activity requires ..........",
+      "question_image": null,
+      "options": {
+        "A": "events",
+        "B": "resources",
+        "C": "time and resources",
+        "D": "energy"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because an activity requires both time and resources to be completed effectively. Activities are the fundamental units of work in project management.",
+      "difficulty": 2
+    },
+    {
+      "number": 83,
+      "id": 6319,
+      "question": "<p>In time-cost optimisation of a project, crashing is done ..............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>on all the activities</p>",
+        "B": "<p>on all the activities lying on the critical paths</p>",
+        "C": "<p>only on activities lying on the critical paths and having flatter cost slopes&nbsp;</p>",
+        "D": "<p>on original critical activities and those that become critical</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Crashing in project management refers to the process of accelerating project completion by reducing the duration of critical path activities. Since only activities on the critical path directly affect the project's overall timeline, crashing is specifically applied to these activities to minimize delays. Therefore, the correct answer is C, as it focuses on optimizing time by addressing only those activities that are critical to the project's schedule.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 84,
+      "id": 6335,
+      "question": "<p>In case of burst event the latest permissible occurrence time is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>maximum of LST's of the bursting activities</p>",
+        "B": "<p>maximum of EST's of the bursting activities</p>",
+        "C": "<p>minimum of LST's of the bursting activities</p>",
+        "D": "<p>minimum of EST's of bursting activities</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 85,
+      "id": 6253,
+      "question": "Preliminary project report for a road project must contain ..........",
+      "question_image": null,
+      "options": {
+        "A": "the detailed estimated cost based on detailed design",
+        "B": "the several alternatives of the project that have been considered",
+        "C": "the soil survey, traffic survey, concept design and approximate cost",
+        "D": "the contract documents for inviting tenders"
+      },
+      "correct_answer": "C",
+      "solution": "A preliminary project report for a road project should include essential surveys and designs to assess feasibility. This includes the soil survey, traffic survey, concept design, and approximate cost, making option C the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 86,
+      "id": 6328,
+      "question": "There are three parallel paths in part of a network between a bursting node and the next merging node with only one activity in each path. The minimum number of dummy arrows needed will be ..........",
+      "question_image": null,
+      "options": {
+        "A": "zero",
+        "B": "1",
+        "C": "2",
+        "D": "3"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because when there are three parallel paths between a bursting node and a merging node, at least two dummy arrows are required to represent the dependencies correctly. This prevents ambiguity in the network diagram.",
+      "difficulty": 2
+    },
+    {
+      "number": 87,
+      "id": 6131,
+      "question": "The final technical authority of a project is ..........",
+      "question_image": null,
+      "options": {
+        "A": "assistant engineer",
+        "B": "executive engineer",
+        "C": "superintending engineer",
+        "D": "chief engineer"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the chief engineer holds the final technical authority in a project, overseeing all engineering decisions and ensuring compliance with technical standards.",
+      "difficulty": 2
+    },
+    {
+      "number": 88,
+      "id": 3170,
+      "question": "Actual performance of a task is called",
+      "question_image": null,
+      "options": {
+        "A": "an event",
+        "B": "an activity",
+        "C": "a duration",
+        "D": "any one of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 3200,
+      "question": "The first stage of a large construction work to",
+      "question_image": null,
+      "options": {
+        "A": "contract",
+        "B": "design",
+        "C": "conception",
+        "D": "study and evaluation"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 3203,
+      "question": "The construction of airports are treated as:",
+      "question_image": null,
+      "options": {
+        "A": "light construction",
+        "B": "heavy construction",
+        "C": "industrial construction",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 6208,
+      "question": "Cost-benefit studies are essential to ..........",
+      "question_image": null,
+      "options": {
+        "A": "assess the total cost of the work",
+        "B": "ascertain the relevant escalation in prices",
+        "C": "monitor the expenditure",
+        "D": "evaluate the viability and worthwhileness of taking up the project"
+      },
+      "correct_answer": "D",
+      "solution": "Cost-benefit studies are essential to evaluate the viability and worthwhileness of taking up a project. They help in determining if the benefits outweigh the costs, guiding decision-making.",
+      "difficulty": 2
+    },
+    {
+      "number": 92,
+      "id": 6254,
+      "question": "A project is ..........",
+      "question_image": null,
+      "options": {
+        "A": "a large dam constructed across a river for a single or multi-purpose",
+        "B": "any job involving many people and large money",
+        "C": "a work of major importance involving huge men and material",
+        "D": "an organised team work to achieve a set task within the time limit"
+      },
+      "correct_answer": "D",
+      "solution": "A project is defined as an organized effort to achieve specific objectives within a set timeframe. This involves teamwork and coordination to complete tasks, which aligns with option D. Therefore, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 93,
+      "id": 3202,
+      "question": "<p>The construction of ...........… belongs to industrial construction.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>transit sheds</p>",
+        "B": "<p>tunnels</p>",
+        "C": "<p>dams</p>",
+        "D": "<p>chemical plants</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 6255,
+      "question": "Technology is the ..........",
+      "question_image": null,
+      "options": {
+        "A": "study of techniques",
+        "B": "study of machines and their operation",
+        "C": "study of industrial relations",
+        "D": "study of behaviour men and machines"
+      },
+      "correct_answer": "B",
+      "solution": "Technology encompasses the study of machines, their operations, and how they can be utilized in various fields. This definition aligns with option B, making it the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 6121,
+      "question": "A construction team includes ..........",
+      "question_image": null,
+      "options": {
+        "A": "owner",
+        "B": "engineer",
+        "C": "architect",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because a construction team typically includes the owner, engineer, and architect. Each plays a crucial role in the successful execution of a construction project.",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 6173,
+      "question": "Functional organization system of working was introduced by ..........",
+      "question_image": null,
+      "options": {
+        "A": "F. W. Taylor",
+        "B": "Henry Gantt",
+        "C": "M. R. Walker",
+        "D": "J. E. Kelley"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the functional organization system of working was introduced by F. W. Taylor, who is known for his principles of scientific management that emphasize efficiency and specialization.",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 6008,
+      "question": "The main function of the construction management is ..........",
+      "question_image": null,
+      "options": {
+        "A": "planning",
+        "B": "organising",
+        "C": "directing",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the main functions of construction management encompass planning, organising, and directing. Each of these functions is essential for ensuring that construction projects are completed efficiently and effectively, highlighting the comprehensive nature of construction management.",
+      "difficulty": 2
+    },
+    {
+      "number": 98,
+      "id": 6023,
+      "question": "Military type of organization is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "line organization",
+        "B": "functional organization",
+        "C": "line and staff organization",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because a military type of organization is characterized by a line organization structure, which emphasizes a clear chain of command and direct authority. This structure is essential for operational efficiency in military contexts.",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 6082,
+      "question": "The system of organization introduced by F. W. Taylor is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "effective organization",
+        "B": "functional organization",
+        "C": "line and staff organization",
+        "D": "line organization"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because F. W. Taylor introduced the functional organization, which emphasizes specialization and division of labor. This approach allows for efficiency and effectiveness in management.",
+      "difficulty": 2
+    },
+    {
+      "number": 100,
+      "id": 6035,
+      "question": "The resources in a construction project are made up of ..........",
+      "question_image": null,
+      "options": {
+        "A": "plant equipment and machinery required for the project",
+        "B": "construction material such as cement, bricks, steel etc",
+        "C": "skilled and unskilled manpower",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because resources in a construction project include plant equipment, construction materials like cement and steel, and both skilled and unskilled manpower. All these elements are essential for the successful completion of a project.",
+      "difficulty": 2
+    },
+    {
+      "number": 101,
+      "id": 5948,
+      "question": "The major principle of an organization is ..........",
+      "question_image": null,
+      "options": {
+        "A": "span of management",
+        "B": "unity of command",
+        "C": "delegation of authority",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the major principles of an organization include span of management, unity of command, and delegation of authority. Each principle plays a crucial role in effective organizational structure and management.",
+      "difficulty": 2
+    },
+    {
+      "number": 102,
+      "id": 5952,
+      "question": "The constraints in case of resource smoothening operation would be ..........",
+      "question_image": null,
+      "options": {
+        "A": "resources",
+        "B": "project duration time",
+        "C": "both resources and project duration time",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because in resource smoothening operations, the primary constraint is the project duration time. While resources are important, the focus is on ensuring that the project stays within the planned timeline.",
+      "difficulty": 2
+    },
+    {
+      "number": 103,
+      "id": 5950,
+      "question": "The process of calculating the resources requirement of a project is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "scheduling",
+        "B": "co-ordinating",
+        "C": "resource aggregation",
+        "D": "all of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the process of calculating resource requirements for a project is known as resource aggregation. This involves assessing and compiling the resources needed to complete project tasks effectively.",
+      "difficulty": 2
+    },
+    {
+      "number": 104,
+      "id": 6387,
+      "question": "Updating may result in ..........",
+      "question_image": null,
+      "options": {
+        "A": "change of critical path",
+        "B": "decrease of project completion time",
+        "C": "increase of project completion time",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because updating project information can lead to various outcomes, including changes in the critical path, and can either decrease or increase the project completion time depending on the updates made. Therefore, all options are valid.",
+      "difficulty": 2
+    },
+    {
+      "number": 105,
+      "id": 3201,
+      "question": "A construction team includes",
+      "question_image": null,
+      "options": {
+        "A": "owner",
+        "B": "engineer",
+        "C": "architect",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 106,
+      "id": 3206,
+      "question": "The final technical authority of a project is:",
+      "question_image": null,
+      "options": {
+        "A": "Assistant Engineer",
+        "B": "Executive Engineer",
+        "C": "Superintending Engineer",
+        "D": "Chief Engineer"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 107,
+      "id": 3195,
+      "question": "In a line organisation",
+      "question_image": null,
+      "options": {
+        "A": "discipline is strong",
+        "B": "quick decisions are taken",
+        "C": "responsibility of each individual is fixed",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 108,
+      "id": 3175,
+      "question": "<p>The process of calculating the resource requirement of a project is known as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>scheduling</p>",
+        "B": "<p>co-ordinating</p>",
+        "C": "<p>resource aggregation</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p><strong>Resource aggregation</strong> is defined as the process of totaling or summing up the individual resource requirements of scheduled project activities over a specific timeframe. It explicitly calculates the overall volume of labor, materials, or equipment required during each period of the project network diagram.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 109,
+      "id": 3183,
+      "question": "F.W. Taylor introduced a system of organisation known as",
+      "question_image": null,
+      "options": {
+        "A": "line organisation",
+        "B": "functional organisation",
+        "C": "line and staff organisation",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 110,
+      "id": 3184,
+      "question": "<p>Functional organisation system of working was introduced by</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Henry Gantt</p>",
+        "B": "<p>F.W. Taylor</p>",
+        "C": "<p>M.R. Walker</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 111,
+      "id": 3191,
+      "question": "Technical planning is carried out for the",
+      "question_image": null,
+      "options": {
+        "A": "preparation of detailed drawings",
+        "B": "preparation of detailed estimate",
+        "C": "planning resources and initiating procurement action",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 112,
+      "id": 3188,
+      "question": "The major principle of an organisation is",
+      "question_image": null,
+      "options": {
+        "A": "span of management",
+        "B": "unity of command",
+        "C": "delegation of authority",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 3187,
+      "question": "The salient feature of the organisation evolved by F.W. Taylor is",
+      "question_image": null,
+      "options": {
+        "A": "strict adherence to specification",
+        "B": "separation of planning and design part for field work",
+        "C": "each individual maintains functional efficiency",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 3186,
+      "question": "The most popular type of organisation used for civil Engineering constructions is",
+      "question_image": null,
+      "options": {
+        "A": "line organisation",
+        "B": "line and staff organisation",
+        "C": "functional organisation",
+        "D": "effective organisation"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 3209,
+      "question": "The main function of the construction management is",
+      "question_image": null,
+      "options": {
+        "A": "planning",
+        "B": "organising",
+        "C": "directing",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 116,
+      "id": 3194,
+      "question": "<p>Military type of organisation is known as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>line organisation</p>",
+        "B": "<p>functional organisation</p>",
+        "C": "<p>line and staff organisation</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 117,
+      "id": 3198,
+      "question": "The field of activities of an engineer includes",
+      "question_image": null,
+      "options": {
+        "A": "estimation",
+        "B": "approval of construction plans by the local authority",
+        "C": "inspection and payment of work done by contractor",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 118,
+      "id": 3197,
+      "question": "<p>The conception of idea for any construction work is the responsibility of</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>owner</p>",
+        "B": "<p>engineer</p>",
+        "C": "<p>contractor</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 119,
+      "id": 3196,
+      "question": "The disadvantage of a line organisation is",
+      "question_image": null,
+      "options": {
+        "A": "rigid structure",
+        "B": "top level executions over work",
+        "C": "extraordinary delay in communications",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 120,
+      "id": 3204,
+      "question": "The thermal and hydroelectric power generation plants are treated as:",
+      "question_image": null,
+      "options": {
+        "A": "light construction",
+        "B": "heavy construction",
+        "C": "Industrial construction",
+        "D": "private construction"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 121,
+      "id": 3207,
+      "question": "<p>An Assistant Engineer may have powers upto rupees:</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>twenty five thousand</p>",
+        "B": "<p>one lakh</p>",
+        "C": "<p>two lakh</p>",
+        "D": "<p>five lakh</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 122,
+      "id": 3215,
+      "question": "The construction of residential buildings are treated as",
+      "question_image": null,
+      "options": {
+        "A": "light construction",
+        "B": "heavy construction",
+        "C": "industrial construction",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 123,
+      "id": 3214,
+      "question": "<p>The construction works costing above rupees one lakh are classified as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>minor works</p>",
+        "B": "<p>major works</p>",
+        "C": "<p>projects</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 124,
+      "id": 3213,
+      "question": "The construction works costing below rupees twenty thousand are classified as",
+      "question_image": null,
+      "options": {
+        "A": "minor works",
+        "B": "major works",
+        "C": "projects",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 125,
+      "id": 3185,
+      "question": "In a functional organisation",
+      "question_image": null,
+      "options": {
+        "A": "quality of work is better",
+        "B": "wastage of material is minimum",
+        "C": "specialised knowledge and guidance to individual worker is provided",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    }
+  ]
+}

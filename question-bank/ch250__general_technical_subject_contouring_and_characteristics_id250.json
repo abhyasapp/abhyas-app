@@ -1,0 +1,878 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Contouring and Characteristics",
+  "chapter_id": 250,
+  "count": 58,
+  "questions": [
+    {
+      "number": 1,
+      "id": 3779,
+      "question": "<p>Contour lines cross ridge or valley lines at ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(30^\\circ\\)</p>",
+        "B": "<p>\\(45^\\circ\\)</p>",
+        "C": "<p>\\(60^\\circ\\)</p>",
+        "D": "<p>\\(90^\\circ\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because contour lines cross ridge or valley lines at right angles, which is at an angle of \\(90^\\circ\\). This is a fundamental principle in topographic mapping, where contour lines represent elevation changes.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 2085,
+      "question": "Rankine's deflection angle in minutes is obtained by multiplying the length of the chord by ............",
+      "question_image": null,
+      "options": {
+        "A": "degree of the curve",
+        "B": "square of the degree of the curve",
+        "C": "inverse of the degree of the curve",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 3,
+      "id": 2082,
+      "question": "The representative fraction \\(\\frac{1}{2500}\\) means that the scale is ............",
+      "question_image": null,
+      "options": {
+        "A": "1 cm = 0.25 m",
+        "B": "1 cm = 2.5 m",
+        "C": "1 cm = 25 m",
+        "D": "1 cm = 250 m"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 2081,
+      "question": "When 1 cm on a map represents 10 m on the ground, the representative fraction of the scale is ...",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{1}{10}\\)",
+        "B": "\\(\\frac{1}{100}\\)",
+        "C": "\\(\\frac{1}{1000}\\)",
+        "D": "\\(\\frac{1}{10000}\\)"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 2072,
+      "question": "An imaginary line lying throughout on the surface of the earth and preserving a constant inclination to the horizontal, is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "contour line",
+        "B": "contour gradient",
+        "C": "level line",
+        "D": "line of gentle slope"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 2071,
+      "question": "In case of double line river, contours are ..........",
+      "question_image": null,
+      "options": {
+        "A": "stopped at the banks of the river",
+        "B": "stopped at the edge of the river",
+        "C": "drawn across the water",
+        "D": "drawn by parabolic curves having their vertex at the centre of the water"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 2069,
+      "question": "Direct method of contouring is ..........",
+      "question_image": null,
+      "options": {
+        "A": "a quick method",
+        "B": "adopted for large surveys only",
+        "C": "most accurate method",
+        "D": "suitable for hilly terrain"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 2068,
+      "question": "A series of closely spaced contour lines represents a ..........",
+      "question_image": null,
+      "options": {
+        "A": "steep slope",
+        "B": "gentle slope",
+        "C": "uniform slope",
+        "D": "plane surface"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 2060,
+      "question": "<p>Location of contour gradient for a highway is best set out from ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>ridge down the hill</p>",
+        "B": "<p>saddle sown the hill</p>",
+        "C": "<p>bottom to the saddle</p>",
+        "D": "<p>bottom to the ridge</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 2058,
+      "question": "Contour lines look to cross each other in case of ..........",
+      "question_image": null,
+      "options": {
+        "A": "an overhanging cliff",
+        "B": "a dam of vertical face",
+        "C": "a steep hill",
+        "D": "a deep valley"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 2057,
+      "question": "Contour lines ..........",
+      "question_image": null,
+      "options": {
+        "A": "end abruptly",
+        "B": "cross each other",
+        "C": "are uniformly spaced",
+        "D": "close somewhere"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 2055,
+      "question": "A contour map of the area is essential before proceeding with the construction of ..........",
+      "question_image": null,
+      "options": {
+        "A": "a building",
+        "B": "a swimming pool",
+        "C": "a dam",
+        "D": "a bridge"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 2030,
+      "question": "<p>When several contours coincide, it indicates ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a vertical cliff</p>",
+        "B": "<p>a valley</p>",
+        "C": "<p>a ridge</p>",
+        "D": "<p>a saddle</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 2086,
+      "question": "<p>An ideal transition curve is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>cubic parabola</p>",
+        "B": "<p>cubic spiral</p>",
+        "C": "<p>clothoid spiral</p>",
+        "D": "<p>true spiral</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 2134,
+      "question": "<p>The tacheometric method of contouring is particularly suitable ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>when a contoured map of hill is required</p>",
+        "B": "<p>when the area is not very extensive</p>",
+        "C": "<p>in surfaces of roads or railways</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 3881,
+      "question": "<p>A contour map of the area is essential before proceeding with the construction of</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a building</p>",
+        "B": "<p>a swimming pool</p>",
+        "C": "<p>a dam</p>",
+        "D": "<p>a bridge.</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>A <strong>contour map</strong> shows the elevation and slope of the ground. It is especially important before constructing a <strong>dam</strong>, because it helps determine:</p><ul><li>The suitable location and alignment of the dam</li><li>The shape and size of the reservoir</li><li>The <strong>catchment and inundation area</strong></li><li>Reservoir capacity</li><li>Ground slopes and drainage patterns</li></ul><p>For a dam, detailed knowledge of the <strong>topography and contours</strong> is essential for planning and design.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 9029,
+      "question": "The representation of general topography of a very flat terrain is possible only ............",
+      "question_image": null,
+      "options": {
+        "A": "by drawing contours at large interval",
+        "B": "by drawing contours at small interval",
+        "C": "by giving spot levels at large interval",
+        "D": "by giving spot levels to features at close interval"
+      },
+      "correct_answer": "D",
+      "solution": "In very flat terrains, accurate representation of topography requires giving spot levels at close intervals. This ensures that even minor elevation changes are captured, which is essential for understanding the terrain. Thus, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 18,
+      "id": 3469,
+      "question": "<p>The suitable contour interval for a map with scale 1:10000 is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2.5 m</p>",
+        "B": "<p>5 m</p>",
+        "C": "<p>10 m</p>",
+        "D": "<p>20 m</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>\\(Concept:\\)</p><p>\\[<br>\\text{Contour Interval} = \\frac{25}{\\text{No. of cm per km}} \\; (\\text{metres})<br>\\]</p><p>Also,</p><p>\\[<br>\\text{Contour Interval} = \\frac{50}{\\text{No. of inches per mile}} \\; (\\text{feet})<br>\\]</p><p>\\(Calculation:\\)</p><p>For the scale \\(1:10000\\)</p><p>\\[<br>1 \\text{ cm represents } 10000 \\text{ cm}<br>\\]</p><p>\\[<br>1 \\text{ cm} = 10000 \\times 10^{-5} \\text{ km} = 0.1 \\text{ km}<br>\\]</p><p>\\[<br>\\therefore 1 \\text{ cm represents } 0.1 \\text{ km}<br>\\]</p><p>\\[<br>\\therefore 1 \\text{ km represents } 10 \\text{ cm}<br>\\]</p><p>\\[<br>\\text{Contour Interval} = \\frac{25}{10} = 2.5 \\text{ m}<br>\\]</p><p>\\[<br>\\boxed{\\text{Contour Interval} = 2.5 \\text{ m}}<br>\\]</p><p>Hence, the most appropriate answer is \\(2.5 m\\). Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 2656,
+      "question": "<p>Which of the following methods of contouring is most suitable for hilly terrain?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Direct method</p>",
+        "B": "<p>Square method</p>",
+        "C": "<p>Cross section method</p>",
+        "D": "<p>Tacheometric method</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the Tacheometric method is particularly effective in hilly terrain. This method allows for rapid measurement of distances and elevations using a theodolite and a leveling staff, making it suitable for areas with steep slopes and irregular topography. Unlike other methods, it minimizes the need for extensive ground surveying, which can be challenging in hilly regions. Therefore, the Tacheometric method is the most appropriate choice for contouring in such environments.</p><p>\\[<br>\\text{The tacheometric method of contouring is most suitable for hilly and undulating terrain.}<br>\\]</p><p>\\[<br>\\text{In hilly terrain, direct measurement of distances and elevations is difficult and time-consuming.}<br>\\]</p><p>\\[<br>\\text{Tacheometry allows horizontal distances and differences in elevation to be determined rapidly.}<br>\\]</p><p>\\[<br>\\therefore\\ \\boxed{\\text{Tacheometric method is most suitable for hilly terrain.}}<br>\\]</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 2581,
+      "question": "Which one of the following methods can be used for contour interpolation?",
+      "question_image": null,
+      "options": {
+        "A": "Estimation method",
+        "B": "Arithmetical calculation method",
+        "C": "Graphical method",
+        "D": "All of these"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 2580,
+      "question": "A pass or a saddle in a mountainous region ..........",
+      "question_image": null,
+      "options": {
+        "A": "contains two ridge lines",
+        "B": "contains two valleys",
+        "C": "the lowest point of the ridge lines coincides with the highest point of the valley point",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 2567,
+      "question": "<p>In direct method of contouring, the process of locating or identifying points lying on a contour is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>ranging</p>",
+        "B": "<p>centering</p>",
+        "C": "<p>horizontal control</p>",
+        "D": "<p>vertical control</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 2566,
+      "question": "The contour interval depends upon the ..........",
+      "question_image": null,
+      "options": {
+        "A": "nature of the ground",
+        "B": "scale of map",
+        "C": "purpose and extent of survey",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 2186,
+      "question": "<p>Ranging in chain survey means ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>looking at an isolated</p>",
+        "B": "<p>establishing an intermediate point on the line</p>",
+        "C": "<p>determining the distance between end points</p>",
+        "D": "<p>determining the offset distance</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>In chain surveying, ranging refers to the process of establishing intermediate points along a survey line. This is crucial for ensuring that the line is straight and accurately measured. By placing these points, surveyors can maintain alignment and ensure that measurements between endpoints are precise. Therefore, the correct answer is B, as it directly describes the purpose of ranging in chain surveying.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 25,
+      "id": 2162,
+      "question": "The curvature of the earth's surface is taken into account only if the extent of survey is more than ..........",
+      "question_image": null,
+      "options": {
+        "A": "100 sq km",
+        "B": "160 sq km",
+        "C": "200 sq km",
+        "D": "260 sq km"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 2136,
+      "question": "<p>In indirect method of contouring, the best method of interpolation if contours ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>by graphical method</p>",
+        "B": "<p>by estimation</p>",
+        "C": "<p>by arithmetical calculation</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 2135,
+      "question": "The space of cross-sections in a hilly country is usually ..........",
+      "question_image": null,
+      "options": {
+        "A": "5 m",
+        "B": "10 m",
+        "C": "15 m",
+        "D": "20 m"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 2029,
+      "question": "The horizontal distance between any two consecutive contours is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "vertical equivalent",
+        "B": "horizontal equivalent",
+        "C": "contour interval",
+        "D": "contour gradient"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 2028,
+      "question": "The vertical distance between any two consecutive contours is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "vertical equivalent",
+        "B": "horizontal equivalent",
+        "C": "contour interval",
+        "D": "contour gradient"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 1888,
+      "question": "Volume of the earth work may be calculated by ..........",
+      "question_image": null,
+      "options": {
+        "A": "mean areas",
+        "B": "end areas",
+        "C": "prismoidal formula",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 1887,
+      "question": "If \\(d\\) is the distance between equidistant odd ordinates, the Simpson's rule for the areas is ........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{d}{2}[h_1 + h_n + 2(h_3 + h_5 + \\ldots + h_{n-2}) + 4(h_2 + h_4 + \\ldots + h_{n-1})]\\)",
+        "B": "\\(\\frac{d}{3}[h_1 + h_n + 2(h_3 + h_5 + \\ldots + h_{n-2}) + 4(h_2 + h_4 + \\ldots + h_{n-1})]\\)",
+        "C": "\\(\\frac{d}{6}[h_1 + h_n + 2(h_2 + h_4 + \\ldots + h_{n-2}) + 4(h_3 + h_5 + \\ldots + h_{n-1})]\\)",
+        "D": "\\(\\frac{d}{6}[h_1 + h_n + 2(h_3 + h_5 + \\ldots + h_{n-2}) + 4(h_3 + h_5 + \\ldots + h_{n-1})]\\)"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 32,
+      "id": 1883,
+      "question": "The properties of autogenous curve for automobiles are given by ..........",
+      "question_image": null,
+      "options": {
+        "A": "true spiral",
+        "B": "bernoulli's lemniscate",
+        "C": "cubic parabola",
+        "D": "clothoid spiral"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 1882,
+      "question": "<p>Perpendicular offset from a tangent to the junction of a transition curve and circular curve is equal to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>shift</p>",
+        "B": "<p>twice the shift</p>",
+        "C": "<p>thrice the shift</p>",
+        "D": "<p>four times the shift</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 1873,
+      "question": "In route surveys, the most suitable method of contouring is ..........",
+      "question_image": null,
+      "options": {
+        "A": "by squares",
+        "B": "by radial lines",
+        "C": "by cross-section",
+        "D": "by tacheometer"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 1854,
+      "question": "<p>The horizontal equivalent which is a term generally used in contoured map is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the least distance between two consecutive contours</p>",
+        "B": "<p>the greatest distance between two consecutive contours</p>",
+        "C": "<p>the mean distance between two consecutive contours</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 1841,
+      "question": "<p>For preparation of contour plan for a route survey ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>method of squares is used</p>",
+        "B": "<p>method of trace contour is used</p>",
+        "C": "<p>method of cross profile is used</p>",
+        "D": "<p>indirect method of contouring is used</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 37,
+      "id": 1840,
+      "question": "The best method of interpolation of contours, is by ..........",
+      "question_image": null,
+      "options": {
+        "A": "estimation",
+        "B": "graphical means",
+        "C": "computation",
+        "D": "all of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 1839,
+      "question": "<p>Two hill tops A and B 20 km apart are intervened by a third top C. If the top most contour of the three hill tops are of the same value, state whether the line of sight AB ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>passes above the hill top C</p>",
+        "B": "<p>passes below the hill top C</p>",
+        "C": "<p>grazes the hill top C</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 39,
+      "id": 1838,
+      "question": "<p>Deviation of the actual road gradient from the proposed contour gradient uphill side, involves ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>embankment on the centre line</p>",
+        "B": "<p>excavation on the centre line</p>",
+        "C": "<p>earth work on the centre line</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 1823,
+      "question": "The shape of vertical curve generally provided is ..........",
+      "question_image": null,
+      "options": {
+        "A": "circular",
+        "B": "parabolic",
+        "C": "spiral",
+        "D": "elliptical"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 1787,
+      "question": "The method generally preferred to for contouring an undulating area, is ............",
+      "question_image": null,
+      "options": {
+        "A": "chain surveying",
+        "B": "plane table surveying",
+        "C": "tacheometrical surveying",
+        "D": "compass surveying"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 1889,
+      "question": "The trapezoidal rule of volumes \\(V\\) of an embankment divided into a number of sections equidistant \\(D\\), is given by ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(V = D \\left[ \\frac{A_1 + A_n}{2} + A_2 + A_3 + \\ldots + A_{n-1} \\right]\\)",
+        "B": "\\(V = D \\left[ \\frac{A_1 + A_n}{4} + A_2 + A_3 + \\ldots + A_{n-1} \\right]\\)",
+        "C": "\\(V = \\frac{D}{2}[A_1 + A_n + 2(A_2 + A_1 + \\ldots + A_{n-1}) + 4(A_3 + A_5 + \\ldots + A_{n-2})]\\)",
+        "D": "\\(V = \\frac{D}{2}[A_1 + A_n + 4(A_2 + A_4 + \\ldots + A_{n-1}) + 4(A_3 + A_5 + \\ldots + A_{n-2})]\\)"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 1905,
+      "question": "<p>Contour lines cross ridge or valley lines at ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>30°</p>",
+        "B": "<p>45°</p>",
+        "C": "<p>60°</p>",
+        "D": "<p>90°</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 1933,
+      "question": "In order to determine the natural features such as valleys, rivers, lakes, etc., the surveying preferred is ............",
+      "question_image": null,
+      "options": {
+        "A": "city surveying",
+        "B": "location surveying",
+        "C": "cadastral surveying",
+        "D": "topographical surveying"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 1930,
+      "question": "Closed contours of decreasing values toward their centre, represent ............",
+      "question_image": null,
+      "options": {
+        "A": "a hill",
+        "B": "a depression",
+        "C": "a saddle or pass",
+        "D": "a river bed"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 1929,
+      "question": "Contours of different elevations may cross each other only in the case of ............",
+      "question_image": null,
+      "options": {
+        "A": "an overhanging cliff",
+        "B": "a vertical cliff",
+        "C": "a saddle",
+        "D": "an inclined plane"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 1927,
+      "question": "<p>Straight, parallel and widely spaced contours represent ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a steep surface</p>",
+        "B": "<p>a flat surface</p>",
+        "C": "<p>an inclined plane surface</p>",
+        "D": "<p>curved surface</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Contour lines indicate the slope of the ground:</p><ul><li><strong>Straight, parallel, and widely spaced contours</strong> → <strong>Uniform gentle slope (inclined plane surface)</strong>&nbsp;</li><li><strong>Straight, parallel, and closely spaced contours</strong> → <strong>Uniform steep slope</strong></li><li><strong>Very widely spaced contours</strong> → Nearly flat ground</li><li><strong>Curved contours</strong> → Irregular or curved surface</li></ul><p>Since the contours are <strong>straight and parallel</strong>, the surface is a <strong>plane</strong>, and because they are <strong>widely spaced</strong>, the slope is <strong>gentle</strong>.</p><p><strong>Therefore, the correct answer is: &nbsp;an inclined plane surface</strong></p>",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 1926,
+      "question": "The direction of steepest slope on a contour, is ............",
+      "question_image": null,
+      "options": {
+        "A": "along the contour",
+        "B": "at an angle of 45° to the contour",
+        "C": "at right angles to the contour",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 1925,
+      "question": "<p>Contour interval, within the limits of a map ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>may be kept constant</p>",
+        "B": "<p>may not be kept constant</p>",
+        "C": "<p>&nbsp;must be kept constant</p>",
+        "D": "<p>may vary according to the configuration</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 1924,
+      "question": "<p>The representation of general topography of a very flat terrain is possible only ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>by drawing contours at large interval</p>",
+        "B": "<p>by drawing contours at small interval</p>",
+        "C": "<p>by giving spot levels at large interval</p>",
+        "D": "<p>by giving spot levels to features at close interval</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>To represent the general topography of a very flat terrain accurately, it is essential to provide spot levels at close intervals. This is because flat terrains have minimal elevation changes, and using spot levels allows for precise measurements of the terrain's surface. Drawing contours at large intervals (option A) or even small intervals (option B) may not capture the subtle variations in elevation effectively. Similarly, giving spot levels at large intervals (option C) would miss critical details. Therefore, option D is the best choice as it ensures a detailed representation of the terrain's characteristics.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 51,
+      "id": 1923,
+      "question": "The contour interval is kept inversely proportional to ..........",
+      "question_image": null,
+      "options": {
+        "A": "time and expense of field work",
+        "B": "steepness of the configuration of the area",
+        "C": "scale of the map",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 1922,
+      "question": "The constant vertical distance between two adjacent contours, is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "horizontal interval",
+        "B": "horizontal equivalent",
+        "C": "vertical equivalent",
+        "D": "contour interval"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 1920,
+      "question": "<p>An imaginary line joining the points of equal elevation on the surface of the earth, represents ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>contour surface</p>",
+        "B": "<p>contour gradient</p>",
+        "C": "<p>&nbsp;contour line</p>",
+        "D": "<p>level line</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 1919,
+      "question": "For the construction of highway (or railway) ..........",
+      "question_image": null,
+      "options": {
+        "A": "longitudinal section are required",
+        "B": "cross sections are required",
+        "C": "both longitudinal and cross sections are required",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 1911,
+      "question": "Which of the following methods of offsets involves less measurements on the ground?",
+      "question_image": null,
+      "options": {
+        "A": "Method of perpendicular offsets",
+        "B": "Method of ties",
+        "C": "All involve equal measurements on the ground",
+        "D": "Method of oblique offsets"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 1748,
+      "question": "<p>The suitable contour interval for a map with scale 1 : 10000 is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2 m</p>",
+        "B": "<p>5 m</p>",
+        "C": "<p>10 m</p>",
+        "D": "<p>20 m</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 3462,
+      "question": "<p>Contour interval, within the limits of a map ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>may be kept constant</p>",
+        "B": "<p>may not be kept constant</p>",
+        "C": "<p>must be kept constant</p>",
+        "D": "<p>may vary according to the configuration</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the contour interval on a map must be kept constant to maintain uniformity in representing elevation changes. This ensures that the map accurately reflects the terrain's topography without confusion or misinterpretation.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 3461,
+      "question": "<p>The representation of general topography of a very flat terrain is possible only ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>by drawing contours at large interval</p>",
+        "B": "<p>by drawing contours at small interval</p>",
+        "C": "<p>by giving spot levels at large interval</p>",
+        "D": "<p>by giving spot levels to features at close interval</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Very flat terrains have a minimum little elevation difference over a large area.&nbsp;<br>Hence spacing between two contour lines is also very large. Therefore giving spot levels at close intervals will give a better representation of very flat terrains.</p>",
+      "difficulty": 2
+    }
+  ]
+}

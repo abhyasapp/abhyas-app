@@ -1,0 +1,1898 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Estimating norms and rate analysis",
+  "chapter_id": 190,
+  "count": 126,
+  "questions": [
+    {
+      "number": 1,
+      "id": 3318,
+      "question": "<p>One metric horse power is equal to</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1.36 kW</p>",
+        "B": "<p>0.736 kW</p>",
+        "C": "<p>1.736 kW</p>",
+        "D": "<p>0.75 kW</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 6715,
+      "question": "<p>Normally the ratio of span to effective depth of a beam is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10 to 12</p>",
+        "B": "<p>4 to 8</p>",
+        "C": "<p>15 to 20</p>",
+        "D": "<p>8 to 10</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the typical ratio of span to effective depth for beams in structural engineering is generally accepted to be between 10 to 12. This ratio ensures that the beam has sufficient strength and stiffness to support the loads applied to it without excessive deflection. A ratio of 10 to 12 provides a balance between material efficiency and structural performance, making it a common guideline in design standards.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 3,
+      "id": 6717,
+      "question": "<p>The unit weight of RCC in kg/m³ is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1200</p>",
+        "B": "<p>1800</p>",
+        "C": "<p>2500</p>",
+        "D": "<p>3000</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the unit weight of Reinforced Cement Concrete (RCC) is approximately 2500 kg/m³. This value is commonly used in structural calculations and material specifications.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 6726,
+      "question": "In case of laying gullies, siphons, intercepting traps; the cost includes ............",
+      "question_image": null,
+      "options": {
+        "A": "setting and laying",
+        "B": "bed concreting",
+        "C": "connection to drains",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The cost of laying gullies, siphons, and intercepting traps includes all associated tasks: setting and laying, bed concreting, and connection to drains. Therefore, option D is the correct choice as it encompasses all necessary components.",
+      "difficulty": 2
+    },
+    {
+      "number": 5,
+      "id": 6760,
+      "question": "<p>In general for analysis of rates the reduction in volume of wet mixed mortar over the sum total volume of ingredient material is taken as ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>5 %</p>",
+        "B": "<p>10 %</p>",
+        "C": "<p>25 %</p>",
+        "D": "<p>50 %</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the reduction in volume of wet mixed mortar over the sum total volume of ingredient material is generally taken as 25 %, accounting for the compaction and settling of materials.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 6,
+      "id": 6773,
+      "question": "The number of standard modular bricks required to make 1 m³ of masonry is ..........",
+      "question_image": null,
+      "options": {
+        "A": "480",
+        "B": "500",
+        "C": "520",
+        "D": "540"
+      },
+      "correct_answer": "B",
+      "solution": "To calculate the number of standard modular bricks needed for 1 m³ of masonry, we consider the size of each brick and the mortar space. The calculation shows that approximately \text{500 bricks} are required, making option B correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 7,
+      "id": 6774,
+      "question": "The expected out turn of cement concrete 1 : 2 : 4 per mason per day is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1.5 m³",
+        "B": "2.5 m³",
+        "C": "3.5 m³",
+        "D": "5.0 m³"
+      },
+      "correct_answer": "D",
+      "solution": "The expected output of cement concrete with a mix ratio of 1:2:4 is typically around \text{5.0 m³} per mason per day, which is a standard industry estimate, thus option D is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 6794,
+      "question": "The unit of measurement of long thin work like skirting, handrill, cornice, copping, bedding, etc. ..........",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "kg",
+        "C": "m²",
+        "D": "per m"
+      },
+      "correct_answer": "D",
+      "solution": "Long thin works like skirting and cornice are measured in linear meters, denoted as \text{per m}. This unit is appropriate for measuring length, making option D correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 6795,
+      "question": "The unit of measurement of thin, shallow surface work like DPC, shutter, plaster, etc. is ..........",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "kg",
+        "C": "m²",
+        "D": "per m"
+      },
+      "correct_answer": "C",
+      "solution": "Thin, shallow surface work such as plastering is measured in square meters, denoted as \text{m}^2. This unit represents area, making option C the correct choice.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 6699,
+      "question": "<p>While mixing cement mortar by volume, the volume of a cement bag is specified as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>50 litres</p>",
+        "B": "<p>35 litres</p>",
+        "C": "<p>0.050 cu m</p>",
+        "D": "<p>0.35 cu m</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because a standard cement bag typically has a volume of 35 litres. This is a common specification in construction and masonry work, making it the most widely accepted volume for a cement bag.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 6698,
+      "question": "<p>In specification of earth work in foundation trenches, drains, etc. specified lead is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>30 m</p>",
+        "B": "<p>15 m</p>",
+        "C": "<p>50 m</p>",
+        "D": "<p>100 m</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because in construction specifications, the standard lead for earthwork in foundation trenches, drains, etc., is typically set at 30 meters. This lead distance is used to determine the cost and logistics of moving excavated material.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 6656,
+      "question": "Whenever colour washing on a.c. corrugated sheets is done, in the estimation the plan area of the sheets is increased by ..........",
+      "question_image": null,
+      "options": {
+        "A": "5%",
+        "B": "10%",
+        "C": "15%",
+        "D": "20%"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because during color washing of a.c. corrugated sheets, the plan area is increased by 20%. This adjustment is necessary to ensure adequate coverage of the surface.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 6671,
+      "question": "<p>In standard notation which of the following is prismsoidal formula for earthwork calculations ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>V = \\(\\frac{L}{6}(A_1 + A_2 + 4A_m)\\)</p>",
+        "B": "<p>V = \\(\\frac{L}{4}(A_1 + A_2 + A_m)\\)</p>",
+        "C": "<p>V = \\(\\frac{L}{3}(A_1 + A_2 + A_m)\\)</p>",
+        "D": "<p>V = \\(\\frac{L}{2}(A_1 + A_2)\\)</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The prismsoidal formula for earthwork calculations is given by \\( V = \\frac{L}{6}(A_1 + A_2 + 4A_m) \\), where \\( L \\) is the length between the two cross-sections, \\( A_1 \\) and \\( A_2 \\) are the end areas, and \\( A_m \\) is the mid-section area. Thus, the correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 14,
+      "id": 6680,
+      "question": "The defect liability period in construction norms for rate analysis is ..........",
+      "question_image": null,
+      "options": {
+        "A": "4 year",
+        "B": "3 year",
+        "C": "2 year",
+        "D": "1 year"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the defect liability period in construction norms is typically set at 1 year. This period allows for the identification and rectification of defects that may arise after the completion of the project.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 6684,
+      "question": "The unit of measurement of electric wire (diameter specified) is ............",
+      "question_image": null,
+      "options": {
+        "A": "kg",
+        "B": "m²",
+        "C": "m³",
+        "D": "per m"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the unit of measurement for electric wire, when the diameter is specified, is typically measured as 'per meter' (per m), indicating the length of wire needed.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 6685,
+      "question": "The unit of measurement of supply of sand, surkhi, brick blast is ............",
+      "question_image": null,
+      "options": {
+        "A": "kg",
+        "B": "m²",
+        "C": "m³",
+        "D": "per m"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the unit of measurement for the supply of sand, surkhi, and brick blast is measured in cubic meters (m³), which accounts for the volume of these materials.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 6688,
+      "question": "<p>The rate analysis norms prepared by ministry of physical infrastructure and transport, government of Nepal includes ..............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>labour and material</p>",
+        "B": "<p>labour, material and machine</p>",
+        "C": "<p>labour, material and supervision charges</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the rate analysis norms prepared by the ministry of physical infrastructure and transport in Nepal typically include costs associated with labour, material, and machine usage. This comprehensive approach ensures that all essential components for project costing are considered, which is crucial for accurate budgeting and resource allocation in construction projects.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 18,
+      "id": 6692,
+      "question": "<p>The document unit of measurement of binding wire in RCC work is measured in ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>m³</p>",
+        "B": "<p>gm</p>",
+        "C": "<p>quintal</p>",
+        "D": "<p>per m</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the unit of measurement for binding wire in RCC work is typically measured as quintal, reflecting the length of wire required for construction.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 6695,
+      "question": "<p>The quantity of lime required for one coat of whitewashing of plastered surface of 100 m² will be .......</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10 kg</p>",
+        "B": "<p>7.5 kg</p>",
+        "C": "<p>5 kg</p>",
+        "D": "<p>2.5 kg</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the standard quantity of lime required for one coat of whitewashing is approximately 10 kg per 100 m² of surface area. This is based on typical construction practices where lime is used for whitewashing plastered surfaces.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 6827,
+      "question": "Filling work in trenches shall be carried out in layers of thickness not more than ..........",
+      "question_image": null,
+      "options": {
+        "A": "500 mm",
+        "B": "200 mm",
+        "C": "300 mm",
+        "D": "400 mm"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because filling work in trenches should be carried out in layers not exceeding 200 mm in thickness. This practice helps ensure proper compaction and stability of the fill material.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 6914,
+      "question": "During calculation of RCC, the amount of steel deducted is ..........",
+      "question_image": null,
+      "options": {
+        "A": "0% of steel",
+        "B": "1% of steel",
+        "C": "2% of steel",
+        "D": "3% of steel"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because during the calculation of Reinforced Cement Concrete (RCC), the amount of steel deducted is considered to be 0% of the steel, as no deduction is typically made for the steel reinforcement in standard practices.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 7130,
+      "question": "Pick up the item whose weight is added to the weight or respective item, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "cleats",
+        "B": "brackets",
+        "C": "bolts",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because all of the items listed, including cleats, brackets, and bolts, contribute to the overall weight of the respective items in construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 7138,
+      "question": "<p>For 100 square metres of plastered surface, the quantity of lime required for one coat of white washing will be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10 kg</p>",
+        "B": "<p>6.5 kg</p>",
+        "C": "<p>5 kg</p>",
+        "D": "<p>100 kg</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>To determine the quantity of lime required for white washing, we use the standard estimation that approximately 10 kg of lime is needed for every 100 square metres of plastered surface. Given that the surface area is 100 square metres, the calculation confirms that the required quantity of lime is indeed 10 kg. Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 7143,
+      "question": "The gradual reduction in value with age of a property is known as ........",
+      "question_image": null,
+      "options": {
+        "A": "devaluation",
+        "B": "revaluation",
+        "C": "depreciation",
+        "D": "appreciation"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is D because the valuation of a building depends on multiple factors including its structure and durability, size, shape, type, and the quality of materials used. All these aspects contribute to the overall value assessment of the property.",
+      "difficulty": 2
+    },
+    {
+      "number": 25,
+      "id": 7145,
+      "question": "The cost of machine is Rs. 50,000 with a useful life of 10 years. Its depreciated cost, after 5 years, if the salvage value is Rs. 10,000 on straight line basis, will be ........",
+      "question_image": null,
+      "options": {
+        "A": "35,000",
+        "B": "30,000",
+        "C": "45,000",
+        "D": "25,000"
+      },
+      "correct_answer": "B",
+      "solution": "Using the straight line depreciation method, the annual depreciation is \\(\\frac{50,000 - 10,000}{10} = 4,000\\). After 5 years, the total depreciation is \\(5 \\times 4,000 = 20,000\\). Therefore, the depreciated cost is \\(50,000 - 20,000 = 30,000\\).",
+      "difficulty": 2
+    },
+    {
+      "number": 26,
+      "id": 7146,
+      "question": "Original cost of property minus depreciation is ........",
+      "question_image": null,
+      "options": {
+        "A": "book value",
+        "B": "salvage value",
+        "C": "rateable value",
+        "D": "obsolescence value"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the original cost of property minus depreciation is referred to as the book value. This value represents the net worth of the property after accounting for depreciation over time.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 7172,
+      "question": "<p>For 100 sq. m cement concrete (1 : 2 : 4) 4 cm thick floor, the quantity of cement required is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.90 m³</p>",
+        "B": "<p>0.94 m³</p>",
+        "C": "<p>0.98 m³</p>",
+        "D": "<p>1.00 m³</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>\\[<br>\\text{Volume} = 100 \\times 0.04 = 4 \\text{ m}^3,\\ \\text{Total parts} = 1+2+4=7,\\ \\text{Cement volume} = \\frac{1}{7} \\times 4 = 0.5714 \\text{ m}^3.\\]</p><p>\\[\\ \\text{Therefore, the answer is approximately } 0.94 \\text{ m}^3\\ (\\text{Option B}).<br>\\]</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 28,
+      "id": 3391,
+      "question": "<p>The number of corrugations per sheets in case of asbestos cement corrugated sheet is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>3</p>",
+        "B": "<p>5</p>",
+        "C": "<p>7</p>",
+        "D": "<p>10</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Asbestos sheet<br>1. Standard sheet width = 1.05m.<br>2. No. of corrugation= 7.<br>3. End lap= 15cm<br>4. Side lap= 4cm.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 3370,
+      "question": "<p>The rates analysis induces</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Materials, labour, vat, all taxes</p>",
+        "B": "<p>Materials, labour, contractor's overhead and profit</p>",
+        "C": "<p>Materials, labour, contractor's all taxes</p>",
+        "D": "<p>Materials and labour</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Rate analysis is the systematic process of determining the unit cost of a specific construction item by breaking it down into material, labor, equipment, overhead, and contractor profit.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 7118,
+      "question": "<p>If the bearing is not specified for the lintel, in the estimation it is usually taken as ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>thickness of lintel subjected to a minimum value of 12 cm</p>",
+        "B": "<p>\\(\\frac{3}{4}\\) of lintel thickness or 12 cm whichever is larger</p>",
+        "C": "<p>\\(\\frac{1}{2}\\) of lintel thickness</p>",
+        "D": "<p>15 cm</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because if the bearing is not specified for the lintel, it is usually taken as the lintel thickness of 12 cm, whichever is larger, ensuring structural integrity.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 31,
+      "id": 7113,
+      "question": "The unit of measurement of 75 mm thick PCC is ..........",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "kg",
+        "C": "m²",
+        "D": "per m"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the unit of measurement for 75 mm thick PCC (Plain Cement Concrete) is square meters (m²). This measurement is used to calculate the area covered by the concrete layer.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 6976,
+      "question": "In the rate analysis norms of Nepal, the provision for contractor's overhead and profit cost is ..........",
+      "question_image": null,
+      "options": {
+        "A": "5%",
+        "B": "10%",
+        "C": "15%",
+        "D": "2.5%"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the provision for contractor's overhead and profit cost in the rate analysis norms of Nepal is typically set at 15%, which combines both overhead and profit margins for contractors.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 6977,
+      "question": "In the rate analysis norms of Nepal, the provision for contractor's profit is ..........",
+      "question_image": null,
+      "options": {
+        "A": "5%",
+        "B": "10%",
+        "C": "15%",
+        "D": "2.5%"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the provision for contractor's profit in the rate analysis norms of Nepal is generally set at 10%, allowing contractors to earn a reasonable return on their work.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 6978,
+      "question": "<p>In the rate analysis norms of Nepal, the provision for contractor's overhead cost is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>5%</p>",
+        "B": "<p>10%</p>",
+        "C": "<p>15%</p>",
+        "D": "<p>2.5%</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because, in the rate analysis norms of Nepal (According to Public Procurement Regulation, 2064 (14th Amendment), Schedule-1, the provision for contractor's overhead cost is set at 15%, which is a standard practice to ensure that contractors can cover their indirect costs.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 7010,
+      "question": "The unit of measurement of brick work in arches is ..........",
+      "question_image": null,
+      "options": {
+        "A": "m²",
+        "B": "kg",
+        "C": "m³",
+        "D": "per m"
+      },
+      "correct_answer": "C",
+      "solution": "For brick work in arches, the unit of measurement is also cubic meters (\text{m}^3) as it quantifies the volume of bricks used in construction. Hence, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 7011,
+      "question": "The unit of measurement of fair face brick work is ..........",
+      "question_image": null,
+      "options": {
+        "A": "m²",
+        "B": "kg",
+        "C": "m³",
+        "D": "per m"
+      },
+      "correct_answer": "C",
+      "solution": "The unit of measurement for fair face brick work is cubic meters (\text{m}^3) because it measures the volume of material used. Therefore, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 7021,
+      "question": "<p>1 Metric horse power is equal to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>756 watt</p>",
+        "B": "<p>746 watt</p>",
+        "C": "<p>736 watt</p>",
+        "D": "<p>750 watt</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Mechanical Horsepower HP(I) ≈ 745.7 W</p><p>&nbsp;Metric Horsepower HP(M) = 735.49875 W&nbsp;</p><p>Electrical Horsepower HP(E) = 746 W</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 7064,
+      "question": "The quantity of damp proof course (D.P.C.) is worked out in ..........",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "m²",
+        "C": "cm",
+        "D": "lump-sum"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the quantity of damp proof course (D.P.C.) is calculated in square meters (m²) as it pertains to the area covered by the damp proofing material in construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 7112,
+      "question": "The unit measurement of RCC works in shelves of jail (thickness and type specified) is ..........",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "kg",
+        "C": "m²",
+        "D": "per m"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the unit measurement for RCC (Reinforced Cement Concrete) works in shelves, when thickness and type are specified, is also in square meters (m²). This reflects the surface area involved in the construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 6654,
+      "question": "Whenever the whitewashing or distempering is done on corrugated iron sheets, in the estimation the plan are the sheets is increased by ..........",
+      "question_image": null,
+      "options": {
+        "A": "2%",
+        "B": "7%",
+        "C": "10%",
+        "D": "14%"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because when whitewashing or distempering corrugated iron sheets, the plan area is increased by 14%. This accounts for the additional surface area covered by the paint.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 1353,
+      "question": "<p>The quantity of wood for the shutters of doors and windows is calculated in&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>m²</p>",
+        "B": "<p>m³</p>",
+        "C": "<p>m</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The quantity of wood for shutters is typically calculated in square meters (\\(m^2\\)).</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 3294,
+      "question": "How many kilo-litres are there in one cubic metre?",
+      "question_image": null,
+      "options": {
+        "A": "0.5",
+        "B": "1",
+        "C": "10",
+        "D": "100"
+      },
+      "correct_answer": "B",
+      "solution": "There is 1 kilo-litre in one cubic metre.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 3301,
+      "question": "<p>The quantity of cement concrete damp-proofing course is measured in terms of</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>m</p>",
+        "B": "<p>m²</p>",
+        "C": "<p>m³</p>",
+        "D": "<p>lump-sum.</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the quantity of cement concrete damp-proofing course is measured in square meters. This measurement reflects the area that the damp-proofing will cover, which is essential for determining the amount of material needed for construction. Therefore, the appropriate unit for this measurement is area.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 3306,
+      "question": "Approximate weight of 1 cubic metre of sand is",
+      "question_image": null,
+      "options": {
+        "A": "800 kg",
+        "B": "1600 kg",
+        "C": "2400 kg",
+        "D": "3200 kg"
+      },
+      "correct_answer": "B",
+      "solution": "The approximate weight of 1 cubic metre of sand is typically around 1600 kg.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 3307,
+      "question": "Arrange the specific weights of wood (W), cement (C), steel (S) and coarse aggregate (A) in the increasing order",
+      "question_image": null,
+      "options": {
+        "A": "W-C-S-A",
+        "B": "W-C-A-S",
+        "C": "A-S-C-W",
+        "D": "A-C-S-W"
+      },
+      "correct_answer": "B",
+      "solution": "The correct increasing order based on typical weights is W-C-A-S.",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 3308,
+      "question": "An area of one hectare is equal to",
+      "question_image": null,
+      "options": {
+        "A": "10 m²",
+        "B": "100 m²",
+        "C": "1000 m²",
+        "D": "10000 m²"
+      },
+      "correct_answer": "D",
+      "solution": "One hectare is equal to 10000 m².",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 3309,
+      "question": "One hectare-metre represents a volume of",
+      "question_image": null,
+      "options": {
+        "A": "1000 m³",
+        "B": "10000 m³",
+        "C": "100000 m³",
+        "D": "1000000 m³"
+      },
+      "correct_answer": "B",
+      "solution": "One hectare-metre represents a volume of 10000 m³.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 3310,
+      "question": "<p>The cross-sectional area of 16 mm steel bar is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>200 mm²</p>",
+        "B": "<p>256 mm²</p>",
+        "C": "<p>100 mm²</p>",
+        "D": "<p>64 mm²</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The cross-sectional area of a 16 mm steel bar can be calculated using the formula for the area of a circle: \\(A = \\pi r^2\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 49,
+      "id": 3339,
+      "question": "Which of the following comes under general overhead?",
+      "question_image": null,
+      "options": {
+        "A": "amenities of workers",
+        "B": "travelling expenses",
+        "C": "interest on investment",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 3292,
+      "question": "<p>The weight of 10 mm diameter mild steel rod per metre length is equal to</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.22 kg</p>",
+        "B": "<p>0.32 kg</p>",
+        "C": "<p>0.42 kg</p>",
+        "D": "<p>0.62 kg</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The weight of a 10 mm diameter mild steel rod per metre length is approximately 0.62 kg.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 51,
+      "id": 2589,
+      "question": "<p>The minimum size of the pipe connected to septic tank is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>50 mm</p>",
+        "B": "<p>150 mm</p>",
+        "C": "<p>100 mm</p>",
+        "D": "<p>200 mm</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 1358,
+      "question": "<p>The nominal lead and lift allowed for the earthwork in the excavations of the foundations are</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>50 m and 2 m</p>",
+        "B": "<p>30 m and 2 m</p>",
+        "C": "<p>30 m and 1.5 m</p>",
+        "D": "<p>20 m and 1 m</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 1359,
+      "question": "<p>The number of standard modular bricks required to make 1 m³ of masonry is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>480</p>",
+        "B": "<p>500</p>",
+        "C": "<p>520</p>",
+        "D": "<p>540</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The number of standard modular bricks required to make 1 m³ of masonry is= 500</p><p>No. of local bricks=550 or 560</p><p>No. of Machine made Bricks=500</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 1367,
+      "question": "<p>When not specified, the volume of steel in R.C.C. work is taken as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1% to 1.6% of R.C.C. volume</p>",
+        "B": "<p>2% to 4% of R.C.C. volume</p>",
+        "C": "<p>4% to 6% of R.C.C. volume</p>",
+        "D": "<p>0.6% to 1.0% of R.C.C. volume</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>When not specified, the volume of steel in R.C.C. work is taken as <strong>0.6% to 1.0% of R.C.C. volume</strong>.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 1378,
+      "question": "<p>The plan of a building is in the form of a rectangle with centre line dimensions of outer walls as 9.7 m × 14.7 m. The thickness of the wall in super structure is 0.30 m. Then its plinth area is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>150 m²</p>",
+        "B": "<p>147 m²</p>",
+        "C": "<p>145.5 m²</p>",
+        "D": "<p>135.36 m².</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>See the solution</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 56,
+      "id": 1354,
+      "question": "<p>The quantity of soling is obtained in&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>m³</p>",
+        "B": "<p>m</p>",
+        "C": "<p>lump-sum</p>",
+        "D": "<p>\\(m^2\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The quantity of soling is typically measured in square meters (\\(m^2\\)).</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 1388,
+      "question": "<p>What is the minimum period for which the lime concrete in foundation be left wet without the construction of masonry over it?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>3 days</p>",
+        "B": "<p>5 days</p>",
+        "C": "<p>7 days</p>",
+        "D": "<p>15 days</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 1391,
+      "question": "<p>The volume of cement required for 10 m³ of brickwork in 1:6 cement mortar is approximately equal to&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{3}{7} m³\\)</p>",
+        "B": "<p>\\(\\frac{3}{6} m³\\)</p>",
+        "C": "<p>\\(\\frac{5}{8} m³\\)</p>",
+        "D": "<p>\\(\\frac{3}{4} m³\\)</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 3
+    },
+    {
+      "number": 59,
+      "id": 1496,
+      "question": "<p>In case of steel rolling shutters, for the estimation of painted area, the plain area is multiplied by</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{3}{4}\\)</p>",
+        "B": "<p>1</p>",
+        "C": "<p>\\(1\\frac{1}{4}\\)</p>",
+        "D": "<p>\\(1\\frac{1}{2}\\)</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 3343,
+      "question": "<p>A layer of dry brick put below the foundation concrete in the case of soft soil is called</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Soling</p>",
+        "B": "<p>Shoring</p>",
+        "C": "<p>D.p.c</p>",
+        "D": "<p>None of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 3344,
+      "question": "The size of the standard modular brick is",
+      "question_image": null,
+      "options": {
+        "A": "19cm*9cm*9cm",
+        "B": "20cm*9cm*9cm",
+        "C": "20cm*10cm*9cm",
+        "D": "20cm*10cm*10cm"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 6628,
+      "question": "<p>While doing analysis of rate, the number of bricks taken into account per cubic metre is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2000</p>",
+        "B": "<p>500</p>",
+        "C": "<p>100</p>",
+        "D": "<p>50</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because in construction, the standard number of bricks taken into account per cubic metre is approximately 500, which is based on the size and weight of standard bricks.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 6630,
+      "question": "<p>The total length of a cranked bar through a distance \\(D\\) at \\(45^{o}\\) in case of a beam of effective length \\(L\\), is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(L + 0.42 d\\)</p>",
+        "B": "<p>\\(L + 2 \\times 0.42 d\\)</p>",
+        "C": "<p>\\(L - 0.42 d\\)</p>",
+        "D": "<p>\\(L - 2 \\times 0.4 d\\)</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The total length of a cranked bar is calculated considering the effective length and additional length due to the angle. At an angle of 45 degrees, the additional length is given by the formula, resulting in the total length as ext{effective length} + 2 imes 0.42 d. Therefore, the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 64,
+      "id": 6631,
+      "question": "The rate of an item of work depends on ............",
+      "question_image": null,
+      "options": {
+        "A": "specifications of works",
+        "B": "specifications of materials",
+        "C": "proportion of mortar",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The rate of an item of work is influenced by various factors including specifications of works, specifications of materials, and the proportion of mortar used. Therefore, the correct answer is D, as all these factors contribute to the overall rate.",
+      "difficulty": 2
+    },
+    {
+      "number": 65,
+      "id": 6632,
+      "question": "In analysis of rates, contractor profit is taken at the rate of ............",
+      "question_image": null,
+      "options": {
+        "A": "1%",
+        "B": "5%",
+        "C": "10%",
+        "D": "20%"
+      },
+      "correct_answer": "C",
+      "solution": "In the analysis of rates, contractor profit is typically calculated at a standard rate, which is commonly set at 10%. This is a widely accepted practice in construction costing. Hence, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 6633,
+      "question": "While analyzing the rates, water charges are added on those items, which require water in construction and these charges are added at the rate of ............",
+      "question_image": null,
+      "options": {
+        "A": "1.5 %",
+        "B": "3%",
+        "C": "5%",
+        "D": "10%"
+      },
+      "correct_answer": "A",
+      "solution": "Water charges in construction are generally added at a rate of 1.5% for items that require water. This percentage is standard for calculating additional costs related to water usage. Thus, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 6634,
+      "question": "<p>How many mazdoors will be required for the disposal of 30 \\(\\text{cu m}\\) of surplus earth within a lead on 30 m in one day?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>5</p>",
+        "C": "<p>10</p>",
+        "D": "<p>30</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To determine the number of mazdoors required for disposing of 30 cu m of surplus earth, we need to know the capacity of each door. Assuming each door can handle a specific volume, we calculate the total needed based on the disposal requirement. If each door can handle 3 cu m, then we need 30/3 = 10 doors. Therefore, the correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 68,
+      "id": 6635,
+      "question": "Number of bricks usually carried by a truck is ............",
+      "question_image": null,
+      "options": {
+        "A": "2000",
+        "B": "4000",
+        "C": "4500",
+        "D": "7500"
+      },
+      "correct_answer": "B",
+      "solution": "Typically, a truck can carry a standard number of bricks, which is often around 4000 bricks. This capacity is based on the dimensions and weight of the bricks. Therefore, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 6647,
+      "question": "The weight of an item is measured correct to nearest ..........",
+      "question_image": null,
+      "options": {
+        "A": "0.25 kg",
+        "B": "0.50 kg",
+        "C": "0.75 kg",
+        "D": "1.00 kg"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the weight of an item is commonly measured to the nearest 1.00 kg for practical purposes in various applications, ensuring accuracy in weight estimation.",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 6623,
+      "question": "One cubic metre of mild steel weights about ..........",
+      "question_image": null,
+      "options": {
+        "A": "1000 kg",
+        "B": "3625 kg",
+        "C": "7850 kg",
+        "D": "12560 kg"
+      },
+      "correct_answer": "C",
+      "solution": "One cubic metre of mild steel weighs approximately 7850 kg. This value is derived from the density of mild steel, which is about 7.85 g/cm³. Thus, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 6621,
+      "question": "<p>The estimated quantity of cement required in cement mortar (1 : 6) per cubic metre will be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>5.6 bags</p>",
+        "B": "<p>4.8 bags</p>",
+        "C": "<p>8 bags</p>",
+        "D": "<p>3 bags</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 72,
+      "id": 6619,
+      "question": "<p>The quantity of cement concrete damp-proofing course is measured in terms of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>m</p>",
+        "B": "<p>m²</p>",
+        "C": "<p>m³</p>",
+        "D": "<p>lump-sum</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the quantity of cement concrete damp-proofing course is measured in square meters (m²), which represents the area covered by the material.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 3345,
+      "question": "The nominal lead and lift allowed for the earthwork in the excavation of the foundation are",
+      "question_image": null,
+      "options": {
+        "A": "50m and 2m",
+        "B": "30m and 2m",
+        "C": "30m and 1.5m",
+        "D": "20m and 1m"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 3380,
+      "question": "<p>Find the value of year’s purchase to get Rs. 1 per year at the interest rate of 5%.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>25</p>",
+        "B": "<p>20</p>",
+        "C": "<p>15</p>",
+        "D": "<p>10</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>To find the value of year's purchase for receiving Rs. 1 per year at an interest rate of 5%, we use the formula for the present value of an annuity. The value of Year's Purchase is given by:<br>\\[<br>\\text{Value of Year's Purchase} = \\frac{1}{r}<br>\\]</p><p>where \\( r \\) is the rate of interest in decimal form.</p><p>Given,<br>\\[<br>r = 0.05<br>\\]</p><p>Substituting the value,<br>\\[<br>\\text{Value of Year's Purchase} = \\frac{1}{0.05} = 20<br>\\]</p><p>Therefore, the correct answer is B.<br>&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 3384,
+      "question": "Commonly adopted method of building valuation by commercial bank is basically based on",
+      "question_image": null,
+      "options": {
+        "A": "Lump-sum lost",
+        "B": "Plinth area cost",
+        "C": "Cubic content cost",
+        "D": "Detailed cost estimate"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 76,
+      "id": 3388,
+      "question": "The volume of sand in a normal truck can carry per trip is approximately",
+      "question_image": null,
+      "options": {
+        "A": "20-25 m²",
+        "B": "15-20 m³",
+        "C": "10-15 m³",
+        "D": "3-5 m³"
+      },
+      "correct_answer": "D",
+      "solution": "A normal truck can carry approximately 3-5 m³ of sand per trip.",
+      "difficulty": 2
+    },
+    {
+      "number": 77,
+      "id": 3415,
+      "question": "<p>The detention periods in septic tank is assumed</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>20 min</p>",
+        "B": "<p>25 min</p>",
+        "C": "<p>30 min</p>",
+        "D": "<p>40 min</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the typical detention period for a septic tank is commonly accepted to be around 30 minutes. This duration allows for adequate settling of solids and separation of liquids, ensuring effective treatment of wastewater. By maintaining this detention time, the tank can function efficiently, preventing overflow and ensuring proper filtration. Therefore, option C is the most accurate choice.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 3414,
+      "question": "<p>Thickness of plastering is usually</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>6mm</p>",
+        "B": "<p>12mm</p>",
+        "C": "<p>2.5mm</p>",
+        "D": "<p>40mm</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 6616,
+      "question": "Which of the following factor is a reason for need to provide for contingency in the cost estimate of a project?",
+      "question_image": null,
+      "options": {
+        "A": "Unreliability",
+        "B": "Uncertainty",
+        "C": "Underestimation",
+        "D": "Inflammation"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because uncertainty is a primary reason for including contingency in cost estimates, as it accounts for unforeseen expenses that may arise during a project.",
+      "difficulty": 2
+    },
+    {
+      "number": 80,
+      "id": 3367,
+      "question": "<p>Arrange the specific weights of the wood(w), cement(c), steel(s) and coarse aggregate(A) in increasing order</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>W-C-S-A</p>",
+        "B": "<p>W-C-A-S</p>",
+        "C": "<p>A-S-C-W</p>",
+        "D": "<p>A-C-S-W</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 81,
+      "id": 1478,
+      "question": "The unit weight in PCC in kg/m³ is",
+      "question_image": null,
+      "options": {
+        "A": "1200",
+        "B": "1800",
+        "C": "2400",
+        "D": "3000"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 1479,
+      "question": "<p>The unit weight of R.C.C. in kg/m³ is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1200</p>",
+        "B": "<p>2500</p>",
+        "C": "<p>2400</p>",
+        "D": "<p>3000</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The unit weight of R.C.C. is 2500 kg/m³ and PCC is 2400 kg/m³.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 1482,
+      "question": "<p>When it is not specified, the number of hold fasts for a door is usually taken as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>4</p>",
+        "C": "<p>6</p>",
+        "D": "<p>8</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 1483,
+      "question": "<p>The capacity of a flushing cistern is normally</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>12 to 15 litres</p>",
+        "B": "<p>20 to 25 litres</p>",
+        "C": "<p>30 to 40 litres</p>",
+        "D": "<p>1 to 5 litres</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 1484,
+      "question": "In the case of unsewered areas, an additional provision for septic tank is usually",
+      "question_image": null,
+      "options": {
+        "A": "1% of the building cost",
+        "B": "3 to 4% of the building cost",
+        "C": "10% of the building cost",
+        "D": "12 to 15% of the building cost"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 7003,
+      "question": "Approximate weight of 1 cubic metre of sand is ..........",
+      "question_image": null,
+      "options": {
+        "A": "800 kg",
+        "B": "1600 kg",
+        "C": "2400 kg",
+        "D": "3200 kg"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the approximate weight of 1 cubic metre of sand is around 1600 kg. This value is widely accepted in construction and material estimation.",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 7004,
+      "question": "If the total cost of material, labour and equipment of any work item is C, then unit of b item is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1.1 C",
+        "B": "1.15 C",
+        "C": "1.2 C",
+        "D": "1.3 C"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the unit cost of any work item is generally calculated by adding a markup to the total cost of materials, labor, and equipment, which is commonly set at 1.15 times the total cost.",
+      "difficulty": 2
+    },
+    {
+      "number": 88,
+      "id": 7005,
+      "question": "The number of handmade brick required for 1 m³ of brick work is ..........",
+      "question_image": null,
+      "options": {
+        "A": "500",
+        "B": "530",
+        "C": "560",
+        "D": "430"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the number of handmade bricks required for 1 m³ of brickwork is typically around 560 bricks. This figure accounts for the size and mortar gaps in brickwork.",
+      "difficulty": 2
+    },
+    {
+      "number": 89,
+      "id": 7006,
+      "question": "The expected out turn of half brick partition wall per mason per day is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1.5 m³",
+        "B": "2.0 m³",
+        "C": "4.0 m²",
+        "D": "5.0 m²"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the expected output for a mason working on half brick partition walls is approximately 5.0 m² per day. This is a standard measure in masonry work.",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 1397,
+      "question": "<p>The weight of cement in one bag is&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>45 kg</p>",
+        "B": "<p>50 kg</p>",
+        "C": "<p>60 kg</p>",
+        "D": "<p>65 kg</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 1383,
+      "question": "<p>The volume of cement in one bag is&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.067 m³</p>",
+        "B": "<p>0.050 m³</p>",
+        "C": "<p>0.035 m³</p>",
+        "D": "<p>0.025 m³</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 1379,
+      "question": "<p>When engineering departments undertake the works of other departments the amount charged towards design, supervision and execution etc., is called</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>work charged establishment</p>",
+        "B": "<p>contingencies</p>",
+        "C": "<p>service charges</p>",
+        "D": "<p>Centage charges.</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 93,
+      "id": 1348,
+      "question": "<p>The approximate cost of the complete labour as a percentage of the total cost of the building is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10%</p>",
+        "B": "<p>25%</p>",
+        "C": "<p>40%</p>",
+        "D": "<p>5%.</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 1497,
+      "question": "<p>The approximate weight of one cubic metre of mild steel is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1000 kg</p>",
+        "B": "<p>2400 kg</p>",
+        "C": "<p>7850 kg</p>",
+        "D": "<p>14000 kg</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 3296,
+      "question": "<p>Which of the following is known as job overhead?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Stationery</p>",
+        "B": "<p>Postage</p>",
+        "C": "<p>&nbsp; Workman's compensation insurance etc.</p>",
+        "D": "<p>None of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 3297,
+      "question": "<p>In which of the following works, the work turned in cu. m per mason per day will be the least?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Random rubble masonry in lime mortar</p>",
+        "B": "<p>Brick masonry in super structure</p>",
+        "C": "<p>Stone arch work</p>",
+        "D": "<p>Brick masonry in parapet wall</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 3315,
+      "question": "The depth of a shallow manhole should not be more than",
+      "question_image": null,
+      "options": {
+        "A": "2.1 m",
+        "B": "3.1 m",
+        "C": "4.1 m",
+        "D": "5.1 m"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 3317,
+      "question": "<p>Normally the ratio of span to effective depth of a beam is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10 to 12</p>",
+        "B": "<p>4 to 8</p>",
+        "C": "<p>15 to 20</p>",
+        "D": "<p>8 to 10</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 1490,
+      "question": "<p>Of the total estimated cost of a building, the cost of electrification usually accounts for</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1%</p>",
+        "B": "<p>5%</p>",
+        "C": "<p>8%</p>",
+        "D": "<p>20%</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 1487,
+      "question": "<p>The standard width of asbestos cement corrugated sheet is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.9 m</p>",
+        "B": "<p>1.05 m</p>",
+        "C": "<p>1.2 m</p>",
+        "D": "<p>1.35 m</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 1376,
+      "question": "<p>The density of cement is generally taken as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1500 kg/m³</p>",
+        "B": "<p>1750 kg/m³</p>",
+        "C": "<p>1250 kg/m³</p>",
+        "D": "<p>2000 kg/m³.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The density of Cement =1440 kg/m³.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 7002,
+      "question": "<p>Arrange the specific weights of wood (W), cement (C), steel (S) and coarse aggregate (A) in the increasing order ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>W-C-S-A</p>",
+        "B": "<p>W-C-A-S</p>",
+        "C": "<p>A-S-C-W</p>",
+        "D": "<p>A-C-S-W</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the specific weights of materials in increasing order are wood (W), cement (C), coarse aggregate (A), and steel (S). This reflects their respective densities.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 103,
+      "id": 7008,
+      "question": "Of the total estimated cost of a building, the cost of electrification usually accounts for ..........",
+      "question_image": null,
+      "options": {
+        "A": "1%",
+        "B": "5%",
+        "C": "8%",
+        "D": "20%"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the cost of electrification typically accounts for about 8% of the total estimated cost of a building. This percentage is a standard estimate in construction budgeting.",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 3355,
+      "question": "Which of the following is known as general overhead",
+      "question_image": null,
+      "options": {
+        "A": "Loss on advance",
+        "B": "Interest on investment",
+        "C": "Travelling expenses",
+        "D": "All of the above"
+      },
+      "correct_answer": "C",
+      "solution": "Travelling expenses are categorized under general overhead.",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 3400,
+      "question": "Generally the provision for supervision is",
+      "question_image": null,
+      "options": {
+        "A": "1%",
+        "B": "2 to 3 %",
+        "C": "3 to 5 %",
+        "D": "5 to 10%"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 106,
+      "id": 6733,
+      "question": "End lap provided in asbestos cement sheets is equal to ..........",
+      "question_image": null,
+      "options": {
+        "A": "5 cm",
+        "B": "10 cm",
+        "C": "20 cm",
+        "D": "15 cm"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the end lap for asbestos cement sheets is typically specified as 15 cm in construction practices to ensure proper overlap and sealing against water ingress.",
+      "difficulty": 1
+    },
+    {
+      "number": 107,
+      "id": 6982,
+      "question": "The number of corrugations in a galvanised corrugated sheet of standard width is usually ..........",
+      "question_image": null,
+      "options": {
+        "A": "6",
+        "B": "8",
+        "C": "10",
+        "D": "12"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the number of corrugations in a galvanised corrugated sheet of standard width is usually 10. This standardization helps in manufacturing and ensures uniformity in construction applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 108,
+      "id": 6983,
+      "question": "In the case of roof truss made of steel, rivets, bolts and nuts usually account for ..........",
+      "question_image": null,
+      "options": {
+        "A": "1%",
+        "B": "5%",
+        "C": "10%",
+        "D": "15%"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because in a roof truss made of steel, rivets, bolts, and nuts typically account for about 5% of the total weight. This percentage reflects the contribution of these fasteners to the overall structural integrity.",
+      "difficulty": 2
+    },
+    {
+      "number": 109,
+      "id": 1377,
+      "question": "The quantum of work of any item a skilled labour is supposed to turnout in a day is known as",
+      "question_image": null,
+      "options": {
+        "A": "unit work",
+        "B": "task work",
+        "C": "target work",
+        "D": "basic work."
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 110,
+      "id": 3335,
+      "question": "The quantity of work of any item a skilled labour is supposed to turnout in a day is known as",
+      "question_image": null,
+      "options": {
+        "A": "Task work",
+        "B": "Unit work",
+        "C": "Skilled work",
+        "D": "Target work"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is Task work, which refers to the expected quantity of work.",
+      "difficulty": 1
+    },
+    {
+      "number": 111,
+      "id": 1488,
+      "question": "<p>The explosive for blasting is usually expressed in terms of</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>explosive power</p>",
+        "B": "<p>volume of earthwork that can be blasted</p>",
+        "C": "<p>kilograms</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 112,
+      "id": 3352,
+      "question": "The explosive for blasting is usually expressed in terms of",
+      "question_image": null,
+      "options": {
+        "A": "Volume of earth work that can be blasted",
+        "B": "Explosive power",
+        "C": "Kg",
+        "D": "None of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The explosive for blasting is typically measured in kilograms (Kg).",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 3354,
+      "question": "Which of the following is known as job overhead",
+      "question_image": null,
+      "options": {
+        "A": "Stationary",
+        "B": "Postage",
+        "C": "Work man compensation",
+        "D": "All of the above"
+      },
+      "correct_answer": "C",
+      "solution": "Work man compensation is considered a job overhead.",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 3353,
+      "question": "Minimum size of the pipe connected in septic tank is",
+      "question_image": null,
+      "options": {
+        "A": "50mm",
+        "B": "100mm",
+        "C": "150mm",
+        "D": "200mm"
+      },
+      "correct_answer": "B",
+      "solution": "The minimum size of the pipe connected in a septic tank is typically 100mm.",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 7093,
+      "question": "<p>1 Dharni weight equal to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2.2 kg</p>",
+        "B": "<p>2.3 kg</p>",
+        "C": "<p>2.4 kg</p>",
+        "D": "<p>2.5 kg</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because 1 Dharmi weight is equivalent to approximately 2.4 kg, which is a standard conversion in weight measurement.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 116,
+      "id": 7095,
+      "question": "The thickness of 25 gauge sheet is ..........",
+      "question_image": null,
+      "options": {
+        "A": "less than 1 mm",
+        "B": "1 mm",
+        "C": "between 1 mm and 1.5 mm",
+        "D": "2 mm"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because 25 gauge sheet is generally known to have a thickness of less than 1 mm, typically around 0.5 mm.",
+      "difficulty": 1
+    },
+    {
+      "number": 117,
+      "id": 7096,
+      "question": "The ratio of cost of labour to the total cost of the building is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1 : 10",
+        "B": "1 : 4",
+        "C": "1 : 1",
+        "D": "6 : 10"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the typical ratio of labor cost to total building cost is often estimated at 1:4, indicating that labor constitutes a quarter of the total expenses.",
+      "difficulty": 2
+    },
+    {
+      "number": 118,
+      "id": 7122,
+      "question": "The work charged establishment in Nepalese context is ............",
+      "question_image": null,
+      "options": {
+        "A": "2.5%",
+        "B": "1.5%",
+        "C": "3%",
+        "D": "5%"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because in the Nepalese context, the work charged establishment is commonly set at 1.5% of the total project cost, reflecting standard practices in construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 119,
+      "id": 3347,
+      "question": "In the rate analysis the profit for contractor is generally taken as",
+      "question_image": null,
+      "options": {
+        "A": "5%",
+        "B": "15%",
+        "C": "10%",
+        "D": "20%"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 120,
+      "id": 7159,
+      "question": "Which one of the following is not the standard length of asbestos cement corrugated sheets ..........",
+      "question_image": null,
+      "options": {
+        "A": "1.5 m",
+        "B": "1.75 m",
+        "C": "2.5 m",
+        "D": "1.25 m"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the standard lengths of asbestos cement corrugated sheets typically include 1.5 m, 1.75 m, and 1.25 m, but 2.5 m is not a standard length.",
+      "difficulty": 1
+    },
+    {
+      "number": 121,
+      "id": 6984,
+      "question": "The approximate weight of one cubic metre of mind steel is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1000 kg",
+        "B": "2400 kg",
+        "C": "14000 kg",
+        "D": "7850 kg"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the approximate weight of one cubic metre of mild steel is about 7850 kg. This value is derived from the density of mild steel, which is commonly accepted in engineering calculations.",
+      "difficulty": 2
+    },
+    {
+      "number": 122,
+      "id": 3340,
+      "question": "The amount required to be deposited by a contractor while summiting a tender is known as",
+      "question_image": null,
+      "options": {
+        "A": "Fixed deposit",
+        "B": "Security deposit",
+        "C": "Earnest money deposit",
+        "D": "All of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The amount required to be deposited by a contractor while submitting a tender is known as earnest money deposit.",
+      "difficulty": 1
+    },
+    {
+      "number": 123,
+      "id": 3341,
+      "question": "The approximate cost of the complete labour as a percentage of the total cost of the building is",
+      "question_image": null,
+      "options": {
+        "A": "10 %",
+        "B": "25 %",
+        "C": "40 %",
+        "D": "5 %"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 124,
+      "id": 3350,
+      "question": "The approximate weight of one cubic meter of mild steel is",
+      "question_image": null,
+      "options": {
+        "A": "100kg",
+        "B": "2400kg",
+        "C": "1400kg",
+        "D": "7850kg"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 125,
+      "id": 1499,
+      "question": "<p>Which of the following is not a common size of reinforcement bars?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>16 mm</p>",
+        "B": "<p>20 mm</p>",
+        "C": "<p>25 mm</p>",
+        "D": "<p>28 mm</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In construction, common sizes of reinforcement bars typically include diameters such as 12 mm, 16 mm, 20 mm, and 25 mm. The size of 28 mm is less commonly used and is not standard in many regions. Therefore, the correct answer is D, as 28 mm is not a common size for reinforcement bars.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 126,
+      "id": 3299,
+      "question": "<p>Which of the following is known as general overhead?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Losses on advance</p>",
+        "B": "<p>Interest on investment</p>",
+        "C": "<p>Travelling expenses</p>",
+        "D": "<p>Amenities to the labour</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    }
+  ]
+}

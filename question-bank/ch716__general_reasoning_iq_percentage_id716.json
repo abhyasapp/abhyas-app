@@ -1,0 +1,1583 @@
+{
+  "subject": "General Reasoning (IQ)",
+  "chapter": "Percentage",
+  "chapter_id": 716,
+  "count": 105,
+  "questions": [
+    {
+      "number": 1,
+      "id": 35745,
+      "question": "10% of A is equal to 15% of B. What is the ratio A : B?",
+      "question_image": null,
+      "options": {
+        "A": "2 : 3",
+        "B": "3 : 2",
+        "C": "5 : 3",
+        "D": "3 : 5"
+      },
+      "correct_answer": "B",
+      "solution": "Given:\n\\[10\\%\\text{ of }A=15\\%\\text{ of }B\\]\n\\[10A=15B\\]\n\\[\\frac{A}{B}=\\frac{15}{10}=\\frac{3}{2}\\]\nTherefore, A : B = 3 : 2.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 35759,
+      "question": "The length of a rectangle is increased by 20%, while its breadth is decreased by 10%. What is the percentage change in its area?",
+      "question_image": null,
+      "options": {
+        "A": "8% increase",
+        "B": "8% decrease",
+        "C": "10% increase",
+        "D": "10% decrease"
+      },
+      "correct_answer": "A",
+      "solution": "Assume the original length and breadth are 100 units each.\nOriginal area:\n\\[100\\times100=10000\\]\nNew length = 120 units.\nNew breadth = 90 units.\nNew area:\n\\[120\\times90=10800\\]\nPercentage increase:\n\\[\\frac{10800-10000}{10000}\\times100=8\\%\\]\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 35760,
+      "question": "The side of a square is increased by 10%. What is the percentage increase in its area?",
+      "question_image": null,
+      "options": {
+        "A": "10%",
+        "B": "20%",
+        "C": "21%",
+        "D": "22%"
+      },
+      "correct_answer": "C",
+      "solution": "Assume the original side is 100 units.\nOriginal area:\n\\[100^2=10000\\]\nNew side:\n\\[100\\times1.10=110\\]\nNew area:\n\\[110^2=12100\\]\nPercentage increase:\n\\[\\frac{12100-10000}{10000}\\times100=21\\%\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 35761,
+      "question": "The edge of a cube is increased by 10%. What is the percentage increase in its volume?",
+      "question_image": null,
+      "options": {
+        "A": "30%",
+        "B": "31%",
+        "C": "33.1%",
+        "D": "35%"
+      },
+      "correct_answer": "C",
+      "solution": "Volume of a cube is proportional to the cube of its edge.\nAssume the original edge is 100 units.\nNew edge:\n\\[100\\times1.10=110\\]\nPercentage increase in volume:\n\\[\\left(1.10^3-1\\right)\\times100\\]\n\\[=(1.331-1)\\times100\\]\n\\[=33.1\\%\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 35762,
+      "question": "What is 20% of 30% of 5,000?",
+      "question_image": null,
+      "options": {
+        "A": "250",
+        "B": "300",
+        "C": "350",
+        "D": "400"
+      },
+      "correct_answer": "B",
+      "solution": "First calculate 30% of 5,000:\n\\[\\frac{30}{100}\\times5000=1500\\]\nNow calculate 20% of 1,500:\n\\[\\frac{20}{100}\\times1500=300\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 35763,
+      "question": "Find the sum of 12.5% of 640 and 15% of 400.",
+      "question_image": null,
+      "options": {
+        "A": "120",
+        "B": "130",
+        "C": "140",
+        "D": "150"
+      },
+      "correct_answer": "C",
+      "solution": "Calculate 12.5% of 640:\n\\[\\frac{12.5}{100}\\times640=80\\]\nCalculate 15% of 400:\n\\[\\frac{15}{100}\\times400=60\\]\nRequired sum:\n\\[80+60=140\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 35764,
+      "question": "What is 0.04% of 2,500,000?",
+      "question_image": null,
+      "options": {
+        "A": "100",
+        "B": "500",
+        "C": "1,000",
+        "D": "10,000"
+      },
+      "correct_answer": "C",
+      "solution": "Convert the percentage into decimal form:\n\\[0.04\\%=\\frac{0.04}{100}=0.0004\\]\nCalculate:\n\\[2500000\\times0.0004=1000\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 35765,
+      "question": "If 35% of x is equal to 50% of y, what is the ratio of x to y?",
+      "question_image": null,
+      "options": {
+        "A": "5 : 7",
+        "B": "7 : 5",
+        "C": "10 : 7",
+        "D": "7 : 10"
+      },
+      "correct_answer": "B",
+      "solution": "Given:\n\\[35\\%\\text{ of }x=50\\%\\text{ of }y\\]\n\\[35x=50y\\]\n\\[\\frac{x}{y}=\\frac{50}{35}=\\frac{10}{7}\\]\nTherefore, x : y = 10 : 7.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 35766,
+      "question": "50% of a number exceeds 35% of the same number by 60. Find the number.",
+      "question_image": null,
+      "options": {
+        "A": "300",
+        "B": "350",
+        "C": "400",
+        "D": "450"
+      },
+      "correct_answer": "C",
+      "solution": "Difference between the percentages:\n\\[50\\%-35\\%=15\\%\\]\nLet the number be x.\n\\[15\\%\\text{ of }x=60\\]\n\\[0.15x=60\\]\n\\[x=\\frac{60}{0.15}=400\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 35767,
+      "question": "The price of a commodity decreases by 25%. By what percentage should its consumption increase to keep expenditure unchanged?",
+      "question_image": null,
+      "options": {
+        "A": "25%",
+        "B": "\\(30\\%\\)",
+        "C": "\\(33\\frac{1}{3}\\%\\)",
+        "D": "40%"
+      },
+      "correct_answer": "C",
+      "solution": "Assume the original price is Rs. 100 per unit.\nNew price:\n\\[100-25=75\\]\nFor unchanged expenditure, the quantity must increase in the inverse ratio of the price.\n\\[\\text{New quantity factor}=\\frac{100}{75}=\\frac{4}{3}\\]\nPercentage increase:\n\\[\\left(\\frac{4}{3}-1\\right)\\times100\\]\n\\[=33\\frac{1}{3}\\%\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 35768,
+      "question": "The price of a commodity decreases by 20%, while its consumption increases by 15%. What is the percentage change in total expenditure?",
+      "question_image": null,
+      "options": {
+        "A": "5% increase",
+        "B": "8% decrease",
+        "C": "10% decrease",
+        "D": "12% decrease"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the original price and quantity are each represented by 100.\nNew price factor = 0.80.\nNew consumption factor = 1.15.\nNew expenditure factor:\n\\[0.80\\times1.15=0.92\\]\nThe expenditure becomes 92% of the original.\nPercentage decrease:\n\\[100-92=8\\%\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 35769,
+      "question": "The salary of each worker is increased by 20%, but the number of workers is reduced by 10%. What is the percentage change in the total salary expenditure?",
+      "question_image": null,
+      "options": {
+        "A": "5% increase",
+        "B": "8% increase",
+        "C": "10% increase",
+        "D": "12% increase"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the original salary per worker and number of workers are represented by 100 each.\nNew salary factor = 1.20.\nNew worker factor = 0.90.\nNew total salary expenditure factor:\n\\[1.20\\times0.90=1.08\\]\nTherefore, the total salary expenditure increases by 8%.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 35758,
+      "question": "A person's income increases by 20%, while their expenditure increases by 15%. If the original income was Rs. 100 and the original expenditure was Rs. 80, by what percentage do the savings increase?",
+      "question_image": null,
+      "options": {
+        "A": "30%",
+        "B": "35%",
+        "C": "40%",
+        "D": "45%"
+      },
+      "correct_answer": "C",
+      "solution": "Original savings:\n\\[100-80=20\\]\nNew income:\n\\[100\\times1.20=120\\]\nNew expenditure:\n\\[80\\times1.15=92\\]\nNew savings:\n\\[120-92=28\\]\nPercentage increase in savings:\n\\[\\frac{28-20}{20}\\times100=40\\%\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 35757,
+      "question": "A number is increased by 30%. By what percentage must the increased number be decreased to obtain the original number?",
+      "question_image": null,
+      "options": {
+        "A": "20%",
+        "B": "\\(23\\frac{1}{13}\\%\\)",
+        "C": "25%",
+        "D": "30%"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the original number is 100.\nAfter a 30% increase:\n\\[100+30=130\\]\nRequired decrease:\n\\[130-100=30\\]\nPercentage decrease is calculated on the increased value:\n\\[\\frac{30}{130}\\times100=\\frac{300}{13}\\%\\]\n\\[=23\\frac{1}{13}\\%\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 35746,
+      "question": "The price of an article decreases by 10% and then increases by 10%. What is the overall percentage change in price?",
+      "question_image": null,
+      "options": {
+        "A": "No change",
+        "B": "1% increase",
+        "C": "1% decrease",
+        "D": "2% decrease"
+      },
+      "correct_answer": "C",
+      "solution": "Assume the original price is Rs. 100.\nAfter a 10% decrease:\n\\[100\\times0.90=90\\]\nAfter a 10% increase:\n\\[90\\times1.10=99\\]\nNet decrease:\n\\[100-99=1\\]\nTherefore, the overall decrease is 1%.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 35747,
+      "question": "In a school, 80% of the students pass an examination. If 48 students fail, what is the total number of students?",
+      "question_image": null,
+      "options": {
+        "A": "200",
+        "B": "220",
+        "C": "240",
+        "D": "260"
+      },
+      "correct_answer": "C",
+      "solution": "Percentage of students who fail:\n\\[100\\%-80\\%=20\\%\\]\nLet the total number of students be x.\n\\[20\\%\\text{ of }x=48\\]\n\\[0.20x=48\\]\n\\[x=240\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 35748,
+      "question": "A person spends 75% of their income and saves Rs. 3,000. What is their total income?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 10,000",
+        "B": "Rs. 11,000",
+        "C": "Rs. 12,000",
+        "D": "Rs. 15,000"
+      },
+      "correct_answer": "C",
+      "solution": "Percentage of income saved:\n\\[100\\%-75\\%=25\\%\\]\nLet total income be x.\n\\[25\\%\\text{ of }x=3000\\]\n\\[0.25x=3000\\]\n\\[x=\\frac{3000}{0.25}=12000\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 35749,
+      "question": "One student scores 40% of the maximum marks and fails by 30 marks. Another student scores 50% of the maximum marks and exceeds the passing marks by 30 marks. What are the maximum marks?",
+      "question_image": null,
+      "options": {
+        "A": "400",
+        "B": "500",
+        "C": "600",
+        "D": "700"
+      },
+      "correct_answer": "C",
+      "solution": "The difference between the two students' scores is:\n\\[30+30=60\\text{ marks}\\]\nDifference in percentage:\n\\[50\\%-40\\%=10\\%\\]\nLet maximum marks be x.\n\\[10\\%\\text{ of }x=60\\]\n\\[0.10x=60\\]\n\\[x=600\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 35750,
+      "question": "25% of a number is 20 less than 35% of the same number. Find the number.",
+      "question_image": null,
+      "options": {
+        "A": "150",
+        "B": "180",
+        "C": "200",
+        "D": "250"
+      },
+      "correct_answer": "C",
+      "solution": "Difference between the percentages:\n\\[35\\%-25\\%=10\\%\\]\nLet the number be x.\n\\[10\\%\\text{ of }x=20\\]\n\\[0.10x=20\\]\n\\[x=200\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 35751,
+      "question": "The population of a town increases by 5%, 10%, and 20% in three successive years. What is the overall percentage increase?",
+      "question_image": null,
+      "options": {
+        "A": "35%",
+        "B": "36%",
+        "C": "38.6%",
+        "D": "40%"
+      },
+      "correct_answer": "C",
+      "solution": "Successive increases are multiplied, not simply added.\nAssume the initial population is 100.\nAfter the first year:\n\\[100\\times1.05=105\\]\nAfter the second year:\n\\[105\\times1.10=115.5\\]\nAfter the third year:\n\\[115.5\\times1.20=138.6\\]\nOverall increase:\n\\[138.6-100=38.6\\%\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 35752,
+      "question": "An article is sold at a loss of 10%. If its selling price had been Rs. 90 more, there would have been a profit of 5%. Find the cost price.",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 500",
+        "B": "Rs. 550",
+        "C": "Rs. 600",
+        "D": "Rs. 650"
+      },
+      "correct_answer": "C",
+      "solution": "Difference between the profit and loss percentages:\n\\[10\\%+5\\%=15\\%\\]\nThis 15% of the cost price equals Rs. 90.\nLet the cost price be x.\n\\[15\\%\\text{ of }x=90\\]\n\\[0.15x=90\\]\n\\[x=600\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 35753,
+      "question": "An article is marked 25% above its cost price. What discount percentage should be allowed on the marked price to earn a profit of 10%?",
+      "question_image": null,
+      "options": {
+        "A": "10%",
+        "B": "12%",
+        "C": "15%",
+        "D": "18%"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the cost price is Rs. 100.\nMarked price:\n\\[100\\times1.25=125\\]\nSelling price required for 10% profit:\n\\[100\\times1.10=110\\]\nDiscount:\n\\[125-110=15\\]\nDiscount percentage:\n\\[\\frac{15}{125}\\times100=12\\%\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 35754,
+      "question": "An article has a marked price of Rs. 2,000. A discount of 10% is allowed, followed by a sales tax of 13% on the discounted price. What is the final amount payable?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 2,000",
+        "B": "Rs. 2,020",
+        "C": "Rs. 2,034",
+        "D": "Rs. 2,060"
+      },
+      "correct_answer": "C",
+      "solution": "Discount amount:\n\\[2000\\times\\frac{10}{100}=200\\]\nDiscounted price:\n\\[2000-200=1800\\]\nSales tax:\n\\[1800\\times\\frac{13}{100}=234\\]\nFinal amount payable:\n\\[1800+234=2034\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 35755,
+      "question": "The price of an article increases from Rs. 80 to Rs. 100. By what percentage must the new price be reduced to return to the original price?",
+      "question_image": null,
+      "options": {
+        "A": "20%",
+        "B": "25%",
+        "C": "22.5%",
+        "D": "30%"
+      },
+      "correct_answer": "A",
+      "solution": "New price = Rs. 100.\nOriginal price = Rs. 80.\nRequired reduction:\n\\[100-80=20\\]\nPercentage reduction is calculated using the new price as the base:\n\\[\\frac{20}{100}\\times100=20\\%\\]\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 35756,
+      "question": "A is 20% more than B, while B is 25% less than C. What is the relationship between A and C?",
+      "question_image": null,
+      "options": {
+        "A": "A is 5% less than C",
+        "B": "A is 10% less than C",
+        "C": "A is 10% more than C",
+        "D": "A is 5% more than C"
+      },
+      "correct_answer": "B",
+      "solution": "Assume C = 100.\nB is 25% less than C:\n\\[B=100\\times0.75=75\\]\nA is 20% more than B:\n\\[A=75\\times1.20=90\\]\nTherefore, A is 10 less than C.\nPercentage difference:\n\\[\\frac{100-90}{100}\\times100=10\\%\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 35770,
+      "question": "A number is decreased by 20% and then increased by 25%. What is the net percentage change?",
+      "question_image": null,
+      "options": {
+        "A": "5% increase",
+        "B": "5% decrease",
+        "C": "No change",
+        "D": "10% increase"
+      },
+      "correct_answer": "C",
+      "solution": "Assume the original number is 100.\nAfter a 20% decrease:\n\\[100\\times0.80=80\\]\nAfter a 25% increase:\n\\[80\\times1.25=100\\]\nThe final value equals the original value.\nTherefore, there is no percentage change.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 35771,
+      "question": "The price of an article is increased by 15% and then decreased by 10%. What is the net percentage change?",
+      "question_image": null,
+      "options": {
+        "A": "3.5% increase",
+        "B": "3.5% decrease",
+        "C": "5% increase",
+        "D": "5% decrease"
+      },
+      "correct_answer": "A",
+      "solution": "Assume the original price is Rs. 100.\nAfter a 15% increase:\n\\[100\\times1.15=115\\]\nAfter a 10% decrease:\n\\[115\\times0.90=103.5\\]\nNet increase:\n\\[103.5-100=3.5\\]\nTherefore, the price increases by 3.5%.\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 35785,
+      "question": "A person spends 30% of their income on rent and then spends 20% of the remaining income on utilities. What percentage of the original income remains?",
+      "question_image": null,
+      "options": {
+        "A": "50%",
+        "B": "54%",
+        "C": "56%",
+        "D": "60%"
+      },
+      "correct_answer": "C",
+      "solution": "After spending on rent:\n\\[100\\%-30\\%=70\\%\\]\nAfter spending 20% of the remaining income, 80% remains.\n\\[70\\%\\times80\\%=56\\%\\]\nTherefore, 56% of the original income remains.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 35786,
+      "question": "A person spends 75% of their income and saves Rs. 5,000. If their income increases by 20% while their expenditure remains unchanged, what will their new savings be?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 6,000",
+        "B": "Rs. 7,000",
+        "C": "Rs. 8,000",
+        "D": "Rs. 9,000"
+      },
+      "correct_answer": "D",
+      "solution": "Initially, 25% of income is saved.\nLet the original income be x.\n\\[25\\%\\text{ of }x=5000\\]\n\\[x=20000\\]\nOriginal expenditure:\n\\[20000\\times75\\%=15000\\]\nNew income after a 20% increase:\n\\[20000\\times1.20=24000\\]\nNew savings:\n\\[24000-15000=9000\\]\nAnswer: D.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 35787,
+      "question": "A person's expenditure is 75% of their income. If expenditure increases by 20% while income remains unchanged, by what percentage do savings decrease?",
+      "question_image": null,
+      "options": {
+        "A": "40%",
+        "B": "50%",
+        "C": "60%",
+        "D": "75%"
+      },
+      "correct_answer": "C",
+      "solution": "Assume income is Rs. 100.\nOriginal expenditure:\n\\[100\\times75\\%=75\\]\nOriginal savings:\n\\[100-75=25\\]\nNew expenditure:\n\\[75\\times1.20=90\\]\nNew savings:\n\\[100-90=10\\]\nPercentage decrease in savings:\n\\[\\frac{25-10}{25}\\times100=60\\%\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 35788,
+      "question": "A person's original savings are 20% of their income. If income increases by 20% and savings increase by 50%, what percentage of the new income is saved?",
+      "question_image": null,
+      "options": {
+        "A": "20%",
+        "B": "25%",
+        "C": "30%",
+        "D": "35%"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the original income is Rs. 100.\nOriginal savings:\n\\[100\\times20\\%=20\\]\nNew income:\n\\[100\\times1.20=120\\]\nNew savings:\n\\[20\\times1.50=30\\]\nPercentage of new income saved:\n\\[\\frac{30}{120}\\times100=25\\%\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 35789,
+      "question": "If 12% of x is equal to 18% of y, what is the ratio x : y?",
+      "question_image": null,
+      "options": {
+        "A": "2 : 3",
+        "B": "3 : 2",
+        "C": "4 : 5",
+        "D": "5 : 4"
+      },
+      "correct_answer": "B",
+      "solution": "Given:\n\\[12\\%\\text{ of }x=18\\%\\text{ of }y\\]\n\\[12x=18y\\]\n\\[\\frac{x}{y}=\\frac{18}{12}=\\frac{3}{2}\\]\nTherefore, x : y = 3 : 2.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 35790,
+      "question": "75% of a number exceeds 60% of the same number by 45. Find the number.",
+      "question_image": null,
+      "options": {
+        "A": "250",
+        "B": "275",
+        "C": "300",
+        "D": "350"
+      },
+      "correct_answer": "C",
+      "solution": "Difference between the percentages:\n\\[75\\%-60\\%=15\\%\\]\nLet the number be x.\n\\[15\\%\\text{ of }x=45\\]\n\\[0.15x=45\\]\n\\[x=300\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 35791,
+      "question": "If 80% of the students pass an examination and 96 students fail, how many students appeared in the examination?",
+      "question_image": null,
+      "options": {
+        "A": "400",
+        "B": "450",
+        "C": "480",
+        "D": "500"
+      },
+      "correct_answer": "C",
+      "solution": "Percentage of students who fail:\n\\[100\\%-80\\%=20\\%\\]\nLet the total number of students be x.\n\\[20\\%\\text{ of }x=96\\]\n\\[0.20x=96\\]\n\\[x=480\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 35792,
+      "question": "An article is marked 40% above its cost price and sold after allowing a discount of 25%. Find the profit or loss percentage.",
+      "question_image": null,
+      "options": {
+        "A": "5% profit",
+        "B": "5% loss",
+        "C": "10% profit",
+        "D": "No profit, no loss"
+      },
+      "correct_answer": "A",
+      "solution": "Assume the cost price is Rs. 100.\nMarked price:\n\\[100\\times1.40=140\\]\nSelling price after 25% discount:\n\\[140\\times0.75=105\\]\nProfit:\n\\[105-100=5\\]\nProfit percentage = 5%.\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 35793,
+      "question": "An article is sold at a loss of 12%. If it had been sold for Rs. 84 more, a profit of 9% would have been earned. Find the cost price.",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 350",
+        "B": "Rs. 400",
+        "C": "Rs. 420",
+        "D": "Rs. 450"
+      },
+      "correct_answer": "B",
+      "solution": "Difference between the profit and loss percentages:\n\\[12\\%+9\\%=21\\%\\]\nThis 21% of cost price equals Rs. 84.\nLet the cost price be x.\n\\[0.21x=84\\]\n\\[x=\\frac{84}{0.21}=400\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 35794,
+      "question": "An article is marked 25% above its cost price and a discount of 10% is allowed on the marked price. What is the profit percentage?",
+      "question_image": null,
+      "options": {
+        "A": "10%",
+        "B": "12.5%",
+        "C": "15%",
+        "D": "17.5%"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the cost price is Rs. 100.\nMarked price:\n\\[100\\times1.25=125\\]\nSelling price after discount:\n\\[125\\times0.90=112.5\\]\nProfit:\n\\[112.5-100=12.5\\]\nProfit percentage = 12.5%.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 35795,
+      "question": "Evaluate: 125% of 80 plus 80% of 125.",
+      "question_image": null,
+      "options": {
+        "A": "180",
+        "B": "190",
+        "C": "200",
+        "D": "210"
+      },
+      "correct_answer": "C",
+      "solution": "Calculate the first term:\n\\[125\\%\\text{ of }80=1.25\\times80=100\\]\nCalculate the second term:\n\\[80\\%\\text{ of }125=0.80\\times125=100\\]\nRequired sum:\n\\[100+100=200\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 35784,
+      "question": "A is 60% of B, while B is 150% of C. What percentage of C is A?",
+      "question_image": null,
+      "options": {
+        "A": "80%",
+        "B": "85%",
+        "C": "90%",
+        "D": "100%"
+      },
+      "correct_answer": "C",
+      "solution": "Given:\n\\[A=60\\%\\text{ of }B=0.60B\\]\nAlso:\n\\[B=150\\%\\text{ of }C=1.50C\\]\nSubstitute:\n\\[A=0.60\\times1.50C\\]\n\\[A=0.90C\\]\nTherefore, A is 90% of C.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 35783,
+      "question": "A is 40% less than B. By what percentage is B greater than A?",
+      "question_image": null,
+      "options": {
+        "A": "40%",
+        "B": "\\(50\\%\\)",
+        "C": "\\(66\\frac{2}{3}\\%\\)",
+        "D": "75%"
+      },
+      "correct_answer": "C",
+      "solution": "Assume B = 100.\nA is 40% less than B:\n\\[A=100-40=60\\]\nDifference:\n\\[100-60=40\\]\nPercentage by which B is greater than A:\n\\[\\frac{40}{60}\\times100\\]\n\\[=66\\frac{2}{3}\\%\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 35772,
+      "question": "An article is sold after successive discounts of 20% and 15%. What is the equivalent single discount?",
+      "question_image": null,
+      "options": {
+        "A": "30%",
+        "B": "32%",
+        "C": "35%",
+        "D": "38%"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the marked price is Rs. 100.\nAfter the first discount:\n\\[100\\times0.80=80\\]\nAfter the second discount:\n\\[80\\times0.85=68\\]\nEquivalent discount:\n\\[100-68=32\\]\nTherefore, the single equivalent discount is 32%.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 35773,
+      "question": "An article is marked 50% above its cost price and sold at a discount of 20% on the marked price. Find the profit percentage.",
+      "question_image": null,
+      "options": {
+        "A": "15%",
+        "B": "20%",
+        "C": "25%",
+        "D": "30%"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the cost price is Rs. 100.\nMarked price:\n\\[100\\times1.50=150\\]\nSelling price after discount:\n\\[150\\times0.80=120\\]\nProfit:\n\\[120-100=20\\]\nProfit percentage:\n\\[\\frac{20}{100}\\times100=20\\%\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 35774,
+      "question": "An article is sold at a loss of 10%. If it had been sold for Rs. 90 more, a profit of 20% would have been earned. Find the cost price.",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 250",
+        "B": "Rs. 300",
+        "C": "Rs. 350",
+        "D": "Rs. 400"
+      },
+      "correct_answer": "B",
+      "solution": "Difference between the loss and profit percentages:\n\\[10\\%+20\\%=30\\%\\]\nThis 30% of the cost price equals Rs. 90.\nLet the cost price be x.\n\\[0.30x=90\\]\n\\[x=\\frac{90}{0.30}=300\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 35775,
+      "question": "A dishonest shopkeeper uses a 900 g weight instead of 1 kg while selling goods at the cost price per kilogram. What is his actual profit percentage?",
+      "question_image": null,
+      "options": {
+        "A": "10%",
+        "B": "\\(11\\frac{1}{9}\\%\\)",
+        "C": "12.5%",
+        "D": "15%"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the cost price of 1 kg is Rs. 100.\nCost of 900 g:\n\\[100\\times\\frac{900}{1000}=90\\]\nThe shopkeeper charges Rs. 100 for 900 g.\nProfit:\n\\[100-90=10\\]\nProfit percentage:\n\\[\\frac{10}{90}\\times100=11\\frac{1}{9}\\%\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 35776,
+      "question": "In an examination, 70% of the candidates pass. If 420 candidates pass, how many candidates appeared in the examination?",
+      "question_image": null,
+      "options": {
+        "A": "500",
+        "B": "550",
+        "C": "600",
+        "D": "650"
+      },
+      "correct_answer": "C",
+      "solution": "Let the total number of candidates be x.\n\\[70\\%\\text{ of }x=420\\]\n\\[0.70x=420\\]\n\\[x=\\frac{420}{0.70}=600\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 35777,
+      "question": "In an election between two candidates, the winner receives 56% of the valid votes and wins by 2,400 votes. Find the total number of valid votes.",
+      "question_image": null,
+      "options": {
+        "A": "18,000",
+        "B": "20,000",
+        "C": "22,000",
+        "D": "24,000"
+      },
+      "correct_answer": "B",
+      "solution": "The loser's percentage is:\n\\[100\\%-56\\%=44\\%\\]\nDifference in percentage:\n\\[56\\%-44\\%=12\\%\\]\nLet the total valid votes be x.\n\\[12\\%\\text{ of }x=2400\\]\n\\[0.12x=2400\\]\n\\[x=20000\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 35778,
+      "question": "In an election, 10% of the votes cast are invalid. If the total votes cast are 12,000 and a candidate receives 54% of the valid votes, how many votes does the candidate receive?",
+      "question_image": null,
+      "options": {
+        "A": "5,400",
+        "B": "5,616",
+        "C": "5,832",
+        "D": "6,000"
+      },
+      "correct_answer": "C",
+      "solution": "Invalid votes:\n\\[12000\\times\\frac{10}{100}=1200\\]\nValid votes:\n\\[12000-1200=10800\\]\nCandidate's votes:\n\\[10800\\times\\frac{54}{100}=5832\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 35779,
+      "question": "One student scores 36% of the maximum marks and fails by 8 marks. Another scores 42% of the maximum marks and passes by 10 marks. Find the maximum marks.",
+      "question_image": null,
+      "options": {
+        "A": "250",
+        "B": "300",
+        "C": "350",
+        "D": "400"
+      },
+      "correct_answer": "B",
+      "solution": "Difference between the students' marks:\n\\[8+10=18\\]\nDifference in percentage:\n\\[42\\%-36\\%=6\\%\\]\nLet maximum marks be x.\n\\[6\\%\\text{ of }x=18\\]\n\\[0.06x=18\\]\n\\[x=300\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 35780,
+      "question": "A student scores 60% of the maximum marks and gets 24 marks more than the passing marks. If the passing percentage is 52%, find the maximum marks.",
+      "question_image": null,
+      "options": {
+        "A": "250",
+        "B": "280",
+        "C": "300",
+        "D": "320"
+      },
+      "correct_answer": "C",
+      "solution": "Difference between the obtained and passing percentages:\n\\[60\\%-52\\%=8\\%\\]\nLet maximum marks be x.\n\\[8\\%\\text{ of }x=24\\]\n\\[0.08x=24\\]\n\\[x=300\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 35781,
+      "question": "In a class, 60% of the students are boys and 40% are girls. If 25% of the boys and 20% of the girls are absent, what percentage of the entire class is present?",
+      "question_image": null,
+      "options": {
+        "A": "70%",
+        "B": "75%",
+        "C": "77%",
+        "D": "80%"
+      },
+      "correct_answer": "C",
+      "solution": "Present boys as a percentage of the whole class:\n\\[60\\%\\times75\\%=45\\%\\]\nPresent girls as a percentage of the whole class:\n\\[40\\%\\times80\\%=32\\%\\]\nTotal percentage present:\n\\[45\\%+32\\%=77\\%\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 35782,
+      "question": "A's salary is 25% greater than B's salary. If A's salary is reduced by 20%, how does the new salary of A compare with B's original salary?",
+      "question_image": null,
+      "options": {
+        "A": "5% more",
+        "B": "5% less",
+        "C": "Equal",
+        "D": "10% less"
+      },
+      "correct_answer": "C",
+      "solution": "Assume B's salary is Rs. 100.\nA's salary:\n\\[100\\times1.25=125\\]\nAfter a 20% reduction:\n\\[125\\times0.80=100\\]\nThe new salary of A equals B's original salary.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 35796,
+      "question": "A population decreases by 10% in the first year, 20% in the second year, and 25% in the third year. What is the total percentage decrease over the three years?",
+      "question_image": null,
+      "options": {
+        "A": "45%",
+        "B": "46%",
+        "C": "48%",
+        "D": "50%"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the initial population is 100.\nAfter the first year:\n\\[100\\times0.90=90\\]\nAfter the second year:\n\\[90\\times0.80=72\\]\nAfter the third year:\n\\[72\\times0.75=54\\]\nTotal decrease:\n\\[100-54=46\\]\nTherefore, the total decrease is 46%.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 35744,
+      "question": "In an election between two candidates, the winner receives 60% of the valid votes and wins by 1,200 votes. What is the total number of valid votes?",
+      "question_image": null,
+      "options": {
+        "A": "5,000",
+        "B": "5,500",
+        "C": "6,000",
+        "D": "6,500"
+      },
+      "correct_answer": "C",
+      "solution": "Since there are two candidates, the loser's share is:\n\\[100\\%-60\\%=40\\%\\]\nDifference in vote percentage:\n\\[60\\%-40\\%=20\\%\\]\nLet total valid votes be x.\n\\[20\\%\\text{ of }x=1200\\]\n\\[0.20x=1200\\]\n\\[x=6000\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 14967,
+      "question": "<p>If 20% of a = b, then b % of 20 is the same as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>4% of a</p>",
+        "B": "<p>5% of a</p>",
+        "C": "<p>20% of a</p>",
+        "D": "<p>None of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Since \\( b = 0.2a \\), then \\( b\\% \\text{ of } 20 = 0.2a \\times 0.2 = 0.04a = 4\\% \\text{ of } a \\).</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 18952,
+      "question": "A shopkeeper marks an article 40% above its cost price and then gives a discount of 10% on the marked price. What is the resulting profit percentage?",
+      "question_image": null,
+      "options": {
+        "A": "24%",
+        "B": "25%",
+        "C": "26%",
+        "D": "30%"
+      },
+      "correct_answer": "C",
+      "solution": "Let the cost price be Rs. 100. Marked price = Rs. 140. A 10% discount on Rs. 140 is Rs. 14, so the selling price is Rs. 126. Profit = Rs. 126 − Rs. 100 = Rs. 26. Therefore, profit percentage = 26%.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 18953,
+      "question": "A person's income increases by 20% while his expenditure increases by 10%. If his original income was Rs. 50,000 and expenditure was Rs. 40,000, what is the percentage increase in his savings?",
+      "question_image": null,
+      "options": {
+        "A": "40%",
+        "B": "50%",
+        "C": "60%",
+        "D": "80%"
+      },
+      "correct_answer": "C",
+      "solution": "Original savings = Rs. 50,000 − Rs. 40,000 = Rs. 10,000. New income = Rs. 60,000 and new expenditure = Rs. 44,000. New savings = Rs. 16,000. Increase in savings = Rs. 6,000. Therefore, percentage increase = (6,000/10,000) × 100 = 60%.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 18954,
+      "question": "In a class, the number of boys is 25% more than the number of girls. If there are 60 girls, how many students are there in total?",
+      "question_image": null,
+      "options": {
+        "A": "120",
+        "B": "125",
+        "C": "135",
+        "D": "140"
+      },
+      "correct_answer": "C",
+      "solution": "Number of boys = 125% of 60 = 75. Therefore, total number of students = 60 + 75 = 135. Hence, the class has 135 students.",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 18956,
+      "question": "A number is 40% more than 250. What is the number?",
+      "question_image": null,
+      "options": {
+        "A": "300",
+        "B": "325",
+        "C": "350",
+        "D": "375"
+      },
+      "correct_answer": "C",
+      "solution": "40% of 250 = (40/100) × 250 = 100. Therefore, the required number = 250 + 100 = 350. Hence, option_3 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 18957,
+      "question": "If 60% of a number is 144, what is 75% of the same number?",
+      "question_image": null,
+      "options": {
+        "A": "160",
+        "B": "170",
+        "C": "180",
+        "D": "190"
+      },
+      "correct_answer": "C",
+      "solution": "Let the number be x. 60% of x = 144, so x = 144 × 100/60 = 240. Therefore, 75% of 240 = (75/100) × 240 = 180. Hence, option_3 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 18958,
+      "question": "A candidate needs 40% marks to pass an examination. He obtains 220 marks and fails by 20 marks. What are the maximum marks of the examination?",
+      "question_image": null,
+      "options": {
+        "A": "500",
+        "B": "550",
+        "C": "600",
+        "D": "650"
+      },
+      "correct_answer": "C",
+      "solution": "Since the candidate fails by 20 marks, the passing marks = 220 + 20 = 240. This represents 40% of the maximum marks. Therefore, maximum marks = 240 × 100/40 = 600. Hence, option_3 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 18959,
+      "question": "The population of a village is 20,000. It increases by 15% in one year and decreases by 10% in the next year. What is the population after two years?",
+      "question_image": null,
+      "options": {
+        "A": "20,500",
+        "B": "20,700",
+        "C": "20,800",
+        "D": "21,000"
+      },
+      "correct_answer": "B",
+      "solution": "After a 15% increase, population = 20,000 × 1.15 = 23,000. After a 10% decrease, population = 23,000 × 0.90 = 20,700. Therefore, the population after two years is 20,700.",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 18960,
+      "question": "A student scored 30% marks in the first test and 50% marks in the second test. The maximum marks were the same in both tests. What percentage of the total marks did the student score in both tests together?",
+      "question_image": null,
+      "options": {
+        "A": "35%",
+        "B": "40%",
+        "C": "45%",
+        "D": "50%"
+      },
+      "correct_answer": "B",
+      "solution": "Let the maximum marks in each test be 100. The student scored 30 marks in the first test and 50 marks in the second test, giving 80 marks out of 200. Therefore, percentage = (80/200) × 100 = 40%. Hence, option_2 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 18961,
+      "question": "The number of students in a school decreases by 8%. If the original number of students was 1,250, how many students remain?",
+      "question_image": null,
+      "options": {
+        "A": "1,100",
+        "B": "1,125",
+        "C": "1,150",
+        "D": "1,200"
+      },
+      "correct_answer": "C",
+      "solution": "Decrease = 8% of 1,250 = (8/100) × 1,250 = 100. Therefore, remaining students = 1,250 − 100 = 1,150. Hence, option_3 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 18962,
+      "question": "A man's salary is 25% less than another man's salary. By what percentage is the second man's salary more than the first man's salary?",
+      "question_image": null,
+      "options": {
+        "A": "25%",
+        "B": "30%",
+        "C": "33⅓%",
+        "D": "35%"
+      },
+      "correct_answer": "C",
+      "solution": "Let the second man's salary be Rs. 100. The first man's salary is 25% less, so it is Rs. 75. The second man's salary is therefore Rs. 25 more than the first. Percentage increase = (25/75) × 100 = 33⅓%. Hence, option_3 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 18963,
+      "question": "A shopkeeper allows a discount of 20% on the marked price of an article and still makes a profit of 20%. If the cost price is Rs. 500, what is the marked price?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 700",
+        "B": "Rs. 720",
+        "C": "Rs. 750",
+        "D": "Rs. 800"
+      },
+      "correct_answer": "C",
+      "solution": "Cost price = Rs. 500. With a 20% profit, selling price = 500 × 1.20 = Rs. 600. Since the selling price is 80% of the marked price, marked price = 600 × 100/80 = Rs. 750. Hence, option_3 is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 18951,
+      "question": "A number is decreased by 20% and then increased by 25%. What is the final percentage change compared with the original number?",
+      "question_image": null,
+      "options": {
+        "A": "5% increase",
+        "B": "No change",
+        "C": "5% decrease",
+        "D": "10% increase"
+      },
+      "correct_answer": "B",
+      "solution": "Let the original number be 100. After a 20% decrease, it becomes 80. Increasing 80 by 25% gives 80 + 20 = 100. Therefore, the final value is equal to the original value, so there is no change.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 18950,
+      "question": "The salary of an employee is increased by 15%. If the original salary was Rs. 40,000, what is the new salary?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 44,000",
+        "B": "Rs. 45,000",
+        "C": "Rs. 46,000",
+        "D": "Rs. 48,000"
+      },
+      "correct_answer": "C",
+      "solution": "Increase in salary = 15% of Rs. 40,000 = Rs. 6,000. Therefore, new salary = Rs. 40,000 + Rs. 6,000 = Rs. 46,000.",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 14968,
+      "question": "<p>Two students appeared at an examination. One of them secured 9 marks more than the other and his marks was 56\\% of the sum of their marks. The marks obtained by them are ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>39, 30</p>",
+        "B": "<p>41, 32</p>",
+        "C": "<p>42, 33</p>",
+        "D": "<p>43, 34</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Let the marks obtained by the two students be \\(x\\) and \\(y\\), where \\(x\\) is the higher mark.</p><p>\\[<br>x-y=9<br>\\]</p><p>Also, the higher mark is \\(56\\%\\) of the sum of their marks.</p><p>\\[<br>x=56\\%\\,(x+y)<br>\\]</p><p>\\[<br>x=\\frac{56}{100}(x+y)<br>\\]</p><p>Multiplying both sides by \\(100\\),</p><p>\\[<br>100x=56(x+y)<br>\\]</p><p>\\[<br>100x=56x+56y<br>\\]</p><p>\\[<br>44x=56y<br>\\]</p><p>Dividing both sides by \\(4\\),</p><p>\\[<br>11x=14y<br>\\]</p><p>Substituting \\(x=y+9\\),</p><p>\\[<br>11(y+9)=14y<br>\\]</p><p>\\[<br>11y+99=14y<br>\\]</p><p>\\[<br>3y=99<br>\\]</p><p>\\[<br>y=33<br>\\]</p><p>Hence,</p><p>\\[<br>x=y+9=33+9=42<br>\\]</p><p>Therefore, the marks obtained by the two students are</p><p>\\[<br>\\boxed{42,\\;33}<br>\\]</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 69,
+      "id": 14831,
+      "question": "<p>If the diameter of the circle is increased by 100%, then the area is increased by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>400%</p>",
+        "B": "<p>300%</p>",
+        "C": "<p>200%</p>",
+        "D": "<p>100%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>When the diameter is increased by 100%, the radius also doubles. The area of a circle is given by \\(A = \\pi r^2\\). If the radius doubles, the new area becomes \\(A' = \\pi (2r)^2 = 4\\(\\\\pi\\) r^2\\), which is an increase of 300%.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 70,
+      "id": 14818,
+      "question": "96% of the population of a village is 23040. The total population of the village is ..........",
+      "question_image": null,
+      "options": {
+        "A": "332256",
+        "B": "24000",
+        "C": "24936",
+        "D": "25640"
+      },
+      "correct_answer": "B",
+      "solution": "Let the total population be \\(x\\). Then, \\(0.96x = 23040\\). Solving for \\(x\\) gives \\(x = \\frac{23040}{0.96} = 24000\\).",
+      "difficulty": 2
+    },
+    {
+      "number": 71,
+      "id": 14819,
+      "question": "In an examination 38% of students fail in English and 61% pass in Hindi and 23% fail in both. Find the actual failure percentage?",
+      "question_image": null,
+      "options": {
+        "A": "46%",
+        "B": "61%",
+        "C": "54%",
+        "D": "70%"
+      },
+      "correct_answer": "C",
+      "solution": "Let \\(E\\) be the event of failing in English and \\(H\\) be the event of passing in Hindi. The failure percentage is given by \\(P(E) + P(H') - P(E \\cap H') = 0.38 + (1 - 0.61) - 0.23 = 0.54\\) or \\(54\\%\\).",
+      "difficulty": 2
+    },
+    {
+      "number": 72,
+      "id": 14820,
+      "question": "40% of a number is more than 20% of 650 by 190. Find the number?",
+      "question_image": null,
+      "options": {
+        "A": "600",
+        "B": "700",
+        "C": "800",
+        "D": "900"
+      },
+      "correct_answer": "C",
+      "solution": "Let the number be \\(x\\). Then, \\(0.4x - 0.2 \\times 650 = 190\\). Solving gives \\(0.4x = 190 + 130 = 320\\) or \\(x = \\frac{320}{0.4} = 800\\).",
+      "difficulty": 2
+    },
+    {
+      "number": 73,
+      "id": 14821,
+      "question": "40 is subtracted from 60% of a number. The result is 50. Find the number?",
+      "question_image": null,
+      "options": {
+        "A": "150",
+        "B": "140",
+        "C": "130",
+        "D": "120"
+      },
+      "correct_answer": "A",
+      "solution": "Let the number be \\(x\\). Then, \\(0.6x - 40 = 50\\). Solving gives \\(0.6x = 90\\) or \\(x = \\frac{90}{0.6} = 150\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 18945,
+      "question": "The price of a book is increased by 20% and then decreased by 20%. What is the overall percentage change in its price?",
+      "question_image": null,
+      "options": {
+        "A": "No change",
+        "B": "4% decrease",
+        "C": "4% increase",
+        "D": "2% decrease"
+      },
+      "correct_answer": "B",
+      "solution": "Let the original price be Rs. 100. After a 20% increase, the price becomes Rs. 120. A 20% decrease on Rs. 120 is Rs. 24, so the final price is Rs. 96. Therefore, the overall change is 100 − 96 = 4% decrease.",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 18946,
+      "question": "A number is increased by 25%. By what percentage should the new number be decreased to get the original number?",
+      "question_image": null,
+      "options": {
+        "A": "20%",
+        "B": "25%",
+        "C": "22.5%",
+        "D": "15%"
+      },
+      "correct_answer": "A",
+      "solution": "Let the original number be 100. After a 25% increase, it becomes 125. To return to 100, the decrease required is 25 out of 125. Therefore, percentage decrease = (25/125) × 100 = 20%.",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 18947,
+      "question": "The population of a town increases by 10% in the first year and by 20% in the second year. What is the total percentage increase over the two years?",
+      "question_image": null,
+      "options": {
+        "A": "30%",
+        "B": "32%",
+        "C": "28%",
+        "D": "35%"
+      },
+      "correct_answer": "B",
+      "solution": "Take the original population as 100. After a 10% increase, it becomes 110. A further 20% increase gives 110 × 1.20 = 132. Thus, the total increase is 32%. Successive percentage changes are not added directly because the second percentage is applied to the increased value.",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 18948,
+      "question": "A student's marks increase from 240 to 300. What is the percentage increase in marks?",
+      "question_image": null,
+      "options": {
+        "A": "20%",
+        "B": "25%",
+        "C": "30%",
+        "D": "15%"
+      },
+      "correct_answer": "B",
+      "solution": "Increase in marks = 300 − 240 = 60. Percentage increase = (60/240) × 100 = 25%. Therefore, the student's marks increased by 25%.",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 18949,
+      "question": "In an examination, 35% of the students failed and 520 students passed. If there were 800 students in total, what percentage of the students passed?",
+      "question_image": null,
+      "options": {
+        "A": "60%",
+        "B": "65%",
+        "C": "70%",
+        "D": "75%"
+      },
+      "correct_answer": "B",
+      "solution": "The percentage of students who failed is 35%. Therefore, the percentage who passed is 100% − 35% = 65%. Also, 65% of 800 = 520, which confirms the answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 35717,
+      "question": "The price of an article is increased by 20% and then decreased by 20%. What is the net percentage change in its price?",
+      "question_image": null,
+      "options": {
+        "A": "No change",
+        "B": "4% increase",
+        "C": "4% decrease",
+        "D": "2% decrease"
+      },
+      "correct_answer": "C",
+      "solution": "Assume the original price is Rs. 100.\nAfter a 20% increase:\n\\[100+20=120\\]\nAfter a 20% decrease:\n\\[120-\\frac{20}{100}\\times120=96\\]\nNet change:\n\\[100-96=4\\]\nTherefore, the price decreases by 4%.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 35718,
+      "question": "The price of sugar increases by 25%. By what percentage should a consumer reduce consumption to keep the total expenditure unchanged?",
+      "question_image": null,
+      "options": {
+        "A": "15%",
+        "B": "20%",
+        "C": "25%",
+        "D": "30%"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the original price is Rs. 100 per unit and the original consumption is 100 units.\nNew price:\n\\[100+25=125\\]\nTo maintain the same expenditure of Rs. 10,000:\n\\[\\text{New consumption}=\\frac{10000}{125}=80\\]\nReduction in consumption:\n\\[\\frac{100-80}{100}\\times100=20\\%\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 35732,
+      "question": "After a number is decreased by 20%, it becomes 240. What was the original number?",
+      "question_image": null,
+      "options": {
+        "A": "280",
+        "B": "290",
+        "C": "300",
+        "D": "320"
+      },
+      "correct_answer": "C",
+      "solution": "After a 20% decrease, 80% of the original number remains.\nLet the original number be x.\n\\[80\\%\\text{ of }x=240\\]\n\\[0.80x=240\\]\n\\[x=\\frac{240}{0.80}=300\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 35733,
+      "question": "What is 0.8% of 5,000?",
+      "question_image": null,
+      "options": {
+        "A": "4",
+        "B": "20",
+        "C": "40",
+        "D": "400"
+      },
+      "correct_answer": "C",
+      "solution": "Convert 0.8% into a fraction.\n\\[0.8\\%=\\frac{0.8}{100}=0.008\\]\nCalculate:\n\\[0.008\\times5000=40\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 35734,
+      "question": "Find 15% of 40% of 2,500.",
+      "question_image": null,
+      "options": {
+        "A": "120",
+        "B": "140",
+        "C": "150",
+        "D": "160"
+      },
+      "correct_answer": "C",
+      "solution": "First calculate 40% of 2,500:\n\\[\\frac{40}{100}\\times2500=1000\\]\nNow calculate 15% of 1,000:\n\\[\\frac{15}{100}\\times1000=150\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 35735,
+      "question": "12.5% of a number is 45. Find the number.",
+      "question_image": null,
+      "options": {
+        "A": "320",
+        "B": "340",
+        "C": "360",
+        "D": "400"
+      },
+      "correct_answer": "C",
+      "solution": "Let the number be x.\n\\[12.5\\%\\text{ of }x=45\\]\nSince \\(12.5\\%=\\frac{1}{8}\\):\n\\[\\frac{x}{8}=45\\]\n\\[x=45\\times8=360\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 35736,
+      "question": "If 60% of A is equal to 75% of B, what is the ratio A : B?",
+      "question_image": null,
+      "options": {
+        "A": "4 : 5",
+        "B": "5 : 4",
+        "C": "3 : 4",
+        "D": "4 : 3"
+      },
+      "correct_answer": "B",
+      "solution": "Given:\n\\[60\\%\\text{ of }A=75\\%\\text{ of }B\\]\n\\[0.60A=0.75B\\]\n\\[\\frac{A}{B}=\\frac{0.75}{0.60}\\]\n\\[=\\frac{75}{60}=\\frac{5}{4}\\]\nTherefore, A : B = 5 : 4.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 35737,
+      "question": "In a class, 30% of the students are absent. If 420 students are present, what is the total number of students?",
+      "question_image": null,
+      "options": {
+        "A": "500",
+        "B": "550",
+        "C": "600",
+        "D": "650"
+      },
+      "correct_answer": "C",
+      "solution": "Percentage of students present:\n\\[100\\%-30\\%=70\\%\\]\nLet the total number be x.\n\\[70\\%\\text{ of }x=420\\]\n\\[0.70x=420\\]\n\\[x=\\frac{420}{0.70}=600\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 35738,
+      "question": "The price of sugar decreases by 20%. With the same amount of money, a person can now buy 5 kg more sugar. What was the original quantity of sugar that could be purchased?",
+      "question_image": null,
+      "options": {
+        "A": "15 kg",
+        "B": "20 kg",
+        "C": "25 kg",
+        "D": "30 kg"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the original price per kg is P and the original quantity is Q.\nAfter a 20% price reduction, the new price is \\(0.8P\\).\nWith the same budget, the new quantity becomes:\n\\[Q_1=\\frac{P Q}{0.8P}=1.25Q\\]\nThe increase in quantity is:\n\\[1.25Q-Q=0.25Q\\]\nGiven that the increase is 5 kg:\n\\[0.25Q=5\\]\n\\[Q=20\\text{ kg}\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 35739,
+      "question": "What percentage is \\(\\frac{3}{8}\\) of a whole?",
+      "question_image": null,
+      "options": {
+        "A": "25%",
+        "B": "32.5%",
+        "C": "37.5%",
+        "D": "42.5%"
+      },
+      "correct_answer": "C",
+      "solution": "Convert the fraction into a percentage.\n\\[\\frac{3}{8}\\times100\\]\n\\[=37.5\\%\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 35740,
+      "question": "x is 50% of y, and y is 40% of z. What percentage of z is x?",
+      "question_image": null,
+      "options": {
+        "A": "15%",
+        "B": "20%",
+        "C": "25%",
+        "D": "30%"
+      },
+      "correct_answer": "B",
+      "solution": "Given:\n\\[x=50\\%\\text{ of }y=0.5y\\]\nAlso:\n\\[y=40\\%\\text{ of }z=0.4z\\]\nSubstitute:\n\\[x=0.5\\times0.4z\\]\n\\[x=0.20z\\]\nTherefore, x is 20% of z.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 35741,
+      "question": "A is 20% less than B. By what percentage is B greater than A?",
+      "question_image": null,
+      "options": {
+        "A": "20%",
+        "B": "22.5%",
+        "C": "25%",
+        "D": "30%"
+      },
+      "correct_answer": "C",
+      "solution": "Assume B = 100.\nA is 20% less than B:\n\\[A=100-20=80\\]\nDifference:\n\\[100-80=20\\]\nPercentage by which B is greater than A:\n\\[\\frac{20}{80}\\times100=25\\%\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 35742,
+      "question": "25% of a number is equal to 30% of another number. What is the ratio of the first number to the second number?",
+      "question_image": null,
+      "options": {
+        "A": "5 : 6",
+        "B": "6 : 5",
+        "C": "4 : 5",
+        "D": "5 : 4"
+      },
+      "correct_answer": "B",
+      "solution": "Let the first and second numbers be x and y.\n\\[25\\%\\text{ of }x=30\\%\\text{ of }y\\]\n\\[25x=30y\\]\n\\[\\frac{x}{y}=\\frac{30}{25}=\\frac{6}{5}\\]\nTherefore, the ratio is 6 : 5.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 35731,
+      "question": "After increasing a number by 20%, the result becomes 360. What was the original number?",
+      "question_image": null,
+      "options": {
+        "A": "280",
+        "B": "290",
+        "C": "300",
+        "D": "320"
+      },
+      "correct_answer": "C",
+      "solution": "Let the original number be x.\nAfter a 20% increase:\n\\[1.20x=360\\]\n\\[x=\\frac{360}{1.20}\\]\n\\[x=300\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 35730,
+      "question": "A's income is 25% more than B's income. By what percentage is B's income less than A's income?",
+      "question_image": null,
+      "options": {
+        "A": "15%",
+        "B": "20%",
+        "C": "25%",
+        "D": "30%"
+      },
+      "correct_answer": "B",
+      "solution": "Assume B's income is Rs. 100.\nA's income:\n\\[100+25=125\\]\nDifference:\n\\[125-100=25\\]\nPercentage by which B is less than A:\n\\[\\frac{25}{125}\\times100=20\\%\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 35719,
+      "question": "What is 40% of 250 plus 25% of 160?",
+      "question_image": null,
+      "options": {
+        "A": "120",
+        "B": "130",
+        "C": "140",
+        "D": "150"
+      },
+      "correct_answer": "C",
+      "solution": "Calculate both percentages separately.\n\\[40\\%\\text{ of }250=\\frac{40}{100}\\times250=100\\]\n\\[25\\%\\text{ of }160=\\frac{25}{100}\\times160=40\\]\nAdding both values:\n\\[100+40=140\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 35720,
+      "question": "A is 30% more than B. By what percentage is B less than A?",
+      "question_image": null,
+      "options": {
+        "A": "\\(20\\%\\)",
+        "B": "\\(23\\frac{1}{13}\\%\\)",
+        "C": "\\(25\\%\\)",
+        "D": "\\(30\\%\\)"
+      },
+      "correct_answer": "B",
+      "solution": "Assume B = 100.\nSince A is 30% more than B:\n\\[A=130\\]\nDifference:\n\\[130-100=30\\]\nPercentage by which B is less than A:\n\\[\\frac{30}{130}\\times100\\]\n\\[=\\frac{300}{13}=23\\frac{1}{13}\\%\\]\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 35721,
+      "question": "If 35% of x is equal to 42% of y, what is the ratio of x to y?",
+      "question_image": null,
+      "options": {
+        "A": "5 : 6",
+        "B": "6 : 5",
+        "C": "7 : 6",
+        "D": "6 : 7"
+      },
+      "correct_answer": "B",
+      "solution": "Given:\n\\[35\\%\\text{ of }x=42\\%\\text{ of }y\\]\n\\[\\frac{35}{100}x=\\frac{42}{100}y\\]\n\\[35x=42y\\]\n\\[\\frac{x}{y}=\\frac{42}{35}=\\frac{6}{5}\\]\nTherefore, x : y = 6 : 5.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 35722,
+      "question": "The population of a town increases by 10% in one year and decreases by 10% in the following year. If the initial population was 50,000, what is the final population?",
+      "question_image": null,
+      "options": {
+        "A": "49,000",
+        "B": "49,500",
+        "C": "50,000",
+        "D": "50,500"
+      },
+      "correct_answer": "B",
+      "solution": "Initial population = 50,000.\nAfter a 10% increase:\n\\[50000\\times1.10=55000\\]\nAfter a 10% decrease:\n\\[55000\\times0.90=49500\\]\nFinal population = 49,500.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 35723,
+      "question": "A person's salary is increased by 15% and then by another 10%. What is the total percentage increase in salary?",
+      "question_image": null,
+      "options": {
+        "A": "25%",
+        "B": "26%",
+        "C": "26.5%",
+        "D": "27.5%"
+      },
+      "correct_answer": "C",
+      "solution": "Assume the original salary is Rs. 100.\nAfter a 15% increase:\n\\[100\\times1.15=115\\]\nAfter another 10% increase:\n\\[115\\times1.10=126.5\\]\nTotal increase:\n\\[126.5-100=26.5\\]\nTherefore, the total increase is 26.5%.\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 35724,
+      "question": "An article is marked 40% above its cost price and sold at a discount of 20% on the marked price. What is the profit percentage?",
+      "question_image": null,
+      "options": {
+        "A": "8%",
+        "B": "10%",
+        "C": "12%",
+        "D": "15%"
+      },
+      "correct_answer": "C",
+      "solution": "Assume the cost price is Rs. 100.\nMarked price:\n\\[100+40=140\\]\nSelling price after 20% discount:\n\\[140\\times0.80=112\\]\nProfit:\n\\[112-100=12\\]\nProfit percentage:\n\\[\\frac{12}{100}\\times100=12\\%\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 35725,
+      "question": "An article is offered at two successive discounts of 10% and 20%. What is the equivalent single discount?",
+      "question_image": null,
+      "options": {
+        "A": "28%",
+        "B": "30%",
+        "C": "32%",
+        "D": "25%"
+      },
+      "correct_answer": "A",
+      "solution": "Assume the marked price is Rs. 100.\nAfter the first discount:\n\\[100\\times0.90=90\\]\nAfter the second discount:\n\\[90\\times0.80=72\\]\nTotal discount:\n\\[100-72=28\\]\nEquivalent discount = 28%.\nAnswer: A.",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 35726,
+      "question": "In an election, 80% of the total votes are valid. A candidate receives 55% of the valid votes. If the total number of votes cast is 10,000, how many votes does the candidate receive?",
+      "question_image": null,
+      "options": {
+        "A": "4,000",
+        "B": "4,200",
+        "C": "4,400",
+        "D": "4,500"
+      },
+      "correct_answer": "C",
+      "solution": "Number of valid votes:\n\\[10000\\times\\frac{80}{100}=8000\\]\nVotes received by the candidate:\n\\[8000\\times\\frac{55}{100}=4400\\]\nAnswer: C (4,400 votes).",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 35727,
+      "question": "A student obtains 180 marks and fails by 20 marks. If the passing percentage is 40%, what are the maximum marks?",
+      "question_image": null,
+      "options": {
+        "A": "400",
+        "B": "450",
+        "C": "500",
+        "D": "550"
+      },
+      "correct_answer": "C",
+      "solution": "Passing marks:\n\\[180+20=200\\]\nLet the maximum marks be x.\n\\[40\\%\\text{ of }x=200\\]\n\\[\\frac{40}{100}x=200\\]\n\\[x=\\frac{200\\times100}{40}=500\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 103,
+      "id": 35728,
+      "question": "A student scores 72% in an examination of 600 marks, while another student scores 60% in the same examination. What is the difference between their marks?",
+      "question_image": null,
+      "options": {
+        "A": "60",
+        "B": "66",
+        "C": "72",
+        "D": "80"
+      },
+      "correct_answer": "C",
+      "solution": "Difference in percentage:\n\\[72\\%-60\\%=12\\%\\]\nDifference in marks:\n\\[\\frac{12}{100}\\times600=72\\]\nAnswer: C.",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 35729,
+      "question": "The price of a commodity decreases by 20%. By what percentage must its consumption increase to keep expenditure unchanged?",
+      "question_image": null,
+      "options": {
+        "A": "20%",
+        "B": "25%",
+        "C": "30%",
+        "D": "40%"
+      },
+      "correct_answer": "B",
+      "solution": "Assume the original price is Rs. 100 per unit.\nNew price:\n\\[100-20=80\\]\nFor unchanged expenditure:\n\\[100\\times Q=80\\times Q_1\\]\n\\[Q_1=\\frac{100}{80}Q=1.25Q\\]\nIncrease in consumption:\n\\[1.25Q-Q=0.25Q\\]\nTherefore, consumption must increase by 25%.\nAnswer: B.",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 35743,
+      "question": "A 40-litre solution contains 25% acid. If 8 litres of the solution are removed and replaced with 8 litres of pure water, what is the percentage of acid in the new solution?",
+      "question_image": null,
+      "options": {
+        "A": "15%",
+        "B": "18%",
+        "C": "20%",
+        "D": "22%"
+      },
+      "correct_answer": "C",
+      "solution": "Initial quantity of acid:\n\\[40\\times\\frac{25}{100}=10\\text{ litres}\\]\nAcid removed in 8 litres of solution:\n\\[8\\times\\frac{25}{100}=2\\text{ litres}\\]\nAcid remaining:\n\\[10-2=8\\text{ litres}\\]\nAfter adding pure water, total volume is 40 litres.\nAcid percentage:\n\\[\\frac{8}{40}\\times100=20\\%\\]\nAnswer: C.",
+      "difficulty": 1
+    }
+  ]
+}

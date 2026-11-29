@@ -1,0 +1,1553 @@
+{
+  "subject": "General Reasoning (IQ)",
+  "chapter": "Arithmetic Series",
+  "chapter_id": 711,
+  "count": 103,
+  "questions": [
+    {
+      "number": 1,
+      "id": 14631,
+      "question": "84, 78, 72, 66, 60, 54, 48",
+      "question_image": null,
+      "options": {
+        "A": "44, 34",
+        "B": "42, 36",
+        "C": "42, 32",
+        "D": "40, 34"
+      },
+      "correct_answer": "B",
+      "solution": "In this simple subtraction series, each number is 6 less than the previous number.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 40878,
+      "question": "Find the next term: \\(2, 5, 11, 23, 47, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "93",
+        "B": "94",
+        "C": "95",
+        "D": "97"
+      },
+      "correct_answer": "C",
+      "solution": "Each term is obtained by multiplying the previous term by 2 and adding 1.\n\\[2\\times2+1=5\\]\n\\[5\\times2+1=11\\]\n\\[11\\times2+1=23\\]\n\\[23\\times2+1=47\\]\nNext term:\n\\[47\\times2+1=95\\]\nAnswer: C. 95",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 40879,
+      "question": "Find the missing term: \\(160, 80, 40, 20, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "5",
+        "B": "8",
+        "C": "10",
+        "D": "12"
+      },
+      "correct_answer": "C",
+      "solution": "Each term is half of the previous term.\n\\[160\\div2=80\\]\n\\[80\\div2=40\\]\n\\[40\\div2=20\\]\nNext term:\n\\[20\\div2=10\\]\nAnswer: C. 10",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 40880,
+      "question": "Find the next term: \\(1, 4, 10, 20, 35, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "49",
+        "B": "54",
+        "C": "56",
+        "D": "60"
+      },
+      "correct_answer": "C",
+      "solution": "Find the differences:\n\\[3,6,10,15\\]\nThese are triangular numbers.\nThe next difference is:\n\\[\\frac{6\\times7}{2}=21\\]\nNext term:\n\\[35+21=56\\]\nAnswer: C. 56",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 40881,
+      "question": "Find the missing term: \\(7, 14, 28, 56, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "98",
+        "B": "102",
+        "C": "112",
+        "D": "116"
+      },
+      "correct_answer": "C",
+      "solution": "Each term is multiplied by 2.\n\\[7\\times2=14\\]\n\\[14\\times2=28\\]\n\\[28\\times2=56\\]\nNext term:\n\\[56\\times2=112\\]\nAnswer: C. 112",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 40882,
+      "question": "Find the missing term: \\(2, 3, 5, 8, 13, 21, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "29",
+        "B": "32",
+        "C": "34",
+        "D": "35"
+      },
+      "correct_answer": "C",
+      "solution": "Each term is the sum of the two preceding terms.\n\\[2+3=5\\]\n\\[3+5=8\\]\n\\[5+8=13\\]\n\\[8+13=21\\]\nNext term:\n\\[13+21=34\\]\nAnswer: C. 34",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 40883,
+      "question": "Find the next term: \\(4, 9, 19, 39, 79, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "149",
+        "B": "157",
+        "C": "159",
+        "D": "161"
+      },
+      "correct_answer": "C",
+      "solution": "Multiply each term by 2 and add 1.\n\\[4\\times2+1=9\\]\n\\[9\\times2+1=19\\]\n\\[19\\times2+1=39\\]\n\\[39\\times2+1=79\\]\nNext term:\n\\[79\\times2+1=159\\]\nAnswer: C. 159",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 40884,
+      "question": "Find the missing term: \\(100, 96, 88, 76, 60, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "36",
+        "B": "38",
+        "C": "40",
+        "D": "42"
+      },
+      "correct_answer": "C",
+      "solution": "The successive differences are:\n\\[-4,-8,-12,-16\\]\nThe differences decrease by multiples of 4.\nNext difference:\n\\[-20\\]\nNext term:\n\\[60-20=40\\]\nAnswer: C. 40",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 40885,
+      "question": "Find the missing term: \\(1, 2, 6, 24, 120, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "600",
+        "B": "620",
+        "C": "720",
+        "D": "840"
+      },
+      "correct_answer": "C",
+      "solution": "The terms are factorials of consecutive natural numbers.\n\\[1!=1,\\quad 2!=2\\]\n\\[3!=6,\\quad 4!=24\\]\n\\[5!=120\\]\nNext term:\n\\[6!=720\\]\nAnswer: C. 720",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 40886,
+      "question": "Find the next term: \\(2, 6, 18, 54, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "108",
+        "B": "126",
+        "C": "144",
+        "D": "162"
+      },
+      "correct_answer": "D",
+      "solution": "Each term is multiplied by 3.\n\\[2\\times3=6\\]\n\\[6\\times3=18\\]\n\\[18\\times3=54\\]\nNext term:\n\\[54\\times3=162\\]\nAnswer: D. 162",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 40887,
+      "question": "Find the next term: \\(11, 13, 17, 19, 23, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "25",
+        "B": "27",
+        "C": "29",
+        "D": "31"
+      },
+      "correct_answer": "C",
+      "solution": "The terms are consecutive prime numbers starting from 11.\n\\[11,13,17,19,23,29\\]\nThe next prime number after 23 is 29.\nAnswer: C. 29",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 40877,
+      "question": "Find the missing term: \\(1, 5, 14, 30, 55, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "81",
+        "B": "85",
+        "C": "91",
+        "D": "96"
+      },
+      "correct_answer": "C",
+      "solution": "Find the successive differences:\n\\[5-1=4\\]\n\\[14-5=9\\]\n\\[30-14=16\\]\n\\[55-30=25\\]\nThe differences are consecutive squares:\n\\[2^2,3^2,4^2,5^2\\]\nNext difference:\n\\[6^2=36\\]\nNext term:\n\\[55+36=91\\]\nAnswer: C. 91",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 40876,
+      "question": "Find the missing term: \\(3, 8, 15, 24, 35, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "46",
+        "B": "48",
+        "C": "50",
+        "D": "52"
+      },
+      "correct_answer": "B",
+      "solution": "The pattern is the square of consecutive natural numbers minus 1.\n\\[2^2-1=3\\]\n\\[3^2-1=8\\]\n\\[4^2-1=15\\]\n\\[5^2-1=24\\]\n\\[6^2-1=35\\]\nNext term:\n\\[7^2-1=48\\]\nAnswer: B. 48",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 40875,
+      "question": "Find the missing term: \\(2, 6, 12, 20, 30, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "40",
+        "B": "42",
+        "C": "44",
+        "D": "46"
+      },
+      "correct_answer": "B",
+      "solution": "The terms are products of two consecutive natural numbers.\n\\[1\\times2=2\\]\n\\[2\\times3=6\\]\n\\[3\\times4=12\\]\n\\[4\\times5=20\\]\n\\[5\\times6=30\\]\nNext term:\n\\[6\\times7=42\\]\nAnswer: B. 42",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 40865,
+      "question": "Find the next term in the series: \\(31, 29, 27, 25, 23, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "19",
+        "B": "21",
+        "C": "22",
+        "D": "24"
+      },
+      "correct_answer": "B",
+      "solution": "The series decreases by 2 in each step.\n\\[31-2=29\\]\n\\[29-2=27\\]\n\\[23-2=21\\]\nAnswer: B. 21",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 40866,
+      "question": "Find the missing term in the series: \\(1, 4, 9, 16, ?, 36, 49\\)",
+      "question_image": null,
+      "options": {
+        "A": "20",
+        "B": "24",
+        "C": "25",
+        "D": "27"
+      },
+      "correct_answer": "C",
+      "solution": "The terms are squares of consecutive natural numbers.\n\\[1^2=1,\\quad 2^2=4\\]\n\\[3^2=9,\\quad 4^2=16\\]\nThe missing term is:\n\\[5^2=25\\]\nAnswer: C. 25",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 40867,
+      "question": "Find the wrong term in the following series: \\(4, 9, 16, 25, 35, 49, 64\\)",
+      "question_image": null,
+      "options": {
+        "A": "16",
+        "B": "25",
+        "C": "35",
+        "D": "49"
+      },
+      "correct_answer": "C",
+      "solution": "The series should contain consecutive perfect squares:\n\\[2^2,\\ 3^2,\\ 4^2,\\ 5^2,\\ 6^2,\\ 7^2,\\ 8^2\\]\nThe correct sequence is:\n\\[4, 9, 16, 25, 36, 49, 64\\]\nTherefore, 35 is the wrong term. It should be 36.\nAnswer: C. 35",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 40868,
+      "question": "Find the missing number in the series: \\(2, 5, 4, 10, 6, 15, 8, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "16",
+        "B": "18",
+        "C": "20",
+        "D": "24"
+      },
+      "correct_answer": "C",
+      "solution": "The series contains two alternating sequences.\nOdd-positioned terms:\n\\[2, 4, 6, 8\\]\nEven-positioned terms:\n\\[5, 10, 15, ?\\]\nThe second sequence increases by 5.\n\\[15+5=20\\]\nAnswer: C. 20",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 40869,
+      "question": "Find the next term in the series: \\(5, 9, 16, 26, 39, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "52",
+        "B": "53",
+        "C": "54",
+        "D": "55"
+      },
+      "correct_answer": "D",
+      "solution": "Find the differences between consecutive terms:\n\\[9-5=4\\]\n\\[16-9=7\\]\n\\[26-16=10\\]\n\\[39-26=13\\]\nThe differences increase by 3 each time.\nNext difference:\n\\[13+3=16\\]\nNext term:\n\\[39+16=55\\]\nAnswer: D. 55",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 40870,
+      "question": "Which of the following series is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "\\(3, 7, 11, 15, 19\\)",
+        "B": "\\(20, 17, 14, 11, 8\\)",
+        "C": "\\(2, 6, 10, 14, 18\\)",
+        "D": "\\(5, 10, 15, 21, 25\\)"
+      },
+      "correct_answer": "D",
+      "solution": "Check the common differences:\nOption A: \\(+4,+4,+4,+4\\)\nOption B: \\(-3,-3,-3,-3\\)\nOption C: \\(+4,+4,+4,+4\\)\nOption D: \\(+5,+5,+6,+4\\)\nThe fourth series does not have a constant difference. It is not an arithmetic progression.\nAnswer: D. Option 4",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 40871,
+      "question": "Find the missing number using the same relationship:\n\n\\[2,\\ 3 \\rightarrow 13\\]\n\\[4,\\ 5 \\rightarrow 41\\]\n\\[6,\\ 7 \\rightarrow 85\\]\n\\[8,\\ 9 \\rightarrow ?\\]",
+      "question_image": null,
+      "options": {
+        "A": "125",
+        "B": "135",
+        "C": "145",
+        "D": "155"
+      },
+      "correct_answer": "C",
+      "solution": "The relationship is the sum of the squares of the two numbers.\nFirst pair:\n\\[2^2+3^2=4+9=13\\]\nSecond pair:\n\\[4^2+5^2=16+25=41\\]\nThird pair:\n\\[6^2+7^2=36+49=85\\]\nRequired value:\n\\[8^2+9^2=64+81=145\\]\nAnswer: C. 145",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 40872,
+      "question": "Find the missing term in the series: \\(3, 10, 29, 66, 127, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "216",
+        "B": "217",
+        "C": "218",
+        "D": "220"
+      },
+      "correct_answer": "C",
+      "solution": "The pattern is the cube of consecutive natural numbers plus 2.\n\\[1^3+2=3\\]\n\\[2^3+2=10\\]\n\\[3^3+2=29\\]\n\\[4^3+2=66\\]\n\\[5^3+2=127\\]\nTherefore, the next term is:\n\\[6^3+2=216+2=218\\]\nAnswer: C. 218",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 40873,
+      "question": "Find the missing term in the series: \\(6, 24, 60, 120, 210, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "300",
+        "B": "320",
+        "C": "336",
+        "D": "360"
+      },
+      "correct_answer": "C",
+      "solution": "Each term is the product of three consecutive natural numbers.\n\\[1\\times2\\times3=6\\]\n\\[2\\times3\\times4=24\\]\n\\[3\\times4\\times5=60\\]\n\\[4\\times5\\times6=120\\]\n\\[5\\times6\\times7=210\\]\nThe next term is:\n\\[6\\times7\\times8=336\\]\nAnswer: C. 336",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 40874,
+      "question": "Find the sum of the first 12 terms of the arithmetic progression: \\(4, 7, 10, 13, \\ldots\\)",
+      "question_image": null,
+      "options": {
+        "A": "234",
+        "B": "240",
+        "C": "246",
+        "D": "252"
+      },
+      "correct_answer": "C",
+      "solution": "Given:\n\\[a=4,\\quad d=3,\\quad n=12\\]\nFirst, find the 12th term:\n\\[a_{12}=a+(n-1)d\\]\n\\[=4+11(3)=37\\]\nSum of an AP:\n\\[S_n=\\frac{n}{2}(a+a_n)\\]\n\\[S_{12}=\\frac{12}{2}(4+37)\\]\n\\[=6\\times41=246\\]\nAnswer: C. 246",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 40888,
+      "question": "Find the odd one out: \\(8, 27, 64, 100, 125, 216\\)",
+      "question_image": null,
+      "options": {
+        "A": "27",
+        "B": "64",
+        "C": "100",
+        "D": "125"
+      },
+      "correct_answer": "C",
+      "solution": "All the numbers except 100 are perfect cubes.\n\\[8=2^3,\\quad 27=3^3\\]\n\\[64=4^3,\\quad 125=5^3\\]\n\\[216=6^3\\]\n100 is not a perfect cube.\nAnswer: C. 100",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 40889,
+      "question": "Find the missing term: \\(3, 6, 11, 18, 27, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "36",
+        "B": "38",
+        "C": "40",
+        "D": "42"
+      },
+      "correct_answer": "B",
+      "solution": "The pattern is the square of consecutive natural numbers plus 2.\n\\[1^2+2=3\\]\n\\[2^2+2=6\\]\n\\[3^2+2=11\\]\n\\[4^2+2=18\\]\n\\[5^2+2=27\\]\nNext term:\n\\[6^2+2=38\\]\nAnswer: B. 38",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 40890,
+      "question": "Find the next term: \\(5, 12, 23, 38, 57, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "78",
+        "B": "80",
+        "C": "82",
+        "D": "84"
+      },
+      "correct_answer": "B",
+      "solution": "Find the successive differences:\n\\[7,11,15,19\\]\nThe differences increase by 4.\nNext difference:\n\\[19+4=23\\]\nNext term:\n\\[57+23=80\\]\nAnswer: B. 80",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 40904,
+      "question": "Find the next term: \\(6, 13, 24, 39, 58, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "79",
+        "B": "80",
+        "C": "81",
+        "D": "83"
+      },
+      "correct_answer": "C",
+      "solution": "Find the successive differences:\n\\[7,11,15,19\\]\nThe differences increase by 4.\nNext difference:\n\\[19+4=23\\]\nNext term:\n\\[58+23=81\\]\nAnswer: C. 81",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 40905,
+      "question": "Find the missing term: \\(3, 12, 27, 48, 75, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "96",
+        "B": "102",
+        "C": "108",
+        "D": "112"
+      },
+      "correct_answer": "C",
+      "solution": "Each term is three times the square of a consecutive natural number.\n\\[3\\times1^2=3\\]\n\\[3\\times2^2=12\\]\n\\[3\\times3^2=27\\]\n\\[3\\times4^2=48\\]\n\\[3\\times5^2=75\\]\nNext term:\n\\[3\\times6^2=108\\]\nAnswer: C. 108",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 40906,
+      "question": "Find the missing term: \\(4, 13, 28, 49, 76, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "103",
+        "B": "106",
+        "C": "109",
+        "D": "112"
+      },
+      "correct_answer": "C",
+      "solution": "Find the successive differences:\n\\[9,15,21,27\\]\nThe differences increase by 6.\nNext difference:\n\\[27+6=33\\]\nNext term:\n\\[76+33=109\\]\nAnswer: C. 109",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 40907,
+      "question": "Find the missing term: \\(2, 5, 10, 17, 26, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "35",
+        "B": "36",
+        "C": "37",
+        "D": "38"
+      },
+      "correct_answer": "C",
+      "solution": "The pattern is the square of consecutive natural numbers plus 1.\n\\[1^2+1=2\\]\n\\[2^2+1=5\\]\n\\[3^2+1=10\\]\n\\[4^2+1=17\\]\n\\[5^2+1=26\\]\nNext term:\n\\[6^2+1=37\\]\nAnswer: C. 37",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 40908,
+      "question": "Find the missing term: \\(1, 4, 13, 40, 121, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "362",
+        "B": "363",
+        "C": "364",
+        "D": "365"
+      },
+      "correct_answer": "C",
+      "solution": "Multiply each term by 3 and add 1.\n\\[1\\times3+1=4\\]\n\\[4\\times3+1=13\\]\n\\[13\\times3+1=40\\]\n\\[40\\times3+1=121\\]\nNext term:\n\\[121\\times3+1=364\\]\nAnswer: C. 364",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 40909,
+      "question": "Find the missing term: \\(200, 194, 182, 164, 140, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "100",
+        "B": "105",
+        "C": "110",
+        "D": "115"
+      },
+      "correct_answer": "C",
+      "solution": "The successive differences are:\n\\[-6,-12,-18,-24\\]\nThe amount subtracted increases by 6 each time.\nNext difference:\n\\[-30\\]\nNext term:\n\\[140-30=110\\]\nAnswer: C. 110",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 40910,
+      "question": "Find the missing term: \\(2, 5, 4, 10, 6, 15, 8, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "16",
+        "B": "18",
+        "C": "20",
+        "D": "24"
+      },
+      "correct_answer": "C",
+      "solution": "There are two alternating sequences.\nOdd-positioned terms:\n\\[2,4,6,8\\]\nEven-positioned terms:\n\\[5,10,15,?\\]\nThe even-positioned terms increase by 5.\n\\[15+5=20\\]\nAnswer: C. 20",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 40911,
+      "question": "Find the wrong term: \\(3, 8, 15, 24, 34, 48\\)",
+      "question_image": null,
+      "options": {
+        "A": "8",
+        "B": "15",
+        "C": "34",
+        "D": "48"
+      },
+      "correct_answer": "C",
+      "solution": "The pattern is the square of consecutive natural numbers minus 1, starting from 2.\n\\[2^2-1=3\\]\n\\[3^2-1=8\\]\n\\[4^2-1=15\\]\n\\[5^2-1=24\\]\n\\[6^2-1=35\\]\n\\[7^2-1=48\\]\nThe term 34 should be 35.\nAnswer: C. 34",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 40912,
+      "question": "Find the wrong term: \\(2, 6, 12, 20, 31, 42\\)",
+      "question_image": null,
+      "options": {
+        "A": "6",
+        "B": "12",
+        "C": "31",
+        "D": "42"
+      },
+      "correct_answer": "C",
+      "solution": "The terms are products of two consecutive natural numbers.\n\\[1\\times2=2\\]\n\\[2\\times3=6\\]\n\\[3\\times4=12\\]\n\\[4\\times5=20\\]\n\\[5\\times6=30\\]\n\\[6\\times7=42\\]\nThe term 31 should be 30.\nAnswer: C. 31",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 40913,
+      "question": "Find the missing term: \\(1, 10, 2, 20, 3, 30, 4, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "35",
+        "B": "36",
+        "C": "40",
+        "D": "45"
+      },
+      "correct_answer": "C",
+      "solution": "There are two alternating sequences.\nOdd-positioned terms:\n\\[1,2,3,4\\]\nEven-positioned terms:\n\\[10,20,30,?\\]\nThe second sequence increases by 10.\n\\[30+10=40\\]\nAnswer: C. 40",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 40903,
+      "question": "Find the missing term: \\(2, 9, 28, 65, 126, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "215",
+        "B": "216",
+        "C": "217",
+        "D": "218"
+      },
+      "correct_answer": "C",
+      "solution": "The pattern is the cube of consecutive natural numbers plus 1.\n\\[1^3+1=2\\]\n\\[2^3+1=9\\]\n\\[3^3+1=28\\]\n\\[4^3+1=65\\]\n\\[5^3+1=126\\]\nNext term:\n\\[6^3+1=217\\]\nAnswer: C. 217",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 40902,
+      "question": "Find the missing term: \\(1, 2, 5, 14, 41, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "120",
+        "B": "121",
+        "C": "122",
+        "D": "124"
+      },
+      "correct_answer": "C",
+      "solution": "Multiply each term by 3 and subtract 1.\n\\[1\\times3-1=2\\]\n\\[2\\times3-1=5\\]\n\\[5\\times3-1=14\\]\n\\[14\\times3-1=41\\]\nNext term:\n\\[41\\times3-1=122\\]\nAnswer: C. 122",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 40901,
+      "question": "Find the missing term: \\(5, 11, 23, 47, 95, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "181",
+        "B": "189",
+        "C": "191",
+        "D": "193"
+      },
+      "correct_answer": "C",
+      "solution": "Multiply each term by 2 and add 1.\n\\[5\\times2+1=11\\]\n\\[11\\times2+1=23\\]\n\\[23\\times2+1=47\\]\n\\[47\\times2+1=95\\]\nNext term:\n\\[95\\times2+1=191\\]\nAnswer: C. 191",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 40891,
+      "question": "Find the missing term: \\(2, 10, 30, 68, 130, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "210",
+        "B": "216",
+        "C": "222",
+        "D": "228"
+      },
+      "correct_answer": "C",
+      "solution": "The pattern is \\(n^3+n\\), where n starts from 1.\n\\[1^3+1=2\\]\n\\[2^3+2=10\\]\n\\[3^3+3=30\\]\n\\[4^3+4=68\\]\n\\[5^3+5=130\\]\nNext term:\n\\[6^3+6=216+6=222\\]\nAnswer: C. 222",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 40892,
+      "question": "Find the missing term: \\(1, 8, 27, 64, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "100",
+        "B": "121",
+        "C": "125",
+        "D": "144"
+      },
+      "correct_answer": "C",
+      "solution": "The terms are cubes of consecutive natural numbers.\n\\[1^3=1,\\quad 2^3=8\\]\n\\[3^3=27,\\quad 4^3=64\\]\nNext term:\n\\[5^3=125\\]\nAnswer: C. 125",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 40893,
+      "question": "Find the next term: \\(9, 18, 36, 72, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "108",
+        "B": "126",
+        "C": "144",
+        "D": "162"
+      },
+      "correct_answer": "C",
+      "solution": "Each term is twice the preceding term.\n\\[9\\times2=18\\]\n\\[18\\times2=36\\]\n\\[36\\times2=72\\]\nNext term:\n\\[72\\times2=144\\]\nAnswer: C. 144",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 40894,
+      "question": "Find the missing term: \\(121, 100, 81, 64, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "36",
+        "B": "49",
+        "C": "50",
+        "D": "56"
+      },
+      "correct_answer": "B",
+      "solution": "The series contains squares of descending natural numbers.\n\\[11^2=121,\\quad 10^2=100\\]\n\\[9^2=81,\\quad 8^2=64\\]\nNext term:\n\\[7^2=49\\]\nAnswer: B. 49",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 40895,
+      "question": "Find the next term: \\(2, 7, 16, 29, 46, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "63",
+        "B": "65",
+        "C": "67",
+        "D": "69"
+      },
+      "correct_answer": "C",
+      "solution": "Find the successive differences:\n\\[5,9,13,17\\]\nThe differences increase by 4.\nNext difference:\n\\[17+4=21\\]\nNext term:\n\\[46+21=67\\]\nAnswer: C. 67",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 40896,
+      "question": "Find the missing term: \\(4, 6, 12, 30, 90, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "270",
+        "B": "300",
+        "C": "315",
+        "D": "360"
+      },
+      "correct_answer": "C",
+      "solution": "The multiplication factors increase by 0.5.\n\\[4\\times1.5=6\\]\n\\[6\\times2=12\\]\n\\[12\\times2.5=30\\]\n\\[30\\times3=90\\]\nNext multiplication factor is 3.5.\n\\[90\\times3.5=315\\]\nAnswer: C. 315",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 40897,
+      "question": "Find the missing term: \\(1, 3, 12, 60, 360, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "1800",
+        "B": "2160",
+        "C": "2520",
+        "D": "2880"
+      },
+      "correct_answer": "C",
+      "solution": "The multiplication factors are consecutive natural numbers.\n\\[1\\times3=3\\]\n\\[3\\times4=12\\]\n\\[12\\times5=60\\]\n\\[60\\times6=360\\]\nNext term:\n\\[360\\times7=2520\\]\nAnswer: C. 2520",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 40898,
+      "question": "Find the missing term: \\(2, 4, 12, 48, 240, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "1200",
+        "B": "1320",
+        "C": "1440",
+        "D": "1680"
+      },
+      "correct_answer": "C",
+      "solution": "The multiplication factors are 2, 3, 4, 5, and so on.\n\\[2\\times2=4\\]\n\\[4\\times3=12\\]\n\\[12\\times4=48\\]\n\\[48\\times5=240\\]\nNext term:\n\\[240\\times6=1440\\]\nAnswer: C. 1440",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 40899,
+      "question": "Find the next term: \\(7, 10, 16, 28, 52, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "88",
+        "B": "94",
+        "C": "100",
+        "D": "104"
+      },
+      "correct_answer": "C",
+      "solution": "Find the differences:\n\\[3,6,12,24\\]\nEach difference is doubled.\nNext difference:\n\\[24\\times2=48\\]\nNext term:\n\\[52+48=100\\]\nAnswer: C. 100",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 40900,
+      "question": "Find the missing term: \\(81, 27, 9, 3, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "0",
+        "B": "1",
+        "C": "2",
+        "D": "3"
+      },
+      "correct_answer": "B",
+      "solution": "Each term is divided by 3.\n\\[81\\div3=27\\]\n\\[27\\div3=9\\]\n\\[9\\div3=3\\]\nNext term:\n\\[3\\div3=1\\]\nAnswer: B. 1",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 40914,
+      "question": "Find the missing term: \\(1, 4, 3, 8, 5, 12, 7, ?\\)",
+      "question_image": null,
+      "options": {
+        "A": "14",
+        "B": "15",
+        "C": "16",
+        "D": "18"
+      },
+      "correct_answer": "C",
+      "solution": "There are two alternating sequences.\nOdd-positioned terms are consecutive odd numbers:\n\\[1,3,5,7\\]\nEven-positioned terms are multiples of 4:\n\\[4,8,12,?\\]\nNext term:\n\\[12+4=16\\]\nAnswer: C. 16",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 14692,
+      "question": "Look at this series: 14, 28, 20, 40, 32, 64, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "52",
+        "B": "56",
+        "C": "96",
+        "D": "128"
+      },
+      "correct_answer": "B",
+      "solution": "This is an alternating multiplication and subtracting series: First, multiply by 2 and then subtract 8.",
+      "difficulty": 2
+    },
+    {
+      "number": 53,
+      "id": 14858,
+      "question": "Find the missing number in the series: 3, 7, 15, ?, 63, 127.",
+      "question_image": null,
+      "options": {
+        "A": "30",
+        "B": "31",
+        "C": "47",
+        "D": "52"
+      },
+      "correct_answer": "B",
+      "solution": "The missing number is 31, as it follows the pattern of doubling and adding one.",
+      "difficulty": 2
+    },
+    {
+      "number": 54,
+      "id": 14871,
+      "question": "<p>What is the next number in the series: 196, 169, 144, 121, 101?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>101</p>",
+        "B": "<p>121</p>",
+        "C": "<p>169</p>",
+        "D": "<p>196</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The series decreases by consecutive squares: \\(196 - 27 = 169\\), \\(169 - 25 = 144\\), \\(144 - 23 = 121\\), \\(121 - 21 = 101\\). Thus, the next number is 101.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 14870,
+      "question": "<p>Find odd man out:</p><p>&nbsp;125, 126, 124, 127, 123, 129?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>126</p>",
+        "B": "<p>124</p>",
+        "C": "<p>123</p>",
+        "D": "<p>129</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The given series is:</p><p>\\[<br>125,\\;126,\\;124,\\;127,\\;123,\\;129<br>\\]</p><p>Observe the pattern:</p><p>\\[<br>+1,\\;-2,\\;+3,\\;-4,\\;+5,\\;-6,\\ldots<br>\\]</p><p>Checking each term:</p><p>\\[<br>\\begin{aligned}<br>125 + 1 &amp;= 126 \\\\<br>126 - 2 &amp;= 124 \\\\<br>124 + 3 &amp;= 127 \\\\<br>127 - 4 &amp;= 123 \\\\<br>123 + 5 &amp;= 128 \\quad (\\text{Expected, but given }129)<br>\\end{aligned}<br>\\]</p><p>Thus, the last term does not follow the pattern.</p><p>\\[<br>\\boxed{\\text{Odd one out} = 129}<br>\\]<br>&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 14869,
+      "question": "<p>Find odd an out :</p><p>&nbsp;4, 10, 22, 46, 96, 190, 382.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>4</p>",
+        "B": "<p>10</p>",
+        "C": "<p>96</p>",
+        "D": "<p>382</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The given series is:</p><p>\\[<br>4,\\;10,\\;22,\\;46,\\;96,\\;190,\\;382<br>\\]</p><p>Observe the pattern:</p><p>\\[<br>\\text{Next term} = (\\text{Previous term} \\times 2) + 2<br>\\]</p><p>\\[<br>\\begin{aligned}<br>4 \\times 2 + 2 &amp;= 10 \\\\<br>10 \\times 2 + 2 &amp;= 22 \\\\<br>22 \\times 2 + 2 &amp;= 46 \\\\<br>46 \\times 2 + 2 &amp;= 94 \\quad (\\text{Expected, but given }96) \\\\<br>94 \\times 2 + 2 &amp;= 190 \\\\<br>190 \\times 2 + 2 &amp;= 382<br>\\end{aligned}<br>\\]</p><p>Thus, the term \\(\\mathbf{96}\\) does not follow the pattern.</p><p>\\[<br>\\boxed{\\text{Odd one out} = 96}<br>\\]</p><p>\\[<br>\\boxed{\\text{Answer: C. }96}<br>\\]</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 57,
+      "id": 14868,
+      "question": "<p>Find odd an out in the series: 8, 13, 21, 32, 47, 63, 83?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>13</p>",
+        "B": "<p>21</p>",
+        "C": "<p>32</p>",
+        "D": "<p>47</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The given series is:</p><p>\\[<br>8,\\;13,\\;21,\\;32,\\;47,\\;63,\\;83<br>\\]</p><p>Observe the pattern of differences:</p><p>\\[<br>\\begin{aligned}<br>13-8 &amp;= 5 \\\\<br>21-13 &amp;= 8 \\\\<br>32-21 &amp;= 11 \\\\<br>47-32 &amp;= 15 \\quad (\\text{Expected }14) \\\\<br>63-47 &amp;= 16 \\\\<br>83-63 &amp;= 20<br>\\end{aligned}<br>\\]</p><p>The intended pattern is to add consecutive differences increasing by \\(3\\):</p><p>\\[<br>+5,\\; +8,\\; +11,\\; +14,\\; +17,\\; +20<br>\\]</p><p>Hence, the correct sequence should be:</p><p>\\[<br>8,\\;13,\\;21,\\;32,\\;46,\\;63,\\;83<br>\\]</p><p>Therefore, the incorrect (odd) term is</p><p>\\[<br>\\boxed{47}<br>\\]</p><p>\\[<br>\\boxed{\\text{Answer: }47}<br>\\]</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 14867,
+      "question": "<p>Find the missing number in the series: 16, 22, 30, 45, 52, 66.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>30</p>",
+        "B": "<p>45</p>",
+        "C": "<p>52</p>",
+        "D": "<p>66</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The differences are 6, 8, 15, 7, and 14. The missing number is 45.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 59,
+      "id": 14866,
+      "question": "Find the next number in the series: 121, 143, 165, 186, 209.",
+      "question_image": null,
+      "options": {
+        "A": "143",
+        "B": "165",
+        "C": "186",
+        "D": "209"
+      },
+      "correct_answer": "C",
+      "solution": "The series increases by 22, 22, 21, and 23. The next number is 186 + 23 = 209.",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 14686,
+      "question": "Look at this series: 5.2, 4.8, 4.4, 4, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "3",
+        "B": "3.3",
+        "C": "3.5",
+        "D": "3.6"
+      },
+      "correct_answer": "D",
+      "solution": "In this simple subtraction series, each number decreases by 0.4.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 14685,
+      "question": "Look at this series: 8, 6, 9, 23, 87, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "128",
+        "B": "226",
+        "C": "324",
+        "D": "429"
+      },
+      "correct_answer": "D",
+      "solution": "Explanation: \n\n8 \\(\\\\times\\) 1 - 2 = 6 \n6 \\(\\\\times\\) 2 - 3 = 9 \n9 \\(\\\\times\\) 3 - 4 = 23 \n23 \\(\\\\times\\) 4 - 5 = 87 \n87 \\(\\\\times\\) 5 - 6 = 429 ...",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 14684,
+      "question": "28, 25, 5, 21, 18, 5, 14",
+      "question_image": null,
+      "options": {
+        "A": "11, 5",
+        "B": "10, 7",
+        "C": "11, 8",
+        "D": "5, 10"
+      },
+      "correct_answer": "A",
+      "solution": "This is an alternating subtraction series with the interpolation of a random number, 5, as every third number. In the subtraction series, 3 is subtracted, then 4, then 3, and so on.",
+      "difficulty": 2
+    },
+    {
+      "number": 63,
+      "id": 14683,
+      "question": "8, 11, 21, 15, 18, 21, 22. What are the next two numbers in the series?",
+      "question_image": null,
+      "options": {
+        "A": "25, 18",
+        "B": "25, 21",
+        "C": "25, 29",
+        "D": "24, 21"
+      },
+      "correct_answer": "B",
+      "solution": "This is an alternating addition series, with a random number, 21, interpolated as every third number. The addition series alternates between adding 3 and adding 4. The number 21 appears after each number arrived at by adding 3.",
+      "difficulty": 2
+    },
+    {
+      "number": 64,
+      "id": 14872,
+      "question": "<p>Identify the missing number in the series: 3, 10, 27, 4, 16, 64, 5, 25, 125.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>3</p>",
+        "B": "<p>4</p>",
+        "C": "<p>10</p>",
+        "D": "<p>27</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The missing number in the series can be identified by analyzing the pattern. The series alternates between increasing and specific values. The correct answer is 10, which fits the pattern.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 65,
+      "id": 14873,
+      "question": "<p>Find odd in the series: 25, 36, 49, 81, 121, 169?</p>",
+      "question_image": null,
+      "options": {
+        "D": "<p>225</p>",
+        "A": "<p>36</p>",
+        "B": "<p>49</p>",
+        "C": "<p>169</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The series consists of squares: \\(5^2, 7^2, 9^2, 11^2, 13^2\\) i.e. square &nbsp;of odd numbers and there is a square of even number. so &nbsp;\\(6^2 = 36\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 66,
+      "id": 14880,
+      "question": "Find the missing number in the series: 2, 3, 4, 4, 6, 8, 9, 12, 16.",
+      "question_image": null,
+      "options": {
+        "A": "3",
+        "B": "6",
+        "C": "9",
+        "D": "12"
+      },
+      "correct_answer": "C",
+      "solution": "The series follows a pattern where each number is derived from the previous numbers. The missing number is 9.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 14857,
+      "question": "Find the missing number in the series: 4, 10, ?, 82, 244, 730.",
+      "question_image": null,
+      "options": {
+        "A": "24",
+        "B": "28",
+        "C": "77",
+        "D": "218"
+      },
+      "correct_answer": "B",
+      "solution": "The missing number is 28, following the pattern of multiplication and addition.",
+      "difficulty": 3
+    },
+    {
+      "number": 68,
+      "id": 14856,
+      "question": "<p>Find the missing number in the series: 5760, 960, ?, 48, 16, 8</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>120</p>",
+        "B": "<p>160</p>",
+        "C": "<p>192</p>",
+        "D": "<p>240</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To find the missing number, observe the pattern in the series. Each number is divided by a certain factor to get the next number. The pattern is as follows: \\(5760 \\div 6 = 960\\), \\(960 \\div 5 = 192\\), \\(192 \\div 4 = 48\\), \\(48 \\div 3 = 16\\), and \\(16 \\div 2 = 8\\). Thus, the missing number is \\(192\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 69,
+      "id": 14855,
+      "question": "<p>1, 2, 6, 7, 21, 22, 66, 67, ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>70</p>",
+        "B": "<p>134</p>",
+        "C": "<p>201</p>",
+        "D": "<p>301</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The pattern in the sequence can be observed as follows: each number is followed by a number that is either one more or a multiple of the previous number. The next number in the sequence is 201, following the established pattern.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 70,
+      "id": 14854,
+      "question": "6, 17, 39, 72, ?",
+      "question_image": null,
+      "options": {
+        "A": "83",
+        "B": "94",
+        "C": "116",
+        "D": "127"
+      },
+      "correct_answer": "C",
+      "solution": "To find the pattern, we observe the differences between consecutive terms: 17 - 6 = 11, 39 - 17 = 22, 72 - 39 = 33. The differences (11, 22, 33) increase by 11 each time. The next difference would be 44, so 72 + 44 = 116. Therefore, the answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 71,
+      "id": 14853,
+      "question": "<p>240, ?, 120, 40, 10, 2. What is the missing number?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>180</p>",
+        "B": "<p>240</p>",
+        "C": "<p>420</p>",
+        "D": "<p>480</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The missing number is \\(240\\). The sequence is divided by 1,2,3,4… and so on: \\(240, 120, 40, 10, 2\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 72,
+      "id": 14852,
+      "question": "1, 1, 2, 6, 24, ?, 720. What is the missing number?",
+      "question_image": null,
+      "options": {
+        "A": "100",
+        "B": "104",
+        "C": "108",
+        "D": "120"
+      },
+      "correct_answer": "D",
+      "solution": "The missing number is \\(120\\). The sequence represents factorials: \\(0!, 1!, 2!, 3!, 4!, 5!, 6!\\).",
+      "difficulty": 2
+    },
+    {
+      "number": 73,
+      "id": 14851,
+      "question": "4, 12, 36, 108, ? What is the missing number?",
+      "question_image": null,
+      "options": {
+        "A": "144",
+        "B": "216",
+        "C": "304",
+        "D": "324"
+      },
+      "correct_answer": "D",
+      "solution": "The missing number is \\(324\\). The pattern is multiplication by 3: \\(4 \\times 3 = 12, 12 \\times 3 = 36, 36 \\times 3 = 108, 108 \\times 3 = 324\\).",
+      "difficulty": 2
+    },
+    {
+      "number": 74,
+      "id": 14850,
+      "question": "1, 1, 4, 8, 9, 27, 16, ? What is the missing number?",
+      "question_image": null,
+      "options": {
+        "A": "32",
+        "B": "64",
+        "C": "81",
+        "D": "256"
+      },
+      "correct_answer": "B",
+      "solution": "The missing number is \\(64\\), which is \\(8^2\\). The sequence alternates between squares and cubes: \\(1^2, 1^3, 2^2, 2^3, 3^2, 3^3, 4^2, 4^3\\).",
+      "difficulty": 2
+    },
+    {
+      "number": 75,
+      "id": 14849,
+      "question": "<p>1, 9, 25, 49, 81,….. ? What is the missing number?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>100</p>",
+        "B": "<p>112</p>",
+        "C": "<p>121</p>",
+        "D": "<p>144</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The missing number is \\(121\\), which is \\(11^2\\). The sequence consists of squares of odd integers: \\(1^2, 3^2, 5^2, 7^2, 9^2, 11^2\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 76,
+      "id": 14881,
+      "question": "Identify the next number in the sequence: 1, 5, 5, 9, 7, 11, 11, 15, 12, 17.",
+      "question_image": null,
+      "options": {
+        "A": "11",
+        "B": "12",
+        "C": "17",
+        "D": "15"
+      },
+      "correct_answer": "B",
+      "solution": "The pattern alternates between adding 4 and 2. The next number is 12.",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 14682,
+      "question": "Find the next two numbers in the series: 9, 16, 23, 30, 37, 44, 51.",
+      "question_image": null,
+      "options": {
+        "A": "59, 66",
+        "B": "56, 62",
+        "C": "58, 66",
+        "D": "58, 65"
+      },
+      "correct_answer": "D",
+      "solution": "Here is a simple addition series, which begins with 9 and adds 7.",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 14681,
+      "question": "What is the next number in the series: 2, 8, 14, 20, 26, 32, 38?",
+      "question_image": null,
+      "options": {
+        "A": "2 46",
+        "B": "44 50",
+        "C": "42 48",
+        "D": "40 42"
+      },
+      "correct_answer": "B",
+      "solution": "This is a simple addition series, which begins with 2 and adds 6.",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 14680,
+      "question": "Look carefully for the pattern, and then choose which pair of numbers comes next. The series is: 2, 3, 4, 5, 6, 4, 8.",
+      "question_image": null,
+      "options": {
+        "A": "9 10",
+        "B": "4 8",
+        "C": "10 4",
+        "D": "9 4"
+      },
+      "correct_answer": "D",
+      "solution": "This is an alternating addition series with a random number, 4, interpolated as every third number. In the main series, 1 is added, then 2 is added, then 1, then 2, and so on.",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 14734,
+      "question": "10, 100, 200, 310, ?",
+      "question_image": null,
+      "options": {
+        "A": "400",
+        "B": "410",
+        "C": "420",
+        "D": "430"
+      },
+      "correct_answer": "D",
+      "solution": "The pattern is increasing by 90, 100, and 110 respectively. Therefore, the next number is 310 + 120 = 430.",
+      "difficulty": 2
+    },
+    {
+      "number": 81,
+      "id": 14733,
+      "question": "<p>1, 4, 10, 22, 46, ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>64</p>",
+        "B": "<p>86</p>",
+        "C": "<p>94</p>",
+        "D": "<p>122</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The pattern involves doubling the previous term and adjusting: 1 * 2 + 2 = 4, 4 * 2 + 2 = 10, 10 * 2 + 2 = 22, 22 * 2 + 2 = 46. Following this, 46 * 2 + 2 = 94. Therefore, the answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 82,
+      "id": 14704,
+      "question": "Look at this series: 36, 34, 30, 28, 24, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "20",
+        "B": "22",
+        "C": "23",
+        "D": "26"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B. Solution generation encountered an error - please review and add a detailed solution manually.",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 14703,
+      "question": "Look at this series: 22, 21, 23, 22, 24, 23, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "22",
+        "B": "24",
+        "C": "25",
+        "D": "26"
+      },
+      "correct_answer": "C",
+      "solution": "In this simple alternating subtraction and addition series; 1 is subtracted, then 2 is added, and so on.",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 14699,
+      "question": "Look at this series: 53, 53, 40, 40, 27, 27, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "12",
+        "B": "14",
+        "C": "27",
+        "D": "53"
+      },
+      "correct_answer": "B",
+      "solution": "In this series, each number is repeated, then 13 is subtracted to arrive at the next number.",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 14698,
+      "question": "Look at this series: 21, 9, 21, 11, 21, 13, 21, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "14",
+        "B": "15",
+        "C": "21",
+        "D": "23"
+      },
+      "correct_answer": "B",
+      "solution": "In this alternating repetition series, the random number 21 is interpolated every other number into an otherwise simple addition series that increases by 2, beginning with the number 9.",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 14697,
+      "question": "Look at this series: 58, 52, 46, 40, 34, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "26",
+        "B": "28",
+        "C": "30",
+        "D": "32"
+      },
+      "correct_answer": "B",
+      "solution": "This is a simple subtraction series. Each number is 6 less than the previous number.",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 14696,
+      "question": "Look at this series: 3, 4, 7, 8, 11, 12, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "7",
+        "B": "10",
+        "C": "14",
+        "D": "15"
+      },
+      "correct_answer": "D",
+      "solution": "This alternating addition series begins with 3; then 1 is added to give 4; then 3 is added to give 7; then 1 is added, and so on.",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 14695,
+      "question": "Look at this series: 8, 22, 8, 28, 8, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "9",
+        "B": "29",
+        "C": "32",
+        "D": "34"
+      },
+      "correct_answer": "D",
+      "solution": "This is a simple addition series with a random number, 8, interpolated as every other number. In the series, 6 is added to each number except 8, to arrive at the next number.",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 14694,
+      "question": "Look at this series: 31, 29, 24, 22, 17, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "15",
+        "B": "14",
+        "C": "13",
+        "D": "12"
+      },
+      "correct_answer": "A",
+      "solution": "This is a simple alternating subtraction series, which subtracts 2, then 5.",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 14738,
+      "question": "<p>5, 6, 9, 15, ?, 40</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>21</p>",
+        "B": "<p>25</p>",
+        "C": "<p>27</p>",
+        "D": "<p>33</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>\\[<br>5,\\ 6,\\ 9,\\ 15,\\ ?,\\ 40<br>\\]</p><p>\\[<br>\\text{Differences: } 1,\\ 3,\\ 6,\\ 10,\\ 15<br>\\]</p><p>\\[<br>15 + 10 = 25<br>\\]</p><p>\\[<br>\\boxed{\\text{Missing number} = 25}<br>\\]</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 91,
+      "id": 14739,
+      "question": "2, 3, 5, 7, 11, ?, 40",
+      "question_image": null,
+      "options": {
+        "A": "12",
+        "B": "13",
+        "C": "14",
+        "D": "15"
+      },
+      "correct_answer": "B",
+      "solution": "The sequence consists of prime numbers: 2, 3, 5, 7, 11, and the next prime number is 13. Thus, the answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 14838,
+      "question": "325, 259, 204, 160, 127, 105, ?",
+      "question_image": null,
+      "options": {
+        "A": "94",
+        "B": "96",
+        "C": "98",
+        "D": "100"
+      },
+      "correct_answer": "A",
+      "solution": "The sequence decreases as follows: 325 - 259 = 66, 259 - 204 = 55, 204 - 160 = 44, 160 - 127 = 33, 127 - 105 = 22. The differences decrease by 11 each time. The next difference is 11, so 105 - 11 = 94. Thus, the answer is A.",
+      "difficulty": 2
+    },
+    {
+      "number": 93,
+      "id": 14679,
+      "question": "<p>17, 17, 34, 20, 20, 31, 23</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>26, 23</p>",
+        "B": "<p>23, 28</p>",
+        "C": "<p>23, 33</p>",
+        "D": "<p>27, 28</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>To find the next numbers in the sequence, we analyze the pattern. The first two numbers are repeated, then we see a pattern of alternating increases and decreases. The next logical pair is 23,28, following the established pattern. Therefore, the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 94,
+      "id": 14678,
+      "question": "6, 20, 8, 14, 10, 8, 12. What are the next two numbers in the series?",
+      "question_image": null,
+      "options": {
+        "A": "14, 10",
+        "B": "2, 18",
+        "C": "4, 12",
+        "D": "2, 14"
+      },
+      "correct_answer": "D",
+      "solution": "This is an alternating addition and subtraction series. In the first pattern, 2 is added to each number to arrive at the next; in the alternate pattern, 6 is subtracted from each number to arrive at the next.",
+      "difficulty": 2
+    },
+    {
+      "number": 95,
+      "id": 14677,
+      "question": "Find the next two numbers in the series: 21, 25, 18, 29, 33, 18.",
+      "question_image": null,
+      "options": {
+        "A": "43, 18",
+        "B": "41, 44",
+        "C": "37, 18",
+        "D": "37, 41"
+      },
+      "correct_answer": "D",
+      "solution": "This is a simple addition series with a random number, 18, interpolated as every third number. In the series, 4 is added to each number except 18, to arrive at the next number.",
+      "difficulty": 2
+    },
+    {
+      "number": 96,
+      "id": 14676,
+      "question": "75, 65, 85, 55, 45, 85, 35. What is the next number?",
+      "question_image": null,
+      "options": {
+        "A": "25, 15",
+        "B": "25, 85",
+        "C": "35, 25",
+        "D": "85, 35"
+      },
+      "correct_answer": "B",
+      "solution": "This is a simple subtraction series in which a random number, 85, is interpolated as every third number. In the subtraction series, 10 is subtracted from each number to arrive at the next.",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 14675,
+      "question": "Look carefully for the pattern, and then choose which pair of numbers comes next: 11, 16, 21, 26, 31, 36, 41",
+      "question_image": null,
+      "options": {
+        "A": "47, 52",
+        "B": "46, 52",
+        "C": "45, 49",
+        "D": "46, 51"
+      },
+      "correct_answer": "D",
+      "solution": "In this simple addition series, each number is 5 more than the previous number.",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 14674,
+      "question": "3, 8, 13, 18, 23, 28, 33",
+      "question_image": null,
+      "options": {
+        "A": "39 44",
+        "B": "38 44",
+        "C": "38 43",
+        "D": "37 42"
+      },
+      "correct_answer": "C",
+      "solution": "In this simple addition series, each number is 5 greater than the previous number.",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 14632,
+      "question": "9, 11, 33, 13, 15, 33, 17, ...",
+      "question_image": null,
+      "options": {
+        "A": "19, 33",
+        "B": "33, 35",
+        "C": "33, 19",
+        "D": "15, 33"
+      },
+      "correct_answer": "A",
+      "solution": "In this alternating repetition series, a random number, 33, is interpolated every third number into a simple addition series, in which each number increases by 2.",
+      "difficulty": 2
+    },
+    {
+      "number": 100,
+      "id": 14690,
+      "question": "Look at this series: 201, 202, 204, 207, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "205",
+        "B": "208",
+        "C": "210",
+        "D": "211"
+      },
+      "correct_answer": "D",
+      "solution": "In this addition series, 1 is added to the first number; 2 is added to the second number; 3 is added to the third number; 4 is added to the fourth number; and go on.",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 14691,
+      "question": "Look at this series: 2, 4, 6, 8, 10, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "11",
+        "B": "12",
+        "C": "13",
+        "D": "14"
+      },
+      "correct_answer": "B",
+      "solution": "This is a simple addition series. Each number increases by 2.",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 14839,
+      "question": "0.5, 0.55, 0.65, 0.80, ?",
+      "question_image": null,
+      "options": {
+        "A": "0.9",
+        "B": "0.82",
+        "C": "1.0",
+        "D": "0.95"
+      },
+      "correct_answer": "C",
+      "solution": "The sequence increases as follows: 0.5 to 0.55 (+0.05), 0.55 to 0.65 (+0.10), 0.65 to 0.80 (+0.15). The increments increase by 0.05 each time. The next increment would be +0.20, so 0.80 + 0.20 = 1.0. Thus, the answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 103,
+      "id": 14693,
+      "question": "Look at this series: 1.5, 2.3, 3.1, 3.9, ... What number should come next?",
+      "question_image": null,
+      "options": {
+        "A": "4.2",
+        "B": "4.4",
+        "C": "4.7",
+        "D": "5.1"
+      },
+      "correct_answer": "C",
+      "solution": "In this simple addition series, each number increases by 0.8.",
+      "difficulty": 1
+    }
+  ]
+}

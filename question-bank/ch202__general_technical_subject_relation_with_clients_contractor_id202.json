@@ -1,0 +1,863 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Relation with clients, contractor",
+  "chapter_id": 202,
+  "count": 57,
+  "questions": [
+    {
+      "number": 1,
+      "id": 35389,
+      "question": "A contractor working on a World Bank-financed project in Nepal receives a complaint that a worker has engaged in sexual harassment of a local resident. What is the most appropriate contractual response? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Ignore the complaint because it occurred outside the construction site",
+        "B": "Follow the applicable Code of Conduct, reporting, investigation and response procedures while protecting affected persons",
+        "C": "Ask the complainant to negotiate directly with the worker",
+        "D": "Delete the incident from the project records"
+      },
+      "correct_answer": "B",
+      "solution": "World Bank-financed works documents include measures addressing SEA and GBV risks. The Contractor is expected to implement the Code of Conduct and applicable response procedures, maintain appropriate reporting arrangements and protect affected persons from retaliation or further harm.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 35374,
+      "question": "What is the primary purpose of the Dispute Avoidance/Adjudication Board (DAAB) under the FIDIC Red Book 2017? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "To prepare the original engineering design",
+        "B": "To replace the Engineer in supervising daily construction",
+        "C": "To help avoid disputes and provide decisions on disputes referred to it",
+        "D": "To approve every interim payment certificate"
+      },
+      "correct_answer": "C",
+      "solution": "The DAAB is intended to support early dispute avoidance and adjudication during contract implementation. It provides an independent contractual mechanism for resolving disputes and can help prevent disagreements from escalating into lengthy arbitration proceedings.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 35373,
+      "question": "In the FIDIC Red Book 2017, which clauses separately address claims and disputes? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Claims under Clause 13 and disputes under Clause 14",
+        "B": "Claims under Clause 20 and disputes under Clause 21",
+        "C": "Claims under Clause 8 and disputes under Clause 9",
+        "D": "Claims under Clause 3 and disputes under Clause 4"
+      },
+      "correct_answer": "B",
+      "solution": "The 2017 Red Book separates Employer's and Contractor's Claims under Clause 20 from Disputes and Arbitration under Clause 21. This distinction allows contractual claims to be addressed through the claims procedure before they proceed to formal dispute resolution.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 35372,
+      "question": "Under FIDIC Red Book 2017 Sub-Clause 20.2.1, within how many days should a claiming Party generally give a Notice of Claim after becoming aware, or when it should have become aware, of the relevant event or circumstance? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "7 days",
+        "B": "14 days",
+        "C": "28 days",
+        "D": "42 days"
+      },
+      "correct_answer": "C",
+      "solution": "Sub-Clause 20.2.1 generally requires a Notice of Claim within 28 days after the claiming Party became aware, or should have become aware, of the event or circumstance giving rise to the claim. The contract also contains requirements concerning fully detailed claims and applicable procedural steps.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 35371,
+      "question": "Under Sub-Clause 3.7 of the FIDIC Red Book 2017, when making an agreement or determination concerning a claim, the Engineer is expressly required to act: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only in the interest of the Employer",
+        "B": "Only in the interest of the Contractor",
+        "C": "Neutrally between the Parties",
+        "D": "According to the instructions of the Contractor"
+      },
+      "correct_answer": "C",
+      "solution": "Sub-Clause 3.7 requires the Engineer to act neutrally between the Employer and Contractor when agreeing or determining matters under the clause. The Engineer must consider the contractual provisions and relevant circumstances rather than simply favouring the Employer.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 35370,
+      "question": "Under the FIDIC Red Book 2017, who generally appoints the Engineer responsible for administering the construction contract? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The Contractor",
+        "B": "The Employer",
+        "C": "The Dispute Avoidance/Adjudication Board",
+        "D": "The Contractor's main subcontractor"
+      },
+      "correct_answer": "B",
+      "solution": "Under the Red Book 2017, the Employer appoints the Engineer to perform the duties assigned under the Contract. The Engineer administers contractual procedures, issues instructions within the delegated authority and performs functions such as assessing work and dealing with claims.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 35369,
+      "question": "Which FIDIC contract is most closely associated with EPC and turnkey projects? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Red Book",
+        "B": "Yellow Book",
+        "C": "Silver Book",
+        "D": "Green Book"
+      },
+      "correct_answer": "C",
+      "solution": "The FIDIC Silver Book is designed primarily for Engineering, Procurement and Construction (EPC) and turnkey projects. It generally places greater responsibility and risk for design, execution and delivery of the completed facility on the Contractor compared with the Red Book.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 35368,
+      "question": "Which FIDIC contract is primarily used for Plant and Design-Build projects? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Red Book",
+        "B": "Yellow Book",
+        "C": "Silver Book",
+        "D": "Green Book"
+      },
+      "correct_answer": "B",
+      "solution": "The FIDIC Yellow Book is intended primarily for Plant and Design-Build contracts. Under this arrangement, the Contractor generally undertakes the design and execution responsibilities specified in the Employer's Requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 35367,
+      "question": "Under which type of project is the FIDIC Red Book (2017) primarily applicable? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "EPC turnkey projects designed entirely by the contractor",
+        "B": "Building and engineering works designed by the employer",
+        "C": "Plant procurement without installation",
+        "D": "Consultancy services only"
+      },
+      "correct_answer": "B",
+      "solution": "The FIDIC Red Book 2017 is primarily intended for building and engineering works designed by the Employer. The Contractor is generally responsible for constructing the works in accordance with the Employer's design, drawings and specifications, subject to any contractor-designed portions included in the contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 35366,
+      "question": "During a dispute between a client and contractor over the interpretation of a specification, which is the most appropriate first step? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Immediately terminate the contract",
+        "B": "Examine the contract documents and use the prescribed clarification and dispute-resolution procedure",
+        "C": "Allow the contractor to choose the interpretation",
+        "D": "Resolve the dispute through personal influence"
+      },
+      "correct_answer": "B",
+      "solution": "Disputes should first be examined against the contract documents, including specifications, drawings, conditions and applicable correspondence. The parties should follow the contractual procedures for clarification, determination and dispute resolution.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 35365,
+      "question": "Which practice best promotes a constructive relationship among engineers working for the employer, consultant and contractor? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Withholding technical information from other parties",
+        "B": "Maintaining respectful communication, cooperation and clear professional responsibilities",
+        "C": "Allowing personal rivalry to determine technical decisions",
+        "D": "Avoiding coordination meetings"
+      },
+      "correct_answer": "B",
+      "solution": "Construction projects require cooperation among several professional teams. Respectful communication, technical coordination, transparent records and recognition of each party's contractual responsibilities help prevent disputes and improve project performance.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 35364,
+      "question": "A client asks a consultant to prepare an expert report criticizing another engineering firm's work. What is the most professionally appropriate approach? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Criticize the firm personally to satisfy the client",
+        "B": "Evaluate the work objectively using technical evidence and professional standards",
+        "C": "Publish allegations without inspecting the project",
+        "D": "Refuse to examine any work prepared by another engineer"
+      },
+      "correct_answer": "B",
+      "solution": "Professional criticism should be objective, technically supported and limited to the work under review. Engineers should avoid personal attacks, unsubstantiated allegations and unfair criticism of fellow professionals.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 35363,
+      "question": "A consultant is asked by the client to recommend a contractor owned by a close relative. Which action best preserves professional integrity? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Recommend the relative because the client requested it",
+        "B": "Disclose the relationship and avoid influencing the selection process",
+        "C": "Alter the technical evaluation to make the relative eligible",
+        "D": "Hide the relationship and participate in the evaluation"
+      },
+      "correct_answer": "B",
+      "solution": "A personal relationship may create an actual or perceived conflict of interest. Disclosure and appropriate withdrawal from the affected decision protect the impartiality of the selection process and the consultant's professional credibility.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 35375,
+      "question": "Under the FIDIC Red Book 2017, the DAAB is generally intended to be: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Appointed only after the project has been completed",
+        "B": "A standing board during contract implementation",
+        "C": "A committee consisting only of Employer's employees",
+        "D": "A temporary committee appointed by the Contractor alone"
+      },
+      "correct_answer": "B",
+      "solution": "The 2017 Red Book provides for a standing DAAB appointed during the contract rather than waiting until a dispute occurs. Its involvement throughout implementation supports dispute avoidance as well as adjudication.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 35376,
+      "question": "Under the FIDIC Red Book 2017, if an Engineer issues an instruction that the Contractor believes constitutes a Variation but the instruction does not identify it as a Variation, what should the Contractor generally do? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Ignore the instruction automatically",
+        "B": "Give the required Notice to the Engineer under the contractual procedure",
+        "C": "Change the contract price without informing the Employer",
+        "D": "Refer the matter directly to arbitration in every case"
+      },
+      "correct_answer": "B",
+      "solution": "Sub-Clause 3.5 of the Red Book 2017 deals with instructions that may constitute Variations. Where the Contractor considers that an instruction is a Variation but it has not been identified as such, the Contractor should give the required Notice so the Engineer can respond under the contractual procedure.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 35388,
+      "question": "In an ADB-financed road project in Nepal, the Contractor has completed road construction but has not implemented the approved environmental and social mitigation measures. What is the most appropriate response by the contract administration team? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Ignore the matter because the physical construction is complete",
+        "B": "Verify compliance with the contract's environmental and social requirements and require necessary corrective action",
+        "C": "Release all contractual securities automatically",
+        "D": "Transfer responsibility entirely to the local community"
+      },
+      "correct_answer": "B",
+      "solution": "Environmental and social obligations form part of the contractual works requirements where included in the contract. The Engineer or appropriate contract administration team should monitor compliance, document non-conformities and apply the contractual procedures for corrective action.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 35387,
+      "question": "ADB's User Guide for Procurement of Works using FIDIC Red Book 2017 primarily addresses which type of works contract? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Cost-plus-fee contract only",
+        "B": "Admeasurement or unit-price type works contract",
+        "C": "Labour-only contract",
+        "D": "EPC turnkey contract only"
+      },
+      "correct_answer": "B",
+      "solution": "ADB's User Guide for Procurement of Works - FIDIC Red Book 2017 provides guidance on preparing bidding documents, evaluating bids and awarding admeasurement or unit-price type works contracts. It includes cases with and without prequalification.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 35386,
+      "question": "According to ADB's 2026 Standard Bidding Document updates, which two environmental and social policy frameworks are referenced in its Large Works bidding documents? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Environmental Protection Act 2076 and Local Government Operation Act 2074",
+        "B": "Environmental and Social Framework 2024 and Safeguard Policy Statement 2009",
+        "C": "Only the Safeguard Policy Statement 2009",
+        "D": "Only the Environmental and Social Framework 2024"
+      },
+      "correct_answer": "B",
+      "solution": "ADB's current SBD listing identifies two frameworks: the Environmental and Social Framework (ESF) 2024 and the Safeguard Policy Statement (SPS) 2009. Large Works SBDs are listed with versions aligned to either framework, depending on the applicable project arrangements.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 35385,
+      "question": "According to ADB's current 2026 Standard Bidding Document updates, which FIDIC contract is used for Large Works designed by the Employer? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "FIDIC Red Book",
+        "B": "FIDIC Yellow Book",
+        "C": "FIDIC Silver Book",
+        "D": "FIDIC Green Book"
+      },
+      "correct_answer": "A",
+      "solution": "ADB's 2026 Standard Bidding Documents for Large Works include documents based on the FIDIC Red Book. These documents are available in different bidding arrangements, including single-stage one-envelope and two-envelope procedures.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 35384,
+      "question": "Under the World Bank Works Standard Procurement Document, the Contractor's Code of Conduct is particularly intended to address which of the following? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only the technical design of the project",
+        "B": "Worker behaviour, prohibited conduct, sexual harassment, SEA and GBV risks",
+        "C": "Only the procedure for preparing interim payment certificates",
+        "D": "Only the selection of construction equipment"
+      },
+      "correct_answer": "B",
+      "solution": "The Code of Conduct establishes expected behaviour for Contractor personnel and measures against unacceptable conduct. The World Bank document highlights risks such as sexual harassment, gender-based violence, sexual exploitation and abuse, illicit behaviour and maintaining a safe environment.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 35383,
+      "question": "Under the World Bank Works Standard Procurement Document, what is the main purpose of the Contractor's Environmental and Social Management Plan (C-ESMP)? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "To determine the Contractor's profit margin",
+        "B": "To explain how the Contractor will implement the agreed environmental and social management measures during construction",
+        "C": "To replace the approved technical drawings",
+        "D": "To determine the Employer's annual budget"
+      },
+      "correct_answer": "B",
+      "solution": "The C-ESMP describes how the Contractor will manage and implement environmental, social, health and safety requirements during construction. It translates the agreed management strategies and implementation plans into practical site-level measures.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 35382,
+      "question": "According to the World Bank Standard Procurement Document for Works (October 2017), which of the following was specifically added in the October 2017 revision? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Elimination of all environmental requirements",
+        "B": "Provisions relating to beneficial ownership, direct payment and enhanced ESHS requirements including SEA and GBV",
+        "C": "Removal of dispute resolution provisions",
+        "D": "Replacement of the Engineer by the Contractor"
+      },
+      "correct_answer": "B",
+      "solution": "The October 2017 revision of the World Bank Works Standard Procurement Document introduced provisions on beneficial ownership and direct payment. It also enhanced environmental, social, health and safety requirements by including provisions addressing sexual exploitation and abuse (SEA) and gender-based violence (GBV).",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 35381,
+      "question": "In the FIDIC MDB Harmonised Edition 2010, which sequence generally applies to a dispute referred under Clause 20? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Arbitration → Dispute Board → amicable settlement",
+        "B": "Dispute Board decision → amicable settlement → arbitration, where applicable",
+        "C": "Court decision → Engineer's instruction → negotiation",
+        "D": "Contractor's decision → Employer's approval → arbitration"
+      },
+      "correct_answer": "B",
+      "solution": "The contractual dispute-resolution mechanism generally involves referral to the Dispute Board for a decision, followed by amicable settlement if a Party is dissatisfied and then arbitration if the dispute remains unresolved. The applicable notices and time limits must be followed.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 35380,
+      "question": "Under the FIDIC MDB Harmonised Edition 2010, how many days does the Engineer generally have to respond to a Contractor's claim after receiving the claim or further particulars, subject to the contractual provisions? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "14 days",
+        "B": "28 days",
+        "C": "42 days",
+        "D": "56 days"
+      },
+      "correct_answer": "C",
+      "solution": "Sub-Clause 20.1 of the MDB Harmonised Edition 2010 generally provides 42 days for the Engineer to respond to a Contractor's claim after receiving the claim or further particulars, or another period proposed by the Engineer and approved by the Contractor. The Engineer must also deal with the relevant determination under the contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 35379,
+      "question": "Under the FIDIC MDB Harmonised Edition 2010 used in the ADB construction contract framework, the Dispute Board may generally consist of: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "One or three members",
+        "B": "Exactly two members",
+        "C": "Exactly five members",
+        "D": "Only the Engineer"
+      },
+      "correct_answer": "A",
+      "solution": "The MDB Harmonised Edition 2010 provides for a Dispute Board consisting of either one or three members, as specified in the Contract Data. The Employer and Contractor participate in the appointment procedure according to the contractual provisions.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 35378,
+      "question": "Under the FIDIC MDB Harmonised Edition 2010, which Sub-Clause deals with the appointment of the Dispute Board (DB)? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Sub-Clause 3.5",
+        "B": "Sub-Clause 8.4",
+        "C": "Sub-Clause 13.1",
+        "D": "Sub-Clause 20.2"
+      },
+      "correct_answer": "D",
+      "solution": "In the FIDIC MDB Harmonised Edition 2010, Clause 20 deals with Claims, Disputes and Arbitration. Sub-Clause 20.2 specifically addresses the appointment of the Dispute Board. This is different from the 2017 Red Book, which uses Clause 21 for disputes and refers to a DAAB.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 35377,
+      "question": "Under the FIDIC Red Book 2017, which Sub-Clause primarily deals with the Contractor's Value Engineering proposals? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Sub-Clause 8.3",
+        "B": "Sub-Clause 10.1",
+        "C": "Sub-Clause 13.2",
+        "D": "Sub-Clause 20.2"
+      },
+      "correct_answer": "C",
+      "solution": "Sub-Clause 13.2 deals with Value Engineering. The Contractor may submit a proposal intended to accelerate completion, reduce the Employer's cost, improve the efficiency or value of the completed works, or otherwise benefit the Employer. Adoption remains subject to the contractual approval process.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 35362,
+      "question": "A contractor discovers a defect in the design provided by the employer's consultant before executing the affected work. What should the contractor do? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Ignore the defect and continue construction",
+        "B": "Notify the engineer or employer promptly and seek clarification or revised instructions",
+        "C": "Correct the design independently without notifying anyone",
+        "D": "Wait until the defect causes structural failure"
+      },
+      "correct_answer": "B",
+      "solution": "A contractor should promptly bring an apparent design error or inconsistency to the attention of the appropriate authority. The issue should be assessed and addressed through the contractual clarification or design-revision process before affected work proceeds.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 35361,
+      "question": "An employer directly instructs a worker employed by the contractor to change the method of construction, bypassing the engineer and contractual communication process. What is the main risk? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Improved contractual clarity",
+        "B": "Unclear authority and possible contractual disputes",
+        "C": "Automatic reduction in project cost",
+        "D": "Automatic extension of time"
+      },
+      "correct_answer": "B",
+      "solution": "Instructions should follow the authority and communication channels established in the contract. Bypassing these channels can create uncertainty about responsibility, authorization, cost, quality and time implications. The appropriate engineer or contract administrator should be involved.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 35360,
+      "question": "A contractor in a Nepal public infrastructure project is responsible for the work of an approved subcontractor. Which statement is generally correct? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The main contractor is automatically released from responsibility",
+        "B": "The main contractor generally remains responsible for the subcontracted work under the main contract",
+        "C": "The subcontractor becomes the employer",
+        "D": "The supervising engineer assumes all subcontractor liabilities"
+      },
+      "correct_answer": "B",
+      "solution": "Approval or engagement of a subcontractor does not generally release the main contractor from its obligations to the employer. The contractor remains responsible for ensuring that subcontracted work meets the main contract requirements, subject to the relevant contract provisions.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 35345,
+      "question": "In a typical construction contract, which party has primary responsibility for providing the construction site and right of access in accordance with the contractual arrangements? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Contractor in every case",
+        "B": "Employer, subject to the contract conditions",
+        "C": "Material supplier",
+        "D": "Independent laboratory"
+      },
+      "correct_answer": "B",
+      "solution": "The employer generally has the responsibility to provide possession of and access to the site as specified in the contract. The timing, extent and conditions of access must be checked against the actual agreement.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 35344,
+      "question": "A contractor working on a rural road project in Nepal discovers an unexpected geological condition that differs significantly from the tender information. What should the contractor generally do first? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Immediately change the road alignment without approval",
+        "B": "Notify the engineer or contract administrator and follow the contractual procedure",
+        "C": "Continue the work without documenting the condition",
+        "D": "Abandon the project without informing the employer"
+      },
+      "correct_answer": "B",
+      "solution": "Unexpected physical conditions may affect the method, cost and time of construction. The contractor should promptly notify the appropriate contract authority, maintain records and follow the contract's provisions for investigation, instructions and possible claims.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 35343,
+      "question": "In a typical construction contract, who is primarily responsible for providing the resources, labour, equipment and materials needed to execute the contracted work? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Contractor",
+        "B": "Employer's auditor",
+        "C": "Local community",
+        "D": "Contract administrator"
+      },
+      "correct_answer": "A",
+      "solution": "The contractor is generally responsible for arranging the labour, equipment, materials and other resources necessary to execute the work, subject to the allocation of responsibilities and any employer-supplied items specified in the contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 35342,
+      "question": "Which of the following best describes the primary responsibility of a contractor under a construction contract? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Preparing and approving the employer's annual development budget",
+        "B": "Executing the contracted work in accordance with drawings, specifications and contract conditions",
+        "C": "Changing the project design without approval",
+        "D": "Certifying payment for its own completed work"
+      },
+      "correct_answer": "B",
+      "solution": "The contractor is responsible for executing the work in accordance with the contract documents, approved drawings, specifications, quality requirements and agreed programme. The contractor must also comply with applicable safety and legal requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 35341,
+      "question": "A consulting engineer is preparing a feasibility study for a client and has a financial interest in a company that may benefit from the project. What is the most ethical course of action? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Hide the financial interest from the client",
+        "B": "Disclose the potential conflict and follow appropriate safeguards",
+        "C": "Recommend the company without technical evaluation",
+        "D": "Use confidential project information for personal investment"
+      },
+      "correct_answer": "B",
+      "solution": "A financial interest that may influence professional judgment creates a potential conflict of interest. Disclosure allows the client to assess the situation and determine appropriate safeguards, including restrictions on the engineer's involvement.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 35340,
+      "question": "An engineer receives confidential project information from a client. A competing consultancy requests the information for preparing its own proposal. What should the engineer do? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Share the information because both firms are engineering professionals",
+        "B": "Disclose the information after receiving payment",
+        "C": "Maintain confidentiality unless disclosure is authorized or legally required",
+        "D": "Publish the information without identifying the client"
+      },
+      "correct_answer": "C",
+      "solution": "A consultant must protect confidential information received during professional engagement. Disclosure generally requires the client's authorization, except where disclosure is required by applicable law or necessary under a recognized professional duty.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 35339,
+      "question": "A consulting engineer discovers that the estimated project cost submitted to the client contains a significant calculation error. What is the most appropriate action? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Conceal the error to maintain the consultant's reputation",
+        "B": "Inform the client promptly and submit a corrected estimate with an explanation",
+        "C": "Ask the contractor to adjust the tender price secretly",
+        "D": "Wait until the project is completed"
+      },
+      "correct_answer": "B",
+      "solution": "Professional integrity requires timely disclosure and correction of material errors. The consultant should inform the client, explain the effect of the error and provide corrected technical and financial information.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 35338,
+      "question": "A client provides incomplete and inaccurate site information to a consulting engineer for the design of a bridge. What should the consultant do? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Proceed with the design without checking the information",
+        "B": "Clearly identify information gaps and obtain or verify the necessary site data",
+        "C": "Transfer all design responsibility to the contractor",
+        "D": "Assume that the information is correct because it came from the client"
+      },
+      "correct_answer": "B",
+      "solution": "The consultant should identify the adequacy and reliability of information provided by the client. Essential site investigations, surveys and technical data should be verified or obtained before completing the design. Assumptions and limitations should be clearly communicated.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 35337,
+      "question": "Before beginning a consultancy assignment, which document most effectively establishes the responsibilities and expectations of the client and consultant? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Informal verbal understanding",
+        "B": "Written consultancy agreement",
+        "C": "Contractor's site diary",
+        "D": "Material delivery note"
+      },
+      "correct_answer": "B",
+      "solution": "A written consultancy agreement defines the scope of services, deliverables, time schedule, fees, responsibilities, reporting requirements and applicable conditions. It reduces ambiguity and provides a reference for resolving disagreements.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 35336,
+      "question": "A client in Nepal asks a consulting engineer to reduce the reinforcement in a building design to lower construction costs, although the proposed reduction would violate structural safety requirements. What should the engineer do? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Follow the client's instruction because the client provides the project budget",
+        "B": "Reduce reinforcement without changing the design calculations",
+        "C": "Explain the technical risks and refuse to approve an unsafe design",
+        "D": "Allow the contractor to decide the reinforcement quantity"
+      },
+      "correct_answer": "C",
+      "solution": "An engineer must not compromise structural safety to satisfy cost or commercial pressure. The engineer should explain the consequences and propose technically acceptable alternatives that may achieve economy without violating applicable safety requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 35335,
+      "question": "What is the most important foundation of a successful professional relationship between an engineer and a client? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Personal friendship",
+        "B": "Mutual trust, transparency and professional responsibility",
+        "C": "Agreement to accept every client instruction",
+        "D": "Avoidance of written communication"
+      },
+      "correct_answer": "B",
+      "solution": "A successful professional relationship is based on mutual trust, transparency, clear communication and professional responsibility. Engineers must protect the client's legitimate interests while maintaining independent technical judgment and ethical standards.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 35346,
+      "question": "A contractor in a municipal building project proposes replacing a specified construction material with a cheaper alternative. What should the contractor do? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Use the alternative without informing the engineer",
+        "B": "Obtain the required technical review and approval before using the alternative",
+        "C": "Use the alternative if the supplier guarantees its quality verbally",
+        "D": "Change the material specification in the measurement book"
+      },
+      "correct_answer": "B",
+      "solution": "Material substitution must follow the approval procedure prescribed in the contract. The proposed alternative should be assessed for conformity, performance, durability and compatibility before it is accepted for construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 35347,
+      "question": "During construction of a provincial highway, the engineer issues a written instruction requiring additional drainage works not included in the original scope. This is generally treated as: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "A variation",
+        "B": "A contractor's private expense",
+        "C": "A defect liability extension",
+        "D": "A force majeure event"
+      },
+      "correct_answer": "A",
+      "solution": "A variation is a change to the scope, quantity, quality, character or sequence of work as permitted by the contract. Additional drainage works outside the original scope may constitute a variation, subject to the contractual authorization and valuation procedure.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 35359,
+      "question": "Why should important instructions between the engineer and contractor normally be documented in writing? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "To increase unnecessary paperwork",
+        "B": "To establish a clear and verifiable project record and reduce disputes",
+        "C": "To avoid all communication with the contractor",
+        "D": "To transfer the engineer's responsibility to the employer"
+      },
+      "correct_answer": "B",
+      "solution": "Written instructions provide clarity on the required action, date, authority and contractual basis. They create an auditable record and help prevent disagreements about what was instructed, when it was instructed and how it affected the work.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 35358,
+      "question": "What is the primary objective of a site meeting between the employer, consultant and contractor? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "To transfer all contractual responsibilities to the consultant",
+        "B": "To review progress, resolve coordination issues and agree on necessary actions",
+        "C": "To renegotiate the contract verbally without records",
+        "D": "To replace all formal contractual notices"
+      },
+      "correct_answer": "B",
+      "solution": "Site meetings provide a structured forum to review progress, safety, quality, resources, technical issues, programme delays and coordination. Decisions and assigned actions should be recorded in minutes and followed up appropriately.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 35357,
+      "question": "A contractor submits a notice of claim within the period specified in the contract. What should the engineer or contract administrator do? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Reject it automatically because claims increase project cost",
+        "B": "Examine the notice and supporting records according to the contractual procedure",
+        "C": "Approve the claimed amount without investigation",
+        "D": "Ignore the notice until the project is completed"
+      },
+      "correct_answer": "B",
+      "solution": "Claims should be examined in accordance with the contract's notice, substantiation, assessment and determination procedures. Neither automatic rejection nor automatic acceptance is appropriate without reviewing the contractual entitlement and supporting evidence.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 35356,
+      "question": "An engineer working for the employer refuses to certify an eligible payment solely because of a personal disagreement with the contractor. This is primarily a failure of: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Impartiality and fair contract administration",
+        "B": "Technical innovation",
+        "C": "Resource scheduling",
+        "D": "Material procurement"
+      },
+      "correct_answer": "A",
+      "solution": "Contractual decisions should be based on the terms of the contract and relevant facts, not personal relationships or disagreements. An engineer must assess the contractor's entitlement objectively and provide reasons for decisions.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 35355,
+      "question": "Which statement best describes the relationship between the engineer or contract administrator and the contractor during contract administration? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The engineer should always act as the contractor's representative",
+        "B": "The engineer should administer the contract objectively within the authority assigned by the contract",
+        "C": "The engineer should approve every contractor request",
+        "D": "The engineer should avoid issuing written instructions"
+      },
+      "correct_answer": "B",
+      "solution": "The engineer or contract administrator must act within the authority and responsibilities assigned by the contract. Assessments, instructions, measurements and certifications should be objective, evidence-based and consistent with the contract conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 35354,
+      "question": "A contractor requests payment for work that has been measured but fails the specified quality tests. What should the engineer generally do? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Certify the full payment because the quantity is complete",
+        "B": "Apply the contract's quality and payment provisions before certifying the amount",
+        "C": "Approve the work based on the contractor's promise to improve quality",
+        "D": "Delete the test records from the project file"
+      },
+      "correct_answer": "B",
+      "solution": "Measurement alone does not establish entitlement to payment where the contract also requires compliance with quality specifications. The engineer should assess the test results and apply the relevant provisions for rejection, rectification, acceptance or payment.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 35353,
+      "question": "An engineer certifies a contractor's interim payment claim without verifying the actual quantity and quality of work. Which professional responsibility has been compromised? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Fair and accurate contract administration",
+        "B": "Professional networking",
+        "C": "Academic research",
+        "D": "Marketing of consultancy services"
+      },
+      "correct_answer": "A",
+      "solution": "Payment certification requires appropriate verification of completed work, measurements, quality and contractual entitlement. Unsupported certification can lead to overpayment, public financial loss and professional or administrative consequences.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 35352,
+      "question": "In a standard construction contract, the purpose of an interim payment certificate is to: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Confirm that the whole project has been completed",
+        "B": "Certify the amount payable for work and other eligible items up to a specified valuation date",
+        "C": "Transfer ownership of the contractor's equipment",
+        "D": "Release the contractor from all future obligations"
+      },
+      "correct_answer": "B",
+      "solution": "An interim payment certificate determines the amount payable for eligible work and other contractual items up to the valuation date, after considering applicable deductions and adjustments. It does not normally signify final completion or final settlement.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 35351,
+      "question": "Which of the following is the most appropriate evidence to support a contractor's claim for additional payment due to prolonged construction activity? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "A verbal statement by the site supervisor",
+        "B": "Contemporaneous site records, correspondence, programme updates and cost records",
+        "C": "An unsigned personal note prepared after project completion",
+        "D": "A contractor's general statement that costs have increased"
+      },
+      "correct_answer": "B",
+      "solution": "A substantiated claim should be supported by reliable records created during the relevant events. Site diaries, instructions, progress reports, updated programmes, labour and equipment records, invoices and cost accounts help establish entitlement and quantify the claimed impact.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 35350,
+      "question": "A contractor experiences delay because the employer fails to provide the site on the agreed date. Which principle is most relevant when assessing the delay? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Employer-caused delay may entitle the contractor to time relief under the contract",
+        "B": "Every delay is automatically the contractor's fault",
+        "C": "The contractor must complete the work without any adjustment",
+        "D": "The engineer must cancel the contract immediately"
+      },
+      "correct_answer": "A",
+      "solution": "Failure by the employer to provide agreed site access may constitute an employer-risk delay. Subject to the contract's notice and substantiation requirements, the contractor may be entitled to an extension of time and, where applicable, compensation.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 35349,
+      "question": "What is the main purpose of an extension of time (EOT) in a construction contract? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "To automatically increase the contractor's profit",
+        "B": "To adjust the contractual completion period when an eligible delay event occurs",
+        "C": "To remove all quality requirements",
+        "D": "To cancel the original contract price"
+      },
+      "correct_answer": "B",
+      "solution": "An extension of time adjusts the contractual completion date when delay occurs due to an event for which the contract permits time relief. Eligibility, notice requirements, supporting evidence and the effect on delay damages depend on the contract conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 35348,
+      "question": "A contractor receives a valid instruction to carry out additional work but considers that it will increase the project cost. What is the proper response? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Reject every additional instruction automatically",
+        "B": "Follow the contractual procedure for notification, valuation and approval of the variation",
+        "C": "Carry out the work and claim any amount without records",
+        "D": "Stop all project activities permanently"
+      },
+      "correct_answer": "B",
+      "solution": "Additional work should be managed through the contract's variation procedure. The contractor should maintain relevant records, notify the appropriate authority where required and submit supporting details for valuation and approval.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 3157,
+      "question": "<p>Which of the following is the logical flow of any project?&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Planning, initiation, executing, controlling, closing</p>",
+        "B": "<p>Initiation, planning, executing, closing, controlling</p>",
+        "C": "<p>Initiation, planning, controlling, closing, executing</p>",
+        "D": "<p>Initiation, planning, executing, controlling, closing</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 57,
+      "id": 2931,
+      "question": "Consultant mediates between ..........",
+      "question_image": null,
+      "options": {
+        "A": "public and contractor",
+        "B": "contractor and client",
+        "C": "client and public",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    }
+  ]
+}

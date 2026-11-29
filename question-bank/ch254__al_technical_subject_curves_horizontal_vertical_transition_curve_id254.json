@@ -1,0 +1,968 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Curves (Horizontal, Vertical & Transition Curve)",
+  "chapter_id": 254,
+  "count": 64,
+  "questions": [
+    {
+      "number": 1,
+      "id": 33858,
+      "question": "Which factor is particularly important in the design of a valley curve during night driving?",
+      "question_image": null,
+      "options": {
+        "A": "Headlight sight distance",
+        "B": "Magnetic bearing",
+        "C": "Chain length",
+        "D": "Contour interval"
+      },
+      "correct_answer": "A",
+      "solution": "At night, the vehicle's headlights determine the visible distance along a valley curve. The curve should provide adequate headlight sight distance for safe driving.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 33842,
+      "question": "The tangent length of a simple circular curve is given by:",
+      "question_image": null,
+      "options": {
+        "A": "R sin(Δ/2)",
+        "B": "R tan(Δ/2)",
+        "C": "R cos(Δ/2)",
+        "D": "2R tan(Δ)"
+      },
+      "correct_answer": "B",
+      "solution": "The tangent length is the distance from the point of intersection of the two tangents to the beginning or end of the curve. It is calculated using T = R tan(Δ/2), where R is the radius and Δ is the intersection angle.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 33841,
+      "question": "Which curve is commonly used to connect two straight road alignments having different directions?",
+      "question_image": null,
+      "options": {
+        "A": "Vertical curve",
+        "B": "Simple circular curve",
+        "C": "Summit curve",
+        "D": "Valley curve"
+      },
+      "correct_answer": "B",
+      "solution": "A simple circular curve is used in horizontal alignment to connect two straight tangents. Its radius remains constant throughout the curve.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 33840,
+      "question": "The main purpose of providing a horizontal curve on a road is to:",
+      "question_image": null,
+      "options": {
+        "A": "Change the direction of road alignment gradually",
+        "B": "Increase the road gradient",
+        "C": "Reduce pavement thickness",
+        "D": "Increase the road width automatically"
+      },
+      "correct_answer": "A",
+      "solution": "A horizontal curve connects two straight sections of a road having different directions. It provides a gradual change in alignment for safe and comfortable movement of vehicles.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 33839,
+      "question": "A simple circular curve has:",
+      "question_image": null,
+      "options": {
+        "A": "Constant radius throughout its length",
+        "B": "Variable radius throughout its length",
+        "C": "Zero radius",
+        "D": "Constant gradient"
+      },
+      "correct_answer": "A",
+      "solution": "A simple circular curve is an arc of a circle having a constant radius. It is commonly used to provide a gradual change in direction between two straight alignments.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 2111,
+      "question": "<p>A lemniscate curve between the tangents is transitional throughout, if the polar deflection angle of its apex is equal to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\( \\frac{\\phi}{3} \\)</p>",
+        "B": "<p>\\( \\frac{\\phi}{4} \\)</p>",
+        "C": "<p>\\( \\frac{\\phi}{5} \\)</p>",
+        "D": "<p>\\( \\frac{\\phi}{6} \\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>\\[<br>\\text{For a lemniscate curve, the polar deflection angle at the apex is}<br>\\]</p><p>\\[<br>\\alpha=\\frac{\\phi}{6}<br>\\]</p><p>where,</p><p>\\[<br>\\alpha=\\text{polar deflection angle of the apex}<br>\\]</p><p>and</p><p>\\[<br>\\phi=\\text{deflection angle between the two tangents}<br>\\]</p><p>Therefore,</p><p>\\[<br>\\boxed{\\alpha=\\frac{\\phi}{6}}<br>\\]</p><p>\\[<br>\\therefore\\ \\boxed{\\text{Answer: } \\frac{\\phi}{6}}<br>\\]</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 3804,
+      "question": "<p>The angle of intersection of a curve is the angle between ......…...</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>back tangent and forward tangent</p>",
+        "B": "<p>prolongation of back tangent and forward tangent</p>",
+        "C": "<p>forward tangent and long chord</p>",
+        "D": "<p>back tangent and long chord</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the angle of intersection of a curve is defined as the angle between the back tangent and the forward tangent. This definition is crucial in understanding the geometry of curves.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 8849,
+      "question": "The angle of intersection of a curve is the angle between ...............",
+      "question_image": null,
+      "options": {
+        "A": "back tangent and forward tangent",
+        "B": "prolongation of back tangent and forward tangent",
+        "C": "forward tangent and long chord",
+        "D": "back tangent and long chord"
+      },
+      "correct_answer": "A",
+      "solution": "The angle of intersection of a curve is defined as the angle between the prolongation of the back tangent and the forward tangent. Therefore, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 3805,
+      "question": "<p>The chord of a curve less than peg interval, is known as ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>small chord</p>",
+        "B": "<p>sub-chord</p>",
+        "C": "<p>normal chord</p>",
+        "D": "<p>short chord</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because a chord of a curve that is less than the peg interval is referred to as a 'sub-chord'. In geometry, a sub-chord is specifically defined as a chord that does not exceed a certain length, making it distinct from other types of chords such as 'normal' or 'short' chords. This terminology is commonly used in the context of curves and arcs in mathematics and engineering.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 2114,
+      "question": "<p>A lenniscate curve will not be transitional throughout, if its deflection angle, is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>45°</p>",
+        "B": "<p>60°</p>",
+        "C": "<p>90°</p>",
+        "D": "<p>120°</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>A lenniscate curve is defined by its properties, including its deflection angle.&nbsp;</p><p><strong>Bernoulli’s Lemniscate:</strong>&nbsp;</p><ul><li>For Bernoulli’s lemniscate, the rate of change of radius is uniform up to 30° deflection angle and non-uniform beyond 30°.&nbsp;</li><li>The transition behavior would be disrupted<strong> after 60° deflection angle</strong>. Therefore, it is not recommended for highways or railways.</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 10003,
+      "question": "A curve of varying radius is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "simple curve",
+        "B": "compound curve",
+        "C": "reverse curve",
+        "D": "transition curve"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because a transition curve is specifically designed to accommodate varying radii. It allows for a gradual change in curvature, which is essential in road and railway design to ensure smooth transitions between straight and curved paths.",
+      "difficulty": 2
+    },
+    {
+      "number": 12,
+      "id": 3478,
+      "question": "<p>The curve composed of two arcs of different radii having their centers on the opposite side of the curve, is known ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a simple curve</p>",
+        "B": "<p>a compound curve</p>",
+        "C": "<p>a vertical curve</p>",
+        "D": "<p>a reverse curve</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 3428,
+      "question": "<p>In a closed traverse the algebraic sum of deflection angle is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0°</p>",
+        "B": "<p>360°</p>",
+        "C": "<p>(2n - 4) × 90°</p>",
+        "D": "<p>(2n + 4) × 90°</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is 360°, as the algebraic sum of deflection angles in a closed traverse must equal 360..</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 14,
+      "id": 3495,
+      "question": "<p>In a simple curve, 'External distance' is the distance between ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>vertex and middle point of the curve</p>",
+        "B": "<p>vertex and the centre of the curve</p>",
+        "C": "<p>vertex and point of curve</p>",
+        "D": "<p>point of curve and point of tangency</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p><strong>Mid-Ordinate (M)</strong>&nbsp;</p><p>The middle ordinate is the distance from the midpoint of the curve (C) to the midpoint of the chord (D). The formula is:</p><p>𝑀=𝑅(1−cos(𝐷/2))</p><p><strong>External Distance (E)</strong>&nbsp;</p><p>The external distance is the distance from the vertex (V) to the midpoint (C) of the curve. The formula is:</p><p>𝐸=𝑅(sec(𝐷/2)−1)</p><p><img src=\"data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==\" width=\"1\" height=\"1\"></p>",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 33843,
+      "question": "The length of a circular curve is calculated by:",
+      "question_image": null,
+      "options": {
+        "A": "L = πRΔ/180",
+        "B": "L = R tan(Δ/2)",
+        "C": "L = 2R sin(Δ/2)",
+        "D": "L = R cos(Δ)"
+      },
+      "correct_answer": "A",
+      "solution": "The arc length of a circular curve is L = πRΔ/180 when the central angle Δ is expressed in degrees. Here, R represents the radius of the curve.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 33844,
+      "question": "The long chord of a simple circular curve is:",
+      "question_image": null,
+      "options": {
+        "A": "R tan(Δ/2)",
+        "B": "2R sin(Δ/2)",
+        "C": "πRΔ/180",
+        "D": "R cos(Δ/2)"
+      },
+      "correct_answer": "B",
+      "solution": "The long chord is the straight-line distance joining the beginning and end of a circular curve. Its length is given by LC = 2R sin(Δ/2).",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 33857,
+      "question": "Which factor is particularly important in the design of a summit curve?",
+      "question_image": null,
+      "options": {
+        "A": "Sight distance",
+        "B": "Magnetic declination",
+        "C": "Soil colour",
+        "D": "Pipe diameter"
+      },
+      "correct_answer": "A",
+      "solution": "Adequate sight distance is an important consideration in summit curve design because the convex profile can obstruct a driver's view of the road ahead.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 33856,
+      "question": "A valley curve is also known as a:",
+      "question_image": null,
+      "options": {
+        "A": "Crest curve",
+        "B": "Sag curve",
+        "C": "Simple circular curve",
+        "D": "Compound curve"
+      },
+      "correct_answer": "B",
+      "solution": "A valley curve, also called a sag curve, is a concave vertical curve generally formed when a descending gradient meets an ascending gradient.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 33855,
+      "question": "A summit curve is also known as a:",
+      "question_image": null,
+      "options": {
+        "A": "Sag curve",
+        "B": "Crest curve",
+        "C": "Transition curve",
+        "D": "Reverse curve"
+      },
+      "correct_answer": "B",
+      "solution": "A summit curve, also called a crest curve, is a convex vertical curve formed when an ascending gradient meets a descending gradient or a flatter gradient.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 33854,
+      "question": "Which shape is commonly adopted for vertical curves in highway engineering?",
+      "question_image": null,
+      "options": {
+        "A": "Circular",
+        "B": "Parabolic",
+        "C": "Elliptical",
+        "D": "Rectangular"
+      },
+      "correct_answer": "B",
+      "solution": "A parabolic curve is commonly used for vertical alignment because it provides a uniform rate of change of gradient and a convenient mathematical relationship between distance and elevation.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 33853,
+      "question": "A vertical curve is provided to connect:",
+      "question_image": null,
+      "options": {
+        "A": "Two horizontal alignments",
+        "B": "Two different gradients",
+        "C": "Two parallel roads",
+        "D": "Two contour lines"
+      },
+      "correct_answer": "B",
+      "solution": "A vertical curve connects two road gradients in the longitudinal profile. It provides a smooth change in slope and improves vehicle safety and riding comfort.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 33852,
+      "question": "The main purpose of a transition curve in highway engineering is to:",
+      "question_image": null,
+      "options": {
+        "A": "Introduce centrifugal force gradually",
+        "B": "Increase the road gradient suddenly",
+        "C": "Eliminate the need for superelevation",
+        "D": "Reduce the pavement width"
+      },
+      "correct_answer": "A",
+      "solution": "A transition curve introduces curvature and centrifugal acceleration gradually as a vehicle moves from a straight section to a circular curve. It also provides space for gradual introduction of superelevation.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 33851,
+      "question": "Which of the following is a commonly used transition curve?",
+      "question_image": null,
+      "options": {
+        "A": "Clothoid",
+        "B": "Parabola only",
+        "C": "Hyperbola",
+        "D": "Ellipse"
+      },
+      "correct_answer": "A",
+      "solution": "The clothoid, also called the spiral or Euler spiral, is widely used as a transition curve in highway and railway alignment because its curvature varies linearly with its length.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 33850,
+      "question": "The radius of a transition curve at its starting point on the straight tangent is:",
+      "question_image": null,
+      "options": {
+        "A": "Zero",
+        "B": "Equal to the circular curve radius",
+        "C": "Infinite",
+        "D": "Half the circular curve radius"
+      },
+      "correct_answer": "C",
+      "solution": "At the beginning of a transition curve, curvature is zero. Since curvature is the reciprocal of radius, the radius is theoretically infinite at the straight tangent.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 33849,
+      "question": "A transition curve is provided between:",
+      "question_image": null,
+      "options": {
+        "A": "Two vertical curves",
+        "B": "A straight section and a circular curve",
+        "C": "Two parallel straight lines",
+        "D": "Two points of equal elevation"
+      },
+      "correct_answer": "B",
+      "solution": "A transition curve provides a gradual connection between a straight section and a circular curve. Its curvature gradually changes from zero at the straight section to the constant curvature of the circular curve.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 33848,
+      "question": "The external distance of a simple circular curve is given by:",
+      "question_image": null,
+      "options": {
+        "A": "R[sec(Δ/2) − 1]",
+        "B": "R sin(Δ/2)",
+        "C": "R tan(Δ/2)",
+        "D": "2R cos(Δ/2)"
+      },
+      "correct_answer": "A",
+      "solution": "External distance is the distance from the point of intersection of the tangents to the midpoint of the circular arc, measured along the angle bisector. It is calculated as E = R[sec(Δ/2) − 1].",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 33847,
+      "question": "If the radius of a circular curve is 300 m and the intersection angle is 40°, what is its approximate tangent length?",
+      "question_image": null,
+      "options": {
+        "A": "100 m",
+        "B": "109.2 m",
+        "C": "150 m",
+        "D": "200 m"
+      },
+      "correct_answer": "B",
+      "solution": "Using T = R tan(Δ/2), T = 300 × tan 20° = 109.19 m. Therefore, the approximate tangent length is 109.2 m.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 33846,
+      "question": "The point where a circular curve ends and joins the forward tangent is called:",
+      "question_image": null,
+      "options": {
+        "A": "Point of curvature",
+        "B": "Point of tangency",
+        "C": "Point of intersection",
+        "D": "Centre of curve"
+      },
+      "correct_answer": "B",
+      "solution": "The Point of Tangency (PT) is the end of a circular curve where it joins the forward tangent.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 33845,
+      "question": "The point where a circular curve begins from the back tangent is called:",
+      "question_image": null,
+      "options": {
+        "A": "Point of tangency",
+        "B": "Point of curvature",
+        "C": "Point of intersection",
+        "D": "Midpoint of curve"
+      },
+      "correct_answer": "B",
+      "solution": "The Point of Curvature (PC) is the beginning of a circular curve where it joins the back tangent. It is also commonly called the tangent-to-curve point.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 2648,
+      "question": "The approximate formula for radial or perpendicular offsets from the tangent, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{x}{2R}\\)",
+        "B": "\\(\\frac{x^2}{2R}\\)",
+        "C": "\\(\\frac{x}{R}\\)",
+        "D": "\\(\\frac{x^2}{R}\\)"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 31,
+      "id": 2612,
+      "question": "<p>If \\(D\\) is the degree of the curve of radius \\(R\\), the exact length of its specified chord is ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>radius of the curve * sine of half the degree</p>",
+        "B": "<p>diameter of the curve *sine of half the degree</p>",
+        "C": "<p>diameter of the curve * cosine of half the degree</p>",
+        "D": "<p>diameter of the curve * tangent of half the degree</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 2195,
+      "question": "<p>The angle between the back tangent and forward tangent of a curve (in degrees) and length of the chord is 30 m, then the relation &nbsp;is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>deflection angle</p>",
+        "B": "<p>central angle</p>",
+        "C": "<p>angle of intersection</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>For a simple circular curve, the angle between the <strong>back tangent</strong> and <strong>forward tangent</strong> is called the <strong>angle of intersection</strong></p>",
+      "difficulty": 2
+    },
+    {
+      "number": 33,
+      "id": 2109,
+      "question": "<p>The shift of a curve is equal to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\( \\frac{L}{6R} \\)</p>",
+        "B": "<p>\\( \\frac{L}{24R} \\)</p>",
+        "C": "<p>\\( \\frac{L^2}{6R} \\)</p>",
+        "D": "<p>\\( \\frac{L^2}{24R} \\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 2051,
+      "question": "A simple circular curve is designated by.....",
+      "question_image": null,
+      "options": {
+        "A": "radius of the curve",
+        "B": "curvature of the curve",
+        "C": "angle subtended at the centre by a chord of any length",
+        "D": "angle subtended at the centre by a chord of particular length"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 35,
+      "id": 1981,
+      "question": "<p>When the curve is to be set out over a rough ground, the method used is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Rankine's method</p>",
+        "B": "<p>Two theodolite method</p>",
+        "C": "<p>Tacheometric method</p>",
+        "D": "<p>either 'b' or 'c'</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 1975,
+      "question": "<p>A curve of varying radius is known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>simple curve</p>",
+        "B": "<p>compound curve</p>",
+        "C": "<p>reverse curve</p>",
+        "D": "<p>transition curve</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>A transition curve is used to gradually change the radius of curvature in a path, allowing for smoother transitions between different curves. This is crucial in road and railway design to enhance safety and comfort. Therefore, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 1972,
+      "question": "Overturning of vehicles on a curve can be avoided by using ............",
+      "question_image": null,
+      "options": {
+        "A": "compound curve",
+        "B": "vertical curve",
+        "C": "transition curve",
+        "D": "reverse curve"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 1961,
+      "question": "Setting out of a simple curve by two theodolite method does not require ...........",
+      "question_image": null,
+      "options": {
+        "A": "angular measurements",
+        "B": "linear measurements",
+        "C": "both angular and linear measurements",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 1953,
+      "question": "<p>Different grades are joined together by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>compound curve</p>",
+        "B": "<p>transition curve</p>",
+        "C": "<p>reverse curve</p>",
+        "D": "<p>vertical curve</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 1947,
+      "question": "In a reverse curve, the super elevation provided at the point of reverse curvature is ..........",
+      "question_image": null,
+      "options": {
+        "A": "zero",
+        "B": "minimum",
+        "C": "maximum",
+        "D": "dependent on the element of reverse curve"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 1916,
+      "question": "The curve composed of two arcs of different radii having their centers on the opposite side of the curve, is known ..........",
+      "question_image": null,
+      "options": {
+        "A": "a simple curve",
+        "B": "a compound curve",
+        "C": "a reverse curve",
+        "D": "a vertical curve"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 1872,
+      "question": "The chord of a curve less than peg interval, is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "small chord",
+        "B": "sub-chord",
+        "C": "normal chord",
+        "D": "short chord"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 1870,
+      "question": "The angle of intersection of a curve is the angle between ..........",
+      "question_image": null,
+      "options": {
+        "A": "back tangent and forward tangent",
+        "B": "prolongation of back tangent and forward tangent",
+        "C": "forward tangent and long chord",
+        "D": "back tangent and long chord"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 1801,
+      "question": "The 'point of curve' of a simple circular curve is ...........",
+      "question_image": null,
+      "options": {
+        "A": "point of tangency",
+        "B": "point of commencement",
+        "C": "point of intersection",
+        "D": "mid-point of the curve"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 1789,
+      "question": "Designation of a curve is made by ..........",
+      "question_image": null,
+      "options": {
+        "A": "angle subtended by a chord of any length",
+        "B": "angle subtended by an arc of specified length",
+        "C": "radius of the curve",
+        "D": "curvature of the curve"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 1779,
+      "question": "The degree of the curve is the angle subtended by a chord of ............ length.",
+      "question_image": null,
+      "options": {
+        "A": "15 m",
+        "B": "20 m",
+        "C": "25 m",
+        "D": "30 m"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 2112,
+      "question": "If the radius of a simple curve is 600 m, the maximum length of the chord for calculating offsets is taken ..........",
+      "question_image": null,
+      "options": {
+        "A": "10 m",
+        "B": "15 m",
+        "C": "20 m",
+        "D": "30 m"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 2113,
+      "question": "A ideal vertical curve to join two gradients, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "circular",
+        "B": "parabolic",
+        "C": "none of these",
+        "D": "hyperbolic"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 2115,
+      "question": "If a 30 m chain diverges through a perpendicular distance from its correct alignment, the error in length is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\( \\frac{d^2}{60} \\) m",
+        "B": "\\( \\frac{d^2}{30} \\) m",
+        "C": "\\( \\frac{d^2}{40} \\) m",
+        "D": "\\( \\frac{d^2}{40} \\) m"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 2194,
+      "question": "When \\(R\\) is the radius of the curve (in metres), \\(D\\) is the degree of curve (in degrees) and length of the chord is 30 m, then the relation between \\(R\\) and \\(D\\) is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(R = \\frac{1520}{D}\\)",
+        "B": "\\(R = \\frac{1720}{D}\\)",
+        "C": "\\(R = \\frac{4500}{D}\\)",
+        "D": "\\(R = \\frac{5400}{D}\\)"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 51,
+      "id": 2180,
+      "question": "In a lemniscate curve, the angle between the tangent at the end of the polar ray and the straight is .......... the angle between the polar ray and the straight.",
+      "question_image": null,
+      "options": {
+        "A": "equal to",
+        "B": "double",
+        "C": "three times",
+        "D": "four times"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 2170,
+      "question": "<p>The deflection angle may have any value between ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp;0° and 45°</p>",
+        "B": "<p>&nbsp;0° and 90°</p>",
+        "C": "<p>0° and 120°</p>",
+        "D": "<p>&nbsp;0° and 180°</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 2169,
+      "question": "<p>When the centers of the arcs lie on the opposite sides of the common tangent at the junction of the two curves, it is known as a ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>simple curve</p>",
+        "B": "<p>&nbsp;vertical curve</p>",
+        "C": "<p>compound curve</p>",
+        "D": "<p>&nbsp;reverse curve</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 2168,
+      "question": "<p>A reverse curve consists of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a single curve of a circle connecting two straights</p>",
+        "B": "<p>&nbsp;two arcs of different radii bending in the same direction</p>",
+        "C": "<p>two arcs of equal radii bending in the same direction</p>",
+        "D": "<p>&nbsp;two arcs of equal or different radii bending in the opposite direction</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>A reverse curve actually consists of <strong>two arcs of equal or different radii bending in the opposite direction.</strong></p>",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 1751,
+      "question": "<p>Point of tangency is the ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>beginning of the curve</p>",
+        "B": "<p>end of the curve</p>",
+        "C": "<p>common point where the radius changes</p>",
+        "D": "<p>common point where the radius and direction changes</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 2144,
+      "question": "The angle by which the forward tangent deflects from the back tangent of a curve is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "deflection angle",
+        "B": "central angle",
+        "C": "angle of intersection",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 2142,
+      "question": "If the radius of a simple curve is \\(R\\), the length of the chord for calculating offsets by the method of chords produced, should not exceed ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{R}{100}\\)",
+        "B": "\\(\\frac{R}{15}\\)",
+        "C": "\\(\\frac{R}{20}\\)",
+        "D": "\\(\\frac{R}{25}\\)"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 2139,
+      "question": "The length of peg interval for flat curves is ..........",
+      "question_image": null,
+      "options": {
+        "A": "15 m",
+        "B": "20 m",
+        "C": "25 m",
+        "D": "30 m"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 2138,
+      "question": "A deflection angle is ..........",
+      "question_image": null,
+      "options": {
+        "A": "less than 90°",
+        "B": "more than 90° but less than 180°",
+        "C": "equal to the difference between the angle of intersection and 180°",
+        "D": "equal to the difference between the angle of intersection and 360°"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 2123,
+      "question": "The perpendicular offset from a tangent to the junction of transition curve and circular curve is equal to ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{L}{6R}\\)",
+        "B": "\\(\\frac{L}{24R}\\)",
+        "C": "\\(\\frac{L^2}{6R}\\)",
+        "D": "\\(\\frac{L^2}{24R}\\)"
+      },
+      "correct_answer": "C",
+      "solution": "Where, \\(L = \\) Length of the transition curve, \\(R = \\) Radius of the circular curve.",
+      "difficulty": 2
+    },
+    {
+      "number": 61,
+      "id": 2116,
+      "question": "<p>If the length of a chain line along a slope of 0° is \\( l \\), the required slope correction is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\( 2l \\cos^2 \\frac{\\theta}{2} \\)</p>",
+        "B": "<p>\\( 2l \\sin^2 \\frac{\\theta}{2} \\)</p>",
+        "C": "<p>\\( l \\tan^2 \\frac{\\theta}{2} \\)</p>",
+        "D": "<p>\\( l \\cos^2 \\theta \\)</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 1336,
+      "question": "<p>The Theodolite method off setting out a curve involves ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>linear measurements only</p>",
+        "B": "<p>angular measurements only</p>",
+        "C": "<p>both linear and angular measurements</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The <strong>two-theodolite method</strong> is a highly accurate instrumental surveying technique specifically used to set out circular curves. It is based on the geometric principle that the angle between a tangent and a chord equals the angle subtended by that chord in the opposite segment. Because it relies entirely on cross-sighting from two instruments placed at different control points (the point of curvature and the point of tangency), <strong>linear measurements are completely eliminated</strong>. This makes it ideal for rough, steep, or undulating terrains where chaining or taping along the ground is difficult or impossible.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 1338,
+      "question": "Overturning of vehicles on a curve can be avoided by using ...............",
+      "question_image": null,
+      "options": {
+        "A": "compound curve",
+        "B": "vertical curve",
+        "C": "transition curve",
+        "D": "reverse curve"
+      },
+      "correct_answer": "C",
+      "solution": "Using a transition curve helps in avoiding the overturning of vehicles on a curve.",
+      "difficulty": 2
+    },
+    {
+      "number": 64,
+      "id": 1337,
+      "question": "<p>A curve of varying radius is known as ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>simple curve</p>",
+        "B": "<p>compound curve</p>",
+        "C": "<p>reverse curve</p>",
+        "D": "<p>transition curve</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>A curve of varying radius is defined as a Transition curve.</p>",
+      "difficulty": 1
+    }
+  ]
+}

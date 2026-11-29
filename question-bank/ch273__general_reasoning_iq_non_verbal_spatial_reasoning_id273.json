@@ -1,0 +1,4073 @@
+{
+  "subject": "General Reasoning (IQ)",
+  "chapter": "Non Verbal (Spatial) Reasoning",
+  "chapter_id": 273,
+  "count": 271,
+  "questions": [
+    {
+      "number": 1,
+      "id": 14100,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/L5zQPJsy9GbuBfROJCxmMYKjiUVz9cwUox1fOlEm.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In each step, element at the upper-right position gets enlarged, inverts vertically and reaches the lower-left corner; the existing element at the lower-left position, is lost and a new small element appears at the upper-right position.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 15559,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures . . . .&nbsp;</p>",
+      "question_image": "https://application.exametix.com/storage/questions/DGwYySZz2LQbViKv0z3mmgEC0YI0xLb1042mdK8R.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: Two, three, four, two, three, ..... curves get inverted sequentially.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 3,
+      "id": 15560,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.. [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/CdfwBthrHAP8gSDY4gV6RhXxwmwisX7Vo8uUJ1hk.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The symbols move in the sequence in the first step. In each subsequent step, the symbols move in the sequence obtained by rotating the previous sequence through 90°CW. Also, in each step, the symbol that reaches the encircled position gets replaced by a new one.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 4,
+      "id": 15561,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures..[PSC]… .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/yXDYzslSbohW2bqcLaXRUcJTpT1tnG5vOdovTdpz.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: Two and three half-leaves are added to the figure alternately. The addition of half-leaves takes place in an ACW direction.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 5,
+      "id": 15562,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures. .[PSC] . .&nbsp;</p>",
+      "question_image": "https://application.exametix.com/storage/questions/n8XjFRwfpNsHf0v6uRtr1IPk7tPTqLrCsuBl9VZQ.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The figure gets laterally inverted and vertically inverted alternately.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 6,
+      "id": 15563,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures . .[PSC] .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/oIn0z0XBsIgdaNPeJYqxJrvw7SBbPiut6DxtrdxC.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The symbols move in the orders and alternately. Also, the symbol at the encircled position is replaced by a new one in each step.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 7,
+      "id": 15564,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures [PSC] .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/9YaXr4DspqY2etbgywUmfbYPXPuCyf4oJTiUn7zB.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In one step, a half-leaf is added to the figure at the ACW-end. In the next step, two half-leaves are added to the figure - one at the ACW-end and the other at the CW-end. Also, in each step, the figure rotates 45°ACW.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 8,
+      "id": 15565,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures . . .[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/26UzeTrl2IXNzzobBcGIbh8Bcpe9mZEASuK4xfMY.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The symbols '=', '+' and '*' move one step ACW While the symbols 's', 'c' and 'o' move one step CW each time.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 9,
+      "id": 15566,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures. [PSC]… .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/l1eyoS84q6emPX5hlnjWiNWmbuUodegpb4DrcA1E.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: Similar figure repeats in every third step and each time a figure reappears it gets vertically inverted.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 10,
+      "id": 15567,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures. [PSC] . ..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/VNm2UjNHvpVUbXKJQCD5uNDs14wS7bVasMCxwxXw.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In each step, all the existing elements move to the adjacent side (of the square boundary) in a CW direction. The number of black circles decreases by one in first, third, fifth, .... steps and the number of arrows increases by one in second, fourth, sixth,... steps.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 11,
+      "id": 15568,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.[PSC]. . .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/o7FeRB8kZ1UMmIkdHQde8IzctCUwDP0TTxMpvWPb.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: In one step, a black circle is added to the figure at the CW-end of the existing circles and a line segment is added on the upper side. In the next step, a white circle is added to the figure at the ACW-end of the existing circles and a line segment is added on the lower side.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 12,
+      "id": 15569,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures . [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/CkkJ6KXS2Akw01GlB7XZLYyqSBYVHAh2FSroJDMb.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>5</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The element having trapezium at its end, rotates 135°ACW and the trapezium gets inverted in each step. The other element rotates 135°ACW in one step and it rotates 45°CW and the symbol at its end gets replaced by a new element in the next step.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 15570,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.. [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/rfcVRbHwUngsz4xfh5VTKHuactaTTsvY0fO7xrDh.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The number of 'L' shaped elements in the upper part of the figure increases by one in every second step. Also, in each step, the existing 'L' shaped elements rotate 90°CW; the lower two elements interchange positions and the element that reaches the lower left corner, gets replaced by a new one.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 14,
+      "id": 15571,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures . .[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/BaU1RRti6hCcpwjmcL4F3wL9vYO3qDJh8zztMGai.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The elements move in the sequences and alternately. Also, in each step, the element that reaches the encircled position, gets replaced by a new element.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 15,
+      "id": 15572,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.[PSC]. . .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/MK3szaBe8afPxEEO2m5CJq2Lx7UJuxV2lI1oxjeO.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In each step, the symbols move in the sequence and the symbol that reaches the encircled position gets replaced by a new symbol.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 16,
+      "id": 15573,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures..[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/CPPnRAR78OxChSf68jLkQoiTWXzHbzutOX9ugWRW.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>5</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The shading moves upwards sequentially from lower-left corner to the upper-right corner of the rhombus and once it reaches the upper-right corner, it moves to the lower-left corner in the next step. Also, in each step, all the symbols move to the adjacent side (of the rhombus) in a CW direction and the symbol that reaches the LHS position gets replaced by a new symbol.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 17,
+      "id": 15574,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures. [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/B5iOdwXqM3h8kl8TSUE7APDMvNgbdmpxGtm99xte.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The small line segment attached to the main figure moves 2,1, 3,1, 4,... spaces CW sequentially.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 18,
+      "id": 15575,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.[PSC].. . .&nbsp;</p>",
+      "question_image": "https://application.exametix.com/storage/questions/6y2awuz6dlO5AA4B3G84CSJvDLqUS7T4fAa8VeTP.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: One dot and one line segment are added to the figure in each step, once to the LHS and next to the RHS part of the figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 19,
+      "id": 15558,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures . [PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/cwrf5OTSqKR1Uvul3rPb5xrAqrIW6wo1hMzRIfy3.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The symbols move in the sequences and alternately. In each step, the symbol that reaches the-encircled position gets replaced by a new symbol.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 20,
+      "id": 15557,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures . . .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/4nL8kgbtwujVlk2XGDUJMJkQo0oBntnDPa0PcYvE.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: In each step, all the symbols move in the sequence</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 21,
+      "id": 15384,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/cYlf2R35oyY5KiJJj9BI3GfPLRGKpiOi8TxI7Jdm.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: In each step, the elements move in the sequence.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 22,
+      "id": 15385,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/rbRRlicBC1rj7NEMShwNi3FNMhYJLLWKxjUEwFVC.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: In each step, the CW-end element moves to the ACW-end position.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 23,
+      "id": 15386,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures. [PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/tpS3RVKEaqisvNdNnX8bRYnXssRoLDrb4yaqm0bx.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: Both the larger and the smaller squares move to the adjacent corner ACW in each turn. Also, the shading in the smaller square moves 1, 2, 3, 4, 5, ... steps ACW sequentially and the shading in the larger square moves 1, 2, 3, 4, 5,.... steps CW sequentially.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 24,
+      "id": 15387,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.[PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/hUOU3NbqL6cJsW5ECqNR3sMpmwl88OaxW0uLLCzU.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: One, two, three, one, two, three.....arcs get inverted sequentially. This inversion takes place in an ACW direction.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 25,
+      "id": 15388,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.[PSC]…</p>",
+      "question_image": "https://application.exametix.com/storage/questions/y2RFE6wH1KBtC1knO45D5MFNsm3ZJ7XripW6MO22.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: Similar figure reappears in every second step. Each time the first figure reappears, the elements interchange positions in the order: . And, each time the second figure reappears, the elements interchange positions in the order:</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 26,
+      "id": 15389,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.[PSC] .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/rIQFkX4Lh8ENzwSoSdz0xzV4LuYRqcv7awNHG1KX.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: In One step, the middle element rotates through 180° and in the next step, the other two elements rotate through 180°. The two steps are repeated alternately.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 27,
+      "id": 15390,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures…[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/qofd1qA7O1OxeqltfJ4xXZ41YXOUZey8JfMGa3kn.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The central arrow rotates 90°ACW and 45°CW alternately. The half-arrow moves half-a-side of the square boundary in a CW direction and its head turns to the other side of the line in each step.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 28,
+      "id": 15391,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures…[PSC] .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/HtFpvv2RmhLNahTGHmiPYtYOfhVbCd5sLwQurVJu.png",
+      "options": {
+        "D": "<p>4</p>",
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The 'T' shaped large element rotates 90°CW in each step. The two small symbols interchange positions and the symbol that reaches the upper position gets replaced by a new one.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 29,
+      "id": 15392,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures… [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/lYKO5UpskAAiZPYB8oPBdnRGtuKyhBpN7ciVbAoB.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>5</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In the first step, the lowermost line segment is converted into a curve. In the second step, the second line segment also gets converted into a curve and the (existing curve is inverted. In each subsequent step, all the elements (line segments and curves) move in the sequence .</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 30,
+      "id": 15432,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/6tI2yHmx9Jdu1vuO6Gbn6zO8xDvAp8V2DjPGQWV1.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In one step, the existing element enlarges and a new element appears inside this element. In the next step, the outer element is lost.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 31,
+      "id": 15550,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures. [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/VCTjeC220AQl1e6D47z0MrCn5ptPNTXk4eGG5TNd.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: In each step, the dot moves one space CW and the arrow moves two spaces CW.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 32,
+      "id": 15551,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures. .[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/M7paKkgnfKuK18c22SLirJJtkk6g2amcZmISi9cv.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The pin rotates 45°CW and 90°CW alternately and moves one space (each space is equal to half-a-side of the square) and two spaces CW alternately. The arrow rotates 90°ACW and 45°ACW alternately and moves two spaces and one space.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 33,
+      "id": 15552,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures. [PSC] . .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/f9z9lzPppn4lssOQHwjjRoyVEO4cWiTnrHA2YiqS.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: In each step, the pin rotates 90°CW and the arrow rotates 90°ACW.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 34,
+      "id": 15553,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures…[PSC] …</p>",
+      "question_image": "https://application.exametix.com/storage/questions/FO8QlEErgiegAMTI1jUQHE3vA30CKI69gMkWj4ef.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: In one step, the figure gets laterally inverted and one line segment is lost from the upper end of the RHS portion of the figure. In the next step, the figure gets laterally inverted and one line segment is lost from the upper end of the LHS portion of the figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 35,
+      "id": 15554,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures……</p>",
+      "question_image": "https://application.exametix.com/storage/questions/1SIs0Wte8S1o2NuSdhvBynbaYNDVoCYlNTabmb3X.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The elements move in the sequence's and alternately.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 36,
+      "id": 15555,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures. . . .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/oImk2rfLLEVJUIJdlyGcHQt9FV6txXnad3KroTIp.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: All the elements move half-a-side of the square boundary in ACW direction in each step. Also, first, third and fifth elements are replaced by new elements in one step and second, fourth and sixth elements are replaced by new elements in the next step. The two steps are repeated alternately.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 37,
+      "id": 15556,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.. . . .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/i3ZO0o784xAnCwmuwkpCVgw9HsfQTpP7My8BZYrk.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>5</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: In the first step, the ACW end element moves two spaces (each space is equal to half-a-side of the square boundary) in an ACW direction. In the second step, the CW-end element moves three spaces ACW. In the third step, the remaining element moves four spaces ACW. The three steps are repeated to continue the series.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 38,
+      "id": 15576,
+      "question": "<p>Select a figure from amongst the Answer Figures which will continue the same series as established by the five Problem Figures.[PSC] . . .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/xOFbIZGgmTZtwnlcP5ElLtCKkxrot43eoQQJrREx.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The line segment rotates through 90° and moves to the adjacent portion of the rhombus in an ACW direction in first, third, fifth, ... steps. The other symbol moves to the adjacent portion of the rhombus in an ACW direction and also gets replaced by a new symbol in second, fourth, sixth,... steps.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 39,
+      "id": 15836,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark .[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/m7CgLv6PYryLILpZYcxJKaJH9V7dnCbtNJN3N3LX.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The outer element rotates I35°CW and the inner element rotates 135°ACW.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 40,
+      "id": 15780,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?)..[PSC]….</p>",
+      "question_image": "https://application.exametix.com/storage/questions/zQqDhg514IAmpI63aWYP0c11Skb13ncrjgZbCZb4.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: A cone is introduced inside the figure. The arcs in the cone are parts of the main figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 41,
+      "id": 15779,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark .[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/nBUjdoDL6v7PYrhJYDk9DdYbJyIzdBktIe578swi.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The figure rotates through 90°ACW.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 42,
+      "id": 15778,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark ? ..[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/B8OMZearsTSKpoYMobFQFZ8K2jDI1Gu2roVN4OvK.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The figure gets laterally inverted.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 15777,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?).[PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/VXa04LfftGoybhdDT3ngUPdCplHy96kvBlgjd7pL.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The upper element rotates through 180° and its head gets inverted. The lower element gets vertically inverted.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 44,
+      "id": 15776,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/9sro3mRS8Oi7VaGcrj5J1pjax0XOijH0YUixITUx.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The symbols move in the sequence. Also, the arrow rotates 135°ACW; the trapezium gets vertically inverted and the pin-shaped symbol rotates 90°CW.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 45,
+      "id": 15775,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark ? [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/L23xeEdEgwTgabqIt7XaIDPBKwxYImhBzxmNuesk.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The figure rotates 90°CW; gets reduced in size and also gets enclosed in a figure with one less number of sides.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 15774,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?).. [PSC]. .&nbsp;</p>",
+      "question_image": "https://application.exametix.com/storage/questions/njE2m50rCr42hBYS1mnjKQBVRphwVEi7tBLIPdGz.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: An element similar to but smaller than the outer element appears as the inner element and it hides the parts of the line segments that come under it.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 47,
+      "id": 15773,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?)… [PSC].&nbsp;</p>",
+      "question_image": "https://application.exametix.com/storage/questions/74FPfNJcwch3EyrvvZs3v2Aoj6XjyXav7UlHKmql.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The elements move downwards along the diagonal and the lowermost element moves to the uppermost position. The triangle and the half shaded rectangle get vertically inverted and the pentagon rotates 90°CW.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 48,
+      "id": 15772,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark ? .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/q2TgfDmLnXWWFKUWW6w0LWmGHSRMhW3cGoB5TiBd.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The two elements approach each other and get overlapped;</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 49,
+      "id": 15771,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark .?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/jNs5s0qZ09Ajlq5cSko0MzAU13iVlnMwwtuvZs2W.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The figure gets laterally inverted and the head of the arrow (the arrowhead may be a 'V' or an arc) gets inverted.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 15781,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark ..?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/nJpQSOTfM7cOkS21VM1FQUufFufbxpMELnqeAVzn.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The right half of the figure is lost and the remaining portion is shaded.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 51,
+      "id": 15782,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark .?.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/N2bC0KiSRDxuOdYO4XIwjKoCtx695yl0hnXjObOx.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The upper element moves to the lower position; changes its size (reduces in size if initially larger and enlarges if initially smaller); gets laterally inverted and its circular part changes colour (becomes black if initially white and vice-versa). The lower element moves to the upper position; changes its size (reduces in size if initially larger and enlarges if initially smaller); rotates through 180° and its circular part changes colour (becomes black if initially white and vice-versa).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 15783,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark. .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Jmojh62PyJE7mmroeQyQSKaHfOcqtZwsUwCmw5z7.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The smaller element gets enlarged. The larger element reduces in size; gets vertically inverted; moves inside the other element and gets attached to its upper end.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 53,
+      "id": 15835,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark ..?..[PSC]</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The figure gets vertically inverted and enlarged.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 54,
+      "id": 15834,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark ..?.[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/043ZkSPjx0vPyafltBwvrPX7Gw6M3gGtr2J94JKk.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The upper part of the figure gets vertically inverted.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 15833,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?)[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/LXahY3vROn9d7u8gxbA1EPj2EJEQ58YLUOOZQpok.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The outer element divides into two equal parts; the lower half is lost; the upper part gets shaded and moves to the lower position. The inner element reduces in size; rotates through 45°; gets unshaded and reaches the upper position.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 56,
+      "id": 15832,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark ?[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/1mc6ieuCAHnd7eaV8PVAU7midWIo3KdlroYqIO3d.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The elements move in the sequence . The 'S'-shaped element gets laterally inverted; the rectangle rotates through 90°, the '=' symbol rotates through 90°; the arrow gets vertically inverted and the circle gets shaded.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 57,
+      "id": 15831,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark .?.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/ff3TEgtjv10RF56U2YJwEK6kTuCBuWxzsMglmBTN.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The RHS and the LHS elements interchange positions and the two central elements also interchange positions.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 15830,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (.?)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/jRBeQuox77PSZ3f4hBxmud4UJGUhzU4pKlwxEIH4.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The two elements at the ends of the line segment, move to the centre of the line segment.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 59,
+      "id": 15829,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark ?.[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/n38yb4F1QVVerJOdOQDJ303zfKLGiY4x38Uqg08W.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The number of arcs in the central element increases by one; the number of small ellipses increases by one and these ellipses shift to the inner side of the central element.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 15786,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark .[PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Q657SJweFGs5Ux3UpgQJserVEV4ELQpFL5NEMlXu.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The middle and the inner elements get enlarged to become the outer and the middle elements respectively. The outer element gets reduced in size and becomes the inner element.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 15785,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark ?[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/B1aRkiLM39cmWqiV4sHOOznmGHI3bKCod2wlFPCj.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The complete figure rotates through 180° and the element that reaches the RHS position rotates further by 90°CW.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 15784,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark .?[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Psb1fgd2qb7sY2WYiHHAcsIcvhHmSKYtjROaMRLd.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The figure gets laterally inverted.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 63,
+      "id": 15770,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark ?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Sfs7PCri4BkzqYyosEyYUVtfP9lrBYNz3PnrHKuF.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The figure rotates through 135°ACW and is placed inside another figure with one more number of sides.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 64,
+      "id": 15769,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark. (?). [PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/4HCPtbXL3iNhFHg7v1cxPddilNbGlio577CgyZTQ.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The curved pin rotates 90°ACW and moves to the adjacent side (of the square boundary) in a CW direction. The curved arrow rotates 90° ACW and moves to the adjacent side in a CW direction.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 15422,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?). .[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/6ujcKzaCBqWe9XuXEPcVb9D6h3TDxtIADhDHfVAR.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The trapezium gets vertically inverted and move to the middle right position; the pin rotates 90°CW and moves to the lower-right position; the third element rotates 135°ACW.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 66,
+      "id": 15401,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?).[PSC]. .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/BzmfBRj1cMxBur2OUtzEh09fwtvLjaWqAvdXA0JL.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The figure gets rotated through 180°.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 67,
+      "id": 15400,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?).[PSC] &nbsp;.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/0eikoE9JNXAMlUoNJMsfO8Vu1biIshrH6xr0v0gz.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>5</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The figure rotates through 90°ACW and the arrowhead shifts closer to the black circle.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 68,
+      "id": 15399,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?). [PSC] .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/ipX57XLcj6z86pIZL8zS7DiKxFaEEpThOeNVmLeO.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The inner element enlarges to become the outer element while the outer element reduces in size, turns black and becomes the inner element.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 69,
+      "id": 15398,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?). &nbsp;[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/9A8vlfJmpZdtLvGZLouUIFaMGx5gfVAEouCBI6yk.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The figure gets divided into eight equal parts.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 70,
+      "id": 15397,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?). [PSC]…</p>",
+      "question_image": "https://application.exametix.com/storage/questions/UrVXfhS6taiGuZv5tb0YtFdmPCsHJ43TyY23fwPQ.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The combination of two symbols placed at the lower-right corner, rotates 90°CW and moves to the Upper-right corner. Also, the combination of two symbols placed at the upper-left corner, moves to the lower-right corner.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 71,
+      "id": 15396,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?).[PSC]…</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Lrt0iSDV6iKtZDjrA6nKtJWr1DXRrR0NFdpf1fKg.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: Except for the dots, the remaining part of the figure rotates through 180° and shifts to the opposite side of the square boundary.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 72,
+      "id": 15395,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?).[PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/HgKJNud7S5hDcu5KxDyfAxMwELXrNsYHHDBqW8Ea.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Each one of the upper elements is replaced by an element similar to the lower element(s) and each one of the lower elements is replaced by an element similar to the upper element(s).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 73,
+      "id": 15394,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?).[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/d32qmoJaw48Qpfwn4iEYaoMq3HyiOLmkIw3A6QfA.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The figure gets vertically inverted.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 74,
+      "id": 15393,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?).[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/kQWJTPVDh8AHKTfOUjXyrBw1Ibw9IHXqdSplGUvs.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The upper element is converted to an element similar to the lower elements and each one of the lower elements is converted to an element similar to the upper element.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 75,
+      "id": 15423,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?) [PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/BKrfkCGQrC3HZTKe05wkX8oA4PCyGMzYoalCMvbe.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The figure rotates 45°ACW; the circle changes colour (turns black if initially white and vice-versa). The 'L'-shaped element shifts to the other side of the main figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 76,
+      "id": 15424,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?) [PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Amp0kB46caPGgqYMtErHpnQcfMNAJgVPNg1kdOZB.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The rightmost element enlarges to become the outer element; the leftmost element becomes the inner-lower element and the middle element becomes the inner-upper element.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 77,
+      "id": 15425,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?)[PSC] .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/NFUKugar7U7Y9VYLddpkPDKlHsJKF5s6o4QV1vts.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The figure gets laterally inverted.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 78,
+      "id": 15768,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark . (?)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Jwt9PzT7oeyVRQmAqjHCqEcpmEOHZem8pxeX0Vez.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The figure rotates 90°ACW and its black inverted image is placed over it.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 79,
+      "id": 15767,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark .(?)&nbsp;</p>",
+      "question_image": "https://application.exametix.com/storage/questions/2csRch9LU6cTstaoETxM3XIOkWfz5QihVwNueMdo.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The figure gets vertically inverted and the two vertical lines inside the figure get rotated through 90°.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 15578,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?)..[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/OJZvmqdPYc4uoiXIjlWSLrdFEajnqTfahOnppjhl.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The figure rotates 90°CW and the stars disappears.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 15577,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?) .[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/2SkoAD9NpnPAiUskap7COtECYTMpdmMmqpHuKIcq.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The black leaf rotates 135°CW and the white leaf rotates 135°ACW.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 82,
+      "id": 15431,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark . (?).[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/BsvuouJ8zcKjA4jF40f0G7v6eJWZ489178RWYy9A.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The figure gets vertically inverted.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 83,
+      "id": 15430,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?)[PSC]. . . .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/M8Www9AsQecSFPGPQB0eu0quSkLXOQQW5x8OTvSG.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The figure rotates 90°ACW and gets vertically inverted.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 84,
+      "id": 15429,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?).[PSC] . .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/vGrtP1Q056r9Az9xNjciSdeuK7YD1jzgtDgZNTd5.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: Both the elements move to the adjacent side in a CW direction; the half-arrow rotates 90° ACW; the semi-circular element rotates 90°ACW and gets laterally inverted.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 85,
+      "id": 15428,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?). .[PSC] .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/o4RntbssPytM2mMOQSXVYetXgphVHNa622bzTBur.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The line segment moves four spaces ACW and the dot moves three spaces ACW.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 86,
+      "id": 15427,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?)…[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/ihkHHSeB6xFG5KjhVkm1lp5RgoiqVSAv7iCVkx2b.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The arrow moves four spaces (each space is equal to a side of the hexagon) in a CW direction while the line segment and the circle move two spaces in a CW direction.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 87,
+      "id": 15426,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?). &nbsp;[PSC] .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/meTFEHsyggS9tW1LbetdoR8Jsanu4kG1eH6rfSCo.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The pentagon gets vertically inverted. The lower half of the black element becomes white and this element moves inside the pentagon and gets attached to its upper end</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 88,
+      "id": 14099,
+      "question": "<p>Select a suitable figure from the Answer Figures that would replace the question mark (?).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/jCuMSNBoP71KwKchJwc5wU10YgP46yBLl61cQ0dP.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The half-shaded leaf rotates 135°ACW and the unshaded leaf rotates 135°CW.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 17214,
+      "question": "<p>Choose the figure which is different from the rest./?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/hWOCj1mRmyEM7LcA9imf5AQbKKeLAYRQRuxtVb3z.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: All other figures contain five line segments while fig. (3) contains four line segments.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 90,
+      "id": 16152,
+      "question": "<p>Choose the figure which is different from the rest./ (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Ymho2ijDCusRdzoOhWue1T34m76wJKsJHW6ZYuZF.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: In each of the other figures, the lower element is the vertically inverted image of the upper element.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 91,
+      "id": 16151,
+      "question": "<p>Choose the figure which is different from the rest./</p>",
+      "question_image": "https://application.exametix.com/storage/questions/gz7BekF4URb4Aejt1yIVchxadjTUswDw7ea9QldI.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: Each one of the remaining figures is composed of straight lines only.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 92,
+      "id": 16150,
+      "question": "<p>Choose the figure which is different from the rest. /PSC</p>",
+      "question_image": "https://application.exametix.com/storage/questions/64JUWi2Yl8aISmGNCUiBv2l3JpZ2YkDyZ0wXM5Oj.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: All other figures can be rotated into each other.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 93,
+      "id": 16149,
+      "question": "<p>Choose the figure which is different from the rest ?[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/3cxE8Avkzbb3q4HoOplogvsozRxK8JiR0wRcDXjm.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: In each one of the figurers except fig. (3), the number of half-leaves is one more than the number of line segments.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 94,
+      "id": 16148,
+      "question": "<p>Choose the figure which is different from the rest .. [PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/zD66AvVIIaODz7MCAUCeYIY42jxqLFwXgsx0gBGi.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: All other figures can be rotated into each other.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 95,
+      "id": 16147,
+      "question": "<p>Choose the figure which is different from the rest .. [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/vdgbpZtNhf0vIvAmUaVdjMDFcoDQ1ptKQPzRxM9d.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: Only in fig. (4), the black triangle and the black circle lie at the two ends of the same diameter.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 16146,
+      "question": "<p>Choose the figure which is different from the rest …</p>",
+      "question_image": "https://application.exametix.com/storage/questions/1ywtKhCAjHwKu8FESFwcnNLFpEemlagammO42w3R.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: In all other figures, the square has two line segments inside and one line segment outside.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 97,
+      "id": 16145,
+      "question": "<p>Choose the figure which is different from the rest….</p>",
+      "question_image": "https://application.exametix.com/storage/questions/H4F9rS2NydsU2la06cS6gQbdFwMrrvhTmjqYrdsI.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: All other figures can be rotated into each other.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 98,
+      "id": 15989,
+      "question": "<p>Choose the figure which is different from the rest.. [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/BoeNj3xVEJAwti7nGwway06YEdvSaENw19WIl16i.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: Fig. (3) is formed by a combination of A-shaped elements while all other figures are formed by a combination of V-shaped elements.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 15988,
+      "question": "<p>Choose the figure which is different from the rest … [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/AqJJfVVTpsgh9w7X2VH2zWCy6EXli3NkCKS98U1p.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: All other figures have at least one line of symmetry.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 100,
+      "id": 15987,
+      "question": "<p>Choose the figure which is different from the rest [PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/evSRxyGZexRCp4fEl5aSFH9xkA9LlEnGQsq5h0YO.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: All other figures can be rotated into each other. (In each figurer except fig, (1), the middle element is obtained by rotating the outer element through 90°CW and the inner element is obtained by rotating the middle element through 90°CW).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 101,
+      "id": 15986,
+      "question": "<p>Choose the figure which is different from the rest . [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/p0XYET0cJvCOfK5tri3R221Dsf2BC10vgWHXZEu8.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: In each one of the figures, except fig. (2), the number of sides in the inner element is one more than the number of sides in the outer element.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 102,
+      "id": 16153,
+      "question": "<p>Choose the figure which is different from the rest ?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/tkwxB9N3KwFtY4O2j4lQlwrhj5IuQcWj9axKgiUz.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The line segment inside the square is attached to the corner which lies opposite to the corner to which the outer L-shaped element is attached.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 103,
+      "id": 17201,
+      "question": "<p>Choose the figure which is different from the rest.?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/bbBLH3I5IWgx4IDSxoAtVV2ZLmzWAq1uKq3dlXxv.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: All other figures can be rotated into each other.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 17213,
+      "question": "<p>Choose the fig which is different from the rest. //</p>",
+      "question_image": "https://application.exametix.com/storage/questions/H89dIrCTUvtMkterpuF86pk4TZ6nO64gOM3s7I7d.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The two dots lie on the same side of the diagonal only in fig. (4).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 105,
+      "id": 17212,
+      "question": "<p>Choose the figure which is different from the rest.? &nbsp;PSC</p>",
+      "question_image": "https://application.exametix.com/storage/questions/w4NztwXai6pphvJLTIGVTwfuJTMa1lVk5uvVeOIs.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In all other figures, each element is obtained by rotating the adjacent element through 180°.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 106,
+      "id": 17211,
+      "question": "<p><strong>Choose the figure which is different from the rest./ [PSC]</strong></p>",
+      "question_image": "https://application.exametix.com/storage/questions/kbU80iOOtVoK11bWwGGCP7ZHq8VkuxTskCL59yQE.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: Only in this figure, the two arrows are not at right angles.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 107,
+      "id": 17210,
+      "question": "<p>Choose the figure which is different from the rest./.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/ZrL9jS5UQuCeh7dbQyHzX6gSmBRra9UXp7jQhBdP.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: Only in fig. (4), the two similar elements intersecting the triangle, open up in the same direction.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 108,
+      "id": 17209,
+      "question": "<p><strong>Choose the figure which is different from the rest.</strong></p>",
+      "question_image": "https://application.exametix.com/storage/questions/ZsToD3LwbNdNm8vPq0r1phtRmC8gUN4Law4NOQs7.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: In all other figures, the two double sided arrows intersect each other at right angles.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 109,
+      "id": 17208,
+      "question": "<p>Choose the figure which is different from the rest.,,</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Z1pcfRNwIrVRTkgaLRuALZjaa3TMkIFFzIswFdbI.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: In all other figures, none of the elements in at the central position and all the elements are arranged at the outer positions with the two types of elements appearing alternately.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 110,
+      "id": 17207,
+      "question": "<p>Choose the figure which is different from the rest.,[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/ljjf2aVgNBkJLtXOwV0cXG9R36ca0C0iQ0UkqdFC.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: Only in fig. (1), two of the four elements are oriented in the same direction.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 111,
+      "id": 17206,
+      "question": "<p>Choose the figure which is different from the rest ./</p>",
+      "question_image": "https://application.exametix.com/storage/questions/RTlCghhjWaXzseIWK2SQjKo6vzH0KBajvZPQoe3I.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: All other figures can be rotated into each other.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 112,
+      "id": 17205,
+      "question": "<p>Choose the figure which is different from the rest. /[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/57ffWa72fyt6EY53rSBR8wvcnL3OCk64fZKoES7c.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In all the figures except fig. (4), the two elements in the vertically opposite corners are laterally inverted images of each other.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 113,
+      "id": 17204,
+      "question": "<p>Choose the figure which is different from the rest. [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/cPm4G2tBDZ94OGp6Af7CgddvTpsMkaJp6Uqeijw7.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: Only in fig. (3), one, two and three parallel lines appear sequentially in a CW direction. In all other figures, one, two and three parallel lines appear sequentially in an ACW direction.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 114,
+      "id": 17203,
+      "question": "<p>Choose the figure which is different from the rest.[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/t8Bar181EyAYZi5C2TUyH3zwVNaCDkqYW94R9Z6p.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: All other figures can be rotated into each other.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 115,
+      "id": 17202,
+      "question": "<p>Choose the figure which is different from the rest?.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/JOCXTteiDeVljuIeLeWlZB66PbfmuhcCzqbBSuH3.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: Only in fig. (4), each side of the square has at one black triangle attached to it.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 116,
+      "id": 15985,
+      "question": "<p>Choose the figure which is different from the rest.[PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/4uFUJRzpO3NMon5NQOhwzBz0u8TWzXlA8jqeLb5D.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: In all other figures, the dot appears in the angle formed between the arrow and the pin.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 117,
+      "id": 15984,
+      "question": "<p>Choose the figure which is different from the rest [PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/0OVw50BcrfcyJ5W2VU9NY3psV1vnXrnzUjaKOSE7.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: All other figures can be rotated into each other.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 118,
+      "id": 15983,
+      "question": "<p>Choose the figure which is different from the rest. .[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/M80L4ZPLVCYpOP22gJdA8TWg34mNJEx82tmc9Sbt.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: Only in fig. (4), all the leaves have their outer halves shaded.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 119,
+      "id": 14626,
+      "question": "<p>Choose the figure which is different from the rest. (PSC)..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/W7im94ij8bKqKNjWpPJEKo8xbM1TaNve6Pj8Njzu.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Except fig. (4), in all other figures, the elements are arranged in the increasing order of the number of sides sequentially, either in a CW or in an ACW direction.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 120,
+      "id": 14625,
+      "question": "<p>Choose the figure which is different from the rest… (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/XoTeHfPi4aKDs7wZAiIfqBZuZJYeLNs4FSGhqIcr.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>5</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In all other figures, the lower element is an alphabet and the upper element is a number which indicates the position of the lower element in the set of English alphabet.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 121,
+      "id": 14624,
+      "question": "<p>Choose the figure which is different from the rest?. (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/mQ45f4GQwaPWj1HHbAtktYPaojIJVJ0bgetrEQXB.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Only in fig. (4), all the four cup-shaped elements are opening in different directions.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 122,
+      "id": 14623,
+      "question": "<p>Choose the figure which is different from the rest? (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/GcPouGZEAzIBPdyVILUbdFKnDap5GkRWBCq2w3gC.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In each one of the figures except fig. (3), the numbers of different types of elements are in a sequence such as there are three '=' signs, four circles, five 'C'-shaped elements and six V signs in fig. (1).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 123,
+      "id": 14622,
+      "question": "<p>Choose the figure which is different from the rest.?(PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/jYRdKCZnA9ePB8aPPPzVoWihqa2SzBEYOol11SQS.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>All other figures can be rotated into each other.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 124,
+      "id": 14621,
+      "question": "<p>Choose the figure which is different from the rest. (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Vm5AlEbi9LYvLjtyfwUztp9huQuho8mVuQhs22WA.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Only fig. (4) contains two circles while all other figures have only one circle.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 125,
+      "id": 14620,
+      "question": "<p>Choose the figure which is different from the rest.(PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/6Nmyeo4yOFGSEBnKbkeubdJryUKEnKNrTT5BJVEo.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Only in fig. (3), the marked angles are unequal.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 126,
+      "id": 14589,
+      "question": "<p>Choose the figure which is different from the rest…</p>",
+      "question_image": "https://application.exametix.com/storage/questions/STcDS0B7DWnOdNGLsewpr5kqDxqE04DEanfKzyUw.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In all other figures, the lower-right quarter portion is shaded.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 127,
+      "id": 14588,
+      "question": "<p>Find odd an out.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/zHeUybqpA5rh4e1vdOsKHIBJautIYU2g5devkXBi.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The lines outside the shaded circle are not equally distributed along the circumference in fig. (2).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 128,
+      "id": 14587,
+      "question": "<p>Choose the figure which is different from the rest?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/mbZPXt8CjRcIEF25mOyyfrBoLWaJl7YdLYcghpMy.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In all other figures, there are two small line segments towards the pin and three small line segments towards the arrow.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 129,
+      "id": 14586,
+      "question": "<p>Choose the figure which is different from the rest..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/tsUoVgjgwKGhw83D2Zo41EaRBawSoObIF1lokqtW.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In all other figures, the arrow and the V sign lie towards the black end of the main figure.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 130,
+      "id": 14585,
+      "question": "<p>Choose the figure which is different from the rest…</p>",
+      "question_image": "https://application.exametix.com/storage/questions/SNtk5SyEd6DD6GPPdsV0Hc8QpW5LsjxGC6RfJcAp.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In all other figures, the two line segments are parallel to each other.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 131,
+      "id": 14627,
+      "question": "<p>Choose the figure which is different from the rest…..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/7rps7JrDJRMw6A5Rk2HebQS1oz5aHU7sNGflrLg4.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>All other figures can be rotated into each other.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 132,
+      "id": 14628,
+      "question": "<p>Choose the figure which is different from the rest… ?(PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/gOsMcl7L72ks011TQAv5ItIl81vamni3pJNyXwOd.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Except fig. (4), in all other figures, one of the two arrows points towards the centre of the circle.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 133,
+      "id": 15982,
+      "question": "<p>Choose the figure which is different from the rest [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/qBuH6TBWSUCWgUl5lCwCJPFY3AXF0Ke3muJI5bHf.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 134,
+      "id": 15981,
+      "question": "<p>Choose the figure which is different from the rest. [PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/lrLdDKQNnOXUppjkI4vJeNhOYg76Ato5aeZQJTAJ.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: Figure (4) is formed by four line segments while each one of the other figures is formed by three line segments.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 135,
+      "id": 15979,
+      "question": "<p>Choose the figure which is different from the rest . .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/pAu48lqRsfQWgtzhcstJLvD16Gt19SnB8lEUZSPh.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: All other figures can be rotated into each other.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 136,
+      "id": 15978,
+      "question": "<p>Choose the figure which is different from the rest. .[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/UBX95rgVIQx1ooAGMgDTbODK9ckO8naSOEKZ5kEN.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: Figure (4) has a rectangle in place of a '+' sign.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 137,
+      "id": 15977,
+      "question": "<p>Choose the figure which is different from the rest. .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/k0fQNOrw8qsjgSvxsNO55ZzKygDBhre1qXybLlJs.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: Only in fig. (3), the line segment is not a diameter of the circle</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 138,
+      "id": 15976,
+      "question": "<p>Choose the figure which is different from the rest .[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/cxWif3hGUViyG5dLJY526kmhksU4KGsngXHtLfpi.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: All other figures can be rotated into each other.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 139,
+      "id": 15975,
+      "question": "<p>Choose the figure which is different from the rest [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/x8PJuHhiDyLnr3PtvcqPF3tewt8iZDfdo4U65n0M.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: In all other figures, as we move from the innermost to the outermost element, the numbers of sides of the elements either increase or decrease in a sequence.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 140,
+      "id": 15974,
+      "question": "<p>Choose the figure which is different from the rest ..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/OnEfWpDw4MqoPtir5ahTQd6rqSicE7Ch1zNcdieS.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: Only in fig. (4), both the parallel lines are bent in the same direction (i.e., towards the left).</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 141,
+      "id": 15973,
+      "question": "<p>Choose the figure which is different from the rest&nbsp;</p>",
+      "question_image": "https://application.exametix.com/storage/questions/OX7MpAJ9zjuENSr3p6XmIvCiM4RoBeZ9G10AtReB.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In each one of the figures except fig. (5), two arrows point towards left and one arrow points towards right.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 142,
+      "id": 15972,
+      "question": "<p>Choose the figure which is different from the rest .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/0k44Y8hEJScNQ9ejwGmEOIwrEtOqyPIW8K62Sj8g.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: Each one of the figures except fig. (2), consists of five arrowheads.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 143,
+      "id": 15971,
+      "question": "<p>Choose the figure which is different from the rest..[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/s4woxUm92Xmimj4XSUMlEE8OFSEAQUDDxHPuYi11.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: Figure (1) and fig. (3) can be rotated into each other and fig. (4) and fig. (5) can be rotated into each other</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 144,
+      "id": 15970,
+      "question": "<p>Choose the figure which is different from the rest.[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/nxZFLo1vea8aN20OY9FZa1T0j0Tt1XAQu8WpO3ZR.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: All other figures are divided into equal parts.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 145,
+      "id": 14584,
+      "question": "<p>Choose the figure which is different from the rest.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Tw0erSlD6ZYwGYf7yMgcEkl0cft8azwkZ9Rnm80V.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The pins, equal in number to the number of sides in the main figure are attached to the midpoint of a side of the main figure in case of figures (2), (3), (4) and (5). In fig. (1), these pins are attached to a vertex of the main figure.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 146,
+      "id": 14590,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/He20bX5IvYDQKQb6wytofr39LdCKLqdAkQ2ixITe.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The third figure in each row comprises of parts which are not common to the first two figures.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 147,
+      "id": 14618,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.?(PSC).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/AnPYql3jF9d9qX1cbNpc7nFVulLNpWiwNBhkBIhS.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In each row, the third figure is a collection of the common elements (line segments) of the first and the second figures.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 148,
+      "id": 14619,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/CENfisTs83Gtizzd6pImtc0GoTE4c9srnJI6GE1n.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In each row, the second figure is obtained by removing the outermost element of the first figure and the third figure is obtained by removing the outermost element of the second figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 149,
+      "id": 17215,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix../</p>",
+      "question_image": "https://application.exametix.com/storage/questions/VSPjrTd96idoV5w7IGhlU7qLgNDb8vB19Xq7vq7P.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: There are 3 types of shadings in the triangles, 3 types of legs, 3 positions of circles, each of which is used only once in a single row. The circle is shaded in alternate figures.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 150,
+      "id": 17216,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/QbcrEuT4dMvFBNhI9eBTV7TnMCeMbcuvBSHCIRrl.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In each row, the third figure is a combination of the first and the second figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 151,
+      "id": 17217,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure .[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/HofHTQGhZ7oeqdrUwGqRIoKTOGqmTuPWTUKmmOEU.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In each row (as well as each column), the third figure is a combination of all the, elements of the first and the second figures.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 152,
+      "id": 17218,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.[PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/JhIjXCZF9RUs4WUDTDeXOH8rj4F6tUlDocV0PNqI.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: In each row, the triangle follows the circle, the square follows the triangle and the circle follows the square. In case of the third row, the above rule exists for the inner as well as the outer elements.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 153,
+      "id": 17219,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.,[PSC],</p>",
+      "question_image": "https://application.exametix.com/storage/questions/21kmCx8DrAWa1LciitE2XmORdcTWepe44TRqH4bg.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In each row, the second figure forms the innermost and the outermost elements of the third figure and the first figure forms the middle element of the third figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 154,
+      "id": 17220,
+      "question": "<p><strong>Select a suitable figure from the four alternatives that would complete the figure matrix./[PSC]</strong></p>",
+      "question_image": "https://application.exametix.com/storage/questions/kReFTqfE9Ee1kWoNb40WupBUoiBK8TFh38XeL44t.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: In each row, the second figure is obtained by shading one of the four parts of the first figure and the third figure is obtained by shading two out of the four parts of the first figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 155,
+      "id": 17221,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.,,?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/3Mv9YW96Q4W8KltIgIXmADUk8OGEVT6D5FB8w2qn.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The third figure in each row comprises of parts which are not common to the first two figures.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 156,
+      "id": 14617,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix? (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/fZvpuBYYJ5tCgnnP1xHZTBU18T93yCyQfnqDdzEO.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In each row, there are 3 types of shadings of circles - a circle is unshaded, another circle has its right half shaded with vertical lines and yet another circle has its upper half shaded with horizontal lines. There are three specified positions of the two triangles each of which is used only once in a row. Also, two of the figures in each row have one triangle shaded.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 157,
+      "id": 14616,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix… .(PSC).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/2KVUcimWmHZmp79s1nzdjA2BTaW2DCP7PDIHOtF1.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The second figure is obtained from the first figure by moving the line segment to the opposite side of the square boundary and replacing it with two similar line segments. Also, the element in the lower-left corner gets replaced by two similar elements - one placed in the upper-left and the other placed in the lower-right corner.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 158,
+      "id": 14615,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix. ? (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/T9TFiyNt94rrKl5z3MiQeTRgkSzi06zuIdyzvqKO.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In each row, the second figure is obtained from the first figure by reversing the direction of the RHS arrow and the third figure is obtained from the second figure by reversing the direction of both the arrows.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 159,
+      "id": 14591,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/W4VVqfDwFotmNiPu9HEdINBhYuY8UvrIbhQANyVc.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>In each row, the second figure is obtained from the first figure by adding two mutually perpendicular line segments at the centre and the third figure is obtained from the first figure by adding four circles outside the main figure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 160,
+      "id": 14607,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.(PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/zXPrOgnsHZAKV7fnQDJaZDB9Nop695BVon2i9jmI.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In each row, the third figure comprises of a black circle and only those line segments which are not common to the first and the second figures.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 161,
+      "id": 14608,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.?(PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/W4rOsdhCH0sOvLFGJIccP1pvrjJNuH5EmPUcwVSV.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In each column, the second figure (middle figure) is obtained by removing the upper part of the first figure (uppermost figure) and the third figure (lowermost figure) is obtained by vertically inverting the upper part of the first figure.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 162,
+      "id": 14609,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix..?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/RLDCCP8xgehCmlOswBWyFU3XOwQLI2s31p3FDNo1.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The third figure in each row comprises of the parts common to the first two figures.<br>&nbsp;</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 163,
+      "id": 14610,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix. ?.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/jJbqMI2fnpLB0ViXWW1qlQ2pfnZkNzpHYCKeDp5b.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The third figure in each row comprises of parts which are not common to the first two figures.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 164,
+      "id": 14611,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix. (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/4TNjBnj3U5yoFg4Zy7Z7BmF8ledBgvBgE3MZ4AjG.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The number of components in each row either increases or decreases from left to right. In the third row, it increases.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 165,
+      "id": 14612,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix. (PSC).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/rTJUgPKGyF8O3WwGhINDaxOZAePsibd3UmHGX9I3.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In each row, the second figure is obtained from the first figure by increasing the number of smaller elements by one and the third figure is obtained from the second figure by increasing the number of smaller elements by one.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 166,
+      "id": 14613,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.. (PSC)</p>",
+      "question_image": "https://application.exametix.com/storage/questions/gj7Hi3uTfND18sU1ATNZxYC4PIUXqiRgDMqntfsz.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The third figure in each row comprises of parts which are not common to the first two figures.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 167,
+      "id": 14614,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix. .(PSC).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/0Jas5rczI1rMpJhs2WDbiJ6QeGwGj8tu9aoQQ7Aj.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Each row (as well as each column) contains a figure consisting of a circle and two line segments, a figure consisting of a circle and three line segments and a figure consisting of a circle and four line segments.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 168,
+      "id": 17222,
+      "question": "<p>Select a suitable figure from the four alternatives that would complete the figure matrix.,?[PSC],</p>",
+      "question_image": "https://application.exametix.com/storage/questions/H4YyJUBTWc2Ov2yD0oVtV1kKvQhZ0Ki1RTfJDvEH.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: In each row, there are three types of outer elements (circle, triangle and square), three types of inner elements (circle, triangle and square) and three types of shadings in the inner elements (black, white and lines).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 169,
+      "id": 14592,
+      "question": "<p>Identify the figure that completes the pattern.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/ofTp5HGf0sQBc0tnV1oljz0x2oUhaEb9zCaU7nVN.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 170,
+      "id": 17223,
+      "question": "<p>Identify the figure that completes the pattern.[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/qbgHjtRQ8VRKn5Jxg9k0U4kGlC6uov0TsyIkVweB.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 171,
+      "id": 17224,
+      "question": "<p>Identify the figure that completes the pattern..,.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/ZlAxG0QMwwG3yARNMirbHRd3JXQKJbObup51ONJN.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 172,
+      "id": 17225,
+      "question": "<p>Identify the figure that completes the pattern.?,</p>",
+      "question_image": "https://application.exametix.com/storage/questions/UVHTZBGK9b6DGaSEUUZ15CfnZqg2TWVw1uJ4uGXW.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 173,
+      "id": 17226,
+      "question": "<p>Identify the figure that completes the pattern./,</p>",
+      "question_image": "https://application.exametix.com/storage/questions/qX5HuwTro7SyTyTN6c354SWQducFn2aWw5ok3yK0.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 174,
+      "id": 17227,
+      "question": "<p>Identify the figure that completes the pattern./[PSC],</p>",
+      "question_image": "https://application.exametix.com/storage/questions/9UCUtunqAZCYuAnsKPyHKR3NODXwFlJCYKHNrWwk.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>1</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 175,
+      "id": 17228,
+      "question": "<p>Identify the figure that completes the pattern.,[PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/d1QqedSWNxtlE5bO8qQmQucJof35cQw1ppbKHnqd.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 176,
+      "id": 17229,
+      "question": "<p>Identify the figure that completes the pattern..,[PSC]/</p>",
+      "question_image": "https://application.exametix.com/storage/questions/CzznNimIdVVv8Zi9c0j9C6Hz0NPNB2FPNjURiwAF.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 177,
+      "id": 17230,
+      "question": "<p>Identify the figure that completes the pattern.?/</p>",
+      "question_image": "https://application.exametix.com/storage/questions/IP8jkOxnohTuN3GDcc0i5nJofwSOVcYePnGqIFLT.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 178,
+      "id": 17231,
+      "question": "<p>Identify the figure that completes the pattern./[PSC],,</p>",
+      "question_image": "https://application.exametix.com/storage/questions/N9daSxVXXfqCUJ8CA7yCh16hYI6rGlO0WGTOKMIq.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 179,
+      "id": 17232,
+      "question": "<p>Identify the figure that completes the pattern./[PSC]/</p>",
+      "question_image": "https://application.exametix.com/storage/questions/ZUkFMA8Br5LqkbYeaR2NJenfEdBSMiklwswrpUGW.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 180,
+      "id": 17233,
+      "question": "<p>Identify the figure that completes the pattern./[PSC]/.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/0GyCQ10PFnUHaz1KPSb8ZNRYX8VJvrE6ZSlodxEe.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 181,
+      "id": 17234,
+      "question": "<p>Identify the figure that completes the pattern./[PSC],</p>",
+      "question_image": "https://application.exametix.com/storage/questions/37En0aJZ1iFKqvYiycEvUiLrnTZunAXZkXgCKD7a.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 182,
+      "id": 15322,
+      "question": "<p>Identify the figure that completes the pattern</p>",
+      "question_image": "https://application.exametix.com/storage/questions/g5KlS3nQRe6qqGcuGhWrl1ZfUdaS0jq256yp0Ade.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 183,
+      "id": 14606,
+      "question": "<p>Identify the figure that completes the pattern. . .?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/X1NjOZF8ji22dFpc61S0GFOKThi55LTk8GgqWNqJ.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 184,
+      "id": 14605,
+      "question": "<p>Identify the figure that completes the pattern . .?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Qp3zRrXQPxmgVMEEvOZ7Rb6LmWqNcSCMztMBop7g.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 185,
+      "id": 14593,
+      "question": "<p>Identify the figure that completes the pattern..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/JsgOPCdXs3RnUwGWxWbY8PJ5Xwfy3BDeJu1Sbiu4.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 186,
+      "id": 14594,
+      "question": "<p>Identify the figure that completes the pattern…</p>",
+      "question_image": "https://application.exametix.com/storage/questions/YtyKSBQy4FJ19LLETkB97IhTgjDhjVKZDsKV1DmC.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 187,
+      "id": 14595,
+      "question": "<p>Identify the figure that completes the pattern. .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/CdxfdnVPt4MEXGSF2jZzi3LBfNUI43CzbCHbpgg7.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 188,
+      "id": 14596,
+      "question": "<p>Identify the figure that completes the pattern. .<br>&nbsp;</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Pw290pS0FdSJ0gU8gPF9qrVAdLeuubCuJw0SVXPo.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 189,
+      "id": 14597,
+      "question": "<p>Identify the figure that completes the pattern.. .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/0JnjUYefwRk45AMQZQtJ8oX8hjoHMPgNs6p4ZwmO.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 190,
+      "id": 14598,
+      "question": "<p>Identify the figure that completes the pattern.?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/D9QmaESjgOvyOhyBgjpNFE5jgrlSeRmoAixS8pcn.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 191,
+      "id": 14599,
+      "question": "<p>Identify the figure that completes the pattern…?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/zxPQ3JR1UfzHxXJRVOseUhe1RArDVyrspL9Y3cya.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 3
+    },
+    {
+      "number": 192,
+      "id": 14600,
+      "question": "<p>Identify the figure that completes the pattern. ..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/AIaxPeCgPLqWpgXMIIDUxzfdhRreylwRQYPhBj2h.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 193,
+      "id": 14601,
+      "question": "<p>Identify the figure that completes the pattern…..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/XqXOimiwsJGQ9RBpXCpBDBl46S3oifBA9McpRv5T.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 194,
+      "id": 14602,
+      "question": "<p>Identify the figure that completes the pattern?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/2YrFWONK61HbocmheTPi3WEhSbgjUghD7WNopGZs.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 195,
+      "id": 14603,
+      "question": "<p>Identify the figure that completes the pattern ?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/MQCwCQpy3F6CW1k4x94ZKuYpXWuSpSRgZ1O190p5.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 196,
+      "id": 14604,
+      "question": "<p>Identify the figure that completes the pattern .?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/IFx5sUPsuZ5AsGsvOTsWhNoVBTIughfGd1ndmEhn.jpg",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 197,
+      "id": 17235,
+      "question": "<p>Identify the figure that completes the pattern./[PSC],/</p>",
+      "question_image": "https://application.exametix.com/storage/questions/5sGTbVaZoxuZP2SAalv6G8yAl0s1w56Pf5bpMM8F.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 198,
+      "id": 15439,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/xp5iQiz05Pr5jDNx8FepfX960NK0ybbGEwxj8DP8.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 199,
+      "id": 15490,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part…[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/ezM586bwEReZREGoSeo1kJHewsAPvIQzempLqTVz.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 200,
+      "id": 15489,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part..[PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/CBPpSIfsXfmFm0cTB1b606xkOqcIfe3FiVpLtHQh.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 201,
+      "id": 15488,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part. . [PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/4nkfmOES8V1CXNQ9NSAD2i7tkNOCnDPVNn2fxuVA.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 202,
+      "id": 15487,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part [PSC]…</p>",
+      "question_image": "https://application.exametix.com/storage/questions/e5t4hm2m6WCS6bZsPNSInaTmGjfNJwyr0TWez71D.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 203,
+      "id": 15486,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part…[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/41VhqktOHS5q4SDh3cOET9ju5blc4bS9M6zq9V9R.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 204,
+      "id": 15485,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part. [PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/glTz8ErudmrrDDnPH8NnIM9wYiK79e2sTC9VQrMj.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 205,
+      "id": 15484,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part..[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/58yw4isB1aAPcwAyVPIN08YEPx8QGhUHI4NDv7X5.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 206,
+      "id": 15443,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part [PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/kngAGRjxnkcoR6rhmPaKNYiaAty4l5bLdkD9pzCj.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 207,
+      "id": 15442,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part.[PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/w9J08LZNNtyGSjf8Y6mqsuCJYno6KPdCVUF1S7kQ.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 3
+    },
+    {
+      "number": 208,
+      "id": 15441,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part.[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/12I96c4YFiWWyxUyzWMSkthjm6if0r8H3ELCAIRO.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 3
+    },
+    {
+      "number": 209,
+      "id": 15440,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part.[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/qME3i2NKSVcWASq5NzxAUhYay43Wr9KjfBcWp5P4.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 210,
+      "id": 15491,
+      "question": "<p>Find out the alternative figure which contains figure (X) as its part ..[PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/ECqg9PeMLEytbophS0RGrBxXeDj4Re2aEFx8ZNFS.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 211,
+      "id": 15323,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/rT7WBkcnvCzw6YWXTXmtx0bzTet9u0qiN1kCwLod.png",
+      "options": {
+        "A": "<p>145</p>",
+        "B": "<p>245</p>",
+        "C": "<p>123</p>",
+        "D": "<p>234</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 3
+    },
+    {
+      "number": 212,
+      "id": 15381,
+      "question": "<p>Select a figure from the given four alternatives which fits exactly into Figure-X to form a complete square… [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/9bTlZwKsWVNEIipNSJLHyhxXDzRabKz2YerhLwD9.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 213,
+      "id": 15382,
+      "question": "<p>Select a figure from the given four alternatives which fits exactly into Figure-X to form a complete square. [PCS].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/sE5R53aXNE3pH2KiFhb5xWN9sCEfyd0PLDl7l6Vj.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 3
+    },
+    {
+      "number": 214,
+      "id": 15383,
+      "question": "<p>Select a figure from the given four alternatives which fits exactly into Figure-X to form a complete square. [PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/vj6G1F2JZT9fhuGGXXRFNjtoyQMK65P97u2uIF5d.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 215,
+      "id": 17236,
+      "question": "<p>Select a figure from the given four alternatives which fits exactly into Figure-X to form a complete square./</p>",
+      "question_image": "https://application.exametix.com/storage/questions/au1SX759kbeMX5W7lM8ulEYNMon112zCjnypKv0K.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 216,
+      "id": 17237,
+      "question": "<p>Select a figure from the given four alternatives which fits exactly into Figure-X to form a complete square.?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/yN2zZj6mX4NwbVYzFfjlHAwj1k0oL3xhCyfxcIlP.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 217,
+      "id": 17238,
+      "question": "<p>Select a figure from the given four alternatives which fits exactly into Figure-X to form a complete square.?,</p>",
+      "question_image": "https://application.exametix.com/storage/questions/9P4LIiioZfuge1kYnV1enUbTsETEqMXlCqEBMnvZ.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 218,
+      "id": 17239,
+      "question": "<p>Select a figure from the given four alternatives which fits exactly into Figure-X to form a complete square.,,</p>",
+      "question_image": "https://application.exametix.com/storage/questions/uHKfcZ5IvUHelu41shVPob2rYuHZibFpeQBgxprU.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 219,
+      "id": 17240,
+      "question": "<p>Find out which of the figures (1), (2), (3) and (4) can be formed from the pieces given in figure (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/y2X8iTW7Ie1QTh8yj5EDs7E5r9JnWSn8FlD8HNiz.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 220,
+      "id": 17241,
+      "question": "<p>Find out which of the figures (1), (2), (3) and (4) can be formed from the pieces given in figure (X).,</p>",
+      "question_image": "https://application.exametix.com/storage/questions/5gNnB7nrpb7Ti6WBG8wG23DRPV94bGaXJbrF3DKO.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 221,
+      "id": 17245,
+      "question": "<p>Find out which of the figures (1), (2), (3) and (4) can be formed from the pieces given in figure (X).[PAC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/FZ7a01syD6ShbtDnC3msdsHbNx63n3PeGxUDWNK0.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 222,
+      "id": 17246,
+      "question": "<p>Find out which of the figures (1), (2), (3) and (4) can be formed from the pieces given in figure (X).[</p>",
+      "question_image": "https://application.exametix.com/storage/questions/qDgGKEHFqxhMekjdwgpeAxekXStyxY76SiyGy8d8.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 223,
+      "id": 17247,
+      "question": "<p>Find out which of the figures (1), (2), (3) and (4) can be formed from the pieces given in figure (X).,,</p>",
+      "question_image": "https://application.exametix.com/storage/questions/HEQ2WYtEyeyWVGvSalICbkfx3aAy45M4FLqKILCB.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 224,
+      "id": 17248,
+      "question": "<p>Find out which of the figures (1), (2), (3) and (4) can be formed from the pieces given in figure (X)./</p>",
+      "question_image": "https://application.exametix.com/storage/questions/SMpUazt6UnZIWBMEUpmiOwlUrxV2jKWGzi5Lwn5S.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 225,
+      "id": 15380,
+      "question": "<p>Select a figure from the given four alternatives which fits exactly into Figure-X to form a complete square…[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/hbxgWYqBxa1BxKFurd3nFWJ0D4ETE8VOaZXO3DkU.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 226,
+      "id": 15379,
+      "question": "<p>Select a figure from the given four alternatives which fits exactly into Figure-X to form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/G4SLF4QT2aJpr2vjK8AkWt5nAhapVhWpqeFUzP3L.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 227,
+      "id": 15378,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/WcYabyvmI9w3XHMbb9DgbYedIqTsblD1DdfE6iCn.png",
+      "options": {
+        "A": "<p>145</p>",
+        "B": "<p>234</p>",
+        "C": "<p>245</p>",
+        "D": "<p>135</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 228,
+      "id": 15324,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/JYddw0mgQQRdZthKfsBf5bG5F6vHSgQcfaj5Is2s.png",
+      "options": {
+        "A": "<p>124</p>",
+        "B": "<p>345</p>",
+        "C": "<p>123</p>",
+        "D": "<p>135</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 229,
+      "id": 15362,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/fM6lQuIWkVnMSawe5KUeW25SC0JjITltLp3wyvrM.png",
+      "options": {
+        "A": "<p>134</p>",
+        "B": "<p>345</p>",
+        "C": "<p>234</p>",
+        "D": "<p>135</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 230,
+      "id": 15363,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/1H1aWW2fwgiBxMEWeAnybXAtihuGgFU3e1azQYvz.png",
+      "options": {
+        "A": "<p>124</p>",
+        "B": "<p>125</p>",
+        "C": "<p>234</p>",
+        "D": "<p>245</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 231,
+      "id": 15364,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/KGezguICPwMfcOwzDljOvVndH4vwlgndIUrqaOnm.png",
+      "options": {
+        "A": "<p>123</p>",
+        "B": "<p>124</p>",
+        "C": "<p>135</p>",
+        "D": "<p>145</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 232,
+      "id": 15366,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/YkvhRoiHH0mg65CoRoi1XOxQPY9yrA7jHEixekEW.png",
+      "options": {
+        "A": "<p>124</p>",
+        "B": "<p>234</p>",
+        "C": "<p>345</p>",
+        "D": "<p>235</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 233,
+      "id": 15367,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/5jmVgl5gRSabAtdpopcoN7S6ZVOS1tVCYIaSGXxl.png",
+      "options": {
+        "A": "<p>135</p>",
+        "B": "<p>123</p>",
+        "C": "<p>145</p>",
+        "D": "<p>234</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 234,
+      "id": 15371,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/QjSaMuEaNlOthAAClissResZtkDSk7muTk6tTk85.png",
+      "options": {
+        "A": "<p>123</p>",
+        "B": "<p>234</p>",
+        "C": "<p>345</p>",
+        "D": "<p>245</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 235,
+      "id": 15372,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/JXqRaZWHiiMWt0zZlsBz9SofIlZ0jXcawcbdxtzI.png",
+      "options": {
+        "A": "<p>123</p>",
+        "B": "<p>234</p>",
+        "C": "<p>134</p>",
+        "D": "<p>235</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 236,
+      "id": 15373,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/hUZS0zQsLRTXzz7xeLQt4ZGNuwLIviHPaJPDJwqq.png",
+      "options": {
+        "A": "<p>123</p>",
+        "B": "<p>134</p>",
+        "C": "<p>135</p>",
+        "D": "<p>345</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 237,
+      "id": 15374,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/n8CNTZf35buTMcJsQfDz4HnORU9iq7tWcBbjYUWF.png",
+      "options": {
+        "A": "<p>145</p>",
+        "B": "<p>234</p>",
+        "C": "<p>134</p>",
+        "D": "<p>235</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 238,
+      "id": 15375,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/L6jvbUXFxEGB8TqkSEkeVp55ZXgZfx2pEhUU47EY.png",
+      "options": {
+        "A": "<p>145</p>",
+        "B": "<p>135</p>",
+        "C": "<p>235</p>",
+        "D": "<p>234</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 239,
+      "id": 15376,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/YkJCJGUIib3xsF0y2ahzh6FbcxAEtqmNpeajevzz.png",
+      "options": {
+        "A": "<p>134</p>",
+        "B": "<p>124</p>",
+        "C": "<p>234</p>",
+        "D": "<p>345</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 240,
+      "id": 15377,
+      "question": "<p>Select the alternative which represents three out of the five alternative figures which when fitted into each other would form a complete square.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/5U9ZwI3zfNnC2X29LrwFTBY5m6i0akE4IaLNhBzN.png",
+      "options": {
+        "A": "<p>123</p>",
+        "B": "<p>235</p>",
+        "C": "<p>245</p>",
+        "D": "<p>145</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 241,
+      "id": 17250,
+      "question": "<p>Find out which of the figures (1), (2), (3) and (4) can be formed from the pieces given in figure (X).<br>&nbsp;</p>",
+      "question_image": "https://application.exametix.com/storage/questions/vbIdRfLHSN0kfwtI4a3Rd2CUi0kyecFnLzBolfaH.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 242,
+      "id": 15536,
+      "question": "<p>Choose the correct water image of the given figure (X) from amongst the four alternatives.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/cBd9IrsAZx32TeXPn5n1RMnRaSNXuaASboMdwJnc.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 243,
+      "id": 15547,
+      "question": "<p>Choose the correct mirror image of the given figure (X) from amongst the four alternatives.[PSC] .</p>",
+      "question_image": "https://application.exametix.com/storage/questions/54Lvpx2B25YKG0BqpNtMhzuYNuKqWptzydZoR4RS.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 244,
+      "id": 15546,
+      "question": "<p>Choose the alternative which is closely resembles the mirror image of the given combination. [PSC]..</p>",
+      "question_image": "https://application.exametix.com/storage/questions/BE1ANpwsME2foi0mxp5MGakWzalDXEYwEenNzQRT.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 245,
+      "id": 15545,
+      "question": "<p>Choose the alternative which is closely resembles the mirror image of the given combination. [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/QISInJIu1R0vHbMofuSSqRmHqNCjraABiLvqOgGT.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 246,
+      "id": 15544,
+      "question": "<p>Choose the alternative which is closely resembles the water-image of the given combination.[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/eBMiJE0vR9qg70KbGLSc7cIYMzbBM8Y719ZudKUH.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 3
+    },
+    {
+      "number": 247,
+      "id": 15543,
+      "question": "<p>Choose the alternative which is closely resembles the water-image of the given combination.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/yTriWjH4q1SJGDOzcrJo5IybqWkDDPtW8GtlVFNA.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 248,
+      "id": 15542,
+      "question": "<p>Choose the correct water image of the given figure (X) from amongst the four alternatives &nbsp;[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/EClDHnUj4jf9Mjuqu1FepBwBFcoss9DRvWMokqwj.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 249,
+      "id": 15541,
+      "question": "<p>Choose the correct water image of the given figure (X) from amongst the four alternatives. [PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/CMkfbcXQTD0b63asadSxm5CQb9ZkeushTfhZKpRi.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 250,
+      "id": 15540,
+      "question": "<p>Choose the correct water image of the given figure (X) from amongst the four alternatives.[PSC]</p>",
+      "question_image": "https://application.exametix.com/storage/questions/BWCyfWvm5e7FPS0uDStViJCSP0oYHWUMNKHdBMx4.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 251,
+      "id": 15548,
+      "question": "<p>Choose the correct mirror image of the given figure (X) from amongst the four alternatives..[PSC].</p>",
+      "question_image": "https://application.exametix.com/storage/questions/IcJUBMv6uOtbG3XK4PLCvQmudDgJoNfNxILXoiHo.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 252,
+      "id": 15402,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/UeW4GLVwcmSsN65O848URvKpjkp95gO25bjSRGKo.png",
+      "options": {
+        "A": "<p>1 and 2 only</p>",
+        "B": "<p>2 and 4 only</p>",
+        "C": "<p>2 and 3 only</p>",
+        "D": "<p>1 and 4 only</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The fig. (X) is similar to the Form VI. So, when a cube is formed by folding the sheet shown in fig. (X), then is one of the faces of the cube. However, the cube in fig. (1) has two such faces and fig. (4) has a face which is completely shaded. So, these two cubes cannot be formed. Hence, only the cubes in figures (2) and (3) can be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 253,
+      "id": 15413,
+      "question": "<p>Three different positions of a dice are shown below. How many dots lie opposite 2 dots?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/RxwG7e5T0V9U7awc3ejOxWmulhihTBH1UElbrj7C.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>3</p>",
+        "C": "<p>5</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: From figures (ii) and (iii), we conclude that 1, 6, 3 and 4 dots lie adjacent to 5 dots. Therefore, 2 dots must lie opposite 5 dots. Conversely, 5 dots must lie opposite 2 dots.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 254,
+      "id": 15414,
+      "question": "<p>The six faces of a dice have been marked with alphabets A, B, C, D, E and F respectively. This dice is rolled down three times. what is the opposite of A? The three positions are shown as:</p>",
+      "question_image": "https://application.exametix.com/storage/questions/J6YAvLV2ng7TQli3QdX99vuEVkzKgR5tfaRnrplS.png",
+      "options": {
+        "A": "<p>C</p>",
+        "B": "<p>D</p>",
+        "C": "<p>E</p>",
+        "D": "<p>F</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: From figures (ii) and (iii), we conclude that the alphabets C, D, B and F appear adjacent to the alphabet E. Therefore, the alphabet A appears opposite E. Conversely, E appears opposite A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 255,
+      "id": 15415,
+      "question": "<p>Three positions of a dice are given. Based on them find out which number is found opposite the number 2 in the given cube.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/sGibEvLDMLIzdQi2rztSAtnndzcahylXjSsvsy5A.png",
+      "options": {
+        "A": "<p>6</p>",
+        "B": "<p>5</p>",
+        "C": "<p>3</p>",
+        "D": "<p>1</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: From figures (i) and (ii), we conclude that the numbers 1, 4, 3 and 5 lie adjacent to the number 6. Clearly, the number 2 lies opposite 6 and conversely 6 lies opposite 2.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 256,
+      "id": 15416,
+      "question": "<p>A dice is thrown four times and its four different positions are shown below. Find the number on the face opposite the face showing 2.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/QRmWAnCuSqdIbye3hZFRcRm8sPmiSIdp0MR0senf.png",
+      "options": {
+        "A": "<p>3</p>",
+        "B": "<p>4</p>",
+        "C": "<p>5</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: From figures (i), (ii) and (iv) We conclude that 6, 4, 3 and 1 lie adjacent to 2. Hence, 5 must lie opposite 2.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 257,
+      "id": 15417,
+      "question": "<p>Two positions of a dice are shown. When 4 is at the bottom, what number will be on the top?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/w8t5MiAiVIVyNmC9vTNbQKt2OaWqdikDNDAMhdCq.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>5</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: From figures (i) and (ii), we conclude that 2, 3, 5 and 6 he adjacent to 1. Therefore, 4 lies opposite 1. Hence, when 4 is at the bottom, then 1 must be on the top.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 258,
+      "id": 15418,
+      "question": "<p>A dice is rolled twice and the two positions are shown in the figure below. What is the number of dots at the bottom face when the dice is in position (i)?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/PlnP7ZsXUHTjwSQH5jxaOJ8pHm53tmh1Vkbk5oW7.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>5</p>",
+        "C": "<p>6</p>",
+        "D": "<p>Cannot be determined</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: From figures (i) and (ii) we conclude that 3, 4, 1 and 5 dots appear adjacent to 2 dots. Therefore, 6 dots must appear opposite 2 dots. Since, there are 2 dots on the top face when the dice is in position (i), therefore, the number of dots at the bottom face must be 6.1</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 259,
+      "id": 15419,
+      "question": "<p>Below are depicted the three different positions of a dice. Find the number of dots on the face opposite to the face with one dot.</p>",
+      "question_image": "https://application.exametix.com/storage/questions/Mxhxd8amb8cb1yDc34miTjFGsDUdntZfwFDi2XdK.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>4</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: From figures (i), (ii) and (iii), we conclude that 1, 3, 5 and 6 dots appear adjacent to the face with 2 dots. Therefore, 4 dots will appear opposite to 2 dots. Now, from figures (i) and (ii), we conclude that 2, 3 and 5 dots appear adjacent to 1 dot Therefore, either 4 or 6 dots will appear opposite to 1 dot. But since, 4 dots appear opposite to 2 dots it follows that 6 dots will appear opposite 1 dots.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 260,
+      "id": 15420,
+      "question": "<p>Two positions of a parallelepiped are shown below. When the number 3 will be on the top side, then which number will be at the bottom?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/ihTNYc8oD97mk32i6ZbxhDDhXo5oc3JcLkBV9gUV.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>4</p>",
+        "C": "<p>5</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: The number 2 is common to both the figures. We assume the parallelepiped in fig. (ii) to be rotated so that 2 appears at the same position as in fig. (i) i.e., on the RHS face and the numbers 6 and 3 move to the faces hidden behind the numbers 1 and 5 respectively [in fig. (i)]. Then, the combined figure will have 1 opposite 6 and 5 opposite 3. Thus, when 3 will be on the top, then 5 will appear at the bottom.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 261,
+      "id": 15412,
+      "question": "<p>Observe the dots on a dice (one to six dots) in the following figures. How many dots are contained on the face opposite to that containing four dots?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/GZiqr7QghhOrGxaDIUumgn7iRm0tCzMynfNh7G4G.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>3</p>",
+        "C": "<p>6</p>",
+        "D": "<p>Cannot be determined</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: We shall assume the dice in fig. (ii) to be rotated so that the 5 dots appear at the same position as in fig. (i) i.e., on RHS face (i.e., on face II as per activity 1) and 1 dot appears at the same position as in fig; (i) i.e., on Front face (i.e., on face I). Then, from the, two figures, 2 dots appear on the top face (i.e., on face V) and 4 dots appear on the Bottom face (i.e., on face VI). Since, these two faces are opposite to each other, therefore, two dots are contained on the face opposite to that containing four dots.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 262,
+      "id": 15411,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/0B2QQTmT6V1ambXf1BR6eEKAryPGUs2m1e0XluSo.png",
+      "options": {
+        "A": "<p>2 and 3 only</p>",
+        "B": "<p>1, 3 and 4 only</p>",
+        "C": "<p>2 and 4 only</p>",
+        "D": "<p>1 and 4 only</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The fig. (X) is similar to the Form V. So, when the sheet in fig. (X) is folded to form a cube, then the face bearing a dot lies opposite to one of the shaded faces. Therefore, the cube shown in fig. (2) which has both the shaded faces adjacent to the face bearing the dot, cannot be formed. Hence, the cubes shown in figures (1), (2) and (4) can be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 263,
+      "id": 15403,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/J94VkzNVlFrXhbLaIIvRgvtHzD9bChA2WUu6AHro.png",
+      "options": {
+        "A": "<p>1 and 4 only</p>",
+        "B": "<p>3 and 4 only</p>",
+        "C": "<p>1 and 2 only</p>",
+        "D": "<p>2 and 3 only</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The fig. (X) is similar to the Form I. So, when the sheet shown in fig. (X) is folded to form a cube then one of the two half-shaded faces lies opposite to one of the blank faces and the other half-shaded face lies opposite to another blank face. The two remaining blank faces lie opposite to each other. Thus, both the cubes shown in figures (1).and (4) can be formed when the sheet shown in fig. (X) is folded. Also, though the cubes shown in figures (2) and (3) have faces that can appear adjacent to each other but the cube formed by folding the sheet in fig. (X) cannot be rotated to form either of the two. Hence, the cubes in figures (2) and (3) cannot be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 264,
+      "id": 15404,
+      "question": "<p>How many dots lie opposite to the face having three dots, when the given figure is folded to form a cube?</p>",
+      "question_image": "https://application.exametix.com/storage/questions/nKamheVK98zoKu1Wu6jH3Wbufc9cmX2R7dq9OdBv.png",
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>5</p>",
+        "C": "<p>4</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The given figure is similar to Form V. Therefore, when this figure is folded to form a cube then the face bearing six dots will lie opposite the face bearing three dots.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 265,
+      "id": 15405,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/3W1CejzaiVuLFJRkl5Rh98dNxJOm2QIt3onG6vrt.png",
+      "options": {
+        "A": "<p>1 and 3 only</p>",
+        "B": "<p>1 and 4 only</p>",
+        "C": "<p>2 and 4 only</p>",
+        "D": "<p>3 and 4 only</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The fig. (X) is similar to Form II. So, when the sheet shown in fig. (X) is folded to form a cube then the two half-shaded faces lie opposite to each other, the face bearing a circle lies opposite to one of the two blank faces and the two remaining blank faces lie opposite to each other. Therefore, the cubes shown in fig. (4) which has the two half-shaded faces adjacent to each other, cannot be formed by folding the sheet shown in fig. (X). Also, the cube shown in fig. (2) has the face bearing a circle adjacent to two blank faces. This is not possible since there is one blank face opposite to the circle and one blank face opposite to the third blank face. Hence, only the cubes in figures (1) and (3) can be formed.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 266,
+      "id": 15406,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/qhO8jbtaswscgBTrHpho4phhoiodbSLh0DccZZd7.png",
+      "options": {
+        "A": "<p>1 and 2 only</p>",
+        "B": "<p>1 and 2 only</p>",
+        "C": "<p>2 and 4 only</p>",
+        "D": "<p>1, 2, 3 and 4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Explanation: The fig. (X) is similar to Form II. So, when a cube is formed by folding the sheet shown in fig. (X), then the two half-shaded faces lie opposite to each other and one. of the three blank faces appears opposite to the face bearing a dot. Clearly, each one of the four cubes shown in figures (1), (2), (3) and (4) can be formed by folding the sheet shown in fig. (X).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 267,
+      "id": 15407,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/k3whq3RfgffmGhlHGtrFNrRmXW2jvZ3jZcDy0Ief.png",
+      "options": {
+        "A": "<p>1 only</p>",
+        "B": "<p>1 and 3 only</p>",
+        "C": "<p>1, 3 and 4 only</p>",
+        "D": "<p>1, 2, 3 and 4</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Explanation: When the sheet in fig. (X) is folded, then one of the faces of the cube formed will be of the form and this face will lie opposite the face bearing a square. Also, one of the blank faces lies opposite another blank face and the third blank face lies opposite the face bearing an '=' sign. Clearly, all the three blank faces cannot appear adjacent to each other. So, the cube shown in fig. (2) which has all the three blank faces adjacent to each other cannot be formed. Hence, only the cubes shown in figures A, C and D can be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 268,
+      "id": 15408,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/qceAa7KYMOlrj31yQ9JMQbHN5YVhBHiUK5OtBIiZ.png",
+      "options": {
+        "A": "<p>1 only</p>",
+        "B": "<p>2 only</p>",
+        "C": "<p>1 and 3 only</p>",
+        "D": "<p>1, 2, 3 and 4 only</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The fig. (X) is similar to the Form III. So, when the sheet in fig. (X) is folded to form a cube, then 'F' appears opposite 'B', 'E' appears opposite 'C' and 'A' appears opposite 'D' Therefore, the cube in fig. (1) which shows 'F' adjacent to 'B' the cube in fig. (3) which shows 'E' adjacent to 'C' and the cube in fig. (4) which shows 'A' adjacent to 'D' cannot be formed. Hence, only the cube in fig.(2) can be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 269,
+      "id": 15409,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/zZjuSraaR3DpQ94wTn8qHLUaCYB9awI2hlCgEwej.png",
+      "options": {
+        "A": "<p>1 only</p>",
+        "B": "<p>2 only</p>",
+        "C": "<p>3 &nbsp;only</p>",
+        "D": "<p>4 only</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: The fig. (X) is similar to the Form III. So, when the sheet in fig. (X) is folded to form a cube, then the half-shaded face appears opposite to the face bearing a rhombus, the face with a black circle appears opposite to one of the two blank faces and the face with a '+' sign appears opposite to the other blank face. Clearly, the cubes shown in figures (1) and (4) cannot be formed since they have the half-shaded face adjacent to the face bearing the rhombus. Also, though the cube shown in fig. (3) has faces that can appear adjacent to each other but the cube formed by folding the sheet in fig. (X) cannot be rotated to form fig. (3). Hence, the cube in fig. (3) cannot be formed. Thus, only the cube shown in fig. (2) can be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 270,
+      "id": 15410,
+      "question": "<p>Choose the box that is similar to the box formed from the given sheet of paper (X).</p>",
+      "question_image": "https://application.exametix.com/storage/questions/0kFje2kY9JGCXefhIG78JSDx3eLvEieacEaWuUiJ.png",
+      "options": {
+        "A": "<p>1 only</p>",
+        "B": "<p>2 only</p>",
+        "C": "<p>3 only</p>",
+        "D": "<p>4 only</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Explanation: The fig. (X) is similar to the Form II. So, when the sheet shown in fig. (X) is folded to form a cube then the two half-shaded faces lie opposite to each other, the face bearing a square lies opposite to one of the two blank faces and the face bearing a circle lies opposite to the other blank face. Therefore, the cubes shown in figures (2) and (3) which have the two half-shaded faces adjacent to each other, cannot be formed by folding the sheet shown in fig. (X). Also, though the cube shown in fig. (4) has faces that can appear adjacent to each other but the cube formed by folding the sheet in fig. (X) cannot be rotated to form the cube in fig. (4). Hence, only the cube in fig. (1) can be formed.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 271,
+      "id": 15421,
+      "question": "<p>What will be the number at the bottom, if 5 is at the top; the two positions of the dice being as given below:</p>",
+      "question_image": "https://application.exametix.com/storage/questions/TjXLIo4s1k4g6WlOxQ9Nq3W8YCByJ0ds4ZMoBye4.png",
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Explanation: From figures (i) and (ii), it is clear that 4, 1, 3 and 6 he adjacent to 2. Therefore, 5 must lie opposite 2. Thus, if 5 is at the top, then 2 must be at the bottom.</p>",
+      "difficulty": 2
+    }
+  ]
+}

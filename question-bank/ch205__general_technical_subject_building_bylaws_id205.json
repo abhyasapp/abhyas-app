@@ -1,0 +1,863 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Building Bylaws",
+  "chapter_id": 205,
+  "count": 57,
+  "questions": [
+    {
+      "number": 1,
+      "id": 35411,
+      "question": "Under Section 39 of the Local Government Operation Act, 2074, the maximum fine for constructing a building by making unauthorized changes to an approved map is: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 50,000",
+        "B": "Rs. 100,000",
+        "C": "Rs. 200,000",
+        "D": "Rs. 500,000"
+      },
+      "correct_answer": "C",
+      "solution": "Section 39(5) provides a fine of up to Rs. 200,000 for construction involving changes to an approved map without obtaining the required approval. The local authority may also order demolition of the building or the relevant portion, subject to the statutory procedure.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 35396,
+      "question": "Under Section 34 of the Local Government Operation Act, 2074, while approving a building map, the Chief Administrative Officer may: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Approve any design regardless of planning standards",
+        "B": "Make necessary modifications to the submitted map to bring it into conformity with the physical development plan and prevailing standards",
+        "C": "Transfer ownership of neighbouring land to the applicant",
+        "D": "Waive all structural safety requirements"
+      },
+      "correct_answer": "B",
+      "solution": "Section 34(2) permits necessary modifications to a submitted building map so that it conforms to the physical development plan and standards prescribed under prevailing law. Map approval must therefore be consistent with applicable planning and building requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 35395,
+      "question": "Under Section 33 of the Local Government Operation Act, 2074, when no objection has been filed and the required inspection report has been received, within how many days should the Chief Administrative Officer generally grant building permission? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "3 days",
+        "B": "7 days",
+        "C": "15 days",
+        "D": "30 days"
+      },
+      "correct_answer": "B",
+      "solution": "Section 33 provides that where no objection has been filed under the prescribed procedure, the Chief Administrative Officer should grant building permission within seven days of receiving the investigation report under Section 32.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 35394,
+      "question": "Under Section 32 of the Local Government Operation Act, 2074, within how many days should the employee assigned to investigate a building-permission application submit the inspection report? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "7 days",
+        "B": "10 days",
+        "C": "15 days",
+        "D": "30 days"
+      },
+      "correct_answer": "C",
+      "solution": "Section 32 requires the assigned employee to conduct the necessary local inquiry, prepare a site inspection report and submit it to the local level within 15 days from the date of assignment.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 35393,
+      "question": "Under Section 28 of the Local Government Operation Act, 2074, when a government office cannot submit the full building drawing due to national security considerations, what information may it provide in the application? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only the total construction cost",
+        "B": "Building length, width, height, number of floors and total floor area",
+        "C": "Only the name of the government office",
+        "D": "Only the land ownership certificate"
+      },
+      "correct_answer": "B",
+      "solution": "Section 28(2) provides a special arrangement for government offices that cannot submit building drawings due to national security. Such an application may instead specify the length, width, height, number of floors and total area of the building.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 35392,
+      "question": "Under Section 30 of the Local Government Operation Act, 2074, can a person lease or rent another person's land solely to fulfil the land-area or setback requirements for building map approval? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Yes, without any restriction",
+        "B": "Yes, if the ward office recommends it",
+        "C": "No, such land cannot be leased or rented for that purpose",
+        "D": "Yes, if the building is residential"
+      },
+      "correct_answer": "C",
+      "solution": "Section 30 specifically restricts the use of land taken on lease or rent from another person for the purpose of fulfilling the standards required for building map approval. The applicant must satisfy the applicable requirements through legally acceptable land rights.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 35391,
+      "question": "Under Section 30 of the Local Government Operation Act, 2074, when a person applies for building permission on land belonging to another person, which document is required? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only a recommendation from the ward chairperson",
+        "B": "Land ownership evidence and written consent of the landowner",
+        "C": "Only a tax clearance certificate",
+        "D": "A verbal agreement with the neighbouring landowner"
+      },
+      "correct_answer": "B",
+      "solution": "Section 30 requires proof of ownership or right of possession when construction is proposed on one's own land. When construction is proposed on land belonging to another person, evidence of the landowner's right together with written consent must be submitted.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 35390,
+      "question": "Under Section 27 of the Local Government Operation Act, 2074, which of the following activities generally requires building map approval from the concerned local level? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only construction of a new residential building",
+        "B": "New construction, reconstruction, addition of floors and specified alterations to existing buildings",
+        "C": "Only construction of public buildings",
+        "D": "Only construction of buildings having more than three floors"
+      },
+      "correct_answer": "B",
+      "solution": "Section 27 generally prohibits building construction without map approval from the concerned rural municipality or municipality. The definition includes new construction, reconstruction, adding floors, changing the facade and specified alterations such as windows, doors, balconies, sheds, garages and compound walls.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 31791,
+      "question": "A building has a ground footprint of 180 m² on a plot of 300 m². If the total floor area is 540 m², what is the average number of equivalent full-size floors?",
+      "question_image": null,
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "correct_answer": "B",
+      "solution": "Equivalent full-size floors = Total floor area / Ground footprint = 540 / 180 = 3.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 31774,
+      "question": "A building occupies 120 m² of a plot measuring 300 m². What is the ground coverage?",
+      "question_image": null,
+      "options": {
+        "A": "30%",
+        "B": "35%",
+        "C": "40%",
+        "D": "45%"
+      },
+      "correct_answer": "C",
+      "solution": "Ground coverage = (120 / 300) × 100 = 40%.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 31773,
+      "question": "A plot has an area of 400 m². If the ground coverage is 50%, what is the maximum permitted ground floor covered area?",
+      "question_image": null,
+      "options": {
+        "A": "100 m²",
+        "B": "150 m²",
+        "C": "200 m²",
+        "D": "250 m²"
+      },
+      "correct_answer": "C",
+      "solution": "Ground covered area = 400 × 50 / 100 = 200 m².",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 31772,
+      "question": "Which formula is used to calculate ground coverage percentage?",
+      "question_image": null,
+      "options": {
+        "A": "(Total floor area / Plot area) × 100",
+        "B": "(Ground floor covered area / Plot area) × 100",
+        "C": "(Plot area / Building height) × 100",
+        "D": "(Open area / Total floor area) × 100"
+      },
+      "correct_answer": "B",
+      "solution": "Ground coverage (%) = (Ground floor covered area / Plot area) × 100.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 31771,
+      "question": "What is meant by ground coverage?",
+      "question_image": null,
+      "options": {
+        "A": "The percentage of plot area covered by the building footprint at ground level",
+        "B": "The percentage of total floor area used for circulation",
+        "C": "The ratio of building height to plot width",
+        "D": "The total area of the roof"
+      },
+      "correct_answer": "A",
+      "solution": "Ground coverage indicates the proportion of the plot occupied by the building footprint at ground level.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 35397,
+      "question": "Under Section 35 of the Local Government Operation Act, 2074, which proposed change to an already approved building map generally requires a revised map and additional prescribed fees? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "A change that has no adverse effect on prescribed standards",
+        "B": "Addition of a floor or a change in the facade, length or width of the building",
+        "C": "A minor internal change that does not affect the standards",
+        "D": "A change in the colour of internal wall paint"
+      },
+      "correct_answer": "B",
+      "solution": "Section 35 distinguishes minor alterations from major changes. Adding floors, changing the facade or increasing the length or width requires a revised map that conforms to applicable standards and payment of the additional fee prescribed by the local level.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 35398,
+      "question": "Under Section 38 of the Local Government Operation Act, 2074, within what period should a building generally be constructed after receiving permission? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "One year",
+        "B": "Two years",
+        "C": "Three years",
+        "D": "Five years"
+      },
+      "correct_answer": "B",
+      "solution": "Section 38(1) requires the person or government office receiving building permission to construct the building within two years from the date of permission. Where completion is not possible within this period, an application for extension must be submitted before the period expires, stating the reasons.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 35410,
+      "question": "Under Section 39 of the Local Government Operation Act, 2074, if a building is constructed without map approval, the maximum fine that may be imposed is: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 50,000",
+        "B": "Rs. 100,000",
+        "C": "Rs. 200,000",
+        "D": "Rs. 500,000"
+      },
+      "correct_answer": "D",
+      "solution": "Section 39(5) provides for a fine of up to Rs. 500,000 when a building is constructed without the required map approval. The local authority may also order demolition of the building or the relevant portion, after giving the concerned person a reasonable opportunity to present their defence.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 35409,
+      "question": "Which statement best distinguishes the National Building Code (NBC) from municipal building bylaws in Nepal? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "NBC deals only with land ownership, while bylaws deal only with structural analysis",
+        "B": "NBC provides technical safety requirements, while building bylaws regulate planning and development controls such as land use, setbacks and FAR",
+        "C": "Both are voluntary guidelines without legal application",
+        "D": "Municipal bylaws replace all provisions of the NBC"
+      },
+      "correct_answer": "B",
+      "solution": "The NBC establishes technical requirements for matters such as structural safety, earthquake resistance, fire safety and building services. Building bylaws generally regulate development and planning parameters such as land use, ROW, setbacks, ground coverage, FAR and building height. Both must be applied where relevant.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 35408,
+      "question": "Under the Basic Construction Standards, 2072, which description correctly identifies a Category 'D' building under the Building Act, 2055? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "A building using highly sophisticated modern technology",
+        "B": "A building with a ground-floor area exceeding 1,000 square feet",
+        "C": "A building generally using materials such as brick, stone, mud, bamboo or thatch, with a maximum of two floors",
+        "D": "A building having a structural span greater than 4.5 metres"
+      },
+      "correct_answer": "C",
+      "solution": "Category D covers buildings that do not fall within Categories A, B or C and are generally constructed using traditional materials such as brick, stone, mud, bamboo and thatch, with a maximum of two floors. The legal classification should be checked against the Building Act and applicable standards.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 35407,
+      "question": "Which parameter is most directly associated with controlling the angle and vertical envelope of a building to maintain adequate light and open space? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Light plane",
+        "B": "Ground coverage",
+        "C": "Plinth area",
+        "D": "Plot ratio"
+      },
+      "correct_answer": "A",
+      "solution": "The Basic Construction Standards, 2072 define a light plane as an imaginary inclined surface associated with the road right of way and setbacks on both sides. It helps control the building envelope in relation to light and spatial openness.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 35406,
+      "question": "According to the Basic Construction Standards, 2072, which of the following best describes an open space in a settlement development area? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Land reserved for private residential construction",
+        "B": "An area where physical structures are prohibited except essential public infrastructure services",
+        "C": "A plot exclusively reserved for commercial buildings",
+        "D": "A space between two floors of a building"
+      },
+      "correct_answer": "B",
+      "solution": "Open space is an area in a settlement development area where physical structures are prohibited, except for the extension of essential public infrastructure services. Such areas support public access, environmental quality and community use.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 35405,
+      "question": "Which statement best distinguishes FAR from Ground Coverage? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "FAR controls only the ground-floor footprint, while ground coverage controls all floors",
+        "B": "FAR relates total floor area to plot area, while ground coverage relates ground-floor area to plot area",
+        "C": "Both measure the same building parameter",
+        "D": "Ground coverage determines the road right of way, while FAR determines the setback"
+      },
+      "correct_answer": "B",
+      "solution": "FAR regulates the intensity of development by relating the total built-up floor area to plot area. Ground coverage controls the proportion of the plot occupied by the ground-floor footprint. Both are separate development-control parameters.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 35404,
+      "question": "What does Right of Way (ROW) mean in the context of Nepalese building bylaws? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The width of the carriageway available for traffic only",
+        "B": "The road width prescribed by prevailing laws, rules and approved standards",
+        "C": "The minimum distance between two buildings",
+        "D": "The width of a private driveway"
+      },
+      "correct_answer": "B",
+      "solution": "The Basic Construction Standards, 2072 define ROW as the road width determined by applicable Acts, Rules and approved standards. It represents the legally prescribed road corridor, which may include more than the paved carriageway.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 35403,
+      "question": "Under the Basic Construction Standards, 2072, a building setback refers to: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The maximum height of a building above ground level",
+        "B": "The minimum distance to be left between the building and relevant property boundaries, public property or road right of way",
+        "C": "The distance between two floors",
+        "D": "The distance between the building entrance and staircase"
+      },
+      "correct_answer": "B",
+      "solution": "Setback is the minimum distance that must be left when constructing a building in relation to property boundaries, public property and road right of way, as prescribed by applicable standards. It helps protect access, light, ventilation and public space.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 35402,
+      "question": "A building has five floors, each having a built-up area of 120 m², on a plot of 300 m². What is its FAR, assuming all floor areas are included in the calculation? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "1.5",
+        "B": "1.8",
+        "C": "2.0",
+        "D": "2.5"
+      },
+      "correct_answer": "C",
+      "solution": "Total built-up area is \\(5\\times120=600\\ m^2\\). Therefore, \\(FAR=\\frac{600}{300}=2.0\\). The FAR is dimensionless and represents the ratio of total floor area to plot area.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 35401,
+      "question": "According to the Basic Construction Standards, 2072, Floor Area Ratio (FAR) is defined as: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Total plot area divided by total building floor area",
+        "B": "Total built-up area of all floors divided by plot area",
+        "C": "Ground-floor area divided by total building height",
+        "D": "Open space divided by ground-floor area"
+      },
+      "correct_answer": "B",
+      "solution": "FAR is calculated as \\(FAR = \\frac{A_t}{A_p}\\), where \\(A_t\\) represents the sum of the built-up areas of all floors and \\(A_p\\) represents the plot area. The applicable local standard determines the permitted FAR and any relevant area exclusions.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 35400,
+      "question": "A plot has an area of 400 m² and the proposed ground-floor building area is 240 m². What is the ground coverage? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "40%",
+        "B": "50%",
+        "C": "60%",
+        "D": "75%"
+      },
+      "correct_answer": "C",
+      "solution": "Ground coverage is \\(GC = \\frac{240}{400}\\times100 = 60\\%\\). Therefore, the building footprint occupies 60% of the total plot area.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 35399,
+      "question": "Which of the following is the correct definition of Ground Coverage under the Basic Construction Standards relating to Settlement Development, Urban Planning and Building Construction, 2072? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Ratio of total floor area to plot area",
+        "B": "Ratio of ground-floor built-up area to plot area multiplied by 100",
+        "C": "Ratio of open space to total road area",
+        "D": "Ratio of building height to road width"
+      },
+      "correct_answer": "B",
+      "solution": "Ground Coverage is calculated as \\(GC = \\frac{A_g}{A_p}\\times100\\), where \\(A_g\\) is the ground-floor building area and \\(A_p\\) is the plot area. It expresses the percentage of the plot covered by the building footprint.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 31770,
+      "question": "A plot has an area of 250 m² and a permitted FAR of 1.6. If the building has four equal-sized floors, what is the maximum average floor area per floor?",
+      "question_image": null,
+      "options": {
+        "A": "80 m²",
+        "B": "100 m²",
+        "C": "120 m²",
+        "D": "160 m²"
+      },
+      "correct_answer": "B",
+      "solution": "Total permissible floor area = 250 × 1.6 = 400 m². Average area per floor = 400 / 4 = 100 m².",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 31769,
+      "question": "A building has a total floor area of 600 m² on a plot of 300 m². What is its FAR?",
+      "question_image": null,
+      "options": {
+        "A": "1.0",
+        "B": "1.5",
+        "C": "2.0",
+        "D": "3.0"
+      },
+      "correct_answer": "C",
+      "solution": "FAR = 600 / 300 = 2.0.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 31768,
+      "question": "A plot has an area of 200 m² and the permitted FAR is 2.0. What is the maximum permissible total floor area?",
+      "question_image": null,
+      "options": {
+        "A": "200 m²",
+        "B": "300 m²",
+        "C": "400 m²",
+        "D": "500 m²"
+      },
+      "correct_answer": "C",
+      "solution": "Maximum total floor area = FAR × Plot area = 2.0 × 200 = 400 m².",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 31786,
+      "question": "Two buildings have the same number of floors. Which statement about their heights is correct?",
+      "question_image": null,
+      "options": {
+        "A": "They must always have equal heights",
+        "B": "Their heights may differ due to different floor-to-floor heights",
+        "C": "The building with a larger plot always has greater height",
+        "D": "Their heights depend only on ground coverage"
+      },
+      "correct_answer": "B",
+      "solution": "Buildings with the same number of floors may have different total heights because their floor-to-floor dimensions and roof arrangements may differ.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 31785,
+      "question": "A building has five floors, each with a floor-to-floor height of 3 m. What is the total floor-to-floor height from the ground floor to the top floor level?",
+      "question_image": null,
+      "options": {
+        "A": "12 m",
+        "B": "15 m",
+        "C": "18 m",
+        "D": "20 m"
+      },
+      "correct_answer": "B",
+      "solution": "Total floor-to-floor height for five equal storeys = 5 × 3 = 15 m, excluding any additional parapet or rooftop structures.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 31784,
+      "question": "Which of the following factors may influence the maximum permissible building height?",
+      "question_image": null,
+      "options": {
+        "A": "Road width and applicable planning regulations",
+        "B": "Colour of the building",
+        "C": "Type of interior furniture",
+        "D": "Number of windows only"
+      },
+      "correct_answer": "A",
+      "solution": "Permissible building height may depend on road width, local planning rules, safety requirements and special restrictions applicable to the site.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 31783,
+      "question": "What is the main purpose of building height control?",
+      "question_image": null,
+      "options": {
+        "A": "To regulate the maximum permissible height of buildings",
+        "B": "To determine the colour of exterior walls",
+        "C": "To calculate the quantity of cement",
+        "D": "To determine the land ownership category"
+      },
+      "correct_answer": "A",
+      "solution": "Building height control limits building height to support safety, planned urban form, access, infrastructure and other planning requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 31782,
+      "question": "A road has a designated ROW of 20 m. What does this dimension represent?",
+      "question_image": null,
+      "options": {
+        "A": "The width of the road's carriageway only",
+        "B": "The total designated width of the road corridor",
+        "C": "The setback on each side of the road",
+        "D": "The distance between two building floors"
+      },
+      "correct_answer": "B",
+      "solution": "A 20 m ROW indicates the total width of the designated road corridor, not necessarily the paved carriageway alone.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 31781,
+      "question": "Why should building construction generally not extend into the designated Right of Way?",
+      "question_image": null,
+      "options": {
+        "A": "To preserve the land reserved for road functions and future development",
+        "B": "To increase the building's FAR",
+        "C": "To increase the ground coverage",
+        "D": "To reduce the building's floor height"
+      },
+      "correct_answer": "A",
+      "solution": "Keeping construction outside the designated ROW preserves the road corridor for traffic movement, utilities, drainage and planned road development.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 31780,
+      "question": "Which of the following is generally included within a road's Right of Way?",
+      "question_image": null,
+      "options": {
+        "A": "Only the paved carriageway",
+        "B": "Only the footpath",
+        "C": "The road corridor, which may include carriageway, footpaths and other road facilities",
+        "D": "Only the adjacent private plots"
+      },
+      "correct_answer": "C",
+      "solution": "ROW generally refers to the entire designated road corridor, which may include carriageways, footpaths, shoulders, drainage and other road facilities.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 31779,
+      "question": "What does ROW stand for in building and urban planning?",
+      "question_image": null,
+      "options": {
+        "A": "Range of Width",
+        "B": "Right of Way",
+        "C": "Road Orientation Width",
+        "D": "Required Open Width"
+      },
+      "correct_answer": "B",
+      "solution": "ROW stands for Right of Way. It refers to the total width of land reserved or designated for a road or transportation corridor.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 31778,
+      "question": "If a building's ground floor area is 100 m² and its total floor area is 400 m², how many equal-sized floors does it have?",
+      "question_image": null,
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "correct_answer": "C",
+      "solution": "Number of equal-sized floors = Total floor area / Floor area = 400 / 100 = 4 floors.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 31761,
+      "question": "What is the primary purpose of building byelaws?",
+      "question_image": null,
+      "options": {
+        "A": "To regulate building construction and development",
+        "B": "To determine the market price of land",
+        "C": "To prepare structural reinforcement schedules",
+        "D": "To calculate the transportation cost of materials"
+      },
+      "correct_answer": "A",
+      "solution": "Building byelaws regulate building planning, construction and development to ensure orderly, safe and healthy built environments.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 31787,
+      "question": "A plot has an area of 240 m² and the permitted FAR is 2.0. If the building has two equal-sized floors, what is the maximum average area of each floor?",
+      "question_image": null,
+      "options": {
+        "A": "120 m²",
+        "B": "180 m²",
+        "C": "240 m²",
+        "D": "480 m²"
+      },
+      "correct_answer": "C",
+      "solution": "Total permissible floor area = 240 × 2.0 = 480 m². Average area per floor = 480 / 2 = 240 m².",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 31788,
+      "question": "A plot measures 20 m × 25 m. The permitted ground coverage is 40%. What is the maximum ground floor covered area?",
+      "question_image": null,
+      "options": {
+        "A": "100 m²",
+        "B": "150 m²",
+        "C": "200 m²",
+        "D": "250 m²"
+      },
+      "correct_answer": "C",
+      "solution": "Plot area = 20 × 25 = 500 m². Maximum covered area = 500 × 0.40 = 200 m².",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 31789,
+      "question": "A plot measures 300 m². A building has a ground floor area of 120 m² and a total floor area of 360 m². What are its ground coverage and FAR, respectively?",
+      "question_image": null,
+      "options": {
+        "A": "30% and 1.2",
+        "B": "40% and 1.2",
+        "C": "40% and 1.5",
+        "D": "50% and 1.2"
+      },
+      "correct_answer": "B",
+      "solution": "Ground coverage = (120 / 300) × 100 = 40%. FAR = 360 / 300 = 1.2.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 31767,
+      "question": "Which formula is used to calculate Floor Area Ratio (FAR)?",
+      "question_image": null,
+      "options": {
+        "A": "Plot area / Total floor area",
+        "B": "Total floor area / Plot area",
+        "C": "Ground floor area / Building height",
+        "D": "Building height / Plot area"
+      },
+      "correct_answer": "B",
+      "solution": "FAR = Total floor area of all floors / Plot area. It is generally expressed as a ratio.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 31766,
+      "question": "What does FAR stand for in building planning?",
+      "question_image": null,
+      "options": {
+        "A": "Floor Allocation Ratio",
+        "B": "Floor Area Ratio",
+        "C": "Foundation Area Requirement",
+        "D": "Final Architectural Regulation"
+      },
+      "correct_answer": "B",
+      "solution": "FAR stands for Floor Area Ratio. It represents the relationship between the total floor area of a building and the area of its plot.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 31765,
+      "question": "A plot has a depth of 30 m. The front and rear setbacks are 4 m and 3 m, respectively. What is the maximum building depth?",
+      "question_image": null,
+      "options": {
+        "A": "21 m",
+        "B": "22 m",
+        "C": "23 m",
+        "D": "26 m"
+      },
+      "correct_answer": "C",
+      "solution": "Maximum building depth = 30 − 4 − 3 = 23 m, assuming the setbacks are measured perpendicular to the respective boundaries.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 31764,
+      "question": "A plot has a width of 20 m. If the required side setbacks are 2 m on each side, what is the maximum building width?",
+      "question_image": null,
+      "options": {
+        "A": "14 m",
+        "B": "16 m",
+        "C": "18 m",
+        "D": "20 m"
+      },
+      "correct_answer": "B",
+      "solution": "Maximum building width = Plot width − Left setback − Right setback = 20 − 2 − 2 = 16 m.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 31763,
+      "question": "Which of the following is NOT a common type of building setback?",
+      "question_image": null,
+      "options": {
+        "A": "Front setback",
+        "B": "Rear setback",
+        "C": "Side setback",
+        "D": "Floor setback"
+      },
+      "correct_answer": "D",
+      "solution": "Front, rear and side setbacks are common setback categories. Floor setback is not a standard category of plot-boundary setback.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 31762,
+      "question": "What is meant by building setback?",
+      "question_image": null,
+      "options": {
+        "A": "The total height of a building",
+        "B": "The minimum required open distance between a building and a specified plot boundary",
+        "C": "The total floor area of a building",
+        "D": "The distance between two consecutive floors"
+      },
+      "correct_answer": "B",
+      "solution": "Setback is the required horizontal open distance between the building and the relevant plot boundary or road boundary, as specified by applicable byelaws.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 31775,
+      "question": "A plot has an area of 500 m² and a maximum ground coverage of 40%. What is the minimum area not occupied by the building footprint?",
+      "question_image": null,
+      "options": {
+        "A": "100 m²",
+        "B": "200 m²",
+        "C": "300 m²",
+        "D": "400 m²"
+      },
+      "correct_answer": "C",
+      "solution": "Covered area = 500 × 0.40 = 200 m². Uncovered area = 500 − 200 = 300 m².",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 31776,
+      "question": "A building has a ground floor footprint of 150 m² on a 300 m² plot. It has three identical floor plates. What is the FAR?",
+      "question_image": null,
+      "options": {
+        "A": "0.5",
+        "B": "1.0",
+        "C": "1.5",
+        "D": "2.0"
+      },
+      "correct_answer": "C",
+      "solution": "Total floor area = 150 × 3 = 450 m². FAR = 450 / 300 = 1.5.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 31777,
+      "question": "Which statement correctly distinguishes FAR from ground coverage?",
+      "question_image": null,
+      "options": {
+        "A": "FAR considers total floor area, while ground coverage considers the ground-level building footprint",
+        "B": "FAR considers only roof area, while ground coverage considers building height",
+        "C": "Both FAR and ground coverage measure only the ground floor",
+        "D": "FAR measures setback, while ground coverage measures road width"
+      },
+      "correct_answer": "A",
+      "solution": "FAR accounts for the total floor area across floors, whereas ground coverage measures the building footprint at ground level.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 31790,
+      "question": "A plot has an area of 400 m² and a permitted FAR of 1.5. If the proposed total floor area is 700 m², by how much does it exceed the permissible floor area?",
+      "question_image": null,
+      "options": {
+        "A": "50 m²",
+        "B": "75 m²",
+        "C": "100 m²",
+        "D": "150 m²"
+      },
+      "correct_answer": "C",
+      "solution": "Permissible floor area = 400 × 1.5 = 600 m². Excess area = 700 − 600 = 100 m².",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 3161,
+      "question": "<p>The maximum height of boundary wall is limited to ......…</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2 feet</p>",
+        "B": "<p>3 feet</p>",
+        "C": "<p>4 feet</p>",
+        "D": "<p>5 feet</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 3148,
+      "question": "<p>The minimum and maximum number of members in the user’s committee should be ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>15 and 17</p>",
+        "B": "<p>17 and 19</p>",
+        "C": "<p>9 and 15</p>",
+        "D": "<p>7 and 9</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>9 &amp; 15</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 3092,
+      "question": "Who is the chairperson of project co ordination committee?",
+      "question_image": null,
+      "options": {
+        "A": "Chief district officer",
+        "B": "Local development officer",
+        "C": "Chair person of DDC",
+        "D": "Project manager"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 3090,
+      "question": "<p>Who is the chairperson of construction material rate fixation committee?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Chief district officer</p>",
+        "B": "<p>Local development officer</p>",
+        "C": "<p>Chairperson of DDC</p>",
+        "D": "<p>Section officer</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    }
+  ]
+}

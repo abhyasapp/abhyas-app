@@ -1,0 +1,1508 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Suitable scales, site plans, preliminary drawings, working drawings",
+  "chapter_id": 210,
+  "count": 100,
+  "questions": [
+    {
+      "number": 1,
+      "id": 2507,
+      "question": "The ratio of the shortest distance from the focus to the shortest distance from the direction called ...........",
+      "question_image": null,
+      "options": {
+        "A": "conics",
+        "B": "asymptotes",
+        "C": "eccentricity",
+        "D": "parabola"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 34801,
+      "question": "A road measuring 500 m is represented by 10 cm on a drawing. What is the representative fraction (RF)?",
+      "question_image": null,
+      "options": {
+        "A": "1:500",
+        "B": "1:1000",
+        "C": "1:5000",
+        "D": "1:10000"
+      },
+      "correct_answer": "C",
+      "solution": "500 m = 50,000 cm. RF = 10/50,000 = 1/5000.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 34802,
+      "question": "A line measuring 80 mm on a drawing represents an actual length of 4 m. What is the scale?",
+      "question_image": null,
+      "options": {
+        "A": "1:20",
+        "B": "1:40",
+        "C": "1:50",
+        "D": "1:100"
+      },
+      "correct_answer": "C",
+      "solution": "Actual length = 4000 mm. RF = 80/4000 = 1/50.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 34803,
+      "question": "Which factor is most important when selecting a scale for a site plan?",
+      "question_image": null,
+      "options": {
+        "A": "Colour of the drawing sheet",
+        "B": "Size of the site and required level of detail",
+        "C": "Name of the draftsman",
+        "D": "Thickness of the drawing paper"
+      },
+      "correct_answer": "B",
+      "solution": "The site dimensions and the amount of information to be shown determine an appropriate drawing scale.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 34804,
+      "question": "Which of the following is a commonly used scale for a building site plan?",
+      "question_image": null,
+      "options": {
+        "A": "1:1",
+        "B": "1:5",
+        "C": "1:100",
+        "D": "10:1"
+      },
+      "correct_answer": "C",
+      "solution": "A scale such as 1:100 is commonly used for building site plans, although the suitable scale depends on the site size and drawing requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 34805,
+      "question": "What is a site plan?",
+      "question_image": null,
+      "options": {
+        "A": "A drawing showing only the internal furniture arrangement",
+        "B": "A drawing showing the proposed development in relation to the site and its surroundings",
+        "C": "A drawing showing only the foundation reinforcement",
+        "D": "A drawing showing only the roof construction"
+      },
+      "correct_answer": "B",
+      "solution": "A site plan illustrates the proposed building or development in relation to site boundaries, access and surrounding features.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 34806,
+      "question": "Which of the following is essential for identifying the orientation of a site plan?",
+      "question_image": null,
+      "options": {
+        "A": "North arrow",
+        "B": "Revision cloud",
+        "C": "Title block border",
+        "D": "Material schedule"
+      },
+      "correct_answer": "A",
+      "solution": "A north arrow indicates the north direction and establishes the orientation of the site plan.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 34807,
+      "question": "Which information is primarily shown by the boundary lines on a site plan?",
+      "question_image": null,
+      "options": {
+        "A": "Internal wall thickness",
+        "B": "Limits of the property or plot",
+        "C": "Concrete mix proportions",
+        "D": "Reinforcement spacing"
+      },
+      "correct_answer": "B",
+      "solution": "Boundary lines define the extent and limits of the property or plot.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 34808,
+      "question": "Which of the following is generally represented on a site plan?",
+      "question_image": null,
+      "options": {
+        "A": "Plot boundaries and building location",
+        "B": "Detailed reinforcement of beams",
+        "C": "Electrical circuit connections inside a room",
+        "D": "Detailed plumbing connections of sanitary fixtures"
+      },
+      "correct_answer": "A",
+      "solution": "A site plan generally shows plot boundaries, building location, access, setbacks and other site features.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 34809,
+      "question": "What is the purpose of showing setbacks on a site plan?",
+      "question_image": null,
+      "options": {
+        "A": "To indicate the height of doors",
+        "B": "To show the required distance between a building and property boundaries or other specified limits",
+        "C": "To show the thickness of roof slabs",
+        "D": "To determine the floor finish"
+      },
+      "correct_answer": "B",
+      "solution": "Setbacks indicate the required separation between a building and plot boundaries or other prescribed limits.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 34800,
+      "question": "A building is 30 m long. What will be its length on a drawing prepared at a scale of 1:100?",
+      "question_image": null,
+      "options": {
+        "A": "3 mm",
+        "B": "30 mm",
+        "C": "300 mm",
+        "D": "3000 mm"
+      },
+      "correct_answer": "C",
+      "solution": "Drawing length = 30,000/100 = 300 mm.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 34799,
+      "question": "Which scale is generally preferred for showing small construction details clearly?",
+      "question_image": null,
+      "options": {
+        "A": "Small scale",
+        "B": "Large scale",
+        "C": "Geographical scale",
+        "D": "Index scale"
+      },
+      "correct_answer": "B",
+      "solution": "A large scale provides greater detail and is suitable for showing construction components and junctions.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 34798,
+      "question": "Which scale is most suitable for representing a large geographical area on a limited drawing sheet?",
+      "question_image": null,
+      "options": {
+        "A": "Large scale",
+        "B": "Small scale",
+        "C": "Full-size scale",
+        "D": "Enlarging scale"
+      },
+      "correct_answer": "B",
+      "solution": "A small scale reduces the represented area sufficiently to fit a large geographical area on a drawing sheet.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 2515,
+      "question": "Site plan shows ..........",
+      "question_image": null,
+      "options": {
+        "A": "façade of a building",
+        "B": "section of a building",
+        "C": "location of a building",
+        "D": "detail of a building"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 2517,
+      "question": "<p>The geometrical name of the curvature of the coil used in spiral binding is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>archimedean spiral</p>",
+        "B": "<p>logarithmic spiral</p>",
+        "C": "<p>involute</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 2598,
+      "question": "<p>The projection of any feature on the horizontal plane is called ...........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>plan</p>",
+        "B": "<p>elevation</p>",
+        "C": "<p>map</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 2632,
+      "question": "<p>An area of 36 square kilometer is represented by 144 square centimeter on a map. What is the R.F.?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1/4</p>",
+        "B": "<p>1/2</p>",
+        "C": "<p>1/5000</p>",
+        "D": "<p>1/50000</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>{Given:}</p><p>\\[<br>{Ground &nbsp;area} = 36 \\text{ km}^2<br>\\]<br>\\[<br>\\text{Map area} = 144 \\text{ cm}^2<br>\\]{Step 1: Convert ground area into cm\\(^2\\)}</p><p>\\[<br>1 \\text{ km} = 100{,}000 \\text{ cm}<br>\\]<br>\\[<br>1 \\text{ km}^2 = (100{,}000)^2 = 10^{10} \\text{ cm}^2<br>\\]<br>\\[<br>36 \\text{ km}^2 = 36 \\times 10^{10} = 3.6 \\times 10^{11} \\text{ cm}^2<br>\\]</p><p>{Step 2: Find area &nbsp;scale}</p><p>\\[<br>{Area &nbsp;scale} = \\frac{\\text{Map area}}{\\text{Ground area}}<br>= \\frac{144}{3.6 \\times 10^{11}}<br>= \\frac{1}{2.5 \\times 10^{9}}<br>\\]</p><p>{Step 3: Find the Representative Fraction (R.F.)}</p><p>\\[<br>\\text{R.F.} = \\sqrt{\\frac{1}{2.5 \\times 10^{9}}}<br>= \\frac{1}{50{,}000}<br>\\]</p><p>Therefore,<br>\\[<br>\\boxed{\\text{R.F.} = 1 : 50{,}000}<br>\\]<br>&nbsp;</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 18,
+      "id": 2342,
+      "question": "<p>............ maximum tangents can be drawn from an outside point on a circle.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>\\(\\infty\\)</p>",
+        "D": "<p>0</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>2 tangents</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 34794,
+      "question": "What is the primary purpose of selecting a suitable scale for an engineering drawing?",
+      "question_image": null,
+      "options": {
+        "A": "To reduce the cost of construction",
+        "B": "To represent the object clearly and proportionally on the drawing sheet",
+        "C": "To increase the actual dimensions of the object",
+        "D": "To eliminate the need for dimensions"
+      },
+      "correct_answer": "B",
+      "solution": "A suitable scale allows an object to be represented proportionally, clearly and conveniently on a drawing sheet.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 34795,
+      "question": "Which scale is generally used when the drawing size is equal to the actual size of the object?",
+      "question_image": null,
+      "options": {
+        "A": "Reducing scale",
+        "B": "Enlarging scale",
+        "C": "Full-size scale",
+        "D": "Comparative scale"
+      },
+      "correct_answer": "C",
+      "solution": "A full-size scale of 1:1 represents the object at its actual dimensions.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 34796,
+      "question": "Which of the following is an example of a reducing scale?",
+      "question_image": null,
+      "options": {
+        "A": "2:1",
+        "B": "5:1",
+        "C": "1:5",
+        "D": "1:1"
+      },
+      "correct_answer": "C",
+      "solution": "A scale of 1:5 means that one unit on the drawing represents five units in reality.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 34797,
+      "question": "Which of the following is an example of an enlarging scale?",
+      "question_image": null,
+      "options": {
+        "A": "1:10",
+        "B": "1:2",
+        "C": "1:1",
+        "D": "5:1"
+      },
+      "correct_answer": "D",
+      "solution": "At a scale of 5:1, the drawing is five times larger than the actual object.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 34810,
+      "question": "Which feature of a site plan indicates the means of access to the proposed building?",
+      "question_image": null,
+      "options": {
+        "A": "Access road or driveway",
+        "B": "Section line",
+        "C": "Beam schedule",
+        "D": "Door schedule"
+      },
+      "correct_answer": "A",
+      "solution": "Access roads, driveways and entrances show how the site connects to the surrounding transportation network.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 34811,
+      "question": "Which information helps determine the existing ground conditions of a site?",
+      "question_image": null,
+      "options": {
+        "A": "Contour lines and spot levels",
+        "B": "Door numbers",
+        "C": "Window schedules",
+        "D": "Furniture layouts"
+      },
+      "correct_answer": "A",
+      "solution": "Contour lines and spot levels represent ground elevations and help identify the site's topography.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 34824,
+      "question": "Which drawing is most suitable for showing the internal vertical arrangement of a building and its construction through a cut plane?",
+      "question_image": null,
+      "options": {
+        "A": "Site plan",
+        "B": "Section",
+        "C": "Location plan",
+        "D": "Roof plan"
+      },
+      "correct_answer": "B",
+      "solution": "A sectional drawing shows the building as if cut through a vertical plane, revealing internal arrangements and construction elements.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 34825,
+      "question": "Which type of working drawing provides detailed information about reinforcement in a reinforced concrete beam?",
+      "question_image": null,
+      "options": {
+        "A": "Site location plan",
+        "B": "Structural detail drawing",
+        "C": "Landscape plan",
+        "D": "Presentation drawing"
+      },
+      "correct_answer": "B",
+      "solution": "Structural detail drawings show reinforcement arrangement, bar sizes, spacing, dimensions and other structural requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 34826,
+      "question": "Which drawing is used to communicate the arrangement of electrical installations in a building?",
+      "question_image": null,
+      "options": {
+        "A": "Electrical layout drawing",
+        "B": "Contour plan",
+        "C": "Foundation plan",
+        "D": "Land subdivision plan"
+      },
+      "correct_answer": "A",
+      "solution": "An electrical layout drawing indicates the locations and arrangement of electrical points, fittings and related installations.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 34827,
+      "question": "Which drawing is primarily used to show the arrangement of water supply and sanitary installations?",
+      "question_image": null,
+      "options": {
+        "A": "Structural framing plan",
+        "B": "Plumbing and sanitary layout",
+        "C": "Site contour plan",
+        "D": "Architectural elevation"
+      },
+      "correct_answer": "B",
+      "solution": "Plumbing and sanitary drawings show the layout of water supply, drainage, sanitary fixtures and associated pipework.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 34828,
+      "question": "Why are dimensions important in working drawings?",
+      "question_image": null,
+      "options": {
+        "A": "They replace the need for construction materials",
+        "B": "They communicate the required sizes, positions and distances of building components",
+        "C": "They determine the colour of the building",
+        "D": "They indicate only the drawing sheet size"
+      },
+      "correct_answer": "B",
+      "solution": "Dimensions provide measurable information needed for setting out, fabrication and construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 34829,
+      "question": "Which of the following is the most appropriate practice when a dimension is clearly specified on a working drawing?",
+      "question_image": null,
+      "options": {
+        "A": "Use the measured drawing length instead of the stated dimension",
+        "B": "Ignore the stated dimension",
+        "C": "Use the stated dimension rather than scaling the drawing",
+        "D": "Change the dimension to suit the available sheet"
+      },
+      "correct_answer": "C",
+      "solution": "Written dimensions are the controlling information for construction; measurements taken from a printed drawing may be affected by reproduction or scaling.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 34830,
+      "question": "What is the main difference between preliminary drawings and working drawings?",
+      "question_image": null,
+      "options": {
+        "A": "Preliminary drawings communicate design concepts, whereas working drawings provide construction details",
+        "B": "Preliminary drawings are always larger than working drawings",
+        "C": "Working drawings contain no dimensions",
+        "D": "There is no difference between them"
+      },
+      "correct_answer": "A",
+      "solution": "Preliminary drawings are used for design development and review, while working drawings communicate the detailed information required for construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 34831,
+      "question": "Which drawing is most useful for determining the position of a proposed building within a larger property?",
+      "question_image": null,
+      "options": {
+        "A": "Site plan",
+        "B": "Beam detail",
+        "C": "Door schedule",
+        "D": "Staircase section"
+      },
+      "correct_answer": "A",
+      "solution": "A site plan shows the proposed building's position in relation to plot boundaries and surrounding site features.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 34832,
+      "question": "Which of the following should be checked before issuing working drawings for construction?",
+      "question_image": null,
+      "options": {
+        "A": "Coordination between architectural, structural and service drawings",
+        "B": "Only the colour of the title block",
+        "C": "Only the paper size",
+        "D": "Only the name of the drawing office"
+      },
+      "correct_answer": "A",
+      "solution": "Coordination among architectural, structural and service drawings helps identify inconsistencies and avoid construction conflicts.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 34823,
+      "question": "Which drawing shows the external vertical appearance of a building?",
+      "question_image": null,
+      "options": {
+        "A": "Floor plan",
+        "B": "Site plan",
+        "C": "Elevation",
+        "D": "Foundation plan"
+      },
+      "correct_answer": "C",
+      "solution": "An elevation shows the external vertical face or appearance of a building.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 34822,
+      "question": "What is the main purpose of a floor plan in working drawings?",
+      "question_image": null,
+      "options": {
+        "A": "To show the building's internal arrangement as viewed from above",
+        "B": "To show only the external appearance of the building",
+        "C": "To show only the foundation reinforcement",
+        "D": "To represent the surrounding road network"
+      },
+      "correct_answer": "A",
+      "solution": "A floor plan represents the horizontal arrangement of rooms, walls, doors, windows and other features at a specified level.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 34821,
+      "question": "Which of the following is generally included in a complete set of building working drawings?",
+      "question_image": null,
+      "options": {
+        "A": "Plans, elevations, sections and construction details",
+        "B": "Only a perspective view",
+        "C": "Only a location map",
+        "D": "Only a preliminary sketch"
+      },
+      "correct_answer": "A",
+      "solution": "A building working-drawing set generally includes plans, elevations, sections and relevant construction details.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 34812,
+      "question": "What do contour lines on a site plan represent?",
+      "question_image": null,
+      "options": {
+        "A": "Points having equal horizontal distances",
+        "B": "Points having equal elevations",
+        "C": "Property ownership boundaries",
+        "D": "Building wall thicknesses"
+      },
+      "correct_answer": "B",
+      "solution": "A contour line joins points having the same elevation with respect to a specified datum.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 34813,
+      "question": "What is the primary purpose of showing existing structures on a site plan?",
+      "question_image": null,
+      "options": {
+        "A": "To identify existing site features that may affect the proposed development",
+        "B": "To calculate the strength of concrete",
+        "C": "To determine the reinforcement ratio",
+        "D": "To specify the roof covering"
+      },
+      "correct_answer": "A",
+      "solution": "Existing structures must be identified to assess their relationship with the proposed development and construction activities.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 34814,
+      "question": "Which drawing is generally prepared during the early stage of building design to explore possible design solutions?",
+      "question_image": null,
+      "options": {
+        "A": "Working drawing",
+        "B": "Preliminary drawing",
+        "C": "As-built drawing",
+        "D": "Shop drawing"
+      },
+      "correct_answer": "B",
+      "solution": "Preliminary drawings are prepared during the early design stage to develop and communicate initial design concepts.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 34815,
+      "question": "What is the main purpose of preliminary drawings?",
+      "question_image": null,
+      "options": {
+        "A": "To provide complete instructions for every construction operation",
+        "B": "To present initial design concepts for review and approval",
+        "C": "To record only the completed construction",
+        "D": "To replace all detailed structural drawings"
+      },
+      "correct_answer": "B",
+      "solution": "Preliminary drawings communicate the proposed design concept and allow review before detailed design development.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 34816,
+      "question": "Which of the following is commonly included in preliminary architectural drawings?",
+      "question_image": null,
+      "options": {
+        "A": "Conceptual floor plans and elevations",
+        "B": "Detailed reinforcement bending schedules",
+        "C": "Complete electrical wiring diagrams",
+        "D": "Detailed fabrication drawings"
+      },
+      "correct_answer": "A",
+      "solution": "Preliminary architectural drawings commonly include conceptual plans, elevations and sometimes sections to explain the proposed design.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 34817,
+      "question": "Which of the following is NOT normally the primary objective of preliminary drawings?",
+      "question_image": null,
+      "options": {
+        "A": "Explaining the general design concept",
+        "B": "Obtaining initial client feedback",
+        "C": "Exploring alternative layouts",
+        "D": "Providing every detailed construction dimension and specification"
+      },
+      "correct_answer": "D",
+      "solution": "Preliminary drawings communicate the general design and are not normally intended to provide complete construction-level details.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 34818,
+      "question": "At which stage are preliminary drawings generally developed into detailed working drawings?",
+      "question_image": null,
+      "options": {
+        "A": "Before the project concept is identified",
+        "B": "After the design has been reviewed and sufficiently developed",
+        "C": "Only after construction is completed",
+        "D": "After the building is demolished"
+      },
+      "correct_answer": "B",
+      "solution": "Once the design has been reviewed and developed, it is elaborated into detailed drawings for construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 34819,
+      "question": "Which drawing is primarily intended to provide information required for actual construction?",
+      "question_image": null,
+      "options": {
+        "A": "Concept sketch",
+        "B": "Preliminary drawing",
+        "C": "Working drawing",
+        "D": "Presentation illustration"
+      },
+      "correct_answer": "C",
+      "solution": "Working drawings provide the detailed graphical and dimensional information needed to execute construction work.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 34820,
+      "question": "Which of the following is an essential characteristic of a working drawing?",
+      "question_image": null,
+      "options": {
+        "A": "It contains only artistic impressions",
+        "B": "It provides sufficient dimensions, details and specifications for construction",
+        "C": "It avoids all technical information",
+        "D": "It contains no references to materials"
+      },
+      "correct_answer": "B",
+      "solution": "Working drawings communicate the dimensions, materials, construction details and other technical requirements necessary for execution.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 34833,
+      "question": "What is the primary purpose of a detail drawing in a working-drawing set?",
+      "question_image": null,
+      "options": {
+        "A": "To show a particular component or junction at a larger scale",
+        "B": "To show the entire country on one sheet",
+        "C": "To replace the site plan",
+        "D": "To show only the building's orientation"
+      },
+      "correct_answer": "A",
+      "solution": "Detail drawings enlarge specific components or junctions to communicate their construction and assembly clearly.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 2506,
+      "question": "<p>The locus of a point is a .......... when it moves in a plane in such a way that its distance from a fixed line is always a constant.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>parabola</p>",
+        "B": "<p>ellipse</p>",
+        "C": "<p>circle</p>",
+        "D": "<p>straight line</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The locus of a point is a <strong>straight line (or a pair of parallel straight lines)</strong> when it moves in a plane in such a way that its distance <strong>from</strong> a fixed line is always a constant. The resulting locus is parallel to the fixed line at a distance equal to that constant, or two lines if considering \"distance\" without a defined direction.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 2146,
+      "question": "In comparison to an isometric projection, the appearance of an isometric view is ..........",
+      "question_image": null,
+      "options": {
+        "A": "larger",
+        "B": "smaller",
+        "C": "more accurate",
+        "D": "more realistic"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 2285,
+      "question": "Title block in drawing sheets gives the information about ..........",
+      "question_image": null,
+      "options": {
+        "A": "title of the drawing",
+        "B": "scales used for the drawing",
+        "C": "serial number of the drawing",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 2288,
+      "question": "Working drawings are prepared at the stage of ..........",
+      "question_image": null,
+      "options": {
+        "A": "feasibility study",
+        "B": "conceptual design",
+        "C": "detail design",
+        "D": "construction supervision"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 2303,
+      "question": "Which of the following is not a specified method for dimensioning?",
+      "question_image": null,
+      "options": {
+        "A": "Parallel dimensioning",
+        "B": "Perpendicular dimensioning",
+        "C": "Continuous Dimensioning",
+        "D": "Dimensioning by coordinates"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 2306,
+      "question": "Ground plane is ..........",
+      "question_image": null,
+      "options": {
+        "A": "horizontal plane",
+        "B": "vertical plane",
+        "C": "inclined plane",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 2309,
+      "question": "Working drawing are also referred to as ..........",
+      "question_image": null,
+      "options": {
+        "A": "concept design drawing",
+        "B": "design drawing",
+        "C": "design development drawing",
+        "D": "construction drawing"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 2335,
+      "question": "For drawing the components of a wrist watch, the scale used is ..........",
+      "question_image": null,
+      "options": {
+        "A": "reducing scale",
+        "B": "full scale",
+        "C": "enlarging scale",
+        "D": "any of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 2336,
+      "question": "<p>The R.F. of scale is always ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>less than 1</p>",
+        "B": "<p>equal to 1</p>",
+        "C": "<p>greater than 1</p>",
+        "D": "<p>any of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 2337,
+      "question": "<p>The unit of R.F. is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>cubic centimeter</p>",
+        "B": "<p>square centimeter</p>",
+        "C": "<p>centimeter</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 2338,
+      "question": "<p>The full form of R.F. is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>reducing fraction</p>",
+        "B": "<p>representative fraction</p>",
+        "C": "<p>reduction factor</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 2339,
+      "question": "<p>A map of 10 cm × 8 cm represents an area of 50000 sq. metre of a field. The R.F. of the scale is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{1}{25}\\)</p>",
+        "B": "<p>\\(\\frac{1}{625}\\)</p>",
+        "C": "<p>\\(\\frac{1}{2500}\\)</p>",
+        "D": "<p>\\(\\frac{1}{625000}\\)</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 59,
+      "id": 2351,
+      "question": "If a thin rectangular plate of 60 mm \\( \\times \\) 30 mm is inclined at an angle of 60° to HP its top view may be ..........",
+      "question_image": null,
+      "options": {
+        "A": "square of 60 mm side",
+        "B": "square of 30 mm side",
+        "C": "rectangle of 60 mm \\( \\times \\) 45 mm",
+        "D": "rectangle of 45 mm \\( \\times \\) 30 mm"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 2283,
+      "question": "The drawing constructed after completion of the construction work is ..........",
+      "question_image": null,
+      "options": {
+        "A": "working drawing",
+        "B": "concept drawing",
+        "C": "as built drawing",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 2282,
+      "question": "<p>Drawings used in construction site are known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>working drawing</p>",
+        "B": "<p>measure drawing</p>",
+        "C": "<p>site drawing</p>",
+        "D": "<p>construction drawing</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 2200,
+      "question": "<p>Conceptual layout plan developed for preliminary discussion is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>site plan</p>",
+        "B": "<p>line plan</p>",
+        "C": "<p>location plan</p>",
+        "D": "<p>contour plan</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>A conceptual layout plan developed for preliminary discussion is commonly known as a <strong>line plan</strong>. It is an initial, high-level drawing used in the early stages of design to outline the basic layout, space allocation, and functional relationships of a project, often depicted using simple lines before detailed design begins</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 2210,
+      "question": "<p>The scale used for drawing working details of element is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1 : 2</p>",
+        "B": "<p>1 : 5</p>",
+        "C": "<p>1 : 25</p>",
+        "D": "<p>1 : 100</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 2225,
+      "question": "Most prevailing size of drawing sheets used in preparation of municipal drawing for building permit is ..........",
+      "question_image": null,
+      "options": {
+        "A": "A0",
+        "B": "A1",
+        "C": "A2",
+        "D": "A3"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 2227,
+      "question": "Which of the following scale is used for converting miles into kilometers ..........",
+      "question_image": null,
+      "options": {
+        "A": "diagonal scale",
+        "B": "comparative scale",
+        "C": "direct vernier scale",
+        "D": "retrograde vernier scale"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 2234,
+      "question": "Scale usually used in civil engineering drawing are ..........",
+      "question_image": null,
+      "options": {
+        "A": "enlarged scale",
+        "B": "reduced scale",
+        "C": "full size scale",
+        "D": "vernier scale"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 2239,
+      "question": "The point if intersection of co-ordinate axis is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "zero-zero",
+        "B": "origin",
+        "C": "cross point",
+        "D": "all of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 2244,
+      "question": "<p>The ratio of length of drawing to the actual length of the object is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>numerator</p>",
+        "B": "<p>denominator</p>",
+        "C": "<p>representative fraction</p>",
+        "D": "<p>scale</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The ratio of the length of the drawing of an object to the actual length of the object is called the <strong>Representative Fraction</strong> (R.F.) or <strong>Scale Factor</strong>. It is a dimensionless ratio used in engineering, surveying, and mapping to represent the scaled size relative to the actual, full-size object.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 2264,
+      "question": "Floor height shall not be less than \text{..........} for Terai region.",
+      "question_image": null,
+      "options": {
+        "A": "2 m",
+        "B": "2.5 m",
+        "C": "3 m",
+        "D": "3.6 m"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 2275,
+      "question": "<p>Concept drawing is normally provided for the work of ...........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>before construction</p>",
+        "B": "<p>simultaneously with construction</p>",
+        "C": "<p>after construction</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 2277,
+      "question": "<p>The size of drawing board required for A0 sheet size in mm is ...........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1500 × 1000 × 25</p>",
+        "B": "<p>700 × 500 × 15</p>",
+        "C": "<p>500 × 300 × 15</p>",
+        "D": "<p>100 × 50 × 10</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 2279,
+      "question": "The set of technical drawings used during the manufacturing phase of a product including civil construction are known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "guideline drawing",
+        "B": "structural drawing",
+        "C": "manuals",
+        "D": "working drawing"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 2355,
+      "question": "A square in a regular multi-view projection appears in an isometric view as ..........",
+      "question_image": null,
+      "options": {
+        "A": "box",
+        "B": "square",
+        "C": "parallelogram",
+        "D": "rhombus"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 2378,
+      "question": "<p>As built drawings are prepared for the ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>future maintenance of the project works</p>",
+        "B": "<p>preparation of the estimate of the project works</p>",
+        "C": "<p>preparation of the bill payment</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 75,
+      "id": 2442,
+      "question": "The proportion by which the actual size of an object is enlarged or reduced in drawing is simply known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "multiplication factor",
+        "B": "scale",
+        "C": "reflection factor",
+        "D": "none of them"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 2491,
+      "question": "<p>If a semicircular thin sheet is folded to form a cone, then the front view of the cone appears as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>equilateral triangle</p>",
+        "B": "<p>isosceles triangle</p>",
+        "C": "<p>rectangle</p>",
+        "D": "<p>semicircle</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 2235,
+      "question": "<p>Diagonal scales are used for measurement of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>one unit</p>",
+        "B": "<p>two unit</p>",
+        "C": "<p>three unit</p>",
+        "D": "<p>four unit</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 78,
+      "id": 2471,
+      "question": "When a drawing is made to the same size of the object, the name of the scale is ............",
+      "question_image": null,
+      "options": {
+        "A": "enlarged",
+        "B": "full size",
+        "C": "reducing size",
+        "D": "all of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 2472,
+      "question": "To draw small objects, the scale used is ............",
+      "question_image": null,
+      "options": {
+        "A": "enlarged",
+        "B": "full size",
+        "C": "reducing size",
+        "D": "all of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 2485,
+      "question": "Which of the following is preferred containing the statement \"All dimensions are in millimeters unless otherwise specified\" ..........",
+      "question_image": null,
+      "options": {
+        "A": "frames and borders",
+        "B": "title block",
+        "C": "item list",
+        "D": "revision table"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 2488,
+      "question": "Extension arm used with engineering compass to facilitate ..........",
+      "question_image": null,
+      "options": {
+        "A": "to draw circles of larger diameter",
+        "B": "to increases the gripping arm",
+        "C": "to adjust distance between the legs",
+        "D": "to increase accuracy"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 2489,
+      "question": "To facilitate extension, entries in the table should begin form ..........",
+      "question_image": null,
+      "options": {
+        "A": "bottom to upward",
+        "B": "top to downward",
+        "C": "horizontal",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 2434,
+      "question": "The drawing scale of 1 : 25 are best used in ..........",
+      "question_image": null,
+      "options": {
+        "A": "building details",
+        "B": "electrical wiring",
+        "C": "reinforcement layout",
+        "D": "pipe layout"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 2433,
+      "question": "The main purpose of leader line is in the drawing is ..........",
+      "question_image": null,
+      "options": {
+        "A": "show dimension",
+        "B": "to connect a note with the feature",
+        "C": "to show beauty",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 2418,
+      "question": "<p>First angle projection method and third angle projection method are used in ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>orthographic</p>",
+        "B": "<p>isometric views</p>",
+        "C": "<p>axiometric views</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 86,
+      "id": 2395,
+      "question": "The number of scales that is needed for making a diametric projection is ..........",
+      "question_image": null,
+      "options": {
+        "A": "one",
+        "B": "two",
+        "C": "three",
+        "D": "four"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 2396,
+      "question": "The preparation of a successful drawing depends on the .......... of drawing sheet.",
+      "question_image": null,
+      "options": {
+        "A": "layout",
+        "B": "size",
+        "C": "letters",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 2398,
+      "question": "<p>Hard pencils are best used in ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>building drawings</p>",
+        "B": "<p>machine drawings</p>",
+        "C": "<p>landscape drawings</p>",
+        "D": "<p>colored drawings</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Hard pencils are characterized by their fine points and are ideal for detailed work. They produce lighter lines, which are particularly suitable for landscape drawings where subtlety and precision are essential. In contrast, softer pencils are better for darker, bolder lines, which are less desirable in landscape art. Therefore, the correct answer is C, as hard pencils are best used in landscape drawings.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 2399,
+      "question": "<p>Site plan is a ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>structural plan</p>",
+        "B": "<p>architectural plan</p>",
+        "C": "<p>sectional plan</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 2403,
+      "question": "In case of diametric projection ..........",
+      "question_image": null,
+      "options": {
+        "A": "two sides are not equally inclined",
+        "B": "two sides are equally inclined",
+        "C": "to sides are parallel",
+        "D": "two sides are equal"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 2404,
+      "question": "Working drawing is prepared not for ..........",
+      "question_image": null,
+      "options": {
+        "A": "bill of quantities",
+        "B": "estimation",
+        "C": "layout",
+        "D": "specification"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 2407,
+      "question": "The measurement of standard A2 size drawing sheet in mm is ..........",
+      "question_image": null,
+      "options": {
+        "A": "594 × 891",
+        "B": "297 × 420",
+        "C": "210 × 297",
+        "D": "420 × 594"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 2410,
+      "question": "Axonometric projection is a special types of ..........",
+      "question_image": null,
+      "options": {
+        "A": "orthographic projection",
+        "B": "perspective projection",
+        "C": "multiview projective",
+        "D": "isometric projection"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 94,
+      "id": 2492,
+      "question": "Scales for architectural and building drawings for plan is generally taken as ..........",
+      "question_image": null,
+      "options": {
+        "A": "1:50",
+        "B": "1:100",
+        "C": "1:200",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 2458,
+      "question": "The ratio of distance on the drawing sheet and corresponding actual distance of the object is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "reducing size scale",
+        "B": "full size scale",
+        "C": "representative factor (RF)",
+        "D": "all of the above"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 2326,
+      "question": "<p>Measurements from scale to the drawing are transferred with the aid of ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a scale</p>",
+        "B": "<p>compass</p>",
+        "C": "<p>divider</p>",
+        "D": "<p>plumbing fork</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 2237,
+      "question": "<p>The drawing provided by client for the tender work to the contractor is known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>concept drawing</p>",
+        "B": "<p>working drawing</p>",
+        "C": "<p>as built drawing</p>",
+        "D": "<p>structural drawing</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 2262,
+      "question": "The exact value of R.F. of an Isometric scale is ..........",
+      "question_image": null,
+      "options": {
+        "A": "9/11",
+        "B": "0.815",
+        "C": "0.8165",
+        "D": "\\(\\frac{\\sqrt{2}}{\\sqrt{3}}\\)"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 2263,
+      "question": "<p>As built drawing is normally constructed ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>before construction</p>",
+        "B": "<p>simultaneously with construction</p>",
+        "C": "<p>after construction</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 2202,
+      "question": "<p>Vernier scales are used to read ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>angles</p>",
+        "B": "<p>three units</p>",
+        "C": "<p>two units</p>",
+        "D": "<p>very small units</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    }
+  ]
+}

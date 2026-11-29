@@ -1,0 +1,1493 @@
+{
+  "subject": "GK",
+  "chapter": "Functional scope of public Services",
+  "chapter_id": 266,
+  "count": 99,
+  "questions": [
+    {
+      "number": 1,
+      "id": 25115,
+      "question": "In Nepal, the Citizen's Charter came into practice in which year in the Bikram Sambat calendar?",
+      "question_image": null,
+      "options": {
+        "A": "2056 B.S.",
+        "B": "2060 B.S.",
+        "C": "2064 B.S.",
+        "D": "2069 B.S."
+      },
+      "correct_answer": "A",
+      "solution": "According to the chapter, the Citizen's Charter came into practice in Nepal in 2056 B.S. and was later legally recognized by the Good Governance Act, 2064.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 25128,
+      "question": "Which of the following is NOT a characteristic of public service?",
+      "question_image": null,
+      "options": {
+        "A": "Non-profit oriented",
+        "B": "Impartial delivery",
+        "C": "Equal accessibility",
+        "D": "Profit-oriented operation"
+      },
+      "correct_answer": "D",
+      "solution": "Public service is generally non-profit oriented, impartial, law-based, and intended to be equally accessible.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 25129,
+      "question": "Which mandatory public service is directly related to establishing a person's legal national identity?",
+      "question_image": null,
+      "options": {
+        "A": "Citizenship distribution",
+        "B": "Bridge construction",
+        "C": "Community mobilization",
+        "D": "Training"
+      },
+      "correct_answer": "A",
+      "solution": "Citizenship distribution is listed as one of the mandatory or conventional public services.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 25130,
+      "question": "Which of the following is an example of an emergency public service?",
+      "question_image": null,
+      "options": {
+        "A": "Passport distribution",
+        "B": "Rescue operation",
+        "C": "Road transportation",
+        "D": "Employment promotion"
+      },
+      "correct_answer": "B",
+      "solution": "Rescue operations are emergency services provided during disasters and other emergencies.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 25131,
+      "question": "Which service is included under promotional public services?",
+      "question_image": null,
+      "options": {
+        "A": "Training",
+        "B": "Birth registration",
+        "C": "Route permits",
+        "D": "Rescue operations"
+      },
+      "correct_answer": "A",
+      "solution": "Promotional services aim to promote public welfare and include education, health, training, and employment opportunities.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 25132,
+      "question": "Which of the following belongs to social services?",
+      "question_image": null,
+      "options": {
+        "A": "Housing",
+        "B": "Passport issuance",
+        "C": "Route permit",
+        "D": "Law enforcement"
+      },
+      "correct_answer": "A",
+      "solution": "Social services improve quality of life and include education, health, housing, and employment promotion.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 25133,
+      "question": "Which of the following is specifically associated with regulatory services?",
+      "question_image": null,
+      "options": {
+        "A": "Canal construction",
+        "B": "Licensing",
+        "C": "Housing support",
+        "D": "Community development"
+      },
+      "correct_answer": "B",
+      "solution": "Licences are included under regulatory services, along with laws, rules, regulations, and route permits.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 25134,
+      "question": "Which of the following is an important role of citizens in public service delivery?",
+      "question_image": null,
+      "options": {
+        "A": "Avoiding public feedback",
+        "B": "Discouraging accountability",
+        "C": "Monitoring and evaluating services",
+        "D": "Preventing public participation"
+      },
+      "correct_answer": "C",
+      "solution": "Citizens are expected to monitor and evaluate public services and provide feedback to improve service delivery.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 25135,
+      "question": "Which action by citizens can help reduce corruption in public service delivery?",
+      "question_image": null,
+      "options": {
+        "A": "Ignoring irregularities",
+        "B": "Discouraging corruption and irregularities",
+        "C": "Avoiding service monitoring",
+        "D": "Accepting unfair treatment"
+      },
+      "correct_answer": "B",
+      "solution": "Citizens have a role in discouraging corruption and irregularities in public service delivery.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 25136,
+      "question": "Which legal framework specifically provides provisions for good governance and efficient public service delivery?",
+      "question_image": null,
+      "options": {
+        "A": "Good Governance Act, 2064",
+        "B": "Civil Service Rules, 2050",
+        "C": "Nepal Police Act, 2012",
+        "D": "Local Administration Act, 2028"
+      },
+      "correct_answer": "A",
+      "solution": "The Good Governance Act, 2064 provides legal provisions for good governance and efficient public service delivery.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 25137,
+      "question": "Which Act promotes a competent, progressive, service-oriented, and participatory civil service?",
+      "question_image": null,
+      "options": {
+        "A": "Right to Information Act, 2064",
+        "B": "Civil Service Act, 2049",
+        "C": "Local Government Operation Act, 2074",
+        "D": "Good Governance Act, 2064"
+      },
+      "correct_answer": "B",
+      "solution": "The Civil Service Act, 2049 supports a competent, progressive, service-oriented, and participatory civil service.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 25127,
+      "question": "Which of the following is a function for which government provides public services?",
+      "question_image": null,
+      "options": {
+        "A": "Speculation",
+        "B": "Regulation",
+        "C": "Private ownership",
+        "D": "Personal investment"
+      },
+      "correct_answer": "B",
+      "solution": "Government provides public services to perform functions such as regulation, distribution, redistribution, and facilitation.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 25126,
+      "question": "Public service is primarily provided to:",
+      "question_image": null,
+      "options": {
+        "A": "Generate maximum profit",
+        "B": "Meet the needs of society",
+        "C": "Promote only private organizations",
+        "D": "Support political parties"
+      },
+      "correct_answer": "B",
+      "solution": "Public service refers to activities and services provided by the government and delegated agencies to meet the needs of society.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 25116,
+      "question": "In which year was Mobile Public Service introduced in Nepal according to the chapter?",
+      "question_image": null,
+      "options": {
+        "A": "2056 B.S.",
+        "B": "2060 B.S.",
+        "C": "2065 B.S.",
+        "D": "2069 B.S."
+      },
+      "correct_answer": "B",
+      "solution": "The chapter states that the concept of Mobile Public Service was introduced in Nepal in 2060 B.S.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 25117,
+      "question": "Which article of the Constitution of Nepal is associated with provisions for good governance and quality public service?",
+      "question_image": null,
+      "options": {
+        "A": "Article 41",
+        "B": "Article 51",
+        "C": "Article 61",
+        "D": "Article 71"
+      },
+      "correct_answer": "B",
+      "solution": "Article 51 provides for policies related to good governance, including equal and easy access, competent administration, impartiality, transparency, accountability, and public participation.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 25118,
+      "question": "Which of the following is NOT mentioned as a citizen-centred measure of public service delivery?",
+      "question_image": null,
+      "options": {
+        "A": "Public hearings",
+        "B": "Social audit",
+        "C": "Integrated Service Centres",
+        "D": "Political campaigning"
+      },
+      "correct_answer": "D",
+      "solution": "Citizen's Charters, mobile services, public hearings, social audits, and integrated service centres are listed as citizen-centred measures. Political campaigning is not.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 25119,
+      "question": "Which directive was introduced to improve public satisfaction by making service delivery efficient, accountable, and transparent?",
+      "question_image": null,
+      "options": {
+        "A": "Civil Service Rules, 2050",
+        "B": "Service Campaign Operation Directive, 2065",
+        "C": "Right to Information Rules, 2065",
+        "D": "Job Allocation Rules"
+      },
+      "correct_answer": "B",
+      "solution": "The Service Campaign Operation Directive, 2065 was introduced to improve public satisfaction through efficient, accountable, and transparent service delivery.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 25120,
+      "question": "The Citizen's Charter with Compensation Directive came into effect on:",
+      "question_image": null,
+      "options": {
+        "A": "1 Baisakh 2069",
+        "B": "15 Magh 2069",
+        "C": "15 Shrawan 2069",
+        "D": "1 Magh 2069"
+      },
+      "correct_answer": "B",
+      "solution": "The chapter states that the Citizen's Charter with Compensation Directive, 2069 came into effect on 15 Magh 2069.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 25121,
+      "question": "Which of the following is a major factor to consider when planning public service delivery?",
+      "question_image": null,
+      "options": {
+        "A": "Ignoring citizen needs",
+        "B": "Reducing institutional capacity",
+        "C": "Clearly assigning roles and responsibilities",
+        "D": "Avoiding public participation"
+      },
+      "correct_answer": "C",
+      "solution": "Clearly assigning roles and responsibilities is identified as an important factor for effective public service delivery.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 25122,
+      "question": "Which of the following is identified as a major problem in public service delivery?",
+      "question_image": null,
+      "options": {
+        "A": "Strong coordination among providers",
+        "B": "Adequate public awareness",
+        "C": "Poor coordination among service providers",
+        "D": "Effective grievance handling"
+      },
+      "correct_answer": "C",
+      "solution": "Poor coordination among public service providers is identified as a major problem in policy, legal, institutional, and operational areas.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 25123,
+      "question": "Which measure is recommended to make public service more goal-oriented and result-oriented?",
+      "question_image": null,
+      "options": {
+        "A": "Increase unnecessary procedures",
+        "B": "Reduce unnecessary procedures",
+        "C": "Limit public participation",
+        "D": "Reduce transparency"
+      },
+      "correct_answer": "B",
+      "solution": "The chapter recommends reducing unnecessary procedures so that public service becomes more goal-oriented and result-oriented.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 25124,
+      "question": "Which group of organizations contributes to public service delivery mainly through community development, public awareness, and community mobilization?",
+      "question_image": null,
+      "options": {
+        "A": "Community-Based Organizations",
+        "B": "Courts",
+        "C": "Constitutional bodies",
+        "D": "Government departments"
+      },
+      "correct_answer": "A",
+      "solution": "Community-Based Organizations contribute through community development, public awareness, and community mobilization.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 25125,
+      "question": "Which of the following is a key characteristic of public service?",
+      "question_image": null,
+      "options": {
+        "A": "Profit maximization",
+        "B": "Delivery according to law",
+        "C": "Restricted access",
+        "D": "Political preference"
+      },
+      "correct_answer": "B",
+      "solution": "Public services are provided according to the law and are expected to be impartial, fair, and accessible.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 25139,
+      "question": "Which citizen-centred mechanism provides an opportunity for citizens to directly express their concerns about public services?",
+      "question_image": null,
+      "options": {
+        "A": "Public hearing",
+        "B": "Passport distribution",
+        "C": "Job allocation",
+        "D": "Periodic planning"
+      },
+      "correct_answer": "A",
+      "solution": "Public hearings provide a mechanism for citizens to raise concerns, provide feedback, and promote accountability in public service delivery.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 25140,
+      "question": "Which tool is intended to examine public activities and strengthen transparency and accountability at the community level?",
+      "question_image": null,
+      "options": {
+        "A": "Social audit",
+        "B": "Passport system",
+        "C": "Route permit",
+        "D": "Citizenship distribution"
+      },
+      "correct_answer": "A",
+      "solution": "Social audits are citizen-centred measures that help promote transparency, accountability, and public oversight.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 25141,
+      "question": "Which of the following is identified as a major weakness affecting public service quality?",
+      "question_image": null,
+      "options": {
+        "A": "Effective coordination",
+        "B": "Adequate resources",
+        "C": "Insufficient focus on quality, time, and cost",
+        "D": "Strong institutional capacity"
+      },
+      "correct_answer": "C",
+      "solution": "The chapter identifies insufficient focus on the quality, time, and cost of government services as a major problem.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 25154,
+      "question": "Which combination correctly represents functions performed by government through public services? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Regulation, distribution, redistribution and facilitation",
+        "B": "Production, export, import and speculation",
+        "C": "Privatization, commercialization, taxation and investment",
+        "D": "Marketing, advertising, trading and banking"
+      },
+      "correct_answer": "A",
+      "solution": "Government provides public services to perform the functions of regulation, distribution, redistribution, and facilitation.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 25155,
+      "question": "Which of the following is an example of a conventional service related to civil status? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Birth and death registration",
+        "B": "Community mobilization",
+        "C": "Road construction",
+        "D": "Training for employment"
+      },
+      "correct_answer": "A",
+      "solution": "Birth and death registration is included under mandatory or conventional public services.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 25156,
+      "question": "During an epidemic, which type of public service becomes particularly relevant? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Developmental service",
+        "B": "Promotional service",
+        "C": "Emergency service",
+        "D": "Conventional service"
+      },
+      "correct_answer": "C",
+      "solution": "Emergency services are provided during emergencies such as epidemics, floods, landslides, and earthquakes.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 25157,
+      "question": "Which of the following infrastructure is specifically included under developmental services? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Citizenship certificate",
+        "B": "Bridges",
+        "C": "Passport",
+        "D": "Licence"
+      },
+      "correct_answer": "B",
+      "solution": "Developmental services include infrastructure such as roads, canals, bridges, transportation, drinking water, drainage, and communication.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 25158,
+      "question": "Which provision of the Constitution of Nepal emphasizes transparency and accountability in public administration? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Article 41",
+        "B": "Article 51",
+        "C": "Article 61",
+        "D": "Article 71"
+      },
+      "correct_answer": "B",
+      "solution": "Article 51 includes provisions related to good governance, including transparency, accountability, impartiality, public participation, and easy access to public services.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 25159,
+      "question": "Which of the following is included in the institutional arrangements for public service delivery? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Community-Based Organizations",
+        "B": "Only political parties",
+        "C": "Only foreign governments",
+        "D": "Only private banks"
+      },
+      "correct_answer": "A",
+      "solution": "Public service delivery involves various institutions and organizations, including ministries, local governments, public enterprises, NGOs, Community-Based Organizations, and the private sector.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 25160,
+      "question": "Which institution has been given greater responsibility for delivering essential public services following Nepal's shift to a federal system? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Local governments",
+        "B": "Only federal ministries",
+        "C": "Foreign organizations",
+        "D": "Private companies only"
+      },
+      "correct_answer": "A",
+      "solution": "With the shift to a federal system, local governments have been given greater responsibility for delivering essential public services.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 25161,
+      "question": "Which of the following should be prioritized when planning public service delivery? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Luxury services",
+        "B": "Essential services such as ambulance and fire control",
+        "C": "Commercial advertising",
+        "D": "Non-essential administrative procedures"
+      },
+      "correct_answer": "B",
+      "solution": "The chapter recommends prioritizing essential services such as fire control, ambulance services, rescue operations, and epidemic control.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 25162,
+      "question": "Which mechanism is recommended for addressing citizens' complaints regarding public services? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Grievance handling system",
+        "B": "Political campaign",
+        "C": "Commercial advertising",
+        "D": "Private investment scheme"
+      },
+      "correct_answer": "A",
+      "solution": "An effective grievance handling system is recommended to address complaints and improve accountability and responsiveness.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 25163,
+      "question": "Which approach can help improve public service delivery by reducing administrative delays and unnecessary procedures? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Result-oriented service delivery",
+        "B": "Increasing procedural complexity",
+        "C": "Reducing accountability",
+        "D": "Restricting public participation"
+      },
+      "correct_answer": "A",
+      "solution": "Making public service goal-oriented and result-oriented while reducing unnecessary procedures helps improve efficiency and reduce delays.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 25153,
+      "question": "Which requirement ensures that public services are available without unfair distinction among citizens? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Profit maximization",
+        "B": "Non-discrimination",
+        "C": "Centralization",
+        "D": "Privatization"
+      },
+      "correct_answer": "B",
+      "solution": "The principle of non-discrimination requires public services to be equally available and accessible to everyone.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 25152,
+      "question": "Which of the following best reflects the non-profit nature of public service? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Maximizing commercial profit",
+        "B": "Providing services primarily for public welfare",
+        "C": "Restricting services to paying customers",
+        "D": "Competing exclusively with private firms"
+      },
+      "correct_answer": "B",
+      "solution": "Public service is characterized as non-profit oriented and is intended primarily to meet public needs and promote public welfare.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 25142,
+      "question": "Which improvement measure directly supports faster and more accessible public service delivery through technology?",
+      "question_image": null,
+      "options": {
+        "A": "Reducing IT use",
+        "B": "Increasing the use of Information Technology",
+        "C": "Restricting mobile services",
+        "D": "Increasing unnecessary procedures"
+      },
+      "correct_answer": "B",
+      "solution": "Increasing the use of Information Technology is recommended to improve the efficiency and accessibility of public service delivery.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 25143,
+      "question": "Which sector contributes to public service delivery through banking and financial services?",
+      "question_image": null,
+      "options": {
+        "A": "Private sector",
+        "B": "Community-Based Organizations",
+        "C": "Courts",
+        "D": "Constitutional bodies"
+      },
+      "correct_answer": "A",
+      "solution": "The private sector contributes to public service delivery through activities including banking and financial services, transportation, communication, and infrastructure development.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 25144,
+      "question": "Which activity is specifically associated with NGOs and INGOs in public service delivery?",
+      "question_image": null,
+      "options": {
+        "A": "Judicial decisions",
+        "B": "Advocacy programmes",
+        "C": "Passport issuance",
+        "D": "Route permit regulation"
+      },
+      "correct_answer": "B",
+      "solution": "NGOs and INGOs contribute through public awareness, advocacy programmes, empowerment programmes, coordination, and partnerships.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 25145,
+      "question": "Which historical development is associated with the improvement of public service in the United Kingdom in 1982? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Introduction of Citizen's Charter",
+        "B": "Establishment of Next Steps Agency",
+        "C": "Introduction of New Public Governance",
+        "D": "Introduction of New Public Service"
+      },
+      "correct_answer": "B",
+      "solution": "In 1982, Margaret Thatcher established the Next Steps Agency in the UK to improve public service.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 25146,
+      "question": "Who introduced the Citizen's Charter in the United Kingdom in 1991? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Margaret Thatcher",
+        "B": "Christopher Hood",
+        "C": "John Major",
+        "D": "Stephen P. Osborne"
+      },
+      "correct_answer": "C",
+      "solution": "John Major introduced the Citizen's Charter in the UK in 1991.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 25147,
+      "question": "Who introduced the term New Public Management (NPM) in the 1990s? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "John Major",
+        "B": "Christopher Hood",
+        "C": "Denhardt",
+        "D": "Margaret Thatcher"
+      },
+      "correct_answer": "B",
+      "solution": "The term New Public Management was introduced by Christopher Hood in the 1990s.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 25148,
+      "question": "Who are associated with the introduction of the concept of New Public Service (NPS)? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Hood and Osborne",
+        "B": "Thatcher and Major",
+        "C": "Denhardt and Denhardt",
+        "D": "Easton and Dye"
+      },
+      "correct_answer": "C",
+      "solution": "Denhardt and Denhardt introduced the concept of New Public Service in the early 2000s.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 25149,
+      "question": "Who proposed the concept of New Public Governance (NPG)? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Stephen P. Osborne",
+        "B": "Christopher Hood",
+        "C": "John Major",
+        "D": "Margaret Thatcher"
+      },
+      "correct_answer": "A",
+      "solution": "Stephen P. Osborne proposed the concept of New Public Governance, which emphasizes participation of different stakeholders in public service delivery.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 25150,
+      "question": "The growing importance of citizen-centred, transparent, accountable, and inclusive public service in Nepal became especially prominent after: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The introduction of periodic plans",
+        "B": "The People's Movement of 2062/63",
+        "C": "The establishment of local governments",
+        "D": "The introduction of Mobile Public Service"
+      },
+      "correct_answer": "B",
+      "solution": "After the People's Movement of 2062/63, greater importance was given to citizen-centred, responsive, transparent, accountable, and inclusive public service.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 25151,
+      "question": "According to the chapter, good governance is closely dependent on: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The size of government",
+        "B": "The quality of public services received by citizens",
+        "C": "The number of public enterprises",
+        "D": "The number of government employees"
+      },
+      "correct_answer": "B",
+      "solution": "The chapter emphasizes that good governance depends on the quality of public services received by citizens.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 25164,
+      "question": "Which of the following is a contribution of Community-Based Organizations to public service delivery? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Judicial review",
+        "B": "Community mobilization",
+        "C": "Passport issuance",
+        "D": "National budget preparation"
+      },
+      "correct_answer": "B",
+      "solution": "Community-Based Organizations contribute through community development, public awareness, and community mobilization.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 25114,
+      "question": "Which measure is specifically designed to make public service delivery more accountable and citizen-friendly by specifying services and responsibilities?",
+      "question_image": null,
+      "options": {
+        "A": "Public enterprise",
+        "B": "Citizen's Charter",
+        "C": "Periodic plan",
+        "D": "Job Allocation Rules"
+      },
+      "correct_answer": "B",
+      "solution": "The Citizen's Charter is a citizen-centred mechanism intended to make service delivery more transparent, responsive, accountable, and citizen-friendly.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 3254,
+      "question": "<p>नेपाल सरकारले सर्वसाधारणका लागि हेलो सरकार कार्यक्रम कहिले सुरु गरेको थियो? When was Government of Nepal lunched Hello Sarkar program for the General Public?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2068, Kartik 17</p>",
+        "B": "<p>2069, Baishakh 01</p>",
+        "C": "<p>2068, Push 10</p>",
+        "D": "<p>2068, Push 03</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the Government of Nepal launched the Hello Sarkar program for the general public on 2068, Kartik 17, to enhance communication and service accessibility.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 3267,
+      "question": "<p>नेपालमा हेलो सरकारलाई २४ घण्टा सेवा प्रदान गर्ने सेवा कहिलेबाट सुरु गरिएको थियो? When was Hello Sarkar extended to 24-hour service inaugurated in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2080, Bhadra 17</p>",
+        "B": "<p>2080, Bhadra 30</p>",
+        "C": "<p>2080, Ashwin 04</p>",
+        "D": "<p>2080, Paush 01</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>नेपालमा हेलो सरकारको २४ घण्टा (२४/७) सेवा <strong>वि.सं. २०८० भदौ १७ गते (3 September 2023)</strong> देखि औपचारिक रूपमा सुरु गरिएको हो । प्रधानमन्त्री पुष्पकमल दाहाल 'प्रचण्ड' ले सिंहदरबारबाट उक्त सेवाको सुरुवात गरेका थिए, जस अन्तर्गत तीन सिफ्टमा कर्मचारीहरू खटिएर नागरिकका गुनासाहरू सुन्ने व्यवस्था गरिएको छ ।</p><p><strong>मुख्य विवरणहरू:</strong></p><ul><li><strong>सुरुवात मिति:</strong> १७ भदौ २०८० ।</li><li><strong>उद्घाटनकर्ता:</strong> प्रधानमन्त्री पुष्पकमल दाहाल 'प्रचण्ड' ।</li><li><strong>सेवाको अवधि:</strong> २४ सै घण्टा (दिनको ३ सिफ्टमा) ।</li><li><strong>गुनासो सुन्ने संयन्त्र:</strong> टेलिफोन (११११), वेबसाइट, र सामाजिक सञ्जाल।</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 53,
+      "id": 3268,
+      "question": "<p>संयुक्त राष्ट्र संघको सार्वजनिक सेवा दिवस प्रत्येक वर्षको ______ तारिखमा मनाइन्छ। The United Nations public Service Day is celebrated on ______ of every year.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>December, 24</p>",
+        "B": "<p>June, 23</p>",
+        "C": "<p>December, 27</p>",
+        "D": "<p>June, 17</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the United Nations Public Service Day is celebrated on June 23 every year, recognizing the value and virtue of public service to the community.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 3269,
+      "question": "<p>तुलनात्मक रूपमा कमजोर समूहको लागि डिजाइन गरिएको सार्वजनिक सेवालाई हामी के भन्छौं? What we call public service designed to a particular group which is relatively vulnerable?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>व्यापार सेवा &nbsp;Business service</p>",
+        "B": "<p>प्रचार सेवा &nbsp;promotional service</p>",
+        "C": "<p>परामर्श सेवा &nbsp;Counseling Service</p>",
+        "D": "<p>कल्याणकारी सेवा &nbsp;welfare service</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because welfare services are specifically designed to assist vulnerable groups in society, addressing their unique needs and challenges. Such services aim to promote social well-being and support those who may be disadvantaged.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 3270,
+      "question": "<p>नेपाल सरकारले प्रदान गर्ने सार्वजनिक शिक्षा -------- को उदाहरण हो। Public education, provided by the Government of Nepal is an example of --------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आपतकालीन सेवा &nbsp;Emergency service</p>",
+        "B": "<p>कल्याणकारी सेवा &nbsp;welfare service</p>",
+        "C": "<p>प्रवर्द्धन सेवा &nbsp;Promotional service</p>",
+        "D": "<p>अनिवार्य &nbsp;mandatory</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Public education in Nepal is primarily aimed at promoting the well-being and development of individuals and society. It serves as a means to enhance literacy, skills, and knowledge among citizens, which aligns with the definition of a promotional service. Unlike emergency or welfare services, which address immediate needs or support, public education focuses on long-term development and empowerment. Therefore, the correct answer is C, as it emphasizes the role of education in promoting societal growth and individual potential.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 56,
+      "id": 3271,
+      "question": "<p>सार्वजनिक सेवा प्रवाहमा जनताको भूमिका के हो/छ? What is/are the role of people in public service delivery?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सार्वजनिक सेवामा हुने अनियमितता र भ्रष्टाचारलाई निरुत्साहित गर्न &nbsp;to discourage the irregularities and corruption in public service</p>",
+        "B": "<p>सेवा प्रवाहको बारेमा प्रतिक्रिया दिन &nbsp;to give feedback of service delivery</p>",
+        "C": "<p>मानिसहरूको दायित्व र कर्तव्यप्रति सचेत हुन &nbsp;to be attentive to the obligation and duties of people</p>",
+        "D": "<p>माथिका सबै &nbsp;All of above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the role of people in public service delivery encompasses discouraging irregularities and corruption, providing feedback on service delivery, and being attentive to their obligations and duties. All these aspects are crucial for effective governance.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 57,
+      "id": 3272,
+      "question": "<p>नेपालमा सार्वजनिक सेवा प्रवाह गर्दा के के कुराहरू विचार गर्नुपर्छ? What is/are factor(s) to be considered in public service delivery in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>जनसहभागिता &nbsp;Public Participation</p>",
+        "B": "<p>जिम्मेवारी को मानक &nbsp;standard of responsibility</p>",
+        "C": "<p>सेवा म्यापिङ &nbsp;Service Maping</p>",
+        "D": "<p>माथिका सबै &nbsp;all of above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because factors such as public participation, standard of responsibility, and service mapping are all essential considerations in public service delivery in Nepal. These elements ensure that services are effective, accountable, and responsive to the needs of the community.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 3274,
+      "question": "<p>तलका मध्ये कुन सुशासनको उपकरण(हरू) हो? &nbsp;Which of the following is/are tool(s) of good governance?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सामाजिक लेखा परीक्षण र शक्ति पृथकीकरण &nbsp;Social Audit and Separation of Power</p>",
+        "B": "<p>नागरिक बडापत्र &nbsp;Citizen Charter</p>",
+        "C": "<p>सूचनाको हक &nbsp;Right to information</p>",
+        "D": "<p>माथिका सबै &nbsp;all of above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because tools of good governance include Social Audit, Separation of Power, Citizen Charter, and the Right to Information. Each of these tools plays a vital role in promoting accountability and transparency in governance.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 59,
+      "id": 3275,
+      "question": "<p>तलका मध्ये कुन तत्वले सूचनामा पहुँच र पारदर्शिता सुनिश्चित गर्दछ? Which of the following element(s) ensure the access to information and transparency?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>नागरिक बडापत्र &nbsp;Citizen's Charter</p>",
+        "B": "<p>सार्वजनिक सुनुवाइ &nbsp;Public hearing</p>",
+        "C": "<p>नमस्ते सरकार कार्यक्रम &nbsp;Hello Sarkar Programe</p>",
+        "D": "<p>माथिका सबै &nbsp;All of above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because elements like Citizen's Charter, Public Hearing, and Hello Sarkar Program all contribute to ensuring access to information and transparency. They facilitate communication between the government and citizens, enhancing public trust.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 3276,
+      "question": "<p>नेपालमा सुशासन प्रवर्द्धनमा नागरिक समाज संस्थाहरूको भूमिका कस्तो छ? What is the role of civil society Organizations in promoting good governance in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आधारभूत सेवा प्रदान गर्न &nbsp;To provide basic service</p>",
+        "B": "<p>निर्वाचनमा सहभागी हुन &nbsp;To participate in election</p>",
+        "C": "<p>सीमान्तकृत समूहको अधिकारको वकालत गर्न &nbsp;To advocate for the rights of marginalized group</p>",
+        "D": "<p>माथिको कुनै पनि छैन &nbsp;None of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because civil society organizations play a crucial role in advocating for the rights of marginalized groups. They help raise awareness and promote good governance by ensuring that these groups have a voice in the decision-making process.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 61,
+      "id": 3277,
+      "question": "<p>नेपालको संविधानको कुन धाराले सार्वजनिक सेवामा समान पहुँच सुनिश्चित गर्दछ? Which article of constitution of Nepal ensures equal access to public services?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>51</p>",
+        "B": "<p>52</p>",
+        "C": "<p>53</p>",
+        "D": "<p>54</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because Article 51 of the Constitution of Nepal ensures equal access to public services for all citizens. This provision is fundamental in promoting equality and preventing discrimination in service delivery.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 3266,
+      "question": "<p>नेपालमा हेलो सरकार पोर्टल कुन प्रधानमन्त्रीको कार्यकालदेखि सुरु भएको थियो? From which Prime Minister's tenure the Hello Sarkar portal was launched in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>K.P. Sharma Oli</p>",
+        "B": "<p>Shushil Koirala</p>",
+        "C": "<p>Puspa Kamal Dahal</p>",
+        "D": "<p>Dr. Babu Ram Bhattarai</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the Hello Sarkar portal was launched during the tenure of Prime Minister Dr. Babu Ram Bhattarai, marking a significant step towards digital governance in Nepal.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 63,
+      "id": 3265,
+      "question": "<p>हरेक सरकारी कार्यालयमा प्रवक्ता राख्नुपर्ने व्यवस्था छ? Every government offices should have spokesperson is provisioned in?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Good Governance Act-2064</p>",
+        "B": "<p>Right to Information Act-2064</p>",
+        "C": "<p>Local Government Operation Act -2074</p>",
+        "D": "<p>&nbsp;Civil Service Act-2049</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A as the provision for every government office to have a spokesperson is mandated by the Good Governance Act-2064, which aims to enhance transparency and accountability in public administration.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 64,
+      "id": 3255,
+      "question": "<p>हेलो सरकारले आम जनताको लागि तलका मध्ये कुन हेल्पलाइन नम्बर खोलेको छ? Which of the following helpline number is lunched by Hello Sarkar for the general public?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>103</p>",
+        "B": "<p>1111</p>",
+        "C": "<p>113</p>",
+        "D": "<p>1100</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the Hello Sarkar initiative introduced helpline number 1111, which serves as a key resource for the public to access government services.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 3256,
+      "question": "<p>नेपालमा सार्वजनिक सेवा प्रवाहका कानुनी उपकरणहरू के के हुन्? What is/are the legal instruments of public service delivery in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Civil Service Act -2049</p>",
+        "B": "<p>Good Governance Act-2064</p>",
+        "C": "<p>Directives principles</p>",
+        "D": "<p>All of Above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because all listed options, including the Civil Service Act-2049, Good Governance Act-2064, and Directives principles, serve as legal instruments for public service delivery in Nepal.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 66,
+      "id": 3257,
+      "question": "<p>सार्वजनिक सेवा प्रवाहको सिद्धान्त(हरू) तलका मध्ये कुन हो? Which of the following is/are the principle(s) of public service delivery?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सार्वभौमसत्ता &nbsp;Sovereignty</p>",
+        "B": "<p>सहायक &nbsp;subsidiary</p>",
+        "C": "<p>गैर-भेदभाव &nbsp;Non-discrimination</p>",
+        "D": "<p>माथिका सबै &nbsp;all of above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because all options listed—Sovereignty, subsidiary, and Non-discrimination—are fundamental principles guiding public service delivery in Nepal.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 67,
+      "id": 3258,
+      "question": "<p>नेपालमा सेवा प्रवाहको कानुनी प्रावधान के छ? What is/are the legal provision for service delivery in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Local Government Operation, 2074</p>",
+        "B": "<p>Right to Information, 2064</p>",
+        "C": "<p>Directive principles</p>",
+        "D": "<p>all of above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because all options, including Local Government Operation, 2074, Right to Information, 2064, and Directive principles, represent legal provisions for service delivery in Nepal.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 68,
+      "id": 3259,
+      "question": "<p>विश्व बैंकले सुशासनको अवधारणा कहिले प्रस्तुत गरेको थियो? When did the World Bank introduce the concept of good governance?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1988 AD</p>",
+        "B": "<p>1989 AD</p>",
+        "C": "<p>1991 AD</p>",
+        "D": "<p>1992 AD</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The <strong>World Bank</strong> first introduced the concept of <strong>Good Governance</strong> in <strong>1989</strong> through its landmark report:</p><blockquote><p><strong>\"Sub-Saharan Africa: From Crisis to Sustainable Growth – A Long-Term Perspective Study\"</strong></p></blockquote><p>In this report, the World Bank identified a <strong>\"crisis of governance\"</strong> as a major obstacle to sustainable development and brought the concept of governance into its development agenda. Later, in <strong>1992</strong>, the World Bank further elaborated the concept in its report <strong>\"Governance and Development</strong></p><p><strong>Focus Areas of Good Governance</strong>&nbsp;</p><ul><li>Accountability&nbsp;</li><li>Transparency&nbsp;</li><li>Rule of law&nbsp;</li><li>Participation of citizens in decision-making&nbsp;</li><li>Effective public administration</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 3260,
+      "question": "<p>तलका मध्ये कुन सार्वजनिक सेवाको विशेषता होइन? Which of the following is not characteristic of Public Service?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>पारदर्शिता &nbsp;Transparency</p>",
+        "B": "<p>सबैमा समान पहुँच &nbsp;equal access to all</p>",
+        "C": "<p>निष्पक्षता &nbsp;Impartiality</p>",
+        "D": "<p>कानून अनुसार सेवा प्रदान गरिने &nbsp; service provided as per law</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because transparency is not a characteristic of public service; instead, it is a principle that should be upheld within public service frameworks.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 70,
+      "id": 3261,
+      "question": "<p>नेपालमा सार्वजनिक सेवामा पारदर्शिता प्रवर्द्धन गर्ने उपायहरू के के हुन्? What is/are measure(s) to promote transparency in public service in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सामाजिक न्याय र सामाजिक सुरक्षा कायम राखेर &nbsp; by maintaining social justice and social security</p>",
+        "B": "<p>अनियमितता र भ्रष्टाचारलाई निरुत्साहित गर्दै &nbsp; discouraging the irregularities and corruption</p>",
+        "C": "<p>सूचनाको हकको प्रयोग गरेर &nbsp; by utilizing Right to Information</p>",
+        "D": "<p>माथिका सबै &nbsp; all of above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D as promoting transparency in public service in Nepal involves maintaining social justice, discouraging irregularities and corruption, and utilizing the Right to Information. Each of these measures contributes to a more transparent governance framework.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 71,
+      "id": 3262,
+      "question": "<p>सार्वजनिक सेवाको लागि तलका मध्ये कुन मान्य सिद्धान्त होइन? &nbsp;Which of the following is not a valid principle for public service?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>equality</p>",
+        "B": "<p>&nbsp;continuity</p>",
+        "C": "<p>accessibility</p>",
+        "D": "<p>sovereignty</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because while equality, continuity, and accessibility are valid principles for public service, sovereignty does not pertain directly to the principles governing public service.&nbsp;</p><ul><li><strong>Equality (A):</strong> Public service must be accessible to all users equally, without discrimination.</li><li><strong>Continuity (B):</strong> Public services must operate regularly and without interruption to meet the needs of the public.</li><li><strong>Accessibility (C) (or Adaptability):</strong> Public services should be adapted to changing needs and be easy for the public to use.&nbsp;</li></ul><p><strong>Sovereignty (D)</strong> is a concept of political and international law referring to the supreme authority of a state over its territory and its independence from external control. While the <i>state</i> is sovereign, sovereignty is not a direct, fundamental principle of how individual public services are delivered to citizens, unlike the other three options which are operational principles</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 72,
+      "id": 3263,
+      "question": "<p>विश्वको कुन देशले डिजिटल फर्स्ट गभर्नेन्स कार्यक्रम सुरु गरेको थियो? Which country in the world started digital first governance programme?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Denmark</p>",
+        "B": "<p>Israel</p>",
+        "C": "<p>Estonia</p>",
+        "D": "<p>UK</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because Estonia is recognized as the first country to implement a digital-first governance program, pioneering the integration of digital services in public administration.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 73,
+      "id": 3264,
+      "question": "<p>नेपालको संविधानको कुन धारामा \"सार्वजनिक सेवा\" को प्रत्याभूति गरिएको छ? In which articles of the constitution of Nepal, has guaranteed about the \"Public Service\"?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>article, 41</p>",
+        "B": "<p>article, 51</p>",
+        "C": "<p>article, 56</p>",
+        "D": "<p>article, 61</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the Constitution of Nepal guarantees provisions related to public service specifically in Article 51, which outlines the framework for public service delivery and governance.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 74,
+      "id": 11610,
+      "question": "<p>नेक्स्ट स्टेप एजेन्सी ................ मा विकसित गरिएको थियो। Next Step Agency was developed in .................</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1982 A.D.</p>",
+        "B": "<p>1986 A.D.</p>",
+        "C": "<p>1990 A.D.</p>",
+        "D": "<p>1994 A.D.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the Next Step Agency was developed in 1982 A.D. as part of a broader initiative to improve public service delivery in the UK.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 11609,
+      "question": "<p>सार्वजनिक सेवालाई कुशल, प्रभावकारी र उत्तरदायी बनाउने अभियान ................ बाट सुरु भएको छ। Campaign for making public service efficient, effective and responsive have initiated from the .................</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1960's</p>",
+        "B": "<p>1970's</p>",
+        "C": "<p>1980's</p>",
+        "D": "<p>1990's</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the campaign for making public service efficient, effective, and responsive began in the 1980s, marking a significant shift towards modernizing public administration practices.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 11608,
+      "question": "<p>सुशासन ऐन ............… Good governance act ..............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2049 B.S.</p>",
+        "B": "<p>2050 B.S.</p>",
+        "C": "<p>2064 B.S.</p>",
+        "D": "<p>2065 B.S.</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The Good Governance Act was enacted in 2064 B.S. (Bikram Sambat), which corresponds to the year 2007 A.D. This act aimed to enhance governance practices, thus making option C the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 77,
+      "id": 11613,
+      "question": "<p>संयुक्त राष्ट्र संघको सार्वजनिक सेवा दिवस ................ मा मनाइन्छ। UN public service day is celebrated on .................</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>April 22</p>",
+        "B": "<p>March 22</p>",
+        "C": "<p>July 11</p>",
+        "D": "<p>June 23</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because UN Public Service Day is celebrated on June 23, highlighting the importance of public service in promoting peace and development globally.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 15311,
+      "question": "<p>तलका मध्ये कुन सरकारी कार्यालयको विशेषता होइन?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>संविधान र कानुनद्वारा निर्देशित हुने</p>",
+        "B": "<p>सेवामुखी हुने</p>",
+        "C": "<p>पदसोपान उच्च हुने</p>",
+        "D": "<p>जोखिम मोले प्रवृत्ति हुने</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is that government offices should not exhibit risk-taking behavior. This is a fundamental characteristic of public service, which emphasizes stability and adherence to laws and regulations.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 18799,
+      "question": "Which of the following measure(s) can be used to promote transparency in public service in Nepal?",
+      "question_image": null,
+      "options": {
+        "A": "Maintaining social justice and social security",
+        "B": "Discouraging irregularities and corruption",
+        "C": "Utilizing the Right to Information",
+        "D": "All of the above"
+      },
+      "correct_answer": "D",
+      "solution": "Transparency in public service can be promoted through several measures, including strengthening social justice, discouraging irregularities and corruption, and ensuring citizens' access to information through the Right to Information. Hence, all of the above are relevant measures.",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 25105,
+      "question": "Which concept emphasizes that public services should be delivered by agencies closest to the people?",
+      "question_image": null,
+      "options": {
+        "A": "Sovereignty",
+        "B": "Subsidiarity",
+        "C": "Non-discrimination",
+        "D": "Demand-led service delivery"
+      },
+      "correct_answer": "B",
+      "solution": "The principle of subsidiarity states that public services should be delivered by agencies that are closest to the people.",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 25106,
+      "question": "Under the principle of sovereignty in public service delivery, the government is regarded as:",
+      "question_image": null,
+      "options": {
+        "A": "The sole owner of public services",
+        "B": "An agent of the people",
+        "C": "A private service provider",
+        "D": "An independent institution"
+      },
+      "correct_answer": "B",
+      "solution": "The sovereignty principle recognizes the people as the sovereign authority and the government as an agent serving the public.",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 25107,
+      "question": "Which principle requires public services to be provided according to citizens' needs and expectations?",
+      "question_image": null,
+      "options": {
+        "A": "Demand-led service delivery",
+        "B": "Subsidiarity",
+        "C": "Sovereignty",
+        "D": "Regulation"
+      },
+      "correct_answer": "A",
+      "solution": "Demand-led service delivery means that services should respond to the needs and expectations of citizens.",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 25108,
+      "question": "Which of the following is NOT listed as a measure of public service quality in the National Human Rights Survey 2017/18?",
+      "question_image": null,
+      "options": {
+        "A": "Accessibility",
+        "B": "Citizens' satisfaction",
+        "C": "Capacity of service providers",
+        "D": "Political affiliation of citizens"
+      },
+      "correct_answer": "D",
+      "solution": "The survey considers accessibility, efficiency and cost, provider behaviour, awareness of rights, provider capacity, and citizens' experience and satisfaction. Political affiliation is not listed.",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 25109,
+      "question": "Which of the following is an example of a mandatory or conventional public service?",
+      "question_image": null,
+      "options": {
+        "A": "Community mobilization",
+        "B": "Passport distribution",
+        "C": "CSR activities",
+        "D": "Advocacy programme"
+      },
+      "correct_answer": "B",
+      "solution": "Passport distribution is identified as a mandatory or conventional public service provided by the government.",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 25110,
+      "question": "Which type of public service primarily includes rescue operations and relief during disasters?",
+      "question_image": null,
+      "options": {
+        "A": "Welfare service",
+        "B": "Promotional service",
+        "C": "Emergency service",
+        "D": "Developmental service"
+      },
+      "correct_answer": "C",
+      "solution": "Emergency services are provided during disasters and emergencies and include rescue, relief, and rehabilitation.",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 25112,
+      "question": "Which public service type specifically focuses on the welfare of children, elderly people, and persons with disabilities?",
+      "question_image": null,
+      "options": {
+        "A": "Regulatory service",
+        "B": "Emergency service",
+        "C": "Welfare service",
+        "D": "Mandatory service"
+      },
+      "correct_answer": "C",
+      "solution": "Welfare services are intended to support groups such as children, elderly people, orphans, persons with disabilities, and marginalized communities.",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 11614,
+      "question": "<p>नेपालको संविधानको कुन धारामा सुशासनको प्रत्याभूतिको स्पष्ट व्यवस्था गरिएको छ? In which article of Constitution of Nepal, clear provision of guaranteeing good governance has been made?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Article 50</p>",
+        "B": "<p>Article 51</p>",
+        "C": "<p>Article 52</p>",
+        "D": "<p>Article 53</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because Article 51 of the Constitution of Nepal includes provisions for guaranteeing good governance, emphasizing accountability and transparency in public administration.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 11615,
+      "question": "<p>'हेलो सरकार' पोर्टल नेपालमा ................ मा सुरु भएको थियो। 'Hello Sarkar' portal was launched in Nepal on .................</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>17 Kartik, 2068 B.S.</p>",
+        "B": "<p>01 Asoj, 2066 B.S.</p>",
+        "C": "<p>14 Shrawan, 2070 B.S.</p>",
+        "D": "<p>18 Magh, 2072 B.S.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the 'Hello Sarkar' portal was launched on 17 Kartik, 2068 B.S., as part of the government's initiative to enhance citizen engagement and service delivery.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 11607,
+      "question": "<p>तलका मध्ये कुन तत्वले सूचनामा पहुँच र पारदर्शिता सुनिश्चित गर्दछ? Which of the following element ensure the access in information and transparency?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>नागरिक बडापत्र &nbsp;Citizen's charter</p>",
+        "B": "<p>नमस्ते सरकार कार्यक्रम &nbsp;Hello Sarkar program</p>",
+        "C": "<p>सार्वजनिक सुनुवाइ &nbsp;Public hearing</p>",
+        "D": "<p>माथिका सबै &nbsp;All of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Access to information and transparency is ensured through various mechanisms such as Citizen's charters, Hello Sarkar programs, and public hearings. All these elements collectively promote transparency, making option D the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 90,
+      "id": 11606,
+      "question": "<p>सुशासनको लागि के आवश्यक छ? What is needed for good governance?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>जवाफदेहिता &nbsp;Accountability</p>",
+        "B": "<p>पारदर्शिता &nbsp;Transparency</p>",
+        "C": "<p>जिम्मेवारी &nbsp;Responsibility</p>",
+        "D": "<p>माथिका सबै &nbsp;All of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Good governance requires multiple elements, including accountability, transparency, and responsibility. Each of these components plays a critical role in ensuring effective governance, thus making option D, 'All of the above', the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 91,
+      "id": 11605,
+      "question": "<p>सुशासनको अवधारणा कुन दशकमा आयो? In which decade did the concept of good governance come?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1950 A.D.</p>",
+        "B": "<p>1970 A.D.</p>",
+        "C": "<p>1990 A.D.</p>",
+        "D": "<p>2000 A.D.</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The concept of good governance emerged prominently in the 1990s, influenced by global discussions on governance reforms. This decade marked a shift towards democratic governance and accountability, making option C the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 92,
+      "id": 11611,
+      "question": "<p>बेलायतमा कुशल र नागरिक-केन्द्रित सार्वजनिक सेवा वितरणको लागि नेक्स्ट स्टेप एजेन्सी कसले विकास गर्यो? Who developed Next Step Agency for the efficient and citizen-centric public service delivery in UK?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>जोन मेजर &nbsp;John Major</p>",
+        "B": "<p>मार्गरेट थ्याचर &nbsp;Margaret Thatcher</p>",
+        "C": "<p>डेभिड क्यामरुन &nbsp;David Cameron</p>",
+        "D": "<p>टोनी ब्लेयर &nbsp;Tony Blair</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the Next Step Agency was developed under the leadership of Prime Minister Margaret Thatcher, who emphasized efficiency in public services during her tenure.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 11612,
+      "question": "<p>नेपालमा मोबाइल सार्वजनिक सेवाको अवधारणा ................ मा विकसित भएको थियो। Concept of Mobile Public Service was evolved in Nepal in .................</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2050 B.S.</p>",
+        "B": "<p>2060 B.S.</p>",
+        "C": "<p>2070 B.S.</p>",
+        "D": "<p>2080 B.S.</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the concept of Mobile Public Service in Nepal was evolved in 2060 B.S., reflecting the government's effort to enhance accessibility and efficiency in public service delivery.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 15310,
+      "question": "<p>सार्वजनिक सेवा प्रवाह गर्दा ध्यान दिनुपर्ने मुख्य कुरा के हो?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>राजनीतिक नेतूत्व</p>",
+        "B": "<p>सेवाग्राही संख्या</p>",
+        "C": "<p>सेवा गुणस्तर, समय र लागत</p>",
+        "D": "<p>सेवा दिने निकाय</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The main concern when delivering public services is the quality of service, time, and cost.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 15309,
+      "question": "<p>यातायात व्यवस्था कार्यालय कुन तहको निकाय हो?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>केन्द्रीय</p>",
+        "B": "<p>सार्वजनिक-निजी</p>",
+        "C": "<p>प्रादेशिक</p>",
+        "D": "<p>स्थानिय</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is 'प्रादेशिक', which indicates that the traffic management office operates at the regional level.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 15308,
+      "question": "<p>नेपाल आयल नियमको स्थापना कहिले भएको हो?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>वि.सं. 2026 बैशाख 26</p>",
+        "B": "<p>वि.सं. 2027 पुष 27</p>",
+        "C": "<p>वि.सं. 2027 माघ 26</p>",
+        "D": "<p>वि.सं. 2028 पुष 26</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The Nepal Import Regulation was established in 2027 B.S. (2027 A.D.) during the month of push.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 15304,
+      "question": "<p>नेपाल आयल नियमको अध्याय को हुने व्यवस्था छ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अर्थ सचिव</p>",
+        "B": "<p>उद्योग सचिव</p>",
+        "C": "<p>उद्योग, वाणिज्य तथा आपूर्ति मन्त्री</p>",
+        "D": "<p>सचिव</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is 'उद्योग, वाणिज्य तथा आपूर्ति मन्त्री', which refers to the minister responsible for industry, commerce, and supply in Nepal.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 11616,
+      "question": "<p>नेपालमा हेलो सरकार पोर्टल कुन प्रधानमन्त्रीको कार्यकालदेखि सुरु भएको थियो? From which prime minister's tenure, Hello Sarkar portal was launched in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>सुशील कोइराला &nbsp;Sushil Koirala</p>",
+        "B": "<p>माधवकुमार नेपाल &nbsp;Madhav Kumar Nepal</p>",
+        "C": "<p>डा. बाबुराम भट्टाराई &nbsp;Dr. Baburam Bhattari</p>",
+        "D": "<p>के.पी. शर्मा ओली &nbsp;K.P. Sharma Oli</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the 'Hello Sarkar' portal was launched during the tenure of Prime Minister Dr. Baburam Bhattarai, who focused on improving public service access.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 25113,
+      "question": "Which of the following is an example of a regulatory public service?",
+      "question_image": null,
+      "options": {
+        "A": "Issuing licences",
+        "B": "Building bridges",
+        "C": "Providing housing",
+        "D": "Community mobilization"
+      },
+      "correct_answer": "A",
+      "solution": "Regulatory services include the implementation of laws, rules, regulations, route permits, and licences.",
+      "difficulty": 1
+    }
+  ]
+}

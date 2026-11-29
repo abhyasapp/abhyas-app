@@ -1,0 +1,1748 @@
+{
+  "subject": "General Reasoning (IQ)",
+  "chapter": "Number Classification",
+  "chapter_id": 713,
+  "count": 116,
+  "questions": [
+    {
+      "number": 1,
+      "id": 40737,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "1",
+        "B": "4",
+        "C": "20",
+        "D": "9"
+      },
+      "correct_answer": "C",
+      "solution": "1, 4 and 9 are perfect squares: \\(1^2, 2^2\\) and \\(3^2\\). The number 20 is not a perfect square.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 40753,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "146",
+        "D": "145"
+      },
+      "correct_answer": "C",
+      "solution": "1, 2 and 145 are factorions, meaning each equals the sum of the factorials of its digits. For example, \\(145=1!+4!+5!=1+24+120\\). But \\(146\\neq1!+4!+6!=745\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 40754,
+      "question": "Which number has a different number of positive factors from the remaining three?",
+      "question_image": null,
+      "options": {
+        "A": "8",
+        "B": "10",
+        "C": "14",
+        "D": "16"
+      },
+      "correct_answer": "D",
+      "solution": "8 has four positive factors: 1, 2, 4 and 8. Similarly, 10 has four factors and 14 has four factors. The number 16 has five positive factors: 1, 2, 4, 8 and 16.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 40915,
+      "question": "Which number is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "16",
+        "B": "48",
+        "C": "25",
+        "D": "36"
+      },
+      "correct_answer": "B",
+      "solution": "Three numbers are perfect squares:\n\\[16=4^2,\\quad 25=5^2,\\quad 36=6^2\\]\n48 is not a perfect square.\nAnswer: B. 48",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 40916,
+      "question": "Find the odd number out: 8, 100, 27, 64.",
+      "question_image": null,
+      "options": {
+        "A": "8",
+        "B": "100",
+        "C": "27",
+        "D": "64"
+      },
+      "correct_answer": "B",
+      "solution": "Three numbers are perfect cubes:\n\\[8=2^3,\\quad 27=3^3,\\quad 64=4^3\\]\n100 is not a perfect cube.\nAnswer: B. 100",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 40917,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "11",
+        "B": "21",
+        "C": "13",
+        "D": "17"
+      },
+      "correct_answer": "B",
+      "solution": "11, 13 and 17 are prime numbers because each has exactly two factors.\n21 is composite because:\n\\[21=3\\times7\\]\nAnswer: B. 21",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 40918,
+      "question": "Choose the odd number out: 14, 36, 21, 28.",
+      "question_image": null,
+      "options": {
+        "A": "14",
+        "B": "36",
+        "C": "21",
+        "D": "28"
+      },
+      "correct_answer": "B",
+      "solution": "Three numbers are divisible by 7:\n\\[14=7\\times2\\]\n\\[21=7\\times3\\]\n\\[28=7\\times4\\]\n36 is not divisible by 7.\nAnswer: B. 36",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 40919,
+      "question": "Which number is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "121",
+        "B": "180",
+        "C": "144",
+        "D": "169"
+      },
+      "correct_answer": "B",
+      "solution": "Three numbers are perfect squares:\n\\[121=11^2,\\quad144=12^2,\\quad169=13^2\\]\n180 is not a perfect square.\nAnswer: B. 180",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 40920,
+      "question": "Find the odd one out: 24, 330, 60, 120.",
+      "question_image": null,
+      "options": {
+        "A": "24",
+        "B": "330",
+        "C": "60",
+        "D": "120"
+      },
+      "correct_answer": "B",
+      "solution": "Three numbers are products of three consecutive natural numbers:\n\\[24=2\\times3\\times4\\]\n\\[60=3\\times4\\times5\\]\n\\[120=4\\times5\\times6\\]\nThe next such product is:\n\\[5\\times6\\times7=210\\]\n330 does not follow this pattern.\nAnswer: B. 330",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 40921,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "9",
+        "B": "2",
+        "C": "3",
+        "D": "5"
+      },
+      "correct_answer": "A",
+      "solution": "2, 3 and 5 are prime numbers.\n9 is a composite number because:\n\\[9=3\\times3\\]\nAnswer: A. 9",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 40922,
+      "question": "Find the odd number out: 27, 64, 196, 125.",
+      "question_image": null,
+      "options": {
+        "A": "27",
+        "B": "64",
+        "C": "196",
+        "D": "125"
+      },
+      "correct_answer": "C",
+      "solution": "Three numbers are perfect cubes:\n\\[27=3^3,\\quad64=4^3,\\quad125=5^3\\]\n196 is not a perfect cube.\nAnswer: C. 196",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 40923,
+      "question": "Which number is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "15",
+        "B": "34",
+        "C": "21",
+        "D": "27"
+      },
+      "correct_answer": "B",
+      "solution": "Three numbers are divisible by 3:\n\\[15=3\\times5\\]\n\\[21=3\\times7\\]\n\\[27=3\\times9\\]\n34 is not divisible by 3.\nAnswer: B. 34",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 40924,
+      "question": "Choose the odd one out: 250, 32, 64, 128.",
+      "question_image": null,
+      "options": {
+        "A": "250",
+        "B": "32",
+        "C": "64",
+        "D": "128"
+      },
+      "correct_answer": "A",
+      "solution": "Three numbers are powers of 2:\n\\[32=2^5,\\quad64=2^6,\\quad128=2^7\\]\n250 is not a power of 2.\nAnswer: A. 250",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 40752,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "13",
+        "B": "91",
+        "C": "31",
+        "D": "17"
+      },
+      "correct_answer": "B",
+      "solution": "13, 31 and 17 are prime numbers. The number 91 is composite because \\(91=7\\times13\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 40751,
+      "question": "Which number is not an Armstrong number? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "372",
+        "B": "153",
+        "C": "370",
+        "D": "371"
+      },
+      "correct_answer": "A",
+      "solution": "For a three-digit Armstrong number, the sum of the cubes of its digits equals the number. \\(153=1^3+5^3+3^3\\), \\(370=3^3+7^3+0^3\\), and \\(371=3^3+7^3+1^3\\). However, \\(372\\neq3^3+7^3+2^3=378\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 40750,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "19",
+        "B": "28",
+        "C": "37",
+        "D": "56"
+      },
+      "correct_answer": "D",
+      "solution": "The digit sums of 19, 28 and 37 are all 10. The digit sum of 56 is 11.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 40738,
+      "question": "Which number is different from the remaining three? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "125",
+        "B": "216",
+        "C": "343",
+        "D": "500"
+      },
+      "correct_answer": "D",
+      "solution": "125, 216 and 343 are consecutive perfect cubes: \\(5^3, 6^3\\) and \\(7^3\\). The number 500 is not a perfect cube.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 40739,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "596",
+        "B": "121",
+        "C": "242",
+        "D": "363"
+      },
+      "correct_answer": "A",
+      "solution": "121, 242 and 363 are multiples of 121: \\(121\\times1, 121\\times2\\) and \\(121\\times3\\). The number 596 is not a multiple of 121.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 40740,
+      "question": "Which number does not follow the pattern?",
+      "question_image": null,
+      "options": {
+        "A": "234",
+        "B": "568",
+        "C": "345",
+        "D": "456"
+      },
+      "correct_answer": "B",
+      "solution": "234, 345 and 456 consist of consecutive digits in ascending order. The number 568 does not follow this pattern because 5, 6 and 8 are not consecutive.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 40741,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "987",
+        "B": "876",
+        "C": "653",
+        "D": "765"
+      },
+      "correct_answer": "C",
+      "solution": "987, 876 and 765 contain consecutive digits arranged in descending order. The number 653 does not, because the difference between 5 and 3 is 2.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 40742,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "102",
+        "B": "204",
+        "C": "306",
+        "D": "409"
+      },
+      "correct_answer": "D",
+      "solution": "102, 204 and 306 are multiples of 102: \\(102\\times1, 102\\times2\\) and \\(102\\times3\\). The number 409 is not a multiple of 102.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 40743,
+      "question": "Identify the number that is not divisible by 8. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "216",
+        "B": "328",
+        "C": "546",
+        "D": "432"
+      },
+      "correct_answer": "C",
+      "solution": "216 = \\(8\\times27\\), 328 = \\(8\\times41\\) and 432 = \\(8\\times54\\). But 546 is not divisible by 8 because its last three digits are not divisible by 8.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 40744,
+      "question": "Which number is not divisible by 11?",
+      "question_image": null,
+      "options": {
+        "A": "352",
+        "B": "683",
+        "C": "462",
+        "D": "572"
+      },
+      "correct_answer": "B",
+      "solution": "352 = \\(11\\times32\\), 462 = \\(11\\times42\\) and 572 = \\(11\\times52\\). The number 683 is not divisible by 11 because the alternating digit sum is \\(6-8+3=1\\), not 0 or a multiple of 11.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 40745,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "16",
+        "B": "28",
+        "C": "54",
+        "D": "44"
+      },
+      "correct_answer": "C",
+      "solution": "16, 28 and 44 are divisible by 4. The number 54 is not divisible by 4.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 40746,
+      "question": "Which number does not fit the pattern?",
+      "question_image": null,
+      "options": {
+        "A": "5",
+        "B": "10",
+        "C": "17",
+        "D": "35"
+      },
+      "correct_answer": "D",
+      "solution": "5, 10 and 17 follow the rule \\(n^2+1\\), for \\(n=2,3,4\\), respectively. The next number should be \\(5^2+1=26\\), not 35.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 40747,
+      "question": "Find the odd number out. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "34",
+        "B": "3",
+        "C": "8",
+        "D": "15"
+      },
+      "correct_answer": "A",
+      "solution": "3, 8 and 15 follow the pattern \\(n^2-1\\), for \\(n=2,3,4\\), respectively. The next number should be \\(5^2-1=24\\), not 34.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 40748,
+      "question": "Which number is not a perfect number?",
+      "question_image": null,
+      "options": {
+        "A": "6",
+        "B": "500",
+        "C": "28",
+        "D": "496"
+      },
+      "correct_answer": "B",
+      "solution": "A perfect number equals the sum of its proper positive divisors. For example, \\(1+2+3=6\\), \\(1+2+4+7+14=28\\), and the proper divisors of 496 also sum to 496. The number 500 is not perfect.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 40749,
+      "question": "Which number is not a palindromic square?",
+      "question_image": null,
+      "options": {
+        "A": "10201",
+        "B": "12321",
+        "C": "15625",
+        "D": "14641"
+      },
+      "correct_answer": "C",
+      "solution": "10201 = \\(101^2\\), 12321 = \\(111^2\\) and 14641 = \\(121^2\\). These are palindromic squares. Although 15625 = \\(125^2\\), its digits do not read the same forward and backward.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 40925,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "1",
+        "B": "4",
+        "C": "15",
+        "D": "9"
+      },
+      "correct_answer": "C",
+      "solution": "Three numbers are perfect squares:\n\\[1=1^2,\\quad4=2^2,\\quad9=3^2\\]\n15 is not a perfect square.\nAnswer: C. 15",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 40926,
+      "question": "Find the odd number out: 2, 31, 6, 12.",
+      "question_image": null,
+      "options": {
+        "A": "2",
+        "B": "31",
+        "C": "6",
+        "D": "12"
+      },
+      "correct_answer": "B",
+      "solution": "The numbers 2, 6 and 12 are products of two consecutive natural numbers:\n\\[1\\times2=2\\]\n\\[2\\times3=6\\]\n\\[3\\times4=12\\]\nThe next number in this pattern is 20, not 31.\nAnswer: B. 31",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 40942,
+      "question": "Find the odd number out: 10, 20, 150, 40.",
+      "question_image": null,
+      "options": {
+        "A": "10",
+        "B": "20",
+        "C": "150",
+        "D": "40"
+      },
+      "correct_answer": "C",
+      "solution": "The first three terms of the intended sequence double successively:\n\\[10,20,40,80,160,\\ldots\\]\n150 is not a power-of-two multiple of 10.\nAnswer: C. 150",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 40943,
+      "question": "Which number is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "7",
+        "B": "12",
+        "C": "17",
+        "D": "22"
+      },
+      "correct_answer": "D",
+      "solution": "The first three numbers form an arithmetic progression with common difference 5:\n\\[7,12,17\\]\nThe next term should be:\n\\[17+5=22\\]\nCorrection: all four numbers follow the same arithmetic progression, so there is no odd one out in this question.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 40944,
+      "question": "Find the odd number out: 1, 2, 100, 6.",
+      "question_image": null,
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "100",
+        "D": "6"
+      },
+      "correct_answer": "C",
+      "solution": "The numbers 1, 2 and 6 are factorials:\n\\[1!=1,\\quad2!=2,\\quad3!=6\\]\n100 is not a factorial value.\nAnswer: C. 100",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 40945,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "4",
+        "B": "64",
+        "C": "9",
+        "D": "25"
+      },
+      "correct_answer": "B",
+      "solution": "4, 9 and 25 are squares of prime numbers:\n\\[2^2=4,\\quad3^2=9,\\quad5^2=25\\]\n64 is the square of 8, which is not prime.\nAnswer: B. 64",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 40946,
+      "question": "Find the odd number out: 9, 16, 50, 25.",
+      "question_image": null,
+      "options": {
+        "A": "9",
+        "B": "16",
+        "C": "50",
+        "D": "25"
+      },
+      "correct_answer": "C",
+      "solution": "Three numbers are consecutive perfect squares:\n\\[9=3^2,\\quad16=4^2,\\quad25=5^2\\]\n50 is not a perfect square.\nAnswer: C. 50",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 40947,
+      "question": "Which number is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "12",
+        "B": "18",
+        "C": "31",
+        "D": "24"
+      },
+      "correct_answer": "C",
+      "solution": "12, 18 and 24 are divisible by 6.\n31 is not divisible by 6.\nAnswer: C. 31",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 40948,
+      "question": "Find the odd number out: 14, 55, 28, 42.",
+      "question_image": null,
+      "options": {
+        "A": "14",
+        "B": "55",
+        "C": "28",
+        "D": "42"
+      },
+      "correct_answer": "B",
+      "solution": "Three numbers are multiples of 7:\n\\[14=7\\times2\\]\n\\[28=7\\times4\\]\n\\[42=7\\times6\\]\n55 is not divisible by 7.\nAnswer: B. 55",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 40949,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "11",
+        "B": "13",
+        "C": "21",
+        "D": "17"
+      },
+      "correct_answer": "C",
+      "solution": "11, 13 and 17 are prime numbers.\n21 is composite because:\n\\[21=3\\times7\\]\nAnswer: C. 21",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 40950,
+      "question": "Find the odd number out: 6, 10, 25, 15.",
+      "question_image": null,
+      "options": {
+        "A": "6",
+        "B": "10",
+        "C": "25",
+        "D": "15"
+      },
+      "correct_answer": "C",
+      "solution": "6, 10 and 15 are triangular numbers:\n\\[1+2+3=6\\]\n\\[1+2+3+4=10\\]\n\\[1+2+3+4+5=15\\]\n25 is not a triangular number.\nAnswer: C. 25",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 40951,
+      "question": "Which number is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "64",
+        "B": "125",
+        "C": "400",
+        "D": "216"
+      },
+      "correct_answer": "C",
+      "solution": "Three numbers are perfect cubes:\n\\[64=4^3,\\quad125=5^3,\\quad216=6^3\\]\n400 is not a perfect cube.\nAnswer: C. 400",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 40952,
+      "question": "Find the odd number out: 9, 27, 250, 81.",
+      "question_image": null,
+      "options": {
+        "A": "9",
+        "B": "27",
+        "C": "250",
+        "D": "81"
+      },
+      "correct_answer": "C",
+      "solution": "Three numbers are powers of 3:\n\\[9=3^2,\\quad27=3^3,\\quad81=3^4\\]\n250 is not a power of 3.\nAnswer: C. 250",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 40953,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "1234",
+        "B": "2345",
+        "C": "4568",
+        "D": "3456"
+      },
+      "correct_answer": "C",
+      "solution": "Three numbers contain consecutive digits in ascending order:\n\\[1234,\\quad2345,\\quad3456\\]\nThe next number should be 4567, not 4568.\nAnswer: C. 4568",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 40941,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "5",
+        "B": "11",
+        "C": "23",
+        "D": "94"
+      },
+      "correct_answer": "D",
+      "solution": "The first three numbers follow the pattern of doubling and adding 1:\n\\[5\\times2+1=11\\]\n\\[11\\times2+1=23\\]\nThe next number should be:\n\\[23\\times2+1=47\\]\n94 does not follow the pattern.\nAnswer: D. 94",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 40940,
+      "question": "Find the odd number out: 3, 7, 62, 15.",
+      "question_image": null,
+      "options": {
+        "A": "3",
+        "B": "7",
+        "C": "62",
+        "D": "15"
+      },
+      "correct_answer": "C",
+      "solution": "Three numbers are of the form \\(2^n-1\\):\n\\[2^2-1=3\\]\n\\[2^3-1=7\\]\n\\[2^4-1=15\\]\n62 does not follow this pattern. The next value would be 31.\nAnswer: C. 62",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 40939,
+      "question": "Which number is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "1",
+        "B": "8",
+        "C": "100",
+        "D": "27"
+      },
+      "correct_answer": "C",
+      "solution": "Three numbers are perfect cubes:\n\\[1=1^3,\\quad8=2^3,\\quad27=3^3\\]\n100 is not a perfect cube.\nAnswer: C. 100",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 40927,
+      "question": "Which number is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "27",
+        "B": "13",
+        "C": "17",
+        "D": "19"
+      },
+      "correct_answer": "A",
+      "solution": "13, 17 and 19 are prime numbers.\n27 is composite:\n\\[27=3\\times3\\times3\\]\nAnswer: A. 27",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 40928,
+      "question": "Find the odd number out: 17, 46, 26, 35.",
+      "question_image": null,
+      "options": {
+        "A": "17",
+        "B": "46",
+        "C": "26",
+        "D": "35"
+      },
+      "correct_answer": "B",
+      "solution": "The sum of the digits of three numbers is 8:\n\\[1+7=8\\]\n\\[2+6=8\\]\n\\[3+5=8\\]\nBut:\n\\[4+6=10\\]\nAnswer: B. 46",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 40929,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "23",
+        "B": "56",
+        "C": "32",
+        "D": "41"
+      },
+      "correct_answer": "B",
+      "solution": "The sum of the digits of three numbers is 5:\n\\[2+3=5,\\quad3+2=5,\\quad4+1=5\\]\nFor 56:\n\\[5+6=11\\]\nAnswer: B. 56",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 40930,
+      "question": "Find the odd number out: 123, 234, 357, 345.",
+      "question_image": null,
+      "options": {
+        "A": "123",
+        "B": "234",
+        "C": "357",
+        "D": "345"
+      },
+      "correct_answer": "C",
+      "solution": "In three numbers, the digits are consecutive and arranged in ascending order:\n\\[123,\\quad234,\\quad345\\]\nThe next number should be 456, not 357.\nAnswer: C. 357",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 40931,
+      "question": "Which number is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "987",
+        "B": "876",
+        "C": "643",
+        "D": "765"
+      },
+      "correct_answer": "C",
+      "solution": "Three numbers have consecutive descending digits:\n\\[987,\\quad876,\\quad765\\]\nThe next number should be 654, not 643.\nAnswer: C. 643",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 40932,
+      "question": "Choose the odd one out: 28, 54, 36, 44.",
+      "question_image": null,
+      "options": {
+        "A": "28",
+        "B": "54",
+        "C": "36",
+        "D": "44"
+      },
+      "correct_answer": "B",
+      "solution": "28, 36 and 44 are divisible by 4:\n\\[28\\div4=7\\]\n\\[36\\div4=9\\]\n\\[44\\div4=11\\]\n54 is not divisible by 4.\nAnswer: B. 54",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 40933,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "4",
+        "B": "9",
+        "C": "64",
+        "D": "25"
+      },
+      "correct_answer": "C",
+      "solution": "4, 9 and 25 are squares of prime numbers:\n\\[4=2^2,\\quad9=3^2,\\quad25=5^2\\]\n64 is not the square of a prime number because:\n\\[64=8^2\\]\nAnswer: C. 64",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 40934,
+      "question": "Find the odd number out: 64, 125, 256, 216.",
+      "question_image": null,
+      "options": {
+        "A": "64",
+        "B": "125",
+        "C": "256",
+        "D": "216"
+      },
+      "correct_answer": "C",
+      "solution": "Three numbers are perfect cubes:\n\\[64=4^3,\\quad125=5^3,\\quad216=6^3\\]\n256 is not a perfect cube.\nAnswer: C. 256",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 40935,
+      "question": "Which number is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "25",
+        "B": "40",
+        "C": "62",
+        "D": "55"
+      },
+      "correct_answer": "C",
+      "solution": "25, 40 and 55 are divisible by 5.\n62 is not divisible by 5 because its last digit is neither 0 nor 5.\nAnswer: C. 62",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 40936,
+      "question": "Find the odd number out: 29, 57, 38, 47.",
+      "question_image": null,
+      "options": {
+        "A": "29",
+        "B": "57",
+        "C": "38",
+        "D": "47"
+      },
+      "correct_answer": "B",
+      "solution": "The sum of the digits of three numbers is 11:\n\\[2+9=11\\]\n\\[3+8=11\\]\n\\[4+7=11\\]\nBut:\n\\[5+7=12\\]\nAnswer: B. 57",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 40937,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "6",
+        "B": "24",
+        "C": "700",
+        "D": "120"
+      },
+      "correct_answer": "C",
+      "solution": "Three numbers are factorials of natural numbers:\n\\[3!=6,\\quad4!=24,\\quad5!=120\\]\n700 is not a factorial of a natural number.\nAnswer: C. 700",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 40938,
+      "question": "Find the odd number out: 6, 12, 41, 20.",
+      "question_image": null,
+      "options": {
+        "A": "6",
+        "B": "12",
+        "C": "41",
+        "D": "20"
+      },
+      "correct_answer": "C",
+      "solution": "Three numbers are products of two consecutive natural numbers:\n\\[2\\times3=6\\]\n\\[3\\times4=12\\]\n\\[4\\times5=20\\]\n41 does not follow this pattern.\nAnswer: C. 41",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 40954,
+      "question": "Find the odd number out: 7, 13, 21, 32.",
+      "question_image": null,
+      "options": {
+        "A": "7",
+        "B": "13",
+        "C": "21",
+        "D": "32"
+      },
+      "correct_answer": "D",
+      "solution": "The first three numbers follow the pattern \\(n^2+n+1\\):\n\\[2^2+2+1=7\\]\n\\[3^2+3+1=13\\]\n\\[4^2+4+1=21\\]\nThe next number should be:\n\\[5^2+5+1=31\\]\nTherefore, 32 is the odd number out.\nAnswer: D. 32",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 20506,
+      "question": "Select the number that does NOT fit the pattern: 6, 15, 28, 45, 66.",
+      "question_image": null,
+      "options": {
+        "A": "15",
+        "B": "28",
+        "C": "45",
+        "D": "66"
+      },
+      "correct_answer": "D",
+      "solution": "The sequence can be expressed as n(2n − 1): 2 × 3 = 6, 3 × 5 = 15, 4 × 7 = 28, and 5 × 9 = 45. The next term should be 6 × 11 = 66, so 66 actually follows the pattern. Therefore, the given question has no odd one out and should not be used without modification.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 40695,
+      "question": "Identify the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "123",
+        "B": "231",
+        "C": "412",
+        "D": "411"
+      },
+      "correct_answer": "C",
+      "solution": "The sum of the digits of 123, 231 and 411 is 6. Since 6 is divisible by 3, each number is divisible by 3. The digit sum of 412 is 7, so it is not divisible by 3.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 40696,
+      "question": "Which number is different from the remaining numbers?",
+      "question_image": null,
+      "options": {
+        "A": "12",
+        "B": "23",
+        "C": "45",
+        "D": "57"
+      },
+      "correct_answer": "D",
+      "solution": "In 12, 23, 34 and 45, the units digit is one greater than the tens digit. The number 57 does not follow this pattern because \\(7-5=2\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 40697,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "764",
+        "B": "321",
+        "C": "432",
+        "D": "654"
+      },
+      "correct_answer": "A",
+      "solution": "In 321, 432 and 654, the digits are in descending order with a difference of 1 between consecutive digits. In 764, the differences are 1 and 2.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 40698,
+      "question": "Which of the following numbers does not fit the group?",
+      "question_image": null,
+      "options": {
+        "A": "11",
+        "B": "56",
+        "C": "22",
+        "D": "44"
+      },
+      "correct_answer": "B",
+      "solution": "11, 22 and 44 consist of two identical digits. The digits of 56 are different.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 40699,
+      "question": "Identify the number that does not belong to the group.",
+      "question_image": null,
+      "options": {
+        "A": "4",
+        "B": "9",
+        "C": "81",
+        "D": "25"
+      },
+      "correct_answer": "C",
+      "solution": "4, 9 and 25 are squares of prime numbers: \\(2^2, 3^2\\) and \\(5^2\\). Although 81 is a perfect square, its square root, 9, is not prime.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 40700,
+      "question": "Which number is not an Armstrong number?",
+      "question_image": null,
+      "options": {
+        "A": "153",
+        "B": "370",
+        "C": "371",
+        "D": "415"
+      },
+      "correct_answer": "D",
+      "solution": "For a three-digit Armstrong number, the sum of the cubes of its digits equals the number. For example, \\(153=1^3+5^3+3^3\\). Similarly, 370 and 371 satisfy this property. But \\(4^3+1^3+5^3=190\\neq415\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 40701,
+      "question": "Find the odd number out. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "100",
+        "B": "1",
+        "C": "2",
+        "D": "24"
+      },
+      "correct_answer": "A",
+      "solution": "1, 2 and 24 are factorial numbers: \\(1!, 2!\\) and \\(4!\\). The next factorial after 24 is \\(5!=120\\), not 100.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 40702,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "18",
+        "B": "53",
+        "C": "27",
+        "D": "45"
+      },
+      "correct_answer": "B",
+      "solution": "18, 27 and 45 are multiples of 9. The number 53 is not divisible by 9.",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 40703,
+      "question": "Identify the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "19",
+        "B": "28",
+        "C": "65",
+        "D": "37"
+      },
+      "correct_answer": "C",
+      "solution": "The sum of the digits of 19, 28 and 37 is 10. The digit sum of 65 is 11, so it does not follow the same property.",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 40704,
+      "question": "Which number is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "14",
+        "B": "25",
+        "C": "47",
+        "D": "59"
+      },
+      "correct_answer": "D",
+      "solution": "In 14, 25, 36 and 47, the difference between the two digits is 3. In 59, the difference is 4.",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 40705,
+      "question": "Find the odd number out. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "54",
+        "B": "16",
+        "C": "28",
+        "D": "44"
+      },
+      "correct_answer": "A",
+      "solution": "16, 28 and 44 are divisible by 4. The number 54 is not divisible by 4.",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 40706,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "31",
+        "B": "81",
+        "C": "41",
+        "D": "61"
+      },
+      "correct_answer": "B",
+      "solution": "31, 41 and 61 are prime numbers. The number 81 is composite because \\(81=9\\times9\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 40694,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "121",
+        "B": "567",
+        "C": "232",
+        "D": "343"
+      },
+      "correct_answer": "B",
+      "solution": "121, 232 and 343 read the same from left to right and right to left. Such numbers are called palindromic numbers. The number 567 is not a palindrome.",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 40693,
+      "question": "Find the odd number out. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "65",
+        "B": "22",
+        "C": "33",
+        "D": "44"
+      },
+      "correct_answer": "A",
+      "solution": "22, 33 and 44 are multiples of 11. The number 65 is not divisible by 11.",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 40692,
+      "question": "Which number is different from the other three?",
+      "question_image": null,
+      "options": {
+        "A": "4",
+        "B": "6",
+        "C": "12",
+        "D": "31"
+      },
+      "correct_answer": "D",
+      "solution": "4, 6 and 12 are products of two consecutive positive integers: \\(1\\times4\\) is not consecutive, so instead observe that 4 does not fit this rule. Correction: this item is based on pronic numbers and must use 2, 6, 12 and 31. The pronic numbers are \\(1\\times2=2\\), \\(2\\times3=6\\) and \\(3\\times4=12\\); 31 is not pronic.",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 20507,
+      "question": "Which of the following numbers is different from the remaining three?",
+      "question_image": null,
+      "options": {
+        "A": "121",
+        "B": "169",
+        "C": "225",
+        "D": "289"
+      },
+      "correct_answer": "C",
+      "solution": "121 = 11², 169 = 13², and 289 = 17² are squares of prime numbers. 225 = 15², and 15 is not prime. Therefore, 225 is the odd one out.",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 20508,
+      "question": "Find the number that does not belong to the group.",
+      "question_image": null,
+      "options": {
+        "A": "14",
+        "B": "22",
+        "C": "34",
+        "D": "52"
+      },
+      "correct_answer": "D",
+      "solution": "14 = 2 × 7, 22 = 2 × 11, and 34 = 2 × 17. In each case, the number is twice a prime number. 52 = 2 × 26, and 26 is not prime. Therefore, 52 is the odd one out.",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 20509,
+      "question": "Which number is different from the others?",
+      "question_image": null,
+      "options": {
+        "A": "31",
+        "B": "43",
+        "C": "57",
+        "D": "73"
+      },
+      "correct_answer": "C",
+      "solution": "31, 43, and 73 are prime numbers. 57 is divisible by 3 because 57 = 3 × 19. Therefore, 57 is the only composite number and is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 20510,
+      "question": "Choose the number that does NOT belong to the following group.",
+      "question_image": null,
+      "options": {
+        "A": "8",
+        "B": "27",
+        "C": "64",
+        "D": "144"
+      },
+      "correct_answer": "D",
+      "solution": "8 = 2³, 27 = 3³, and 64 = 4³ are perfect cubes of consecutive integers. 144 is not a perfect cube. Therefore, 144 is the odd one out.",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 20511,
+      "question": "Identify the odd number out from the following set.",
+      "question_image": null,
+      "options": {
+        "A": "17",
+        "B": "37",
+        "C": "57",
+        "D": "97"
+      },
+      "correct_answer": "C",
+      "solution": "17, 37, and 97 are prime numbers. 57 is composite because it is divisible by 3 and 19. Therefore, 57 is the only number that does not belong to the group.",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 40685,
+      "question": "Find the odd number out. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "63",
+        "B": "16",
+        "C": "25",
+        "D": "49"
+      },
+      "correct_answer": "A",
+      "solution": "The numbers 16, 25 and 49 are perfect squares: \\(4^2, 5^2\\) and \\(7^2\\). The number 63 is not a perfect square.",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 40686,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "8",
+        "B": "100",
+        "C": "27",
+        "D": "125"
+      },
+      "correct_answer": "B",
+      "solution": "The numbers 8, 27 and 125 are perfect cubes: \\(2^3, 3^3\\) and \\(5^3\\). The number 100 is not a perfect cube.",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 40687,
+      "question": "Find the odd one out among the following numbers.",
+      "question_image": null,
+      "options": {
+        "A": "13",
+        "B": "17",
+        "C": "21",
+        "D": "23"
+      },
+      "correct_answer": "C",
+      "solution": "13, 17 and 23 are prime numbers. The number 21 is composite because \\(21=3\\times7\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 40688,
+      "question": "Which of the following numbers is different from the remaining three?",
+      "question_image": null,
+      "options": {
+        "A": "14",
+        "B": "21",
+        "C": "42",
+        "D": "36"
+      },
+      "correct_answer": "D",
+      "solution": "14, 21 and 42 are multiples of 7. The number 36 is not divisible by 7.",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 40689,
+      "question": "Find the number that does not belong to the group.",
+      "question_image": null,
+      "options": {
+        "A": "22",
+        "B": "3",
+        "C": "6",
+        "D": "15"
+      },
+      "correct_answer": "A",
+      "solution": "3, 6 and 15 are triangular numbers. They can be represented as \\(1+2\\), \\(1+2+3\\) and \\(1+2+3+4+5\\), respectively. The number 22 is not triangular.",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 40690,
+      "question": "Which number breaks the pattern of the following group? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "3",
+        "B": "12",
+        "C": "8",
+        "D": "5"
+      },
+      "correct_answer": "B",
+      "solution": "The numbers 3, 5 and 8 are consecutive terms of the Fibonacci sequence, in which each term is the sum of the previous two terms. The next term should be \\(5+8=13\\), not 12.",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 40691,
+      "question": "Identify the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "4",
+        "B": "8",
+        "C": "48",
+        "D": "32"
+      },
+      "correct_answer": "C",
+      "solution": "4, 8 and 32 are powers of 2: \\(2^2, 2^3\\) and \\(2^5\\). The number 48 is not a power of 2.",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 40707,
+      "question": "Identify the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "4",
+        "B": "9",
+        "C": "27",
+        "D": "25"
+      },
+      "correct_answer": "C",
+      "solution": "4, 9 and 25 are squares of prime numbers. Each has exactly three positive factors. The number 27 has four positive factors: 1, 3, 9 and 27.",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 40708,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "16",
+        "B": "36",
+        "C": "64",
+        "D": "121"
+      },
+      "correct_answer": "D",
+      "solution": "16, 36 and 64 are squares of even integers: \\(4^2, 6^2\\) and \\(8^2\\). The number 121 is the square of the odd integer 11.",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 40724,
+      "question": "Which number is different from the remaining three?",
+      "question_image": null,
+      "options": {
+        "A": "5",
+        "B": "11",
+        "C": "25",
+        "D": "17"
+      },
+      "correct_answer": "C",
+      "solution": "5, 11 and 17 are prime numbers. The number 25 is composite because \\(25=5\\times5\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 40725,
+      "question": "Find the odd number out. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "18",
+        "B": "21",
+        "C": "29",
+        "D": "27"
+      },
+      "correct_answer": "C",
+      "solution": "18, 21 and 27 are Harshad numbers because each is divisible by the sum of its digits: \\(18\\div9=2\\), \\(21\\div3=7\\) and \\(27\\div9=3\\). The number 29 is not divisible by its digit sum, 11.",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 40726,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "5",
+        "B": "6",
+        "C": "25",
+        "D": "12"
+      },
+      "correct_answer": "D",
+      "solution": "5, 6 and 25 are automorphic numbers because their squares end with the original number: \\(5^2=25\\), \\(6^2=36\\) and \\(25^2=625\\). However, \\(12^2=144\\), which does not end in 12.",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 40727,
+      "question": "Identify the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "46",
+        "B": "9",
+        "C": "45",
+        "D": "55"
+      },
+      "correct_answer": "A",
+      "solution": "9, 45 and 55 are Kaprekar numbers. Their squares can be split into two parts whose sum equals the original number: \\(9^2=8+1\\), \\(45^2=20+25\\) and \\(55^2=30+25\\). But \\(46^2=2116\\), and \\(21+16=37\\neq46\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 40728,
+      "question": "Which number does not have exactly three positive factors?",
+      "question_image": null,
+      "options": {
+        "A": "4",
+        "B": "36",
+        "C": "9",
+        "D": "25"
+      },
+      "correct_answer": "B",
+      "solution": "4, 9 and 25 are squares of prime numbers and each has exactly three positive factors. The number 36 has nine positive factors.",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 40729,
+      "question": "Find the odd number out. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "12",
+        "B": "18",
+        "C": "22",
+        "D": "20"
+      },
+      "correct_answer": "C",
+      "solution": "12, 18 and 20 are abundant numbers because the sum of their proper positive divisors exceeds the number itself. For 22, the sum of proper divisors is \\(1+2+11=14\\), which is less than 22.",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 40730,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "13",
+        "B": "21",
+        "C": "34",
+        "D": "54"
+      },
+      "correct_answer": "D",
+      "solution": "13, 21 and 34 are consecutive Fibonacci numbers. The next Fibonacci number after 34 is \\(21+34=55\\), not 54.",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 40731,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "100",
+        "B": "1",
+        "C": "2",
+        "D": "6"
+      },
+      "correct_answer": "A",
+      "solution": "1, 2 and 6 are factorial numbers: \\(1!, 2!\\) and \\(3!\\). The next factorial number is \\(4!=24\\), not 100.",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 40732,
+      "question": "Which number is different from the remaining three?",
+      "question_image": null,
+      "options": {
+        "A": "16",
+        "B": "600",
+        "C": "81",
+        "D": "256"
+      },
+      "correct_answer": "B",
+      "solution": "16, 81 and 256 are fourth powers: \\(2^4, 3^4\\) and \\(4^4\\). The number 600 is not a fourth power.",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 40733,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "123",
+        "B": "132",
+        "C": "224",
+        "D": "213"
+      },
+      "correct_answer": "C",
+      "solution": "For 123, 132 and 213, the sum of the digits equals their product: \\(1+2+3=1\\times2\\times3=6\\). For 224, the digit sum is 8, while the digit product is 16.",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 40734,
+      "question": "Which number does not belong to the group? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "31",
+        "B": "62",
+        "C": "93",
+        "D": "125"
+      },
+      "correct_answer": "D",
+      "solution": "31, 62 and 93 are consecutive multiples of 31: \\(31\\times1, 31\\times2\\) and \\(31\\times3\\). The number 125 is not a multiple of 31.",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 40735,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "162",
+        "B": "9",
+        "C": "27",
+        "D": "81"
+      },
+      "correct_answer": "A",
+      "solution": "9, 27 and 81 are powers of 3: \\(3^2, 3^3\\) and \\(3^4\\). The number 162 is not a power of 3.",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 40723,
+      "question": "Find the number that does not belong to the group.",
+      "question_image": null,
+      "options": {
+        "A": "56",
+        "B": "18",
+        "C": "27",
+        "D": "36"
+      },
+      "correct_answer": "A",
+      "solution": "The digit sums of 18, 27 and 36 are all 9. The digit sum of 56 is 11.",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 40722,
+      "question": "Which number is different from the remaining three? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "123",
+        "B": "222",
+        "C": "321",
+        "D": "314"
+      },
+      "correct_answer": "D",
+      "solution": "123, 222 and 321 have digit sums of 6, so they are divisible by 3. The digit sum of 314 is 8, so it is not divisible by 3.",
+      "difficulty": 1
+    },
+    {
+      "number": 103,
+      "id": 40721,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "121",
+        "B": "232",
+        "C": "456",
+        "D": "343"
+      },
+      "correct_answer": "C",
+      "solution": "121, 232 and 343 are palindromic numbers because they remain unchanged when their digits are reversed. The number 456 does not have this property.",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 40709,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "35",
+        "B": "26",
+        "C": "34",
+        "D": "62"
+      },
+      "correct_answer": "A",
+      "solution": "The product of the digits of 26, 34 and 62 is 12. However, the product of the digits of 35 is \\(3\\times5=15\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 40710,
+      "question": "Which number is different from the remaining three?",
+      "question_image": null,
+      "options": {
+        "A": "18",
+        "B": "52",
+        "C": "27",
+        "D": "45"
+      },
+      "correct_answer": "B",
+      "solution": "18, 27 and 45 are divisible by the sum of their digits: \\(18\\div9=2\\), \\(27\\div9=3\\) and \\(45\\div9=5\\). But 52 is not divisible by \\(5+2=7\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 106,
+      "id": 40711,
+      "question": "Find the odd number out. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "5",
+        "B": "10",
+        "C": "38",
+        "D": "17"
+      },
+      "correct_answer": "C",
+      "solution": "The numbers 5, 10, 17 and 26 follow the pattern \\(n^2+1\\), for \\(n=2,3,4,5\\), respectively. The next number should be \\(6^2+1=37\\), not 38.",
+      "difficulty": 1
+    },
+    {
+      "number": 107,
+      "id": 40712,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "7",
+        "B": "9",
+        "C": "11",
+        "D": "12"
+      },
+      "correct_answer": "D",
+      "solution": "7, 9, 11 and 15 are odd numbers that can each be expressed as the sum of two consecutive positive integers: \\(3+4\\), \\(4+5\\), \\(5+6\\) and \\(7+8\\). The number 12 cannot be expressed as the sum of two consecutive integers because such a sum is always odd.",
+      "difficulty": 1
+    },
+    {
+      "number": 108,
+      "id": 40713,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "16",
+        "B": "6",
+        "C": "10",
+        "D": "14"
+      },
+      "correct_answer": "A",
+      "solution": "6, 10 and 14 are products of two distinct prime numbers: \\(2\\times3\\), \\(2\\times5\\) and \\(2\\times7\\). The number 16 is \\(2^4\\), not a product of two distinct primes.",
+      "difficulty": 1
+    },
+    {
+      "number": 109,
+      "id": 40714,
+      "question": "Which number has a different number of positive factors from the remaining three?",
+      "question_image": null,
+      "options": {
+        "A": "12",
+        "B": "30",
+        "C": "18",
+        "D": "20"
+      },
+      "correct_answer": "B",
+      "solution": "12 has six factors: 1, 2, 3, 4, 6, 12. Similarly, 18 has six factors and 20 has six factors. But 30 has eight factors: 1, 2, 3, 5, 6, 10, 15 and 30.",
+      "difficulty": 1
+    },
+    {
+      "number": 110,
+      "id": 40715,
+      "question": "Find the odd number out. [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "180",
+        "B": "121",
+        "C": "144",
+        "D": "169"
+      },
+      "correct_answer": "A",
+      "solution": "121, 144 and 169 are perfect squares: \\(11^2, 12^2\\) and \\(13^2\\). The number 180 is not a perfect square.",
+      "difficulty": 1
+    },
+    {
+      "number": 111,
+      "id": 40716,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "8",
+        "B": "100",
+        "C": "27",
+        "D": "64"
+      },
+      "correct_answer": "B",
+      "solution": "8, 27 and 64 are perfect cubes: \\(2^3, 3^3\\) and \\(4^3\\). The number 100 is not a perfect cube.",
+      "difficulty": 1
+    },
+    {
+      "number": 112,
+      "id": 40717,
+      "question": "Find the number that is different from the remaining three.",
+      "question_image": null,
+      "options": {
+        "A": "17",
+        "B": "19",
+        "C": "27",
+        "D": "23"
+      },
+      "correct_answer": "C",
+      "solution": "17, 19 and 23 are prime numbers. The number 27 is composite because \\(27=3\\times9\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 40718,
+      "question": "Which number does not fit the group? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "14",
+        "B": "21",
+        "C": "35",
+        "D": "44"
+      },
+      "correct_answer": "D",
+      "solution": "14, 21 and 35 are multiples of 7. The number 44 is not divisible by 7.",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 40719,
+      "question": "Find the odd number out.",
+      "question_image": null,
+      "options": {
+        "A": "27",
+        "B": "6",
+        "C": "12",
+        "D": "20"
+      },
+      "correct_answer": "A",
+      "solution": "6, 12 and 20 are pronic numbers, each expressible as the product of two consecutive positive integers: \\(2\\times3, 3\\times4\\) and \\(4\\times5\\). The number 27 does not have this property.",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 40720,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "10",
+        "B": "32",
+        "C": "15",
+        "D": "21"
+      },
+      "correct_answer": "B",
+      "solution": "10, 15 and 21 are triangular numbers: \\(1+2+3+4=10\\), \\(1+2+3+4+5=15\\) and \\(1+2+3+4+5+6=21\\). The number 32 is not triangular.",
+      "difficulty": 1
+    },
+    {
+      "number": 116,
+      "id": 40736,
+      "question": "Which number does not belong to the group?",
+      "question_image": null,
+      "options": {
+        "A": "196",
+        "B": "300",
+        "C": "225",
+        "D": "256"
+      },
+      "correct_answer": "B",
+      "solution": "196, 225 and 256 are consecutive perfect squares: \\(14^2, 15^2\\) and \\(16^2\\). The number 300 is not a perfect square.",
+      "difficulty": 1
+    }
+  ]
+}

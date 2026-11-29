@@ -1,6 +1,5 @@
-// Open a file: reads .json question files the student picks from their own
-// computer — one file, several files, or the whole question-bank folder.
-// It must NOT re-list the chapter tree (that is Chapters' job).
+// Open a file: reads .json question files from this computer, or chapter files
+// hosted with the app (question-bank/). Both go through the same loader.
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { bootPage } from '../tools/lib/boot-page.mjs';
 import { ROOT } from './helpers/load-globals.js';
@@ -8,12 +7,19 @@ import { ROOT } from './helpers/load-globals.js';
 const FILE_A = JSON.stringify({ chapter: 'Estimating', questions: [{ q: 'Q one', options: ['a', 'b'], correct: 0 }] });
 const FILE_B = JSON.stringify({ chapter: 'Concrete', questions: [{ q: 'Q two', options: ['a', 'b'], correct: 1 }] });
 
+const INDEX = {
+  topics: [
+    { subject: 'GK', chapter: 'Geography', chapter_id: 1, count: 108, file: 'exametix\\topics\\ch1__gk_geo_id1.json' },
+    { subject: 'Technical', chapter: 'Concrete', chapter_id: 191, count: 836, file: 'exametix\\topics\\ch191__concrete_id191.json' }
+  ]
+};
+
 describe('Open a file — computer source', () => {
   let p;
   beforeAll(async () => { p = await bootPage(ROOT, 'user.html', { fetchReply: () => '[]' }); }, 120000);
   afterAll(() => p && p.close());
 
-  it('has file and folder pickers and no chapter-bank picker', async () => {
+  it('has file and folder pickers and no chapter-tree picker', async () => {
     const out = await p.ev(`(() => ({
       bank: typeof LOC.openBank + '|' + typeof LOC.fillBank + '|' + !!document.getElementById('loc-bank-file'),
       dir: !!document.getElementById('loc-dir'),
@@ -81,5 +87,77 @@ describe('Open a file — computer source', () => {
     })()`);
     expect(out.n).toBeFalsy();
     expect(out.pr).toBe(true);
+  });
+});
+
+describe('Open a file — hosted question bank', () => {
+  let p;
+  beforeAll(async () => { p = await bootPage(ROOT, 'user.html', { fetchReply: () => '[]' }); }, 120000);
+  afterAll(() => p && p.close());
+
+  const mock = `(() => {
+    const files = {
+      'question-bank/index.json': ${JSON.stringify(INDEX)},
+      'question-bank/ch1__gk_geo_id1.json': ${JSON.stringify({ chapter: 'Geography', questions: [{ q: 'Q geo', options: ['a', 'b'], correct: 0 }] })}
+    };
+    window.fetch = async (url) => {
+      const key = String(url).split('?')[0];
+      return files[key]
+        ? { ok: true, json: async () => files[key] }
+        : { ok: false, status: 404, json: async () => ({}) };
+    };
+  })()`;
+
+  it('lists hosted chapters grouped by subject and searches them', async () => {
+    const out = await p.ev(`(async () => {
+      ${mock};
+      LOC._topics = null;
+      await LOC.loadIndex();
+      const groups = [...document.querySelectorAll('#loc-repo-file optgroup')].map(g => g.label);
+      const all = [...document.querySelectorAll('#loc-repo-file option')].map(o => o.textContent);
+      LOC.fillFiles('concrete');
+      const only = [...document.querySelectorAll('#loc-repo-file option')].map(o => o.textContent);
+      LOC.fillFiles('');
+      return { groups, all, only };
+    })()`);
+    expect(out.groups).toEqual(['GK', 'Technical']);
+    expect(out.all).toContain('Geography — 108 q');
+    expect(out.only).toContain('Concrete — 836 q');
+    expect(out.only).not.toContain('Geography — 108 q');
+  });
+
+  it('fetches the chosen chapter by its flat file name and loads it', async () => {
+    const out = await p.ev(`(async () => {
+      ${mock};
+      LOC._topics = null;
+      S.localQs = null;
+      document.getElementById('loc-repo-file').value = '';
+      await LOC.loadIndex();
+      document.getElementById('loc-repo-file').value = '1';
+      await LOC.openRepo();
+      return {
+        n: (S.localQs || []).length,
+        label: LOC._label,
+        info: document.getElementById('loc-info').textContent,
+        pr: document.getElementById('loc-pr').disabled
+      };
+    })()`);
+    expect(out.n).toBe(1);
+    expect(out.label).toBe('Geography');
+    expect(out.info).toContain('1 question');
+    expect(out.pr).toBe(false);
+  });
+
+  it('with nothing chosen it fetches nothing', async () => {
+    const out = await p.ev(`(async () => {
+      ${mock};
+      LOC._topics = null;
+      await LOC.loadIndex();
+      document.getElementById('loc-repo-file').value = '';
+      const before = (S.localQs || []).length;
+      await LOC.openRepo();
+      return { before, after: (S.localQs || []).length };
+    })()`);
+    expect(out.after).toBe(out.before);
   });
 });

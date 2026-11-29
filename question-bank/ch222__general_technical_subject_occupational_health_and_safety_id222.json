@@ -1,0 +1,1223 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Occupational health and safety",
+  "chapter_id": 222,
+  "count": 81,
+  "questions": [
+    {
+      "number": 1,
+      "id": 34624,
+      "question": "Under Section 70 of the Labour Act, 2074, an employer must make arrangements to protect which group in relation to workplace safety?",
+      "question_image": null,
+      "options": {
+        "A": "Only permanent employees",
+        "B": "Only construction supervisors",
+        "C": "Non-workers entering, leaving or passing through the workplace",
+        "D": "Only registered contractors"
+      },
+      "correct_answer": "C",
+      "solution": "Section 70 requires employers to protect non-workers who enter, leave or pass through the workplace and to provide appropriate warnings about workplace hazards.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 34596,
+      "question": "Which condition is most likely to cause musculoskeletal disorders among construction workers?",
+      "question_image": null,
+      "options": {
+        "A": "Properly designed workstations",
+        "B": "Repeated awkward postures and manual handling",
+        "C": "Regular work breaks",
+        "D": "Use of suitable lifting equipment"
+      },
+      "correct_answer": "B",
+      "solution": "Repetitive movements, awkward postures, heavy lifting and excessive physical exertion can cause musculoskeletal disorders.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 34597,
+      "question": "What is the primary purpose of a banksman or signal person during crane operations?",
+      "question_image": null,
+      "options": {
+        "A": "To calculate the crane's fuel consumption",
+        "B": "To guide lifting operations and communicate with the crane operator",
+        "C": "To prepare material purchase orders",
+        "D": "To inspect concrete strength"
+      },
+      "correct_answer": "B",
+      "solution": "A trained signal person guides crane movements and helps maintain safe communication, particularly where the operator's visibility is restricted.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 34598,
+      "question": "What is the main danger of standing beneath a suspended load?",
+      "question_image": null,
+      "options": {
+        "A": "Exposure to sunlight",
+        "B": "Injury from a falling or swinging load",
+        "C": "Excessive noise exposure",
+        "D": "Reduced visibility due to dust"
+      },
+      "correct_answer": "B",
+      "solution": "A suspended load may fall, swing or shift unexpectedly, causing severe or fatal injuries.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 34599,
+      "question": "Which factor is most important when determining the safe working load of a crane?",
+      "question_image": null,
+      "options": {
+        "A": "Colour of the crane",
+        "B": "Load chart and operating configuration",
+        "C": "Number of workers at the site",
+        "D": "Age of the project"
+      },
+      "correct_answer": "B",
+      "solution": "A crane's safe lifting capacity depends on its load chart, boom length, operating radius, configuration and site conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 34600,
+      "question": "What is the purpose of a tag line during lifting operations?",
+      "question_image": null,
+      "options": {
+        "A": "To increase the lifting capacity",
+        "B": "To help control the movement and rotation of a suspended load",
+        "C": "To measure the weight of the load",
+        "D": "To connect electrical equipment"
+      },
+      "correct_answer": "B",
+      "solution": "A tag line helps workers guide and control load movement while maintaining a safe distance from the suspended load.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 34601,
+      "question": "Which safety measure is essential before demolition work begins? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Starting demolition from the foundation without assessment",
+        "B": "Conducting a structural assessment and identifying hazardous materials",
+        "C": "Removing all safety barriers",
+        "D": "Allowing public access to the demolition area"
+      },
+      "correct_answer": "B",
+      "solution": "A pre-demolition assessment identifies structural instability, hazardous materials, utilities and the appropriate demolition sequence.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 34602,
+      "question": "Why should utility services be isolated before demolition?",
+      "question_image": null,
+      "options": {
+        "A": "To reduce the building's weight",
+        "B": "To prevent electric shock, fire, flooding and gas-related hazards",
+        "C": "To increase demolition noise",
+        "D": "To improve material storage"
+      },
+      "correct_answer": "B",
+      "solution": "Isolation of electricity, gas, water and other services prevents dangerous releases and accidental contact during demolition.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 34603,
+      "question": "Which activity is classified as hot work?",
+      "question_image": null,
+      "options": {
+        "A": "Painting",
+        "B": "Welding and gas cutting",
+        "C": "Manual excavation",
+        "D": "Brick stacking"
+      },
+      "correct_answer": "B",
+      "solution": "Hot work involves activities that generate heat, sparks or flames and may ignite combustible materials.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 34595,
+      "question": "What is the most appropriate method for lifting a heavy object manually?",
+      "question_image": null,
+      "options": {
+        "A": "Bend the back and keep the legs straight",
+        "B": "Keep the load away from the body",
+        "C": "Bend the knees, keep the back in a stable position and hold the load close",
+        "D": "Twist the trunk while lifting"
+      },
+      "correct_answer": "C",
+      "solution": "Keeping the load close, bending the knees and avoiding twisting reduces excessive strain on the back and other body parts.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 34594,
+      "question": "Which instrument is used to measure illumination levels at a construction site?",
+      "question_image": null,
+      "options": {
+        "A": "Lux meter",
+        "B": "Sound level meter",
+        "C": "Barometer",
+        "D": "Tachometer"
+      },
+      "correct_answer": "A",
+      "solution": "A lux meter measures illuminance, which is the amount of light falling on a surface, expressed in lux.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 34586,
+      "question": "What is the purpose of a lockout-tagout (LOTO) procedure?",
+      "question_image": null,
+      "options": {
+        "A": "To prevent unauthorized entry into the site",
+        "B": "To isolate hazardous energy before maintenance or repair",
+        "C": "To improve equipment operating speed",
+        "D": "To identify construction materials"
+      },
+      "correct_answer": "B",
+      "solution": "LOTO isolates and secures energy sources so that machinery cannot unexpectedly start or release stored energy during maintenance.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 34587,
+      "question": "Which of the following is the most appropriate control for dust generated during concrete cutting?",
+      "question_image": null,
+      "options": {
+        "A": "Dry cutting without protection",
+        "B": "Water suppression or suitable local exhaust ventilation",
+        "C": "Increasing cutting speed",
+        "D": "Allowing dust to spread naturally"
+      },
+      "correct_answer": "B",
+      "solution": "Water suppression and local exhaust ventilation reduce airborne dust at its source and help limit worker exposure.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 34588,
+      "question": "What is the main purpose of a toolbox talk?",
+      "question_image": null,
+      "options": {
+        "A": "To discuss project profit",
+        "B": "To communicate specific safety risks and precautions before work",
+        "C": "To prepare the final project report",
+        "D": "To replace formal safety training"
+      },
+      "correct_answer": "B",
+      "solution": "A toolbox talk is a short, task-specific safety briefing that reminds workers of hazards and safe working procedures.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 34589,
+      "question": "Which condition is most likely to cause heat stress among construction workers?",
+      "question_image": null,
+      "options": {
+        "A": "Working in a cool and ventilated area",
+        "B": "Prolonged heavy work under high temperature and humidity",
+        "C": "Working during moderate weather",
+        "D": "Taking regular rest breaks"
+      },
+      "correct_answer": "B",
+      "solution": "High temperature, humidity, physical exertion and inadequate hydration increase the risk of heat-related illness.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 34590,
+      "question": "Which of the following is an effective measure to prevent heat-related illness?",
+      "question_image": null,
+      "options": {
+        "A": "Avoiding drinking water",
+        "B": "Providing drinking water, rest breaks and shade",
+        "C": "Increasing workload during peak heat",
+        "D": "Wearing unnecessary heavy clothing"
+      },
+      "correct_answer": "B",
+      "solution": "Hydration, adequate rest, shade and appropriate work scheduling help the body regulate temperature.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 34591,
+      "question": "Which occupational hazard is commonly associated with prolonged use of vibrating hand tools?",
+      "question_image": null,
+      "options": {
+        "A": "Hand-arm vibration syndrome",
+        "B": "Silicosis",
+        "C": "Dermatitis caused by sunlight",
+        "D": "Heat stroke"
+      },
+      "correct_answer": "A",
+      "solution": "Prolonged exposure to hand-transmitted vibration can damage nerves and blood vessels, causing hand-arm vibration syndrome.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 34592,
+      "question": "What is the main health effect of prolonged exposure to excessive noise?",
+      "question_image": null,
+      "options": {
+        "A": "Improved hearing sensitivity",
+        "B": "Noise-induced hearing loss",
+        "C": "Improved balance",
+        "D": "Increased lung capacity"
+      },
+      "correct_answer": "B",
+      "solution": "Repeated or prolonged exposure to excessive noise can permanently damage the inner ear and cause hearing loss.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 34593,
+      "question": "Which instrument is commonly used to measure workplace noise levels?",
+      "question_image": null,
+      "options": {
+        "A": "Lux meter",
+        "B": "Sound level meter",
+        "C": "Anemometer",
+        "D": "Theodolite"
+      },
+      "correct_answer": "B",
+      "solution": "A sound level meter measures sound pressure levels, commonly expressed in decibels (dB).",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 34604,
+      "question": "What is the most important precaution before carrying out hot work near combustible materials?",
+      "question_image": null,
+      "options": {
+        "A": "Increase the amount of combustible material",
+        "B": "Remove or protect combustible materials and provide suitable fire precautions",
+        "C": "Disable fire alarms",
+        "D": "Store fuel near the welding area"
+      },
+      "correct_answer": "B",
+      "solution": "Removing or shielding combustible materials, providing suitable firefighting equipment and controlling sparks reduce fire risk.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 34605,
+      "question": "What is the main purpose of a fire watch during hot work?",
+      "question_image": null,
+      "options": {
+        "A": "To monitor the worker's productivity",
+        "B": "To observe for fire and respond promptly during and after the work",
+        "C": "To operate the welding machine",
+        "D": "To inspect construction drawings"
+      },
+      "correct_answer": "B",
+      "solution": "A designated fire watch monitors the work area for ignition and smouldering fires during hot work and for the required period afterward.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 34616,
+      "question": "Under Section 69 of the Labour Act, 2074, who must bear the cost of safety-related facilities and equipment provided to workers?",
+      "question_image": null,
+      "options": {
+        "A": "The workers",
+        "B": "The employer",
+        "C": "The local community",
+        "D": "The workers' trade union"
+      },
+      "correct_answer": "B",
+      "solution": "The employer must provide necessary safety facilities and equipment without collecting any fee or charge from workers.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 34617,
+      "question": "Under Section 74 of Nepal's Labour Act, 2074, a Safety and Health Committee must be formed in an enterprise employing at least how many workers? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "10",
+        "B": "15",
+        "C": "20",
+        "D": "50"
+      },
+      "correct_answer": "C",
+      "solution": "Section 74 requires an enterprise employing 20 or more workers to form a Safety and Health Committee with worker representation. Workers supplied through labour suppliers are also counted.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 34618,
+      "question": "Under Section 73 of the Labour Act, 2074, which of the following is a duty of workers regarding occupational safety and health?",
+      "question_image": null,
+      "options": {
+        "A": "To ignore safety instructions during urgent work",
+        "B": "To use the personal safety equipment provided by the employer",
+        "C": "To purchase all safety equipment personally",
+        "D": "To operate machinery without training"
+      },
+      "correct_answer": "B",
+      "solution": "Workers must use provided personal safety equipment and operate workplace equipment safely according to instructions.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 34619,
+      "question": "Under Section 79 of the Labour Act, 2074, when a workplace accident causes injury or death, the employer must inform the concerned Office:",
+      "question_image": null,
+      "options": {
+        "A": "Immediately",
+        "B": "Within one month",
+        "C": "At the end of the financial year",
+        "D": "Only when requested by the worker"
+      },
+      "correct_answer": "A",
+      "solution": "Section 79 requires the employer to immediately report workplace accidents involving injury or death and cases of occupational disease to the concerned Office.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 34620,
+      "question": "Under Section 85 of Nepal's Labour Act, 2074, who is considered the employer for the purpose of obligations towards construction labourers? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only the government project office",
+        "B": "The person or organization undertaking or contracting the construction work",
+        "C": "Only the equipment supplier",
+        "D": "The local community"
+      },
+      "correct_answer": "B",
+      "solution": "Section 85 treats the person or organization undertaking or contracting the construction work as the employer for the purposes of the Act.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 34621,
+      "question": "Which of the following is a specific obligation towards construction labourers under Section 85 of the Labour Act, 2074?",
+      "question_image": null,
+      "options": {
+        "A": "Providing temporary accommodation where required, clean drinking water and necessary food items",
+        "B": "Providing only construction drawings",
+        "C": "Providing accommodation only to the project manager",
+        "D": "Allowing workers to arrange all safety facilities themselves"
+      },
+      "correct_answer": "A",
+      "solution": "Section 85 requires appropriate temporary accommodation for construction workers without nearby settlements, clean drinking water, necessary food items and suitable workplace safety arrangements.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 34622,
+      "question": "Under the Labour Rules, 2075, Rule 34 primarily deals with:",
+      "question_image": null,
+      "options": {
+        "A": "Contractor classification",
+        "B": "Formulation of occupational safety and health policy",
+        "C": "Payment of construction bills",
+        "D": "Procurement of construction materials"
+      },
+      "correct_answer": "B",
+      "solution": "Rule 34 requires the employer's occupational safety and health policy to address workplace-specific hazards, worker health, accidents, machinery operation and precautions for hazardous chemicals.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 34623,
+      "question": "Under Section 83 of the Labour Act, 2074, which authority may conduct sudden or periodic inspections of workplace safety arrangements? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Department of Roads only",
+        "B": "The concerned labour administration Office",
+        "C": "The construction contractor's accountant",
+        "D": "The workers' welfare fund"
+      },
+      "correct_answer": "B",
+      "solution": "Section 83 authorizes the concerned Office to conduct sudden or periodic inspections and issue directions to employers to address safety deficiencies.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 34615,
+      "question": "Under Section 68 of Nepal's Labour Act, 2074, who is responsible for formulating and implementing the occupational safety and health policy? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The contractor's workers",
+        "B": "The employer",
+        "C": "The local government",
+        "D": "The trade union only"
+      },
+      "correct_answer": "B",
+      "solution": "Section 68 requires the employer to formulate and implement a workplace safety and health policy and register it with the concerned Office.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 34614,
+      "question": "Which of the following is a lagging safety indicator?",
+      "question_image": null,
+      "options": {
+        "A": "Number of hazard-identification meetings",
+        "B": "Percentage of workers receiving safety induction",
+        "C": "Lost-time injury frequency",
+        "D": "Number of preventive safety inspections"
+      },
+      "correct_answer": "C",
+      "solution": "Lost-time injury frequency is a lagging indicator because it measures injuries that have already occurred.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 34606,
+      "question": "Which of the following is the safest approach to construction-site vehicle movement?",
+      "question_image": null,
+      "options": {
+        "A": "Allowing pedestrians and vehicles to use the same unmarked route",
+        "B": "Providing segregated pedestrian routes and controlled vehicle routes",
+        "C": "Reversing vehicles without warning",
+        "D": "Allowing unrestricted vehicle speed"
+      },
+      "correct_answer": "B",
+      "solution": "Separating pedestrian and vehicle routes reduces the risk of collisions and workers being struck by moving equipment.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 34607,
+      "question": "What is the main purpose of a safety net on a construction site?",
+      "question_image": null,
+      "options": {
+        "A": "To store construction materials",
+        "B": "To provide collective fall protection by catching falling persons or objects, as designed",
+        "C": "To support concrete formwork",
+        "D": "To improve site ventilation"
+      },
+      "correct_answer": "B",
+      "solution": "Properly installed safety nets provide passive protection by catching falling workers or objects within their designed capacity.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 34608,
+      "question": "What does ergonomics primarily aim to achieve?",
+      "question_image": null,
+      "options": {
+        "A": "To adapt work and equipment to human capabilities",
+        "B": "To increase physical workload",
+        "C": "To eliminate all construction machinery",
+        "D": "To reduce the number of safety inspections"
+      },
+      "correct_answer": "A",
+      "solution": "Ergonomics designs tasks, tools and workplaces to fit workers' physical and mental capabilities, reducing strain and improving safety.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 34609,
+      "question": "Which of the following is a biological hazard at a construction site?",
+      "question_image": null,
+      "options": {
+        "A": "Excessive vibration",
+        "B": "Exposure to contaminated wastewater",
+        "C": "Falling objects",
+        "D": "Excessive illumination"
+      },
+      "correct_answer": "B",
+      "solution": "Contaminated wastewater may contain pathogenic microorganisms that cause infections and other diseases.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 34610,
+      "question": "What is the main purpose of an emergency evacuation plan?",
+      "question_image": null,
+      "options": {
+        "A": "To increase construction productivity",
+        "B": "To ensure orderly and safe movement of people to designated safe areas",
+        "C": "To allocate project funds",
+        "D": "To replace emergency medical services"
+      },
+      "correct_answer": "B",
+      "solution": "An evacuation plan identifies escape routes, assembly points, responsibilities and procedures for safely leaving a hazardous area.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 34611,
+      "question": "What is the purpose of an assembly point during an emergency?",
+      "question_image": null,
+      "options": {
+        "A": "To store construction equipment",
+        "B": "To gather evacuated persons at a designated safe location",
+        "C": "To conduct welding activities",
+        "D": "To store hazardous chemicals"
+      },
+      "correct_answer": "B",
+      "solution": "An assembly point provides a safe location where evacuated workers can be accounted for after leaving the danger area.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 34612,
+      "question": "What is the main purpose of safety auditing?",
+      "question_image": null,
+      "options": {
+        "A": "To assess compliance with safety requirements and identify weaknesses",
+        "B": "To calculate the contractor's profit",
+        "C": "To determine project alignment",
+        "D": "To prepare material specifications"
+      },
+      "correct_answer": "A",
+      "solution": "A safety audit systematically examines safety arrangements, procedures and workplace practices to identify non-compliance and opportunities for improvement.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 34613,
+      "question": "Which statement best describes a leading safety indicator?",
+      "question_image": null,
+      "options": {
+        "A": "Number of accidents that have already occurred",
+        "B": "Number of safety inspections and training sessions conducted",
+        "C": "Number of lost-time injuries recorded",
+        "D": "Total compensation paid after accidents"
+      },
+      "correct_answer": "B",
+      "solution": "Leading indicators measure proactive safety activities that help prevent incidents, whereas lagging indicators measure events that have already occurred.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 34585,
+      "question": "What does a safety data sheet (SDS) primarily provide?",
+      "question_image": null,
+      "options": {
+        "A": "Chemical purchase prices",
+        "B": "Information about chemical hazards, handling, storage and emergency measures",
+        "C": "Construction material quantities",
+        "D": "Labour attendance records"
+      },
+      "correct_answer": "B",
+      "solution": "An SDS provides essential information about chemical hazards, safe handling, exposure controls, first aid, storage and emergency response.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 34584,
+      "question": "What is the primary purpose of Job Safety Analysis (JSA)? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "To estimate the project cost",
+        "B": "To identify hazards associated with each step of a job and determine control measures",
+        "C": "To calculate labour productivity",
+        "D": "To prepare construction drawings"
+      },
+      "correct_answer": "B",
+      "solution": "JSA breaks a job into steps, identifies potential hazards at each step and establishes suitable safety measures.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 34583,
+      "question": "Prolonged exposure to respirable crystalline silica dust may cause:",
+      "question_image": null,
+      "options": {
+        "A": "Silicosis",
+        "B": "Malaria",
+        "C": "Dengue",
+        "D": "Typhoid"
+      },
+      "correct_answer": "A",
+      "solution": "Inhalation of respirable crystalline silica can cause silicosis, a serious and potentially progressive lung disease.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 34555,
+      "question": "The hierarchy of hazard control gives the highest priority to:",
+      "question_image": null,
+      "options": {
+        "A": "Personal protective equipment",
+        "B": "Administrative controls",
+        "C": "Elimination",
+        "D": "Warning signs"
+      },
+      "correct_answer": "C",
+      "solution": "Elimination removes the hazard completely and is the most effective level in the hierarchy of controls.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 34556,
+      "question": "Which of the following is an example of substitution in hazard control?",
+      "question_image": null,
+      "options": {
+        "A": "Providing safety helmets",
+        "B": "Replacing a toxic chemical with a less hazardous one",
+        "C": "Installing warning signs",
+        "D": "Providing safety training"
+      },
+      "correct_answer": "B",
+      "solution": "Substitution involves replacing a hazardous material, process or equipment with a safer alternative.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 34557,
+      "question": "Which type of control physically separates workers from a hazard?",
+      "question_image": null,
+      "options": {
+        "A": "Administrative control",
+        "B": "Engineering control",
+        "C": "Personal protective equipment",
+        "D": "Safety induction"
+      },
+      "correct_answer": "B",
+      "solution": "Engineering controls isolate workers from hazards through physical barriers, machine guards, ventilation or enclosure.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 34558,
+      "question": "Which of the following is considered personal protective equipment (PPE)?",
+      "question_image": null,
+      "options": {
+        "A": "Machine guard",
+        "B": "Safety helmet",
+        "C": "Safety railing",
+        "D": "Exhaust ventilation"
+      },
+      "correct_answer": "B",
+      "solution": "A safety helmet is PPE that protects the head against falling objects and certain impact hazards.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 34559,
+      "question": "Which PPE is primarily used to protect workers from excessive noise?",
+      "question_image": null,
+      "options": {
+        "A": "Safety goggles",
+        "B": "Earplugs",
+        "C": "Safety boots",
+        "D": "Dust mask"
+      },
+      "correct_answer": "B",
+      "solution": "Earplugs and earmuffs reduce workers' exposure to harmful noise levels.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 34560,
+      "question": "Which safety measure is most appropriate when working at height?",
+      "question_image": null,
+      "options": {
+        "A": "Using an ordinary ladder for every task",
+        "B": "Providing suitable fall protection",
+        "C": "Working without supervision",
+        "D": "Removing platform guardrails"
+      },
+      "correct_answer": "B",
+      "solution": "Suitable fall protection, such as guardrails, safety nets or properly anchored personal fall-arrest systems, helps prevent falls.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 34561,
+      "question": "What is the main function of a safety harness?",
+      "question_image": null,
+      "options": {
+        "A": "To protect against dust",
+        "B": "To prevent or arrest a worker's fall when used in a suitable system",
+        "C": "To protect against electrical noise",
+        "D": "To support heavy materials"
+      },
+      "correct_answer": "B",
+      "solution": "A full-body safety harness connects a worker to a suitable fall-arrest system designed to stop a fall.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 34562,
+      "question": "What is the primary purpose of guardrails on scaffolding?",
+      "question_image": null,
+      "options": {
+        "A": "To increase scaffold loading capacity",
+        "B": "To prevent workers from falling",
+        "C": "To support construction materials",
+        "D": "To improve ventilation"
+      },
+      "correct_answer": "B",
+      "solution": "Guardrails provide collective fall protection along exposed edges of working platforms.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 34554,
+      "question": "Which of the following is an example of a workplace hazard?",
+      "question_image": null,
+      "options": {
+        "A": "Proper housekeeping",
+        "B": "Safe working platform",
+        "C": "Exposed electrical wiring",
+        "D": "Adequate ventilation"
+      },
+      "correct_answer": "C",
+      "solution": "Exposed electrical wiring can cause electric shock, burns and fire, making it a workplace hazard.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 34553,
+      "question": "What is the primary objective of occupational health and safety (OHS) at a construction site?",
+      "question_image": null,
+      "options": {
+        "A": "To increase construction speed",
+        "B": "To prevent work-related injuries and illnesses",
+        "C": "To reduce the number of workers",
+        "D": "To minimize project documentation"
+      },
+      "correct_answer": "B",
+      "solution": "OHS aims to provide a safe and healthy working environment by preventing accidents, injuries and occupational diseases.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 5561,
+      "question": "Tractive coefficient of a Crawler truck in loose soil is ............",
+      "question_image": null,
+      "options": {
+        "A": "less than that of rubber tyre tractors",
+        "B": "more than it of rubber tyre tractors",
+        "C": "same as that of rubber tyre tractors",
+        "D": "all of these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the tractive coefficient of a crawler truck in loose soil is generally more than that of rubber tire tractors. This is due to the larger surface area of the tracks, which provides better grip in loose conditions.",
+      "difficulty": 2
+    },
+    {
+      "number": 54,
+      "id": 5563,
+      "question": "The construction equipment suitable for lifting and transportation is ............",
+      "question_image": null,
+      "options": {
+        "A": "lift truck",
+        "B": "winch crab",
+        "C": "spiral chute",
+        "D": "both 'a' and 'c'"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because both lift trucks and spiral chutes are suitable for lifting and transporting materials in construction. Lift trucks provide vertical lifting capabilities, while spiral chutes facilitate the movement of materials downwards.",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 6123,
+      "question": "The field of activities of an engineer includes ..........",
+      "question_image": null,
+      "options": {
+        "A": "estimation",
+        "B": "approval of construction plans by the local authority",
+        "C": "inspection and payment of work done by contractor",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the field of activities of an engineer encompasses estimation, approval of construction plans by the local authority, and inspection and payment of work done by the contractor. All these activities are integral to the engineering profession.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 6157,
+      "question": "Clamshells are used to remove loose material from inside ............",
+      "question_image": null,
+      "options": {
+        "A": "cofferdams",
+        "B": "pier foundations",
+        "C": "sewer manholes",
+        "D": "all the above"
+      },
+      "correct_answer": "D",
+      "solution": "Clamshells are versatile tools used for removing loose materials from various locations, including cofferdams, pier foundations, and sewer manholes. Therefore, option D is correct as it includes all applicable scenarios.",
+      "difficulty": 2
+    },
+    {
+      "number": 57,
+      "id": 6261,
+      "question": "Public procurement monitoring office (PPMO) can blacklist the bidders disobeying the code of conduct upto .......... years.",
+      "question_image": null,
+      "options": {
+        "A": "2",
+        "B": "3",
+        "C": "4",
+        "D": "5"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the Public Procurement Monitoring Office (PPMO) can blacklist bidders for up to 3 years for violating the code of conduct, ensuring compliance and integrity in procurement.",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 6340,
+      "question": "<p>Who is responsible for accident occurred at worksite?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Consultant</p>",
+        "B": "<p>Contractor</p>",
+        "C": "<p>Petty contractor</p>",
+        "D": "<p>Himself</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The responsibility for an accident at a worksite typically falls on the contractor, as they are in charge of the site and its safety protocols. Therefore, the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 59,
+      "id": 6380,
+      "question": "The effectiveness of explosion during increases by the process of ..........",
+      "question_image": null,
+      "options": {
+        "A": "squabbing",
+        "B": "stemming",
+        "C": "priming",
+        "D": "firing"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because stemming is the process that enhances the effectiveness of an explosion by containing the explosive gases. This containment increases the energy directed towards the rock, making option B the best choice.",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 6559,
+      "question": "The process of removal and loading of broken rock pieces from a tunnel is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "mucking",
+        "B": "forepoling",
+        "C": "jumboing",
+        "D": "bustering"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the process of removing and loading broken rock pieces from a tunnel is known as mucking. This term specifically refers to the excavation of material, confirming that option A is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 34563,
+      "question": "Who should inspect scaffolding before it is used?",
+      "question_image": null,
+      "options": {
+        "A": "Any visitor to the site",
+        "B": "A competent and authorized person",
+        "C": "Only the material supplier",
+        "D": "An untrained labourer"
+      },
+      "correct_answer": "B",
+      "solution": "A competent person should inspect scaffolding to identify defects, instability and unsafe conditions before use and at required intervals.",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 34564,
+      "question": "What is the major danger associated with unsupported deep excavations?",
+      "question_image": null,
+      "options": {
+        "A": "Excessive sunlight",
+        "B": "Soil collapse and burial of workers",
+        "C": "Noise pollution",
+        "D": "Concrete shrinkage"
+      },
+      "correct_answer": "B",
+      "solution": "Unstable excavation sides can collapse suddenly, trapping or burying workers. Appropriate protective systems are essential.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 34575,
+      "question": "What does a near miss refer to?",
+      "question_image": null,
+      "options": {
+        "A": "An incident that causes permanent disability",
+        "B": "An event that could have caused injury or damage but did not",
+        "C": "A planned safety inspection",
+        "D": "A completed first-aid treatment"
+      },
+      "correct_answer": "B",
+      "solution": "A near miss is an unplanned event that had the potential to cause harm but resulted in no actual injury or damage.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 34576,
+      "question": "Why is accident investigation conducted?",
+      "question_image": null,
+      "options": {
+        "A": "To assign blame without analysis",
+        "B": "To identify causes and prevent recurrence",
+        "C": "To stop all future construction projects",
+        "D": "To avoid maintaining safety records"
+      },
+      "correct_answer": "B",
+      "solution": "Accident investigation identifies immediate and underlying causes so that effective corrective and preventive measures can be taken.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 34577,
+      "question": "Which of the following is an unsafe act?",
+      "question_image": null,
+      "options": {
+        "A": "Working without required PPE",
+        "B": "Providing machine guards",
+        "C": "Maintaining clear access routes",
+        "D": "Following approved work procedures"
+      },
+      "correct_answer": "A",
+      "solution": "An unsafe act is a person's action or omission that increases the likelihood of an accident, such as ignoring required PPE.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 34578,
+      "question": "Which of the following is an unsafe condition?",
+      "question_image": null,
+      "options": {
+        "A": "Properly secured scaffolding",
+        "B": "Unprotected floor openings",
+        "C": "Adequate site lighting",
+        "D": "Clearly marked emergency exits"
+      },
+      "correct_answer": "B",
+      "solution": "Unprotected floor openings create a physical hazard that can cause workers to fall.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 34579,
+      "question": "What is the main purpose of safety induction for new construction workers?",
+      "question_image": null,
+      "options": {
+        "A": "To teach only construction costing",
+        "B": "To familiarize workers with site hazards and safety procedures",
+        "C": "To replace technical training",
+        "D": "To assign project profits"
+      },
+      "correct_answer": "B",
+      "solution": "Safety induction introduces workers to site-specific hazards, emergency procedures, PPE requirements and safe working practices.",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 34580,
+      "question": "Which practice is most effective in reducing slips, trips and falls at a construction site?",
+      "question_image": null,
+      "options": {
+        "A": "Keeping materials scattered",
+        "B": "Maintaining good housekeeping and clear walkways",
+        "C": "Leaving cables across access routes",
+        "D": "Storing waste near stairways"
+      },
+      "correct_answer": "B",
+      "solution": "Good housekeeping keeps access routes clear, controls waste and reduces tripping and slipping hazards.",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 34581,
+      "question": "What is the primary purpose of a first-aid facility at a construction site?",
+      "question_image": null,
+      "options": {
+        "A": "To replace professional medical treatment",
+        "B": "To provide immediate initial care to an injured or ill person",
+        "C": "To conduct routine construction inspections",
+        "D": "To store construction chemicals"
+      },
+      "correct_answer": "B",
+      "solution": "First aid provides immediate care to preserve life, prevent the condition from worsening and support recovery until further medical assistance is available.",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 34582,
+      "question": "Which of the following best describes an occupational disease?",
+      "question_image": null,
+      "options": {
+        "A": "An illness unrelated to work",
+        "B": "A disease caused or aggravated by workplace exposure",
+        "C": "An injury caused only by road accidents",
+        "D": "A temporary shortage of construction materials"
+      },
+      "correct_answer": "B",
+      "solution": "Occupational diseases develop due to exposure to workplace hazards, such as dust, chemicals, excessive noise or biological agents.",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 34574,
+      "question": "What is the main purpose of a permit-to-work system?",
+      "question_image": null,
+      "options": {
+        "A": "To increase the number of approvals for ordinary work",
+        "B": "To formally control hazardous work through specified precautions and authorization",
+        "C": "To replace all safety training",
+        "D": "To record daily attendance"
+      },
+      "correct_answer": "B",
+      "solution": "A permit-to-work system ensures that specified hazards are assessed and necessary precautions are implemented before high-risk work begins.",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 34573,
+      "question": "What should be done before a worker enters a potentially hazardous confined space?",
+      "question_image": null,
+      "options": {
+        "A": "Enter immediately to save time",
+        "B": "Test the atmosphere and implement an approved entry procedure",
+        "C": "Close all ventilation openings",
+        "D": "Send an untrained worker first"
+      },
+      "correct_answer": "B",
+      "solution": "Atmospheric testing, isolation, ventilation, permits where required, communication and rescue arrangements are essential before entry.",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 34565,
+      "question": "Why should excavated soil and materials be kept away from the edge of an excavation?",
+      "question_image": null,
+      "options": {
+        "A": "To improve site appearance",
+        "B": "To reduce surcharge loads and falling-material hazards",
+        "C": "To increase excavation depth",
+        "D": "To reduce soil moisture"
+      },
+      "correct_answer": "B",
+      "solution": "Spoil piles near excavation edges can increase pressure on the sides and may fall into the excavation.",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 34566,
+      "question": "Which of the following is a major electrical hazard at construction sites?",
+      "question_image": null,
+      "options": {
+        "A": "Properly insulated cables",
+        "B": "Effective earthing",
+        "C": "Damaged electrical insulation",
+        "D": "Properly installed circuit breakers"
+      },
+      "correct_answer": "C",
+      "solution": "Damaged insulation can expose live conductors and cause electric shock, burns or electrical fires.",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 34567,
+      "question": "What is the primary purpose of earthing in an electrical installation?",
+      "question_image": null,
+      "options": {
+        "A": "To increase supply voltage",
+        "B": "To provide a low-impedance path for fault current",
+        "C": "To reduce the number of electrical circuits",
+        "D": "To increase electrical resistance"
+      },
+      "correct_answer": "B",
+      "solution": "Earthing provides a fault-current path that helps protective devices operate and reduces electric-shock risk.",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 34568,
+      "question": "Which fire class generally involves ordinary combustible materials such as wood, paper and cloth?",
+      "question_image": null,
+      "options": {
+        "A": "Class A",
+        "B": "Class B",
+        "C": "Class C",
+        "D": "Class D"
+      },
+      "correct_answer": "A",
+      "solution": "Class A fires involve ordinary solid combustible materials such as wood, paper, textiles and many plastics.",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 34569,
+      "question": "Which fire extinguisher is generally suitable for energized electrical equipment fires?",
+      "question_image": null,
+      "options": {
+        "A": "Water jet extinguisher",
+        "B": "CO2 extinguisher",
+        "C": "Water bucket",
+        "D": "Wet cloth"
+      },
+      "correct_answer": "B",
+      "solution": "CO2 extinguishers are suitable for many energized electrical-equipment fires because they are non-conductive and leave no residue.",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 34570,
+      "question": "What is the first priority when a fire is discovered at a construction site?",
+      "question_image": null,
+      "options": {
+        "A": "Collect construction materials",
+        "B": "Raise the alarm and protect people",
+        "C": "Continue construction work",
+        "D": "Switch off all communication devices"
+      },
+      "correct_answer": "B",
+      "solution": "Raising the alarm and ensuring safe evacuation are the first priorities. Firefighting should only be attempted when safe and by trained persons.",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 34571,
+      "question": "A confined space is generally characterized by:",
+      "question_image": null,
+      "options": {
+        "A": "Unlimited ventilation and multiple exits",
+        "B": "Limited entry or exit and unsuitable conditions for continuous occupancy",
+        "C": "A large open working area",
+        "D": "A permanently safe atmosphere"
+      },
+      "correct_answer": "B",
+      "solution": "Confined spaces have restricted entry or exit and may contain atmospheric or physical hazards.",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 34572,
+      "question": "Which hazard is particularly associated with working inside manholes and sewer chambers?",
+      "question_image": null,
+      "options": {
+        "A": "Excessive daylight",
+        "B": "Toxic gases and oxygen deficiency",
+        "C": "High visibility",
+        "D": "Low atmospheric pressure only"
+      },
+      "correct_answer": "B",
+      "solution": "Sewer chambers may contain toxic gases such as hydrogen sulphide and may have oxygen-deficient or oxygen-enriched atmospheres.",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 5560,
+      "question": "<p>Which one of the following does not fall under the category hoisting equipment?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>chain hoist</p>",
+        "B": "<p>Jack</p>",
+        "C": "<p>Hoist winch</p>",
+        "D": "<p>Dragline</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because <strong>Dragline</strong> is a heavy-duty excavator used in civil engineering and surface mining operations primarily for horizontal material transport and excavation over large areas.</p>",
+      "difficulty": 2
+    }
+  ]
+}

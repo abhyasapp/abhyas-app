@@ -1,0 +1,938 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Linear measurement techniques",
+  "chapter_id": 246,
+  "count": 62,
+  "questions": [
+    {
+      "number": 1,
+      "id": 2186,
+      "question": "<p>Ranging in chain survey means ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>looking at an isolated</p>",
+        "B": "<p>establishing an intermediate point on the line</p>",
+        "C": "<p>determining the distance between end points</p>",
+        "D": "<p>determining the offset distance</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>In chain surveying, ranging refers to the process of establishing intermediate points along a survey line. This is crucial for ensuring that the line is straight and accurately measured. By placing these points, surveyors can maintain alignment and ensure that measurements between endpoints are precise. Therefore, the correct answer is B, as it directly describes the purpose of ranging in chain surveying.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 2,
+      "id": 3846,
+      "question": "<p>A 30 m chain after measuring a distance of 6000 m was found to be 10 cm more than the designated length. If the chain was standardised before the commencement of survey then the true length is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>6020 m</p>",
+        "B": "<p>6010 m</p>",
+        "C": "<p>5990 m</p>",
+        "D": "<p>5980 m</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Given:</p><p>\\[<br>L_n = 30 \\text{ m}, \\quad L_a = 30.10 \\text{ m}, \\quad L_m = 6000 \\text{ m}<br>\\]</p><p>Average chain length:</p><p>\\[<br>L_{avg} = \\frac{30 + 30.10}{2} = 30.05 \\text{ m}<br>\\]</p><p>Correction per chain:</p><p>\\[<br>= 30.05 - 30 = 0.05 \\text{ m}<br>\\]</p><p>Number of chains used:</p><p>\\[<br>N = \\frac{6000}{30} = 200<br>\\]</p><p>\\(Total correction:\\)</p><p>\\[<br>C = 200 \\times 0.05 = 10 \\text{ m}<br>\\]</p><p>\\[<br>\\boxed{\\text{True length} = 6000 + 10 = 6010 \\text{ m}}<br>\\]</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 3848,
+      "question": "<p>Hypotenusal allowance for a length of 50 m when the slope is 60° is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>17.32 m</p>",
+        "B": "<p>25 m</p>",
+        "C": "<p>37.5 m</p>",
+        "D": "<p>50 m</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Using the formula for hypotenusal allowance, we find that for a slope of 60°, the allowance is calculated as \\(50 \\times (sec(60°) - 1)\\).</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 4,
+      "id": 3479,
+      "question": "<p>Ceylon Ghat tracer can read slopes up to ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{1}{120}\\) to \\(\\frac{1}{6}\\)</p>",
+        "B": "<p>\\(\\frac{1}{6} \\text{ to } \\frac{1}{30}\\)</p>",
+        "C": "<p>\\(\\frac{1}{300} \\text{ to } \\frac{1}{2}\\)</p>",
+        "D": "<p>\\(\\frac{1}{500} \\text{ to } \\frac{1}{10}\\)</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>It is a specialized surveying tool designed for measuring ground slopes and setting out gradients (1 in 6 to 1 in 120) with high accuracy in hilly or mountainous terrain.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 5,
+      "id": 3813,
+      "question": "<p>The length of a link of Gunter's chain is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>20 cm</p>",
+        "B": "<p>1'</p>",
+        "C": "<p>0.66'</p>",
+        "D": "<p>2.065'</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The length of a link of Gunter's chain is defined as \\(0.66 feet\\) or \\(7.92 inches\\). This measurement is standardized and is used in surveying. Therefore, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 1935,
+      "question": "<p>Which of the following instrument is generally used for base line measurements?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Chain</p>",
+        "B": "<p>Metallic tape</p>",
+        "C": "<p>Steel tape</p>",
+        "D": "<p>Invar tape</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 3757,
+      "question": "<p>The error in measured length due to incorrect holding of chain is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>compensating error</p>",
+        "B": "<p>cumulative error</p>",
+        "C": "<p>instrumental error</p>",
+        "D": "<p>negative error</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 3767,
+      "question": "<p>It is more convenient and gives better results while measuring horizontal distance ...........… by stepping method.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>down the hill</p>",
+        "B": "<p>up the hill</p>",
+        "C": "<p>in plane areas</p>",
+        "D": "<p>all</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because measuring horizontal distance down the hill is more convenient. This is due to the reduced effort and the ability to maintain a consistent line of sight, making the measurements more accurate.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 3482,
+      "question": "<p>The angle of intersection of the horizon glass and index glass in an optical square is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>30°</p>",
+        "B": "<p>45°</p>",
+        "C": "<p>60°</p>",
+        "D": "<p>75°</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 3493,
+      "question": "<p>A well conditioned triangle has no angle less than ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>20°</p>",
+        "B": "<p>30°</p>",
+        "C": "<p>45°</p>",
+        "D": "<p>60°</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because a well-conditioned triangle, which is stable and not prone to numerical errors, typically has no angle less than 30° and not more than 120°. This ensures that the triangle is not too flat, maintaining a good shape for calculations.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 3498,
+      "question": "<p>The angle between two plane mirrors of optical square is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>20°</p>",
+        "B": "<p>30°</p>",
+        "C": "<p>45°</p>",
+        "D": "<p>60°</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the angle between two plane mirrors in an optical square is typically set at {45°}. This allows for the reflection of light to create a clear image, which is essential in optical instruments.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 2652,
+      "question": "<p>A 30 m chain after measuring a distance of 6000 m was found to be 10 cm more than the designated length. If the chain was standardized before the commencement of survey than the true length is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>6020 m</p>",
+        "B": "<p>6010 m</p>",
+        "C": "<p>5990 m</p>",
+        "D": "<p>5980 m</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Given:</p><p>\\begin{aligned}<br>\\text{Designated length of chain} &amp;= 30 \\text{ m} \\\\<br>\\text{Length of chain after measurement} &amp;= 30.10 \\text{ m} \\\\<br>\\text{Measured distance} &amp;= 6000 \\text{ m}<br>\\end{aligned}</p><p>Since the chain was correct at the beginning and became longer gradually,&nbsp;<br>the average length of chain is:</p><p>\\(<br>Average chain length = \\frac{30 + 30.10}{2} = 30.05 \\text{ m}<br>\\)</p><p>Formula:</p><p>\\(<br>\\text{True distance} = \\text{Measured distance} \\times&nbsp;<br>\\frac{\\text{Average chain length}}{\\text{Designated length}}<br>\\)</p><p>Calculation:</p><p>\\(<br>True distance = 6000 \\times \\frac{30.05}{30}<br>\\)</p><p>\\(<br>\\text{True distance} = 6000 \\times 1.00167<br>\\)</p><p>\\(<br>\\text{True distance} \\approx 6010 \\text{ m}<br>\\)</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 3918,
+      "question": "<p>Pick up the odd instrument</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp;prismatic compass</p>",
+        "B": "<p>theodolite</p>",
+        "C": "<p>box sextant</p>",
+        "D": "<p>dumpy level</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the dumpy level is primarily used for leveling and measuring horizontal angles, while the other instruments—prismatic compass, theodolite, and box sextant—are primarily used for measuring angles in surveying and navigation. The dumpy level does not have the same angular measurement capabilities as the other three instruments, making it the odd one out.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 14,
+      "id": 3911,
+      "question": "<p>If the angle between index glass and horizon glasses of a box sextant is \\(40°\\), the horizontal angle between A and B sighted by it is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(20^{ {°}}\\)</p>",
+        "B": "<p>\\(40^{ {°}}\\)</p>",
+        "C": "<p>\\(60^{ {°}}\\)</p>",
+        "D": "<p>\\(80^{ {°}}\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>To determine the horizontal angle between points A and B using a box sextant, we use the principle that the angle measured by the instrument is twice the angle between the mirrors.</p><p>Thus, the observed angle is:<br>\\[<br>\\theta = 2 \\times (\\text{angle between index glass and horizon glass}).<br>\\]</p><p>Given:<br>\\[<br>\\text{angle between mirrors} = 40^\\circ,<br>\\]</p><p>Therefore, the horizontal angle is:<br>\\[<br>\\theta = 2 \\times 40^\\circ = 80^\\circ.<br>\\]</p><p>Thus, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 9787,
+      "question": "Ranging in chain survey means ............",
+      "question_image": null,
+      "options": {
+        "A": "looking at an isolated",
+        "B": "establishing an intermediate point on the line",
+        "C": "determining the distance between end points",
+        "D": "determining the offset distance"
+      },
+      "correct_answer": "B",
+      "solution": "In chain surveying, ranging refers to the process of establishing an intermediate point on a line between two endpoints. This is essential for accurate measurements and layout, confirming that option B is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 2097,
+      "question": "<p>Direct ranging is possible only when the end stations are __________.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>close to each other</p>",
+        "B": "<p>not more than 100 m apart</p>",
+        "C": "<p>mutually intervisible</p>",
+        "D": "<p>located at highest points in the sea</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p><strong>Direct ranging</strong> is the process of locating intermediate points on a straight survey line <strong>when the two end stations can see each other</strong>.</p><p>Thus, direct ranging is possible only when the end stations are <strong>mutually intervisible</strong>.</p><p>Direct&nbsp;ranging&nbsp;is&nbsp;possible&nbsp;when&nbsp;the&nbsp;end&nbsp;stations&nbsp;are&nbsp;mutually&nbsp;intervisible.​</p><ul><li><strong>End stations visible to each other</strong> → <strong>Direct ranging</strong></li><li><strong>End stations not visible to each other</strong> → <strong>Indirect/reciprocal ranging</strong></li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 3481,
+      "question": "<p>If the angle between index glass and horizon glasses of a box sextant is 40° the horizontal angle between A and B sight by it is ............</p>",
+      "question_image": null,
+      "options": {
+        "D": "<p>80°</p>",
+        "A": "<p>20°</p>",
+        "B": "<p>40°</p>",
+        "C": "<p>60°</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The operation of a box sextant is based on the <strong>principle of double reflection</strong>. This principle states that when a ray of light is reflected consecutively from two plane mirrors (the index glass and the horizon glass), the angle between the first incident ray and the last reflected ray is <strong>twice the angle</strong> between the two mirrors.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 2650,
+      "question": "<p>A chain is made up mild steel or galvanized iron wire of diameter ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1 mm</p>",
+        "B": "<p>4 mm</p>",
+        "C": "<p>5 mm</p>",
+        "D": "<p>1 cm</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>A surveyor’s chain is typically made of galvanized mild steel or galvanized iron wire with a diameter of <strong>4 mm</strong>. Each chain consists of 100 or 150 of these links, which are connected by circular or oval wire rings to provide flexibility.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 1756,
+      "question": "<p>If the angle between index glass and horizon glasses of a box sextant is \\(40^\\circ\\), the horizontal angle between A and B sight by it is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(20^\\circ\\)</p>",
+        "B": "<p>\\(40^\\circ\\)</p>",
+        "C": "<p>\\(60^\\circ\\)</p>",
+        "D": "<p>\\(80^\\circ\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In a box sextant, the angle between the index glass and the horizon glass is half of the horizontal angle observed. Given that this angle is \\(40^\\circ\\), the horizontal angle between points A and B is calculated as follows:</p><p>\\[<br>\\text{Horizontal Angle} = 2 \\times 40^\\circ = 80^\\circ<br>\\]</p><p>Thus, the correct answer is D, which is \\(80^\\circ\\).</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 3753,
+      "question": "<p>Theory of probability is applied to ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>accidentals errors only</p>",
+        "B": "<p>cumulative errors only</p>",
+        "C": "<p>both accidental and cumulative errors</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The theory of probability is applied specifically to <strong>accidental (random) errors</strong> because of their unpredictable and statistical nature.&nbsp;</p><ul><li>&nbsp;<strong>Accidental Errors:</strong> These are random, unpredictable fluctuations caused by unknown factors like atmospheric changes or human observational limits. Because they follow a statistical pattern (typically a Normal or Gaussian Distribution), the theory of probability can be used to estimate the \"most probable value\" and minimize their impact through averaging.</li><li>&nbsp;<strong>Cumulative Errors:</strong> Also known as systematic errors, these follow definite mathematical or physical laws (e.g., a tape being too long). Since they are predictable and occur with a constant sign and magnitude under the same conditions, they are corrected using physical formulas or instrument calibration rather than probability theory.&nbsp;</li></ul><p><strong>Summary of Differences</strong></p><figure class=\"table\"><table><thead><tr><th><strong>Feature&nbsp;</strong></th><th><strong>Accidental Errors</strong></th><th><strong>Cumulative (Systematic) Errors</strong></th></tr></thead><tbody><tr><td><strong>Nature</strong></td><td>Random and unpredictable</td><td>Consistent and follows a pattern</td></tr><tr><td><strong>Treatment</strong></td><td>Applied Theory of Probability</td><td>Mathematical/Physical corrections</td></tr><tr><td><strong>Distribution</strong></td><td>Follows Normal Distribution</td><td>Does not follow statistical distribution</td></tr></tbody></table></figure>",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 3786,
+      "question": "<p>Measuring with a 30 m chain, 0.01 m too short, introduces ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>positive compensating error</p>",
+        "B": "<p>negative compensating error</p>",
+        "C": "<p>positive cumulative error</p>",
+        "D": "<p>negative cumulative error</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<ol><li><strong>Compensating errors-</strong> These are the errors that are liable to occur in both directions and tend to compensate. It is proportional to the square root of the length of the line.&nbsp;</li><li><strong>Cumulative errors-</strong> These are the errors that are liable to occur in the same direction and tend to accumulate. The errors thus considerably increase or decrease the actual measurements.&nbsp;</li><li><strong>Positive cumulative error</strong>- These are the errors that make the measured lengths more than the actual. Therefore the actual length can be found by subtracting the error from the measured length. These errors may be caused due to- The length of the chain is shorter than the standard length. Bending of links, knots in links, and removal of rings during adjustment of the chain, clogging of rings with mud etc. Not applying slope correction to the length measured along slopes. Not applying sag correction. Not applying temperature correction when the temperature during measurement is less than the standard temperature.</li><li><p>&nbsp;<strong>Negative cumulative errors</strong>- These are the errors that make the measurement length less than the actual. Therefore the actual length can be found by adding the error to the measured length. These errors may be caused due to the following reasons- The length of the chain is more than its standard length, which may be due to the flattening of rings, the opening of joints, etc. Not applying the temperature correction when the temperature during measurements is more than the standard temperature.&nbsp;</p><p>&nbsp;Here a 30 m chain which is 0.01 m too short is used which means the length of the chain is shorter than the standard length, so it will introduce a positive cumulative error.</p></li></ol>",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 1734,
+      "question": "<p>Reciprocal ranging is adopted when the following is encountered ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a dense forest</p>",
+        "B": "<p>a hillock</p>",
+        "C": "<p>a river</p>",
+        "D": "<p>a tall building</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 3464,
+      "question": "<p>The horizontal glass in an optical square is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>wholly silvered</p>",
+        "B": "<p>wholly un silvered</p>",
+        "C": "<p>one-fourth silvered and half un silvered</p>",
+        "D": "<p>half silvered and half un-silvered</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The horizontal glass (or horizon glass) in an optical square is <strong>half-silvered (or partially silvered and partially transparent)</strong>. It is fixed in the lower part of the instrument at a 45 degree angle to the index glass, allowing the user to view a distant object directly through the lower unsilvered part while simultaneously seeing a reflected image in the upper silvered part.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 3909,
+      "question": "<p>To instrument resembling an alidade is&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp;box sextant</p>",
+        "B": "<p>Ghat tracer</p>",
+        "C": "<p>&nbsp;tangent clinometer</p>",
+        "D": "<p>&nbsp;Abney level.</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>An instrument resembling an alidade is a tangent clinometer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 3914,
+      "question": "<p>An important rule in using pantograph is…</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>pointer, pencil and weight should fall in a straight line</p>",
+        "B": "<p>&nbsp;pointer should never be put on the short arm</p>",
+        "C": "<p>the arm on to which the weight is attached should never move</p>",
+        "D": "<p>&nbsp;pencil is always attached to the arm on which the scale is marked.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>An important rule in using a pantograph is that the pointer, pencil, and weight should fall in a straight line.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 2555,
+      "question": "<p>When the length of a chord is less than the peg interval, it is known as ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>small chord</p>",
+        "B": "<p>short chord</p>",
+        "C": "<p>sub-chord</p>",
+        "D": "<p>normal chord</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 2564,
+      "question": "<p>A metallic tape is made of ...........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>steel</p>",
+        "B": "<p>invar</p>",
+        "C": "<p>linen</p>",
+        "D": "<p>cloth and wires</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 2563,
+      "question": "<p>During chaining along a straight line, the leader of the party has 4 arrows in his hand while the follower has 6. Distance of the follower from the starting point is ...........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>4 chains</p>",
+        "B": "<p>6 chains</p>",
+        "C": "<p>120 m</p>",
+        "D": "<p>180 m</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Arrows are used for counting the number of chains while measuring a chain line. An arrow is inserted into the ground after every chain length measured on the ground. After completion of a chain the leader inserts an arrow and follower picked that one on next chaining operation. As the follower has 6 arrows so the distance between the follower and the starting point will be six chains.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 29,
+      "id": 1875,
+      "question": "For accurate work, the steel band should always be used in preference to chain because the steel band ..........",
+      "question_image": null,
+      "options": {
+        "A": "is lighter than chain",
+        "B": "is easier to handle",
+        "C": "is practically inextensible and is not liable to kinks when in use",
+        "D": "can be easily repaired in the field"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 1874,
+      "question": "The maximum tolerance in 20 m chain is ............",
+      "question_image": null,
+      "options": {
+        "A": "±2 mm",
+        "B": "±3 mm",
+        "C": "±5 mm",
+        "D": "±8 mm"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 1342,
+      "question": "<p>To use the Abney clinometer as Abney level the vernier should read&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(0^\\circ\\)</p>",
+        "B": "<p>&nbsp;\\(90^\\circ\\)</p>",
+        "C": "<p>&nbsp;\\(0^\\circ\\) or \\(180^\\circ\\)</p>",
+        "D": "<p>&nbsp;it is not possible to use clinometer as hand level.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>To use the Abney clinometer as an Abney level, the vernier should read \\(0^\\circ\\).</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 1844,
+      "question": "<p>An average length of a pace is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>60 cm</p>",
+        "B": "<p>80 cm</p>",
+        "C": "<p>100 cm</p>",
+        "D": "<p>120 cm</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 1340,
+      "question": "<p>Ceylon Ghat tracer can read slopes up to</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{1}{120}\\) to \\(\\frac{1}{6}\\) either way</p>",
+        "B": "<p>\\(\\frac{1}{6}\\) to \\(\\frac{1}{30}\\) either elevation or depression</p>",
+        "C": "<p>\\(\\frac{1}{300}\\) to \\(\\frac{1}{2}\\) rising or falling</p>",
+        "D": "<p>\\(\\frac{1}{500}\\) to \\(\\frac{1}{10}\\) upwards or downwards.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The Ceylon Ghat tracer is designed to read slopes ranging from \\(\\frac{1}{120}\\) to \\(\\frac{1}{6}\\) in either direction.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 34,
+      "id": 1341,
+      "question": "<p>For the Abney clinometer the semi-circular arc is graduated as&nbsp;</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp;\\(0^\\circ\\) to \\(180^\\circ\\)</p>",
+        "B": "<p>\\(0^\\circ\\) to \\(90^\\circ\\) to \\(0^\\circ\\)&nbsp;</p>",
+        "C": "<p>\\(90^\\circ\\) to \\(0^\\circ\\) to \\(90^\\circ\\)</p>",
+        "D": "<p>\\(0^\\circ\\) to \\(140^\\circ\\)</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The semi-circular arc of the Abney clinometer is graduated from \\(90^\\circ\\) to \\(0^\\circ\\) to \\(90^\\circ\\).</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 1781,
+      "question": "<p>Metric chains are generally available in ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10 m and 20 m length</p>",
+        "B": "<p>15 m and 20 m length</p>",
+        "C": "<p>20 m and 30 m length</p>",
+        "D": "<p>25 m and 100 m length</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 1795,
+      "question": "The correction for sag is ...........",
+      "question_image": null,
+      "options": {
+        "A": "always additive",
+        "B": "always subtractive",
+        "C": "always zero",
+        "D": "sometimes additive and sometimes subtractive"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 1843,
+      "question": "If \\(x\\) is the smallest division on the main scale and \\(n\\) are the number of divisions on the vernier, then the least count of the vernier is ............",
+      "question_image": null,
+      "options": {
+        "A": "\\(x + n\\)",
+        "B": "\\(x - n\\)",
+        "C": "\\(x \\times n\\)",
+        "D": "\\(\\frac{x}{n}\\)"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 1796,
+      "question": "Number of links per metre length of a chain are ...........",
+      "question_image": null,
+      "options": {
+        "A": "2",
+        "B": "5",
+        "C": "8",
+        "D": "10"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 1837,
+      "question": "<p>The method of measuring distance by pacing is chiefly used in ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>reconnaissance surveys</p>",
+        "B": "<p>preliminary surveys</p>",
+        "C": "<p>location surveys</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 1876,
+      "question": "The length of chain is measured from ............",
+      "question_image": null,
+      "options": {
+        "A": "center of one handle to center of other handle",
+        "B": "outside of one handle to outside of other handle",
+        "C": "outside of one handle to inside of other handle",
+        "D": "inside of one handle to inside of other handle"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 1893,
+      "question": "If the length of chain is found to be short on testing, it can be adjusted by ..........",
+      "question_image": null,
+      "options": {
+        "A": "straightening the links",
+        "B": "removing one or more circular rings",
+        "C": "closing the joints of the rings if opened out",
+        "D": "all of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 1898,
+      "question": "The permissible error in chaining for measurement with chain on rough or hilly ground is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1 in 100",
+        "B": "1 in 250",
+        "C": "1 in 500",
+        "D": "1 in 1000"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 2192,
+      "question": "<p>A 20 long chain when should not show an error exceeding ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2 mm per meter length and 5 mm in the overall length</p>",
+        "B": "<p>2 mm per meter length and 8 mm in the overall length</p>",
+        "C": "<p>2 mm per meter length and 20 mm in the overall length</p>",
+        "D": "<p>2 mm per meter length and 40 mm in the overall length</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p><strong>The unsuitability of chain</strong>:&nbsp;</p><ul><li>As being heavier, it sags considerably when suspended in the air.&nbsp;</li><li>It is suitable for ordinary work only because the length of links gets altered by shortening.&nbsp;</li><li>As per IS specifications <i><strong>every meter length</strong></i> of the chain should individually be accurate to within <strong>±2 mm</strong> when measured under a tension of 80 N (8 kgf).</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 2182,
+      "question": "<p>The difference in the length of an arc and its subtended chord on the earth surface for a distance of 18.2 km, is only ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1 cm</p>",
+        "B": "<p>5 cm</p>",
+        "C": "<p>10 cm</p>",
+        "D": "<p>100 cm</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Full clear explanation…&nbsp;</p><figure class=\"media\"><oembed url=\"https://youtu.be/G1zUaApZKoE?si=s03h9XsvyklJgPHi\"></oembed></figure>",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 2102,
+      "question": "A tape of length \\(l\\) and weight \\(W \\, \\text{kg/m}\\) is suspended at its ends with a pull of \\(p \\, \\text{kg}\\), the sag correction is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{l^3 W^2}{24P^2}\\)",
+        "B": "\\(\\frac{l^2 W^3}{24P^2}\\)",
+        "C": "\\(\\frac{l^2 W^2}{24P^3}\\)",
+        "D": "\\(\\frac{W^2}{24P}\\)"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 2095,
+      "question": "The instrument attached to the wheel of a vehicle in order to measure the distance travelled, is called __________.",
+      "question_image": null,
+      "options": {
+        "A": "passometer",
+        "B": "pedometer",
+        "C": "odometer",
+        "D": "speedometer"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 2094,
+      "question": "<p>An invar tape is generally used for accurate measurement of distance because it possesses a __________ coefficient of thermal expansion.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>zero</p>",
+        "B": "<p>low</p>",
+        "C": "<p>high</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 1971,
+      "question": "When the length of chain used in measuring distance is longer than the standard length, the error in measured distance will be ............",
+      "question_image": null,
+      "options": {
+        "A": "positive error",
+        "B": "negative error",
+        "C": "compensating error",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 1950,
+      "question": "<p>It is more difficult to obtain good results while measuring horizontal distance by stepping ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>up-hill</p>",
+        "B": "<p>down-hill</p>",
+        "C": "<p>in low undulations</p>",
+        "D": "<p>in plane areas</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Measuring horizontal distance while stepping up-hill is more challenging due to the incline affecting the accuracy of the measurement. When walking up a slope, the actual distance covered is greater than the horizontal distance, leading to potential errors. This is because the angle of elevation causes the measured distance to be longer than the horizontal projection, which can be calculated using trigonometric functions. Therefore, the correct answer is A: up-hill.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 1949,
+      "question": "<p>Greater accuracy in linear measurements, is obtained by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>tacheometry</p>",
+        "B": "<p>an invar tape</p>",
+        "C": "<p>direct taping</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p><strong>An invar tape</strong> provides the absolute highest precision and accuracy in linear surveying measurements. It is made from a specialized alloy consisting of 36% nickel and 64% steel. This specific composition results in an extremely low coefficient of thermal expansion, making the tape virtually immune to length fluctuations caused by temperature changes. Consequently, it is preferred for critical, high-precision tasks such as establishing geodetic baselines.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 1948,
+      "question": "Short offsets are measured with ..........",
+      "question_image": null,
+      "options": {
+        "A": "an ordinary chain",
+        "B": "an invar tape",
+        "C": "a metallic tape",
+        "D": "a steel tape"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 1936,
+      "question": "An invar tape is made of an alloy of ...........",
+      "question_image": null,
+      "options": {
+        "A": "copper and steel",
+        "B": "brass and nickel",
+        "C": "brass and steel",
+        "D": "nickel and steel"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 1902,
+      "question": "<p>Survey is conducted at 40° C and the measured length was 5 km. If the chain was standardized at 20° C and co-efficient of linear expansion of chain material is \\(0.3\\times 10^{-5}\\) /C, then the correct length is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>5000.15 m</p>",
+        "B": "<p>5000.30 m</p>",
+        "C": "<p>4999.70 m</p>",
+        "D": "<p>4999.85 m</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>To find the correct length of the chain at 20 degree , we use the formula for linear expansion:</p><p>\\[<br>\\Delta L = L_0 \\times \\alpha \\times \\Delta T<br>\\]</p><p>Where,<br>\\[<br>\\Delta T = 40^\\circ C - 20^\\circ C = 20^\\circ C<br>\\]<br>\\[<br>L_0 = 5000 \\, \\text{m}, \\quad \\alpha = 0.3 \\times 10^{-5} /^\\circ C<br>\\]</p><p>Substituting the values:</p><p>\\[<br>\\Delta L = 5000 \\times (0.3 \\times 10^{-5}) \\times 20<br>\\]</p><p>\\[<br>\\Delta L = 5000 \\times 6 \\times 10^{-5} = 0.30 \\, \\text{m}<br>\\]</p><p>Thus, the correct length is:</p><p>\\[<br>L = 5000 - 0.30 = 4999.70 \\, \\text{m}<br>\\]</p><p>Hence, the corrected length of the chain at 20 degree is:</p><p>\\[<br>\\boxed{4999.70 \\, \\text{m}}<br>\\]</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 54,
+      "id": 2655,
+      "question": "Handles are connected to the link by ..........",
+      "question_image": null,
+      "options": {
+        "A": "flexible joint",
+        "B": "rigid joint",
+        "C": "ball and stocks joint",
+        "D": "swivel joint"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 1770,
+      "question": "While measuring with a metallic tape of 30 m length pull should be applied ..........",
+      "question_image": null,
+      "options": {
+        "A": "1 kg",
+        "B": "2 kg",
+        "C": "3 kg",
+        "D": "4 kg"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 3471,
+      "question": "For the construction of highway (or railway) ...............",
+      "question_image": null,
+      "options": {
+        "A": "longitudinal section are required",
+        "B": "cross sections are required",
+        "C": "both longitudinal and cross sections are required",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "In highway or railway construction, both longitudinal and cross sections are necessary for proper planning and execution.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 3802,
+      "question": "<p>The length of chain is measured from ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>center of one handle to center of other handle</p>",
+        "B": "<p>outside of one handle to outside of other handle</p>",
+        "C": "<p>outside of one handle to inside of other handle</p>",
+        "D": "<p>inside of one handle to inside of other handle</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the length of a chain is typically measured from the outside of one handle to the outside of the other handle. This ensures that the entire length of the chain is accounted for, including the handles themselves.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 3485,
+      "question": "<p>The accuracy of measurement in chain surveying does not depend upon ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>length of the offset</p>",
+        "B": "<p>scale of the plotting</p>",
+        "C": "<p>importance of the features</p>",
+        "D": "<p>general layout of the chain lines</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The accuracy of chain surveying depends on offset length, plotting scale, and the general layout of chain lines, but not on the importance of the features being surveyed.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 3491,
+      "question": "<p>Reciprocal ranging is adopted when the following is encountered ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a dense forest</p>",
+        "B": "<p>a hillock</p>",
+        "C": "<p>a river</p>",
+        "D": "<p>a tall building</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because reciprocal ranging is typically used in surveying when dealing with obstacles like hills or hillocks that obstruct direct lines of sight. This method allows surveyors to measure angles and distances indirectly, ensuring accuracy despite the terrain.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 3800,
+      "question": "<p>The maximum tolerance in a 20 m chain is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>±2 mm</p>",
+        "B": "<p>±3 mm</p>",
+        "C": "<p>±5 mm</p>",
+        "D": "<p>±8 mm</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The maximum tolerance allowable for the metric chain are as follows:&nbsp;</p><p><i><strong>05 m chain ⇒ ± 3 mm&nbsp;</strong></i></p><p><i><strong>10 m chain ⇒ ± 3 mm&nbsp;</strong></i></p><p><i><strong>20 m chain ⇒ ± 5 mm</strong></i></p><p><i><strong>&nbsp;30 m chain ⇒ ± 8 mm&nbsp;</strong></i></p><h4>As per IS specifications every meter length of the chain should individually be accurate to within ±2 mm when measured under a tension of 80 N (8 kgf).</h4>",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 1946,
+      "question": "Normal tension is that pull which ............",
+      "question_image": null,
+      "options": {
+        "A": "is used at the time of standardizing the tape",
+        "B": "neutralizes the effect due to pull and sag",
+        "C": "makes the correction due to sag equal to zero",
+        "D": "makes the correction due to pull equal to zero"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 1934,
+      "question": "<p>Which of the following is not used in measuring perpendicular offsets?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Line ranger</p>",
+        "B": "<p>Steel tape</p>",
+        "C": "<p>Optical square</p>",
+        "D": "<p>Cross staff</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    }
+  ]
+}

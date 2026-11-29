@@ -1,0 +1,743 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Water cement ratio",
+  "chapter_id": 232,
+  "count": 49,
+  "questions": [
+    {
+      "number": 1,
+      "id": 5481,
+      "question": "<p>Workability of concrete is inversely proportional to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>time of transit</p>",
+        "B": "<p>the air in the mix</p>",
+        "C": "<p>water cement ratio</p>",
+        "D": "<p>size of aggregate</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 2,
+      "id": 4600,
+      "question": "For preparing ordinary concrete, the quantity of water used is ............",
+      "question_image": null,
+      "options": {
+        "A": "5% by weight of aggregate plus 20 % by weight of cement",
+        "B": "10% by weight of aggregate plus 10 % by weight of cement",
+        "C": "5% by weight of aggregate plus 30 % by weight of cement",
+        "D": "30% by weight of aggregate plus 10 % by weight of cement"
+      },
+      "correct_answer": "C",
+      "solution": "For ordinary concrete, the water-cement ratio is crucial for achieving desired strength and workability. The correct proportion is 5% by weight of aggregate plus 30% by weight of cement, making option C the correct choice.",
+      "difficulty": 2
+    },
+    {
+      "number": 3,
+      "id": 4598,
+      "question": "If the slump of concrete mix is 60 mm, its workability is ..........",
+      "question_image": null,
+      "options": {
+        "A": "very low",
+        "B": "low",
+        "C": "medium",
+        "D": "high"
+      },
+      "correct_answer": "C",
+      "solution": "A slump of 60 mm indicates a medium level of workability in concrete. This means the mix is workable enough for placement but not too fluid, making C the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 4595,
+      "question": "Strength of concrete increases with ..............",
+      "question_image": null,
+      "options": {
+        "A": "increase in water cement ratio",
+        "B": "increase in fineness of cement",
+        "C": "decrease in size of aggregate",
+        "D": "decrease in curing time"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because increasing the fineness of cement generally leads to better hydration and bonding, which enhances the strength of concrete. Finer particles provide a larger surface area for reactions with water.",
+      "difficulty": 2
+    },
+    {
+      "number": 5,
+      "id": 4591,
+      "question": "Strength of concrete increases with ..........",
+      "question_image": null,
+      "options": {
+        "A": "increase in water cement ratio",
+        "B": "increase in fineness of cement",
+        "C": "decrease in curing time",
+        "D": "decrease in size of aggregate"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the strength of concrete increases with the fineness of cement. Finer cement particles have a larger surface area, leading to better hydration and improved strength.",
+      "difficulty": 2
+    },
+    {
+      "number": 6,
+      "id": 4589,
+      "question": "As compared to ordinary Portland cement, use of pozzolanic cement ..........",
+      "question_image": null,
+      "options": {
+        "A": "reduces workability",
+        "B": "increases bleeding",
+        "C": "increases shrinkage",
+        "D": "increases strength"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the use of pozzolanic cement, compared to ordinary Portland cement, tends to increase shrinkage due to its finer particles and the chemical reactions that occur during hydration.",
+      "difficulty": 2
+    },
+    {
+      "number": 7,
+      "id": 4582,
+      "question": "Water required per bag of cement is ............",
+      "question_image": null,
+      "options": {
+        "A": "14 kg",
+        "B": "21 kg",
+        "C": "28 kg",
+        "D": "35 kg"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the standard water requirement per bag of cement is approximately 35 kg. This amount ensures adequate hydration for the cement to achieve its intended strength and durability.",
+      "difficulty": 2
+    },
+    {
+      "number": 8,
+      "id": 4581,
+      "question": "Placing of concrete should probably be done at a temperature of ............",
+      "question_image": null,
+      "options": {
+        "A": "10°C",
+        "B": "20°C",
+        "C": "23°C",
+        "D": "27 ± 2°C"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because placing concrete at a temperature of 27 ± 2°C is optimal for hydration and strength development. This temperature range helps ensure proper curing and minimizes the risk of thermal cracking.",
+      "difficulty": 2
+    },
+    {
+      "number": 9,
+      "id": 4568,
+      "question": "No shrinkage occurs if the concrete is placed in a relative humidity of ..........",
+      "question_image": null,
+      "options": {
+        "A": "100%",
+        "B": "85%",
+        "C": "70%",
+        "D": "50%"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because at 100% relative humidity, there is no evaporation of water from the concrete mix. This prevents shrinkage as the moisture content remains constant, ensuring the concrete maintains its intended volume.",
+      "difficulty": 2
+    },
+    {
+      "number": 10,
+      "id": 4567,
+      "question": "Common sugar can be suitably used ..........",
+      "question_image": null,
+      "options": {
+        "A": "to delay the setting time of concrete",
+        "B": "to increase the strength of concrete",
+        "C": "to accelerate the setting time of concrete",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because common sugar acts as a retarder in concrete, delaying the setting time. This property is beneficial in hot weather conditions, allowing for better workability and placement of concrete before it hardens.",
+      "difficulty": 2
+    },
+    {
+      "number": 11,
+      "id": 4561,
+      "question": "More water should not be added in the concrete mix so as to increase ..........",
+      "question_image": null,
+      "options": {
+        "A": "strength",
+        "B": "durability",
+        "C": "water cement ratio",
+        "D": "all of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because increasing the water-cement ratio reduces the strength and durability of concrete. Maintaining an optimal water-cement ratio is crucial for achieving desired concrete properties.",
+      "difficulty": 2
+    },
+    {
+      "number": 12,
+      "id": 4602,
+      "question": "<p>If 50 kg of fine aggregates and 100 kg of course aggregates are mixed in a concrete mix, whoose water cement ratio is 0.6, the weight of water required for harsh mix is __________.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>8 kg</p>",
+        "B": "<p>10 kg</p>",
+        "C": "<p>12 kg</p>",
+        "D": "<p>14 kg</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The weight of water required can be calculated using the formula: \\( \\text{Water} = \\text{Water-Cement Ratio} \\times \\text{Cement Weight} \\). Here, the cement weight can be derived from the total weight of aggregates.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 4606,
+      "question": "<p>To obtain cement dry powder, limestones and shales or their slurry is burnt in a rotary kiln at a temperature between ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1100°C and 1200°C</p>",
+        "B": "<p>1200°C and 1300°C</p>",
+        "C": "<p>1300°C and 1400°C</p>",
+        "D": "<p>1400°C and 1500°C</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the process of obtaining cement involves burning limestones and shales in a rotary kiln at temperatures between 1400°C and 1600°C, which is optimal for the formation of clinker.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 14,
+      "id": 5508,
+      "question": "Workability of concrete mix with low water cement ratio is determined by ..........",
+      "question_image": null,
+      "options": {
+        "A": "tensile strength test",
+        "B": "slump test",
+        "C": "compaction factor test",
+        "D": "flexural strength test"
+      },
+      "correct_answer": "C",
+      "solution": "The workability of a concrete mix with a low water-cement ratio is best determined by the compaction factor test. This test evaluates how well the concrete can be compacted, making C the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 15,
+      "id": 5215,
+      "question": "According to IS 456, the number of grades of concrete mix is ..........",
+      "question_image": null,
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "7"
+      },
+      "correct_answer": "D",
+      "solution": "According to IS 456, there are 7 grades of concrete mix defined. These grades include various classifications based on compressive strength, which are crucial for structural applications. Hence, the correct answer is D.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 4986,
+      "question": "If 50 kg of fine aggregates and 100 kg of coarse aggregates are mixed in a concrete, the water cement ratio is 0.6, the weight of water required for harsh mix is ..........",
+      "question_image": null,
+      "options": {
+        "A": "8 kg",
+        "B": "10 kg",
+        "C": "12 kg",
+        "D": "14 kg"
+      },
+      "correct_answer": "C",
+      "solution": "To find the weight of water required, we use the water-cement ratio formula. Given the total weight of aggregates is 150 kg (50 kg fine + 100 kg coarse), the weight of cement can be calculated as follows: for a harsh mix, the water required is 0.6 times the weight of cement. Assuming approximately 20 kg of cement is needed, the water required is \text{0.6} \times \text{20 kg} = 12 kg. Therefore, the answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 17,
+      "id": 4739,
+      "question": "<p>To hydrate 500 kg cement fully, water needed is __________.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>100 kg</p>",
+        "B": "<p>110 kg</p>",
+        "C": "<p>120 kg</p>",
+        "D": "<p>130 kg</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The amount of water needed for hydration can be calculated based on the water-cement ratio, typically around 0.4 to 0.6.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 18,
+      "id": 4625,
+      "question": "For batching 1 : 3 : 6 concrete mix by volume, the ingredients required per bag of 50 kg cement are ............",
+      "question_image": null,
+      "options": {
+        "A": "70 litres of sand and 120 litres of aggregates",
+        "B": "70 kg of sand and 140 litres of aggregates",
+        "C": "105 litres of sand and 140 litres of aggregates",
+        "D": "105 litres of sand and 210 litres of aggregates"
+      },
+      "correct_answer": "D",
+      "solution": "For a 1:3:6 concrete mix, the total volume of aggregates required per bag of 50 kg cement can be calculated. The ratio indicates that for every part of cement, there are 3 parts of sand and 6 parts of aggregates. This results in needing 105 litres of sand and 210 litres of aggregates. Thus, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 19,
+      "id": 4622,
+      "question": "<p>As compared to moist cured concrete, the permeability of steam cured concrete is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>more</p>",
+        "B": "<p>less</p>",
+        "C": "<p>same</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because steam-cured concrete typically has more permeability compared to moist-cured concrete due to accelerated hydration creating coarser pores, microcracks, and a weaker Interfacial Transition Zone (ITZ), leading to poorer long-term durability, though mineral admixtures can mitigate these negative effects.&nbsp;</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 20,
+      "id": 4621,
+      "question": "For a given water cement ratio, with passage of time, the permeability ............",
+      "question_image": null,
+      "options": {
+        "A": "increases",
+        "B": "decreases",
+        "C": "doesn't change",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because, with the passage of time, the permeability of concrete generally decreases. This is due to the continued hydration of cement particles, which fills voids and reduces the pathways for water and other substances.",
+      "difficulty": 2
+    },
+    {
+      "number": 21,
+      "id": 4620,
+      "question": "For a given degree of hydration, the effect of increasing water cement ratio in concrete ............",
+      "question_image": null,
+      "options": {
+        "A": "is to increase permeability",
+        "B": "is to decrease permeability",
+        "C": "doesn't change permeability",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because increasing the water-cement ratio in concrete leads to higher permeability. This occurs because a higher ratio results in more voids and capillary pores, allowing water and other substances to penetrate more easily.",
+      "difficulty": 2
+    },
+    {
+      "number": 22,
+      "id": 4619,
+      "question": "The maximum water cement ratio in plain concrete to ensure durability in mild exposure is limited to ............",
+      "question_image": null,
+      "options": {
+        "A": "0.5",
+        "B": "0.6",
+        "C": "0.65",
+        "D": "0.7"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the maximum water-cement ratio in plain concrete to ensure durability in mild exposure is limited to 0.7. This ratio helps in achieving sufficient strength and reducing permeability, thus enhancing durability.",
+      "difficulty": 2
+    },
+    {
+      "number": 23,
+      "id": 4618,
+      "question": "The total chloride content as percentage of mass of cement in concrete mix should be limited ............",
+      "question_image": null,
+      "options": {
+        "A": "0.06",
+        "B": "0.10",
+        "C": "0.16",
+        "D": "0.20"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the total chloride content in concrete should be limited to 0.16% of the mass of cement to prevent corrosion of reinforcing steel. This limit helps in maintaining the durability and longevity of concrete structures.",
+      "difficulty": 2
+    },
+    {
+      "number": 24,
+      "id": 4483,
+      "question": "The mixture of different ingredients of cement is burnt at ..........",
+      "question_image": null,
+      "options": {
+        "A": "1200°C",
+        "B": "1400°C",
+        "C": "1600°C",
+        "D": "1800°C"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the mixture of different ingredients of cement is typically burnt at around 1400°C. This high temperature is necessary to facilitate the chemical reactions that form clinker, the primary component of cement.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 4477,
+      "question": "The diameter of needle in vicats apparatus for the determination of initial setting time is prescribed as ............",
+      "question_image": null,
+      "options": {
+        "A": "0.5 mm",
+        "B": "1 mm",
+        "C": "5 mm",
+        "D": "10 mm"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the diameter of the needle used in the Vicat apparatus for determining the initial setting time of cement is prescribed to be 1 mm, ensuring accurate measurement during testing.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 4461,
+      "question": "<p>The percentage of the aggregate of F.M. 2.6 to be combined with coarse aggregate of F.M. 6.8 for obtaining the aggregate of F.M. 5.4 is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>20%</p>",
+        "B": "<p>40%</p>",
+        "C": "<p>50%</p>",
+        "D": "<p>60%</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To achieve an aggregate of F.M. 5.4, we can use the weighted average formula. Solving gives 50% fine aggregate, hence the answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 27,
+      "id": 4383,
+      "question": "Minimum water cement ratio required for full hydration of cement is ...",
+      "question_image": null,
+      "options": {
+        "A": "0.23",
+        "B": "0.36",
+        "C": "0.45",
+        "D": "0.60"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the minimum water-cement ratio required for full hydration of cement is approximately 0.36. This ratio ensures that all the cement particles can react with water for optimal strength development.",
+      "difficulty": 2
+    },
+    {
+      "number": 28,
+      "id": 4382,
+      "question": "<p>If the compacting factor of concrete is 0.90, then the workability according to IS is ...</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>very low</p>",
+        "B": "<p>low</p>",
+        "C": "<p>medium</p>",
+        "D": "<p>high</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<figure class=\"table\"><table><thead><tr><th>Compaction Factor</th><th>Workability</th></tr></thead><tbody><tr><td>0.75−0.80</td><td><strong>Very Low</strong></td></tr><tr><td>0.80−0.85</td><td><strong>Low</strong></td></tr><tr><td>0.85−0.92</td><td><strong>Medium</strong></td></tr><tr><td>&gt;0.92</td><td><strong>High</strong></td></tr></tbody></table></figure>",
+      "difficulty": 2
+    },
+    {
+      "number": 29,
+      "id": 4380,
+      "question": "<p>For a constant water cement ratio, decrease in aggregate cement ratio causes ...</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>increases in workability</p>",
+        "B": "<p>no change in workability</p>",
+        "C": "<p>decreases in workability</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because a increase in the aggregate cement ratio leads to less aggregate available for the same amount of cement, resulting in reduced workability. This is due to the increased cement paste content, which can lead to a stiffer mix.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 30,
+      "id": 4365,
+      "question": "To perform the initial setting time test, the water is added to the cement at the rate of .......... by weight of cement.",
+      "question_image": null,
+      "options": {
+        "A": "0.72 P",
+        "B": "0.78 P",
+        "C": "0.85 P",
+        "D": "0.95 P"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because for the initial setting time test, water is added to the cement at the rate of 0.85 P by weight of cement, which is necessary for proper hydration and setting.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 4364,
+      "question": "<p>The percentage of water for making a cement paste of normal consistency varies from ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>15 to 25%</p>",
+        "B": "<p>25 to 35%</p>",
+        "C": "<p>35 to 50%</p>",
+        "D": "<p>50 to 60%</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is C because the percentage of water required to make a cement paste of normal consistency typically varies from 20% to 35%, ensuring the right workability for testing.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 4301,
+      "question": "The ratio of volume of moist sand to the volume of dry sand is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "crushing value",
+        "B": "impact value",
+        "C": "bulking factor",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The ratio of volume of moist sand to the volume of dry sand is known as the \text{bulking factor}. This factor accounts for the increase in volume of sand when it is wet, which is important for accurate material measurement in concrete mixes. Therefore, the answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 4286,
+      "question": "If 30% excess water is added, the strength of concrete is reduced by __________.",
+      "question_image": null,
+      "options": {
+        "A": "30%",
+        "B": "40%",
+        "C": "50%",
+        "D": "60%"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because adding 30% excess water significantly dilutes the cement paste, leading to a reduction in strength by approximately 50%. This is due to the increased porosity and reduced bonding.",
+      "difficulty": 2
+    },
+    {
+      "number": 34,
+      "id": 4272,
+      "question": "Insufficient quantity of water ..........",
+      "question_image": null,
+      "options": {
+        "A": "makes the concrete mix harsh",
+        "B": "makes the concrete mix unworkable",
+        "C": "causes segregation in concrete",
+        "D": "both 'a' and 'b'"
+      },
+      "correct_answer": "D",
+      "solution": "Insufficient water in a concrete mix leads to harshness and unworkability, making it difficult to achieve a smooth finish. Both conditions arise from a lack of adequate water, hence the answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 35,
+      "id": 4266,
+      "question": "<p>To perform the compressive strength test of cement, water is added at the rate of ...</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.72 P + 3% of water</p>",
+        "B": "<p>0.85 P + 4%</p>",
+        "C": "<p>P + 3% of water</p>",
+        "D": "<p>P + 4% of water</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct method for performing the compressive strength test of cement involves adding water at the rate of P + 3% of water. This ensures the right consistency for testing, as per standard practices.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 36,
+      "id": 4256,
+      "question": "The surface where two successive placements of concrete meet is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "contraction joint",
+        "B": "expansion joint",
+        "C": "construction joint",
+        "D": "both 'a' and 'b'"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a construction joint is specifically the surface where two successive placements of concrete meet. This type of joint is crucial for ensuring structural integrity and accommodating movement.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 4401,
+      "question": "Workability of concrete mix having very low water cement ratio should be obtained by ..........",
+      "question_image": null,
+      "options": {
+        "A": "flexural strength test",
+        "B": "slump test",
+        "C": "compaction factor test",
+        "D": "any one of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the workability of a concrete mix with a very low water-cement ratio should be assessed using the compaction factor test. This test effectively measures the workability of dense concrete mixes.",
+      "difficulty": 2
+    },
+    {
+      "number": 38,
+      "id": 4402,
+      "question": "The workability of concrete by slump test is expressed as ..........",
+      "question_image": null,
+      "options": {
+        "A": "Minutes",
+        "B": "mm/hr",
+        "C": "m²/hr",
+        "D": "mm"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the workability of concrete measured by the slump test is expressed in millimeters (mm). The slump value indicates how much the concrete has settled, reflecting its consistency and workability.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 4460,
+      "question": "<p>Water cement ratio is usually expressed in ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>liters of water required per bag of cement</p>",
+        "B": "<p>liters of water required per kg of cement</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p><strong>Water Cement Ratio</strong>:&nbsp;</p><p>The ratio of water and cement by weight in a concrete mix, is known as water cement ratio. Dutt Abrahms (1918), after carrying out a number of experiments, established a relationship between water and cement, which is known as water cement ratio law.<br>It states, \"With given concrete materials and conditions of test, the quantity of mixing water used <i><strong>per bag</strong></i> of cement determines the strength of the concrete so long as the mix is of a workable plasticity\".</p><ul><li>The water-cement ratio of the fresh concrete mix is important factors determining the quality and properties of hardened concrete, as it directly affects the concrete porosity, and a good concrete is always a concrete as compact and as dense as possible.&nbsp;</li><li>A good concrete must be therefore prepared with as little water as possible, but with enough water to hydrate the cement minerals and to properly handle it.&nbsp;</li><li>Water–cement ratios in the range of 0.40 to 0.60 are typically used.&nbsp;</li><li>For higher-strength concrete, lower w/c ratios are necessary, along with a plasticizer to increase flowability.&nbsp;</li><li><i><strong>Water Cement ratio is expressed in Litres of water required per bag (50 kg) &nbsp;of cement.</strong></i></li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 4459,
+      "question": "For a given aggregate content, increasing the water cement ratio in concrete ..........",
+      "question_image": null,
+      "options": {
+        "A": "increases shrinkage",
+        "B": "decreases shrinkage",
+        "C": "doesn't change shrinkage",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "Increasing the water-cement ratio in concrete leads to more water being available, which can cause greater shrinkage as the concrete dries. Therefore, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 4436,
+      "question": "Water cement ratio is ..........",
+      "question_image": null,
+      "options": {
+        "A": "volume of water to that of cement",
+        "B": "weight of water to that of cement",
+        "C": "weight of concrete to that of water",
+        "D": "both 'a' and 'b'"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the water-cement ratio can be defined as both the volume of water to that of cement and the weight of water to that of cement. Both definitions are commonly used in practice.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 4431,
+      "question": "Excess quantity of water ..........",
+      "question_image": null,
+      "options": {
+        "A": "makes the concrete mix harsh",
+        "B": "causes segregation in concrete",
+        "C": "causes bleeding in concrete",
+        "D": "both 'b' and 'c'"
+      },
+      "correct_answer": "D",
+      "solution": "Excess water in a concrete mix causes segregation and bleeding, where the water rises to the surface, weakening the concrete. Both effects are detrimental to the mix, making D the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 4430,
+      "question": "The rule of water cement ratio was established by ..........",
+      "question_image": null,
+      "options": {
+        "A": "duff abraham",
+        "B": "plowman",
+        "C": "w. simns",
+        "D": "karl terzaghi"
+      },
+      "correct_answer": "A",
+      "solution": "The rule of water-cement ratio was established by Duff Abraham, who emphasized the importance of this ratio in achieving desired concrete strength and durability. Thus, the answer is A.",
+      "difficulty": 2
+    },
+    {
+      "number": 44,
+      "id": 4428,
+      "question": "The water used for ordinary concrete is 5% by weight of aggregate plus ............ by weight of cement.",
+      "question_image": null,
+      "options": {
+        "A": "10%",
+        "B": "20%",
+        "C": "30%",
+        "D": "40%"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the water used for ordinary concrete is typically 5% by weight of aggregate plus 30% by weight of cement, ensuring proper hydration and strength development.",
+      "difficulty": 2
+    },
+    {
+      "number": 45,
+      "id": 4427,
+      "question": "<p>Sand requiring a high water cement ratio belongs to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Zone I</p>",
+        "B": "<p>Zone II</p>",
+        "C": "<p>Zone III</p>",
+        "D": "<p>Zone IV</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Zone IV represents the finest sand among the four grading zones. Due to its higher specific surface area, finer sand generally requires more water to achieve the same workability in concrete, resulting in a higher water demand.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 4412,
+      "question": "The percentage of voids in cement is approximately ..........",
+      "question_image": null,
+      "options": {
+        "A": "25%",
+        "B": "40%",
+        "C": "60%",
+        "D": "80%"
+      },
+      "correct_answer": "B",
+      "solution": "The percentage of voids in cement is approximately 40%. This value is significant as it affects the density and strength of the concrete, influencing its overall performance in construction applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 4410,
+      "question": "<p>The strength of concrete made with angular aggregate and rounded aggregate is practically same at the water cement ratio of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.4</p>",
+        "B": "<p>0.48</p>",
+        "C": "<p>0.55</p>",
+        "D": "<p>0.65</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the strength of concrete made with angular and rounded aggregates is similar at a water-cement ratio of approximately 0.65, which balances workability and strength.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 4404,
+      "question": "For high degree of workability, the compaction factor is ..........",
+      "question_image": null,
+      "options": {
+        "A": "0.65",
+        "B": "0.75",
+        "C": "0.85",
+        "D": "0.95"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because a high degree of workability in concrete is indicated by a compaction factor of 0.95. This value signifies that the concrete can be easily compacted and worked into place without significant effort.",
+      "difficulty": 2
+    },
+    {
+      "number": 49,
+      "id": 4254,
+      "question": "<p>The datum temperature for maturity by plowman is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>23°C</p>",
+        "B": "<p>0°C</p>",
+        "C": "<p>-5.6°C</p>",
+        "D": "<p>-11.7°C</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The datum temperature for maturity by plowman is defined as the temperature below which plant growth ceases. Research indicates that this temperature is approximately \\(-11.7°C\\). This value is critical for understanding the limits of plant development and ensuring optimal agricultural practices. Therefore, the correct answer is D.</p>",
+      "difficulty": 1
+    }
+  ]
+}

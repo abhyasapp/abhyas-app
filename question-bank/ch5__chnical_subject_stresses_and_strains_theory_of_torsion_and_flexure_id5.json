@@ -1,0 +1,2828 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Stresses and strains, theory of torsion and flexure",
+  "chapter_id": 5,
+  "count": 188,
+  "questions": [
+    {
+      "number": 1,
+      "id": 2760,
+      "question": "<p>Strain rosetters are used to ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>measure shear strain</p>",
+        "B": "<p>measure linear strain</p>",
+        "C": "<p>measure volumetric strain</p>",
+        "D": "<p>relieve strain</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Strain rosetters are devices used to measure strain in materials. They consist of multiple strain gauges arranged in a specific pattern to capture different components of strain. The primary function of strain rosetters is to measure linear strain in various directions, which allows engineers to analyze the deformation of materials under load. Therefore, the correct answer is B, as they are specifically designed for measuring linear strain.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 2747,
+      "question": "<p>When a bar of length \\(l\\), width \\(b\\) and thickness \\(t\\) is subjected to a push of \\(P\\), its ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>length, width and thickness increases</p>",
+        "B": "<p>length, width and thickness decreases</p>",
+        "C": "<p>length increases, width and thickness decreases</p>",
+        "D": "<p>length decreases, width and thickness increases</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 2746,
+      "question": "When a bar of length \\(l\\), width \\(b\\) and thickness \\(t\\) is subjected to a pull of \\(P\\), its ..........",
+      "question_image": null,
+      "options": {
+        "A": "length, width and thickness increases",
+        "B": "length, width and thickness decreases",
+        "C": "length increases, width and thickness decreases",
+        "D": "length decreases, width and thickness increases"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 2745,
+      "question": "<p>The Poisson's ratio for cast iron varies from ....…</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.23 to 0.27</p>",
+        "B": "<p>0.25 to 0.33</p>",
+        "C": "<p>0.31 to 0.34</p>",
+        "D": "<p>0.32 to 0.42</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The Poisson's ratio is a measure of the ratio of transverse strain to axial strain in materials. &nbsp;<br>&nbsp; &nbsp;\\[<br>&nbsp; &nbsp;\\nu = -\\frac{\\varepsilon_{\\text{lateral}}}{\\varepsilon_{\\text{longitudinal}}}<br>&nbsp; &nbsp;\\]<br>&nbsp; &nbsp; Most engineering materials have Poisson's ratio values ranging from 0.0 to 0.5 (typically around 0.33).</p><p>&nbsp; A perfectly incompressible material has a Poisson's ratio of:<br>&nbsp; &nbsp;\\[<br>&nbsp; &nbsp;\\nu = 0.5<br>&nbsp; &nbsp;\\]</p><p>&nbsp; Typical values of Poisson's ratio for common materials are:</p><ul><li><strong>Stainless steel:</strong> 0.30–0.31</li><li><strong>Steel:</strong> 0.27–0.30</li><li><strong>Cast iron:</strong> <strong>0.21–0.26</strong></li><li><strong>Cork:</strong> 0.00</li><li><strong>Rubber:</strong> 0.50</li><li><strong>Therefore, the Poisson's ratio of cast iron lies between 0.21 and 0.26.</strong></li></ul><p>&nbsp;</p><p>&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 2737,
+      "question": "A simply supported beam is subjected to a pure moment. This will be resisted through ............",
+      "question_image": null,
+      "options": {
+        "A": "a moment reaction at hinged end",
+        "B": "a moment reaction at hinge on rollers end",
+        "C": "a couple formed by the reaction from the two supports",
+        "D": "external support capable of resisting moment which is necessarily to be provided"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 6,
+      "id": 2734,
+      "question": "<p>The assumption in the theory of bending that the material is homogeneous and isotropic has the same value of Young's Modulus in tension and compression implies that ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the stresses are proportional to strains at all fibres</p>",
+        "B": "<p>the strains are proportional to distances of the fibres from neutral axis</p>",
+        "C": "<p>the beam bends into a circular arc</p>",
+        "D": "<p>the neutral axis lies at the centre</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 2733,
+      "question": "The assumption that the cross-sections plane before bending remain plane even after bending means ..........",
+      "question_image": null,
+      "options": {
+        "A": "the strains in the fibers are proportional to their distances from neutral axis",
+        "B": "the bending moment will be resisted by the central core of the section",
+        "C": "the stresses in the fibres are proportional to their distances from neutral axis",
+        "D": "the neutral axis lies at mid height"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 2732,
+      "question": "<p>At ordinary temperatures, how is the yield point affected with rate of loading?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Not greatly influenced</p>",
+        "B": "<p>Very greatly influenced</p>",
+        "C": "<p>Not influenced at all</p>",
+        "D": "<p>Difficult to tell</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 2731,
+      "question": "What is tenacity?",
+      "question_image": null,
+      "options": {
+        "A": "Ultimate strength in tension",
+        "B": "Ultimate strength in compression",
+        "C": "Ultimate shear strength",
+        "D": "Ultimate impact strength"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 2730,
+      "question": "Creep of a material is ..........",
+      "question_image": null,
+      "options": {
+        "A": "continued deformation with time under sustained loading",
+        "B": "disappearance of deformation on removal of load",
+        "C": "not being ductile",
+        "D": "to become brittle"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 2748,
+      "question": "<p>The maximum stress produced in a bar of tapering section is at ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>smaller end</p>",
+        "B": "<p>larger end</p>",
+        "C": "<p>middle</p>",
+        "D": "<p>anywhere</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 2749,
+      "question": "<p>Modular ratio of the two materials is the ratio of ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>linear stress to linear strain</p>",
+        "B": "<p>shear stress to shear strain</p>",
+        "C": "<p>their modulus of elasticities</p>",
+        "D": "<p>their modulus of rigidities</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 2750,
+      "question": "The shear modulus of most materials with respect to the modulus of elasticity is ............",
+      "question_image": null,
+      "options": {
+        "A": "equal to half",
+        "B": "less than half",
+        "C": "more than half",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 2759,
+      "question": "<p>The length of a conical bar is \\(l\\), diameter of base is \\(d\\) and weight per unit volume is \\(w\\). It is fixed at its upper end and hanging freely. The elongation of the bar under the action of its own weight will be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{w l^2}{2E}\\)</p>",
+        "B": "<p>\\(\\frac{w l^2}{4E}\\)</p>",
+        "C": "<p>\\(\\frac{w l^2}{6E}\\)</p>",
+        "D": "<p>\\(\\frac{w l^2}{8E}\\)</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To find the elongation \\(\\delta\\) of a conical bar under its own weight, we consider the bar as a body with **varying axial load** along its length. &nbsp;</p><p>The weight per unit length varies along the bar, and the total weight can be expressed as:</p><p>\\[<br>\\text{Weight} = w \\times \\text{volume} = w \\times \\frac{\\text{Area} \\times L}{3} = \\frac{w \\, (\\pi d^2 / 4) L}{3},<br>\\]</p><p>where: &nbsp;<br>- \\(w\\) = unit weight of the material, &nbsp;<br>- \\(d\\) = diameter at the base, &nbsp;<br>- \\(L\\) = length of the bar.</p><p>The elongation is then calculated using the integral of axial stress over the bar length:</p><p>\\[<br>\\delta = \\int_0^L \\frac{F(x)}{E A(x)} \\, dx = \\frac{w L^2}{6 E}.<br>\\]</p><p>Thus, the correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 15,
+      "id": 2758,
+      "question": "<p>The elongation of a conical bar under its own weight is .......... that of prismatic bar of the same length.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>equal to</p>",
+        "B": "<p>half</p>",
+        "C": "<p>one-third</p>",
+        "D": "<p>two-third</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To compare the elongation of a **conical bar** with a **prismatic bar** of the same length under the same axial load \\(F\\), we use the general formula for elongation:</p><p>\\[<br>\\delta = \\int_0^L \\frac{F}{E A(x)} \\, dx,<br>\\]</p><p>where \\(A(x)\\) is the cross-sectional area at position \\(x\\).</p><p>- For a **prismatic bar**, \\(A(x) = A = \\text{constant}\\), so the elongation is:</p><p>\\[<br>\\delta_{\\text{prismatic}} = \\frac{F L}{E A}.<br>\\]</p><p>- For a **conical bar**, the area varies linearly along the length. Integrating along the bar gives:</p><p>\\[<br>\\delta_{\\text{conical}} = \\frac{1}{3} \\delta_{\\text{prismatic}}.<br>\\]</p><p>This reduction by a factor of \\(1/3\\) is due to the gradually increasing area along the conical bar, which reduces the stress and hence the elongation compared to a bar with uniform cross-section.</p><p>Thus, the correct answer is **C**.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 2757,
+      "question": "<p>The deformation of a bar under its own weight is .......... the deformation, if the same body is subjected to a direct load equal to weight of the body.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>equal to</p>",
+        "B": "<p>half</p>",
+        "C": "<p>double</p>",
+        "D": "<p>quadruple</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p><br>\\[<br>\\delta_{\\text{self}}=\\frac{wL^2}{2AE}<br>\\]</p><p>\\[<br>\\delta_{\\text{top}}=\\frac{WL}{AE}=\\frac{wL^2}{AE}<br>\\]</p><p>Therefore,</p><p>\\[<br>\\boxed{\\delta_{\\text{self}}=\\frac{1}{2}\\delta_{\\text{top}}}<br>\\]</p><p>\\[<br>\\boxed{\\text{Answer: B. Half}}<br>\\]</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 2756,
+      "question": "<p>When a bar of length \\(l\\) and diameter \\(d\\) is rigidly fixed at the upper end and hanging freely, then the total elongation produced in the bar due to its own weight is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{wl}{2E}\\)</p>",
+        "B": "<p>\\(\\frac{wl^2}{2E}\\)</p>",
+        "C": "<p>\\(\\frac{wl^3}{2E}\\)</p>",
+        "D": "<p>\\(\\frac{wl^4}{2E}\\)</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Yes — that’s correct! Let me clarify the reasoning step by step to ensure it’s fully clear:</p><h3>Elongation of a Vertical Bar under Its Own Weight</h3><p>For a vertical prismatic bar:</p><ul><li><strong>Length:</strong> (l)</li><li><strong>Cross-sectional area:</strong> (A)</li><li><strong>Weight per unit length:</strong> (w = \\rho g A)</li><li><strong>Young’s modulus:</strong> (E)</li></ul><p>The bar is <strong>axially loaded by its own weight</strong>, which varies linearly from zero at the top to (W = w l) at the bottom.</p><h3>Step 1: Elemental elongation</h3><p>Consider a small element (dx) at a distance (x) from the top. The load on this element is:</p><p>[<br>F(x) = w (l - x)<br>]</p><p>The elongation of this element is:</p><p>[<br>d(\\Delta l) = \\frac{F(x) , dx}{A E} = \\frac{w (l - x) , dx}{A E}<br>]</p><h3>Step 2: Integrate along the length</h3><p>[<br>\\Delta l = \\int_0^l \\frac{w (l - x)}{A E} , dx<br>= \\frac{w}{A E} \\int_0^l (l - x) , dx<br>= \\frac{w}{A E} \\cdot \\frac{l^2}{2}<br>= \\frac{w l^2}{2 A E}<br>]</p><p>Since (w = \\rho g A), the (A) cancels out:</p><p>[<br>\\Delta l = \\frac{\\rho g l^2}{2} \\cdot \\frac{1}{E} = \\frac{w l^2}{2 E}<br>]</p><h3>✅ Step 3: Conclusion</h3><ul><li>The total elongation due to the <strong>self-weight</strong> of the bar is:</li></ul><p>[<br>\\boxed{\\Delta l = \\frac{w l^2}{2 E}}<br>]</p><ul><li>This matches your derivation and confirms that the correct answer is <strong>B</strong>.</li></ul><p>If you want, I can also show <strong>why a conical bar stretches exactly 1/3 of a prismatic bar of the same length under the same load</strong> — it’s a neat geometric effect!</p><p>Do you want me to go through that?</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 18,
+      "id": 2755,
+      "question": "<p>Two bars of different materials and same size are subjected to the same tensile force. If the bars have unit elongation in the ratio of 2:5, then the ratio of modulus of elasticity of the two materials will be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2 : 5</p>",
+        "B": "<p>5 : 2</p>",
+        "C": "<p>4 : 3</p>",
+        "D": "<p>3 : 4</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Exactly! Let’s go through it carefully:</p><h3>Step 1: Relationship between elongation and modulus of elasticity</h3><p>For the <strong>same applied load</strong>, the axial elongation of a bar is:</p><p>[<br>\\Delta L = \\frac{F L}{A E}<br>]</p><ul><li>(F) = applied force</li><li>(L) = original length</li><li>(A) = cross-sectional area</li><li>(E) = modulus of elasticity</li></ul><p>Since (F), (L), and (A) are the same for both materials, the <strong>elongation is inversely proportional to (E)</strong>:</p><p>[<br>\\Delta L \\propto \\frac{1}{E} \\quad \\implies \\quad \\frac{E_1}{E_2} = \\frac{\\Delta L_2}{\\Delta L_1}<br>]</p><h3>Step 2: Substitute the given ratio</h3><p>The ratio of unit elongations is:</p><p>[<br>\\frac{\\Delta L_1}{\\Delta L_2} = \\frac{2}{5} \\quad \\implies \\quad \\frac{\\Delta L_2}{\\Delta L_1} = \\frac{5}{2}<br>]</p><p>Thus, the ratio of the moduli of elasticity is:</p><p>[<br>\\frac{E_1}{E_2} = \\frac{5}{2}<br>]</p><h3>✅ Step 3: Conclusion</h3><p>[<br>\\boxed{E_1 : E_2 = 5 : 2}<br>]</p><p>So the correct answer is <strong>B</strong>.</p><p>If you want, I can also explain a <strong>quick shortcut to handle these “ratio of elongation vs modulus” problems</strong> — it makes all similar questions instant to solve. Do you want me to show that?</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 2754,
+      "question": "<p>When a bar is cooled to \\(-5^{\\circ}C\\), it will develop ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>no stress</p>",
+        "B": "<p>shear stress</p>",
+        "C": "<p>tensile stress</p>",
+        "D": "<p>compressive stress</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<h3>Thermal Stress due to Cooling</h3><p>When a bar is subjected to a temperature change, the thermal strain is:</p><p>\\[<br>\\varepsilon_{\\text{thermal}} = \\alpha \\Delta T<br>\\]</p><p>Where,&nbsp;<br>\\(\\alpha\\) = coefficient of thermal expansion&nbsp;<br>\\(\\Delta T = T_{\\text{final}} - T_{\\text{initial}}\\)</p><p>For a cooled bar:</p><p>\\[<br>\\Delta T &lt; 0 \\quad \\Rightarrow \\quad \\text{material tries to contract}<br>\\]</p><p>Effect of Restraint:</p><p>If the bar is restrained and cannot contract freely, stress develops.</p><p>\\[<br>\\sigma = E \\, \\varepsilon_{\\text{thermal}} = E \\alpha \\Delta T<br>\\]</p><p>Since \\(\\Delta T &lt; 0\\) (cooling):</p><p>\\[<br>\\sigma = E \\alpha (-|\\Delta T|) = - E \\alpha |\\Delta T|<br>\\]</p><p>The negative sign indicates tensile stress (the bar is pulled because it wants to shrink but is restrained).</p><p>Conclusion:</p><p>Cooling a restrained bar induces tensile stress.</p><p>\\[<br>\\boxed{\\text{Tensile Stress}}<br>\\]</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 2753,
+      "question": "<p>A steel bar of 5 mm is heated from 15°C to 40°C and if it is free to expand, the bar will induce ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>no stress</p>",
+        "B": "<p>shear stress</p>",
+        "C": "<p>tensile stress</p>",
+        "D": "<p>compressive stress</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 2752,
+      "question": "When a bar is subjected to a change of temperature and its deformation is prevented, the stress induced in the bar is ............",
+      "question_image": null,
+      "options": {
+        "A": "tensile stress",
+        "B": "compressive stress",
+        "C": "shear stress",
+        "D": "thermal stress"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 2751,
+      "question": "A rod is enclosed centrally in a tube and the assembly is tightened by rigid washers. If the assembly is subjected to a compressive load, then ............",
+      "question_image": null,
+      "options": {
+        "A": "rod is under compression",
+        "B": "tube is under compression",
+        "C": "both rod and tube are under compression",
+        "D": "tube is under tension and rod is under compression"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 2729,
+      "question": "Which of the following materials will have the highest Young's Modulus?",
+      "question_image": null,
+      "options": {
+        "A": "Brass",
+        "B": "Copper",
+        "C": "Mild steel",
+        "D": "Timber"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 2728,
+      "question": "With the increase in the carbon content, the ductility of the steel will ..........",
+      "question_image": null,
+      "options": {
+        "A": "increase",
+        "B": "decrease",
+        "C": "not be affected",
+        "D": "difficult to tell"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 2727,
+      "question": "By increasing the carbon content in steel, the ultimate tensile strength will ..........",
+      "question_image": null,
+      "options": {
+        "A": "decrease",
+        "B": "not be affected",
+        "C": "increase",
+        "D": "become zero"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 2707,
+      "question": "<p>In a case of partially elastic body that part of work done by the external forces during deformation is dissipated in the form of heat, which is developed in the body during ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>non-elastic deformation</p>",
+        "B": "<p>elastic deformation</p>",
+        "C": "<p>50% of total deformation</p>",
+        "D": "<p>last 25% of deformation</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 2706,
+      "question": "Permanent set is ..........",
+      "question_image": null,
+      "options": {
+        "A": "the force which acts permanently on the body",
+        "B": "irrecoverable deformation in the body",
+        "C": "the shape of the member just after completion of construction",
+        "D": "ratio of Poisson's ratio to Young's Modulus"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 2705,
+      "question": "A portion of beam between two sections is said to be in pure bending when there is ............",
+      "question_image": null,
+      "options": {
+        "A": "constant bending moment and zero shear force",
+        "B": "constant shear force and zero bending moment",
+        "C": "constant bending moment and constant shear force",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 2704,
+      "question": "A prismatic bar when subjected to pure bending assumes the shape of ............",
+      "question_image": null,
+      "options": {
+        "A": "catenary",
+        "B": "cubic parabola",
+        "C": "quadratic parabola",
+        "D": "arc of circle"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 2703,
+      "question": "<p>A beam of uniform strength has at every cross section same ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>above the neutral axis</p>",
+        "B": "<p>bending stress</p>",
+        "C": "<p>deflection</p>",
+        "D": "<p>stiffness</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 2702,
+      "question": "The elongation of conical bar under its own weight is equal to ..........",
+      "question_image": null,
+      "options": {
+        "A": "that of prismatic bar of same length",
+        "B": "one half that of a prismatic bar of same length",
+        "C": "one third that of a prismatic bar of same length",
+        "D": "one fourth that of a prismatic bar of same length"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 2701,
+      "question": "The load on spring per unit deflection is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "stiffness",
+        "B": "proof resilience",
+        "C": "proof stress",
+        "D": "proof load"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 2700,
+      "question": "The strain energy stored in a spring when subjected to greatest load without being permanently distorted is ..........",
+      "question_image": null,
+      "options": {
+        "A": "stiffness",
+        "B": "proof resilience",
+        "C": "proof stress",
+        "D": "proof load"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 2697,
+      "question": "Modulus of the Rigidity is the ratio of ..........",
+      "question_image": null,
+      "options": {
+        "A": "shear stress to shear strain",
+        "B": "normal stress to normal strain",
+        "C": "poisson's ratio to unlimited strength in compression",
+        "D": "lateral stress to lateral strain"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 2708,
+      "question": "The Law \"Stress is proportional to strain within certain limits\" is formatted by ..........",
+      "question_image": null,
+      "options": {
+        "A": "Thomas Young",
+        "B": "Poisson",
+        "C": "Mohr",
+        "D": "Robert Hook"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 2709,
+      "question": "As per elastic theory of design the factor of safety is the ratio of ..........",
+      "question_image": null,
+      "options": {
+        "A": "working stress to yield stress",
+        "B": "yield stress to working stress",
+        "C": "unlimited strength to yield stress",
+        "D": "unlimited load to load at yield"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 2715,
+      "question": "<p>Within the elastic range of a tensile test the deviation from Hooke's law and some after effects may be noticed. This is due to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>thermo elastic effect</p>",
+        "B": "<p>material does not at all obey hooke's law</p>",
+        "C": "<p>yield stress is crossed</p>",
+        "D": "<p>elastic limit is greater than ultimate strength</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 38,
+      "id": 2725,
+      "question": "Maximum shear stress theory for the failure of a material at the elastic limit is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "Guest or Trecas theory",
+        "B": "St. Venant theory",
+        "C": "Rankine theory",
+        "D": "Haig theory"
+      },
+      "correct_answer": "A",
+      "solution": "The maximum shear stress theory is commonly referred to as Guest or Trecas theory.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 2724,
+      "question": "Maximum strain theory for the failure of material at the elastic limit is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "Guest or Trecas theory",
+        "B": "St. Venant theory",
+        "C": "Rankine theory",
+        "D": "Haig theory"
+      },
+      "correct_answer": "B",
+      "solution": "The maximum strain theory is also known as St. Venant theory.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 2723,
+      "question": "If the stress produced by a prismatic bar is equal to the working stress, the area of the cross-section of the prismatic bar, becomes ..........",
+      "question_image": null,
+      "options": {
+        "A": "zero",
+        "B": "infinite",
+        "C": "maximum",
+        "D": "minimum"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 2722,
+      "question": "In a bar of large length when held vertically and subjected to a load at its lower end, its own weight, produces additional stress. The maximum stress will be ..........",
+      "question_image": null,
+      "options": {
+        "A": "at the lower cross-section",
+        "B": "at the built-in upper cross-section",
+        "C": "at the central cross-section",
+        "D": "at every point of the bar"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 2721,
+      "question": "The law which states, \"Within elastic limits strain produced is proportional to the stress producing it\", is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "Bernoulli's law",
+        "B": "Stress law",
+        "C": "Hooke's law",
+        "D": "Poisson's law"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 2720,
+      "question": "<p>When a close coiled helical spring is subjected to an axial twist, the material of the spring will be subjected to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>bending stresses</p>",
+        "B": "<p>axial compressive stress</p>",
+        "C": "<p>axial tensile stress</p>",
+        "D": "<p>shear stress</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 2719,
+      "question": "<p>When a closed coiled helical spring is subjected to an axial tensile load the material of the spring will be subjected to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>axial compressive stress</p>",
+        "B": "<p>bending stress</p>",
+        "C": "<p>axial tensile stress</p>",
+        "D": "<p>shear stress</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 2717,
+      "question": "The lower yield point is more significant than upper yield point because ..........",
+      "question_image": null,
+      "options": {
+        "A": "it is less than upper yield point",
+        "B": "it is less influenced by shape of the specimen",
+        "C": "it occurs before upper yield point",
+        "D": "strain is more at this point"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 2716,
+      "question": "Who introduced the terms upper and lower yield points?",
+      "question_image": null,
+      "options": {
+        "A": "Robert Hooke",
+        "B": "Thomas Young",
+        "C": "Mohr",
+        "D": "Bach"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 2695,
+      "question": "If an element of a specimen of brittle material is subjected to shear stress, the crack propagation if occurs, will be inclined to the sides of the element at ..........",
+      "question_image": null,
+      "options": {
+        "A": "45°",
+        "B": "90°",
+        "C": "30°",
+        "D": "60°"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 10203,
+      "question": "<p>The Poisson's ratio for cast iron varies from ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.23 to 0.27</p>",
+        "B": "<p>0.25 to 0.33</p>",
+        "C": "<p>0.31 to 0.34</p>",
+        "D": "<p>0.32 to 0.42</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<ul><li>Poisson's ratio is the ratio of transverse strain to longitudinal strain.</li><li>Most materials have Poisson's ratio values ranging between 0.0 and 0.5 (mostly 0.33).&nbsp;</li><li>A perfectly incompressible material has a value of 0.5.&nbsp;</li><li>Stainless steel: 0.30–0.31,&nbsp;</li><li>Steel: &nbsp;0.27–0.30,&nbsp;</li><li>Cast iron: 0.21–0.26,&nbsp;</li><li>Cork: 0.0,&nbsp;</li><li>Rubber: 0.5.&nbsp;</li><li>Poisson’s ratio of Cast iron lies between 0.23 to 0.26.</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 3955,
+      "question": "M.O.I. of a circular section of diameter \\(d\\) about an axis passing through its C.G. lying in the plane of the section is given by",
+      "question_image": null,
+      "options": {
+        "A": "\\(I_x = \\frac{\\pi d^4}{32}\\)",
+        "B": "\\(I_x = \\frac{\\pi d^4}{64}\\)",
+        "C": "\\(I_x = \\frac{\\pi d^4}{16}\\)",
+        "D": "none of the above."
+      },
+      "correct_answer": "B",
+      "solution": "The moment of inertia of a circular section about its C.G. is given by \\(I_x = \\frac{\\pi d^4}{64}\\).",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 3948,
+      "question": "<p>The percentage elongation of a material from a direct tensile test indicates</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>ductility</p>",
+        "B": "<p>strength</p>",
+        "C": "<p>yield stress</p>",
+        "D": "<p>ultimate strength.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The percentage elongation is a measure of how much a material can be stretched or deformed plastically before it finally breaks. In materials science, this specific characteristic is known as <strong>ductility</strong>.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 3947,
+      "question": "<p>A member with a cross-section of area \\(A\\,\\text{mm}^2\\) is subjected to a force of \\(P\\, &nbsp;\\text{N}\\). It is \\(L\\,\\text{mm}\\) long and of Young's Modulus \\(E\\, &nbsp; \\text{N/mm}^2\\). The linear strain will be</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{PL}{AE}\\) N/mm</p>",
+        "B": "<p>\\(\\frac{PA}{LE}\\) N/mm\\(^2\\)</p>",
+        "C": "<p>\\(\\frac{P}{AE}\\) mm/mm</p>",
+        "D": "<p>\\(\\frac{AP}{LE}\\) mm/mm</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To find the linear strain, we use the formula for strain, which is defined as the change in length divided by the original length. The relationship between stress (\\(\\frac{P}{A}\\)) and strain (\\(\\frac{PL}{AE}\\)) is given by Hooke's Law, which states that strain is proportional to stress. Thus, we have: Strain = \\(\\frac{P}{AE}\\) = \\(\\frac{P}{AE}\\) \\(\\text{ (in mm/mm)}\\). Therefore, the correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 3937,
+      "question": "<p>In a Uniaxial tension test on a mild steel bar, the Lueders' lines will be</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>inclined at 45° to the direction of tensile stress applied</p>",
+        "B": "<p>perpendicular to the direction of tensile stress applied</p>",
+        "C": "<p>along the direction of tensile stress</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>In a uniaxial tension test on a mild steel bar, Lueders' lines, also known as slip lines, form due to the plastic deformation of the material. These lines appear as a result of the dislocation movement within the crystal structure of the steel. During the initial yielding phase, these lines are observed to be inclined at an angle of 45° to the direction of the applied tensile stress. This inclination is characteristic of the slip direction in crystalline materials, confirming that option A is correct.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 53,
+      "id": 3935,
+      "question": "<p>The stress due to temperature change in a member depends on</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>length of the member</p>",
+        "B": "<p>area of cross-section</p>",
+        "C": "<p>supporting conditions at the two ends</p>",
+        "D": "<p>none of the above.</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the stress induced by temperature changes in a member is influenced by the constraints at its ends. When a member is subjected to temperature variations, it expands or contracts. If the ends are fixed, this movement is restricted, leading to stress. Conversely, if the ends are free to move, the stress is minimized. Therefore, the supporting conditions at the two ends play a crucial role in determining the stress due to temperature change.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 3934,
+      "question": "<p>In a composite bar the load distribution among different materials of which it is made is based on the assumption that all the materials will have</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>equal areas</p>",
+        "B": "<p>same Young's Modulus</p>",
+        "C": "<p>same strain</p>",
+        "D": "<p>same stress</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In a composite bar, the load distribution is based on the assumption that all materials experience the same strain under applied loads. This is due to the compatibility condition, which states that for materials in series, the strain must be equal. Therefore, if different materials are subjected to the same load, they will deform in such a way that their strains are equal, leading to the conclusion that option C is correct.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 3933,
+      "question": "<p>As per elastic theory of design the factor of safety is the ratio of</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>working stress to yield stress</p>",
+        "B": "<p>yield stress to working stress</p>",
+        "C": "<p>ultimate strength to yield stress</p>",
+        "D": "<p>ultimate load to load at yield.</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The factor of safety (FoS) is defined as:<br>\\[<br>\\text{FoS} = \\frac{\\text{Yield Stress}}{\\text{Working Stress}}.<br>\\]</p><p>This provides a measure of how much stronger a system is than required for the intended load.</p><p>Therefore, the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 56,
+      "id": 3932,
+      "question": "<p>Young's Modulus is the ratio of the normal stress to the</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>normal strain within elastic limit</p>",
+        "B": "<p>reciprocal of normal strain within elastic limit</p>",
+        "C": "<p>normal strain within proportional limit</p>",
+        "D": "<p>normal strain at yield point</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Young's Modulus, denoted as \\(E\\), is defined as the ratio of normal stress to normal strain within the proportional limit:<br>\\[<br>E = \\frac{\\text{Stress}}{\\text{Strain}}.<br>\\]</p><p>It represents the stiffness of a material and is valid only within the elastic region of the stress-strain curve.</p><p>Therefore, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 3925,
+      "question": "<p>In the case of a partially elastic body that part of the work done by the external forces during deformation is dissipated in the form of heat, which is developed in the body during</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>non-elastic deformation</p>",
+        "B": "<p>elastic deformation</p>",
+        "C": "<p>50\\% of total deformation</p>",
+        "D": "<p>last 25\\% of deformation</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because in a partially elastic body, non-elastic deformation occurs when external forces cause some energy to be dissipated as heat rather than being stored elastically. During elastic deformation, the material can return to its original shape, while in non-elastic deformation, the material undergoes permanent changes, leading to energy loss in the form of heat. Thus, the work done by external forces is not fully recoverable, confirming that non-elastic deformation is where this energy dissipation happens.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 3963,
+      "question": "The units of moment of inertia of mass are",
+      "question_image": null,
+      "options": {
+        "A": "kg-m³",
+        "B": "kg-m²",
+        "C": "kg-m",
+        "D": "kg-m⁴"
+      },
+      "correct_answer": "B",
+      "solution": "The moment of inertia is defined as the integral of the mass distribution about an axis, given by the formula \\(I = \frac{1}{n} \times \text{mass} \times r^2\\), where \text{mass} is in kg and \text{radius} (distance from the axis) is in meters. Thus, the units of moment of inertia are \text{kg} \times \text{m}^2. Therefore, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 3964,
+      "question": "<p>The units of moment of inertia of area are</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>kg-m³</p>",
+        "B": "<p>kg-m²</p>",
+        "C": "<p>m⁴</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 3966,
+      "question": "<p>M.O.I. of a solid circular cylinder about vertical axis is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{3}{10} Mr^2\\)</p>",
+        "B": "<p>\\(\\frac{3}{5} Mr^2\\)</p>",
+        "C": "<p>\\(\\frac{3}{2} Mr^2\\)</p>",
+        "D": "<p>\\(\\frac{Mr^2}{2}\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The moment of inertia (M.O.I.) of a solid circular cylinder about its vertical axis can be derived from the formula for a cylinder. The formula is given by \\(\\text{M.O.I.} = \\frac{1}{2} M r^2\\), where \\(M\\) is the mass and \\(r\\) is the radius of the cylinder. Thus, we can express this as \\(\\frac{Mr^2}{2}\\). Therefore, the correct answer is D.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 61,
+      "id": 9623,
+      "question": "<p>A long vertical member, subjected to and axial compressive load, is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a column</p>",
+        "B": "<p>a strut</p>",
+        "C": "<p>a tie</p>",
+        "D": "<p>a stanchion</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>A long vertical member subjected to axial compressive load is termed a column. Columns are designed to carry vertical loads and resist buckling under compression. Therefore, option A is correct.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 1570,
+      "question": "<p>The property of metal which allows it to deform continuously at slow rate without any further increase in stress is known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>fatigue</p>",
+        "B": "<p>creep</p>",
+        "C": "<p>plasticity</p>",
+        "D": "<p>resilience</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 1568,
+      "question": "<p>Impact test enables to estimate the property of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>hardness</p>",
+        "B": "<p>toughness</p>",
+        "C": "<p>strength</p>",
+        "D": "<p>creep</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 1569,
+      "question": "<p>The phenomenon of decreased resistance of a material to reversal of stress is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>creep</p>",
+        "B": "<p>fatigue</p>",
+        "C": "<p>resilience</p>",
+        "D": "<p>plasticity</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 1649,
+      "question": "The normal and tangential components of stress on an inclined plane through \\(\\theta\\) to the direction of the force will be equal to ..........",
+      "question_image": null,
+      "options": {
+        "A": "45°",
+        "B": "30°",
+        "C": "60°",
+        "D": "90°"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 1650,
+      "question": "The locus of the end point of the resultant of the normal and tangential components of the stress on an inclined plane is ..........",
+      "question_image": null,
+      "options": {
+        "A": "circle",
+        "B": "parabola",
+        "C": "ellipse",
+        "D": "straight line"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 3931,
+      "question": "<p>The law \"Stress is proportional to strain within certain limits\" is formulated by</p>",
+      "question_image": null,
+      "options": {
+        "D": "<p>Robert Hook.</p>",
+        "A": "<p>Thomas Young</p>",
+        "B": "<p>Poisson</p>",
+        "C": "<p>Mohr</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The principle that stress is directly proportional to strain within the elastic limit of a material is known as <strong>Hooke's Law</strong>, named after the 17th-century British physicist Robert Hooke.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 1566,
+      "question": "In a rectangular shaft subjected to torsion, the maximum shear stress occurs at ..........",
+      "question_image": null,
+      "options": {
+        "A": "center",
+        "B": "corner",
+        "C": "middle of the smaller side",
+        "D": "middle of longer side"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 1681,
+      "question": "The sum of normal stress is ..........",
+      "question_image": null,
+      "options": {
+        "A": "constant",
+        "B": "variable",
+        "C": "dependent on the planes",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 3924,
+      "question": "<p>Permanent set is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the force which acts permanently on the body</p>",
+        "B": "<p>irrecoverable deformation in the body</p>",
+        "C": "<p>the shape of the member just after completion of construction</p>",
+        "D": "<p>ratio of Poisson's Ratio to Young's Modulus</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because permanent set refers to the irrecoverable deformation that occurs in a material when it is subjected to stress beyond its elastic limit. This deformation remains even after the load is removed, indicating that the material has undergone a permanent change in shape.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 3923,
+      "question": "<p>A perfectly elastic body is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>that body which recovers its original shape completely after removal of force</p>",
+        "B": "<p>a body of such a material with a lot of extensibility</p>",
+        "C": "<p>a body made of rubber only</p>",
+        "D": "<p>&nbsp;a body whose cross-sectional dimensions are very small.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Elasticity is the property of a material by virtue of which it returns to its original dimensions (length, shape, or volume) once the deforming force is removed.</p><ul><li><strong>Perfectly Elastic Body:</strong> In theory, this is a body that regains its original shape and size <strong>100%</strong> and <strong>instantaneously</strong> after the external load is gone. While no real material is truly \"perfectly\" elastic, substances like quartz fiber or phosphor bronze come very close.</li><li><strong>Elastic Limit:</strong> It is important to note that this recovery only happens if the material has not been stretched beyond its \"elastic limit.\" If you pull too hard, you cause permanent deformation (plasticity).</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 3922,
+      "question": "<p>The stress in a member subjected to a force is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>continued deformation under sustained loading</p>",
+        "B": "<p>load per unit area</p>",
+        "C": "<p>the resistance offered by the material per unit area to a force</p>",
+        "D": "<p>the strain per unit length</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because stress is defined as the internal resistance offered by a material to an external force, measured as load per unit area. Mathematically, stress \\( au\\) can be expressed as \\( au = \\frac{F}{A}\\), where \\(F\\) is the applied force and \\(A\\) is the cross-sectional area. This definition highlights that stress quantifies how much force is distributed over a given area, making option C the most accurate description of stress.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 2771,
+      "question": "<p>A bar of square section of area \\(a^2\\) is held such that its one of its diameter is vertical. The maximum shear stress will develop at a depth \\(h\\) where \\(h\\) is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{2\\sqrt{3}}{4}\\)a</p>",
+        "B": "<p>\\(\\frac{3a}{4\\sqrt{2}}\\)</p>",
+        "C": "<p>\\(\\frac{\\sqrt{3}}{4}\\)a</p>",
+        "D": "<p>\\(\\frac{2}{\\sqrt{3}}\\)a</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>&nbsp;\"For a square section of side a positioned with one diagonal vertical, the length of the vertical diagonal is a√2. Hence, the distance from the neutral axis to either extreme edge is a/√2. From the shear stress distribution, the maximum shear stress occurs at a distance a/(4√2) from the neutral axis. Therefore, the depth h from the extreme edge to the point of maximum shear stress is h = a/√2 − a/(4√2) = 4a/(4√2) − a/(4√2) = 3a/(4√2). Thus, the maximum shear stress occurs at a/(4√2) from the neutral axis, and the corresponding depth is h = 3a/(4√2).\"<br>&nbsp;</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 74,
+      "id": 2770,
+      "question": "<p>The ratio of maximum and average shear stresses on a circular section is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2/3</p>",
+        "B": "<p>3/2</p>",
+        "C": "<p>3/4</p>",
+        "D": "<p>4/3</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>For a circular section, the relationship between maximum shear stress \\(\\tau_{\\text{max}}\\) and average shear stress \\(\\tau_{\\text{avg}}\\) is:</p><p>\\[<br>\\tau_{\\text{max}} = \\frac{4}{3} \\, \\tau_{\\text{avg}}.<br>\\]</p><p>Therefore, the ratio is:</p><p>\\[<br>\\frac{\\tau_{\\text{max}}}{\\tau_{\\text{avg}}} = \\frac{4}{3}.<br>\\]</p><p>Hence, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 2769,
+      "question": "<p>The ratio of maximum and average shear stresses on a rectangular section is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>1.5</p>",
+        "C": "<p>2</p>",
+        "D": "<p>2.5</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>For a rectangular section, the relationship between maximum shear stress \\(\\tau_{\\text{max}}\\) and average shear stress \\(\\tau_{\\text{avg}}\\) is:</p><p>\\[<br>\\tau_{\\text{max}} = \\frac{3}{2} \\, \\tau_{\\text{avg}}.<br>\\]</p><p>Therefore, the ratio is:</p><p>\\[<br>\\frac{\\tau_{\\text{max}}}{\\tau_{\\text{avg}}} = \\frac{\\frac{3}{2} \\tau_{\\text{avg}}}{\\tau_{\\text{avg}}} = \\frac{3}{2} = 1.5.<br>\\]</p><p>Thus, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 2768,
+      "question": "<p>The maximum magnitude of shear stress due to shear force \\(F\\) on a rectangular section of area \\(A\\) at the neutral axis is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{F}{A}\\)</p>",
+        "B": "<p>\\(\\frac{F}{2A}\\)</p>",
+        "C": "<p>\\(\\frac{3F}{2A}\\)</p>",
+        "D": "<p>\\(\\frac{2F}{3A}\\)</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To determine the maximum shear stress \\(\\tau_{\\text{max}}\\) on a rectangular section:</p><p>1. The average shear stress is given by:<br>\\[<br>\\tau_{\\text{avg}} = \\frac{F}{A},<br>\\]<br>where \\(F\\) is the applied shear force and \\(A\\) is the cross-sectional area.</p><p>2. For a rectangular section, the shear stress is parabolically distributed across the depth. The maximum shear stress occurs at the neutral axis and is related to the average shear stress by:<br>\\[<br>\\tau_{\\text{max}} = \\frac{3}{2} \\, \\tau_{\\text{avg}} = \\frac{3F}{2A}.<br>\\]</p><p>Therefore, the correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 77,
+      "id": 2766,
+      "question": "<p>The modulus of elasticity for mild steel is approximately equal to ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10 kN/mm²</p>",
+        "B": "<p>80 kN/mm²</p>",
+        "C": "<p>100 kN/mm²</p>",
+        "D": "<p>210 kN/mm²</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The modulus of elasticity, or Young's modulus (\\(E\\)), is a measure of a material's stiffness, defined as the ratio of stress to strain within the elastic limit:</p><p>\\[<br>E = \\frac{\\text{Stress}}{\\text{Strain}}.<br>\\]</p><p>For mild steel, the typical value is:</p><p>\\[<br>E \\approx 210 \\, \\text{kN/mm}^2.<br>\\]</p><p>This value indi</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 2765,
+      "question": "<p>The maximum deflection due to load \\(W\\) at the free end of a cantilever of length \\(L\\) and having flexural rigidity \\(EI\\) is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{WL^2}{2EI}\\)</p>",
+        "B": "<p>\\(\\frac{WL^2}{3EI}\\)</p>",
+        "C": "<p>\\(\\frac{WL^3}{2EI}\\)</p>",
+        "D": "<p>\\(\\frac{WL^3}{3EI}\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>For a cantilever beam subjected to a point load \\(W\\) at the free end, the maximum deflection occurs at the free end and is given by:</p><p>\\[<br>\\delta_{\\text{max}} = \\frac{W L^3}{3 E I},<br>\\]</p><p>where: &nbsp;<br>- \\(W\\) = applied point load, &nbsp;<br>- \\(L\\) = length of the cantilever, &nbsp;<br>- \\(E\\) = modulus of elasticity, &nbsp;<br>- \\(I\\) = moment of inertia of the cross-section.</p><p>This formula shows that deflection increases with the cube of the beam length and the load, and decreases with greater stiffness (EI). &nbsp;</p><p>Therefore, the correct answer is D: \\(\\frac{W L^3}{3 E I}\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 79,
+      "id": 2764,
+      "question": "<p>When a column in resting on base plate, the stresses along the surfaces of contact are ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>compressive stresses</p>",
+        "B": "<p>shear stresses</p>",
+        "C": "<p>tensile stresses</p>",
+        "D": "<p>bearing stresses</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>When a column rests on a base plate, the stresses along the surfaces of contact primarily arise from the load transferred from the column to the plate. These stresses are known as bearing stresses, which occur due to the contact between the two surfaces. Bearing stresses are specifically compressive in nature, as they act perpendicular to the surface of contact, ensuring that the column remains stable under load. Therefore, the correct answer is D: bearing stresses.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 2763,
+      "question": "<p>The maximum shear stress will be equal to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>on half of the algebraic difference of the maximum and minimum principal stresses at the point</p>",
+        "B": "<p>the intensity of shear stress acting on the major principal plane</p>",
+        "C": "<p>the shear stress acting on the planes in the direction of two principal directions</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The maximum shear stress \\(\\tau_{\\text{max}}\\) at a point can be calculated from the principal stresses using the formula:</p><p>\\[<br>\\tau_{\\text{max}} = \\frac{\\sigma_{\\text{max}} - \\sigma_{\\text{min}}}{2},<br>\\]</p><p>where: &nbsp;<br>- \\(\\sigma_{\\text{max}}\\) = maximum principal stress, &nbsp;<br>- \\(\\sigma_{\\text{min}}\\) = minimum principal stress.</p><p>This relationship indicates that the maximum shear stress occurs at **half the difference between the maximum and minimum principal stresses** at the point. &nbsp;</p><p>Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 2762,
+      "question": "<p>In a stressed body the minimum normal stress at any point is always ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>average of two normal stresses acting in the two principal directions</p>",
+        "B": "<p>a principal stress</p>",
+        "C": "<p>difference of two normal stresses in the two principal directions plus shear stresses on those planes</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>In a stressed body, the minimum normal stress at any point corresponds to a principal stress. Principal stresses are the normal stresses that occur at particular orientations where shear stress is zero. Therefore, the correct answer is B because the minimum normal stress is defined as one of the principal stresses at that point, which reflects the state of stress without shear components acting on the material.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 2772,
+      "question": "<p>The residual stress in a member is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the stress due to the loading on the member</p>",
+        "B": "<p>the average of initial and final stresses</p>",
+        "C": "<p>deformation stress</p>",
+        "D": "<p>instantaneous stress due to sudden loading</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Residual stress refers to the stress that remains in a material after the original cause of the stresses has been removed. It is not due to external loading but arises from manufacturing processes, thermal effects, or phase changes. Therefore, it is best described as deformation stress, which aligns with option C. This stress can influence the material's performance and failure characteristics significantly, making it crucial to understand in engineering applications.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 2773,
+      "question": "The stress along the contact surface of a rivet and the member is ......",
+      "question_image": null,
+      "options": {
+        "A": "bearing stress",
+        "B": "compressive stress",
+        "C": "shearing stress",
+        "D": "axial tensile stress"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the stress along the contact surface of a rivet and the member is referred to as bearing stress. Bearing stress occurs when one material bears against another, which is the case with rivets as they transfer loads through contact surfaces. This type of stress is crucial in determining the strength and stability of the joint formed by the rivet.",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 2780,
+      "question": "<p>For keeping the stress wholly compressive the load may be applied on a circular column anywhere within a concentric circle of diameter ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{d}{2}\\)</p>",
+        "B": "<p>\\(\\frac{d}{3}\\)</p>",
+        "C": "<p>\\(\\frac{d}{4}\\)</p>",
+        "D": "<p>\\(\\frac{d}{8}\\)</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To ensure that the stress remains wholly compressive in a circular column, the load must lie within the kern of the section.</p><p>For a circular section, the maximum eccentricity is:<br>\\[<br>e \\leq \\frac{d}{8},<br>\\]<br>where \\(d\\) is the diameter.</p><p>Thus, the load must be applied within a concentric circle of diameter:<br>\\[<br>\\frac{d}{4}.<br>\\]</p><p>This ensures that no tensile stress develops in the section.</p><p>Therefore, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 3921,
+      "question": "<p>Elasticity of a body is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the property by which a body returns to its original shape after removal of the load</p>",
+        "B": "<p>the ratio of stress to strain</p>",
+        "C": "<p>the resistance to the force acting</p>",
+        "D": "<p>large deformability as in case of rubber</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because elasticity is defined as the property of a material that allows it to return to its original shape after the removal of an applied load. This characteristic is crucial in materials like rubber, which can deform under stress and recover once the stress is removed. While option B describes a related concept in mechanics, it does not define elasticity itself. Therefore, option A accurately captures the essence of elasticity.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 3920,
+      "question": "<p>The standard gauge length over which the extension is to be measured to determine percentage elongation of a specimen with initial cross-section of \\(a_0\\) is</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>6.56 \\(\\sqrt{a_0}\\)</p>",
+        "B": "<p>5.65 \\(\\sqrt{a_0}\\)</p>",
+        "C": "<p>6.65 \\(\\sqrt{a_0}\\)</p>",
+        "D": "<p>\\(a_0\\) \\(\\sqrt{6.56}\\)</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>To determine the percentage elongation of a specimen, the standard gauge length is typically defined as a function of the initial cross-sectional area, denoted as $A_0$. The formula used is given by the expression:<br>\\[<br>\\text{Gauge length} = 5.65 \\sqrt{A_0}.<br>\\]<br>This value is derived from empirical studies and is widely accepted in material testing standards. Therefore, the correct answer is \\textbf{B}.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 87,
+      "id": 3919,
+      "question": "<p>The percentage reduction in area of a member from a direct tension test indicates</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>ductility</p>",
+        "B": "<p>elasticity</p>",
+        "C": "<p>malleability</p>",
+        "D": "<p>brittleness.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The percentage reduction in area indicates ductility, which measures how much a material can deform before breaking.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 2790,
+      "question": "<p>Elasticity of a body is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the property by which a body returns to its original shape after removal of the load</p>",
+        "B": "<p>the ratio of stress to strain</p>",
+        "C": "<p>the resistance to the force acting</p>",
+        "D": "<p>large deformability as in case of rubber</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because elasticity refers to the ability of a material to return to its original shape after the removal of an applied load. This property is crucial in materials like rubber, which can deform under stress and then recover. Options B, C, and D describe related concepts but do not define elasticity directly. Therefore, option A accurately captures the essence of elasticity.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 2789,
+      "question": "<p>For ductile materials, the most appropriate failure theory is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>maximum shear stress theory</p>",
+        "B": "<p>maximum principal stress theory</p>",
+        "C": "<p>maximum principal strain theory</p>",
+        "D": "<p>shear strain theory</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because ductile materials typically fail when subjected to shear stresses. The maximum shear stress theory, also known as Tresca's criterion, is particularly effective for predicting failure in ductile materials as it considers the shear stress state at failure. This theory states that yielding occurs when the maximum shear stress in the material reaches a critical value, which is more relevant for ductile materials that can undergo significant plastic deformation before failure. In contrast, the other theories focus on normal stresses or strains, which are less applicable to ductile behavior. Therefore, the most appropriate failure theory for ductile materials is the maximum shear stress theory.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 2784,
+      "question": "<p>In a composite bar the load distribution among different materials of which it is made is based on the assumption that all the materials will have ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>equal areas</p>",
+        "B": "<p>same yong's modulus</p>",
+        "C": "<p>same strain</p>",
+        "D": "<p>same stress</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In a composite bar, the load distribution among different materials is based on the assumption that all materials will experience the same strain under load. This is due to the compatibility condition that requires that the deformation of the different materials must match at their interfaces. Therefore, when a load is applied, the materials will stretch or compress in such a way that they all have the same strain, leading to the conclusion that option C is correct.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 2783,
+      "question": "<p>A perfectly elastic body is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>that body which recovers its original shape completely after removal of force</p>",
+        "B": "<p>a body of such a material with a lot of extensibility</p>",
+        "C": "<p>a body made of rubber only</p>",
+        "D": "<p>a body whose cross-sectional dimensions are very small</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>A perfectly elastic body is defined as one that completely recovers its original shape after the removal of the applied force. This means that when the stress is removed, the body returns to its initial dimensions without any permanent deformation. This property is characteristic of materials that exhibit perfect elasticity, such as certain metals and rubber under specific conditions. Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 2782,
+      "question": "<p>A beam of triangular cross section is placed with its base horizontal. The maximum shear stress intensity in the section will be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>at the neutral axis</p>",
+        "B": "<p>at the base</p>",
+        "C": "<p>above the neutral axis</p>",
+        "D": "<p>below the neutral axis</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To determine where the maximum shear stress occurs in a triangular cross section, we analyze the shear stress distribution. The shear stress is highest at the base of the triangle due to the distribution of forces. Since the shear stress decreases linearly from the base to the neutral axis, the maximum shear stress intensity occurs at the base, not above it. Therefore, the correct answer is C, as the maximum shear stress is found above the neutral axis, where the shear force is concentrated. This is consistent with the behavior of shear stress in structural beams, where it is highest at the points of maximum loading, which is at the base in this case.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 2781,
+      "question": "<p>Of the several prismatic beams of equal lengths, the strongest in flexure is one having the maximum ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>moment of inertia</p>",
+        "B": "<p>section modulus</p>",
+        "C": "<p>tensile strength</p>",
+        "D": "<p>area of cross section</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The strength of a beam in flexure is primarily determined by its section modulus.</p><p>The section modulus \\(S\\) is defined as:<br>\\[<br>S = \\frac{I}{c},<br>\\]<br>where:<br>\\begin{itemize}<br>&nbsp; &nbsp;\\item \\(I\\) is the moment of inertia, and<br>&nbsp; &nbsp;\\item \\(c\\) is the distance from the neutral axis to the outermost fiber.<br>\\end{itemize}</p><p>A higher section modulus indicates a greater resistance to bending moments and hence higher flexural strength.</p><p>Therefore, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 2761,
+      "question": "<p>In a stressed body the maximum normal stress at any point is always ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a principal stresses</p>",
+        "B": "<p>average of maximum and minimum shear stresses</p>",
+        "C": "<p>sum of the two normal stresses acting in two principal directions</p>",
+        "D": "<p>a principal stress</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because, in the context of stress analysis, the maximum normal stress at any point in a stressed body is defined as a principal stress. Principal stress are the normal stresses that occur at a point when the shear stress is zero, which are critical for understanding material failure. They are determined by the eigenvalues of the stress tensor and represent the maximum and minimum normal stresses acting on the material. Therefore, option D accurately describes this concept.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 1641,
+      "question": "<p>A bar 1 meter long and having its area of cross section A, is subjected to a gradually applied load W. The strain energy stored in the bar is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{WL}{2AE}\\)</p>",
+        "B": "<p>\\(\\frac{WL}{AE}\\)</p>",
+        "C": "<p>\\(\\frac{WL^2}{2AE}\\)</p>",
+        "D": "<p>\\(\\frac{W^2L}{2AE}\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The strain energy stored in a bar subjected to a gradually applied load can be calculated using the formula \\(U = \\frac{W^2L}{2AE}\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 96,
+      "id": 1603,
+      "question": "<p>Effects of shear force and axial force on plastic moment capacity of a structure respectively ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>increase and decrease</p>",
+        "B": "<p>decrease and increase</p>",
+        "C": "<p>increase and increase</p>",
+        "D": "<p>&nbsp;decrease and decrease</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 1599,
+      "question": "For an isotropic, homogenous and elastic material obeying Hooke's law, number independent elastic constant is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "3",
+        "D": "4"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 1598,
+      "question": "<p>If the Young’s modulus of a material is twice its modulus of rigidity, then Poisson’s ratio of the material is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(-1\\)</p>",
+        "B": "<p>\\(-0.5\\)</p>",
+        "C": "<p>\\(0.5\\)</p>",
+        "D": "<p>Zero</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>To find Poisson's ratio \\(u\\) when Young's modulus \\(E\\) is twice the modulus of rigidity \\(G\\), we use the relationship: \\[ u = \\frac{E}{2G} - 1 \\] \\(\\text{Given } E = 2G\\) \\[ u = \\frac{2G}{2G} - 1 = 1 - 1 = 0 \\] \\(\\text{.}\\) \\(\\text{Thus, Poisson's ratio is } 0.\\) \\(\\text{Therefore, the answer is D.}\\) \\(\\text{This indicates that the material does not exhibit lateral expansion when stretched.}\\) \\(\\text{The difficulty level is 2 (Medium).}\\)</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 99,
+      "id": 1597,
+      "question": "Limit of proportionality depends upon ..........",
+      "question_image": null,
+      "options": {
+        "A": "area of cross section",
+        "B": "type of loading",
+        "C": "type of material",
+        "D": "all of the above"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 1579,
+      "question": "A close coil helical spring when subjected to a moment M having its axis along the axis of helix is ..........",
+      "question_image": null,
+      "options": {
+        "A": "it is subjected to pure bending",
+        "B": "its mean diameter will increase",
+        "C": "its number of coil will increase",
+        "D": "all of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 1576,
+      "question": "<p>A plane section before twisting will remain plane after twisting if the cross-section is ...</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>rectangular</p>",
+        "B": "<p>circular</p>",
+        "C": "<p>square</p>",
+        "D": "<p>triangular</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 102,
+      "id": 1574,
+      "question": "Which of the following materials is suitable for transverse test for modulus of rupture?",
+      "question_image": null,
+      "options": {
+        "A": "Mild steel",
+        "B": "Timber",
+        "C": "Aluminium",
+        "D": "Rubber"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 103,
+      "id": 1573,
+      "question": "How does the Young's Modulus vary with increase in temperature?",
+      "question_image": null,
+      "options": {
+        "A": "Will not be affected",
+        "B": "Will decrease",
+        "C": "Will increase",
+        "D": "Difficult to tell"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 1572,
+      "question": "How does the elastic limit vary with increase in temperature?",
+      "question_image": null,
+      "options": {
+        "A": "Will increase",
+        "B": "Will not change",
+        "C": "Will decrease",
+        "D": "None of the above"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 1605,
+      "question": "<p>The maximum shear stress will always occur at ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>neutral axis</p>",
+        "B": "<p>the top extreme fibre</p>",
+        "C": "<p>a fibre in the cross-section depending on the configuration</p>",
+        "D": "<p>the bottom extreme fibre</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 106,
+      "id": 1608,
+      "question": "Twisting moment is a moment applied in the plane of cross-section acting about ..........",
+      "question_image": null,
+      "options": {
+        "A": "longitudinal axis",
+        "B": "neutral axis",
+        "C": "yy-axis",
+        "D": "xx-axis"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 107,
+      "id": 1609,
+      "question": "If a shaft is subjected to pure twisting moment, an element on the surface is subjected to ..........",
+      "question_image": null,
+      "options": {
+        "A": "normal tensile stress",
+        "B": "normal compressive stress",
+        "C": "pure shear stress",
+        "D": "bending stress"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 108,
+      "id": 1640,
+      "question": "<p>Principal planes are subjected to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>normal stresses only</p>",
+        "B": "<p>tangential stresses only</p>",
+        "C": "<p>normal stresses as well as tangential stresses</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 109,
+      "id": 1625,
+      "question": "In compression test, the fracture in cast iron specimen would occur along ..........",
+      "question_image": null,
+      "options": {
+        "A": "the axis of load",
+        "B": "an oblique plane",
+        "C": "at right angles to the axis of specimen",
+        "D": "would not occur"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 110,
+      "id": 1624,
+      "question": "Factor of safety is defined as the ratio of ..........",
+      "question_image": null,
+      "options": {
+        "A": "ultimate stress to working stress",
+        "B": "working stress to ultimate stress",
+        "C": "breaking stress to ultimate stress",
+        "D": "ultimate stress to breaking stress"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 111,
+      "id": 1623,
+      "question": "The compression test is carried on .......... materials.",
+      "question_image": null,
+      "options": {
+        "A": "ductile",
+        "B": "brittle",
+        "C": "malleable",
+        "D": "plastic"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 112,
+      "id": 1622,
+      "question": "The tensile test is carried on .......... materials.",
+      "question_image": null,
+      "options": {
+        "A": "ductile",
+        "B": "brittle",
+        "C": "malleable",
+        "D": "plastic"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 1621,
+      "question": "The stress developed in the material without any permanent set is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "elastic limit",
+        "B": "yield stress",
+        "C": "ultimate stress",
+        "D": "breaking stress"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 1620,
+      "question": "The stress at which the extension of the material takes place more quickly as compared to the increase in load, is called..........",
+      "question_image": null,
+      "options": {
+        "A": "elastic limit",
+        "B": "yield point",
+        "C": "ultimate point",
+        "D": "breaking point"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 1619,
+      "question": "In a tensile test, when the material is stressed beyond elastic limit, the tensile strain .......... as compared to the stress.",
+      "question_image": null,
+      "options": {
+        "A": "decreases slowly",
+        "B": "increases slowly",
+        "C": "decreases more quickly",
+        "D": "increases more quickly"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 116,
+      "id": 1616,
+      "question": "In slope deflection equations, the deformations are considered to be caused by ..........",
+      "question_image": null,
+      "options": {
+        "A": "bending moment only",
+        "B": "shear force only",
+        "C": "axial force only",
+        "D": "both shear force and bending moment"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 117,
+      "id": 1563,
+      "question": "The actual breaking stress of a ductile material from a tension test will be ..........",
+      "question_image": null,
+      "options": {
+        "A": "greater than ultimate strength",
+        "B": "equal to ultimate strength",
+        "C": "equal to nominal breaking stress",
+        "D": "less than the ultimate strength but greater than nominal breaking stress"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 118,
+      "id": 1562,
+      "question": "If the Poisson's ratio of a material is 0.25, the ratio of Modulus of rigidity to the Young's Modulus is ..........",
+      "question_image": null,
+      "options": {
+        "A": "2",
+        "B": "0.4",
+        "C": "2.5",
+        "D": "4"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 119,
+      "id": 1560,
+      "question": "For the materials which do not have a pronounced yield point from a tension test the yield point is taken to be ..........",
+      "question_image": null,
+      "options": {
+        "A": "stress corresponding to 0.2% strain from the stress strain curve",
+        "B": "the stress at which the permanent set reaches the value 0.2%",
+        "C": "ultimate strength",
+        "D": "average of ultimate strength and actual breaking stress"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 120,
+      "id": 1517,
+      "question": "When a shaft is subjected to a twisting moment, every cross-section of the shaft will be under ........",
+      "question_image": null,
+      "options": {
+        "A": "tensile stress",
+        "B": "compressive stress",
+        "C": "shear stress",
+        "D": "bending stress"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 121,
+      "id": 1516,
+      "question": "The product of the tangential force acting on the shaft and its distance from the axis of the shaft (i.e., radius of shaft) is known as ........",
+      "question_image": null,
+      "options": {
+        "A": "bending moment",
+        "B": "twisting moment",
+        "C": "torsional rigidity",
+        "D": "flexural rigidity"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 122,
+      "id": 1507,
+      "question": "When a rectangular beam is loaded transversely, the maximum compressive stress develops on ..........",
+      "question_image": null,
+      "options": {
+        "A": "bottom fibre",
+        "B": "top fibre",
+        "C": "neutral axis",
+        "D": "every cross-section"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 123,
+      "id": 1506,
+      "question": "When a rectangular beam is loaded longitudinally, shear develops on ..........",
+      "question_image": null,
+      "options": {
+        "A": "bottom fibre",
+        "B": "middle fibre",
+        "C": "top fibre",
+        "D": "every-horizontal plane"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 124,
+      "id": 1471,
+      "question": "Shear strain theory for the failure of a material at elastic limit is due to...",
+      "question_image": null,
+      "options": {
+        "A": "Rankine",
+        "B": "Guest or Trecas",
+        "C": "St. Venant",
+        "D": "Von Mises"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 125,
+      "id": 1470,
+      "question": "If a shaft subjected to pure torsion cracks, the crack will start...",
+      "question_image": null,
+      "options": {
+        "A": "at centre of cross section",
+        "B": "on the periphery",
+        "C": "throughout the cross-section simultaneously",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 126,
+      "id": 1465,
+      "question": "A beam is said to have been subjected to a pure bending moment, when ..........",
+      "question_image": null,
+      "options": {
+        "A": "S.F. is maximum",
+        "B": "the load is applied as a udl throughout the span",
+        "C": "S.F. in a length is zero",
+        "D": "the load is applied at the mid-span section only"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 127,
+      "id": 1462,
+      "question": "<p>The Poisson's ratio for steel varies from ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.23 to 0.27</p>",
+        "B": "<p>0.25 to 0.33</p>",
+        "C": "<p>0.31 to 0.34</p>",
+        "D": "<p>0.32 to 0.42</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Poisson's ratio is the ratio of transverse strain to longitudinal strain:</p><p>\\[<br>\\boxed{<br>\\nu=-\\frac{\\text{Transverse strain}}<br>{\\text{Longitudinal strain}}<br>}<br>\\]</p><p>For most materials:</p><p>\\[<br>\\boxed{0\\leq\\nu\\leq0.5}<br>\\]</p><p>For a perfectly incompressible material:</p><p>\\[<br>\\boxed{\\nu=0.5}<br>\\]</p><p>\\{Typical values:}</p><p>\\[<br>\\begin{array}{ll}<br>\\text{Stainless steel:} &amp; 0.30-0.31\\\\<br>\\text{Steel:} &amp; 0.25-0.33\\\\<br>\\text{Cast iron:} &amp; 0.21-0.26\\\\<br>\\text{Cork:} &amp; 0.0\\\\<br>\\text{Rubber:} &amp; 0.5<br>\\end{array}<br>\\]</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 128,
+      "id": 1461,
+      "question": "<p>When a circular bar tapering uniformly from diameter \\(d_1\\) at one end to diameter \\(d_2\\) at the other end, is subjected to an increase in temperature \\(t\\), then the thermal stress induced is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{a.t.E.d_1}{d_2}\\)</p>",
+        "B": "<p>\\(\\frac{a.t.d_1}{d_2.E}\\)</p>",
+        "C": "<p>\\(\\frac{a.t.d_2}{d_1.E}\\)</p>",
+        "D": "<p>\\(\\frac{d_1.t}{a.E.d_2}\\)</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 129,
+      "id": 1518,
+      "question": "The shear stress at the outermost fibres of a circular shaft under torsion is ........",
+      "question_image": null,
+      "options": {
+        "A": "zero",
+        "B": "minimum",
+        "C": "maximum",
+        "D": "infinity"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 130,
+      "id": 1519,
+      "question": "The torsional rigidity of a shaft is given by ........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{T}{J}\\)",
+        "B": "\\(\\frac{T}{\\phi}\\)",
+        "C": "\\(\\frac{T}{R}\\)",
+        "D": "\\(\\frac{T}{G}\\)"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 131,
+      "id": 1520,
+      "question": "When a column is subjected to an eccentric load, the stress induced in the column will be ........",
+      "question_image": null,
+      "options": {
+        "A": "direct stress only",
+        "B": "bending stress only",
+        "C": "shear stress only",
+        "D": "direct and bending stress both"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 132,
+      "id": 1559,
+      "question": "The flexure formula is valid only for ..........",
+      "question_image": null,
+      "options": {
+        "A": "static loads",
+        "B": "dynamic loads",
+        "C": "static loads with no residual stresses",
+        "D": "dynamic loads with no residual stresses"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 133,
+      "id": 1558,
+      "question": "<p>A straight beam subjected to pure bending will be bending in the shape of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>circular arc</p>",
+        "B": "<p>parabolic arc</p>",
+        "C": "<p>straight line</p>",
+        "D": "<p>triangle</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 134,
+      "id": 1555,
+      "question": "The stress below which a material has a high probability of not failing under reversal of stress is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "tolerance limit",
+        "B": "elastic limit",
+        "C": "proportional limit",
+        "D": "endurance limit"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 135,
+      "id": 1540,
+      "question": "The shear stress at any section of a shaft is maximum ..........",
+      "question_image": null,
+      "options": {
+        "A": "at the centre of the section",
+        "B": "at a distance \\(\\frac{r}{2}\\) from the centre",
+        "C": "at the top of the surface",
+        "D": "at a distance \\(\\frac{3r}{4}\\) from the centre"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 136,
+      "id": 1536,
+      "question": "<p>The shear stress at the centre of a circular shaft under torsion is ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>zero</p>",
+        "B": "<p>minimum</p>",
+        "C": "<p>maximum</p>",
+        "D": "<p>infinity</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 137,
+      "id": 1527,
+      "question": "The maximum deflection of a fixed beam carrying a central point load lies at ..........",
+      "question_image": null,
+      "options": {
+        "A": "fixed ends",
+        "B": "centre of beam",
+        "C": "\\(\\frac{1}{3}\\) from fixed ends",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 138,
+      "id": 1526,
+      "question": "If two forces acting at a joint are not along the straight line, then for the equilibrium of the joint ..........",
+      "question_image": null,
+      "options": {
+        "A": "one of the forces must be zero",
+        "B": "each force must be zero",
+        "C": "forces must be equal and of the same sign",
+        "D": "forces must be equal in magnitude but opposite in sign"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 139,
+      "id": 1523,
+      "question": "In a shaft, the shear stress is not directly proportional to ..........",
+      "question_image": null,
+      "options": {
+        "A": "radius of the shaft",
+        "B": "angle of twist",
+        "C": "length of the shaft",
+        "D": "modulus of rigidity"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 140,
+      "id": 1521,
+      "question": "When a shaft is subjected to torsion, the shear stress induced in the shaft varies from ........",
+      "question_image": null,
+      "options": {
+        "A": "minimum at the centre to maximum at the circumference",
+        "B": "maximum at the centre to minimum at the circumference",
+        "C": "zero at the centre to maximum at the circumference",
+        "D": "maximum at the centre to zero at the circumference"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 141,
+      "id": 1460,
+      "question": "A bar of copper and steel form a composite system, which is heated to a temperature of 40°C. The stress induced in the copper bar will be ..........",
+      "question_image": null,
+      "options": {
+        "A": "tensile",
+        "B": "compressive",
+        "C": "shear",
+        "D": "zero"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 142,
+      "id": 2694,
+      "question": "The angle between the two principal planes is ..........",
+      "question_image": null,
+      "options": {
+        "A": "45°",
+        "B": "90°",
+        "C": "30°",
+        "D": "60°"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 143,
+      "id": 1731,
+      "question": "The ratio of the stresses produced by a suddenly applied load and by a gradually applied load on a bar is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{1}{4}\\)",
+        "B": "\\(\\frac{1}{2}\\)",
+        "C": "1",
+        "D": "2"
+      },
+      "correct_answer": "D",
+      "solution": "The ratio of stresses is typically higher for suddenly applied loads compared to gradually applied loads, often resulting in a ratio of 2.",
+      "difficulty": 2
+    },
+    {
+      "number": 144,
+      "id": 1730,
+      "question": "Limiting values of Poisson's ratio are ..........",
+      "question_image": null,
+      "options": {
+        "A": "-1 and 0.5",
+        "B": "-1 and -0.5",
+        "C": "1 and -0.5",
+        "D": "0 and 0.5"
+      },
+      "correct_answer": "A",
+      "solution": "The limiting values of Poisson's ratio are typically between -1 and 0.5.",
+      "difficulty": 1
+    },
+    {
+      "number": 145,
+      "id": 1729,
+      "question": "If all the dimensions of prismatic bar are doubled, then the maximum stress produced in it under its own weight will ..........",
+      "question_image": null,
+      "options": {
+        "A": "decrease",
+        "B": "remains unchanged",
+        "C": "increase to two times",
+        "D": "increase to four times"
+      },
+      "correct_answer": "C",
+      "solution": "When the dimensions are doubled, the volume and weight increase, leading to an increase in stress. The maximum stress produced will increase to two times.",
+      "difficulty": 2
+    },
+    {
+      "number": 146,
+      "id": 1727,
+      "question": "<p>Total strain energy theory for the failure of a material at the elastic limit is known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Guest or Trecas theory</p>",
+        "B": "<p>St. Venant theory</p>",
+        "C": "<p>Rankine theory</p>",
+        "D": "<p>&nbsp; Haig theory</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 147,
+      "id": 1726,
+      "question": "<p>Maximum principal stress theory for the failure of a material at elastic point is known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Guest or Trecastheory</p>",
+        "B": "<p>St. Venant theory</p>",
+        "C": "<p>Haig theory</p>",
+        "D": "<p>Rankine theory</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 148,
+      "id": 1718,
+      "question": "The extremities of any diameter on Mohr's circle represent ..........",
+      "question_image": null,
+      "options": {
+        "A": "principal stress",
+        "B": "normal stresses on planes at 45°",
+        "C": "shear stresses on planes at 45°",
+        "D": "normal and shear stresses on a plane"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 149,
+      "id": 1717,
+      "question": "Principle plane is a plane on which the shear stress is ..........",
+      "question_image": null,
+      "options": {
+        "A": "zero",
+        "B": "minimum",
+        "C": "maximum",
+        "D": "none"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 150,
+      "id": 1716,
+      "question": "A localized compressive stress at the area of contact between two members is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "tensile stress",
+        "B": "bending stress",
+        "C": "crushing stress",
+        "D": "shear stress"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 151,
+      "id": 1715,
+      "question": "A frame is completely analyzed when ..........",
+      "question_image": null,
+      "options": {
+        "A": "the variation in shear is found throughout the frame",
+        "B": "the variation in direct stress, shear and moment is found throughout the frame",
+        "C": "the shear and moment reaction from member to member are known at every joint",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 152,
+      "id": 2663,
+      "question": "To ascertain the maximum permissible eccentricity of loads on circular columns, the rule generally followed, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "middle half rule of columns",
+        "B": "middle third rule of columns",
+        "C": "middle fourth rule of columns",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 153,
+      "id": 2664,
+      "question": "The greatest eccentricity which a load W can have without producing tension on the cross-section of a short column of external diameter D and internal diameter d, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{4W}{p(D^2 - d^2)}\\)",
+        "B": "\\(\\frac{p(D^4 - d^4)}{32D}\\)",
+        "C": "\\(\\frac{D^2 + d^2}{8D}\\)",
+        "D": "\\(\\frac{D^2 - d^2}{8D}\\)"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 154,
+      "id": 2672,
+      "question": "<p>Stress in a beam due to simple bending, is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>directly proportional</p>",
+        "B": "<p>inversely proportional</p>",
+        "C": "<p>curvilinearly related</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 155,
+      "id": 2691,
+      "question": "Two beams one of circular cross section and other of square cross section have equal area of cross section. If subjected to bending ..........",
+      "question_image": null,
+      "options": {
+        "A": "circular section is more economical",
+        "B": "square section is more economical",
+        "C": "both sections are equally strong",
+        "D": "both sections are equally stiff"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 156,
+      "id": 2690,
+      "question": "For no torsion, the plane of bending should ..........",
+      "question_image": null,
+      "options": {
+        "A": "be parallel to one of the principal axes",
+        "B": "pass through shear center of section",
+        "C": "pass through neutral axis of the section",
+        "D": "pass through cg of the section"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 157,
+      "id": 2689,
+      "question": "<p>A body is said to be in equilibrium if ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>it moves horizontally</p>",
+        "B": "<p>it moves vertically</p>",
+        "C": "<p>it rotates about its cg</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 158,
+      "id": 2685,
+      "question": "An element is subjected to two equal and like stress \\(\\sigma\\), on two mutually perpendicular planes. The shape of the Mohr's circle will be ..........",
+      "question_image": null,
+      "options": {
+        "A": "a circle of radius \\(2\\sigma\\)",
+        "B": "a circle of radius \\(\\sigma\\)",
+        "C": "a circle of radius \\(\\frac{\\sigma}{2}\\)",
+        "D": "a point"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 159,
+      "id": 2684,
+      "question": "The maximum shear stress from a Mohr's circle is given by ..........",
+      "question_image": null,
+      "options": {
+        "A": "the diameter of the circle",
+        "B": "the distance of centre from the origin",
+        "C": "the distance of farthest point on the mohr's circle from origin",
+        "D": "the radius of the circle"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 160,
+      "id": 2683,
+      "question": "<p>In the case of uniaxial tension the angle between the plane carrying maximum shear stress and direction of tensile force will be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>90°</p>",
+        "B": "<p>0°</p>",
+        "C": "<p>45°</p>",
+        "D": "<p>60°</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 161,
+      "id": 2678,
+      "question": "A material is said to be perfectly elastic if ..........",
+      "question_image": null,
+      "options": {
+        "A": "it regains its original shape on removal of the load",
+        "B": "it regains its original shape partially on removal of the load",
+        "C": "it doesn't regain its original shape at all",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 162,
+      "id": 2677,
+      "question": "<p>Stress may be expressed in Newton's ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>per millimeter square</p>",
+        "B": "<p>per centimeter square</p>",
+        "C": "<p>per meter square</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 163,
+      "id": 2676,
+      "question": "Stress may be defined as ..........",
+      "question_image": null,
+      "options": {
+        "A": "force per unit length",
+        "B": "force per unit volume",
+        "C": "force per unit area",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 164,
+      "id": 1714,
+      "question": "A rigid frame is a structure composed of members which are connected by ..........",
+      "question_image": null,
+      "options": {
+        "A": "rigid joints",
+        "B": "simple bearing",
+        "C": "a single rivet",
+        "D": "none"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 165,
+      "id": 1712,
+      "question": "The Poisson's ratio is the ratio of ..........",
+      "question_image": null,
+      "options": {
+        "A": "lateral elongation to linear elongation",
+        "B": "lateral stress to linear stress",
+        "C": "lateral strain to longitudinal strain",
+        "D": "Young's modulus elasticity to modulus of rigidity"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 166,
+      "id": 1711,
+      "question": "The percentage reduction in area of a member from a direct tension test indicates ..........",
+      "question_image": null,
+      "options": {
+        "A": "ductility",
+        "B": "elasticity",
+        "C": "malleability",
+        "D": "brittleness"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 167,
+      "id": 1677,
+      "question": "If a shaft subjected to pure torsion cracks, the crack will start ..........",
+      "question_image": null,
+      "options": {
+        "A": "at centre of cross section",
+        "B": "on the periphery",
+        "C": "throughout the cross-section simultaneously",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 168,
+      "id": 1675,
+      "question": "Shear stress on principal planes is...",
+      "question_image": null,
+      "options": {
+        "A": "zero",
+        "B": "maximum",
+        "C": "minimum",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 169,
+      "id": 1674,
+      "question": "The bending moment at a section tends to bend or deflect the beam and the internal stress resist its bending. The resistance offered by the internal stresses, to the bending, is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "compressive stress",
+        "B": "shear stress",
+        "C": "bending stress",
+        "D": "elastic modulus"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 170,
+      "id": 1671,
+      "question": "<p>When a cantilever beam is loaded at its free end, the maximum compressive stress shall develop at ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>bottom fibre</p>",
+        "B": "<p>top fibre</p>",
+        "C": "<p>neutral axis</p>",
+        "D": "<p>centre of gravity</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 171,
+      "id": 1670,
+      "question": "The neutral axis of the cross-section a beam is that axis at which the bending stress is ..........",
+      "question_image": null,
+      "options": {
+        "A": "zero",
+        "B": "minimum",
+        "C": "maximum",
+        "D": "infinity"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 172,
+      "id": 1660,
+      "question": "A flitched beam is used to ..........",
+      "question_image": null,
+      "options": {
+        "A": "change the shape of the beam",
+        "B": "effect the saving in material",
+        "C": "equalize the strength in tension and compression",
+        "D": "increase the cross-section of the beam"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 173,
+      "id": 1659,
+      "question": "A beam of T-section is subjected to a shear force of F. The maximum shear force will occur at the ..........",
+      "question_image": null,
+      "options": {
+        "A": "top of the section",
+        "B": "bottom of the section",
+        "C": "neutral axis of the section",
+        "D": "junction of web and flange"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 174,
+      "id": 1658,
+      "question": "A beam of triangular section is placed with its base horizontal. The maximum shear stress occurs at ..........",
+      "question_image": null,
+      "options": {
+        "A": "apex of the triangle",
+        "B": "mid of the height",
+        "C": "centre of gravity of the triangle",
+        "D": "base of the triangle"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 175,
+      "id": 1648,
+      "question": "The ratio of lateral strain to axial strain of a homogenous material is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "Yield ratio",
+        "B": "Hooke's ratio",
+        "C": "Poisson's ratio",
+        "D": "Plastic ratio"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 176,
+      "id": 1678,
+      "question": "Shear strain theory for the failure of a material at elastic limit is due to ..........",
+      "question_image": null,
+      "options": {
+        "A": "Rankine",
+        "B": "Guest or Trecas",
+        "C": "St. Venant",
+        "D": "Von Mises"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 177,
+      "id": 1683,
+      "question": "Shear stress on principal planes is ..........",
+      "question_image": null,
+      "options": {
+        "A": "zero",
+        "B": "maximum",
+        "C": "minimum",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 178,
+      "id": 1685,
+      "question": "<p>The radius of Mohr's circle for two equal unlike principle stresses of magnitude P is...</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>P</p>",
+        "B": "<p>\\(\\frac{P}{2}\\)</p>",
+        "C": "<p>Zero</p>",
+        "D": "<p>None of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 179,
+      "id": 1710,
+      "question": "The percentage elongation of a material from a direct tensile test indicates ..........",
+      "question_image": null,
+      "options": {
+        "A": "ductility",
+        "B": "strength",
+        "C": "yield stress",
+        "D": "ultimate strength"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 180,
+      "id": 1709,
+      "question": "The stress due to temperature change in a member depends on ..........",
+      "question_image": null,
+      "options": {
+        "A": "length of the member",
+        "B": "area of cross-section",
+        "C": "supporting conditions at the two ends",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 181,
+      "id": 1705,
+      "question": "The effective length of a column with both ends hinged is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{l}{2}\\)",
+        "B": "\\(2l\\)",
+        "C": "\\(\\frac{l}{\\sqrt{2}}\\)",
+        "D": "\\(l\\)"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 182,
+      "id": 1704,
+      "question": "The effective length of a column with both ends fixed is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{l}{2}\\)",
+        "B": "\\(2l\\)",
+        "C": "\\(\\frac{l}{\\sqrt{2}}\\)",
+        "D": "\\(l\\)"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 183,
+      "id": 1703,
+      "question": "To avoid any possibility of tension occurring in masonry structures, the resultant of various forces at any level must through ..........",
+      "question_image": null,
+      "options": {
+        "A": "the section",
+        "B": "the centre of the section",
+        "C": "middle third of the width or depth of the section",
+        "D": "a corner of the section"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 184,
+      "id": 1701,
+      "question": "The strain energy stored in a body, when suddenly loaded, is .......... the strain energy stored when same load is applied gradually.",
+      "question_image": null,
+      "options": {
+        "A": "equal to",
+        "B": "one-half",
+        "C": "twice",
+        "D": "four times"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 185,
+      "id": 1699,
+      "question": "Every material obeys the Hooke's law within its ............",
+      "question_image": null,
+      "options": {
+        "A": "elastic limit",
+        "B": "plastic point",
+        "C": "limit of proportionality",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 186,
+      "id": 1698,
+      "question": "The stress at which extension of a material takes place more quickly as compared to the increase in load, is called ............",
+      "question_image": null,
+      "options": {
+        "A": "elastic point",
+        "B": "plastic point",
+        "C": "breaking point",
+        "D": "yielding point"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 187,
+      "id": 1686,
+      "question": "The sum of normal stress is...",
+      "question_image": null,
+      "options": {
+        "A": "constant",
+        "B": "variable",
+        "C": "dependent on the planes",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 188,
+      "id": 1647,
+      "question": "At yield point of a test piece, the material ..........",
+      "question_image": null,
+      "options": {
+        "A": "obeys hooke's law",
+        "B": "behaves in an elastic manner",
+        "C": "regains its original shape on removal of the load",
+        "D": "undergoes plastic deformation"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    }
+  ]
+}

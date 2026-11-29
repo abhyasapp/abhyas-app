@@ -1,0 +1,878 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Types of water in soil and relationships",
+  "chapter_id": 227,
+  "count": 58,
+  "questions": [
+    {
+      "number": 1,
+      "id": 5240,
+      "question": "<p>The compression resulting from long term static load and resulting expulsion of water is known as ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>compaction</p>",
+        "B": "<p>inverses swelling</p>",
+        "C": "<p>consolidation</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The compression resulting from long-term static load and the resulting expulsion of water is known as consolidation. This process is crucial in geotechnical engineering, making option C the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 5172,
+      "question": "The range of coefficient of permeability of sands is about ..........",
+      "question_image": null,
+      "options": {
+        "A": "< \\(10^{-6}\\)",
+        "B": "\\(10^{-4}\\) to \\(10^{-6}\\)",
+        "C": "\\(10^{-2}\\) to \\(10^{-4}\\)",
+        "D": "\\(10^{-2}\\) to 1"
+      },
+      "correct_answer": "D",
+      "solution": "The range of the coefficient of permeability for sands is typically between \text{10}^{-2} to 1. This range indicates that sands have high permeability compared to other soil types, allowing for significant water flow.",
+      "difficulty": 2
+    },
+    {
+      "number": 3,
+      "id": 5144,
+      "question": "Loess is ..........",
+      "question_image": null,
+      "options": {
+        "A": "over consolidated clay",
+        "B": "fine sand",
+        "C": "wind borne soil",
+        "D": "marine soil"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because loess is a type of wind-borne soil, primarily composed of silt-sized particles that have been transported and deposited by wind action.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 5138,
+      "question": "The pressure exerted by water on the soil through which it percolates, is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "hydrostatic pressure",
+        "B": "effective pressure",
+        "C": "seepage pressure",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because seepage pressure refers to the pressure exerted by water as it moves through soil. This pressure is crucial in understanding the behavior of soil during water flow and is distinct from hydrostatic pressure.",
+      "difficulty": 2
+    },
+    {
+      "number": 5,
+      "id": 5126,
+      "question": "In the triaxial test, the intermediate principal stress will be equal to ............",
+      "question_image": null,
+      "options": {
+        "A": "major principal stress",
+        "B": "deviator stress",
+        "C": "minor principal stress",
+        "D": "average of major and minor principal stresses"
+      },
+      "correct_answer": "C",
+      "solution": "In the triaxial test, the intermediate principal stress is equal to the minor principal stress because the test typically involves applying confining pressure that is less than the major principal stress. Therefore, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 6,
+      "id": 5102,
+      "question": "Agent of transportation for alluvial soils is ..........",
+      "question_image": null,
+      "options": {
+        "A": "water",
+        "B": "gravity",
+        "C": "wind",
+        "D": "ice"
+      },
+      "correct_answer": "A",
+      "solution": "Alluvial soils are primarily transported by water, which acts as the agent of transportation. Hence, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 5093,
+      "question": "<p>A coarse grained soil has a void ratio of 0.7 and specific gravity of 2.7. The critical gradient at which the quick sand condition occurs is ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1.00</p>",
+        "B": "<p>0.75</p>",
+        "C": "<p>0.5</p>",
+        "D": "<p>0.25</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the critical gradient for quicksand conditions can be calculated using the formula: \\(\\text{Critical Gradient} = \\frac{G_s}{1 + e}\\), where \\(G_s\\) is the specific gravity and \\(e\\) is the void ratio. Substituting \\(G_s = 2.7\\) and \\(e = 0.7\\) gives a critical gradient of 1.00.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 8,
+      "id": 5085,
+      "question": "The soil transported by glaciers either by ice or water is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "talus",
+        "B": "loess",
+        "C": "drift",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The soil transported by glaciers, whether by ice or water, is referred to as drift. This term encompasses all glacially transported materials, making C the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 5072,
+      "question": "The unconfined compressive strength of a very soft clay is ..........",
+      "question_image": null,
+      "options": {
+        "A": "10 to 25 kN/m²",
+        "B": "25 to 150 kN/m²",
+        "C": "150 to 400 kN/m²",
+        "D": "above 400 kN/m²"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the unconfined compressive strength of very soft clay typically ranges from 10 to 25 kN/m². This classification helps in assessing the load-bearing capacity of soft clay soils.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 5071,
+      "question": "Magnitude of capillary rise is more in ..........",
+      "question_image": null,
+      "options": {
+        "A": "silts",
+        "B": "sands",
+        "C": "clays",
+        "D": "gravels"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the magnitude of capillary rise is greatest in clays due to their small pore sizes, which create stronger adhesive forces between water and soil particles, allowing for higher capillary action.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 5050,
+      "question": "When other factors remaining constant, the velocity with which soil grain settle out of suspension depends upon ........",
+      "question_image": null,
+      "options": {
+        "A": "shape of grain",
+        "B": "size of grain",
+        "C": "weight of grain",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The settling velocity of soil grains in suspension is influenced by several factors, including the shape, size, and weight of the grains. Thus, the correct answer is D, as all these factors play a role.",
+      "difficulty": 2
+    },
+    {
+      "number": 12,
+      "id": 5022,
+      "question": "The soil involved in the compaction is ..........",
+      "question_image": null,
+      "options": {
+        "A": "perfectly saturated soil",
+        "B": "partly saturated soil",
+        "C": "submerged soil",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because partly saturated soil is the type of soil that is typically involved in compaction processes. This moisture content allows for optimal particle rearrangement and density increase during compaction.",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 5199,
+      "question": "The ratio of settlement at any time t, to the final settlement is called as ............",
+      "question_image": null,
+      "options": {
+        "A": "percentage settlement",
+        "B": "partial settlement ratio",
+        "C": "degree of consolidation",
+        "D": "residual consolidation"
+      },
+      "correct_answer": "C",
+      "solution": "The ratio of settlement at any time t to the final settlement is known as the degree of consolidation. This ratio indicates how much of the total settlement has occurred at a given time. Therefore, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 14,
+      "id": 5209,
+      "question": "The seepage force in soils at exit is proportional to ..........",
+      "question_image": null,
+      "options": {
+        "A": "the head of water at d/s",
+        "B": "the head of water at u/s",
+        "C": "the head causing flow",
+        "D": "the exit gradient"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the seepage force at the exit of soils is proportional to the exit gradient, which is influenced by the head of water causing the flow.",
+      "difficulty": 2
+    },
+    {
+      "number": 15,
+      "id": 5205,
+      "question": "<p>If consolidation experiments are conducted on two soil samples of the same soil but having different thickness (thick and thin) then the deformations will be higher in ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>thick</p>",
+        "B": "<p>thin</p>",
+        "C": "<p>constant</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Deformations will be higher in thick samples because they have a greater volume of soil that can compress under load, leading to more significant consolidation effects. Therefore, the correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 16,
+      "id": 4794,
+      "question": "<p>The type of shear failure that can be expected for a soil whose relative density is less than \\(35\\)% is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>general shear failure</p>",
+        "B": "<p>local shear failure</p>",
+        "C": "<p>punching shear failure</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p><strong>Punching Shear Failure:</strong>&nbsp;</p><ul><li>Punching shear failure occurs where there is relatively high compression of soil under the footing, accompanied by shearing in the vertical direction around the edges of the footing.&nbsp;</li><li>Punching shear may occur in relatively loose sand with relative density less than 35%.&nbsp;</li><li>Punching shear failure may also occur in a soil of low compressibility if the foundation is located at considerable depth.&nbsp;</li><li>The failure surface, which is vertical or slightly inclined and follows the perimeter of the base, never reaches the ground surface.&nbsp;</li><li>There is no heaving of the ground surface away from the edges and no tilting of the footing. Relatively large settlements occur in this mode.&nbsp;</li><li><p>The ultimate bearing capacity is not well defined.&nbsp;</p><p><strong>Following the characteristics of punching shear failure:&nbsp;</strong></p><p>(i) No failure pattern is observed.&nbsp;</p><p>(ii) The failure surface, which is vertical or slightly inclined, follows the perimeter of the base.&nbsp;</p><p>(iii) There is no bulging of soil around the footing&nbsp;</p><p>(iv) There is no tilting of footing&nbsp;</p><p>(v) Failure is characterised in terms of very large settlements&nbsp;</p><p>(vi) The ultimate bearing capacity is not well defined.</p></li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 17,
+      "id": 11419,
+      "question": "<p>The soil moisture driven off by heat is called …</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp;free water</p>",
+        "B": "<p>hygroscopic water</p>",
+        "C": "<p>gravity water</p>",
+        "D": "<p>&nbsp;capillary water</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p><strong>Types of soil water content:</strong>&nbsp;</p><p><strong>Free Water:-</strong> It is also termed as Ground Water or Gravity Water. It is subsurface water that fills the voids continuously up to ground water table level. This water is subjected to its own weight. It obeys all the laws of hydraulics and is capable of moving under hydrodynamic forces.&nbsp;</p><p><strong>Capillary Water</strong>:- In the water which lifted above GWT level by capillary forces, it remains in suspension in the voids of soil. It also obeys all the laws of hydraulics and is capable of moving under hydrodynamic forces.&nbsp;</p><p><strong>Structural Water</strong>: It is the water which is chemically combined with crystal structure of soil under loading condition observed in engineering. Structural water cannot removed by normal oven drying at 105-110°c , but when soil heated beyond 110°c, soil structure is distorted and structural water may comes out.&nbsp;</p><p><i><strong>Hygroscopic Water: </strong></i>It is the water which is absorbed by soil solid from atmosphere by physical forces of attraction and is held over its surface due to adhesion. The extent of water adsorbed by soil solids is depends upon specific surface area of soil solids. Hygroscopic water is not affected by gravity or capillary forces but can only be driven off by heat.&nbsp;</p><p><i><strong>Film Water</strong></i>: It is the water that is present as a film over the layer of hygroscopic water. It is formed due to condensation of aqueous vapour. It is also held by soil solids but has lesser adhesion than hygroscopic water.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 18,
+      "id": 5959,
+      "question": "<p>Stoke's law is applicable to particles upto ............ effective diameter.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.0002 mm</p>",
+        "B": "<p>0.002 mm</p>",
+        "C": "<p>0.02 mm</p>",
+        "D": "<p>0.2 mm</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Stokes' law is applicable to particles up to an upper limit of <strong>0.2 mm</strong> in effective diameter, working within a valid size range between <strong>0.0002 mm and 0.2 mm</strong>.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 5913,
+      "question": "Which of the following is a cohesion less soil?",
+      "question_image": null,
+      "options": {
+        "A": "sand",
+        "B": "silt",
+        "C": "clay",
+        "D": "silt-clay"
+      },
+      "correct_answer": "A",
+      "solution": "Cohesionless soils, such as sand, are characterized by their inability to stick together, relying on friction for stability. This makes sand a prime example of cohesionless soil. Thus, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 5817,
+      "question": "Talus is the soil transported by ..........",
+      "question_image": null,
+      "options": {
+        "A": "gravitational force",
+        "B": "water",
+        "C": "glacier",
+        "D": "wind"
+      },
+      "correct_answer": "A",
+      "solution": "Talus is a type of soil that is primarily transported by gravitational force, as it accumulates at the base of cliffs or slopes. Thus, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 5807,
+      "question": "Electrical analogy method is used to ............",
+      "question_image": null,
+      "options": {
+        "A": "find electrical conductivity of soil",
+        "B": "draw flow net",
+        "C": "find the depth to water table",
+        "D": "find the water content in a soil"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the electrical analogy method is primarily used to draw flow nets in soil mechanics, helping to visualize and analyze groundwater flow.",
+      "difficulty": 2
+    },
+    {
+      "number": 22,
+      "id": 5706,
+      "question": "Soil transported by water and deposited at the bottom of the lake is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "alluvial soil",
+        "B": "lacustrine soil",
+        "C": "loess",
+        "D": "dune sand"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because soil transported by water and deposited at the bottom of a lake is referred to as lacustrine soil, which forms in lake environments.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 5700,
+      "question": "The equi-potential line in a seepage through a soil medium is defined as the ..........",
+      "question_image": null,
+      "options": {
+        "A": "path of particles of water through a saturated soil mass",
+        "B": "line connecting points of equal head of water",
+        "C": "flow of movement of fine particles of soil",
+        "D": "direction of the flow particle"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the equi-potential line is defined as the line connecting points of equal head of water in a seepage through a soil medium. This concept is essential in understanding groundwater flow and potential energy.",
+      "difficulty": 2
+    },
+    {
+      "number": 24,
+      "id": 5698,
+      "question": "The exit gradient of the seepage of water through a soil medium is the ..........",
+      "question_image": null,
+      "options": {
+        "A": "slope of the flow line",
+        "B": "slope of the equi-potential line",
+        "C": "ratio of total head to the length of seepage",
+        "D": "ratio of the head loss to the length of seepage"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the exit gradient of seepage is defined as the ratio of the head loss to the length of seepage. This gradient is critical for analyzing the stability of soil structures under seepage conditions.",
+      "difficulty": 2
+    },
+    {
+      "number": 25,
+      "id": 5678,
+      "question": "<p>Rise in the water table position upto the ground surface causes ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>increase in effective stress</p>",
+        "B": "<p>decrease in effective stress</p>",
+        "C": "<p>increase in total stress</p>",
+        "D": "<p>decrease in total stress</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>In soil mechanics:</p><p>Effective Stress Principle</p><p>The effective stress is given by:</p><p>σ′=σ−u</p><p>Where:</p><ul><li>σ′ = Effective stress</li><li>σ = Total stress</li><li>u = Pore water pressure</li></ul><p>What happens when water table rises?</p><p>When the water table rises up to the ground surface:</p><ul><li>Pore water pressure (u) increases.</li><li>Due to increase in pore pressure, effective stress decreases.</li></ul><p>Since:</p><ul><li>Soil strength depends mainly on effective stress,</li><li>Higher water table reduces soil bearing capacity and shear strength.</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 26,
+      "id": 4969,
+      "question": "A sand has \\(e = 0.8\\) and another clay has \\(e = 1.2\\), which is more pervious?",
+      "question_image": null,
+      "options": {
+        "A": "sand",
+        "B": "clay",
+        "C": "both",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "Sand, with a void ratio of 0.8, allows for greater water flow compared to clay, which has a void ratio of 1.2. Thus, sand is more pervious, making option A the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 27,
+      "id": 4964,
+      "question": "The seepage flow through a porous medium is generally ........",
+      "question_image": null,
+      "options": {
+        "A": "turbulent",
+        "B": "super critical",
+        "C": "transitional",
+        "D": "laminar"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because seepage flow through a porous medium is generally laminar at low velocities. This laminar flow is characterized by smooth, orderly movement of water particles, which is typical in many soil conditions, especially in fine-grained soils.",
+      "difficulty": 2
+    },
+    {
+      "number": 28,
+      "id": 4822,
+      "question": "<p>The ratio of weight of water to the total weight of the soil is known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>water content</p>",
+        "B": "<p>degree of saturation</p>",
+        "C": "<p>saturated density</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In soil mechanics, water content is defined as the ratio of the weight of water to the weight of dry soil solids, not the total weight of soil.</p><p>\\[ \\boxed{w=\\frac{W_w}{W_s}\\times100\\%} \\]</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 4821,
+      "question": "Water which the soil particles freely adsorb from atmosphere by the physical force of attraction, and is held by the force of adhesion is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "contact moisture",
+        "B": "hygroscopic water",
+        "C": "adsorbed water",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because contact moisture, hygroscopic water, and adsorbed water all refer to water that is physically attracted to soil particles through adhesion. Therefore, all options describe the same phenomenon.",
+      "difficulty": 2
+    },
+    {
+      "number": 30,
+      "id": 4817,
+      "question": "Out of the following, which will have the maximum value of surface tension force ..........",
+      "question_image": null,
+      "options": {
+        "A": "mercury",
+        "B": "petrol",
+        "C": "water",
+        "D": "acetone"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because mercury has a significantly higher surface tension compared to other liquids due to its cohesive forces. This high surface tension allows it to form a distinct meniscus and exhibit unique behaviors in contact with other materials.",
+      "difficulty": 2
+    },
+    {
+      "number": 31,
+      "id": 4814,
+      "question": "The soil transported by wind is called __________.",
+      "question_image": null,
+      "options": {
+        "A": "aeolian soil",
+        "B": "marine soil",
+        "C": "alluvial soil",
+        "D": "lacustrine soil"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because aeolian soil is specifically defined as soil that is transported and deposited by wind action. This includes sand dunes and other wind-blown deposits.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 4813,
+      "question": "The soil transported by running water is called __________.",
+      "question_image": null,
+      "options": {
+        "A": "Aeolian soil",
+        "B": "marine soil",
+        "C": "alluvial soil",
+        "D": "lacustrine soil"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because alluvial soil is formed by the deposition of sediments transported by running water. This type of soil is typically fertile and found in river valleys.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 4811,
+      "question": "Lacustrine soils are those soils which are ............",
+      "question_image": null,
+      "options": {
+        "A": "deposited in sea water",
+        "B": "deposited at the bottom of the lakes",
+        "C": "transported by running water",
+        "D": "transported by wind"
+      },
+      "correct_answer": "B",
+      "solution": "Lacustrine soils are specifically those that are deposited at the bottom of lakes. This classification is based on their depositional environment, distinguishing them from other soil types. Therefore, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 4762,
+      "question": "The ratio of volume of water present in a given soil mass to the volume of voids in it is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "percentage voids",
+        "B": "porosity",
+        "C": "degree of saturation",
+        "D": "water content"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the ratio of the volume of water present in a soil mass to the volume of voids is known as the degree of saturation. This indicates how much of the void space is filled with water.",
+      "difficulty": 2
+    },
+    {
+      "number": 35,
+      "id": 4747,
+      "question": "Which of the following clay mineral gives maximum swelling?",
+      "question_image": null,
+      "options": {
+        "A": "Kalonite",
+        "B": "Montmorillonite",
+        "C": "Illite",
+        "D": "all of these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because Montmorillonite is known for its high swelling capacity due to its layered structure, allowing significant water absorption compared to other clay minerals.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 4732,
+      "question": "Glacial soils are those soils which are ............",
+      "question_image": null,
+      "options": {
+        "A": "deposited in sea water",
+        "B": "deposited at the bottom of the lakes",
+        "C": "transported by running water",
+        "D": "none of these"
+      },
+      "correct_answer": "D",
+      "solution": "Glacial soils are formed from the materials transported and deposited by glaciers. They do not fit into the categories of being deposited in sea water, at the bottom of lakes, or transported by running water. Thus, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 37,
+      "id": 4730,
+      "question": "Hydroscopic water can be removed in the lab. by oven-drying at a temp. of ..........",
+      "question_image": null,
+      "options": {
+        "A": "100°C",
+        "B": "less than 100°C",
+        "C": "105 to 110°C",
+        "D": "greater than 110°C"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because hydroscopic water can be effectively removed by oven-drying at temperatures between 105 to 110°C, which is sufficient to evaporate moisture without damaging the sample.",
+      "difficulty": 2
+    },
+    {
+      "number": 38,
+      "id": 4629,
+      "question": "Which of the following is a glacial soil?",
+      "question_image": null,
+      "options": {
+        "A": "Transported by running water",
+        "B": "Deposited at the bottom of the lakes",
+        "C": "Deposited in sea water",
+        "D": "None of the above"
+      },
+      "correct_answer": "D",
+      "solution": "Glacial soil is typically formed from materials transported and deposited by glaciers. Options A, B, and C describe soils formed by other processes, so the correct answer is D, as none of the options represent glacial soil.",
+      "difficulty": 2
+    },
+    {
+      "number": 39,
+      "id": 4823,
+      "question": "<p>The constant of proportionality between seepage velocity and hydraulic gradient is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>coefficient of permeability</p>",
+        "B": "<p>coefficient of percolation</p>",
+        "C": "<p>coefficient of transmissibility</p>",
+        "D": "<p>seepage coefficient</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 4824,
+      "question": "Capillary force is dependent on ..........",
+      "question_image": null,
+      "options": {
+        "A": "pore pressure",
+        "B": "water content",
+        "C": "depth to water table",
+        "D": "surface tension of water"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because capillary force is primarily dependent on the surface tension of water, which affects how water moves through soil pores and the retention of water in the soil matrix.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 4825,
+      "question": "The number of heads that are used for defining the water head at a point in a soil mass are ..........",
+      "question_image": null,
+      "options": {
+        "A": "one",
+        "B": "two",
+        "C": "three",
+        "D": "four"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because three heads are used to define the water head at a point in a soil mass: pressure head, elevation head, and velocity head, which together determine the total hydraulic head.",
+      "difficulty": 2
+    },
+    {
+      "number": 42,
+      "id": 4961,
+      "question": "The total discharge from two wells situated near to each other is ............",
+      "question_image": null,
+      "options": {
+        "A": "sum of the discharges from individual wells",
+        "B": "greater than the sum of the discharges from the wells",
+        "C": "less than the sum of the discharges from the wells",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the total discharge from two wells situated near each other is less than the sum of the discharges from the individual wells. This phenomenon occurs due to the interference effects between the wells, which can reduce the overall discharge.",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 4948,
+      "question": "The failure envelope for a clayey soil will be horizontal in the case of ..........",
+      "question_image": null,
+      "options": {
+        "A": "unconsolidated undrained test",
+        "B": "consolidated undrained test",
+        "C": "consolidated drained test",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the failure envelope for clayey soil is horizontal in an unconsolidated undrained test. This is due to the fact that the pore water pressure does not dissipate during the test, leading to a constant effective stress.",
+      "difficulty": 2
+    },
+    {
+      "number": 44,
+      "id": 4942,
+      "question": "The trace moisture absorbed by a dry soil from the atmosphere is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "moisture content",
+        "B": "water content",
+        "C": "hygroscopic moisture",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because hygroscopic moisture refers to the thin film of water that adheres to soil particles from the atmosphere. This moisture is not free and is crucial for soil's physical properties.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 4887,
+      "question": "Two soils A and B are having a flow index of 9 and 6 respectively. Then which soil has a better strength as function of WC ..........",
+      "question_image": null,
+      "options": {
+        "A": "A",
+        "B": "B",
+        "C": "both 'a' and 'b'",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because soil B, with a flow index of 6, has a lower flow index compared to soil A's flow index of 9. A lower flow index indicates better strength as a function of water content (WC) for cohesive soils.",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 4864,
+      "question": "The coefficient of electro-osmotic permeability ............",
+      "question_image": null,
+      "options": {
+        "A": "is the same as the coefficient of hydraulic permeability",
+        "B": "varies in the value over a wide range depending on the size of voids in the soil",
+        "C": "varies in value over a wide range depending on the grain size of the sample",
+        "D": "is almost independent of the grain size of the soil sample"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the coefficient of electro-osmotic permeability varies widely depending on the size of voids in the soil. This is due to the influence of pore structure on the movement of water under an electric field.",
+      "difficulty": 2
+    },
+    {
+      "number": 47,
+      "id": 4858,
+      "question": "A flownet may be used for the determination of ..........",
+      "question_image": null,
+      "options": {
+        "A": "exit gradient",
+        "B": "seepage flow rate",
+        "C": "seepage pressure",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because a flownet can be used to determine exit gradient, seepage flow rate, and seepage pressure, making it a versatile tool in geotechnical engineering for analyzing groundwater flow.",
+      "difficulty": 2
+    },
+    {
+      "number": 48,
+      "id": 4846,
+      "question": "The presence of entrapped air in a soil will ..........",
+      "question_image": null,
+      "options": {
+        "A": "increase the permeability",
+        "B": "decrease the permeability",
+        "C": "no effect on permeability",
+        "D": "can't say"
+      },
+      "correct_answer": "B",
+      "solution": "Entrapped air in soil creates voids that hinder the flow of water, thereby decreasing the permeability. This is because air-filled voids do not contribute to the flow paths for water. Thus, the correct answer is B.",
+      "difficulty": 2
+    },
+    {
+      "number": 49,
+      "id": 4832,
+      "question": "<p>The symbol GM indicates .......…</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>gravels</p>",
+        "B": "<p>gravelly silts</p>",
+        "C": "<p>silty gravels</p>",
+        "D": "<p>silts</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the symbol GM refers to silty gravels. This classification is used to describe soil mixtures that contain both gravel and silt, affecting their engineering properties.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 4831,
+      "question": "<p>Rise in water table up to the ground surface results in ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>reduction of pore water pressure but no change in total stress</p>",
+        "B": "<p>decrease of pore water pressure and increase in total stress</p>",
+        "C": "<p>increase of pore water pressure and increase in total stress</p>",
+        "D": "<p>increase of pore water pressure and decrease in total stress</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>When the water table rises to the ground surface, it leads to an increase in pore water pressure, which in turn increases the total stress on the soil. This is due to the additional weight of the water above the soil. Thus, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 4827,
+      "question": "The zone of soil mass above the water table which is saturated by capillary moisture is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "capillary fringe",
+        "B": "capillary soil",
+        "C": "submerged soil",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the capillary fringe is the zone of soil above the water table that is saturated with water due to capillary action, indicating the presence of moisture in the soil.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 4826,
+      "question": "Velocity head in soils will be ..........",
+      "question_image": null,
+      "options": {
+        "A": "very high",
+        "B": "high",
+        "C": "negligible",
+        "D": "can't say"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the velocity head in soils is generally negligible due to the low velocities of water movement in soil compared to other systems, making it often insignificant in calculations.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 4954,
+      "question": "An isobar is ............",
+      "question_image": null,
+      "options": {
+        "A": "a curve connecting points of equal vertical pressure",
+        "B": "a point at which the net pressure is zero",
+        "C": "a curve connecting",
+        "D": "a curve connecting points of equal pore water pressure"
+      },
+      "correct_answer": "A",
+      "solution": "An isobar is defined as a curve connecting points of equal atmospheric pressure. Therefore, option A is correct because it accurately describes the nature of isobars in meteorology.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 4958,
+      "question": "Consolidation is a process involving ............",
+      "question_image": null,
+      "options": {
+        "A": "sudden compression of soil",
+        "B": "tilting and failure of structure",
+        "C": "abnormal sinking of foundation",
+        "D": "gradual expulsion of pore water"
+      },
+      "correct_answer": "D",
+      "solution": "Consolidation is a process involving the gradual expulsion of pore water from soil, leading to volume reduction and increased soil strength over time. Thus, option D is the correct answer as it accurately describes this phenomenon.",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 5027,
+      "question": "The value of Reynolds's number for laminar flow through soil is ..........",
+      "question_image": null,
+      "options": {
+        "A": "less than 20,000",
+        "B": "less than 2,000",
+        "C": "less than 200",
+        "D": "less than 20"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because Reynolds's number for laminar flow is defined as being less than 2,000. This indicates that the flow is smooth and orderly, which is characteristic of laminar conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 5031,
+      "question": "<p>The velocity of percolation is defined as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the discharge per unit of gross c/s area</p>",
+        "B": "<p>the discharge per unit of net c/s area</p>",
+        "C": "<p>the discharge per unit of total c/s area</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the velocity of percolation is defined as the discharge per unit of net c/s area. This definition reflects the total area through which water is moving, making option A the most accurate.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 57,
+      "id": 5080,
+      "question": "Piping in soils is due to ..........",
+      "question_image": null,
+      "options": {
+        "A": "low exist gradient",
+        "B": "erosion of subsoil by high velocity of seepage flow",
+        "C": "leakage of water through pipes laid in dams",
+        "D": "passage of water through well-connected pores in soil"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because piping in soils occurs due to the erosion of subsoil by high velocity of seepage flow. This process can create channels or pipes within the soil structure, leading to instability and potential failure.",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 4895,
+      "question": "The hydrostatic pressure on the phreatic line within a dam section is ..........",
+      "question_image": null,
+      "options": {
+        "A": "greater than atmospheric pressure",
+        "B": "less than atmospheric pressure",
+        "C": "equal to the atmospheric pressure",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the hydrostatic pressure at the phreatic line is equal to the atmospheric pressure. This is due to the fact that the phreatic line represents the water table where the pressure is balanced with atmospheric pressure.",
+      "difficulty": 1
+    }
+  ]
+}

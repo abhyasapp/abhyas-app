@@ -1,0 +1,1538 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Analysis of beams and frames",
+  "chapter_id": 198,
+  "count": 102,
+  "questions": [
+    {
+      "number": 1,
+      "id": 1644,
+      "question": "A multi span continuous beam is simply supported at the two ends. One of the intermediate supports sinks with respect to other supports. Due to this settlement, the bending moment will get modified at ..........",
+      "question_image": null,
+      "options": {
+        "A": "only the two supports adjacent to the one that sinks",
+        "B": "only the support that sinks",
+        "C": "all the supports",
+        "D": "all the supports except the two end supports"
+      },
+      "correct_answer": "D",
+      "solution": "The bending moment will be affected at all supports except the two end supports due to the settlement of the intermediate support.",
+      "difficulty": 2
+    },
+    {
+      "number": 2,
+      "id": 1719,
+      "question": "A beam is a structural member predominantly subjected to ..........",
+      "question_image": null,
+      "options": {
+        "A": "transverse loads",
+        "B": "axial forces",
+        "C": "twisting moment",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 1720,
+      "question": "<p>The intercept between a given arch and a linear arch at a section is proportional to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>the horizontal thrust</p>",
+        "B": "<p>the shear force at the section</p>",
+        "C": "<p>the vertical reaction at the support</p>",
+        "D": "<p>the bending moment at the section</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 1721,
+      "question": "<p>The locus of reaction of a two hinged parabolic arch is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a horizontal line parallel to the span</p>",
+        "B": "<p>a parabolic curve</p>",
+        "C": "<p>a cycloid</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The locus of the reaction of a two hinged semi-circular arch is a straight line whereas the locus of the reaction of a two-hinged parabolic arch is a<strong> parabolic curve.</strong></p>",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 1722,
+      "question": "The maximum tension in a cable occurs ..........",
+      "question_image": null,
+      "options": {
+        "A": "at the highest point in the cable",
+        "B": "at the lowest point in the cable",
+        "C": "at the center of the cable",
+        "D": "at all points in the cable"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 1723,
+      "question": "A parabolic cable is subjected to a rise of t °C in temperature. Then the increase in dip of the cable is proportional to ..........",
+      "question_image": null,
+      "options": {
+        "A": "span length",
+        "B": "square of span length",
+        "C": "cube of span length",
+        "D": "reciprocal of span length"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 7,
+      "id": 1724,
+      "question": "A three hinged girder is used to stiffen a cable of a suspension bridge. Then the bending moment in the girder due to loads will be ..........",
+      "question_image": null,
+      "options": {
+        "A": "maximum at mid span",
+        "B": "maximum at quarter span",
+        "C": "maximum at one eighth span",
+        "D": "zero over the entire span"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 8,
+      "id": 1725,
+      "question": "<p>A cable subjected to udl over its entire span assumes a shape of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>semi circle</p>",
+        "B": "<p>&nbsp;an isosceles triangle</p>",
+        "C": "<p>&nbsp; parabola</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 1728,
+      "question": "<p>In case of a simply supported I section beam of span \\(L\\) and loaded with a central load \\(W\\), the length of elasto plastic zone of the plastic hinge is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{L}{2}\\)</p>",
+        "B": "<p>\\(\\frac{L}{3}\\)</p>",
+        "C": "<p>\\(\\frac{L}{4}\\)</p>",
+        "D": "<p>\\(\\frac{L}{5}\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 10,
+      "id": 2665,
+      "question": "If a three hinged parabolic arch carries a uniformly distributed load on its entire span, every section of the arch resists ..........",
+      "question_image": null,
+      "options": {
+        "A": "compressive force",
+        "B": "tensile force",
+        "C": "shear force",
+        "D": "bending moment"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 2671,
+      "question": "The deflection of any rectangular beam simply supported, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "directly proportional to its weight",
+        "B": "inversely proportional to its width",
+        "C": "inversely proportional to the cube of its depth",
+        "D": "directly proportional to the cube of its length"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 1713,
+      "question": "A beam is completely analyzed when ..........",
+      "question_image": null,
+      "options": {
+        "A": "support reactions are determined",
+        "B": "shear and moment diagrams are found",
+        "C": "the moment of inertia is uniform throughout the length",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 1708,
+      "question": "<p>The loading on the conjugate beam will be ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>loading on the real beam divided by \\(EI\\)</p>",
+        "B": "<p>\\(\\text{B.M.}\\) diagram multiplied by \\(E\\)</p>",
+        "C": "<p>\\(\\text{B.M.}\\) diagram divided by \\(\\text{SF}\\) diagram</p>",
+        "D": "<p>\\(\\text{B.M.}\\) diagram divided by \\(EI\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In structural analysis, the loading on the conjugate beam is determined by the bending moment (B.M.) diagram of the real beam. The relationship is given by the equation that relates the bending moment to the curvature of the beam, which is expressed as \\({B.M.}\\) = EI * \\({curvature}\\). To find the loading on the conjugate beam, we rearrange this relationship to express the loading in terms of the bending moment diagram divided by the flexural rigidity, which is represented as \\(\\text{B.M.}\\) / EI. Therefore, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 1707,
+      "question": "<p>If the span of real beam is \\(l\\), the span of the corresponding conjugate beam is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp; \\(\\frac{l}{2}\\)</p>",
+        "B": "<p>&nbsp; &nbsp;\\(l\\)</p>",
+        "C": "<p>\\(2l\\)</p>",
+        "D": "<p>\\(l \\times \\text{number of supports}\\)</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 1663,
+      "question": "A beam of uniform strength may be obtained by ..........",
+      "question_image": null,
+      "options": {
+        "A": "keeping the width uniform and varying the depth",
+        "B": "keeping the depth uniform and varying the width",
+        "C": "varying the width and depth both",
+        "D": "any one of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 1664,
+      "question": "At the neutral axis of a beam ..........",
+      "question_image": null,
+      "options": {
+        "A": "the layers are subjected to maximum bending stress",
+        "B": "the layers are subjected to minimum bending stress",
+        "C": "the layers are subjected to compression",
+        "D": "the layers do not undergo any strain"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 1665,
+      "question": "The neutral axis of a beam is subjected to .......... stress.",
+      "question_image": null,
+      "options": {
+        "A": "zero",
+        "B": "maximum tensile",
+        "C": "minimum tensile",
+        "D": "maximum compressive"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 1666,
+      "question": "The neutral axis of a transverse section of a beam passes through the centre of gravity of the section and is ..........",
+      "question_image": null,
+      "options": {
+        "A": "in the vertical plane",
+        "B": "in the horizontal plane",
+        "C": "in the same plane in which the beam bends",
+        "D": "at right angle to the plane in which the beam bends"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 1667,
+      "question": "In a beam subjected to pure bending, the intensity of stress in any fibre is .......... the distance of the fibre from the neutral axis.",
+      "question_image": null,
+      "options": {
+        "A": "equal to",
+        "B": "less than",
+        "C": "directly proportional to",
+        "D": "more than"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 1668,
+      "question": "<p>A neutral axis of a beam, the shear stress is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>zero</p>",
+        "B": "<p>minimum</p>",
+        "C": "<p>maximum</p>",
+        "D": "<p>infinity</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>At the neutral axis (the center of the beam), bending stress is zero, but <strong>shear stress is at its highest point</strong>. Shear stress decreases as you move to the top and bottom edges of the beam, where it becomes zero.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 1669,
+      "question": "The ratio of maximum shear stress developed in a rectangular beam and a circular beam of the same cross-sectional area is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{2}{3}\\)",
+        "B": "\\(\\frac{3}{4}\\)",
+        "C": "1",
+        "D": "\\(\\frac{9}{8}\\)"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 22,
+      "id": 1672,
+      "question": "<p>In a simply supported beam carrying uniformly distributed load \\(w\\) per unit length, the point of contraflexure ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>lies in the centre of the beam</p>",
+        "B": "<p>lies at the ends of the beam</p>",
+        "C": "<p>depends upon the length of beam</p>",
+        "D": "<p>does not exist</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 1673,
+      "question": "The point of contraflexure of occurs in ..........",
+      "question_image": null,
+      "options": {
+        "A": "cantilever beams",
+        "B": "simply supported beams",
+        "C": "overhanging beams",
+        "D": "fixed beams"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 1702,
+      "question": "When a load on the free end of a cantilever beam is increased, failure will occur, ..........",
+      "question_image": null,
+      "options": {
+        "A": "at the free end",
+        "B": "at the fixed end",
+        "C": "in the middle of the beam",
+        "D": "at a distance \\(\\frac{2l}{3}\\) from free end"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 25,
+      "id": 2674,
+      "question": "<p>If the beam is supported so that there are only three unknown reactive elements at the supports. These can be determined by using the following fundamental equation of statics ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\Sigma H = 0\\)</p>",
+        "B": "<p>\\(\\Sigma V = 0\\)</p>",
+        "C": "<p>\\(\\Sigma H = 0, \\Sigma H = 0\\)</p>",
+        "D": "<p>\\(\\Sigma H = 0, \\Sigma V = 0, \\Sigma M = 0\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 26,
+      "id": 2675,
+      "question": "For a beam having fixed ends, the unknown element of the reactions, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "horizontal components at either end",
+        "B": "vertical components at either end",
+        "C": "horizontal component at one end and vertical component at the other",
+        "D": "horizontal and vertical components at both the ends"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 2679,
+      "question": "<p>If the length of a cantilever carrying an isolated load at its free end is doubled, the deflection of the free end will increase by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>8</p>",
+        "B": "<p>{1}/{8}</p>",
+        "C": "<p>{1}/{3}</p>",
+        "D": "<p>2</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 28,
+      "id": 2767,
+      "question": "<p>A composite beam is composed of two equal strips of brass and other of steel. If the temperature is raised ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>steel experiences tensile forces</p>",
+        "B": "<p>brass experiences compressive forces</p>",
+        "C": "<p>composite beam bends</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>When the temperature of a composite beam composed of brass and steel is raised, both materials expand due to thermal expansion. Since brass and steel have different coefficients of thermal expansion, the brass will expand more than the steel. This differential expansion leads to the brass experiencing compressive forces while the steel experiences tensile forces. As a result, the composite beam will bend due to these opposing forces. Therefore, all statements are true, making the correct answer D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 2787,
+      "question": "<p>A simply supported beam which carries a uniformly distributed load has two equal overhangs. To have maximum B.M. produced in the beam least possible, the ratio of length of the overhang to the total length of the beam is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.207</p>",
+        "B": "<p>0.307</p>",
+        "C": "<p>0.407</p>",
+        "D": "<p>0.507</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>For a simply supported beam with equal overhangs subjected to a uniformly distributed load (UDL), the ratio of the overhang length to the total length for minimum maximum bending moment is:</p><p>\\[<br>\\frac{L_{\\text{overhang}}}{L_{\\text{total}}} \\approx 0.207.<br>\\]</p><p>This condition ensures that the maximum bending moment in the beam is minimized by optimizing the distribution of load effects.</p><p>Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 2788,
+      "question": "The point of contraflexure is the point where ..........",
+      "question_image": null,
+      "options": {
+        "A": "B.M. changes sign",
+        "B": "B.M. is maximum",
+        "C": "B.M. is minimum",
+        "D": "SF is zero"
+      },
+      "correct_answer": "A",
+      "solution": "The point of contraflexure is defined as the location along a beam where the bending moment (B.M.) changes sign. This occurs because the bending moment transitions from positive to negative or vice versa, indicating a change in curvature. At this point, the shear force (SF) is generally not zero, but the B.M. is at a critical point, confirming that option A is correct.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 2795,
+      "question": "<p>The number of independent equations to be satisfied for static equilibrium of a plane structure is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In static equilibrium, a plane structure must satisfy three conditions: the sum of horizontal forces must equal zero, the sum of vertical forces must equal zero, and the sum of moments about any point must equal zero. These conditions ensure that the structure does not translate or rotate. Therefore, the correct answer is C, as there are three independent equations that must be satisfied for static equilibrium.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 2796,
+      "question": "<p>If there are \\(m\\) unknown member forces, \\(r\\) unknown reaction components and \\(j\\) number of joints, then degree of static indeterminacy of a pin jointed plane frame is given by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>m + r + 2j</p>",
+        "B": "<p>m - r + 2j</p>",
+        "C": "<p>\\(m + r - 2j\\)</p>",
+        "D": "<p>\\(m + r - 3j\\)</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To determine the degree of static indeterminacy for a pin-jointed plane frame (truss), we use the formula:<br>\\[<br>\\text{Degree of Static Indeterminacy} = m + r - 2j,<br>\\]<br>where:<br>\\begin{itemize}<br>&nbsp; &nbsp;\\item \\(m\\) = number of members,<br>&nbsp; &nbsp;\\item \\(r\\) = number of reaction components,<br>&nbsp; &nbsp;\\item \\(j\\) = number of joints.<br>\\end{itemize}</p><p>This formula is based on the fact that, for a plane truss, there are two independent equilibrium equations available at each joint.</p><p>Therefore, the correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 33,
+      "id": 2797,
+      "question": "<p>Number of unknown internal forces in each member of a rigid jointed plane frame is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1</p>",
+        "B": "<p>2</p>",
+        "C": "<p>3</p>",
+        "D": "<p>6</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In a rigid jointed plane frame, each member is subjected to three internal force components:</p><p>\\[<br>\\text{Axial force}, \\quad \\text{Shear force}, \\quad \\text{Bending moment}.<br>\\]</p><p>Thus, the number of unknown internal forces in each member is:<br>\\[<br>3.<br>\\]</p><p>Therefore, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 1646,
+      "question": "Castigliano's first theorem is applicable ..........",
+      "question_image": null,
+      "options": {
+        "A": "for statically determinate structures only",
+        "B": "when the system behaves elastically",
+        "C": "only when principle of superposition is valid",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 1645,
+      "question": "The principle of virtual work can be applied to elastic system by considering the virtual work of ..........",
+      "question_image": null,
+      "options": {
+        "A": "internal forces only",
+        "B": "external forces only",
+        "C": "internal as well as external force",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 9623,
+      "question": "<p>A long vertical member, subjected to and axial compressive load, is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a column</p>",
+        "B": "<p>a strut</p>",
+        "C": "<p>a tie</p>",
+        "D": "<p>a stanchion</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>A long vertical member subjected to axial compressive load is termed a column. Columns are designed to carry vertical loads and resist buckling under compression. Therefore, option A is correct.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 1567,
+      "question": "<p>The specimen in Charpy impact test is supported as a ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>cantilever beam</p>",
+        "B": "<p>simply supported beam</p>",
+        "C": "<p>fixed beam</p>",
+        "D": "<p>continuous beam</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 2740,
+      "question": "Which of the following beams will have points of contraflexure?",
+      "question_image": null,
+      "options": {
+        "A": "A simply supported beam with udl over entire span",
+        "B": "An overhanging beam with loading only over supported span and not on overhangs",
+        "C": "Fixed beam subjected to concentrated load",
+        "D": "Cantilever subjected to uniformly varying loads"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 39,
+      "id": 2738,
+      "question": "A cantilever beam is the one which is supported with ............",
+      "question_image": null,
+      "options": {
+        "A": "one end hinge and other on rollers",
+        "B": "one end fixed and the other on rollers",
+        "C": "both on rollers",
+        "D": "one end fixed and the other free"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 2726,
+      "question": "A suspension cable, supporting loads will be under ..........",
+      "question_image": null,
+      "options": {
+        "A": "tension",
+        "B": "bending",
+        "C": "compression",
+        "D": "compression and bending"
+      },
+      "correct_answer": "A",
+      "solution": "A suspension cable primarily experiences tension due to the loads it supports.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 2680,
+      "question": "<p>If the width of a simply supported beam carrying an isolated load at its centre is doubled, the deflection of the beam at the centre is changed by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1/2</p>",
+        "B": "<p>1/8</p>",
+        "C": "<p>2</p>",
+        "D": "<p>8</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 42,
+      "id": 2681,
+      "question": "<p>If the depth of a simply supported beam carrying an isolated load at its centre is doubled, the deflection of the beam at the centre will be changed by a factor of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2</p>",
+        "B": "<p>1/2</p>",
+        "C": "<p>8</p>",
+        "D": "<p>1/8</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 2682,
+      "question": "<p>If the width \\( b \\) and depth \\( d \\) of a beam simply supported with a central load are interchanged, the deflection at the centre of the beam will be changed in the ratio of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\( \\frac{b}{d} \\)</p>",
+        "B": "<p>\\( \\frac{d}{b} \\)</p>",
+        "C": "<p>\\( \\left( \\frac{d}{b} \\right)^{2} \\)</p>",
+        "D": "<p>\\( \\left( \\frac{b}{d} \\right)^{2} \\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 44,
+      "id": 2686,
+      "question": "While using three moments equations, a fixed end of a continuous beam is replaced by an additional span of ..........",
+      "question_image": null,
+      "options": {
+        "A": "zero length",
+        "B": "infinite length",
+        "C": "zero moment of inertia",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 45,
+      "id": 2687,
+      "question": "Bending moment at any section in a conjugate beam gives in the actual beam ..........",
+      "question_image": null,
+      "options": {
+        "A": "slope",
+        "B": "curvature",
+        "C": "deflection",
+        "D": "bending moment"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 2693,
+      "question": "A strut is member which ..........",
+      "question_image": null,
+      "options": {
+        "A": "connects two joints",
+        "B": "is subjected to shear force predominantly",
+        "C": "is subjected to axial compressive predominantly",
+        "D": "is subjected to bending moment and shear force along with any axial force"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 2696,
+      "question": "In a pin jointed frame, the members meeting at a joint must be so arranged that ..........",
+      "question_image": null,
+      "options": {
+        "A": "the axes of all the members are concurrent and co planar",
+        "B": "not more than two axes meet at a point",
+        "C": "the axes must be parallel to each other",
+        "D": "at least three axes meet at a common point"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 2698,
+      "question": "A tie is a member which ..........",
+      "question_image": null,
+      "options": {
+        "A": "connects two joints",
+        "B": "is subjected to axial tensional primarily",
+        "C": "does not suffer any stress irrespective of loading conditions.",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 2699,
+      "question": "A simply supported beam carries varying load from zero at one end and \\(w\\) at the other end. If the length of the beam is \\(a\\), the maximum bending moment will be ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{Wa}{27}\\)",
+        "B": "\\(\\frac{Wa^2}{27}\\)",
+        "C": "\\(\\frac{W a^2}{9\\sqrt{3}}\\)",
+        "D": "\\(\\frac{W a^2}{9}\\)"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 2714,
+      "question": "Which of the following sections is the most efficient in carrying bending moments?",
+      "question_image": null,
+      "options": {
+        "A": "Rectangular section",
+        "B": "Circular section",
+        "C": "I-section",
+        "D": "T-section"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 1679,
+      "question": "<p>Gradually applied static loads do not change with time their ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>magnitude</p>",
+        "B": "<p>direction</p>",
+        "C": "<p>point of application</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 1466,
+      "question": "In the case of T section, the maximum bending stress will occur at ..........",
+      "question_image": null,
+      "options": {
+        "A": "neutral axis",
+        "B": "extreme fibre in the flange",
+        "C": "extreme fibre in the web",
+        "D": "junction of web and flange"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 1542,
+      "question": "<p>The maximum deflection of a simply supported beam of span \\(L\\), carrying an isolated load at the center of the span ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{wL^3}{3EI}\\)</p>",
+        "B": "<p>\\(\\frac{wL^3}{8EI}\\)</p>",
+        "C": "<p>\\(\\frac{wL^3}{24EI}\\)</p>",
+        "D": "<p>\\(\\frac{wL^3}{48EI}\\)</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 54,
+      "id": 1549,
+      "question": "<p>A support over which the real beam is continuous will correspond to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>an internal hinge in the conjugate beam</p>",
+        "B": "<p>a hinged support in the conjugate beam</p>",
+        "C": "<p>a fixed support in the conjugate beam</p>",
+        "D": "<p>a discontinuity in the conjugate beam</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 1550,
+      "question": "The displacements of a truss can be obtained directly from ..........",
+      "question_image": null,
+      "options": {
+        "A": "space diagram",
+        "B": "force diagram",
+        "C": "Williot Mohr diagram",
+        "D": "funicular polygon"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 1551,
+      "question": "The basic form of a pin jointed frame is ..........",
+      "question_image": null,
+      "options": {
+        "A": "triangle",
+        "B": "rectangle",
+        "C": "trapezium",
+        "D": "parallelogram"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 1552,
+      "question": "In a pin jointed plane frame, all the loads will be assumed to act at ..........",
+      "question_image": null,
+      "options": {
+        "A": "the centers of members only",
+        "B": "the joints of members only",
+        "C": "only on the top chords joints",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 1553,
+      "question": "<p>By assuming that all the forces acting on a pin connected truss are co planar and act at a joint only it can be expected that all the member will be subjected to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>direct compressive stress only</p>",
+        "B": "<p>direct tensile stress only</p>",
+        "C": "<p>direct stress only</p>",
+        "D": "<p>direct stress and shear stress only</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 1554,
+      "question": "In a pin jointed frame, it is sufficient if the forces in all the members meeting at a joint are ..........",
+      "question_image": null,
+      "options": {
+        "A": "co planar",
+        "B": "co planar and concurrent",
+        "C": "equal in magnitude",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 1557,
+      "question": "<p>In the case of H section the maximum shear stress will occur at ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>top fibres</p>",
+        "B": "<p>bottom fibres</p>",
+        "C": "<p>neutral axis</p>",
+        "D": "<p>at the junction of the web and flanges</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>For an <strong>H-section (I-section)</strong> subjected to transverse shear force, the shear stress is <strong>maximum at the neutral axis</strong>, where the first moment of area QQ is greatest. It is zero at the top and bottom extreme fibres.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 1561,
+      "question": "<p>The expression \\(EI \\frac{d^4y}{dx^4}\\) at any section for a beam is equal to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>load intensity at the section</p>",
+        "B": "<p>S.F. at the section</p>",
+        "C": "<p>B.M. at the section</p>",
+        "D": "<p>slope at the section</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 1577,
+      "question": "In a rigid jointed frame, the rotation of various members meeting at a joint will be ..........",
+      "question_image": null,
+      "options": {
+        "A": "equal",
+        "B": "proportional to stiffness",
+        "C": "proportional to respective moment of inertia",
+        "D": "proportional to the length of member"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 1539,
+      "question": "Struts are load carrying members of a frame structure which are subjected to ..........",
+      "question_image": null,
+      "options": {
+        "A": "axial tension loads",
+        "B": "axial compressive loads",
+        "C": "torsional loads",
+        "D": "transverse loads"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 1538,
+      "question": "Ties are load carrying members of a frame, which are subjected to ..........",
+      "question_image": null,
+      "options": {
+        "A": "transverse loads",
+        "B": "axial tension loads",
+        "C": "axial compressive loads",
+        "D": "torsional loads"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 1535,
+      "question": "<p>The moment diagram for a cantilever carrying a concentrated load at its free end, will be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>triangle</p>",
+        "B": "<p>rectangle</p>",
+        "C": "<p>parabola</p>",
+        "D": "<p>cubic parabola</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 1467,
+      "question": "The neutral axis of any section is ..........",
+      "question_image": null,
+      "options": {
+        "A": "the axis passing through middle point of the height",
+        "B": "the line of intersection of neutral plane with cross-section",
+        "C": "the axis about which the moment of inertia is minimum",
+        "D": "longitudinal axis of the member"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 1477,
+      "question": "<p>The bending moment diagram for a simply supported beam loaded in its centre is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a right angled triangle</p>",
+        "B": "<p>an isosceles triangles</p>",
+        "C": "<p>an equilateral triangle</p>",
+        "D": "<p>a rectangle</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 1503,
+      "question": "The moment diagram for a cantilever carrying linearly varying load from zero at its free end and to maximum at the fixed end will be ..........",
+      "question_image": null,
+      "options": {
+        "A": "triangle",
+        "B": "rectangle",
+        "C": "parabola",
+        "D": "cubic parabola"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 1504,
+      "question": "<p>The moment diagram for a cantilever which is subjected to a uniformly distributed load will be ..…[PSC]</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>triangle</p>",
+        "B": "<p>rectangle</p>",
+        "C": "<p>parabola</p>",
+        "D": "<p>cubic parabola</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 1505,
+      "question": "Shear force for a cantilever carrying a uniformly distributed load over its length, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "triangle",
+        "B": "rectangle",
+        "C": "parabola",
+        "D": "cubic parabola"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 1522,
+      "question": "The forces in the members of simple trusses may be analysed by ..........",
+      "question_image": null,
+      "options": {
+        "A": "graphical method",
+        "B": "method of joint",
+        "C": "method of section",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 1525,
+      "question": "For a stable frame structure, number of members required, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "three times the number of joints minus three",
+        "B": "twice the number of joints minus three",
+        "C": "twice the number of joints minus two",
+        "D": "twice the number of joints minus one"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 1528,
+      "question": "The ratio of the deflections of the free end of a cantilever due to an isolated load at \\(\\frac{1}{3}\\) and \\(\\frac{2}{3}\\) of the span is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{1}{7}\\)",
+        "B": "\\(\\frac{2}{7}\\)",
+        "C": "\\(\\frac{3}{7}\\)",
+        "D": "\\(\\frac{2}{5}\\)"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 74,
+      "id": 1529,
+      "question": "The ratio of the length and diameter of a simply supported uniform circular beam which experiences maximum bending stress equal to tensile stress due to same load at its mid span is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{1}{4}\\)",
+        "B": "\\(\\frac{1}{8}\\)",
+        "C": "\\(\\frac{1}{2}\\)",
+        "D": "\\(\\frac{1}{3}\\)"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 75,
+      "id": 1530,
+      "question": "The ratio of the length and depth of a simply supported rectangular beam which experiences maximum bending stress equal to tensile stress, due to same load at its mid span is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{1}{2}\\)",
+        "B": "\\(\\frac{2}{3}\\)",
+        "C": "\\(\\frac{1}{4}\\)",
+        "D": "\\(\\frac{1}{3}\\)"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 76,
+      "id": 1578,
+      "question": "The moment distribution method is formulated by ..........",
+      "question_image": null,
+      "options": {
+        "A": "Hardy cross",
+        "B": "Thomas young",
+        "C": "Mohr",
+        "D": "Kani"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 1582,
+      "question": "For a conjugate beam, the fixed end of a real beam corresponds to ..........",
+      "question_image": null,
+      "options": {
+        "A": "fixed end",
+        "B": "free end",
+        "C": "hinged end",
+        "D": "hinged end on rollers"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 1583,
+      "question": "<p>For analyzing pin jointed frames by method of sections, the section should be so chosen that it cuts ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>only three members at a time</p>",
+        "B": "<p>any number of members but only two members with unknown forces</p>",
+        "C": "<p>any number of members but only three members with unknown forces</p>",
+        "D": "<p>not more than one member</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 1601,
+      "question": "<p>Which of the following is not the displacement method?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Equilibrium method</p>",
+        "B": "<p>Column analogy method</p>",
+        "C": "<p>&nbsp;Moment distribution method</p>",
+        "D": "<p>Kani method</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 80,
+      "id": 1604,
+      "question": "The three moments equation is applicable only when ..........",
+      "question_image": null,
+      "options": {
+        "A": "the beam is prismatic",
+        "B": "there is no settlement of supports",
+        "C": "there is no discontinuity such as hinges within the span",
+        "D": "the spans are equal"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 1606,
+      "question": "<p>In an I section almost all the shear force is taken by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>web</p>",
+        "B": "<p>top flange</p>",
+        "C": "<p>&nbsp;bottom flange</p>",
+        "D": "<p>half the depth of each flange</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 1610,
+      "question": "For finding forces in the members of truss by the graphical method, the force diagram is suggested by ..........",
+      "question_image": null,
+      "options": {
+        "A": "Mohr",
+        "B": "Timoshenko",
+        "C": "Maxwell",
+        "D": "Betti"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 1611,
+      "question": "<p>In a pin jointed plane frame all the loads are assumed to act ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>in the plane of the frame</p>",
+        "B": "<p>perpendicular to the plane of the frame</p>",
+        "C": "<p>in a plane inclined at 45° to the plane of frame</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 1612,
+      "question": "For a two hinged arch, if one of the support settles horizontally, then the horizontal thrust ..........",
+      "question_image": null,
+      "options": {
+        "A": "is increased",
+        "B": "is decreased",
+        "C": "remains unchanged",
+        "D": "becomes zero"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 1615,
+      "question": "The deflection at any point of a perfect frame can be obtained by applying a unit load at the joint in ..........",
+      "question_image": null,
+      "options": {
+        "A": "vertical direction",
+        "B": "horizontal direction",
+        "C": "inclined direction",
+        "D": "the direction in which the deflection is required"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 86,
+      "id": 1627,
+      "question": "The locus of reaction of a two hinged semi circular arch is ..........",
+      "question_image": null,
+      "options": {
+        "A": "straight line",
+        "B": "parabola",
+        "C": "circle",
+        "D": "hyperbola"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 1637,
+      "question": "The ordinates of influence line diagram for bending moment always has the dimensions of ............",
+      "question_image": null,
+      "options": {
+        "A": "force",
+        "B": "length",
+        "C": "force \\(\\times\\) length",
+        "D": "length"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 1639,
+      "question": "A simply supported beam carrying a uniformly distributed load over its whole span, is propped at the centre of the span so that the beam is held to the level of the end supports. The reaction of the prop will be ............",
+      "question_image": null,
+      "options": {
+        "A": "half the distributed load",
+        "B": "\\(\\frac{3}{8}\\) distributed load",
+        "C": "\\(\\frac{5}{8}\\) the distributed load",
+        "D": "distributed load"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 1600,
+      "question": "The maximum bending moment due to a train of wheel loads on a simply supported girder ..........",
+      "question_image": null,
+      "options": {
+        "A": "always occurs at the center of span",
+        "B": "always occurs under a wheel load",
+        "C": "never occurs under a wheel load",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 90,
+      "id": 1596,
+      "question": "For analyzing pin jointed frames by method of joints, the joints must be selected in such that ..........",
+      "question_image": null,
+      "options": {
+        "A": "only two members meet at that joint",
+        "B": "only three members meet at that joint",
+        "C": "only two unknown forces exist at that point",
+        "D": "there is no external forces acting in the joint"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 1595,
+      "question": "For analyzing pin jointed frames by method of joints, the number of equations of equilibrium available is ..........",
+      "question_image": null,
+      "options": {
+        "A": "3",
+        "B": "1",
+        "C": "0",
+        "D": "2"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 1584,
+      "question": "The theorem of three moments for the solution of continuous beams is formulated by ..........",
+      "question_image": null,
+      "options": {
+        "A": "Young",
+        "B": "Maxwell",
+        "C": "Williot-Mohr",
+        "D": "Clayperon"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 1586,
+      "question": "When a single load W moves over a simply supported beam, the maximum bending moment at a section will occur when the load is placed ..........",
+      "question_image": null,
+      "options": {
+        "A": "over the section",
+        "B": "at center of span",
+        "C": "over the nearer support",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 1587,
+      "question": "In a rigid jointed frame, the joints are considered ..........",
+      "question_image": null,
+      "options": {
+        "A": "to rotate only as a whole",
+        "B": "not to rotate at all",
+        "C": "that 50% of members rotate in clockwise direction and 50% in anti clockwise direction",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 1588,
+      "question": "In slope deflection method, the unknown rotations at various joints are determined by considering ..........",
+      "question_image": null,
+      "options": {
+        "A": "the equilibrium of joint",
+        "B": "the rigidity of joint",
+        "C": "the equilibrium of structure",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 1589,
+      "question": "<p>In slope deflection method, the end moments for any members are expressed ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>as zero</p>",
+        "B": "<p>&nbsp;in terms of the unknown end reactions</p>",
+        "C": "<p>as equal</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 1590,
+      "question": "Which of the following methods of structural analysis is a force methods?",
+      "question_image": null,
+      "options": {
+        "A": "Slope deflection method",
+        "B": "Column analogy method",
+        "C": "Moment distribution method",
+        "D": "None of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 1591,
+      "question": "<p>Which of the following method of structural analysis is a displacement method?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Moment distribution method</p>",
+        "B": "<p>Column analogy method</p>",
+        "C": "<p>Three moment equation</p>",
+        "D": "<p>None of above&nbsp;</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 1592,
+      "question": "In the displacement method of structural analysis, the basic unknowns are ..........",
+      "question_image": null,
+      "options": {
+        "A": "displacements",
+        "B": "force",
+        "C": "displacement and forces",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 1593,
+      "question": "The fixed support in a real beam becomes in the conjugate beam a ..........",
+      "question_image": null,
+      "options": {
+        "A": "roller support",
+        "B": "hinge support",
+        "C": "fixed support",
+        "D": "free end"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 1594,
+      "question": "The width of the analogous column in the method of column analogy is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\(\\frac{2}{EI}\\)",
+        "B": "\\(\\frac{1}{EI}\\)",
+        "C": "\\(\\frac{1}{2EI}\\)",
+        "D": "\\(\\frac{1}{4EI}\\)"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 1642,
+      "question": "The bending moment in a cable carrying a system of loads will be ..........",
+      "question_image": null,
+      "options": {
+        "A": "maximum at the center",
+        "B": "minimum at the center",
+        "C": "zero at all points",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "In a cable, the bending moment is zero at all points due to the nature of cable action under load.",
+      "difficulty": 1
+    }
+  ]
+}

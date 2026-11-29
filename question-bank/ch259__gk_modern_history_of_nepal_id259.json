@@ -1,0 +1,1718 @@
+{
+  "subject": "GK",
+  "chapter": "Modern history of Nepal",
+  "chapter_id": 259,
+  "count": 114,
+  "questions": [
+    {
+      "number": 1,
+      "id": 5636,
+      "question": "<p>खड्ग निशान अड्डा को स्थापना कसले गर्यो ?Who established \"The Khadga Nishan Adda\"?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Jung Bahadur Rana</p>",
+        "B": "<p>Bir Shamsher</p>",
+        "C": "<p>Chandra Shamsher</p>",
+        "D": "<p>Judda Shamsher</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because Chandra Shamsher established 'The Khadga Nishan Adda' in 1940, which played a crucial role in Nepal's military history.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 5651,
+      "question": "<p>राणा शासनकालमा \"मुन्सी खाना\" को काम के थियो? What was the function of the \"Munsi Khana\" during the Rana administration?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>राजस्व संकलन</p>",
+        "B": "<p>विदेश मामिला</p>",
+        "C": "<p>निजामती कर्मचारीहरूको अभिलेख</p>",
+        "D": "<p>लेखापरीक्षण</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>राणा प्रशासनको समयमा, मुन्सी खाना मुख्यतया विदेश मामिलाको लागि जिम्मेवार थियो। यसले नेपालको अन्तर्राष्ट्रिय सम्बन्ध व्यवस्थापन गर्ने प्रमुख कार्यालयको रूपमा काम गर्‍यो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 5652,
+      "question": "<p>नेपालमा सती प्रथाको अन्त्य कसले गर्यो ? Who abolished Sati Pratha in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Matrika P. Koirala</p>",
+        "B": "<p>Tanka P. Acharya</p>",
+        "C": "<p>Chandra Shamsher</p>",
+        "D": "<p>B.P. Koirala</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सहि उत्तर C हो किनभने चन्द्र शमशेरले सन् १९२० मा नेपालमा सती प्रथा उन्मूलनमा महत्वपूर्ण भूमिका खेलेका थिए। उनका सुधारहरूको उद्देश्य नेपाली समाजलाई आधुनिकीकरण गर्नु र महिला अधिकार सुधार गर्नु थियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 4,
+      "id": 5653,
+      "question": "<p>नेपालको सबैभन्दा लामो समयसम्म प्रधानमन्त्री रहने व्यक्ति को थिए? Who was the longest serving PM of Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bhimsen Thapa</p>",
+        "B": "<p>Judda Shamsher</p>",
+        "C": "<p>Chandra Shamsher</p>",
+        "D": "<p>Bir Shamsher</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>सही उत्तर A हो किनभने भीमसेन थापाले नेपालको प्रधानमन्त्रीको रूपमा उल्लेखनीय अवधि सेवा गरेका थिए, जसले गर्दा उनी नेपालको इतिहासमा सबैभन्दा लामो समयसम्म प्रधानमन्त्री रहने व्यक्ति बने।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 5,
+      "id": 5654,
+      "question": "<p>सबैभन्दा कम समयको लागि राणा प्रधानमन्त्री ________ थिए? Rana prime minister for the least period of time was ________</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bhim Shamsher</p>",
+        "B": "<p>Bir Shamsher</p>",
+        "C": "<p>Padma Shamsher</p>",
+        "D": "<p>Dev Shamsher</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>सही उत्तर D हो किनभने देव शमशेरले राणा प्रधानमन्त्रीहरूमध्ये सबैभन्दा छोटो अवधिको लागि प्रधानमन्त्रीको रूपमा सेवा गरेका थिए, जसले उनको छोटो कार्यकाललाई जनाउँछ।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 6,
+      "id": 5655,
+      "question": "<p>प्रथम विश्वयुद्धको समयमा नेपालको प्रधानमन्त्री को थिए? Who was the prime minister of Nepal during First World War?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Mohan Shamsher</p>",
+        "B": "<p>Chandra Shamsher</p>",
+        "C": "<p>B.P. Koirala</p>",
+        "D": "<p>Bir Shamsher</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>सही उत्तर B हो किनभने चन्द्र शमशेर प्रथम विश्वयुद्धको समयमा नेपालका प्रधानमन्त्री थिए, जसले यस महत्वपूर्ण विश्वव्यापी द्वन्द्वको समयमा देशको निरीक्षण गरिरहेका थिए।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 7,
+      "id": 5656,
+      "question": "<p>नेपालका अन्तिम राणा प्रधानमन्त्री ________ थिए। The last Rana Prime minister of Nepal was ________</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Dev Shamsher</p>",
+        "B": "<p>Mohan Shamsher</p>",
+        "C": "<p>Padma Shamsher</p>",
+        "D": "<p>Judda Shamsher</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>सही उत्तर B हो किनभने मोहन शमशेरले राणा शासन समाप्त हुनुभन्दा पहिले नेपालको अन्तिम राणा प्रधानमन्त्रीको रूपमा सेवा गरेका थिए, जुन नेपालको राजनीतिक इतिहासमा एक महत्वपूर्ण संक्रमणको रूपमा चिन्ह लगाइएको थियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 8,
+      "id": 5657,
+      "question": "<p>नेपालका कुन प्रधानमन्त्रीले केन्द्रीय चिडियाखाना स्थापना गरेका थिए? Which Prime Minister of Nepal has established the Central Zoo?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>B.P. Koirala</p>",
+        "B": "<p>Janga Bahadur Rana</p>",
+        "C": "<p>Bhim Shamsher</p>",
+        "D": "<p>Judda Shamsher</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>सही उत्तर D हो किनभने जुद्दा शमशेरले नेपालमा केन्द्रीय चिडियाखाना स्थापना गरेका थिए, जसले गर्दा वन्यजन्तु संरक्षण र शिक्षामा देशको विकासमा योगदान पुगेको थियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 9,
+      "id": 5658,
+      "question": "<p>प्रधानमन्त्री ________ ले नेपालमा महिला शिक्षाको सुरुवात गर्नुभएको थियो। The Prime Minister, ________ had initiated the women education in Nepal.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bir Shamsher</p>",
+        "B": "<p>Chandra Shamsher</p>",
+        "C": "<p>Padma Shamsher</p>",
+        "D": "<p>Dev Shamsher</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>सही उत्तर A हो किनभने वीर शमशेरले नेपालमा महिला शिक्षाको सुरुवात गरेका थिए, जसले समाजमा महिलाहरूलाई सशक्त बनाउने उद्देश्यले शैक्षिक सुधारहरूलाई प्रवर्द्धन गरेका थिए।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 10,
+      "id": 5659,
+      "question": "<p>पहिलो पटक कागजी मुद्रा जारी गर्ने पहिलो प्रधानमन्त्री को हुन्? For the first time, who is the first prime minister to issue paper currency?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Chandra Shamsher</p>",
+        "B": "<p>Bhim Shamsher</p>",
+        "C": "<p>Judda Shamsher</p>",
+        "D": "<p>Padma Shamsher</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने जुद्दा शमशेर नेपालमा कागजी मुद्रा जारी गर्ने पहिलो प्रधानमन्त्री थिए, जुन देशको अर्थतन्त्रलाई आधुनिकीकरण गर्ने एउटा महत्वपूर्ण कदम थियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 11,
+      "id": 5660,
+      "question": "<p>मुलुकी देवानी ऐन जारी गर्ने राणा प्रधानमन्त्री को थिए? Who was the Rana prime minister to promulgate the civil code?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Jung Bahadur Rana</p>",
+        "B": "<p>Juddha Shamsher</p>",
+        "C": "<p>Bir Shamsher</p>",
+        "D": "<p>Chandra Shamsher</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The Rana Prime Minister who promulgated the first civil code of Nepal, known as the <strong>Muluki Ain</strong>, was <strong>Jung Bahadur Rana</strong> (Janga Bahadur Kunwar Rana).&nbsp;</p><ul><li><strong>Date of Promulgation:</strong> The Muluki Ain was enacted on <strong>January 6, 1854 (6 January 1854)</strong>, which corresponds to the year <strong>1910 B.S.</strong></li><li><strong>मुलुकी देवानी संहिता, २०७४ (Civil Code of Nepal)</strong></li><li>यो संहिता वि.सं. २०७४ मा जारी भई वि.सं. २०७५ भदौ १ गतेदेखि लागू भएको हो। यसले व्यक्तिहरूबीचका निजी (civil) अधिकार, कर्तव्य र सम्बन्धहरूलाई कानुनी रूपमा व्यवस्थित गर्दछ।</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 12,
+      "id": 5661,
+      "question": "<p>नुवाकोट जिल्लाको तारुकामा वार्षिक रूपमा \"साँढे जुधाइ\" खेल कुन राजाको सम्झनामा आयोजना गरिन्छ? In which King's remembrance is the Sports of \"Bull Fighting\" conducted on an annual basis in Taruka of Nuwakot district?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Prithvi N. Shah</p>",
+        "B": "<p>Jaya Prithvi Bahadur Shah</p>",
+        "C": "<p>Jaya Prakash Malla</p>",
+        "D": "<p>Ranjit Malla</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>सही उत्तर B हो किनभने नुवाकोट जिल्लाको तारुकामा वार्षिक 'साँढे जुधाइ' कार्यक्रम जय पृथ्वी बहादुर शाहको सम्झनामा, उनको विरासतलाई सम्मान गर्दै आयोजना गरिन्छ।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 5662,
+      "question": "<p>सिंहदरबार कसले निर्माण गरेका हुन् ? Who has constructed the Singha Durbar?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bir Shamsher</p>",
+        "B": "<p>Chandra Shamsher</p>",
+        "C": "<p>Judda Shamsher</p>",
+        "D": "<p>Prithivi Narayan Shah</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>सही उत्तर B हो किनभने चन्द्र शमशेरले २० औं शताब्दीको सुरुमा सिंहदरबार निर्माण गरेका थिए, जसले यसलाई नेपालको एक महत्वपूर्ण राजनीतिक र प्रशासनिक केन्द्रमा परिणत गरेको थियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 14,
+      "id": 5650,
+      "question": "<p>नेपालको यहुदी-शहीदको रूपमा कसलाई सेवा गरिन्छ? Who is served as Jeudo-Shahid of Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Lakhan Thapa</p>",
+        "B": "<p>Amar Singh Thapa</p>",
+        "C": "<p>Tanka Prasad Acharya</p>",
+        "D": "<p>Dr. K.I Singh</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>नेपालमा प्रजातन्त्रको संघर्षमा उनको योगदान र बलिदानको लागि टंकप्रसाद आचार्यलाई नेपालको यहुदी-शहीदको रूपमा चिनिन्छ।.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 5649,
+      "question": "<p>जन्म र मृत्यु रेकर्ड गर्न \"जन्म मृत्यु अड्डा\" भनेर चिनिने विभाग कसले स्थापना गरेका थिए? Who established a department known as a \"Janma Mrityu Adda\" to record birth and death?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bhim Shamsher</p>",
+        "B": "<p>Padma Shamsher</p>",
+        "C": "<p>Judda Shamsher</p>",
+        "D": "<p>Mohan Shamsher</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>जुद्दा शमशेरले जन्म र मृत्यु रेकर्ड गर्न 'जन्म मृत्यु अड्डा' नामक विभाग स्थापना गरे। यो पहल नेपालमा जनसांख्यिकीय अभिलेख राख्नको लागि महत्त्वपूर्ण थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 5637,
+      "question": "<p>निम्न मध्ये नेपालको सबैभन्दा कान्छो सहिद को थिए? Who was the youngest martyr of Nepal among the following?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Sukraraj Shatri</p>",
+        "B": "<p>Dharma Bhakta Mathema</p>",
+        "C": "<p>Gangajal Shrestha</p>",
+        "D": "<p>Dasharath Chand</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because Gangajal Shrestha is recognized as the youngest martyr of Nepal, having sacrificed his life at a very young age during the struggle for democracy.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 5638,
+      "question": "<p>________, नेपालको प्रजातन्त्र पछि नेपालको पहिलो प्रधानमन्त्री बने। ________, becomes the first prime minister of Nepal after democracy of Nepal.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Padam Shamsher</p>",
+        "B": "<p>Moham Shamsher</p>",
+        "C": "<p>Judda Shamsher</p>",
+        "D": "<p>Bhim Shamsher</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because Moham Shamsher became the first prime minister of Nepal after the restoration of democracy in 1951, leading the government during a transformative period.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 5639,
+      "question": "<p>नेपाल र भारतबीच कोशी परियोजनाको सम्झौता कहिले भएको थियो? When was the agreement made on the Koshi Project between Nepal and India?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Falgun, 2010</p>",
+        "B": "<p>Baishakh, 2010</p>",
+        "C": "<p>Falgun, 2011</p>",
+        "D": "<p>Baishakh, 2011</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>सहि उत्तर D हो किनभने नेपाल र भारत बीच कोशी परियोजनाको सम्झौता २०११ वैशाखमा भएको थियो, जसले महत्त्वपूर्ण पूर्वाधार विकासलाई सहज बनाएको थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 5640,
+      "question": "<p>नेपालको पहिलो निर्वाचित प्रधानमन्त्री को हुन्? Who is first elected prime minister of Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Matrika Prasad Koirala</p>",
+        "B": "<p>Tanka Prasad Acharya</p>",
+        "C": "<p>B.P. Koirala</p>",
+        "D": "<p>Subarna Shamsher</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने बी.पी. कोइराला नेपालका पहिलो निर्वाचित प्रधानमन्त्री थिए, जसले १९५९ देखि १९६० मा बर्खास्त नभएसम्म सेवा गरे, जुन नेपालको राजनीतिक इतिहासको एक महत्वपूर्ण क्षण थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 5641,
+      "question": "<p>नेपालमा योजनाबद्ध विकासको सुरुवात कुन प्रधानमन्त्रीको कार्यकालदेखि भएको थियो? From which Prime Minister's tenure the planned development was started in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Tanka Prasad Acharya</p>",
+        "B": "<p>B.P. Koirala</p>",
+        "C": "<p>Matrika Prasad Koirala</p>",
+        "D": "<p>Dr. K.I. Singh</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>सही उत्तर A हो किनभने टंकप्रसाद आचार्यको कार्यकालले नेपालमा योजनाबद्ध विकासको सुरुवात गर्‍यो, जसले गर्दा महत्वपूर्ण आर्थिक सुधार र योजनाको सुरुवात भयो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 5642,
+      "question": "<p>नेपालमा सहकारी संस्थाको औपचारिक विकास कहिलेदेखि सुरु भएको थियो? When was formal development of co-operative organization in Nepal initiated?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bhadra 22, 2013</p>",
+        "B": "<p>Chaitra 20, 2013</p>",
+        "C": "<p>Sharwan 11, 2015</p>",
+        "D": "<p>Falgun 21, 2031</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because formal development of cooperative organizations in Nepal was initiated on Chaitra 20, 2013, leading to the establishment of various cooperative societies.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 5643,
+      "question": "<p>नेपालमा पहिलो कागजी नोट ------- मा प्रचलनमा आएको थियो। The first paper note in Nepal was introduced in -------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2009, Bhadra 22</p>",
+        "B": "<p>2002, Ashwin 01</p>",
+        "C": "<p>1993, Jestha 20</p>",
+        "D": "<p>2007, Shrawan 03</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>नेपालमा पहिलो कागजी नोट २००२ मा प्रचलनमा आएको थियो, जुन नेपाली पात्रोको आश्विन ०१ तारिखसँग मेल खान्छ। यो नेपालको मुद्रा प्रणालीको आधुनिकीकरणमा एक महत्वपूर्ण कदम थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 5644,
+      "question": "<p>नेपाल राष्ट्र बैंकको स्थापना कुन मितिमा भएको थियो? In which date, the Nepal Rastra Bank was established?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2012 B.S.</p>",
+        "B": "<p>2013 B.S.</p>",
+        "C": "<p>2014 B.S.</p>",
+        "D": "<p>2015 B.S.</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>नेपाल राष्ट्र बैंकको स्थापना २०१३ साल (१९५६ ईस्वी) मा भएको थियो। यो संस्था नेपालमा मौद्रिक नीति नियमन र मुद्रा जारी गर्न महत्वपूर्ण थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 5645,
+      "question": "<p>रातो मोहर (लाल मोहर) को परम्परा ------- द्वारा सुरु गरिएको थियो। The tradition of Red Seal (Lal mohar) was introduced by-------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Pratap Singh Shah</p>",
+        "B": "<p>Nar Bhupal Shah</p>",
+        "C": "<p>Prithvi N. Shah</p>",
+        "D": "<p>Rajendra B. Shah</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>रातो छाप (लाल मोहर) को परम्परा राजा पृथ्वी नारायण शाहले सुरु गरेका थिए। यो छाप नेपालमा अधिकार र शासनको एक महत्वपूर्ण प्रतीक थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 5646,
+      "question": "<p>युरोप पुग्ने पहिलो नेपालका राजा को थिए? Who was the first king of Nepal to reach Europe?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>King Birendra</p>",
+        "B": "<p>King Tribhuvan</p>",
+        "C": "<p>King Mahendra</p>",
+        "D": "<p>King Prithivi Bir Bikram</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>राजा त्रिभुवन युरोप पुग्ने नेपालका पहिलो राजा थिए। उनको भ्रमण नेपालको कूटनीतिक इतिहास र अन्तर्राष्ट्रिय सम्बन्धमा एक महत्वपूर्ण क्षण थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 5647,
+      "question": "<p>____ को सबैभन्दा पुरानो नाम \"जैशी कोठा\" थियो। &nbsp;The oldest name of ____ was \"Jaishi Kotha.\"</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>अर्थ मन्त्रालय</p>",
+        "B": "<p>वित्तीय नियन्त्रक महालेखापरीक्षकको कार्यालय</p>",
+        "C": "<p>परराष्ट्र मन्त्रालय</p>",
+        "D": "<p>रक्षा मन्त्रालय</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>परराष्ट्र मन्त्रालयको सबैभन्दा पुरानो नाम 'जैशी कोठा' थियो। यसले नेपालको कूटनीतिक सेवाहरूको ऐतिहासिक विकासलाई प्रतिबिम्बित गर्दछ।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 5648,
+      "question": "<p>________ प्रधानमन्त्रीको सचिवालयको रूपमा काम गर्ने प्रशासनिक कार्यालय थियो। ________ was the administrative office that functioned as the secretariat of prime Minister.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>कुमारी चोक</p>",
+        "B": "<p>कौसी तोशा खाना</p>",
+        "C": "<p>खड्गा निशाना अड्डा</p>",
+        "D": "<p>मुन्सी खाना</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>खड्ग निशाना अड्डा प्रधानमन्त्रीको सचिवालयको रूपमा काम गर्ने प्रशासनिक कार्यालय थियो। राणा कालमा यसले शासन संरचनामा महत्त्वपूर्ण भूमिका खेलेको थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 5663,
+      "question": "<p>त्रि-चन्द्र कलेजको स्थापना कुन सालमा भएको थियो? &nbsp;In which year was the Tri-Chandra College established?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1967 BS</p>",
+        "B": "<p>1971 BS</p>",
+        "C": "<p>1975 BS</p>",
+        "D": "<p>1977 BS</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने त्रि-चन्द्र कलेज १९७५ साल (१९१८ ईस्वी) मा नेपालको पहिलो उच्च शिक्षा संस्थाहरू मध्ये एकको रूपमा स्थापित भएको थियो, जसले देशको शैक्षिक विकासमा महत्त्वपूर्ण भूमिका खेलेको थियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 29,
+      "id": 5664,
+      "question": "<p>इस्ट इन्डिया कम्पनीबाट \"नयाँ राष्ट्र\" कहिले नेपाललाई फिर्ता हस्तान्तरण गरियो? When were \"New Nation\" handed back to Nepal from East India Company?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1917, Kartik 03</p>",
+        "B": "<p>1903, Ashwin 03</p>",
+        "C": "<p>1916, Jestha 02</p>",
+        "D": "<p>1917, Kartik 07</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>After Nepal assisted the British East India Company in suppressing the <strong>Indian Sepoy Mutiny (1857–58)</strong>, the Company restored the western Terai districts—commonly known as <strong>\"Naya Muluk\"</strong>—to Nepal. These territories were formally returned through the <strong>Treaty of 1 November 1860</strong>. The returned districts included <strong>Banke, Bardiya, Kailali, and Kanchanpur</strong>.</p><p>According to the <strong>Supplementary Boundary Treaty</strong>, the <strong>Naya Muluk</strong> (Banke, Bardiya, Kailali and Kanchanpur) was returned to Nepal on:</p><ul><li><strong>1 November 1860 AD</strong></li><li><strong>वि.सं. १९१७ कार्तिक ३ गते</strong></li></ul><p><strong>Lok Sewa Tip:</strong></p><ul><li><strong>1816</strong> → Sugauli Treaty (Nepal lost territory)</li><li><strong>1860</strong> → <strong>Naya Muluk</strong> (Banke, Bardiya, Kailali &amp; Kanchanpur) returned to Nepal by the East India Company.</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 5665,
+      "question": "<p>कुन कुख्यात ऐतिहासिक घटनाले जंग बहादुर राणा र राणा शासनको उदय गरायो? Which notorious historical event led to the rise of Jung Bahadur Rana and the Rana regime?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bhandarkhal Massacre</p>",
+        "B": "<p>Thapathali</p>",
+        "C": "<p>Kot Massacre</p>",
+        "D": "<p>Chhintang</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>जंगबहादुर राणा र राणा शासनको उदय मुख्यतया १८८५ मा भएको कोट नरसंहारको कारणले भएको थियो। यस घटनाले महत्वपूर्ण राजनीतिक परिवर्तनहरू निम्त्यायो, जसले गर्दा जंगबहादुरले शक्ति सुदृढ गर्न र नेपालमा राणा शासन स्थापना गर्न सक्षम भए।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 31,
+      "id": 5814,
+      "question": "<p>नेपालको पहिलो सेनापति को थिए?Who was the first Commander in Chief of Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>भीमसेन थापा</p>",
+        "B": "<p>जंगबहादुर राणा</p>",
+        "C": "<p>माथवर सिंह थापा</p>",
+        "D": "<p>अमरसिंह थापा</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>नेपालको पहिलो सेनापति भीमसेन थापा थिए। नेपालमा सैन्य संरचना र नेतृत्व स्थापना गर्न उनको भूमिका राम्ररी दस्तावेज गरिएको छ, जसले सही उत्तर A हो भनेर पुष्टि गर्दछ।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 5858,
+      "question": "<p>काजी पाण्डेले आफ्नो अन्तिम युद्ध कहाँ लडेका थिए? Where did Kaji Pande fight his last battle?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p><br>नुवाकोट</p>",
+        "B": "<p><br>न्यालधुम</p>",
+        "C": "<p>दहचोक</p>",
+        "D": "<p>कीर्तिपुर</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>सही उत्तर D।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 5859,
+      "question": "<p>भीमसेन थापा नेपालका ___________ थिए। Bhimsen Thapa was __________ of Nepal.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p><br>चौतारिया</p>",
+        "B": "<p><br>मुखतियार</p>",
+        "C": "<p><br>मुल्काजी</p>",
+        "D": "<p>प्रधान</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p><br>सहि उत्तर B हो किनभने भीमसेन थापाले नेपालमा मुख्तियारको पद सम्हालेका थिए, जुन उनको समयमा देशको शासन र प्रशासनमा महत्वपूर्ण भूमिका थियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 34,
+      "id": 5861,
+      "question": "<p>पृथ्वीनारायण शाहले मकवानपुरमाथि कहिले विजय हासिल गरे? When did Prithvi Narayan Shah get victory over Makwanpur?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1821 BS</p>",
+        "B": "<p>1825 BS</p>",
+        "C": "<p>1826 BS</p>",
+        "D": "<p>1819 BS</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>BS १८१९ मा पृथ्वीनारायण शाहले मकवानपुरमाथि विजय हासिल गरे। यो घटना नेपालको एकीकरणमा महत्त्वपूर्ण छ, जसले D लाई सही उत्तरको रूपमा स्थापित गर्दछ।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 5898,
+      "question": "<p><br>नेपाल विरुद्ध युद्ध घोषणा गर्ने बेलायती गभर्नर-जनरल को थिए? Who was the British Governor-General to declare war against Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>वारेन हेस्टिङ्स Warren Hastings</p>",
+        "B": "<p><br>फ्रान्सिस ड्रेक बुलेभार्ड &nbsp;Francis Drake Boulevard</p>",
+        "C": "<p>भगवान मिन्टो Lord Minto</p>",
+        "D": "<p>सर डेभिड ओक्टरलोनी &nbsp;Sir David Ochterlony</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>सही उत्तर A हो किनभने वारेन हेस्टिङ्स बेलायती गभर्नर-जनरल थिए जसले नेपाल विरुद्ध युद्धको घोषणा गरेका थिए, जुन एंग्लो-नेपाल युद्धको एक महत्त्वपूर्ण क्षण थियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 36,
+      "id": 5899,
+      "question": "<p><br>पृथ्वीनारायण शाहले नुवाकोटमाथि कहिले विजय हासिल गरे? &nbsp;When did Prithivi Narayan Shah get victory over Nuwakot?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1801 B.S.</p>",
+        "B": "<p>1819 B.S.</p>",
+        "C": "<p>1822 B.S.</p>",
+        "D": "<p>1829 B.S.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p><br>१८०१ ईसा पूर्वमा पृथ्वीनारायण शाहले नुवाकोटमाथि विजय हासिल गरे। यो नेपालको एकीकरणको अभियानमा एक महत्वपूर्ण कदम थियो, जसले प्रमुख क्षेत्रहरूमा आफ्नो नियन्त्रण स्थापित गर्‍यो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 5900,
+      "question": "<p>नेपाल एकीकरण अभियानमा जयन्त राणा --------- सँगको लडाईमा संलग्न थिए। &nbsp;In Nepal unification campaign, Jayant Rana was involved in the battle with ---------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>मकवानपुर</p>",
+        "B": "<p><br>तनहुँ</p>",
+        "C": "<p>लमजुङ</p>",
+        "D": "<p>नुवाकोट</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>जयन्त राणा नेपाल एकीकरण अभियानको क्रममा नुवाकोटसँगको युद्धमा संलग्न थिए। यो युद्ध पृथ्वीनारायण शाहको विस्तार प्रयास विरुद्धको प्रतिरोधको प्रतिनिधित्व गर्ने भएकोले महत्त्वपूर्ण थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 5901,
+      "question": "<p>पृथ्वीनारायण शाहको एकीकरण अभियान विरुद्धको निम्न __________ लाई 'त्रिशक्ति' भनेर चिनिन्थ्यो। &nbsp;The following __________ were known as 'Trishakti' against the unification campaign of Prithivi Narayan Shah.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>पाल्पा, कास्की, तनहुँ</p>",
+        "B": "<p>पाल्पा, स्याङ्जा, कास्की</p>",
+        "C": "<p>गुल्मी, पाल्पा, तनहुँ</p>",
+        "D": "<p>पाल्पा, कास्की, मकवानपुर</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>पृथ्वीनारायण शाहको एकीकरण अभियानको विरुद्धमा 'त्रिशक्ति' भनेर चिनिने क्षेत्रहरू पाल्पा, कास्की र तनहुँ थिए। यी क्षेत्रहरूले नेपाललाई एकीकरण गर्ने उनको प्रयासको विरुद्धमा उल्लेखनीय प्रतिरोध खडा गरे।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 5902,
+      "question": "<p>कालु पाण्डेको वास्तविक नाम के थियो? What was the real name of Kalu Pande?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p><br>बंशीधर पाण्डे</p>",
+        "B": "<p>कुलजित पाण्डे</p>",
+        "C": "<p>रञ्जित पाण्डे</p>",
+        "D": "<p>अरिमन पाण्डे</p><p><br>&nbsp;</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>कालु पाँडेको वास्तविक नाम बंशीधर पाँडे हो। पृथ्वीनारायण शाहको नेतृत्वमा नेपालको एकीकरणको क्रममा उनले सैन्य अभियानमा महत्वपूर्ण भूमिका खेलेका थिए।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 5903,
+      "question": "<p>नेपालमा शाहवंशले कति वर्ष शासन गरेको थियो? How many years did the Shah dynasty rule in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>250 years</p>",
+        "B": "<p>240 years</p>",
+        "C": "<p>260 years</p>",
+        "D": "<p>270 years</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>१८ औं शताब्दीमा पृथ्वीनारायण शाहको एकीकरण प्रयासबाट सुरु भएर २००८ मा राजतन्त्रको उन्मूलन नभएसम्म शाह वंशले लगभग २४० वर्ष नेपालमा शासन गर्यो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 5904,
+      "question": "<p><br>नेपाल एकीकरणको क्रममा पृथ्वीनारायण शाहले किर्तिपुर कहिले जितेका थिए? When did Prithvi Narayan Shah conquer Kirtipur during unification of Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1822 BS</p>",
+        "B": "<p>1821 BS</p>",
+        "C": "<p>1811 BS</p>",
+        "D": "<p>1801 BS</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>१८२२ सालमा पृथ्वीनारायण शाहले नेपाल एकीकरणको अभियानको क्रममा कीर्तिपुर जितेका थिए। यो मिति महत्वपूर्ण छ किनकि यो उनको शक्ति सुदृढीकरण र राज्य विस्तार गर्ने प्रयासमा एक प्रमुख विजय हो। त्यसकारण, सही उत्तर A हो।</p><p><br>&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 5905,
+      "question": "<p>भक्तपुर जित्न राजा पृथ्वीनारायण शाहले ___ दिनसम्म लड्नु परेको थियो। King Prithvinarayan Shah had to fight for ___ days to conquer Bhaktapur.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>3</p>",
+        "B": "<p>4</p>",
+        "C": "<p>5</p>",
+        "D": "<p>None</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p><br>राजा पृथ्वीनारायण शाहले भक्तपुर जित्न ३ दिनसम्म लडे। यो युद्ध नेपाललाई एकीकरण गर्ने उनको अभियानमा महत्त्वपूर्ण थियो, जसले एकीकृत राज्य स्थापना गर्ने उनको प्रयासमा महत्वपूर्ण विजयको रूपमा चिन्ह लगायो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 5813,
+      "question": "<p>नेपाल-अङ्गो युद्धको समयमा नेपाली सेनाको समग्र युद्ध कमाण्डर को थिए? Who was the overall battle Commander of Nepalese force during Angio-Nepal war?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>भीमसेन थापा</p>",
+        "B": "<p>अभिमानसिंह बस्नेत</p>",
+        "C": "<p>अमरसिंह थापा</p>",
+        "D": "<p>फत्ते जंग थापा</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>अंग्रेज-नेपाल युद्धको समयमा, अमरसिंह थापाले नेपाली सेनाको समग्र युद्ध कमाण्डरको रूपमा काम गरे। विभिन्न युद्धहरूमा उनको नेतृत्व महत्त्वपूर्ण थियो, जसले गर्दा सी सही उत्तर बने।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 5812,
+      "question": "<p>सिन्धुलीमा बेलायती क्याप्टेन किनलोहको नेतृत्वमा रहेका सेनासँग नेपाली सेनाले कहिले लडेको थियो? When did Nepalese Army fight against the troops led by British Captain Kinloh in Sindhuli?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1824 B.S.</p>",
+        "B": "<p>1825 B.S.</p>",
+        "C": "<p>1826 B.S.</p>",
+        "D": "<p>1827 B.S.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>१८२४ ईसा पूर्वमा सिन्धुलीमा नेपाली सेनाले बेलायती क्याप्टेन किनलोहको सेना विरुद्ध लडेको थियो। यो मिति ऐतिहासिक विवरणहरूमा राम्ररी दस्तावेज गरिएको छ, जसले सही उत्तर A हो भनेर पुष्टि गर्दछ।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 5666,
+      "question": "<p>'कोत पर्व' को समयमा नेपालको प्रधानमन्त्री को थिए? Who was the prime minister of Nepal at the time of 'Kot Parva'?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Junga bahadur Rana</p>",
+        "B": "<p>Fattejung Shah</p>",
+        "C": "<p>Ranajung Pandey</p>",
+        "D": "<p>Mathawarsingh Thapa</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>कोत पर्व (Kot Parva) को समयमा नेपालको प्रधानमन्त्री <strong>फत्तेजङ्ग शाह</strong> (Fattejung Shah) थिए।</p><p>The Prime Minister of Nepal at the time of the 'Kot Parva' was <strong>Fattejung Shah</strong>.</p><h3>थप जानकारी :</h3><ul><li><strong>मिति (Date):</strong> कोत पर्व वि.सं. १९०३ भदौ ३१ (September 14, 1846) मा भएको थियो।<ul><li>The Kot Parva occurred on <strong>September 14, 1846</strong> (1903 BS).</li></ul></li><li><strong>स्थान (Location):</strong> यो घटना काठमाडौँको हनुमानढोका दरबार नजिकैको <strong>कोत चोक</strong>मा भएको थियो।<ul><li>The incident took place at the <strong>Kot courtyard</strong> near Hanumandhoka Palace in Kathmandu.</li></ul></li><li><strong>मुख्य कारण (Main Cause):</strong> गगन सिंह खवासको हत्यारा पत्ता लगाउन रानी राज्यलक्ष्मी देवीले भारदारहरूलाई बोलाएकी थिइन्।<ul><li>Queen Rajya Laxmi Devi summoned the courtiers to find the assassin of <strong>Gagan Singh Khawas</strong>.</li></ul></li><li><strong>परिणाम (Consequence):</strong> यस पर्वमा प्रधानमन्त्री फत्तेजङ्ग शाहसहित धेरै भारदारहरूको हत्या भएको थियो, जसले गर्दा नेपालमा <strong>जङ्गबहादुर राणा</strong>को उदय र १०४ वर्ष लामो राणा शासनको सुरुवात भयो।<ul><li>Prime Minister Fattejung Shah and many other officials were killed, leading to the rise of <strong>Jung Bahadur Rana</strong> and the beginning of the 104-year Rana regime.</li></ul></li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 5667,
+      "question": "<p>तलका मध्ये कुन काण्डले राणा शासनको सुरुवात गर्‍यो? Which of the following scandals led to the beginnings of the Rana Regime?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>बसत्तीहरण काण्ड</p>",
+        "B": "<p>कोट काण्ड</p>",
+        "C": "<p>अलाउ काण्ड</p>",
+        "D": "<p>भण्डारखाल काण्ड</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>सही उत्तर B हो किनभने प्रमुख राजनीतिक व्यक्तित्वहरूको हत्या संलग्न कोट काण्ड एक महत्वपूर्ण घटना थियो जसले जंग बहादुर राणाको नेतृत्वमा राणा शासन स्थापना गर्‍यो, जसले नेपालको शासनमा परिवर्तन ल्यायो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 47,
+      "id": 5668,
+      "question": "<p>नेपालका प्रधानमन्त्रीहरूको सन्दर्भमा (प्रारम्भिकदेखि ढिलोसम्म) कालक्रमको आधारमा, तलका मध्ये कुन क्रम सही छ? In basis of chronological order, regarding prime ministers of Nepal (From early to late), which of the following order is correct?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bhimsen Thapa, Mathwar Singh Thapa, Fatte Jung Shah, Jung Bahadur Rana</p>",
+        "B": "<p>Bhimsen Thapa, Fatte Jung Shah, Mathwar Singh Thapa, Jung Bahadur Rana</p>",
+        "C": "<p>Mathwar Singh Thapa, Bhimsen Thapa, Fatte Jung Shah, Jung Bahadur Rana</p>",
+        "D": "<p>Fatte Jung Shah, Bhimsen Thapa, Mathwar Singh Thapa, Jung Bahadur Rana</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<h3>Chronological order of Prime Ministers of Nepal</h3><ol><li><strong>Bhimsen Thapa</strong> (1806–1837)</li><li><strong>Mathwar (Mathabar) Singh Thapa</strong> (1843–1845)</li><li><strong>Fatte Jung Shah</strong> (1845–1846)</li><li><strong>Jung Bahadur Rana</strong> (1846–1877)</li></ol><p>Therefore, the correct sequence from <strong>earliest to latest</strong> is:</p><p><strong>Bhimsen Thapa → Mathwar Singh Thapa → Fatte Jung Shah → Jung Bahadur Rana</strong></p>",
+      "difficulty": 2
+    },
+    {
+      "number": 48,
+      "id": 5671,
+      "question": "<p>नेपालको इतिहासमा \"रुने प्रधानमन्त्री\" भनेर कसलाई चिनिन्छ? Who is known as \"Weepy Prime Minister\" in the history of Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bhim Shamsher</p>",
+        "B": "<p>Bir Shamsher</p>",
+        "C": "<p>Padma Shamsher</p>",
+        "D": "<p>Mohan Shamsher</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने पद्म शमशेरलाई उनको भावनात्मक आचरण र उनको कार्यकालमा उनको नेतृत्व शैलीको धारणाका कारण 'रुने प्रधानमन्त्री' भनेर चिनिन्छ।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 49,
+      "id": 5672,
+      "question": "<p>कुन राणा प्रधानमन्त्रीलाई फिस्टे महाराज भनेर चिनिन्छ? Which Rana prime minister is known as Fiste Maharaj?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Dev Shamsher</p>",
+        "B": "<p>Bhim Shamsher</p>",
+        "C": "<p>Chandra Shamsher</p>",
+        "D": "<p>Judda Shamsher</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने चन्द्र शमशेरलाई 'फिस्ते महाराज' भनेर चिनिन्छ किनभने उनको सेना र शासनमा महत्वपूर्ण योगदानका साथै उनको उल्लेखनीय व्यक्तित्व विशेषताहरूले उनलाई यो उपनाम दिएको थियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 5673,
+      "question": "<p>\"शिक्षाका पिता\" भनेर चिनिने राणा प्रधानमन्त्रीको नाम के हो? What is the name of the Rana Prime Minister who is known as the \"Father of Education\"?</p>",
+      "question_image": null,
+      "options": {
+        "D": "<p>पद्मा शमशेर</p>",
+        "A": "<p>वीर शमशेर</p>",
+        "B": "<p>चन्द्र शमशेर</p>",
+        "C": "<p>देव शमशेर</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने देव शमशेरलाई नेपालमा 'शिक्षाका पिता' भनेर चिनिन्छ किनभने उनले प्रधानमन्त्रीको समयमा आधुनिक शैक्षिक संस्थाहरू स्थापना गर्ने र शिक्षा प्रवर्द्धनमा गरेको प्रयासका लागि उनलाई 'शिक्षाका पिता' भनेर चिनिन्छ।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 51,
+      "id": 5769,
+      "question": "<p>नेपालको इतिहासमा \"जिउँदो सिंह\" भनेर कसलाई चिनिन्छ? Who is known as \"Living Lion\" in the history of Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>(a) Prithivinarayan Shah</p>",
+        "B": "<p>(b) Jung Bahadur Rana</p>",
+        "C": "<p>(c) Bhimsen Thapa</p>",
+        "D": "<p>(d) Amar Singh Thapa</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>अमरसिंह थापालाई नेपालको इतिहासमा 'जिउँदो सिंह' भनेर चिनिन्छ किनभने उनको एंग्लो-नेपाल युद्धको समयमा उनको वीरता र नेतृत्व थियो। उनको रणनीतिक सीप र युद्धमा बहादुरीले उनलाई यो उपाधि दिलायो, ​​जसले गर्दा उनी नेपालको सैन्य इतिहासमा एक महत्वपूर्ण व्यक्तित्व बने।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 5770,
+      "question": "<p>नेपालमा &nbsp;राणाहरूले कति समय शासन गरे?For how long did the Rana's rule over Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>(a) 102 years</p>",
+        "B": "<p>(b) 103 years</p>",
+        "C": "<p>(c) 104 years</p>",
+        "D": "<p>(d) 105 years</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>नेपालमा राणा शासन १८४६ देखि १९५१ सम्म १०४ वर्षसम्म रह्यो। यो अवधि निरंकुश शासन र नेपालको इतिहासमा महत्वपूर्ण राजनीतिक परिवर्तनहरूले भरिएको थियो, जसले देशको आधुनिक राजनीतिक परिदृश्यलाई आकार दियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 53,
+      "id": 5772,
+      "question": "<p>गिलेस्पीको मृत्युपछि बेलायती पक्षमा भएको नालापानी युद्धको कमान्ड कसले लिएको थियो? Who took the command in Nalapani battle in the British Side after the death of Gillespie?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>डेभिड ओक्टरलोनी</p>",
+        "B": "<p><br>माउबी</p>",
+        "C": "<p><br>केली</p>",
+        "D": "<p>जोन क्याम्पबेल</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>सही उत्तर A हो किनभने नालापानी युद्धमा गिलेस्पीको मृत्यु पछि, डेभिड ओक्टरलोनीले द्वन्द्वमा आफ्नो नेतृत्व प्रदर्शन गर्दै ब्रिटिश सेनाको कमान्ड लिए।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 54,
+      "id": 5780,
+      "question": "<p>देवथल युद्धका नायक भनेर कसलाई चिनिन्छ? Who is known as the Hero of Deothal Battle?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>(a) Kalu Pandey</p>",
+        "B": "<p>(b) Ranjor Singh Thapa</p>",
+        "C": "<p>(c) Amar Singh Thapa</p>",
+        "D": "<p>(d) Bhakti Thapa</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>भक्ति थापालाई उनको असाधारण बहादुरी र रणनीतिक कौशलका कारण देवथल युद्धको नायकको रूपमा मनाइन्छ। बेलायती सेना विरुद्धको यस युद्धमा उनको नेतृत्वले नेपालमा राष्ट्रिय नायकको रूपमा उनको विरासतलाई सुदृढ बनायो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 5798,
+      "question": "<p>नेपाल एकीकरण अभियानमा काङ्गडा किल्लामा अन्तिम युद्ध लड्ने नेपाली सेनापति को थिए? Who was the Nepalese Commander to fight the last battle at Kangada Fort in Nepal Unification Campaign?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bhakti Thapa</p>",
+        "B": "<p>Amar Singh Thapa</p>",
+        "C": "<p>Ranjor Thapa</p>",
+        "D": "<p>Bal Bhadra Kunwar</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>सही उत्तर B हो किनभने अमर सिंह थापा नेपाली कमाण्डर थिए जसले काङ्गडा किल्लामा भएको अन्तिम युद्धमा सेनाको नेतृत्व गरेका थिए, जसले नेपाल एकीकरण अभियानमा आफ्नो रणनीतिक भूमिका प्रदर्शन गरेका थिए।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 56,
+      "id": 5810,
+      "question": "<p>जितगढीको युद्धमा नेपाली सेनापति को थिए? Who was the Nepalese Commander in the battle of Jitgadhi?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Jayanta Rana</p>",
+        "B": "<p>Ujir Singh Thapa</p>",
+        "C": "<p>Lakhan Thpaa</p>",
+        "D": "<p>Rana Bahadur Thapa</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>सही उत्तर B हो किनभने उजिर सिंह थापा जितगढीको युद्धमा नेपाली सेनापति थिए, जहाँ उनले बेलायती सेना विरुद्धको रक्षामा महत्त्वपूर्ण भूमिका खेलेका थिए।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 57,
+      "id": 5906,
+      "question": "<p><br>१८०० देखि १८३० सम्म पृथ्वीनारायण शाहको एकीकरण अभियानको क्रममा अन्ततः तलका मध्ये कुन घटना घटेको थियो ? Which one of the following event was occurred at last in course of Unification campaign of Prithvi Narayan Shah from 1800 to 1830 BS?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p><br>नुवाकोटमाथि विजय</p>",
+        "B": "<p>कीर्तिपुरमाथि विजय</p>",
+        "C": "<p>भक्तपुरमाथि विजय</p>",
+        "D": "<p>मकवानपुरमाथि विजय</p><p><br>&nbsp;</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p><br>पृथ्वीनारायण शाहको एकीकरण अभियानको अन्तिम घटना भक्तपुरमाथिको विजय थियो। पहिलेका विजयहरू पछि प्राप्त यो विजयले उनको नियन्त्रणलाई सुदृढ बनायो र १८०० देखि १८३० सम्मको उनको एकीकरण प्रयासको चरम सीमालाई चिन्ह लगायो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 5123,
+      "question": "<p>पृथ्वीनारायण शाहको जन्म कहिले भएको थियो ? When was Prithivi Narayan Shah born?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1722 AD</p>",
+        "B": "<p>1723 AD</p>",
+        "C": "<p>1843 AD</p>",
+        "D": "<p>1742 AD</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because Prithvi Narayan Shah was born in 1723 AD, a significant date marking the birth of a key figure in Nepal's history.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 5173,
+      "question": "<p>नेपालमा पहिलो पटक कम्प्युटर कहिले देखि प्रयोगमा आएको थियो ? When was computer introduced for the first time in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2025 BS</p>",
+        "B": "<p>2026 BS</p>",
+        "C": "<p>2027 BS</p>",
+        "D": "<p>2028 BS</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the first computer was introduced in Nepal in the year 2028 BS (Bikram Sambat), which corresponds to 1971 AD. This marked a significant milestone in the technological development of the country, as it laid the foundation for future advancements in computing and information technology. The introduction of computers was a pivotal moment that influenced various sectors, including education and business, leading to the gradual modernization of these fields in Nepal.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 5174,
+      "question": "<p>नेपालमा पहिलो जनमत संग्रह सन् - मा भएको थियो। First referendum in Nepal was held in -</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2037, Baisakh 20</p>",
+        "B": "<p>2036, Jestha 10</p>",
+        "C": "<p>2016, Jestha 13</p>",
+        "D": "<p>2036, Magh 19</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The first referendum in Nepal was held on Baisakh 20, 2037 BS (1980 AD). This referendum was significant as it was a pivotal moment in Nepal's political history, allowing citizens to vote on the political system they preferred. Thus, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 5197,
+      "question": "<p>दरबार हाई स्कूल कसले स्थापना गरेका थिए? Who had established the Durbar High School?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bir Shamsher</p>",
+        "B": "<p>Jung Bahadur Rana</p>",
+        "C": "<p>Judda Shamsher</p>",
+        "D": "<p>Padma Shamsher</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>तत्कालीन राणा सरकारले विसं १९१० मा दरबारभित्र रहेका आफ्ना बालबालिकालाई पढाउन खोलेकाले यसको नाम दरबार हाइस्कुल राखिएको थियो । तत्कालीन प्रधानमन्त्री जङ्गबहादुर राणाले बेलायत भ्रमणबाट फर्केपछि विसं १९१० असोज २७ गते नेपालमा पहिलो औपचारिक विद्यालय ‘दरबार हाई स्कूल’ स्थापना गरेका थिए । राजामहाराजाका छोराछोरीले मात्रै पढ्न पाउने गरी स्थापना गरिएको सो हाइस्कूूलमा अङ्ग्रेजी पढाउन बेलायतबाटै शिक्षक ल्याइएको इतिहासमा उल्लेख छ ।</p><p>विसं १९३३ मा रणोद्दीपसिंह प्रधानमन्त्री भएपछि राणाका सेवामा खटिएका कर्मचारीका छोराछोरीले पनि त्यहाँ पढ्न पाउने व्यवस्था भएको थियो । विसं १९४२ मा रणोद्दीपको हत्यापछि वीरशम्शेरले विद्यालयलाई जमलस्थित सेतो दरबारको ढोका नजीक सारेका थिए । विसं १९५७ मा देवशम्शेर प्रधानमन्त्री भएपछि दरबार हाइस्कूलमा सर्वसाधारण जनताले पढ्न पाउने व्यवस्था भएको हो ।&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 5201,
+      "question": "<p>नेपालमा धरहरा र सुन्धारा कसले बनायो ? Who built the Dharahara and Sundhara in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>गुणकामदेव &nbsp;Gunakamadev</p>",
+        "B": "<p>प्रताप मल्ल &nbsp;PratapMalla</p>",
+        "C": "<p>भीमसेनी थापा &nbsp;Bhimseni Thapa</p>",
+        "D": "<p>अन्सुवर्मा &nbsp;Ansubarma</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the Dharahara and Sundhara were built by Bhimseni Thapa during the early 19th century. These structures are significant historical landmarks in Nepal, showcasing the architectural style of that era.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 63,
+      "id": 5202,
+      "question": "<p>गोरखा दक्षिणबाबुको स्थापना कसले गरेका थिए? Who had established the Gorkha dakshinkababu?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>पृथ्वी वीर बिक्रम शाह &nbsp;/ &nbsp;Prithivi Bir bikaram Shah</p>",
+        "B": "<p>महेन्द्र वीर बिक्रम शाह &nbsp;/ &nbsp;Mahendra Bir bikaram Shah</p>",
+        "C": "<p>त्रिभुवन ब्रिविकाराम शाह &nbsp;/ &nbsp;Tribhuwan Bribikaram Shah</p>",
+        "D": "<p>वीरेन्द्र वीर बिक्रम शाह &nbsp;/ &nbsp;Birendra Bir bikaram Shah</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because Prithivi Bir Bikram Shah established the Gorkha Dakshinkababu in the 19th century as part of his efforts to modernize the administration and communication in Nepal.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 64,
+      "id": 5237,
+      "question": "<p>जंगबहादुर राणाको जन्म नाम के थियो? &nbsp;What was the birth name of Junga Bahadur Rana?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>बीर नरसिंह कुँवर &nbsp; Bir Narsingh Kunwar</p>",
+        "B": "<p>नरसिंह कुँवर &nbsp;Nar Singh Kunwar</p>",
+        "C": "<p>रञ्जित कुँवर &nbsp; Ranjit Kunwar</p>",
+        "D": "<p>बद्री नरसिंह कुँवर &nbsp;Badri Narsingh Kunwar</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because Junga Bahadur Rana was born as Bir Narsingh Kunwar, which is well-documented in historical records.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 5238,
+      "question": "<p>१८५७ को भारतीय क्रान्तिलाई दबाउन जंग बहादुर राणाले दिएको सैन्य सहयोगको बदलामा ब्रिटिश भारतले नेपाललाई कुन जिल्लाहरू प्रदान गरेको थियो? Which districts were awarded to Nepal by British India in turn of the military assistance provided by Jung Bahadur Rana to suppress the India Revolution of 1857 AD?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>बाँके, बर्दिया, कैलाली र कञ्चनपुर &nbsp;/ &nbsp;Banke, Bardiya, Kailali and Kanchanpur</p>",
+        "B": "<p>दाङ, बर्दिया, कैलाली र कञ्चनपुर &nbsp;/ &nbsp;Dang, Bardiya, Kailali and Kanchanpur</p>",
+        "C": "<p>दाङ, बाँके, बर्दिया र कैलाली &nbsp;/ &nbsp;Dang, Banke, Bardiya and Kailali</p>",
+        "D": "<p>दाङ, बाँके, बर्दिया र कञ्चनपुर &nbsp;/ &nbsp;Dang, Banke, Bardiya, and Kanchanpur</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because, after the Indian Rebellion of 1857, Jung Bahadur Rana provided military assistance to the British. In return for this support, the British awarded the districts of Banke, Bardiya, Kailali, and Kanchanpur to Nepal. This arrangement was part of the political negotiations following the rebellion, solidifying the relationship between Nepal and British India during that period.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 66,
+      "id": 5241,
+      "question": "<p>प्रधानमन्त्री _________ ले राणाहरूलाई क, ख र ग वर्गमा वर्गीकरण गर्नुभयो। Prime Minister __________ categorized the Ranas into A, B and C classes.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>चन्द्र शमशेर &nbsp; Chandra Shamsher</p>",
+        "B": "<p>पद्मा शमशेर &nbsp; Padma Shamsher</p>",
+        "C": "<p>वीर शमशेर &nbsp; Bir Shamsher</p>",
+        "D": "<p>जुद्दा शमशेर &nbsp; Judda Shamsher</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because Prime Minister Chandra Shamsher categorized the Ranas into A, B, and C classes as part of his administrative reforms, which aimed to streamline governance and hierarchy among the Rana family.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 67,
+      "id": 5242,
+      "question": "<p>\"अलौ पर्व\" कार्यक्रम कुन जिल्लामा भएको थियो? In which district \"Alau Parba\" event had taken place?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Chitwan</p>",
+        "B": "<p>&nbsp;Bara</p>",
+        "C": "<p>Parsa</p>",
+        "D": "<p>Makwanpur</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the 'Alau Parba' event took place in Parsa district. This event is significant in the local culture and community activities.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 5244,
+      "question": "<p>नेपालको संविधान दोस्रो पटक कहिले संशोधन गरियो? &nbsp;When was Constitution of Nepal amended for the second time in?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>आश्विन ०३, २०७७ &nbsp; Ashwin 03, 2077</p>",
+        "B": "<p>माघ ०९, २०७७ &nbsp; Magh 09, 2077</p>",
+        "C": "<p>असार ०४, २०७७ &nbsp; Ashadh 04, 2077</p>",
+        "D": "<p>जेठ २९, २०७७ &nbsp; &nbsp;Jestha 29, 2077</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the Constitution of Nepal was amended for the second time on Ashadh 4, 2077, indicating further adjustments to the constitutional framework.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 5246,
+      "question": "<p>तलका मध्ये कुन जोडी सहि मिलेको छ? राष्ट्रिय विभूतिको नाम १. पासाङल्हामु शेर्पा २. शंखधर ३. महागुरु फाल्गुनन्द ४. भक्ति थापा घोषणाको क्रम - १४ औं - १५ औं - १६ औं - १७ औं &nbsp;Which among the following pairs are correctly matched? Name of National Luminary 1. PasangLhamu Sherpa 2. Shankhadhar 3. Mahaguru Phalgunanda 4. Bhakti Thapa Sequence of Declaration - 14th - 15th - 16th - 17th</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1, 2, 3 and 4</p>",
+        "B": "<p>1, 2 and 4</p>",
+        "C": "<p>1, 3 and 4</p>",
+        "D": "<p>3 and 4</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because Pasang Lhamu Sherpa was declared on the 14th, Mahaguru Phalgunanda on the 16th, and Bhakti Thapa on the 17th. Shankhadhar was declared on the 15th, making options 3 and 4 correctly matched.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 70,
+      "id": 5250,
+      "question": "<p>नेपालको तर्फबाट \"सुगौली सन्धि\" मा कसले हस्ताक्षर गरेका थिए? &nbsp;Who was signed on \"Sugauali Treaty\" from Nepal's side?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>काजी अमरसिंह थापा र कर्नल भक्तवर सिंह थापा &nbsp; &nbsp;Kaji Amar Singh Thapa and Karnel Bhaktabar Singh Thapa</p>",
+        "B": "<p>काजी रञ्जोर थापा र कर्नल भक्तवर सिंह थापा &nbsp; &nbsp; Kaji Ranjor Thapa and Karnel Bhaktabar Singh Thapa</p>",
+        "C": "<p>पण्डित गजराज मिश्र र काजी अमरसिंह थापा &nbsp; &nbsp;Pandit Gajaraj Mishra and Kaji Amar Singh Thapa</p>",
+        "D": "<p>पण्डित गजराज मिश्र र चन्द्र शेखर उपाध्याय &nbsp; &nbsp;Pandit Gajaraj Mishra and Chandra Shekhar Upadhayay</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the Sugauali Treaty was signed by Pandit Gajaraj Mishra and Chandra Shekhar Upadhayay from Nepal's side. This treaty was significant in establishing Nepal's borders with British India.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 71,
+      "id": 5170,
+      "question": "<p>नेपालमा \"नेपाल प्रजापरिषद्\" कहिले स्थापना भएको थियो? When was \"Nepal Prajaparishad\" established in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Jeshta 28, 1993</p>",
+        "B": "<p>Jeshta 19, 1993</p>",
+        "C": "<p>Jeshta 20, 1993</p>",
+        "D": "<p>Jeshta 23, 1993</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because 'Nepal Prajaparishad' was established on Jeshta 20, 1993, as a political party advocating for democracy in Nepal.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 5169,
+      "question": "<p>नेपालमा SLC बोर्डको स्थापना कहिले भएको थियो? When was Board of SLC Established in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1995 B.S.</p>",
+        "B": "<p>1990 B.S.</p>",
+        "C": "<p>1996 B.S.</p>",
+        "D": "<p>2001 A.D.</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the Board of SLC was established in 1990 B.S. (1933 A.D.), marking a significant development in Nepal's educational system.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 5124,
+      "question": "<p>बहादुर शाहका पिताको नाम के हो? What is the name of the father of Bahadur Shah?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Prithvi Narayan Shah</p>",
+        "B": "<p>Pratap Singh Shah</p>",
+        "C": "<p>Ran Bahadur Shah</p>",
+        "D": "<p>Narbhupal Shah</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because Bahadur Shah, also known as Bahadur Shah I, was the son of Prithvi Narayan Shah, who was the first King of unified Nepal. Prithvi Narayan Shah played a crucial role in the unification of Nepal in the 18th century, and his lineage continued through Bahadur Shah, who succeeded him. Therefore, the answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 5130,
+      "question": "<p>शाह वंश भन्दा पहिले गोरखाका राजा को थिए? Who was the king of Gorkha before Shah Dynasty?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Thapa</p>",
+        "B": "<p>Khadka</p>",
+        "C": "<p>Pande</p>",
+        "D": "<p>Magar</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because Khadka was the king of Gorkha before the Shah Dynasty, indicating the transition of power in the region.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 5131,
+      "question": "<p>शाह वंशका प्रथम राजा को थिए? Who was the first king of Shah Dynasty?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Purandar Shah</p>",
+        "B": "<p>Narabhupal Shah</p>",
+        "C": "<p>Ram Shah</p>",
+        "D": "<p>Drabya Shah</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because Drabya Shah is recognized as the first king of the Shah Dynasty, establishing the dynasty in Gorkha, which later led to the unification of Nepal.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 5140,
+      "question": "<p>शाह वंशका गोरखा राजाहरूको शासनको कुन क्रम सही छ? Which order of the ruling of the Gorkha's Kings of Shah dynasty is correct?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Purandar Shah, Drabya Shah, Chhatra Shah, Ram Shah</p>",
+        "B": "<p>Drabya Shah, Chhatra Shah, Purandar Shah, Ram Shah</p>",
+        "C": "<p>Drabya Shah, Purandra Shah, Chhatra Shah, Ram Shah</p>",
+        "D": "<p>Chhatra Shah, Drabya Shah, Ram Shah, Purandar Shah</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the correct order of the Gorkha Kings of the Shah dynasty is Drabya Shah, Purandar Shah, Chhatra Shah, and Ram Shah, reflecting the historical succession.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 77,
+      "id": 5149,
+      "question": "<p>पृथ्वीनारायण शाहको मृत्यु कुन वर्षमा भएको थियो? Prithvi Narayan Shah was died in?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Devighat, Nuwakot</p>",
+        "B": "<p>Pathargatta, Rautahat</p>",
+        "C": "<p>Banaras, Kashi</p>",
+        "D": "<p>Betia, India</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Prithvi Narayan Shah died in Devighat, Nuwakot. His death marked the end of an era of significant military and political consolidation in Nepal, as he was the key figure in the unification of the country.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 5151,
+      "question": "<p>शाह वंशका प्रथम राजा को थिए? Who was the first king of Shah Dynasty?[PSC]</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Purandar Shah</p>",
+        "B": "<p>Narabhupal Shah</p>",
+        "C": "<p>Ram Shah</p>",
+        "D": "<p>Drabya Shah</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The first king of the Shah Dynasty was Drabya Shah, who founded the dynasty in the early 16th century. He established his rule in the region that is now part of Nepal. Drabya Shah is recognized for consolidating power and laying the foundation for his successors, which included notable kings like Prithvi Narayan Shah. His reign marked the beginning of the Shah Dynasty's influence in the area, leading to significant historical developments in Nepal.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 5161,
+      "question": "<p>वीर नयनसिंह थापाको मृत्यु कुन युद्धमा भएको थियो? In which battle did Nayan Singh Thapa have heroic death?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Deothal</p>",
+        "B": "<p>Malau</p>",
+        "C": "<p>Kangada</p>",
+        "D": "<p>Terra</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Nayan Singh Thapa is celebrated for his bravery during the battle of Kangada, where he fought valiantly against overwhelming odds. His heroic actions and ultimate sacrifice in this battle are well-documented in historical accounts, highlighting his commitment to his cause and his leadership in the face of adversity. Thus, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 5164,
+      "question": "<p>बहादुर शाहले कति वर्षसम्म शासकको रूपमा देशमा शासन गरे? For how many years did Bahadur Shah rule the country as regent?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>7</p>",
+        "B": "<p>8</p>",
+        "C": "<p>9</p>",
+        "D": "<p>10</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Bahadur Shah ruled as regent for a total of 9 years. His reign was marked by significant events in Nepalese history, confirming that the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 5165,
+      "question": "<p>राजकुमार बहादुर शाहले आफ्नो निर्वासन अवधि भारतको कुन शहरमा बिताएका थिए? In which city of India Prince Bahadur Shah spent his exile period?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Patna</p>",
+        "B": "<p>Kolkata</p>",
+        "C": "<p>Banaras</p>",
+        "D": "<p>Betiya</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Prince Bahadur Shah spent his exile period in Betiya. Historical records indicate that this was the location where he lived during his time away from power, making D the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 5166,
+      "question": "<p>बलभद्र कुँवरको मृत्यु कुन देशमा भएको थियो? In which Country did Balabhadra Kunwar die?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>India</p>",
+        "B": "<p>Nepal</p>",
+        "C": "<p>Afghanistan</p>",
+        "D": "<p>Bhutan</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because Balabhadra Kunwar died in Afghanistan, which was a significant event during the historical conflicts involving Nepal.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 5167,
+      "question": "<p>कुन दिन ब्रिटिश इस्ट इन्डिया कम्पनीले नेपाल विरुद्ध युद्धको घोषणा गरेको थियो? On which day did the British East India Company declare war against Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp;May 07, 1814</p>",
+        "B": "<p>April 01, 1814</p>",
+        "C": "<p>&nbsp;November 01, 1814</p>",
+        "D": "<p>&nbsp;March 01, 1814</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The British East India Company declared war against Nepal on November 01, 1814. This marked the beginning of the Anglo-Nepalese War, which was a significant conflict between the two powers during that period.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 5168,
+      "question": "<p>सिन्धुलीमा नेपाली सेना विरुद्ध लड्ने ब्रिटिश इस्ट इन्डिया कम्पनीको सेनाको कमान्डर को थिए? Who was the Commander of the troops of British East India Company to fight against the Nepalese troops in Sindhuli?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>मेजर लुड्डो &nbsp;Major Luddo</p>",
+        "B": "<p>कर्नल सिकर्मी &nbsp;Colonel Carpenter</p>",
+        "C": "<p>&nbsp;Captain Kinloch</p>",
+        "D": "<p>जनरल गिलेस्पी &nbsp;General Gillespie</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Captain Kinloch was the Commander of the British East India Company troops during the conflict against the Nepalese forces in Sindhuli. His leadership was crucial in the military engagements that took place in that region.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 5251,
+      "question": "<p>कुन सन्धिले तिब्बतलाई नेपाल सरकारलाई वार्षिक पचास हजार चाँदी रुपैयाँ तिर्न आदेश दिएको थियो? &nbsp;Which treaty had dictated Tibet to pay annually in amount of fifty thousands Silver Rupees to Nepal Government?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>कुटी &nbsp; Kuti</p>",
+        "B": "<p>केरुङ &nbsp; Kerung</p>",
+        "C": "<p>बेत्रावती &nbsp; &nbsp;Betrawati</p>",
+        "D": "<p>थापाथली &nbsp; Thapathali</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the Kerung Treaty mandated Tibet to pay an annual tribute of fifty thousand Silver Rupees to the Nepal Government. This treaty solidified Nepal's influence over Tibet during that period.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 86,
+      "id": 5252,
+      "question": "<p>नेपाल-अङ्ग्रेज युद्ध कहिले समाप्त भयो? When did Anglo- Nepal War come to the end?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>February 1816</p>",
+        "B": "<p>March, 1816</p>",
+        "C": "<p>December, 1815</p>",
+        "D": "<p>May, 1815</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the Anglo-Nepal War concluded in March 1816 with the signing of the Sugauli Treaty. This treaty marked the end of hostilities between the British East India Company and the Kingdom of Nepal.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 87,
+      "id": 5253,
+      "question": "<p>नेपाल र इस्ट-इन्डिया कम्पनी बीच भएको सुगौली सन्धि कहिलेदेखि लागू भएको थियो? When was the Sugauali treaty between Nepal and East - India Company implemented from?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>March 04, 1816</p>",
+        "B": "<p>December 02, 1815</p>",
+        "C": "<p>November 28, 1815</p>",
+        "D": "<p>November 01, 1815</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the Sugauali Treaty between Nepal and the East India Company was implemented from March 04, 1816. This date marks the formal recognition of the treaty's terms and the beginning of its enforcement.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 88,
+      "id": 5623,
+      "question": "<p>नेपाल कहिले धर्मनिरपेक्ष राज्य भयो?When did Nepal become Secular state?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2063, Jeshta 04</p>",
+        "B": "<p>2063, Jeshta 14</p>",
+        "C": "<p>2065, Jeshta 15</p>",
+        "D": "<p>2072, Ashwin 03</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>राजतन्त्रको अन्त्य पछि लागू भएको अन्तरिम संविधान पछि २०६३, जेठ ०४ मा नेपाल धर्मनिरपेक्ष राज्य बन्यो। यसले देशको राजनीतिक परिदृश्यमा उल्लेखनीय परिवर्तन ल्यायो। त्यसैले, सही उत्तर A हो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 5624,
+      "question": "<p>नेपाल सरकार र माओवादी बीच शान्ति सम्झौता कहिले भएको थियो? When did the Peace Accord held between Government of Nepal and Maoist?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2063, Bhadra 05</p>",
+        "B": "<p>2063, Kartik 05</p>",
+        "C": "<p>2065, Ashwin 05</p>",
+        "D": "<p>2063, Mangsir 05</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>नेपाल सरकार र माओवादी बीचको शान्ति सम्झौता २०६३ मंसिर ०५ मा हस्ताक्षर भएको थियो, जुन नोभेम्बर २१, २००६ सँग मेल खान्छ। यो सम्झौताले नेपालमा दशक लामो गृहयुद्धको अन्त्य गर्‍यो। त्यसैले, सही उत्तर D हो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 5625,
+      "question": "<p>नेपालमा संविधान सभाको पहिलो निर्वाचन कहिले भएको थियो? When was first election for the Constitution Assembly held in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "D": "<p>30 Chaitra, 2064</p>",
+        "A": "<p>24 Chaitra, 2064</p>",
+        "B": "<p>26 Chaitra, 2064</p>",
+        "C": "<p>28 Chaitra, 2064</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>नेपालमा संविधान सभाको पहिलो निर्वाचन २०६४ चैत्र २८ मा भएको थियो, जुन २००८ अप्रिल १० मा पर्छ। यो निर्वाचन नयाँ संविधान निर्माण र लोकतान्त्रिक ढाँचा स्थापना गर्न महत्त्वपूर्ण थियो। त्यसैले, सही उत्तर C हो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 5626,
+      "question": "<p>नेपालको दोस्रो संविधान सभाको निर्वाचन कहिले भएको थियो? When was the election to the Second Constitution Assembly of Nepal held?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2070, Mangsir 04</p>",
+        "B": "<p>2070, Mangsir 03</p>",
+        "C": "<p>2070, Mangsir 02</p>",
+        "D": "<p>2070, Mangsir 06</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The election to the Second Constituent Assembly of Nepal was held on 2070, Mangsir 04, which corresponds to November 19, 2013. This election was significant for the political stability and constitution drafting process in Nepal. Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 5627,
+      "question": "<p>२०७२ मा नेपालको संविधान जारी हुँदा नेपालको प्रधानमन्त्री को थिए? Who was the prime minister of Nepal during the promulgation of constitution of Nepal in 2072?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Puspa Kamal Dahal</p>",
+        "B": "<p>Sushil Koirala</p>",
+        "C": "<p>K.P. Sharma Oli</p>",
+        "D": "<p>Sher Bahadur Deuba</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Sushil Koirala was the Prime Minister of Nepal during the promulgation of the constitution on 2072, Ashwin 03, which corresponds to September 20, 2015. His leadership was pivotal during this historic moment for Nepal. Thus, the correct answer is B.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 5628,
+      "question": "<p>नेपाल प्रशासनिक कर्मचारी कलेजको स्थापना कहिले भएको थियो? When was the Nepal administrative staff college established?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2040, Ashwin 10</p>",
+        "B": "<p>2040, Baisakh 19</p>",
+        "C": "<p>2039, Baisakh 11</p>",
+        "D": "<p>2039, Ashwin 11</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The Nepal Administrative Staff College was established on Ashwin 11, 2039 BS (1982 AD). This institution plays a crucial role in training civil servants and enhancing administrative capabilities in Nepal. Hence, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 5629,
+      "question": "<p>जनआन्दोलनको नेतृत्व कसले गर्‍यो-I? Who lead the people movement-I?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Ganesh Man Singh</p>",
+        "B": "<p>Girija Prasad Koirala</p>",
+        "C": "<p>Krishna Prasad Bhattarai</p>",
+        "D": "<p>Man Mohan Adhikari</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The leader of the People Movement-I in Nepal was Ganesh Man Singh. He played a vital role in advocating for democracy and political reform during the movement, which ultimately led to the restoration of multiparty democracy in Nepal. Thus, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 5630,
+      "question": "<p>नेपालमा 'कमैया व्यवस्था' को अन्त्यको घोषणा कुन वर्षमा भएको थियो? Declaration of the end of 'Kamaiya System' in Nepal was made in?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2059 Ashwin, 01</p>",
+        "B": "<p>2061 Kartik, 25</p>",
+        "C": "<p>2060 Ashwin, 09</p>",
+        "D": "<p>2057 Shrawan, 02</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The declaration of the end of the 'Kamaiya System' in Nepal was made on Shrawan 02, 2057 BS (2000 AD). This system was a form of bonded labor, and its abolition marked a significant step towards social justice and reform in the country. Therefore, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 5631,
+      "question": "<p>नेपालको पहिलो महिला उपप्रधानमन्त्री को हुन्? Who is the first female deputy - prime minister of Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Sahana Pradhan</p>",
+        "B": "<p>Bidya Bhandari</p>",
+        "C": "<p>Sujata Koirala</p>",
+        "D": "<p>Sailaja Acharya</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because Sailaja Acharya is recognized as the first female deputy prime minister of Nepal, serving in the cabinet from 2010 to 2011.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 5632,
+      "question": "<p>नेपालमा BIRTA कसको प्रधानमन्त्रीत्वमा खारेज गरिएको थियो? During whose premiership BIRTA was abolished in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Tanka Prasad Acharya</p>",
+        "B": "<p>Dr. K.I. Singh</p>",
+        "C": "<p>B.P. Koirala</p>",
+        "D": "<p>Matrika Prasad Koirala</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>BIRTA was abolished during the premiership of B.P. Koirala in 1951. This reform was part of his broader efforts to modernize Nepal and eliminate feudal practices.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 98,
+      "id": 5633,
+      "question": "<p>नेपालमा पञ्चायत व्यवस्था कहिलेदेखि सुरु भएको थियो? When was Panchyat System begun in Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Chaitra 27, 2015</p>",
+        "B": "<p>Poush 01, 2017</p>",
+        "C": "<p>Falgun 07, 2007</p>",
+        "D": "<p>Poush 15, 2021</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The Panchayat System in Nepal was officially established on Poush 01, 2017, which corresponds to January 15, 1961, in the Gregorian calendar. This system was introduced by King Mahendra as a means of consolidating power and limiting political parties. The establishment of the Panchayat marked a significant shift in Nepal's governance structure, transitioning from a democratic system to a party-less political framework. Therefore, the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 99,
+      "id": 5634,
+      "question": "<p>नेपाली जनगणनाको इतिहासमा, पहिलो आधुनिक जनगणना ________ मा गरिएको थियो। In the history of Nepalese census, the first modern census was conducted in ________</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1920 A.D.</p>",
+        "B": "<p>1930 A.D.</p>",
+        "C": "<p>1911 A.D.</p>",
+        "D": "<p>1952-54 A.D.</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The first modern census in Nepal was conducted in 1952-54 A.D. This census was significant as it marked the beginning of systematic population data collection in the country.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 100,
+      "id": 5622,
+      "question": "<p>नेपालमा शाही नरसंहार कहिले भएको थियो? When was Royal Massacre in Nepal took place?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Magh 19, 2059</p>",
+        "B": "<p>Jeshta 19, 2058</p>",
+        "C": "<p>Magh 19, 2057</p>",
+        "D": "<p>Jeshta 19, 2059</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>नेपालमा शाही नरसंहार माघ १९, २०५८ मा भएको थियो, जुन जनवरी १, २००१ सँग मेल खान्छ। यो दुखद घटनामा नेपाली राजपरिवारको हत्या समावेश थियो। त्यसैले, सही उत्तर B हो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 5621,
+      "question": "<p>पासाङ ल्हामु शेर्पालाई कहिले राष्ट्रिय विभूति घोषित गरिन्छ? When is Pasang Lhamu Sherpa declared as a National Hero?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Baishakh, 2058</p>",
+        "B": "<p>Baishakh, 2059</p>",
+        "C": "<p>Baishakh, 2060</p>",
+        "D": "<p>Baishakh, 2061</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>सही उत्तर B हो किनभने पासाङ ल्हामु शेर्पालाई नेपालको पर्वतारोहण इतिहासमा उनको उपलब्धि र योगदानको सम्मान गर्दै २०५९ सालको वैशाखमा राष्ट्रिय नायक घोषित गरिएको थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 5269,
+      "question": "<p>केरुङ सन्धि कहिले हस्ताक्षर भएको थियो? When was Treaty of Kerung signed?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>June, 1788</p>",
+        "B": "<p>June, 1789</p>",
+        "C": "<p>June, 1790</p>",
+        "D": "<p>June, 1792</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The Treaty of Kerung was signed in June 1789. This agreement was significant in establishing relations between Nepal and Tibet, marking a crucial point in their diplomatic history.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 103,
+      "id": 5591,
+      "question": "<p>१८४६ ईसा पूर्वमा नेपाली भोट (तिब्बत) ले कुन ठाउँमा सम्झौतामा हस्ताक्षर गरेको थियो? In which place Nepali Bhot (Tibet) signed an arrangement in 1846 B.S.?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Betrawati</p>",
+        "B": "<p>Thapathali</p>",
+        "C": "<p>Kerung</p>",
+        "D": "<p>Digarcha</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>१८४६ ईसा पूर्वमा नेपाली भोट (तिब्बत) द्वारा हस्ताक्षर गरिएको सम्झौता केरुङमा भएको थियो। यो स्थान दुई क्षेत्रहरू बीचको वार्ताको लागि महत्त्वपूर्ण थियो, जसले भविष्यको सम्बन्धलाई प्रभाव पारेको थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 5592,
+      "question": "<p>तिब्बत-चीनसँग बेत्रावती सन्धि कहिले भएको थियो? When was the Betrawati Treaty signed with Tibet-China?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1842 B.S.</p>",
+        "B": "<p>1843 B.S.</p>",
+        "C": "<p>1845 B.S.</p>",
+        "D": "<p>1849 B.S.</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>१८४९ ईसा पूर्वमा तिब्बत-चीनसँग बेत्रावती सन्धिमा हस्ताक्षर भएको थियो। त्यस अवधिमा नेपाल र तिब्बत बीचको राजनीतिक परिदृश्यलाई आकार दिन यो सन्धिले महत्त्वपूर्ण भूमिका खेलेको थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 5593,
+      "question": "<p>&nbsp;थापाथली सन्धि\" मा हस्ताक्षर हुँदा नेपालको प्रधानमन्त्री को थिए?Who was the Prime Minister of Nepal when \"Thapathali Treaty\" was signed?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Jung Bahadur Rana</p>",
+        "B": "<p>Bhimsen Thapa</p>",
+        "C": "<p>Mathwar Singh Thapa</p>",
+        "D": "<p>Bam Bahadur Kunwar</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>थापाथली सन्धिमा हस्ताक्षर हुँदा जंगबहादुर राणा नेपालका प्रधानमन्त्री थिए। यस समयमा तिब्बतसँगको वार्तामा उनको नेतृत्व महत्वपूर्ण थियो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 106,
+      "id": 5594,
+      "question": "<p>नेपाल र तिब्बत बीच थापाथली सन्धि कहिले भएको थियो? When was the Treaty of Thapathali signed between Nepal and Tibet?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>23 March, 1856</p>",
+        "B": "<p>24 March, 1856</p>",
+        "C": "<p>25 March, 1912</p>",
+        "D": "<p>24 March, 1857</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>थापाथलीको सन्धि २४ मार्च १८५६ मा हस्ताक्षर भएको थियो। यो सन्धिले नेपाल र तिब्बत बीच महत्वपूर्ण कूटनीतिक सम्बन्ध स्थापित गर्‍यो, जसले आगामी वर्षहरूमा उनीहरूको अन्तरक्रियालाई असर गर्यो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 107,
+      "id": 5614,
+      "question": "<p>१८१४-१८१६ को अंग्रेज-नेपाल युद्धको अन्त्यमा तलका मध्ये कुन सन्धिमा हस्ताक्षर भएको थियो? Which of the following treaty was signed at the end of Anglo-Nepalese war of 1814-1816 AD?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Betrawoti Treaty</p>",
+        "B": "<p>Nalapani Treaty</p>",
+        "C": "<p>Sugauali Treaty</p>",
+        "D": "<p>Kumaun-Gadhwal Treaty</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने सुगौलीको सन्धि १८१५ मा हस्ताक्षर गरिएको थियो, जुन एंग्लो-नेपाल युद्धको अन्त्यको रूपमा चिन्हित गरिएको थियो। यो सन्धिले नेपाल र ब्रिटिश भारत बीचको सीमाना स्थापित गर्‍यो, जसले यसलाई प्रमुख सम्झौता बनायो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 108,
+      "id": 5615,
+      "question": "<p>\"सुगौली सन्धि\" मा कतिवटा लेखहरू थिए? How many articles were there in \"Treaty of Sugauali\"?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>11</p>",
+        "B": "<p>7</p>",
+        "C": "<p>9</p>",
+        "D": "<p>5</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने सुगौली सन्धिमा जम्मा ९ धाराहरू थिए। यस सन्धिले एङ्ग्लो-नेपाल युद्ध पछि क्षेत्रीय समायोजन सहित विभिन्न नियम र सर्तहरू उल्लेख गरेको थियो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 109,
+      "id": 5616,
+      "question": "<p>नेपालको तर्फबाट, १९५० को शान्ति तथा मैत्री सन्धिमा कसले हस्ताक्षर गरेका थिए? From the Nepalese side, who had signed the peace and friendship treaty, 1950 A.D.?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Mohan Shamsher</p>",
+        "B": "<p>King Mahendra</p>",
+        "C": "<p>Yadu Nath Khanal</p>",
+        "D": "<p>Chandra Shamsher</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>सही उत्तर A हो किनभने मोहन शमशेरले १९५० ईस्वीमा शान्ति तथा मैत्री सन्धिमा हस्ताक्षर गरेका थिए। यो सन्धिले नेपाल र भारत बीच घनिष्ठ सम्बन्ध स्थापित गर्‍यो, जसले गर्दा एउटा महत्वपूर्ण कूटनीतिक कोसेढुङ्गा चिन्ह लाग्यो।</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 110,
+      "id": 5617,
+      "question": "<p>संविधान सभाबाट संविधान जारी भएपछि पहिलो निर्वाचित प्रधानमन्त्री को थिए? Who was the first elected Prime Minister after the promulgation of Constitution from Constituent Assembly?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Sushil Koirala</p>",
+        "B": "<p>K. P. Sharma Oli</p>",
+        "C": "<p>Puspa Kamal Dahal</p>",
+        "D": "<p>Sher Bahadur Deuba</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>सही उत्तर B हो किनभने के. पी. शर्मा ओली २०१५ मा भएको नेपालको संविधान सभाबाट संविधान जारी भएपछि पहिलो निर्वाचित प्रधानमन्त्री थिए। The correct answer is B because K. P. Sharma Oli was the first elected Prime Minister after the promulgation of the Constitution from the Constituent Assembly in Nepal, which took place in 2015.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 111,
+      "id": 5618,
+      "question": "<p>नेपालको गणतन्त्र घोषणा पछिको पहिलो निर्वाचित प्रधानमन्त्री को हुन्? Who is the first elected Prime Minister after the declaration of republic of Nepal?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Sushil Koirala</p>",
+        "B": "<p>K. P. Sharma Oli</p>",
+        "C": "<p>Puspa Kamal Dahal</p>",
+        "D": "<p>Sher Bahadur Deuba</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने २००८ मा गणतन्त्रको घोषणा पछि पुष्पकमल दाहाल नेपालको पहिलो निर्वाचित प्रधानमन्त्री बने, जुन एक महत्वपूर्ण राजनीतिक संक्रमणको रूपमा चिन्हित भयो।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 112,
+      "id": 5619,
+      "question": "<p>नेपालको संविधान पहिलो पटक ------ मा संशोधन गरिएको थियो। Constitution of Nepal is amended for the first time in----------</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2072, Ashwin 03</p>",
+        "B": "<p>2072, Magh 09</p>",
+        "C": "<p>2072, Falgun 16</p>",
+        "D": "<p>2073, Jestha 15</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>सही उत्तर C हो किनभने नेपालको संविधान पहिलो पटक १६ फागुन २०७२ मा संशोधन गरिएको थियो, जसले देशको विकसित राजनीतिक परिदृश्य र आवश्यकताहरूलाई प्रतिबिम्बित गर्दछ।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 5620,
+      "question": "<p>शिक्षा क्षेत्रको विकास र नेपाललाई विश्वसामु चिनाउन योगदान पुर्‍याएकोमा कसलाई राष्ट्रिय व्यक्तित्व घोषणा गरिएको छ?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bhanubhaka Acharya</p>",
+        "B": "<p>Motiram Bhatta</p>",
+        "C": "<p>Shankhadhar Sakhawa</p>",
+        "D": "<p>Jay Prithivi Bahadur Singh</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>सही उत्तर D हो किनभने जय पृथ्वी बहादुर सिंहलाई शिक्षा क्षेत्रमा महत्वपूर्ण योगदान पुर्‍याएको र नेपाललाई अन्तर्राष्ट्रिय स्तरमा प्रवर्द्धन गरेकोमा राष्ट्रिय व्यक्तित्वको रूपमा मान्यता दिइएको छ।</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 5635,
+      "question": "<p>नेपालले संयुक्त राष्ट्र संघको महासभामा कहिले \"शान्ति क्षेत्र\" घोषणा गर्ने प्रस्ताव राखेको थियो? When did Nepal proposed for it to be declared \"Zone of peace\" in UN General Assembly?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1975 A.D.</p>",
+        "B": "<p>1980 A.D.</p>",
+        "C": "<p>1985 A.D.</p>",
+        "D": "<p>1995 A.D.</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Nepal proposed to be declared a 'Zone of Peace' in the UN General Assembly in 1975 A.D. This initiative aimed to promote peace and neutrality in the region.</p>",
+      "difficulty": 2
+    }
+  ]
+}

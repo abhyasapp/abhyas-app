@@ -1,0 +1,698 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Bill of Quantities",
+  "chapter_id": 206,
+  "count": 46,
+  "questions": [
+    {
+      "number": 1,
+      "id": 33945,
+      "question": "What is the likely result of omitting an essential work item from the BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "The tender may not adequately cover the complete project scope",
+        "B": "The project will automatically be completed earlier",
+        "C": "The omitted work will always be free",
+        "D": "The quality of construction will automatically improve"
+      },
+      "correct_answer": "A",
+      "solution": "Omitting a necessary work item can make the BOQ incomplete and may result in pricing gaps, additional work requirements and contractual disputes. A complete review of drawings and specifications helps prevent such omissions.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 33932,
+      "question": "Which of the following is the most suitable unit for measuring wall painting?",
+      "question_image": null,
+      "options": {
+        "A": "Square metre",
+        "B": "Cubic metre",
+        "C": "Kilogram",
+        "D": "Litre per metre"
+      },
+      "correct_answer": "A",
+      "solution": "Wall painting is a surface treatment and is generally measured in square metres of the area to be painted, in accordance with the applicable measurement method.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 33931,
+      "question": "What may happen if the same work item is counted twice while preparing a BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "The estimated project cost may be overstated",
+        "B": "The estimated project cost always becomes zero",
+        "C": "The project duration automatically decreases",
+        "D": "The quality of materials improves"
+      },
+      "correct_answer": "A",
+      "solution": "Double counting causes the same work to be included more than once. This leads to an inflated quantity and an inaccurate estimated project cost.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 33930,
+      "question": "In a remeasurement contract, payment for a work item is generally based on:",
+      "question_image": null,
+      "options": {
+        "A": "Original estimated quantity only",
+        "B": "Actual measured quantity and applicable contract rate",
+        "C": "Contractor's expected profit",
+        "D": "Total project duration only"
+      },
+      "correct_answer": "B",
+      "solution": "In a remeasurement contract, the actual quantity of work completed is measured and multiplied by the applicable contract rate to determine the payment, subject to the contract provisions.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 33929,
+      "question": "What is meant by a variation in construction work?",
+      "question_image": null,
+      "options": {
+        "A": "A change in the scope, quantity or specification of the work",
+        "B": "The contractor's annual profit",
+        "C": "The original project location",
+        "D": "The preparation of a site photograph"
+      },
+      "correct_answer": "A",
+      "solution": "A variation is an authorized change to the original contracted work. It may involve additional, omitted or substituted items, or changes in quantities and specifications, subject to the contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 33928,
+      "question": "What is the purpose of including preliminary items in a BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "To cover general project and site-related requirements",
+        "B": "To calculate only the volume of concrete",
+        "C": "To measure reinforcement bars",
+        "D": "To calculate land acquisition area"
+      },
+      "correct_answer": "A",
+      "solution": "Preliminary items generally cover project-wide and site-related requirements such as mobilization, temporary facilities, site establishment and other general obligations specified in the contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 33927,
+      "question": "What is a provisional sum in a BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "An allowance for work that cannot be fully defined or detailed at the time of tender",
+        "B": "The final profit of the contractor",
+        "C": "The total amount already paid to the contractor",
+        "D": "The amount deducted as income tax"
+      },
+      "correct_answer": "A",
+      "solution": "A provisional sum is an allowance included in the BOQ for specific work or expenditure that cannot be sufficiently defined or detailed when the tender documents are prepared. Its use and payment are governed by the contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 33926,
+      "question": "What is the main purpose of including item descriptions in a BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "To identify the nature and scope of each work item",
+        "B": "To increase the number of pages",
+        "C": "To record the contractor's attendance",
+        "D": "To show only the project completion date"
+      },
+      "correct_answer": "A",
+      "solution": "A clear item description helps the employer and contractors understand the scope, materials and nature of the work being priced. It reduces ambiguity and misunderstanding during tendering and construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 33925,
+      "question": "Which of the following is normally considered while preparing the unit rate of a construction item?",
+      "question_image": null,
+      "options": {
+        "A": "Materials, labour and equipment",
+        "B": "Only material cost",
+        "C": "Only labour cost",
+        "D": "Only contractor's profit"
+      },
+      "correct_answer": "A",
+      "solution": "A unit rate generally considers material costs, labour, equipment, transportation and applicable overheads and profit, according to the requirements and inclusions of the contract.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 33924,
+      "question": "What is meant by quantity take-off?",
+      "question_image": null,
+      "options": {
+        "A": "Preparation of construction photographs",
+        "B": "Calculation of quantities from drawings and specifications",
+        "C": "Selection of construction equipment",
+        "D": "Preparation of contractor attendance records"
+      },
+      "correct_answer": "B",
+      "solution": "Quantity take-off is the process of extracting and calculating the quantities of different construction items from drawings and specifications before preparing the BOQ.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 33933,
+      "question": "A BOQ contains 50 m³ of excavation at a rate of Rs. 400 per m³. What is the total amount?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 10,000",
+        "B": "Rs. 15,000",
+        "C": "Rs. 20,000",
+        "D": "Rs. 25,000"
+      },
+      "correct_answer": "C",
+      "solution": "Amount = Quantity × Rate = 50 × 400 = Rs. 20,000. The total amount is obtained by multiplying the measured quantity by the quoted unit rate.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 33934,
+      "question": "A rectangular RCC slab is 5 m long, 4 m wide and 0.15 m thick. What quantity of concrete should be included in the BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "2 m³",
+        "B": "3 m³",
+        "C": "4 m³",
+        "D": "5 m³"
+      },
+      "correct_answer": "B",
+      "solution": "Concrete volume = Length × Width × Thickness = 5 × 4 × 0.15 = 3 m³. The concrete quantity is therefore 3 cubic metres.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 33935,
+      "question": "What is the main function of the bill summary in a BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "To present the summarized cost of different sections or items",
+        "B": "To show only the project location",
+        "C": "To list the contractor's employees",
+        "D": "To describe soil classification"
+      },
+      "correct_answer": "A",
+      "solution": "A bill summary combines the amounts of individual sections or bills and presents the overall tender amount in an organized manner.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 33944,
+      "question": "If the BOQ quantity of brick masonry is 20 m³ and the contractor's quoted rate is Rs. 18,000 per m³, what is the item amount?",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 180,000",
+        "B": "Rs. 300,000",
+        "C": "Rs. 360,000",
+        "D": "Rs. 380,000"
+      },
+      "correct_answer": "C",
+      "solution": "Item amount = Quantity × Rate = 20 × 18,000 = Rs. 360,000. This amount represents the priced value of the specified brick masonry quantity.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 33943,
+      "question": "Why is it important to coordinate the BOQ with drawings and specifications before inviting tenders?",
+      "question_image": null,
+      "options": {
+        "A": "To avoid missing, duplicated or inconsistent work items",
+        "B": "To increase the number of tender pages",
+        "C": "To eliminate the need for site inspection",
+        "D": "To avoid calculating quantities"
+      },
+      "correct_answer": "A",
+      "solution": "Coordination ensures that the BOQ covers the work shown in the drawings and described in the specifications. It reduces omissions, duplication, quantity discrepancies and disputes during construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 33942,
+      "question": "A contractor preparing a tender for a Nepal government road project uses the BOQ mainly to:",
+      "question_image": null,
+      "options": {
+        "A": "Enter unit rates and calculate the tender amount",
+        "B": "Change the approved road alignment without permission",
+        "C": "Prepare the government's annual budget",
+        "D": "Determine the district boundary"
+      },
+      "correct_answer": "A",
+      "solution": "The contractor uses the BOQ to price the listed work items by entering unit rates and calculating item amounts. The sum of the priced items forms the tender amount, subject to the bidding document requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 33941,
+      "question": "In Nepal, the total estimated cost of a public construction project may include which of the following in addition to basic construction costs?",
+      "question_image": null,
+      "options": {
+        "A": "Applicable VAT and contingency provisions",
+        "B": "Only contractor's personal expenses",
+        "C": "Only the cost of land registration",
+        "D": "Only the cost of office furniture"
+      },
+      "correct_answer": "A",
+      "solution": "In Nepal's public-sector cost estimation, applicable VAT and prescribed contingency provisions are considered while determining the overall estimated cost, in accordance with procurement rules and relevant procedures.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 33940,
+      "question": "What does e-GP stand for in Nepal's public procurement system?",
+      "question_image": null,
+      "options": {
+        "A": "Electronic Government Procurement",
+        "B": "Engineering General Planning",
+        "C": "Estimated Government Project",
+        "D": "Electronic General Payment"
+      },
+      "correct_answer": "A",
+      "solution": "e-GP stands for Electronic Government Procurement. It is the electronic platform used for public procurement activities, including electronic publication of notices and submission of bids.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 33939,
+      "question": "For public construction works in Nepal, the BOQ is generally provided as part of which document?",
+      "question_image": null,
+      "options": {
+        "A": "Standard Bidding Document",
+        "B": "Labour attendance sheet",
+        "C": "Daily site diary",
+        "D": "Soil investigation report only"
+      },
+      "correct_answer": "A",
+      "solution": "The Standard Bidding Document (SBD) for procurement of works includes the relevant BOQ or priced schedule for bidders to complete. It provides a common basis for submitting and comparing tender prices.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 33938,
+      "question": "In Nepal, the abbreviation PPMO stands for:",
+      "question_image": null,
+      "options": {
+        "A": "Public Project Management Organization",
+        "B": "Public Procurement Monitoring Office",
+        "C": "Provincial Project Monitoring Office",
+        "D": "Public Planning and Management Organization"
+      },
+      "correct_answer": "B",
+      "solution": "PPMO stands for Public Procurement Monitoring Office. It operates under the Government of Nepal and supports the implementation and monitoring of public procurement procedures.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 33937,
+      "question": "In Nepal, which organization is responsible for monitoring public procurement and issuing standard bidding documents?",
+      "question_image": null,
+      "options": {
+        "A": "Department of Roads",
+        "B": "Public Procurement Monitoring Office (PPMO)",
+        "C": "Nepal Engineering Council",
+        "D": "Nepal Rastra Bank"
+      },
+      "correct_answer": "B",
+      "solution": "The Public Procurement Monitoring Office (PPMO) is the central government office responsible for monitoring public procurement and providing standard bidding documents and related procurement guidance.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 33936,
+      "question": "Why should the units of measurement be clearly specified in a BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "To ensure consistent measurement and pricing",
+        "B": "To increase construction waste",
+        "C": "To avoid preparing drawings",
+        "D": "To eliminate technical specifications"
+      },
+      "correct_answer": "A",
+      "solution": "Clearly specified units ensure that quantities and rates are understood consistently by the estimator, employer and contractors. They also help avoid errors during pricing and payment.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 33923,
+      "question": "Which of the following is generally measured in cubic metres in a construction BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "Wall painting",
+        "B": "Concrete work",
+        "C": "Floor tiling",
+        "D": "Door fittings"
+      },
+      "correct_answer": "B",
+      "solution": "Concrete work is generally measured by volume in cubic metres (m³). Its quantity is calculated from the length, breadth and thickness of the concrete member.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 33922,
+      "question": "Which unit is commonly used for measuring plastering work?",
+      "question_image": null,
+      "options": {
+        "A": "Cubic metre",
+        "B": "Kilogram",
+        "C": "Square metre",
+        "D": "Litre"
+      },
+      "correct_answer": "C",
+      "solution": "Plastering is generally measured in square metres because it is a surface-finishing activity. The quantity is calculated from the area of the surface to be plastered.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 7025,
+      "question": "In what units are the quantities for the frames of doors and windows computed?",
+      "question_image": null,
+      "options": {
+        "A": "m",
+        "B": "m²",
+        "C": "m³",
+        "D": "Limp-sum"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the quantities for the frames of doors and windows are typically computed in cubic meters \text{(m³)}. This unit measures volume, which is essential for calculating the material needed for construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 7022,
+      "question": "The height of the sink of wash basin above floor level is kept ..........",
+      "question_image": null,
+      "options": {
+        "A": "60 cm",
+        "B": "70 cm",
+        "C": "75 cm to 80 cm",
+        "D": "80 cm"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the height of the sink of a wash basin above floor level is typically kept between 75 cm to 80 cm. This range ensures comfort and accessibility for users.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 6911,
+      "question": "The concrete work for the following parts of the building of specified thickness is measured in square metres ..........",
+      "question_image": null,
+      "options": {
+        "A": "root slabs",
+        "B": "floors",
+        "C": "D.P.C.",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "Concrete work for root slabs, floors, and damp proof courses (D.P.C.) is measured in square meters as they all involve flat surfaces that require concrete placement. Therefore, the correct answer is D, as all listed options are applicable.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 6826,
+      "question": "1 Katha equals ..........",
+      "question_image": null,
+      "options": {
+        "A": "5476 sq. ft.",
+        "B": "342.25 sq. ft.",
+        "C": "3645 sq. ft.",
+        "D": "21.4 sq. ft."
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because 1 Katha is equivalent to 3645 square feet. This unit of area measurement is commonly used in certain regions for land measurement.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 6792,
+      "question": "The expected out turn of 12 mm plastering with cement mortar is ..........",
+      "question_image": null,
+      "options": {
+        "A": "2.5 sq. m",
+        "B": "4.0 sq. m",
+        "C": "6.0 sq. m",
+        "D": "8.0 sq. m"
+      },
+      "correct_answer": "D",
+      "solution": "The expected output for 12 mm plastering with cement mortar is typically around 8.0 square meters per bag of cement. This is based on standard practices in construction, making option D the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 6753,
+      "question": "In which of the following works, the work turned in cu. m per mason per day will be the least ...........",
+      "question_image": null,
+      "options": {
+        "A": "random rubble masonry in lime mortar",
+        "B": "stone arch work",
+        "C": "brick masonry in super structure",
+        "D": "brick masonry in parapet wall"
+      },
+      "correct_answer": "B",
+      "solution": "The work turned in cubic meters per mason per day will be least for stone arch work (option B) due to the complexity and precision required in constructing arches compared to other masonry types, which are generally more straightforward and quicker to execute.",
+      "difficulty": 2
+    },
+    {
+      "number": 31,
+      "id": 6686,
+      "question": "The unit of measurement of jungle clearance including uprooting vegetation, shrubs, grass, etc. ............",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "kg",
+        "C": "m²",
+        "D": "per m"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the unit of measurement for jungle clearance, which includes uprooting vegetation, shrubs, and grass, is typically measured in square meters (m²), reflecting the area cleared.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 6649,
+      "question": "While preparing a detailed estimate ..........",
+      "question_image": null,
+      "options": {
+        "A": "dimension should be measured correct to 0.01 m",
+        "B": "area should be measured correct to 0.01 sq. m",
+        "C": "volume should be measured correct to 0.01 cu m",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because in detailed estimates, dimensions, areas, and volumes should all be measured accurately to ensure precise calculations, thus all options are correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 33,
+      "id": 6625,
+      "question": "The unit of measurement of railing is ..........",
+      "question_image": null,
+      "options": {
+        "A": "m³",
+        "B": "kg",
+        "C": "per m",
+        "D": "m²"
+      },
+      "correct_answer": "C",
+      "solution": "The unit of measurement for railing is typically expressed as per metre (per m), as it is measured along its length. This reflects the linear nature of railings. Hence, the correct answer is C.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 7131,
+      "question": "The item of the brick structure measured in sq. m. is ..........",
+      "question_image": null,
+      "options": {
+        "A": "reinforced brick work",
+        "B": "broken glass coping",
+        "C": "brick work in arches",
+        "D": "brick edging"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because broken glass coping is measured in square meters, as it covers a surface area in brick structures.",
+      "difficulty": 2
+    },
+    {
+      "number": 35,
+      "id": 7136,
+      "question": "The following item of earth work is not measured separately..........",
+      "question_image": null,
+      "options": {
+        "A": "setting out of works",
+        "B": "site clearance",
+        "C": "dead men",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "Items such as setting out of works, site clearance, and dead men are typically included in overall project costs and are not measured separately. Therefore, option D is correct as it encompasses all these items.",
+      "difficulty": 2
+    },
+    {
+      "number": 36,
+      "id": 1334,
+      "question": "<p>The quantity of damp proof course (D.P.C.) is worked out in</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>&nbsp;\\(m^3\\)</p>",
+        "B": "<p>&nbsp;\\(m^2\\)</p>",
+        "C": "<p>lump-sum.</p>",
+        "D": "<p>&nbsp;none of the above.</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>D.P.C. is typically measured in area, thus the correct unit is \\(m^2\\).</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 33921,
+      "question": "Reinforcement steel in a building construction BOQ is generally measured in:",
+      "question_image": null,
+      "options": {
+        "A": "Square metre",
+        "B": "Kilogram",
+        "C": "Cubic metre",
+        "D": "Running metre only"
+      },
+      "correct_answer": "B",
+      "solution": "Reinforcement steel is generally measured by weight in kilograms or tonnes. Its quantity is calculated from the bar lengths, diameters and unit weights.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 33920,
+      "question": "Which unit is commonly used for measuring earth excavation in a BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "Square metre",
+        "B": "Running metre",
+        "C": "Cubic metre",
+        "D": "Kilogram"
+      },
+      "correct_answer": "C",
+      "solution": "Earth excavation is generally measured by volume in cubic metres (m³), calculated using the length, width and depth of the excavation.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 33919,
+      "question": "Which document provides detailed requirements regarding the quality and workmanship of BOQ items?",
+      "question_image": null,
+      "options": {
+        "A": "Technical specifications",
+        "B": "Site attendance register",
+        "C": "Cash book",
+        "D": "Progress photograph"
+      },
+      "correct_answer": "A",
+      "solution": "Technical specifications describe the required materials, quality, standards, workmanship, construction methods and testing requirements. The BOQ identifies the work items and quantities, while specifications explain how the work must be performed.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 33918,
+      "question": "The amount of an individual BOQ item is calculated by:",
+      "question_image": null,
+      "options": {
+        "A": "Quantity divided by rate",
+        "B": "Quantity multiplied by rate",
+        "C": "Rate divided by quantity",
+        "D": "Quantity added to rate"
+      },
+      "correct_answer": "B",
+      "solution": "The amount of each BOQ item is calculated as Amount = Quantity × Unit Rate. For example, 10 m³ of concrete at Rs. 12,000 per m³ gives an amount of Rs. 120,000.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 33917,
+      "question": "The quantities of work items in a BOQ are generally calculated from:",
+      "question_image": null,
+      "options": {
+        "A": "Contractor's personal opinion",
+        "B": "Drawings and technical specifications",
+        "C": "Weather conditions only",
+        "D": "Project photographs only"
+      },
+      "correct_answer": "B",
+      "solution": "BOQ quantities are determined through quantity take-off using approved drawings, dimensions and technical specifications. This helps maintain consistency between the design and estimated quantities.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 33916,
+      "question": "Which of the following is generally included in a BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "Item description, unit, quantity, rate and amount",
+        "B": "Only project photographs",
+        "C": "Only construction drawings",
+        "D": "Only the contractor's experience"
+      },
+      "correct_answer": "A",
+      "solution": "A typical BOQ contains item number, description of work, unit of measurement, estimated quantity, rate and total amount for each item.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 33915,
+      "question": "What is the primary purpose of preparing a BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "To determine the age of a building",
+        "B": "To provide quantities of work items for pricing and tendering",
+        "C": "To prepare architectural drawings",
+        "D": "To determine soil classification"
+      },
+      "correct_answer": "B",
+      "solution": "A BOQ provides a systematic list of construction work items with their estimated quantities. Contractors use it to quote unit rates and calculate the tender amount.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 33914,
+      "question": "What is the full form of BOQ?",
+      "question_image": null,
+      "options": {
+        "A": "Book of Quantities",
+        "B": "Bill of Quantities",
+        "C": "Balance of Quality",
+        "D": "Budget of Quotation"
+      },
+      "correct_answer": "B",
+      "solution": "BOQ stands for Bill of Quantities. It is a document containing descriptions, units and estimated quantities of various work items required for a construction project.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 7156,
+      "question": "<p>A work costing more than Rs. one crore is termed as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>substantial work</p>",
+        "B": "<p>minor work</p>",
+        "C": "<p>major work</p>",
+        "D": "<p>casual work</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because a work costing more than Rs. one crore is classified as major work, indicating its significant scale and investment.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 6693,
+      "question": "The document showing the account of work done or supply of material including particulars is known as ............",
+      "question_image": null,
+      "options": {
+        "A": "balance sheet",
+        "B": "voucher",
+        "C": "bill",
+        "D": "BOQ"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a bill is a document that details the account of work done or the supply of materials, including particulars. This aligns with the definition of a bill in accounting and construction contexts.",
+      "difficulty": 2
+    }
+  ]
+}

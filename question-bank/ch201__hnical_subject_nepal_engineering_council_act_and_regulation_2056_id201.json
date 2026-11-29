@@ -1,0 +1,1523 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Nepal Engineering Council Act, and Regulation, 2056",
+  "chapter_id": 201,
+  "count": 101,
+  "questions": [
+    {
+      "number": 1,
+      "id": 35284,
+      "question": "According to Section 11 of the Nepal Engineering Council Act, 2055, which statement is correct? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only government engineers must register with the Council",
+        "B": "No person shall practise the engineering profession without registering their name with the Council",
+        "C": "Registration is required only for structural engineers",
+        "D": "Registration is optional for engineers working in private consultancies"
+      },
+      "correct_answer": "B",
+      "solution": "Section 11 prohibits any person from practising the engineering profession without registering their name with the Nepal Engineering Council. The requirement is not limited to engineers working in government offices.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 35299,
+      "question": "Which of the following educational institutions is included in the amended definition of a public body when it satisfies the prescribed government ownership, operation or funding conditions? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "A privately funded individual tuition centre",
+        "B": "A university or research centre",
+        "C": "An independently operated private consultancy",
+        "D": "A foreign private commercial company"
+      },
+      "correct_answer": "B",
+      "solution": "The amended definition includes universities, colleges, research centres and similar technical or educational institutions operated by or substantially funded by the Government of Nepal or Provincial Governments.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 35300,
+      "question": "Under the Fourth Amendment, 2082, an organization not specifically listed in the earlier categories may also be treated as a public body when it is: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Registered with any private company",
+        "B": "Declared a public body by publication of a notice in the Nepal Gazette",
+        "C": "Recommended by a private contractor",
+        "D": "Approved by an individual engineer"
+      },
+      "correct_answer": "B",
+      "solution": "The amended definition includes other organizations designated as public bodies through a notice published by the Government of Nepal or Provincial Government in the Nepal Gazette. This allows the scope of the definition to cover additional entities.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 35301,
+      "question": "Which major responsibility was expressly added under Rule 15(7) by the Fourth Amendment to the Nepal Engineering Council Regulations, 2082? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Construction of engineering colleges",
+        "B": "Quality assurance and accreditation of recognized educational institutions",
+        "C": "Recruitment of university teachers",
+        "D": "Direct appointment of engineering graduates"
+      },
+      "correct_answer": "B",
+      "solution": "The Fourth Amendment inserted Rule 15(7), providing for quality assurance and accreditation of educational institutions recognized by the Nepal Engineering Council. The objective is to ensure the academic quality of engineering education.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 35302,
+      "question": "According to Rule 15(8), inserted by the Fourth Amendment, 2082, the quality assurance and accreditation standards should primarily facilitate: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only national university rankings",
+        "B": "International recognition and accreditation of educational programmes operated in Nepal",
+        "C": "Reduction of the duration of engineering courses",
+        "D": "Replacement of all university examinations"
+      },
+      "correct_answer": "B",
+      "solution": "Rule 15(8) requires the Council to base quality assurance and accreditation on standards that make it easier for engineering educational programmes operated in Nepal to obtain international recognition and accreditation.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 35303,
+      "question": "An engineering college has received temporary recognition from the Nepal Engineering Council. Under the recognition provisions of the Regulations, within what period must it fulfil the prescribed academic and physical infrastructure requirements to obtain permanent recognition? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "One year",
+        "B": "Three years",
+        "C": "Five years",
+        "D": "Ten years"
+      },
+      "correct_answer": "C",
+      "solution": "Under the recognition provisions of Rule 15, an institution granted temporary recognition must fulfil the prescribed academic, physical infrastructure and management-capacity requirements within five years to obtain permanent recognition.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 35304,
+      "question": "Which approach is provided under the Nepal Engineering Council Regulations for monitoring recognized engineering educational institutions? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only examination-day inspection",
+        "B": "Regular and surprise monitoring",
+        "C": "Monitoring only after receiving a student complaint",
+        "D": "Monitoring only at the time of initial recognition"
+      },
+      "correct_answer": "B",
+      "solution": "The monitoring provisions allow the Council to carry out regular as well as surprise monitoring of recognized educational institutions. Monitoring helps verify compliance with prescribed academic, admission, infrastructure and other educational standards.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 35305,
+      "question": "If a recognized engineering educational institution fails to comply with the prescribed curriculum, admission criteria and infrastructure standards, the Nepal Engineering Council may recommend cancellation of recognition to: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The concerned contractor",
+        "B": "The Nepal Engineers Association",
+        "C": "The Government of Nepal or the concerned Provincial Government",
+        "D": "The local ward office only"
+      },
+      "correct_answer": "C",
+      "solution": "Under Section 21B of the Act, the Council may recommend cancellation of recognition to the Government of Nepal or the concerned Provincial Government when an institution fails to meet the prescribed standards. Monitoring findings provide the basis for such a recommendation.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 35306,
+      "question": "Before recommending the cancellation of recognition of an engineering educational institution, what should the Council consider to protect currently enrolled students? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Immediately terminate all ongoing classes",
+        "B": "Take suitable measures such as restricting new admissions or suspending approval so that existing students' studies are not disrupted",
+        "C": "Allow the institution to admit unlimited new students",
+        "D": "Transfer all students without any assessment"
+      },
+      "correct_answer": "B",
+      "solution": "The monitoring provisions require appropriate measures before recommending cancellation, so that students already enrolled are not adversely affected. Measures may include restricting new admissions, suspending approval or adopting other suitable arrangements.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 35307,
+      "question": "Under Rule 3A of the Nepal Engineering Council Regulations, 2057, as amended in 2080, the public notice inviting applications for a registration examination must generally provide at least how many days? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "7 days",
+        "B": "15 days",
+        "C": "21 days",
+        "D": "30 days"
+      },
+      "correct_answer": "C",
+      "solution": "Rule 3A(4) requires the Examination Committee to invite applications through a public notice providing at least 21 days for submission. This ensures that eligible applicants have a reasonable application period.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 35308,
+      "question": "Under Rule 3A of the Nepal Engineering Council Regulations, 2057, an applicant who misses the normal application deadline may submit an application within which additional period by paying double the examination fee? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Three days",
+        "B": "Five days",
+        "C": "Seven days",
+        "D": "Fifteen days"
+      },
+      "correct_answer": "C",
+      "solution": "Rule 3A(6) allows an application to be submitted within seven days after the normal application deadline by paying double the prescribed examination fee. The late submission must still satisfy the applicable eligibility and documentation requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 35298,
+      "question": "Under the Fourth Amendment, 2082, an organization fully or partly owned or controlled by the Government of Nepal or a Provincial Government may fall under which category? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Private educational institution only",
+        "B": "Public body",
+        "C": "Non-governmental organization in every case",
+        "D": "International organization"
+      },
+      "correct_answer": "B",
+      "solution": "The amended Rule 2 includes institutions, companies, banks and committees fully or predominantly owned or controlled by the Government of Nepal or a Provincial Government, subject to the definition's stated conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 35297,
+      "question": "According to the definition of 'Public Body' inserted by the Fourth Amendment, 2082, which of the following is expressly included? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only federal government ministries",
+        "B": "Only constitutional bodies",
+        "C": "Local levels",
+        "D": "Only private engineering consultancies"
+      },
+      "correct_answer": "C",
+      "solution": "The amended definition of public body expressly includes local levels. Therefore, municipalities and rural municipalities fall within the definition for the purposes of the amended Regulations.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 35295,
+      "question": "In which year was the Fourth Amendment to the Nepal Engineering Council Regulations approved? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "2080 B.S.",
+        "B": "2081 B.S.",
+        "C": "2082 B.S.",
+        "D": "2083 B.S."
+      },
+      "correct_answer": "C",
+      "solution": "The Nepal Engineering Council (Fourth Amendment) Regulations, 2082 was approved on 2082/02/25. It introduced changes relating to the definition of public bodies, registration-related provisions and quality assurance and accreditation of engineering educational institutions.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 35285,
+      "question": "Under Section 12 of the Nepal Engineering Council Act, 2055, which documents should generally accompany an application for registration? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only a citizenship certificate",
+        "B": "Academic certificates, degrees and related documents, along with the prescribed fee",
+        "C": "Only an employment recommendation letter",
+        "D": "Only a tax clearance certificate"
+      },
+      "correct_answer": "B",
+      "solution": "Section 12 requires applicants to submit an application in the prescribed format along with academic certificates, degrees and other related documents obtained from academic institutions, together with the prescribed fee.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 35286,
+      "question": "Under Section 13 of the Nepal Engineering Council Act, 2055, who conducts the necessary inquiry into an application for engineer registration? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Chairperson of Nepal Engineers Association",
+        "B": "Registrar of the Nepal Engineering Council",
+        "C": "Secretary of the Ministry of Education",
+        "D": "Chief District Officer"
+      },
+      "correct_answer": "B",
+      "solution": "Section 13 assigns the responsibility of carrying out the necessary inquiry into registration applications to the Registrar. The Registrar may also demand additional evidence or documents from the applicant if necessary.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 35287,
+      "question": "According to Section 14 of the Nepal Engineering Council Act, 2055, which combination correctly describes the Examination Committee? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Chairperson as Coordinator, two contractors and Registrar",
+        "B": "A Council-prescribed member as Coordinator, three Council members including one female member, and Registrar as Member-Secretary",
+        "C": "Three representatives of engineering colleges and a government secretary",
+        "D": "Registrar as Coordinator and all Council members as examiners"
+      },
+      "correct_answer": "B",
+      "solution": "Section 14 provides for an Examination Committee consisting of a member prescribed by the Council as Coordinator, three Council members including one female member, and the Registrar as Member-Secretary.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 35288,
+      "question": "Under Section 14 of the Nepal Engineering Council Act, 2055, the Examination Committee is required to conduct the engineering professional registration examination at least: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Once a year",
+        "B": "Twice a year",
+        "C": "Three times a year",
+        "D": "Four times a year"
+      },
+      "correct_answer": "B",
+      "solution": "Section 14(2) provides that the Examination Committee shall conduct the registration examination at least two times in a year, according to the prescribed arrangements.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 35289,
+      "question": "Under Section 15 of the Nepal Engineering Council Act, 2055, who recommends the names of applicants who pass the Engineering Professional Registration Examination for registration? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The Registrar",
+        "B": "The Examination Committee",
+        "C": "The Ministry of Education",
+        "D": "The Nepal Engineers Association"
+      },
+      "correct_answer": "B",
+      "solution": "Under Section 15, the Examination Committee recommends the names of applicants who have passed the registration examination to the Council. The Council then registers the names according to the recommendation.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 35290,
+      "question": "According to Section 16 of the Nepal Engineering Council Act, 2055, who issues the name registration certificate to an engineer after registration? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Chairperson of the Council",
+        "B": "Examination Committee Coordinator",
+        "C": "Registrar",
+        "D": "Ministry of Physical Infrastructure and Transport"
+      },
+      "correct_answer": "C",
+      "solution": "Section 16 states that the Registrar shall issue the name registration certificate to individuals whose names have been registered under Section 15, in the prescribed format.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 35291,
+      "question": "According to Rule 3 of the Nepal Engineering Council Regulations, 2057, engineers are classified into how many registration categories? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Two",
+        "B": "Three",
+        "C": "Four",
+        "D": "Five"
+      },
+      "correct_answer": "B",
+      "solution": "Rule 3 classifies engineers into three categories for registration: General Registered Engineer, Professional Engineer and Non-Nepali Registered Engineer. Separate registration books are maintained for these categories.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 35292,
+      "question": "According to Rule 3A of the Nepal Engineering Council Regulations, 2057, which examinations are prescribed for registration as a Professional Engineer? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Written examination only",
+        "B": "Written examination and interview only",
+        "C": "Written examination, skill evaluation examination and interview",
+        "D": "Practical examination only"
+      },
+      "correct_answer": "C",
+      "solution": "Rule 3A specifies three examination components for Professional Engineer registration: written examination, skill evaluation examination and interview. For General Registered Engineer registration, the prescribed examination is a written examination.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 35293,
+      "question": "Under Section 18 of the Nepal Engineering Council Act, 2055, removal of a registered engineer's name for violation of the professional code of conduct requires which of the following? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "A simple majority decision of the Registrar",
+        "B": "A two-thirds majority decision of the Council after an inquiry",
+        "C": "A recommendation from the contractor",
+        "D": "An order from the Nepal Engineers Association alone"
+      },
+      "correct_answer": "B",
+      "solution": "Section 18 provides that removal of a registered engineer's name on the ground of violation of the professional code of conduct requires a motion passed by a two-thirds majority of the Council. An inquiry committee must be constituted before the motion is submitted to the Council for consideration.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 35294,
+      "question": "Under Section 30 of the Nepal Engineering Council Act, 2055, a person practising the engineering profession without registration may be punished with: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "A fine up to Rs. 5,000 only",
+        "B": "A fine up to Rs. 10,000 or imprisonment up to three months or both",
+        "C": "A fine up to Rs. 25,000 and imprisonment up to one year in every case",
+        "D": "Cancellation of government employment only"
+      },
+      "correct_answer": "B",
+      "solution": "Section 30(1) treats practising engineering without registration as an offence. Under Section 30(2), the offender may be punished with a fine of up to Rs. 10,000, imprisonment of up to three months, or both.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 35309,
+      "question": "Under Rule 3A, after receiving an eligible application and completing the necessary inquiry, within how many days should the Registrar submit it to the Examination Committee? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Seven days",
+        "B": "Fifteen days",
+        "C": "Twenty-one days",
+        "D": "Thirty days"
+      },
+      "correct_answer": "B",
+      "solution": "Under Rule 3A(7), once the Registrar verifies that the applicant fulfils the prescribed qualifications, the application must be accepted and submitted to the Examination Committee within 15 days.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 35310,
+      "question": "Under Rule 3A(8), if an applicant does not fulfil the prescribed eligibility requirements for the registration examination, the Registrar must decide to reject the application and inform the applicant within: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Three days",
+        "B": "Seven days",
+        "C": "Fifteen days",
+        "D": "Thirty days"
+      },
+      "correct_answer": "B",
+      "solution": "Rule 3A(8) requires the Registrar to decide on rejection within seven days if the applicant is found not to meet the prescribed qualifications. The applicant must also be informed of the rejection.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 35324,
+      "question": "Under Section 28 of the Nepal Engineering Council Act, what is required before the Council receives a loan, grant, assistance or donation from a foreign government or international organization? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Approval of the Nepal Engineers Association",
+        "B": "Prior approval of the Government of Nepal",
+        "C": "Approval of the concerned municipality",
+        "D": "Approval of the Examination Committee"
+      },
+      "correct_answer": "B",
+      "solution": "Section 28 requires the Council to obtain prior approval of the Government of Nepal before receiving loans, grants, assistance or donations from foreign governments, organizations or international bodies. This maintains government oversight of foreign financial support.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 35325,
+      "question": "According to Section 28 of the Nepal Engineering Council Act, money received by the Council is deposited in: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "A personal bank account of the Registrar",
+        "B": "A commercial bank account",
+        "C": "The account of the Nepal Engineers Association",
+        "D": "The account of the Ministry of Education"
+      },
+      "correct_answer": "B",
+      "solution": "Section 28 requires the Council's fund to be deposited in an account opened at a commercial bank. The Council must operate the fund according to the prescribed procedures.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 35326,
+      "question": "Under Section 29 of the Nepal Engineering Council Act, who may examine or cause the examination of the Council's accounts at any time? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only the Chairperson of the Council",
+        "B": "Only the Registrar",
+        "C": "The Government of Nepal",
+        "D": "Any private engineering consultancy"
+      },
+      "correct_answer": "C",
+      "solution": "Section 29 provides for the maintenance and audit of the Council's accounts according to prevailing law. It also empowers the Government of Nepal to examine or cause the examination of the Council's accounts at any time.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 35327,
+      "question": "According to Rule 8 of the Nepal Engineering Council Regulations, 2057, as reflected in the published consolidated regulations with the third amendment, what is the registration fee for a General Registered Engineer? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 1,500",
+        "B": "Rs. 3,000",
+        "C": "Rs. 5,000",
+        "D": "Rs. 10,000"
+      },
+      "correct_answer": "C",
+      "solution": "Rule 8(2) specifies a registration fee of Rs. 5,000 for entering a name in the registration book as a General Registered Engineer.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 35328,
+      "question": "According to Rule 9 of the Nepal Engineering Council Regulations, 2057, as reflected in the published consolidated regulations with the third amendment, what is the registration fee for a Professional Engineer? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 5,000",
+        "B": "Rs. 10,000",
+        "C": "Rs. 15,000",
+        "D": "Rs. 20,000"
+      },
+      "correct_answer": "D",
+      "solution": "Rule 9(2) specifies a registration fee of Rs. 20,000 for registering a name as a Professional Engineer. This is higher than the registration fee prescribed for a General Registered Engineer.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 35329,
+      "question": "Under Rule 10 of the Nepal Engineering Council Regulations, 2057, what is the application fee for a Non-Nepali Registered Engineer? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 1,000",
+        "B": "Rs. 1,500",
+        "C": "Rs. 5,000",
+        "D": "Rs. 10,000"
+      },
+      "correct_answer": "B",
+      "solution": "Rule 10(2) prescribes an application fee of Rs. 1,500 for a non-Nepali engineer seeking registration. This is the application fee and is distinct from the registration fee payable after the eligibility inquiry.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 35330,
+      "question": "According to Rule 10 of the Nepal Engineering Council Regulations, 2057, what is the registration fee payable by an eligible Non-Nepali Registered Engineer after completion of the inquiry? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Rs. 5,000",
+        "B": "Rs. 10,000",
+        "C": "Rs. 20,000",
+        "D": "Rs. 30,000"
+      },
+      "correct_answer": "D",
+      "solution": "Rule 10(3) specifies a registration fee of Rs. 30,000 after the Council verifies the qualifications and experience required for registration as a Non-Nepali Registered Engineer.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 35331,
+      "question": "According to Rule 7 of the Nepal Engineering Council Regulations, 2057, in which language are the registration books for General Registered Engineers and Professional Engineers maintained? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "English only",
+        "B": "Nepali",
+        "C": "Both Nepali and English in every entry",
+        "D": "Any language chosen by the applicant"
+      },
+      "correct_answer": "B",
+      "solution": "Rule 7(2) provides that registration books for General Registered Engineers and Professional Engineers are maintained in Nepali. The registration book for Non-Nepali Registered Engineers is maintained in English.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 35332,
+      "question": "Under Rule 12A of the Nepal Engineering Council Regulations, 2057, which of the following is a reason for updating the registration list by removing an engineer's name? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The engineer changes their employer",
+        "B": "The engineer changes their residential district",
+        "C": "The engineer dies",
+        "D": "The engineer obtains a postgraduate degree"
+      },
+      "correct_answer": "C",
+      "solution": "Rule 12A provides for updating the registration list when an engineer's name is removed from the registration book under Section 18 of the Act, when the engineer requests removal, or when the engineer dies.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 35333,
+      "question": "Under Section 20 of the Nepal Engineering Council Act, when may an engineer whose name has been removed from the registration book apply for re-registration on the grounds specified in Section 18(1)(a), (b) or (c)? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Immediately after removal",
+        "B": "After at least six months",
+        "C": "After at least one year",
+        "D": "Only after five years"
+      },
+      "correct_answer": "C",
+      "solution": "Section 20 allows a person whose name has been removed under the specified grounds of Section 18 to apply for re-registration after at least one year from the date of the removal decision, by providing reasonable grounds. Re-registration is subject to the Council's decision; it is not automatic.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 35323,
+      "question": "Under Section 28 of the Nepal Engineering Council Act, which of the following is a source of the Council's fund? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Only registration fees collected from engineers",
+        "B": "Only grants received from the Government of Nepal",
+        "C": "Government funds, permitted grants and assistance, service income and other lawful sources",
+        "D": "Only donations received from foreign governments"
+      },
+      "correct_answer": "C",
+      "solution": "Section 28 provides for a Council fund consisting of amounts received from the Government of Nepal, permitted loans, grants, assistance or donations, income earned from services provided by the Council, and other sources. The fund supports the Council's statutory functions.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 35322,
+      "question": "Which of the following is NOT a responsibility of the Registrar under Section 27 of the Nepal Engineering Council Act? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Managing the general administration of the Council",
+        "B": "Preparing the Council's annual programme and budget",
+        "C": "Maintaining the Council's accounts and property",
+        "D": "Personally conducting all engineering degree examinations of universities"
+      },
+      "correct_answer": "D",
+      "solution": "The Registrar is responsible for administrative management, financial administration, maintaining accounts and property, preparing annual programmes and budgets, and implementing approved programmes. Conducting all university engineering degree examinations is not a statutory responsibility of the Registrar.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 35321,
+      "question": "Under Section 26 of the Nepal Engineering Council Act, when does the Vice-Chairperson exercise the functions and powers of the Chairperson? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Whenever the Registrar is absent",
+        "B": "When the Chairperson is absent",
+        "C": "Only after approval from the Nepal Engineers Association",
+        "D": "Only during the annual general meeting"
+      },
+      "correct_answer": "B",
+      "solution": "Section 26 provides that the Vice-Chairperson performs the duties and exercises the powers of the Chairperson in the latter's absence. This ensures continuity in the Council's leadership and administration.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 35311,
+      "question": "According to Rule 10 of the Nepal Engineering Council Regulations, 2057, the initial registration period of a Non-Nepali Registered Engineer is: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Six months",
+        "B": "One year",
+        "C": "Two years",
+        "D": "Five years"
+      },
+      "correct_answer": "C",
+      "solution": "Rule 10(5) provides that the initial registration of a Non-Nepali Registered Engineer is made for two years. This registration is linked to the engineer's approved employment in the concerned institution in Nepal.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 35312,
+      "question": "Under Rule 10 of the Nepal Engineering Council Regulations, the registration of a Non-Nepali Registered Engineer may be renewed at one time for a maximum period of: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Six months",
+        "B": "One year",
+        "C": "Two years",
+        "D": "Three years"
+      },
+      "correct_answer": "B",
+      "solution": "Rule 10(5) permits renewal on the recommendation of the head of the employing institution, if considered appropriate by the Council. Each renewal may be for a period not exceeding one year, and further renewals may be granted as appropriate.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 35313,
+      "question": "Under Rule 10(7) of the Nepal Engineering Council Regulations, what happens when the service period of a Non-Nepali Registered Engineer in the employing institution ends? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Registration automatically becomes permanent",
+        "B": "Registration automatically terminates",
+        "C": "Registration is transferred to another institution",
+        "D": "Registration remains valid indefinitely"
+      },
+      "correct_answer": "B",
+      "solution": "Rule 10(7) states that if the service period of a Non-Nepali Registered Engineer in the employing institution ends, the engineer's registration automatically terminates. The registration is therefore linked to the approved period of service.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 35314,
+      "question": "Under Section 30A of the Nepal Engineering Council Act, 2055, an appeal against a decision of the Council may be filed before the concerned High Court within how many days from receiving information about the decision? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "15 days",
+        "B": "21 days",
+        "C": "30 days",
+        "D": "35 days"
+      },
+      "correct_answer": "D",
+      "solution": "Section 30A provides that a person dissatisfied with a decision made by the Council under the Act may file an appeal before the concerned High Court within 35 days from the date of receiving information about that decision.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 35315,
+      "question": "Under the Fourth Amendment to the Nepal Engineering Council Regulations, 2082, an engineer having less than 10 years of experience may be exempted from compulsory NEC registration in which situation? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "When working for any private construction company",
+        "B": "When working on a project operated by the Government of Nepal or a public body, upon written communication from that body",
+        "C": "When working independently as a freelance consultant",
+        "D": "When employed by any foreign company"
+      },
+      "correct_answer": "B",
+      "solution": "The Fourth Amendment inserted a provision under Rule 10(7) for projects operated by the Government of Nepal or a public body. If the concerned public body communicates in writing, an engineer with less than 10 years of experience is not considered obliged to obtain NEC registration under this provision. This is a specific exception, not a general exemption for private-sector employment.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 35316,
+      "question": "A municipality employs an engineer with 6 years of experience on a municipal infrastructure project. Which condition is relevant for exemption from compulsory NEC registration under the Fourth Amendment, 2082? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The engineer must have a master's degree",
+        "B": "The engineer must be appointed through a private consultancy",
+        "C": "The municipality must communicate the matter in writing",
+        "D": "The engineer must have completed 10 years of experience"
+      },
+      "correct_answer": "C",
+      "solution": "The exemption under the amended Rule 10(7) is linked to a project operated by the Government of Nepal or a public body and written communication from the concerned body. The provision does not automatically exempt every engineer working in a public institution.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 35317,
+      "question": "According to Section 27 of the Nepal Engineering Council Act, 2055, who appoints the Registrar of the Council? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "The Chairperson of the Council",
+        "B": "The Nepal Engineers Association",
+        "C": "The Government of Nepal",
+        "D": "The Examination Committee"
+      },
+      "correct_answer": "C",
+      "solution": "Section 27 provides that the Government of Nepal appoints the Registrar through an open competitive process from among eligible engineering professionals. The Registrar is responsible for the Council's administrative and management functions.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 35318,
+      "question": "What is the minimum academic qualification prescribed for appointment as Registrar of the Nepal Engineering Council under Section 27? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Bachelor's degree in any discipline",
+        "B": "Master's degree in engineering",
+        "C": "Bachelor's degree in engineering with no further qualification",
+        "D": "Master's degree in management"
+      },
+      "correct_answer": "B",
+      "solution": "Section 27 requires the Registrar to hold a master's degree in engineering and have at least 10 years of experience in engineering practice. Appointment is made by the Government of Nepal through open competition.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 35319,
+      "question": "What is the prescribed tenure of the Registrar of the Nepal Engineering Council under Section 27 of the Act? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Two years",
+        "B": "Three years",
+        "C": "Four years",
+        "D": "Five years"
+      },
+      "correct_answer": "C",
+      "solution": "Section 27 provides a four-year tenure for the Registrar. The Act also provides grounds and procedures for removal from the position, including giving the Registrar an opportunity to submit clarification before removal on the specified grounds.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 35320,
+      "question": "Which of the following is a responsibility of the Chairperson of the Nepal Engineering Council under Section 25? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Preparing all engineering examination question papers personally",
+        "B": "Determining the priority of matters to be discussed in Council meetings",
+        "C": "Appointing all government engineers",
+        "D": "Approving construction contracts of public projects"
+      },
+      "correct_answer": "B",
+      "solution": "Section 25 assigns the Chairperson responsibility for determining the priority of matters to be discussed in Council meetings. The Chairperson also monitors and evaluates Council programmes and gives necessary directions for effective operation.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 35334,
+      "question": "Under Section 31 of the Nepal Engineering Council Act, 2055, if the Council is dissolved by the Government of Nepal, within what period should a new Council generally be constituted? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "One month",
+        "B": "Three months",
+        "C": "Six months",
+        "D": "One year"
+      },
+      "correct_answer": "B",
+      "solution": "Section 31 provides that when the Council is dissolved, the Government of Nepal generally constitutes a new Council within three months. Until the new Council is established, the Government may make arrangements for the necessary functions to continue.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 3124,
+      "question": "As per Nepal engineering council act 2055, the tenure of the members of the council is ..........",
+      "question_image": null,
+      "options": {
+        "A": "2 years",
+        "B": "3 years",
+        "C": "4 years",
+        "D": "5 years"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 3082,
+      "question": "<p>NEC publishes the name of registered engineer ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>every year</p>",
+        "B": "<p>every four year</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>According to Rule 12 of the Nepal Engineering Council Regulations, 2057 (Third Amendment, 2080), NEC must prepare and publish the list of registered engineers every year</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 3083,
+      "question": "<p>NEC publishes the name of registered foreign engineer ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>every year</p>",
+        "B": "<p>every four year</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p><strong>According to the Nepal Engineering Council Regulations, 2057 (including the Third Amendment, 2080), NEC is required to prepare and publish the registration list every year.</strong></p><p>The regulation specifically states that the Council shall:</p><blockquote><p><strong>“prepare and publish a separate list of names of ordinary registered engineers, professional engineers and non-Nepali registered engineers registered in the Council every year.”</strong></p></blockquote>",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 3084,
+      "question": "<p>The foreign engineer will be registered in NEC for ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2 year</p>",
+        "B": "<p>4 year</p>",
+        "C": "<p>6 year</p>",
+        "D": "<p>8 year</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 2933,
+      "question": "NEC contacts with government through ..........",
+      "question_image": null,
+      "options": {
+        "A": "ministry of home",
+        "B": "ministry of science and technology",
+        "C": "ministry of education",
+        "D": "ministry of physical infrastructure and transport"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 2934,
+      "question": "The numbers of chapters in NEC act 2055 are ..........",
+      "question_image": null,
+      "options": {
+        "A": "4",
+        "B": "5",
+        "C": "6",
+        "D": "7"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 3106,
+      "question": "The registrar of NEC is nominated by ..........",
+      "question_image": null,
+      "options": {
+        "A": "NEC chairman",
+        "B": "NEA chairman",
+        "C": "Government of Nepal",
+        "D": "NEC secretary"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 3153,
+      "question": "Which type of membership is not categorized in NEC act 2055?",
+      "question_image": null,
+      "options": {
+        "A": "Senior divisional engineer",
+        "B": "Superintending engineer",
+        "C": "Chief engineer",
+        "D": "All of these"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 3137,
+      "question": "<p>Which of the following category of engineer is not mentioned in engineering council rule, 2057?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>General registered engineer</p>",
+        "B": "<p>Professional engineer</p>",
+        "C": "<p>Non Nepali registered engineer</p>",
+        "D": "<p>Chartered engineer</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the engineering council rule 2057 outlines various categories of engineers, including General registered engineer, Professional engineer, and Non Nepali registered engineer. However, it does not specifically mention Chartered engineer as a recognized category within its regulations. This distinction indicates that Chartered engineers are not included in the official classifications defined by the council, making option D the correct choice.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 3145,
+      "question": "The minimum qualification required for professional engineer is ............",
+      "question_image": null,
+      "options": {
+        "A": "diploma in engineering",
+        "B": "bachelor in engineering",
+        "C": "master in engineering",
+        "D": "all of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 3146,
+      "question": "<p>The minimum qualification required for foreign engineer to register in NEC is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>bachelor in engineering and 5 years experience</p>",
+        "B": "<p>bachelor in engineering and 10 years experience</p>",
+        "C": "<p>master in engineering and 5 years experience</p>",
+        "D": "<p>master in engineering and 5 years experience</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 3081,
+      "question": "Which organization is responsible for the licensing of new engineers?",
+      "question_image": null,
+      "options": {
+        "A": "NEA",
+        "B": "NEC",
+        "C": "Ministry of education",
+        "D": "All of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 3080,
+      "question": "The tenure of NEA member is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1 year",
+        "B": "2 year",
+        "C": "3 year",
+        "D": "4 year"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 3079,
+      "question": "<p>Tenure of registrar of NEC is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1 year</p>",
+        "B": "<p>2 year</p>",
+        "C": "<p>3 year</p>",
+        "D": "<p>4 year</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 3126,
+      "question": "The registered engineers in Nepal engineering council should have to renew their registration in ..........",
+      "question_image": null,
+      "options": {
+        "A": "every year",
+        "B": "every two year",
+        "C": "every four year",
+        "D": "none of these"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 3127,
+      "question": "In general, Nepal engineering council meeting per year should be held ..........",
+      "question_image": null,
+      "options": {
+        "A": "one times",
+        "B": "two times",
+        "C": "three times",
+        "D": "four times"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 3128,
+      "question": "<p>What is the provision in engineer council act and regulation in Nepal for the punishment if a person practices engineering work without registering into the Nepal engineering council?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Rs. 5000 fine</p>",
+        "B": "<p>Rs. 10000</p>",
+        "C": "<p>Rs. 10000 fine or imprisonment of three months or both</p>",
+        "D": "<p>Rs. 1000 fine or imprisonment of 1 month or both</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<h4><strong>Section 11: Prohibition to Practice Engineering Profession without Registration</strong></h4><blockquote><p><strong>No person shall practice the engineering profession without getting his/her name registered in the Nepal Engineering Council.</strong></p></blockquote><h4><strong>Section 30: Offences and Punishment</strong></h4><p>If a person practices engineering without registration:</p><ul><li><strong>It is considered an offence.</strong></li><li>The offender is liable to:<ul><li><strong>Fine:</strong> Up to <strong>NPR 10,000</strong>, or</li><li><strong>Imprisonment:</strong> Up to <strong>3 months</strong>, or</li><li><strong>Both fine and imprisonment.</strong></li></ul></li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 3152,
+      "question": "<p>The presence of more than ............ % of members in Nepal engineering council is considered as the fulfillment of minimum quorum.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>30%</p>",
+        "B": "<p>40%</p>",
+        "C": "<p>50%</p>",
+        "D": "<p>60%</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 3154,
+      "question": "<p>The tenure of registrar of Nepal engineering council is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1 year</p>",
+        "B": "<p>2 year</p>",
+        "C": "<p>3 year</p>",
+        "D": "<p>4 year</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 3155,
+      "question": "<p>The number of members in NEC are ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10</p>",
+        "B": "<p>15</p>",
+        "C": "<p>18</p>",
+        "D": "<p>21</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The Nepal Engineering Council (NEC) consists of 21 members as per the NEC Act 2055. The council includes a President, Vice-president, 7 members (one from each province), the President of the Nepal Engineers' Association (NEA), 5 members elected from NEA, 3 representatives from engineering universities/campuses, and a registrar.&nbsp;</p><p>Key details about the members:</p><ul><li><strong>Total Members:</strong> 21</li><li><strong>Tenure:</strong> The members have a tenure of 4 years.</li><li><strong>Composition:</strong> The council includes various representatives nominated by the Government of Nepal (GoN) and elected officials from the NEA.</li><li><strong>Quorum:</strong> A minimum of 50% of the members must be present to hold a council meeting</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 3140,
+      "question": "<p>NEC regulation 2057, is effective from ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2057/03/08</p>",
+        "B": "<p>2057/04/08</p>",
+        "C": "<p>2057/05/08</p>",
+        "D": "<p>2057/06/08</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because NEC regulation 2057 is officially effective from the date indicated, which is 2057/03/08. This date is established in the regulation documentation, confirming that it is the correct implementation date for the regulation.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 3143,
+      "question": "<p>NEC was established in .......... BS.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2020</p>",
+        "B": "<p>2022</p>",
+        "C": "<p>2024</p>",
+        "D": "<p>2055</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The <a href=\"https://nec.gov.np/\">Nepal Engineering Council</a> (NEC) was established on <strong>11 March 1999</strong> (27 Falgun 2055 B.S.) under the Nepal Engineering Council Act, 2055</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 2922,
+      "question": "The numbers of clause in Nepal engineering council act is ............",
+      "question_image": null,
+      "options": {
+        "A": "35",
+        "B": "36",
+        "C": "37",
+        "D": "38"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 2929,
+      "question": "<p>In Nepal, public procurement act was effective from ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2020 BS</p>",
+        "B": "<p>2038 BS</p>",
+        "C": "<p>2059 BS</p>",
+        "D": "<p>2063 BS</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 2927,
+      "question": "<p>The minimum qualification required for a general engineer is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>diploma in engineering</p>",
+        "B": "<p>bachelor in engineering</p>",
+        "C": "<p>master in engineering</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 2932,
+      "question": "The member secretary of NEC is ..........",
+      "question_image": null,
+      "options": {
+        "A": "registrar",
+        "B": "NEA chairman",
+        "C": "NEC chairman",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 35296,
+      "question": "The Fourth Amendment to the Nepal Engineering Council Regulations, 2082 inserted which new definition into Rule 2? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Engineering consultant",
+        "B": "Public body",
+        "C": "Professional engineer",
+        "D": "Technical institution"
+      },
+      "correct_answer": "B",
+      "solution": "The Fourth Amendment added the definition of 'Public Body' under Rule 2 of the Regulations, 2057. This clarifies the types of government institutions, publicly controlled organizations and other entities covered by the term.",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 35273,
+      "question": "The Nepal Engineering Council was established primarily for which purpose? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "To construct and maintain government infrastructure",
+        "B": "To regulate and promote the engineering profession and register engineers according to their qualifications",
+        "C": "To recruit engineers for government services",
+        "D": "To establish engineering colleges in every district"
+      },
+      "correct_answer": "B",
+      "solution": "The Nepal Engineering Council Act, 2055 was enacted to make the engineering profession effective, systematic and scientific. It provides for the registration of engineers according to their qualifications and regulates professional engineering practice.",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 35274,
+      "question": "According to Section 4 of the Nepal Engineering Council Act, 2055, the Nepal Engineering Council is legally established as: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "A department under the Ministry of Education",
+        "B": "An autonomous and corporate body with perpetual succession",
+        "C": "A temporary government committee",
+        "D": "A private professional association"
+      },
+      "correct_answer": "B",
+      "solution": "Section 4 establishes the Council as an autonomous and corporate body with perpetual succession. It has a separate seal and may acquire, own or dispose of property and sue or be sued in its own name.",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 35275,
+      "question": "According to the Nepal Engineering Council Act, 2055, where is the office of the Council located? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Pokhara",
+        "B": "Lalitpur only",
+        "C": "Kathmandu Valley",
+        "D": "Biratnagar"
+      },
+      "correct_answer": "C",
+      "solution": "Section 3 provides that the office of the Nepal Engineering Council shall be located in Kathmandu Valley. The Council may also establish provincial-level branch or liaison offices according to its requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 35276,
+      "question": "Under Section 5 of the Nepal Engineering Council Act, 2055, the minimum engineering professional experience required after obtaining a bachelor's degree for nomination as Chairperson is: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "5 years",
+        "B": "7 years",
+        "C": "10 years",
+        "D": "15 years"
+      },
+      "correct_answer": "D",
+      "solution": "Section 5 provides that the Chairperson is nominated from among engineers having at least 15 years of experience in the engineering profession after obtaining a bachelor's degree in engineering.",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 35277,
+      "question": "Under Section 5 of the Nepal Engineering Council Act, 2055, the minimum professional experience required after obtaining a bachelor's degree for nomination as Vice-Chairperson is: [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "5 years",
+        "B": "7 years",
+        "C": "10 years",
+        "D": "15 years"
+      },
+      "correct_answer": "C",
+      "solution": "The Vice-Chairperson is nominated from among engineers having at least 10 years of experience in the engineering profession after obtaining a bachelor's degree in engineering. The corresponding requirement for the Chairperson is 15 years.",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 35278,
+      "question": "Under Section 5 of the Nepal Engineering Council Act, 2055, how many engineers are nominated by the Government of Nepal with provincial representation, including at least three female engineers? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Five",
+        "B": "Seven",
+        "C": "Nine",
+        "D": "Eleven"
+      },
+      "correct_answer": "B",
+      "solution": "Section 5 provides for the nomination of seven engineers by the Government of Nepal on an inclusive basis, ensuring representation from each province and including at least three female engineers.",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 35279,
+      "question": "According to Section 6 of the Nepal Engineering Council Act, 2055, what is the tenure of office of nominated or elected Council members? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Two years",
+        "B": "Three years",
+        "C": "Four years",
+        "D": "Five years"
+      },
+      "correct_answer": "C",
+      "solution": "Section 6 specifies a four-year tenure for nominated or elected members of the Council. Members whose tenure has expired may be re-nominated or re-elected subject to the provisions of the Act.",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 35280,
+      "question": "According to Section 10 of the Nepal Engineering Council Act, 2055, the Council's meeting is generally required to be held how many times in a year? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Twice",
+        "B": "Four times",
+        "C": "Six times",
+        "D": "Twelve times"
+      },
+      "correct_answer": "B",
+      "solution": "Section 10 provides that the Council meeting shall generally be held four times a year. The Chairperson may convene additional meetings when necessary.",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 35281,
+      "question": "According to Section 10 of the Nepal Engineering Council Act, 2055, what constitutes the quorum for a Council meeting? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "At least one-third of total members",
+        "B": "Exactly 50% of total members",
+        "C": "More than 50% of total members",
+        "D": "At least two-thirds of total members"
+      },
+      "correct_answer": "C",
+      "solution": "Section 10 specifies that the presence of more than 50% of the total number of Council members constitutes the quorum. Therefore, exactly 50% attendance is not sufficient.",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 35282,
+      "question": "Under Section 10 of the Nepal Engineering Council Act, 2055, who may exercise the casting vote when votes are equally divided in a Council meeting? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Registrar",
+        "B": "Government representative",
+        "C": "Person presiding over the meeting",
+        "D": "Any member selected by the Nepal Engineers Association"
+      },
+      "correct_answer": "C",
+      "solution": "Decisions of the Council are generally made by majority vote. In the event of a tie, the person presiding over the meeting may exercise the casting vote.",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 35283,
+      "question": "Which of the following is a major function of the Nepal Engineering Council under Section 9 of the Act, 2055? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Awarding construction contracts to engineers",
+        "B": "Recognizing engineering academic institutions and their qualifications",
+        "C": "Approving the national annual budget",
+        "D": "Directly appointing all civil servants in engineering services"
+      },
+      "correct_answer": "B",
+      "solution": "Section 9 authorizes the Council to recognize academic institutions providing engineering education and the certificates and degrees granted by such institutions. It also includes functions related to professional qualifications, registration examinations and regulation of engineering practice.",
+      "difficulty": 1
+    },
+    {
+      "number": 89,
+      "id": 2935,
+      "question": "The number of NEA members nominated for NEC is ..........",
+      "question_image": null,
+      "options": {
+        "A": "3",
+        "B": "4",
+        "C": "5",
+        "D": "6"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 90,
+      "id": 3089,
+      "question": "The employer's have right to ..........",
+      "question_image": null,
+      "options": {
+        "A": "accept the bid",
+        "B": "reject the bid",
+        "C": "both 'a' and 'b'",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 91,
+      "id": 3094,
+      "question": "Civil service act Nepal, was effective from ..........",
+      "question_image": null,
+      "options": {
+        "A": "2020 BS",
+        "B": "2038 BS",
+        "C": "2049 BS",
+        "D": "2063 BS"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 3104,
+      "question": "<p>The Nepalese engineers day is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>4th Shrawan</p>",
+        "B": "<p>4th Jestha</p>",
+        "C": "<p>3rd Shrawan</p>",
+        "D": "<p>3rd Jestha</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 3105,
+      "question": "NEC categories the engineers into ..........",
+      "question_image": null,
+      "options": {
+        "A": "2 category",
+        "B": "3 category",
+        "C": "4 category",
+        "D": "5 category"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 3141,
+      "question": "<p>The number of members in NEA are ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>10</p>",
+        "B": "<p>15</p>",
+        "C": "<p>20</p>",
+        "D": "<p>25</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the Nepal Engineer's Association (NEA) has 25 Members.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 3142,
+      "question": "<p>NEA was established in ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1962</p>",
+        "B": "<p>1964</p>",
+        "C": "<p>1965</p>",
+        "D": "<p>1966</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the Nepal Engineers' Association (NEA) was established in 1962. n.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 3149,
+      "question": "Which of the following is not concerned with the authority of engineers?",
+      "question_image": null,
+      "options": {
+        "A": "Express an opinion on engineering matter",
+        "B": "Good behavior with client",
+        "C": "Conscious with his profession",
+        "D": "Divulge the confidential matter"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 97,
+      "id": 3151,
+      "question": "<p>Which is not concerned with the authority of engineers?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Good behavior with client</p>",
+        "B": "<p>Conscious with his profession</p>",
+        "C": "<p>Divulge the confidential matter</p>",
+        "D": "<p>Express an opinion of engineering matter</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because divulging confidential matters goes against the ethical standards expected from engineers. Engineers are required to maintain confidentiality and trust in their professional relationships, making option C the one not concerned with their authority.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 98,
+      "id": 2930,
+      "question": "The labor act was introduced in ..........",
+      "question_image": null,
+      "options": {
+        "A": "2048 BS",
+        "B": "2049 BS",
+        "C": "2050 BS",
+        "D": "2051 BS"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 2920,
+      "question": "Which of the following act contains the provision on health and safety of the workers?",
+      "question_image": null,
+      "options": {
+        "A": "Contract act",
+        "B": "Labor act",
+        "C": "Industry act",
+        "D": "All of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 3088,
+      "question": "According to labor act, maximum working hour for a labor per week should be ..........",
+      "question_image": null,
+      "options": {
+        "A": "42 hrs",
+        "B": "45 hrs",
+        "C": "48 hrs",
+        "D": "53 hrs"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 3147,
+      "question": "<p>Workers aren’t allowed to work continuously more than ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>3 hr</p>",
+        "B": "<p>4 hr</p>",
+        "C": "<p>5 hr</p>",
+        "D": "<p>7 hr</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    }
+  ]
+}

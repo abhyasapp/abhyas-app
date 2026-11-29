@@ -1,0 +1,188 @@
+{
+  "subject": "General Reasoning (IQ)",
+  "chapter": "Input- Output",
+  "chapter_id": 709,
+  "count": 12,
+  "questions": [
+    {
+      "number": 1,
+      "id": 40971,
+      "question": "Study the following input and rearrangement carefully.\n\n\\[\\text{INPUT:}\\]\n\\[38\\;|\\;52\\;|\\;14\\;|\\;46\\;|\\;27\\]\n\n\\[\\text{STEP I:}\\]\n\\[14\\;|\\;38\\;|\\;52\\;|\\;46\\;|\\;27\\]\n\nThe machine arranges the numbers in ascending order, placing the smallest remaining number in its correct position at each step.\n\nWhat will be the arrangement in STEP II?",
+      "question_image": null,
+      "options": {
+        "A": "14 | 27 | 38 | 52 | 46",
+        "B": "14 | 38 | 27 | 46 | 52",
+        "C": "14 | 27 | 46 | 38 | 52",
+        "D": "14 | 27 | 38 | 46 | 52"
+      },
+      "correct_answer": "A",
+      "solution": "The machine arranges the numbers in ascending order.\n\nINPUT:\n\\[38\\;|\\;52\\;|\\;14\\;|\\;46\\;|\\;27\\]\n\nSTEP I: The smallest number (14) is placed first.\n\\[14\\;|\\;38\\;|\\;52\\;|\\;46\\;|\\;27\\]\n\nSTEP II: The next smallest number (27) is placed second.\n\\[14\\;|\\;27\\;|\\;38\\;|\\;52\\;|\\;46\\]\n\nAnswer: A. 14 | 27 | 38 | 52 | 46",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 40981,
+      "question": "A machine rearranges words alphabetically in odd-numbered positions and numbers in descending order in even-numbered positions.\n\n\\[\\text{INPUT:}\\]\n\\[\\text{orange}\\;|\\;18\\;|\\;\\text{grape}\\;|\\;42\\;|\\;\\text{apple}\\;|\\;27\\;|\\;\\text{banana}\\;|\\;35\\]\n\nWhich element will occupy the 5th position in the final arrangement? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "apple",
+        "B": "banana",
+        "C": "grape",
+        "D": "orange"
+      },
+      "correct_answer": "C",
+      "solution": "Arrange the words alphabetically:\n\\[\\text{apple}\\;|\\;\\text{banana}\\;|\\;\\text{grape}\\;|\\;\\text{orange}\\]\n\nArrange the numbers in descending order:\n\\[42\\;|\\;35\\;|\\;27\\;|\\;18\\]\n\nFinal arrangement:\n\\[\\text{apple}\\;|\\;42\\;|\\;\\text{banana}\\;|\\;35\\;|\\;\\text{grape}\\;|\\;27\\;|\\;\\text{orange}\\;|\\;18\\]\n\nThe 5th position contains grape.\nAnswer: C. grape",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 40980,
+      "question": "Study the following input and rearrangement carefully.\n\n\\[\\text{INPUT:}\\]\n\\[\\text{pear}\\;|\\;\\text{kiwi}\\;|\\;\\text{apple}\\;|\\;\\text{grape}\\;|\\;\\text{mango}\\;|\\;\\text{banana}\\]\n\n\\[\\text{STEP I:}\\]\n\\[\\text{apple}\\;|\\;\\text{pear}\\;|\\;\\text{kiwi}\\;|\\;\\text{grape}\\;|\\;\\text{mango}\\;|\\;\\text{banana}\\]\n\n\\[\\text{STEP II:}\\]\n\\[\\text{apple}\\;|\\;\\text{banana}\\;|\\;\\text{pear}\\;|\\;\\text{kiwi}\\;|\\;\\text{grape}\\;|\\;\\text{mango}\\]\n\n\\[\\text{STEP III:}\\]\n\\[\\text{apple}\\;|\\;\\text{banana}\\;|\\;\\text{grape}\\;|\\;\\text{pear}\\;|\\;\\text{kiwi}\\;|\\;\\text{mango}\\]\n\nWhat will be the arrangement in STEP IV? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "apple | banana | grape | mango | kiwi | pear",
+        "B": "apple | banana | kiwi | grape | pear | mango",
+        "C": "apple | banana | grape | kiwi | pear | mango",
+        "D": "apple | grape | banana | kiwi | pear | mango"
+      },
+      "correct_answer": "C",
+      "solution": "The machine arranges the words in alphabetical ascending order, moving one word into its correct position at each step.\n\nAfter STEP III, the remaining words are pear, kiwi and mango.\nThe alphabetically smallest is kiwi.\n\nSTEP IV:\n\\[\\text{apple}\\;|\\;\\text{banana}\\;|\\;\\text{grape}\\;|\\;\\text{kiwi}\\;|\\;\\text{pear}\\;|\\;\\text{mango}\\]\n\nAnswer: C. apple | banana | grape | kiwi | pear | mango",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 40979,
+      "question": "Study the following input and rearrangement carefully.\n\n\\[\\text{INPUT:}\\]\n\\[24\\;|\\;63\\;|\\;15\\;|\\;48\\;|\\;39\\]\n\n\\[\\text{STEP I:}\\]\n\\[63\\;|\\;24\\;|\\;15\\;|\\;48\\;|\\;39\\]\n\n\\[\\text{STEP II:}\\]\n\\[63\\;|\\;48\\;|\\;24\\;|\\;15\\;|\\;39\\]\n\nWhat will be the arrangement in STEP III?",
+      "question_image": null,
+      "options": {
+        "A": "63 | 48 | 24 | 39 | 15",
+        "B": "63 | 48 | 39 | 24 | 15",
+        "C": "63 | 39 | 48 | 24 | 15",
+        "D": "63 | 48 | 39 | 15 | 24"
+      },
+      "correct_answer": "B",
+      "solution": "The machine arranges the numbers in descending order, placing the largest remaining number in the next position.\n\nAfter STEP II, the remaining numbers are 24, 15 and 39.\nThe largest remaining number is 39.\n\nSTEP III:\n\\[63\\;|\\;48\\;|\\;39\\;|\\;24\\;|\\;15\\]\n\nAnswer: B. 63 | 48 | 39 | 24 | 15",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 40978,
+      "question": "Study the following input and rearrangement carefully.\n\n\\[\\text{INPUT:}\\]\n\\[32\\;|\\;11\\;|\\;45\\;|\\;18\\;|\\;27\\;|\\;6\\]\n\n\\[\\text{STEP I:}\\]\n\\[6\\;|\\;32\\;|\\;11\\;|\\;45\\;|\\;18\\;|\\;27\\]\n\n\\[\\text{STEP II:}\\]\n\\[6\\;|\\;11\\;|\\;32\\;|\\;45\\;|\\;18\\;|\\;27\\]\n\n\\[\\text{STEP III:}\\]\n\\[6\\;|\\;11\\;|\\;18\\;|\\;32\\;|\\;45\\;|\\;27\\]\n\nWhat will be the arrangement in STEP IV? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "6 | 11 | 18 | 27 | 32 | 45",
+        "B": "6 | 11 | 18 | 32 | 27 | 45",
+        "C": "6 | 11 | 27 | 18 | 32 | 45",
+        "D": "6 | 11 | 18 | 27 | 45 | 32"
+      },
+      "correct_answer": "A",
+      "solution": "The machine arranges the numbers in ascending order, moving the smallest remaining number into its correct position at each step.\n\nAfter STEP III, the remaining numbers are 32, 45 and 27.\nThe smallest is 27, so it moves to the fourth position.\n\nSTEP IV:\n\\[6\\;|\\;11\\;|\\;18\\;|\\;27\\;|\\;32\\;|\\;45\\]\n\nAnswer: A. 6 | 11 | 18 | 27 | 32 | 45",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 40977,
+      "question": "A machine arranges numbers in ascending order by placing one number in its correct position at each step.\n\n\\[\\text{INPUT:}\\]\n\\[48\\;|\\;19\\;|\\;35\\;|\\;7\\;|\\;26\\;|\\;14\\]\n\n\\[\\text{STEP I:}\\]\n\\[7\\;|\\;48\\;|\\;19\\;|\\;35\\;|\\;26\\;|\\;14\\]\n\n\\[\\text{STEP II:}\\]\n\\[7\\;|\\;14\\;|\\;48\\;|\\;19\\;|\\;35\\;|\\;26\\]\n\n\\[\\text{STEP III:}\\]\n\\[7\\;|\\;14\\;|\\;19\\;|\\;48\\;|\\;35\\;|\\;26\\]\n\nWhat will be the arrangement in STEP IV?",
+      "question_image": null,
+      "options": {
+        "A": "7 | 14 | 19 | 35 | 26 | 48",
+        "B": "7 | 14 | 19 | 26 | 48 | 35",
+        "C": "7 | 14 | 26 | 19 | 35 | 48",
+        "D": "7 | 14 | 19 | 26 | 35 | 48"
+      },
+      "correct_answer": "B",
+      "solution": "The next smallest number among the remaining numbers 48, 35 and 26 is 26.\nIt is placed in the fourth position.\n\\[7\\;|\\;14\\;|\\;19\\;|\\;26\\;|\\;48\\;|\\;35\\]\nAnswer: B. 7 | 14 | 19 | 26 | 48 | 35",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 40976,
+      "question": "A machine arranges words alphabetically in odd-numbered positions and numbers in descending order in even-numbered positions. What will occupy the 6th position in the final arrangement?\n\n\\[\\text{INPUT:}\\]\n\\[34\\;|\\;\\text{rose}\\;|\\;12\\;|\\;\\text{apple}\\;|\\;56\\;|\\;\\text{mango}\\;|\\;23\\;|\\;\\text{banana}\\]\n\n[PSC]",
+      "question_image": null,
+      "options": {
+        "A": "12",
+        "B": "23",
+        "C": "34",
+        "D": "56"
+      },
+      "correct_answer": "B",
+      "solution": "Words in alphabetical order:\n\\[\\text{apple}\\;|\\;\\text{banana}\\;|\\;\\text{mango}\\;|\\;\\text{rose}\\]\nNumbers in descending order:\n\\[56\\;|\\;34\\;|\\;23\\;|\\;12\\]\nFinal arrangement:\n\\[\\text{apple}\\;|\\;56\\;|\\;\\text{banana}\\;|\\;34\\;|\\;\\text{mango}\\;|\\;23\\;|\\;\\text{rose}\\;|\\;12\\]\nThe 6th position contains 23.\nAnswer: B. 23",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 40975,
+      "question": "A machine arranges words alphabetically in ascending order, moving one word to its correct position at each step.\n\n\\[\\text{INPUT:}\\]\n\\[\\text{mango}\\;|\\;\\text{orange}\\;|\\;\\text{banana}\\;|\\;\\text{grape}\\;|\\;\\text{apple}\\]\n\n\\[\\text{STEP I:}\\]\n\\[\\text{apple}\\;|\\;\\text{mango}\\;|\\;\\text{orange}\\;|\\;\\text{banana}\\;|\\;\\text{grape}\\]\n\n\\[\\text{STEP II:}\\]\n\\[\\text{apple}\\;|\\;\\text{banana}\\;|\\;\\text{mango}\\;|\\;\\text{orange}\\;|\\;\\text{grape}\\]\n\nWhat will be the arrangement in STEP III? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "apple | banana | grape | mango | orange",
+        "B": "apple | banana | mango | grape | orange",
+        "C": "apple | grape | banana | mango | orange",
+        "D": "banana | apple | grape | mango | orange"
+      },
+      "correct_answer": "A",
+      "solution": "The words are arranged in alphabetical order.\nThe next word alphabetically after banana is grape.\nTherefore, grape moves to the third position.\n\\[\\text{apple}\\;|\\;\\text{banana}\\;|\\;\\text{grape}\\;|\\;\\text{mango}\\;|\\;\\text{orange}\\]\nAnswer: A. apple | banana | grape | mango | orange",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 40974,
+      "question": "A machine arranges numbers in descending order, placing the largest remaining number in the next position.\n\n\\[\\text{INPUT:}\\]\n\\[18\\;|\\;45\\;|\\;12\\;|\\;36\\;|\\;27\\]\n\n\\[\\text{STEP I:}\\]\n\\[45\\;|\\;18\\;|\\;12\\;|\\;36\\;|\\;27\\]\n\n\\[\\text{STEP II:}\\]\n\\[45\\;|\\;36\\;|\\;18\\;|\\;12\\;|\\;27\\]\n\nWhat will be the arrangement in STEP III?",
+      "question_image": null,
+      "options": {
+        "A": "45 | 36 | 12 | 18 | 27",
+        "B": "45 | 36 | 27 | 18 | 12",
+        "C": "45 | 27 | 36 | 18 | 12",
+        "D": "45 | 36 | 18 | 27 | 12"
+      },
+      "correct_answer": "B",
+      "solution": "The machine selects the largest remaining number at each step.\n\nAfter STEP II, the remaining numbers are 18, 12 and 27.\nThe largest is 27, so it moves to the third position.\n\\[45\\;|\\;36\\;|\\;27\\;|\\;18\\;|\\;12\\]\nAnswer: B. 45 | 36 | 27 | 18 | 12",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 40973,
+      "question": "Study the following arrangement:\n\n\\[\\text{INPUT:}\\]\n\\[42\\;|\\;17\\;|\\;35\\;|\\;9\\;|\\;28\\]\n\n\\[\\text{STEP I:}\\]\n\\[9\\;|\\;42\\;|\\;17\\;|\\;35\\;|\\;28\\]\n\n\\[\\text{STEP II:}\\]\n\\[9\\;|\\;17\\;|\\;42\\;|\\;35\\;|\\;28\\]\n\nWhat will be the arrangement in STEP III? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "9 | 17 | 28 | 42 | 35",
+        "B": "9 | 17 | 35 | 42 | 28",
+        "C": "9 | 17 | 28 | 35 | 42",
+        "D": "9 | 17 | 42 | 28 | 35"
+      },
+      "correct_answer": "A",
+      "solution": "The machine arranges numbers in ascending order, placing the smallest remaining number in the next position.\n\nSTEP III: The next smallest number is 28.\n\\[9\\;|\\;17\\;|\\;28\\;|\\;42\\;|\\;35\\]\nAnswer: A. 9 | 17 | 28 | 42 | 35",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 40972,
+      "question": "Study the following input and rearrangement carefully.\n\n\\[\\text{INPUT:}\\]\n\\[\\text{tiger}\\;|\\;23\\;|\\;\\text{mango}\\;|\\;42\\;|\\;\\text{banana}\\;|\\;56\\;|\\;\\text{apple}\\;|\\;81\\]\n\n\\[\\text{STEP I:}\\]\n\\[\\text{apple}\\;|\\;\\text{tiger}\\;|\\;23\\;|\\;\\text{mango}\\;|\\;42\\;|\\;\\text{banana}\\;|\\;56\\;|\\;81\\]\n\n\\[\\text{STEP II:}\\]\n\\[\\text{apple}\\;|\\;81\\;|\\;\\text{tiger}\\;|\\;23\\;|\\;\\text{mango}\\;|\\;42\\;|\\;\\text{banana}\\;|\\;56\\]\n\n\\[\\text{STEP III:}\\]\n\\[\\text{apple}\\;|\\;81\\;|\\;\\text{banana}\\;|\\;\\text{tiger}\\;|\\;23\\;|\\;\\text{mango}\\;|\\;42\\;|\\;56\\]\n\n\\[\\text{STEP IV:}\\]\n\\[\\text{apple}\\;|\\;81\\;|\\;\\text{banana}\\;|\\;56\\;|\\;\\text{tiger}\\;|\\;23\\;|\\;\\text{mango}\\;|\\;42\\]\n\n\\[\\text{STEP V:}\\]\n\\[\\text{apple}\\;|\\;81\\;|\\;\\text{banana}\\;|\\;56\\;|\\;\\text{mango}\\;|\\;\\text{tiger}\\;|\\;23\\;|\\;42\\]\n\n\\[\\text{STEP VI:}\\]\n\\[\\text{apple}\\;|\\;81\\;|\\;\\text{banana}\\;|\\;56\\;|\\;\\text{mango}\\;|\\;42\\;|\\;\\text{tiger}\\;|\\;23\\]\n\nThe machine arranges words in alphabetical ascending order in odd-numbered positions and numbers in descending order in even-numbered positions. At each step, one element is moved to its correct position while maintaining the relative order of the remaining elements.\n\nWhich element occupies the 7th position from the left in the final arrangement?",
+      "question_image": null,
+      "options": {
+        "A": "23",
+        "B": "42",
+        "C": "tiger",
+        "D": "mango"
+      },
+      "correct_answer": "C",
+      "solution": "First, arrange the words in alphabetical ascending order:\n\\[\\text{apple}\\;|\\;\\text{banana}\\;|\\;\\text{mango}\\;|\\;\\text{tiger}\\]\n\nNext, arrange the numbers in descending order:\n\\[81\\;|\\;56\\;|\\;42\\;|\\;23\\]\n\nThe final arrangement is:\n\\[\\text{apple}\\;|\\;81\\;|\\;\\text{banana}\\;|\\;56\\;|\\;\\text{mango}\\;|\\;42\\;|\\;\\text{tiger}\\;|\\;23\\]\n\nThe 7th position from the left contains tiger.\n\nAnswer: C. tiger",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 40982,
+      "question": "Study the following input and rearrangement carefully.\n\n\\[\\text{INPUT:}\\]\n\\[34\\;|\\;12\\;|\\;56\\;|\\;21\\;|\\;48\\;|\\;9\\;|\\;43\\]\n\n\\[\\text{STEP I:}\\]\n\\[9\\;|\\;34\\;|\\;12\\;|\\;56\\;|\\;21\\;|\\;48\\;|\\;43\\]\n\n\\[\\text{STEP II:}\\]\n\\[9\\;|\\;56\\;|\\;34\\;|\\;12\\;|\\;21\\;|\\;48\\;|\\;43\\]\n\n\\[\\text{STEP III:}\\]\n\\[9\\;|\\;56\\;|\\;12\\;|\\;34\\;|\\;21\\;|\\;48\\;|\\;43\\]\n\nThe machine places the smallest remaining number first, the largest remaining number second, the next smallest third, the next largest fourth, and continues in this alternating manner.\n\nWhat will be the arrangement in STEP IV?",
+      "question_image": null,
+      "options": {
+        "A": "9 | 56 | 12 | 48 | 34 | 21 | 43",
+        "B": "9 | 56 | 12 | 43 | 34 | 21 | 48",
+        "C": "9 | 56 | 12 | 48 | 21 | 34 | 43",
+        "D": "9 | 56 | 12 | 34 | 21 | 48 | 43"
+      },
+      "correct_answer": "A",
+      "solution": "The machine selects the smallest and largest remaining numbers alternately.\n\nAfter STEP III, the remaining numbers are 34, 21, 48 and 43.\nThe next largest number is 48, so it moves to the fourth position.\n\nSTEP IV:\n\\[9\\;|\\;56\\;|\\;12\\;|\\;48\\;|\\;34\\;|\\;21\\;|\\;43\\]\n\nAnswer: A. 9 | 56 | 12 | 48 | 34 | 21 | 43",
+      "difficulty": 1
+    }
+  ]
+}

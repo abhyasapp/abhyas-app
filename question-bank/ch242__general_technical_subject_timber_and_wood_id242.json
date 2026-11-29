@@ -1,0 +1,1028 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Timber and wood",
+  "chapter_id": 242,
+  "count": 68,
+  "questions": [
+    {
+      "number": 1,
+      "id": 4245,
+      "question": "Seasoning is ..........",
+      "question_image": null,
+      "options": {
+        "A": "a process of removing sap",
+        "B": "creosoting",
+        "C": "painting with sodium silicate",
+        "D": "coating with tar"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because seasoning refers to the process of removing sap from wood. This is essential to enhance the durability and stability of the wood, making it suitable for various applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 2,
+      "id": 4059,
+      "question": "<p>Based on its dry weight, a freshly felled tree may contain water.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>25%</p>",
+        "B": "<p>50%</p>",
+        "C": "<p>75%</p>",
+        "D": "<p>100%</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because a freshly felled tree can contain up to 100% water relative to its dry weight. This means that the water content can equal the entire weight of the tree when it is freshly cut. The moisture content varies by species, but it is common for trees to be nearly saturated with water immediately after being cut down, leading to the conclusion that they can contain as much as 100% water by weight.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 3,
+      "id": 4048,
+      "question": "Inner part of a timber log surrounding the pith is called ............",
+      "question_image": null,
+      "options": {
+        "A": "sapwood",
+        "B": "cambium layer",
+        "C": "heart wood",
+        "D": "none to these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the inner part of a timber log surrounding the pith is known as heartwood, which is denser and provides structural support.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 4047,
+      "question": "Age of tree may be ascertained by ............",
+      "question_image": null,
+      "options": {
+        "A": "radius of its stem",
+        "B": "circumference of its stem",
+        "C": "number of branches",
+        "D": "number of annual rings"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the age of a tree can be determined by counting the number of annual rings, which represent one year of growth.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 4046,
+      "question": "Seasoning of timber is essential to remove ............",
+      "question_image": null,
+      "options": {
+        "A": "knots from limber",
+        "B": "sap from timber",
+        "C": "twisted fibre from timber",
+        "D": "roughness of timber"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because seasoning of timber is essential to remove sap from timber, which can cause issues like decay and insect infestation.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 4045,
+      "question": "A piece of sawn timber whose cross-sectional dimensions exceed 5 cm, in one direction, is called a ............",
+      "question_image": null,
+      "options": {
+        "A": "cant",
+        "B": "deal",
+        "C": "baulk",
+        "D": "strip"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a piece of sawn timber with cross-sectional dimensions exceeding 5 cm in one direction is referred to as a baulk, indicating its size and usage.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 3985,
+      "question": "Playwood is obtained by gluing wooden sheets at a pressure of ............",
+      "question_image": null,
+      "options": {
+        "A": "100 to 150 N/cm²",
+        "B": "100 to 130°C",
+        "C": "both 'a' and 'b'",
+        "D": "neither 'a' nor 'b'"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because plywood is obtained by gluing wooden sheets at a pressure of 100 to 150 N/cm² and a temperature of 100 to 130°C. Both conditions are essential for proper adhesion and strength.",
+      "difficulty": 2
+    },
+    {
+      "number": 8,
+      "id": 3976,
+      "question": "The main purpose of seasoning is ............",
+      "question_image": null,
+      "options": {
+        "A": "to make the timber fire resistant",
+        "B": "to remove the moisture from the timber at uniform rate",
+        "C": "to make the timber water proof",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the main purpose of seasoning timber is to remove moisture at a uniform rate, which prevents warping, cracking, and other defects, ensuring the timber's stability and longevity.",
+      "difficulty": 2
+    },
+    {
+      "number": 9,
+      "id": 3975,
+      "question": "Timber can be made reasonably fire resistant ............",
+      "question_image": null,
+      "options": {
+        "A": "by soaking it in ammonium sulphate",
+        "B": "by applying tar paint",
+        "C": "by pumping creosote oil into timber under high pressure",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because soaking timber in ammonium sulphate enhances its fire resistance by creating a chemical reaction that helps to prevent combustion.",
+      "difficulty": 2
+    },
+    {
+      "number": 10,
+      "id": 3974,
+      "question": "Creosote oil is used to preserve the wood from ............",
+      "question_image": null,
+      "options": {
+        "A": "rot and white ant",
+        "B": "fire hazards",
+        "C": "cracking",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because creosote oil is used to protect wood from rot and white ants by penetrating the wood fibers and providing a barrier against moisture and pests.",
+      "difficulty": 2
+    },
+    {
+      "number": 11,
+      "id": 3973,
+      "question": "<p>When the timber is attacked by fungus and reduced to powder, it is called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>wet rot</p>",
+        "B": "<p>dry rot</p>",
+        "C": "<p>druxiness</p>",
+        "D": "<p>doatiness</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because dry rot occurs when timber is attacked by fungus and reduced to powder, leading to a significant loss of structural integrity. It is a common issue in damp conditions.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 12,
+      "id": 3972,
+      "question": "Which of the following is not a hard wood?",
+      "question_image": null,
+      "options": {
+        "A": "Deodar",
+        "B": "Sal",
+        "C": "Teak",
+        "D": "Oak"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because Deodar is classified as a softwood, unlike Sal, Teak, and Oak, which are considered hardwoods due to their density and structure.",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 3971,
+      "question": "The layer between the bark of the tree and the sap wood which is not yet converted into wood is called ............",
+      "question_image": null,
+      "options": {
+        "A": "heart wood",
+        "B": "cambium layer",
+        "C": "soft wood layer",
+        "D": "pith"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the cambium layer is the growth layer between the bark and the sapwood, responsible for the production of new wood and bark. It plays a crucial role in the growth of the tree.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 3928,
+      "question": "A thin sheet of wood sliced from a log of wood is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "plywood",
+        "B": "lamin board",
+        "C": "veneer",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a thin sheet of wood sliced from a log is referred to as veneer. Veneer is commonly used in furniture and decorative applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 3876,
+      "question": "Which of the following is not a soft wood?",
+      "question_image": null,
+      "options": {
+        "A": "Deodar",
+        "B": "Walnut",
+        "C": "Shisham",
+        "D": "Kail"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because Shisham is classified as a hardwood, while Deodar, Walnut, and Kail are considered softwoods. This classification is based on the density and growth characteristics of the wood.",
+      "difficulty": 2
+    },
+    {
+      "number": 16,
+      "id": 3843,
+      "question": "Most economical of the methods of sawing wood is ..........",
+      "question_image": null,
+      "options": {
+        "A": "radial sawing",
+        "B": "tangential sawing",
+        "C": "quarter sawing",
+        "D": "flat sawing"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because flat sawing is the most economical method for producing lumber. It maximizes yield from the log with minimal waste, making it cost-effective for manufacturers.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 4060,
+      "question": "Seasoning of timber is done ..........",
+      "question_image": null,
+      "options": {
+        "A": "to make it water proof",
+        "B": "to increase its temperature",
+        "C": "to paint its surface",
+        "D": "to remove water"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because seasoning of timber is primarily done to remove water content. This process helps in preventing decay and improving the durability of the wood.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 4061,
+      "question": "<p>A piece of timber whose thickness and width are respectively 5 cm and 10 cm is called ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>slate</p>",
+        "B": "<p>plank</p>",
+        "C": "<p>board</p>",
+        "D": "<p>strip</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In woodworking, the classification of timber pieces is based on their dimensions. A piece of timber that is 5 cm thick and 10 cm wide is typically referred to as a ext{strip}. This is because a ext{strip} generally has a smaller width compared to its length, and the thickness is also relatively thin. In contrast, a ext{plank} usually has a greater width, while a ext{board} can refer to a wider piece of timber. Therefore, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 4228,
+      "question": "The practical limit of moisture content achieved in air drying of timber is ............",
+      "question_image": null,
+      "options": {
+        "A": "5%",
+        "B": "15%",
+        "C": "25%",
+        "D": "35%"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the practical limit of moisture content achieved in air drying of timber is generally around 15%. This level is crucial for preventing warping and ensuring stability.",
+      "difficulty": 2
+    },
+    {
+      "number": 20,
+      "id": 4227,
+      "question": "The plywood ............",
+      "question_image": null,
+      "options": {
+        "A": "has good strength along the panel only",
+        "B": "can be split in the plane of panel",
+        "C": "has greater impact resistance to blows than ordinary wood",
+        "D": "cannot be bent more easily than ordinary wood of same thickness"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because plywood is engineered to have greater impact resistance compared to ordinary wood due to its cross-layered construction. This structure enhances its strength and durability.",
+      "difficulty": 2
+    },
+    {
+      "number": 21,
+      "id": 4226,
+      "question": "<p>The age of tree can be known by ............</p>",
+      "question_image": null,
+      "options": {
+        "D": "<p>heart wood</p>",
+        "A": "<p>cambium layer</p>",
+        "B": "<p>annular rings</p>",
+        "C": "<p>medullary rays</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the age of a tree can be determined by counting the annular rings, which represent each year of growth. This method is widely used in dendrochronology.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 4224,
+      "question": "Plywood is identified by ..........",
+      "question_image": null,
+      "options": {
+        "A": "volume",
+        "B": "weight",
+        "C": "thickness",
+        "D": "area"
+      },
+      "correct_answer": "C",
+      "solution": "Plywood is primarily identified by its thickness, which is a critical factor in determining its strength and suitability for different applications in construction and furniture making.",
+      "difficulty": 2
+    },
+    {
+      "number": 23,
+      "id": 4192,
+      "question": "The presence of original rounded surface on the manufactured piece of timber, is called ...",
+      "question_image": null,
+      "options": {
+        "A": "wane",
+        "B": "torn grain",
+        "C": "diagonal grain",
+        "D": "chipmark"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because 'wane' refers to the original rounded surface left on timber after manufacturing. This characteristic indicates the natural shape of the wood before processing.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 4148,
+      "question": "Teak wood is suitable for ..........",
+      "question_image": null,
+      "options": {
+        "A": "sports articles",
+        "B": "furnitures",
+        "C": "railway sleepers",
+        "D": "all of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because teak wood is highly valued for its durability and resistance to weather, making it particularly suitable for furniture that requires longevity and aesthetic appeal.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 4147,
+      "question": "Due to attack of dry rot, the timber ..........",
+      "question_image": null,
+      "options": {
+        "A": "cracks",
+        "B": "shrinks",
+        "C": "reduces to powder",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because dry rot causes timber to deteriorate significantly, often reducing it to a powdery substance due to fungal decay, which weakens the wood structure.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 4130,
+      "question": "Veneering means ..........",
+      "question_image": null,
+      "options": {
+        "A": "carving out designs on timber planks",
+        "B": "chemically treating timber planks",
+        "C": "thick layer of superior wood glued to inferior wood",
+        "D": "thin layer of superior wood glued to inferior wood"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because veneering involves applying a thin layer of superior quality wood onto inferior wood, enhancing the appearance while maintaining cost-effectiveness.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 4129,
+      "question": "Seasoning of timber is done for ..........",
+      "question_image": null,
+      "options": {
+        "A": "increasing moisture content",
+        "B": "decreasing moisture content",
+        "C": "increasing strength of timber",
+        "D": "none there"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because seasoning of timber is primarily done to decrease its moisture content, which enhances the timber's strength and stability, preventing warping and cracking.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 4108,
+      "question": "Which one of the following does not belong to endogenous trees ............",
+      "question_image": null,
+      "options": {
+        "A": "palm",
+        "B": "bamboo",
+        "C": "teak",
+        "D": "cane"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because teak is not an endogenous tree; it is classified as an exogenous tree, while palm, bamboo, and cane are considered endogenous.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 4091,
+      "question": "Which of the following trees yields hard wood?",
+      "question_image": null,
+      "options": {
+        "A": "Deodar",
+        "B": "Chir",
+        "C": "Shisham",
+        "D": "Pine"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because shisham is known for yielding hard wood, while deodar, chir, and pine are softer woods, making shisham a preferred choice for durable furniture.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 4089,
+      "question": "<p>Which one of the following does not belong to endogenous trees?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>palm</p>",
+        "B": "<p>bamboo</p>",
+        "C": "<p>teak</p>",
+        "D": "<p>cane</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because teak is a hardwood tree that belongs to the family Verbenaceae and is not classified as an endogenous tree. Endogenous trees, such as palms and bamboos, have a unique growth pattern characterized by the presence of vascular bundles scattered throughout their stems, allowing them to grow in diameter. In contrast, teak exhibits a different growth structure typical of hardwoods, which have a more defined growth ring pattern. Thus, teak is distinct from the other options listed, making it the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 4071,
+      "question": "The thickness of five-ply sheet varies from ...",
+      "question_image": null,
+      "options": {
+        "A": "3 to 6 mm",
+        "B": "6 to 9 mm",
+        "C": "9 to 16 mm",
+        "D": "16 to 20 mm"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because five-ply sheets typically have a thickness range of 6 to 9 mm, which is standard for such materials in construction and manufacturing.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 4070,
+      "question": "The thickness of lamin boards vary from ...",
+      "question_image": null,
+      "options": {
+        "A": "5 to 12 mm",
+        "B": "12 to 15 mm",
+        "C": "12 to 25 mm",
+        "D": "25 to 30 mm"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the thickness of lamin boards generally varies from 12 to 25 mm, which is suitable for various applications in furniture and construction.",
+      "difficulty": 2
+    },
+    {
+      "number": 33,
+      "id": 4069,
+      "question": "<p>The wood generally used for railway sleepers is ...</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>mango</p>",
+        "B": "<p>kail</p>",
+        "C": "<p>babul</p>",
+        "D": "<p>deodar</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p><strong>Hardwood railway sleepers</strong> – Common hardwoods used for railway sleepers include <strong>Oak, Beech, Hornbeam, and Kail</strong>. These woods are also used in the construction of <strong>buildings, water channels, poles, matches, and matchboxes</strong>.</p><p><strong>Softwood railway sleepers</strong> are commonly made from <strong>Pine, Maritime Pine, and Deodar</strong>.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 3811,
+      "question": "The trunk of tree left after cutting all the branches is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "log",
+        "B": "batten",
+        "C": "plank",
+        "D": "baulk"
+      },
+      "correct_answer": "A",
+      "solution": "The trunk of a tree left after cutting all the branches is known as a log. Logs are typically used in construction, furniture making, and other applications. Thus, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 3722,
+      "question": "A well seasoned timber may contain moisture up to ............",
+      "question_image": null,
+      "options": {
+        "A": "4 to 6%",
+        "B": "6 to 8%",
+        "C": "8 to 10%",
+        "D": "10 to 12%"
+      },
+      "correct_answer": "D",
+      "solution": "A well-seasoned timber may contain moisture up to 10 to 12%. This moisture content is ideal for maintaining the structural integrity and preventing issues such as warping or cracking in timber used in construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 3635,
+      "question": "Knots in timber are ..........",
+      "question_image": null,
+      "options": {
+        "A": "defeats caused by crushing fibers",
+        "B": "splits radiating from the centre",
+        "C": "speckled strains",
+        "D": "signs of branches cut off"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because knots in timber are signs of branches that were cut off during the tree's growth. These knots can affect the strength and appearance of the wood, making them significant in timber quality assessments.",
+      "difficulty": 2
+    },
+    {
+      "number": 37,
+      "id": 3634,
+      "question": "According to Is 399 - 1963, the weight of the timber is specified at ..........",
+      "question_image": null,
+      "options": {
+        "A": "8% moisture content",
+        "B": "10% moisture content",
+        "C": "12% moisture content",
+        "D": "14% moisture content"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because according to IS 399 - 1963, the weight of timber is specified at 12% moisture content. This standard moisture content is crucial for ensuring consistency in weight and quality during timber processing and usage.",
+      "difficulty": 2
+    },
+    {
+      "number": 38,
+      "id": 3565,
+      "question": "The moisture content in well seasoned timber is ..........",
+      "question_image": null,
+      "options": {
+        "A": "4% to 6%",
+        "B": "10% to 12%",
+        "C": "15% to 20%",
+        "D": "100%"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because well-seasoned timber typically has a moisture content ranging from 10% to 12%. This level of moisture ensures the timber is stable and suitable for various applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 39,
+      "id": 3564,
+      "question": "In which of the following directions, the strength of timber is maximum?",
+      "question_image": null,
+      "options": {
+        "A": "Parallel to grains",
+        "B": "45° to grains",
+        "C": "Perpendicular to grains",
+        "D": "Same in all directions"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the strength of timber is maximum when measured parallel to the grains. This orientation allows for optimal load-bearing capacity due to the alignment of the wood fibers.",
+      "difficulty": 2
+    },
+    {
+      "number": 40,
+      "id": 3226,
+      "question": "<p>Generally wooden moulds are made from ...........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>ply wood</p>",
+        "B": "<p>shisham wood</p>",
+        "C": "<p>deodar wood</p>",
+        "D": "<p>teak wood</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Wooden moulds are generally made from shisham wood due to its durability and resistance to moisture. This makes it suitable for repeated use in brick making, ensuring consistent quality in the moulds.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 3060,
+      "question": "First class timber has an average life of ..........",
+      "question_image": null,
+      "options": {
+        "A": "less than one year",
+        "B": "1 to 5 years",
+        "C": "5 to 10 years",
+        "D": "more than 10 years"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because first class timber has an average life of more than 10 years, making it suitable for various construction purposes due to its durability.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 3050,
+      "question": "<p>Dry rot ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>cracks the timber</p>",
+        "B": "<p>reduces the strength of timber</p>",
+        "C": "<p>reduces the timber to powder</p>",
+        "D": "<p>shrinks the timber</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Drying causes timber to reduce to powder, as the fungus breaks down the wood's fibers, causing significant weakening. Thus, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 3041,
+      "question": "The most commonly used base for timber painting is ..........",
+      "question_image": null,
+      "options": {
+        "A": "red lead",
+        "B": "zinc white",
+        "C": "white lead",
+        "D": "titanium white"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because white lead is traditionally used as a base for timber painting. It provides good coverage and durability, making it a popular choice for wood finishes.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 3040,
+      "question": "<p>Fibre boards can be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>distempered</p>",
+        "B": "<p>painted</p>",
+        "C": "<p>painted and distempered</p>",
+        "D": "<p>used for furniture</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because fibre boards are commonly used for furniture due to their lightweight and versatility. They can also be painted and modified for various applications.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 3039,
+      "question": "<p>Plywood is made from ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>common timber</p>",
+        "B": "<p>bamboo fibre</p>",
+        "C": "<p>teak wood only</p>",
+        "D": "<p>asbestos sheets</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because plywood is made from layers of wood veneer, which can include various types of timber. It is not limited to teak wood only, but can include many common timber types.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 3038,
+      "question": "<p>Plywood is normally available ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1 mm thick</p>",
+        "B": "<p>2 mm thick</p>",
+        "C": "<p>3 mm to 4 mm thick</p>",
+        "D": "<p>2 to 3 mm thick</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because plywood is typically available in thicknesses ranging from 3 mm to 4 mm. This range is common for various applications in construction and furniture making.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 3017,
+      "question": "The cracks caused by shrinkage of the exterior surface of the wood exposed to atmosphere are called ............",
+      "question_image": null,
+      "options": {
+        "A": "radial shakes",
+        "B": "heart shakes",
+        "C": "wind cracks",
+        "D": "twisted fibres"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because wind cracks are specifically caused by the shrinkage of the exterior surface of wood that is exposed to the atmosphere. These cracks typically occur due to changes in humidity and temperature.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 3016,
+      "question": "The cracks which extend from bark towards the sap wood in the cross section of a tree, are called ............",
+      "question_image": null,
+      "options": {
+        "A": "radial shakes",
+        "B": "star shakes",
+        "C": "heart shakes",
+        "D": "cup shakes"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because star shakes are cracks that extend from the bark towards the sapwood in a tree's cross-section. This type of crack is characteristic of certain tree species and growth conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 3003,
+      "question": "The age of the tree can be judged from ...........",
+      "question_image": null,
+      "options": {
+        "A": "the height",
+        "B": "the diameter",
+        "C": "annual rings",
+        "D": "piths"
+      },
+      "correct_answer": "C",
+      "solution": "The age of a tree can be determined by counting its annual rings, which represent each year of growth. This method is widely accepted, making option C the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 3002,
+      "question": "<p>The solution of salts from the soil absorbed by the trees which becomes a viscous solution due to loss of moisture and action of carbon dioxide is known as ...........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>pith</p>",
+        "B": "<p>cambium</p>",
+        "C": "<p>bark</p>",
+        "D": "<p>sap</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p><strong>Sap</strong> is the fluid solution containing water, dissolved mineral salts, sugars, and other substances that circulates through a tree. In the context of this question, the absorbed solution of soil salts becomes viscous due to <strong>loss of moisture and the action of carbon dioxide</strong>, and is termed <strong>sap</strong>.</p><ul><li><strong>Pith:</strong> Innermost central part of the stem.</li><li><strong>Cambium:</strong> Thin layer of actively dividing cells between xylem and phloem.</li><li><strong>Bark:</strong> Protective outer covering of the tree.</li><li><strong>Sap:</strong> Fluid carrying water and nutrients through the tree.</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 51,
+      "id": 3637,
+      "question": "Timber can be made more fire resistant by ............",
+      "question_image": null,
+      "options": {
+        "A": "dipping and steeping process",
+        "B": "sir abel's process",
+        "C": "charring",
+        "D": "hot and cold open tank treatment"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because Sir Abel's process involves treating timber with fire-retardant chemicals, making it more fire-resistant compared to other methods.",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 3640,
+      "question": "The most valuable timber may be obtained from ............",
+      "question_image": null,
+      "options": {
+        "A": "chir",
+        "B": "shisham",
+        "C": "sal",
+        "D": "teak"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because teak is known for its durability and resistance to weathering, making it one of the most valuable timbers for various applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 53,
+      "id": 3719,
+      "question": "The central part of a tree is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "heart wood",
+        "B": "pith",
+        "C": "sap wood",
+        "D": "cambium layer"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the pith is the central part of a tree, serving as the core from which the tree grows. It is surrounded by the heartwood and sapwood layers.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 3704,
+      "question": "Seasoning of timber ..........",
+      "question_image": null,
+      "options": {
+        "A": "increases the weight of timber",
+        "B": "improves strength properties of timber",
+        "C": "does not give dimensional stability",
+        "D": "all of these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because seasoning of timber improves its strength properties. Proper seasoning reduces moisture content, enhances durability, and provides dimensional stability, making the wood more suitable for construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 3703,
+      "question": "The defect caused by imperfect seasoning, is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "wet rot",
+        "B": "dry rot",
+        "C": "honeycombing",
+        "D": "cup shake"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because honeycombing is a defect in wood caused by imperfect seasoning. It results in a network of voids within the wood, which can weaken its structure.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 3702,
+      "question": "<p>The defect caused due to over-maturity and unventilated storage of the wood during its transit is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>knot</p>",
+        "B": "<p>rind gall</p>",
+        "C": "<p>foxiness</p>",
+        "D": "<p>heart shake</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the defect caused by over-maturity and unventilated storage during transit is called foxiness, which appears as yellowish or reddish stains, indicating initial fungal decay and reduced timber quality.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 3694,
+      "question": "The moisture content in timber for framework should not exceed ..........",
+      "question_image": null,
+      "options": {
+        "A": "5%",
+        "B": "10%",
+        "C": "15%",
+        "D": "20%"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the moisture content in timber for framework should not exceed 15%. This level ensures structural integrity and minimizes the risk of damage due to moisture-related issues.",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 3693,
+      "question": "The purpose of seasoning of timber is to ..........",
+      "question_image": null,
+      "options": {
+        "A": "change the direction of grains",
+        "B": "remove voids",
+        "C": "reduce moisture content",
+        "D": "all of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the primary purpose of seasoning timber is to reduce moisture content, which helps prevent warping, cracking, and decay. Proper seasoning enhances the durability and stability of the timber.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 3664,
+      "question": "The time required for air seasoning of soft wood is ..........",
+      "question_image": null,
+      "options": {
+        "A": "15 to 30 days",
+        "B": "30 to 60 days",
+        "C": "60 to 90 days",
+        "D": "20 to 40 days"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the time required for air seasoning of softwood typically ranges from 60 to 90 days. This duration allows the moisture content to reduce adequately for effective use in construction.",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 3663,
+      "question": "As the number of modullary rays increases, generally the strength of the timber ..........",
+      "question_image": null,
+      "options": {
+        "A": "decreases",
+        "B": "increases",
+        "C": "may increase or may decrease",
+        "D": "difficult to guess"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because an increase in the number of medullary rays generally enhances the strength of the timber. Medullary rays contribute to the structural integrity and resistance to splitting in wood.",
+      "difficulty": 2
+    },
+    {
+      "number": 61,
+      "id": 3660,
+      "question": "The disease of dry rot in timber is caused by ..........",
+      "question_image": null,
+      "options": {
+        "A": "lack of ventilation",
+        "B": "alternate wet and dry conditions",
+        "C": "complete submergence in water",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the disease of dry rot in timber is primarily caused by a lack of ventilation. This condition leads to moisture retention, fostering fungal growth that results in dry rot.",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 3659,
+      "question": "Which of the following timbers is suitable for making sports goods?",
+      "question_image": null,
+      "options": {
+        "A": "Mulberry",
+        "B": "Mahagony",
+        "C": "Sal",
+        "D": "Deodar"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because Mulberry wood is known for its lightweight and flexibility, making it suitable for crafting sports goods. It is often used in making items like cricket bats and other sporting equipment.",
+      "difficulty": 2
+    },
+    {
+      "number": 63,
+      "id": 3658,
+      "question": "In which of the following pairs both trees yield soft wood?",
+      "question_image": null,
+      "options": {
+        "A": "Deodar and shisham",
+        "B": "Chir and sal",
+        "C": "Sal and teak",
+        "D": "Chir and deodar"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because both Chir and Deodar trees yield softwood. Chir (Pinus roxburghii) and Deodar (Cedrus deodara) are known for their softwood properties, making them suitable for various applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 64,
+      "id": 3657,
+      "question": "The radial splits which are wider on the outside of the log and narrower towards the pith are known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "heart shakes",
+        "B": "cup shakes",
+        "C": "star shakes",
+        "D": "rindgalls"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because radial splits that are wider on the outside and narrower towards the pith are known as star shakes. This type of defect occurs due to uneven drying and stress in the wood.",
+      "difficulty": 2
+    },
+    {
+      "number": 65,
+      "id": 3656,
+      "question": "The timber whose thickness is less than 5 cm and the width exceeds 12 cm, is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "board",
+        "B": "plank",
+        "C": "batten",
+        "D": "log"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because timber with a thickness less than 5 cm and a width exceeding 12 cm is classified as a board. This classification is based on standard definitions in woodworking and timber processing.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 3655,
+      "question": "Plywood has the advantage of ..........",
+      "question_image": null,
+      "options": {
+        "A": "greater tensile strength in longer direction",
+        "B": "greater tensile strength in shorter direction",
+        "C": "same tensile strength in all directions",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because plywood has the advantage of having the same tensile strength in all directions. This characteristic is due to its cross-laminated structure, which enhances its strength and stability.",
+      "difficulty": 2
+    },
+    {
+      "number": 67,
+      "id": 3641,
+      "question": "<p>The timber having maximum resistance against white ants, is obtained from ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>chir</p>",
+        "B": "<p>shisham</p>",
+        "C": "<p>sal</p>",
+        "D": "<p>teak</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>White ants affect the lignin (tissue) portion of timber, due to which the wood becomes whitish in color; hence, the defect is known as <strong>white rot</strong>.</p><p>Among the given types of timber, <strong>teak</strong> is a hardwood having very strong tissues and natural oily substances. Therefore, it provides maximum resistance against white ants or termites.</p><p><strong>Note:</strong> Teak wood not only resists termite attack but also has properties that can destroy white ants.</p><h2>Important Points:</h2><p>Teak timber is considered one of the best timbers because of the following properties:</p><ol><li>The wood obtained from teak is hard, strong, and non-resinous.</li><li>Teak contains natural oils which remain even after seasoning and processing. Due to this, teak possesses excellent weather-resistant properties.</li><li>It has high resistance against white ants and termites.</li><li>Teak wood is durable and comparatively fire-resistant.</li><li>It does not promote corrosion of iron fastenings.</li><li>Seasoning of teak wood is easy, and it is highly workable for construction and furniture purposes.</li></ol>",
+      "difficulty": 2
+    },
+    {
+      "number": 68,
+      "id": 2590,
+      "question": "<p>The curved swellings from the growth of layers or wounds left after branches are cut off in an irregular manner are known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>knots</p>",
+        "B": "<p>rindgalls</p>",
+        "C": "<p>burls</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    }
+  ]
+}

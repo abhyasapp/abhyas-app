@@ -1,0 +1,1733 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Material management: procurement procedures and materials handling",
+  "chapter_id": 219,
+  "count": 115,
+  "questions": [
+    {
+      "number": 1,
+      "id": 34422,
+      "question": "What is the main purpose of a Goods Received Note (GRN)?",
+      "question_image": null,
+      "options": {
+        "A": "To record materials received at the store",
+        "B": "To authorize project completion",
+        "C": "To calculate labour productivity",
+        "D": "To approve the contractor's final bill"
+      },
+      "correct_answer": "A",
+      "solution": "A GRN records the materials received from a supplier. It provides evidence of receipt and helps verify the delivered quantity against the purchase order and delivery documents.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 34438,
+      "question": "What is the primary function of a Bin Card?",
+      "question_image": null,
+      "options": {
+        "A": "To record the quantity received, issued and balance of materials",
+        "B": "To record only the monetary value of materials",
+        "C": "To record the contractor's wages",
+        "D": "To prepare the final project estimate"
+      },
+      "correct_answer": "A",
+      "solution": "A Bin Card is maintained for individual stock items and records quantities received, issued and remaining. It is commonly maintained by the storekeeper at or near the storage location.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 34439,
+      "question": "Which statement correctly distinguishes a Bin Card from a Stores Ledger?",
+      "question_image": null,
+      "options": {
+        "A": "Bin Card records quantity, whereas Stores Ledger records quantity and value",
+        "B": "Bin Card records only value, whereas Stores Ledger records only quantity",
+        "C": "Both record only labour attendance",
+        "D": "There is no difference between them"
+      },
+      "correct_answer": "A",
+      "solution": "A Bin Card primarily records the physical quantity of materials received, issued and in balance. A Stores Ledger generally records both quantity and monetary value, supporting inventory accounting.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 34440,
+      "question": "Which storage arrangement is most suitable for preventing moisture damage to cement?",
+      "question_image": null,
+      "options": {
+        "A": "Directly on the ground in an open area",
+        "B": "On a raised dry platform inside a moisture-protected store",
+        "C": "Near an open drainage channel",
+        "D": "Under an uncovered roof"
+      },
+      "correct_answer": "B",
+      "solution": "Cement should be stored in a dry, moisture-protected store on a raised platform, away from damp walls and floors. Proper stacking and stock rotation help preserve its quality.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 34441,
+      "question": "Why should different sizes and grades of aggregates be stored separately?",
+      "question_image": null,
+      "options": {
+        "A": "To prevent mixing and contamination",
+        "B": "To increase segregation",
+        "C": "To increase transportation cost",
+        "D": "To eliminate aggregate testing"
+      },
+      "correct_answer": "A",
+      "solution": "Separate storage of aggregate sizes and grades prevents contamination and unintended mixing. This helps maintain the specified grading and consistency of concrete and other construction materials.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 34442,
+      "question": "What is the most appropriate method of storing reinforcing steel bars at a construction site?",
+      "question_image": null,
+      "options": {
+        "A": "Directly on wet soil",
+        "B": "On suitable supports above ground with protection against contamination and excessive corrosion",
+        "C": "Under standing water",
+        "D": "Mixed with cement bags"
+      },
+      "correct_answer": "B",
+      "solution": "Reinforcing bars should be stored on suitable supports above the ground and arranged by diameter and grade. Protection from mud, oil, chemicals and excessive corrosion helps maintain their quality and identification.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 34443,
+      "question": "What is double handling of materials?",
+      "question_image": null,
+      "options": {
+        "A": "Handling the same material unnecessarily more than once",
+        "B": "Inspecting materials twice",
+        "C": "Ordering materials from two suppliers",
+        "D": "Storing materials in two different warehouses"
+      },
+      "correct_answer": "A",
+      "solution": "Double handling occurs when material is moved or handled unnecessarily multiple times before reaching its point of use. It increases labour, time, equipment costs and the possibility of damage.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 34444,
+      "question": "Which material handling principle is most effective in reducing unnecessary handling costs?",
+      "question_image": null,
+      "options": {
+        "A": "Increase the number of material transfers",
+        "B": "Plan the shortest practical movement route and minimize handling",
+        "C": "Store all materials far from the work area",
+        "D": "Avoid using appropriate handling equipment"
+      },
+      "correct_answer": "B",
+      "solution": "Efficient material handling aims to minimize movement, handling distance and repeated transfers. Proper site layout, storage locations and equipment selection reduce material handling costs and damage.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 34445,
+      "question": "Which system is particularly useful for tracking the movement and location of materials throughout a large construction project?",
+      "question_image": null,
+      "options": {
+        "A": "Material inventory control system",
+        "B": "Only the site attendance register",
+        "C": "Only the concrete cube test register",
+        "D": "Only the cash book"
+      },
+      "correct_answer": "A",
+      "solution": "An inventory control system records material receipts, issues, transfers and balances. Modern systems may use barcodes or digital records to improve traceability, accuracy and timely replenishment.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 34446,
+      "question": "What is the main purpose of material reconciliation in construction?",
+      "question_image": null,
+      "options": {
+        "A": "To compare theoretical consumption with actual consumption",
+        "B": "To calculate the contractor's annual tax",
+        "C": "To determine the project's geographical location",
+        "D": "To replace the BOQ"
+      },
+      "correct_answer": "A",
+      "solution": "Material reconciliation compares the theoretical material requirement based on completed work with actual material consumption. It helps identify excess use, wastage, pilferage and recording errors.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 34447,
+      "question": "In material management, pilferage refers to:",
+      "question_image": null,
+      "options": {
+        "A": "Normal material consumption",
+        "B": "Small-scale theft or unauthorized removal of materials",
+        "C": "Proper storage of materials",
+        "D": "Material testing before use"
+      },
+      "correct_answer": "B",
+      "solution": "Pilferage is the unauthorized removal or theft of materials from stores or construction sites. Proper security, stock records, access control and periodic physical verification help prevent it.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 34448,
+      "question": "Which procurement practice is most appropriate for materials with highly fluctuating prices and long delivery times?",
+      "question_image": null,
+      "options": {
+        "A": "Ignore market conditions",
+        "B": "Plan purchases using lead-time, price trends and supply-risk assessment",
+        "C": "Purchase only after stock is completely exhausted",
+        "D": "Avoid supplier communication"
+      },
+      "correct_answer": "B",
+      "solution": "Materials with volatile prices and long delivery times require advance procurement planning. Monitoring market prices, supplier capacity, delivery schedules and supply risks helps avoid shortages and unexpected cost increases.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 34449,
+      "question": "In FSN analysis, materials are classified according to:",
+      "question_image": null,
+      "options": {
+        "A": "Unit purchase price",
+        "B": "Frequency of movement or consumption",
+        "C": "Criticality of materials",
+        "D": "Availability in the market"
+      },
+      "correct_answer": "B",
+      "solution": "FSN stands for Fast-moving, Slow-moving and Non-moving. It classifies inventory according to the frequency and rate of material movement, helping identify inactive stock and improve storage management.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 34437,
+      "question": "Why is FIFO particularly suitable for cement storage?",
+      "question_image": null,
+      "options": {
+        "A": "Cement gains strength during prolonged storage",
+        "B": "Cement may deteriorate due to moisture and prolonged storage",
+        "C": "Cement does not have a storage life",
+        "D": "Cement becomes lighter with time"
+      },
+      "correct_answer": "B",
+      "solution": "Cement can absorb atmospheric moisture and undergo premature hydration during storage, leading to lump formation and loss of strength. FIFO ensures older stock is used before newly received stock.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 34435,
+      "question": "Lead time in material procurement refers to:",
+      "question_image": null,
+      "options": {
+        "A": "Time between placing an order and receiving the material",
+        "B": "Time required to complete a building",
+        "C": "Time required to inspect a completed structure",
+        "D": "Time between project approval and final payment"
+      },
+      "correct_answer": "A",
+      "solution": "Lead time is the period between placing a purchase order and receiving the required materials. It includes supplier processing, production, transportation and delivery time.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 34423,
+      "question": "Which document is commonly used to request materials from the store for construction activities?",
+      "question_image": null,
+      "options": {
+        "A": "Material requisition or issue note",
+        "B": "Completion certificate",
+        "C": "Tender notice",
+        "D": "Performance security"
+      },
+      "correct_answer": "A",
+      "solution": "A material requisition or issue note authorizes the withdrawal of specified materials from the store for a particular activity or work section. It helps maintain accountability and records of material consumption.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 34424,
+      "question": "Why is material inspection necessary immediately after delivery to a construction site?",
+      "question_image": null,
+      "options": {
+        "A": "To verify quantity, quality and compliance with specifications",
+        "B": "To determine the contractor's profit",
+        "C": "To avoid maintaining stock records",
+        "D": "To increase material storage duration"
+      },
+      "correct_answer": "A",
+      "solution": "Incoming material inspection verifies that the delivered materials meet the required specifications, quantity and quality. Damaged, defective or non-conforming materials can then be identified before acceptance or use.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 34425,
+      "question": "Which procurement method generally provides the greatest opportunity for competition among suppliers?",
+      "question_image": null,
+      "options": {
+        "A": "Open competitive bidding",
+        "B": "Direct purchase from a single supplier",
+        "C": "Purchase without quotation",
+        "D": "Emergency purchase in every situation"
+      },
+      "correct_answer": "A",
+      "solution": "Open competitive bidding invites eligible suppliers to participate and submit offers. It encourages competition, transparency and the possibility of obtaining better value for money.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 34426,
+      "question": "What is the main purpose of preparing a procurement schedule?",
+      "question_image": null,
+      "options": {
+        "A": "To determine the sequence and timing of material purchases",
+        "B": "To calculate the structural strength of concrete",
+        "C": "To determine the number of project engineers",
+        "D": "To eliminate material inspection"
+      },
+      "correct_answer": "A",
+      "solution": "A procurement schedule identifies when materials should be ordered and delivered according to the construction programme. Proper scheduling avoids shortages, excessive inventory and interruptions to construction activities.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 34427,
+      "question": "In ABC analysis of inventory, materials are classified mainly according to:",
+      "question_image": null,
+      "options": {
+        "A": "Physical size",
+        "B": "Annual consumption value",
+        "C": "Weight only",
+        "D": "Storage location"
+      },
+      "correct_answer": "B",
+      "solution": "ABC analysis classifies inventory according to annual consumption value, calculated from annual usage multiplied by unit cost. Class A items generally account for a large proportion of total inventory value and require close management.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 34428,
+      "question": "Which inventory category generally requires the strictest control in ABC analysis?",
+      "question_image": null,
+      "options": {
+        "A": "Category A",
+        "B": "Category B",
+        "C": "Category C",
+        "D": "All categories require identical control"
+      },
+      "correct_answer": "A",
+      "solution": "Category A materials generally represent a small proportion of the total number of inventory items but a large proportion of total inventory value. They require careful purchasing, monitoring and stock control.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 34429,
+      "question": "VED analysis classifies materials according to:",
+      "question_image": null,
+      "options": {
+        "A": "Annual consumption value",
+        "B": "Criticality and importance",
+        "C": "Physical weight",
+        "D": "Storage volume"
+      },
+      "correct_answer": "B",
+      "solution": "VED analysis classifies materials as Vital, Essential and Desirable according to their criticality. Vital items require special attention because their absence can seriously interrupt project operations.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 34430,
+      "question": "Which material management technique combines ABC and VED analyses?",
+      "question_image": null,
+      "options": {
+        "A": "FSN analysis",
+        "B": "ABC-VED matrix analysis",
+        "C": "Break-even analysis",
+        "D": "Network analysis"
+      },
+      "correct_answer": "B",
+      "solution": "ABC-VED matrix analysis combines the annual consumption value of materials with their operational criticality. It helps management prioritize inventory control based on both financial importance and the consequences of stock shortages.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 34431,
+      "question": "Economic Order Quantity (EOQ) is the order quantity that minimizes:",
+      "question_image": null,
+      "options": {
+        "A": "Ordering cost and holding cost together",
+        "B": "Material quality",
+        "C": "Transportation distance only",
+        "D": "Construction labour cost"
+      },
+      "correct_answer": "A",
+      "solution": "EOQ is the order quantity that minimizes the combined annual ordering and inventory holding costs under the basic EOQ assumptions. It balances frequent small orders against the cost of maintaining large stocks.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 34432,
+      "question": "The basic Economic Order Quantity formula is:",
+      "question_image": null,
+      "options": {
+        "A": "\\(EOQ=\\sqrt{\\frac{2DS}{H}}\\)",
+        "B": "\\(EOQ=\\frac{DS}{2H}\\)",
+        "C": "\\(EOQ=\\sqrt{\\frac{DH}{2S}}\\)",
+        "D": "\\(EOQ=\\frac{2H}{DS}\\)"
+      },
+      "correct_answer": "A",
+      "solution": "The basic EOQ formula is \\(EOQ=\\sqrt{\\frac{2DS}{H}}\\), where D is annual demand, S is ordering cost per order and H is annual holding cost per unit. It assumes predictable demand, constant lead time and other simplified inventory conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 34433,
+      "question": "What is the reorder level?",
+      "question_image": null,
+      "options": {
+        "A": "The stock level at which a new order should be placed",
+        "B": "The maximum possible stock in the store",
+        "C": "The quantity of materials damaged during storage",
+        "D": "The total material consumption of a project"
+      },
+      "correct_answer": "A",
+      "solution": "Reorder level is the inventory level at which a fresh order should be placed to avoid stock-out during the supplier's lead time. Under constant maximum usage and maximum lead time, it can be calculated as maximum usage multiplied by maximum lead time.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 34434,
+      "question": "Safety stock is maintained primarily to:",
+      "question_image": null,
+      "options": {
+        "A": "Cover unexpected demand or supply delays",
+        "B": "Increase unnecessary storage expenses",
+        "C": "Replace the procurement schedule",
+        "D": "Avoid recording material consumption"
+      },
+      "correct_answer": "A",
+      "solution": "Safety stock is additional inventory maintained to protect against uncertainties in demand, delivery time or supply. It reduces the risk of stock-outs and construction interruptions.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 34450,
+      "question": "In inventory control, HML analysis is based on:",
+      "question_image": null,
+      "options": {
+        "A": "Annual consumption quantity",
+        "B": "Unit price of materials",
+        "C": "Frequency of material issue",
+        "D": "Criticality of materials"
+      },
+      "correct_answer": "B",
+      "solution": "HML stands for High, Medium and Low. Materials are classified according to their unit purchase price. High-priced items generally require closer purchasing and security control.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 34451,
+      "question": "Which inventory classification is most suitable for identifying materials that are difficult to procure?",
+      "question_image": null,
+      "options": {
+        "A": "ABC analysis",
+        "B": "FSN analysis",
+        "C": "SDE analysis",
+        "D": "HML analysis"
+      },
+      "correct_answer": "C",
+      "solution": "SDE stands for Scarce, Difficult and Easily available. It classifies materials according to their availability and procurement difficulty, helping managers plan purchases of materials with uncertain supply.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 34452,
+      "question": "In a two-bin inventory system, when should a new purchase order normally be initiated?",
+      "question_image": null,
+      "options": {
+        "A": "When both bins become empty",
+        "B": "When the first bin is exhausted and reserve stock is brought into use",
+        "C": "When the second bin is completely filled",
+        "D": "Only at the end of the financial year"
+      },
+      "correct_answer": "B",
+      "solution": "The two-bin system maintains working stock in one bin and reserve stock in another. When the first bin is exhausted, its use signals the need to reorder while the reserve stock covers consumption during the replenishment period.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 34467,
+      "question": "What is the main objective of cycle counting in inventory management?",
+      "question_image": null,
+      "options": {
+        "A": "To physically verify selected inventory items at regular intervals",
+        "B": "To count all materials only at project completion",
+        "C": "To calculate the volume of concrete",
+        "D": "To determine the construction sequence"
+      },
+      "correct_answer": "A",
+      "solution": "Cycle counting involves regularly counting selected inventory items rather than waiting for a complete annual stocktake. Important or high-value items can be checked more frequently to maintain accurate inventory records.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 34468,
+      "question": "Materials that have remained unused for a long period and have little or no future requirement are classified as:",
+      "question_image": null,
+      "options": {
+        "A": "Fast-moving stock",
+        "B": "Dead stock",
+        "C": "Safety stock",
+        "D": "Buffer stock"
+      },
+      "correct_answer": "B",
+      "solution": "Dead stock refers to materials that are no longer required or have become unusable or obsolete. Identifying dead stock helps reduce unnecessary storage costs and recover value where possible.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 34469,
+      "question": "The main purpose of material rejection and quarantine procedures is to:",
+      "question_image": null,
+      "options": {
+        "A": "Allow defective materials to be used immediately",
+        "B": "Prevent non-conforming materials from entering construction work",
+        "C": "Increase material consumption",
+        "D": "Avoid inspection documentation"
+      },
+      "correct_answer": "B",
+      "solution": "Rejected or non-conforming materials should be clearly identified and separated from accepted stock. Quarantine prevents their accidental use until a decision is made regarding return, replacement, reprocessing or authorized acceptance.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 34470,
+      "question": "What is the main purpose of a Material Safety Data Sheet (MSDS) or Safety Data Sheet (SDS) at a construction site?",
+      "question_image": null,
+      "options": {
+        "A": "To provide information on chemical hazards, handling, storage and emergency precautions",
+        "B": "To calculate the material's market value",
+        "C": "To measure the compressive strength of concrete",
+        "D": "To determine supplier profit"
+      },
+      "correct_answer": "A",
+      "solution": "An SDS provides information about a chemical product's hazards, safe handling, storage, personal protective equipment, first aid and emergency response. It is important for paints, solvents, fuels and chemical admixtures used at construction sites.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 34471,
+      "question": "Which principle of material handling aims to combine several small items into one convenient handling unit?",
+      "question_image": null,
+      "options": {
+        "A": "Unit-load principle",
+        "B": "Minimum-storage principle",
+        "C": "Maximum-distance principle",
+        "D": "Individual-handling principle"
+      },
+      "correct_answer": "A",
+      "solution": "The unit-load principle combines multiple individual items into one load for handling and transportation. Pallets, crates and containers reduce repeated handling and improve movement efficiency.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 34472,
+      "question": "Which equipment is most suitable for lifting and moving palletized materials over relatively short distances at a construction site?",
+      "question_image": null,
+      "options": {
+        "A": "Forklift",
+        "B": "Belt conveyor",
+        "C": "Tower crane only",
+        "D": "Concrete vibrator"
+      },
+      "correct_answer": "A",
+      "solution": "A forklift is an industrial truck equipped with lifting forks. It is used to lift, carry and position palletized materials over relatively short distances in warehouses and construction sites.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 34473,
+      "question": "Which equipment is most suitable for continuous transportation of bulk materials along a fixed route?",
+      "question_image": null,
+      "options": {
+        "A": "Belt conveyor",
+        "B": "Forklift",
+        "C": "Mobile crane",
+        "D": "Wheelbarrow"
+      },
+      "correct_answer": "A",
+      "solution": "Belt conveyors move bulk materials continuously along a fixed path. They are useful for transporting sand, aggregates, excavated soil and other bulk materials over repeated routes.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 34474,
+      "question": "Which equipment is primarily designed for vertical lifting and lowering of construction materials?",
+      "question_image": null,
+      "options": {
+        "A": "Hoist",
+        "B": "Belt conveyor",
+        "C": "Hand trolley",
+        "D": "Roller conveyor"
+      },
+      "correct_answer": "A",
+      "solution": "A hoist is a lifting device used mainly for raising and lowering loads. Construction hoists are commonly used for moving materials and equipment between different building levels.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 34475,
+      "question": "Which equipment is most suitable for lifting and horizontally moving heavy materials across a construction site?",
+      "question_image": null,
+      "options": {
+        "A": "Crane",
+        "B": "Wheelbarrow",
+        "C": "Hand pallet truck",
+        "D": "Concrete mixer"
+      },
+      "correct_answer": "A",
+      "solution": "Cranes lift and move heavy loads both vertically and horizontally. Tower cranes are particularly useful in multistorey building construction, while mobile cranes provide flexibility for different site operations.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 34476,
+      "question": "What is the most important consideration when selecting material-handling equipment?",
+      "question_image": null,
+      "options": {
+        "A": "Material characteristics, load, route and handling frequency",
+        "B": "Colour of equipment only",
+        "C": "Purchase price only",
+        "D": "Manufacturer's location only"
+      },
+      "correct_answer": "A",
+      "solution": "Equipment selection should consider the weight, size and nature of materials, movement distance, route conditions, handling frequency, available space, safety and total operating cost. The cheapest equipment may not be the most economical over its working life.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 34477,
+      "question": "Which material-handling principle is most effective in reducing unnecessary transportation costs?",
+      "question_image": null,
+      "options": {
+        "A": "Move materials over the shortest practical distance",
+        "B": "Increase the number of transfer points",
+        "C": "Store all materials far from the workplace",
+        "D": "Use manual handling for every operation"
+      },
+      "correct_answer": "A",
+      "solution": "Minimizing travel distance and unnecessary transfers reduces handling time, labour and equipment operating costs. Proper site layout should support a smooth and direct flow of materials.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 34478,
+      "question": "Why is a one-way material flow arrangement often preferred in a well-planned construction site?",
+      "question_image": null,
+      "options": {
+        "A": "To reduce congestion and crossing movements",
+        "B": "To increase backtracking",
+        "C": "To increase double handling",
+        "D": "To reduce access to storage areas"
+      },
+      "correct_answer": "A",
+      "solution": "A planned one-way movement system can reduce conflicting vehicle movements, congestion and unnecessary backtracking. It improves site traffic management and reduces the risk of accidents.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 34466,
+      "question": "Which situation is an example of an inventory stock-out?",
+      "question_image": null,
+      "options": {
+        "A": "The store has more materials than required",
+        "B": "Required materials are unavailable when construction needs them",
+        "C": "Materials are properly arranged in storage",
+        "D": "The supplier delivers materials ahead of schedule"
+      },
+      "correct_answer": "B",
+      "solution": "A stock-out occurs when required materials are unavailable at the time they are needed. It can cause idle labour and equipment, construction delays, emergency purchases and additional costs.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 34465,
+      "question": "Which cost is most directly associated with maintaining materials in a warehouse or site store?",
+      "question_image": null,
+      "options": {
+        "A": "Holding cost",
+        "B": "Ordering cost",
+        "C": "Tender evaluation cost only",
+        "D": "Design cost"
+      },
+      "correct_answer": "A",
+      "solution": "Holding or carrying cost includes expenses associated with maintaining inventory, such as storage facilities, insurance, capital tied up in stock, deterioration, security and handling.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 34453,
+      "question": "The main feature of a perpetual inventory system is:",
+      "question_image": null,
+      "options": {
+        "A": "Stock records are updated continuously after transactions",
+        "B": "Stock is checked only once every five years",
+        "C": "No records of material issues are maintained",
+        "D": "All materials are valued only at year-end"
+      },
+      "correct_answer": "A",
+      "solution": "A perpetual inventory system continuously updates stock records whenever materials are received or issued. It provides a current book balance, which can be compared with physical stock through periodic verification.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 34454,
+      "question": "What is the primary purpose of physical stock verification?",
+      "question_image": null,
+      "options": {
+        "A": "To determine the market price of materials",
+        "B": "To compare actual stock with recorded stock",
+        "C": "To calculate labour productivity",
+        "D": "To prepare construction drawings"
+      },
+      "correct_answer": "B",
+      "solution": "Physical stock verification involves counting or measuring materials actually available in storage and comparing the result with inventory records. It helps identify shortages, excess stock, damage, theft and recording errors.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 34455,
+      "question": "The inventory turnover ratio is generally calculated as:",
+      "question_image": null,
+      "options": {
+        "A": "Average inventory divided by annual material consumption",
+        "B": "Annual material consumption divided by average inventory",
+        "C": "Opening stock divided by closing stock",
+        "D": "Purchase price divided by storage cost"
+      },
+      "correct_answer": "B",
+      "solution": "Inventory turnover ratio is calculated as \\(\\text{Annual Material Consumption}/\\text{Average Inventory}\\), using consistent valuation units. A higher ratio generally indicates faster stock movement, although an excessively high ratio may indicate inadequate inventory.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 34456,
+      "question": "A high inventory turnover ratio generally indicates:",
+      "question_image": null,
+      "options": {
+        "A": "Materials remain unused for a long time",
+        "B": "Inventory is moving relatively quickly",
+        "C": "There is always excessive stock",
+        "D": "Procurement has completely stopped"
+      },
+      "correct_answer": "B",
+      "solution": "A high inventory turnover ratio indicates that inventory is being consumed or issued relatively quickly compared with the average stock held. It can indicate efficient inventory utilization, provided stock shortages are avoided.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 34457,
+      "question": "The primary objective of material codification is to:",
+      "question_image": null,
+      "options": {
+        "A": "Assign a unique identification code to each material type",
+        "B": "Increase the number of suppliers",
+        "C": "Determine the useful life of buildings",
+        "D": "Replace material specifications"
+      },
+      "correct_answer": "A",
+      "solution": "Material codification assigns standardized identification codes to different materials. It reduces confusion caused by different names, improves record keeping and supports computerized inventory management.",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 34458,
+      "question": "Standardization of construction materials mainly helps to:",
+      "question_image": null,
+      "options": {
+        "A": "Increase unnecessary material varieties",
+        "B": "Reduce unnecessary variety and improve interchangeability",
+        "C": "Eliminate technical specifications",
+        "D": "Increase storage complexity"
+      },
+      "correct_answer": "B",
+      "solution": "Standardization establishes common dimensions, grades, quality requirements and specifications. It reduces unnecessary material variety, simplifies procurement and storage, and improves interchangeability.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 34459,
+      "question": "Which is a major advantage of centralized purchasing in a large construction organization?",
+      "question_image": null,
+      "options": {
+        "A": "Each site independently negotiates different rates",
+        "B": "Bulk purchasing and better control of procurement",
+        "C": "It eliminates the need for supplier evaluation",
+        "D": "It always increases purchasing delays"
+      },
+      "correct_answer": "B",
+      "solution": "Centralized purchasing combines the requirements of different departments or project sites. It can improve bargaining power, standardize specifications, strengthen purchasing control and reduce administrative duplication.",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 34460,
+      "question": "Which situation is most suitable for decentralized purchasing?",
+      "question_image": null,
+      "options": {
+        "A": "When project sites require quick procurement of locally available materials",
+        "B": "When all materials must be purchased from one central warehouse",
+        "C": "When no local purchasing authority is permitted",
+        "D": "When material specifications are unavailable"
+      },
+      "correct_answer": "A",
+      "solution": "Decentralized purchasing allows individual project sites or departments to procure materials locally. It can improve responsiveness and reduce delivery delays, particularly for urgent or locally available materials, although proper financial and quality controls remain necessary.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 34461,
+      "question": "Which factor is most important in evaluating the performance of a construction material supplier?",
+      "question_image": null,
+      "options": {
+        "A": "Quality, delivery reliability, price and service",
+        "B": "Distance from the supplier's residence only",
+        "C": "Number of employees in the supplier's office",
+        "D": "Appearance of the supplier's warehouse only"
+      },
+      "correct_answer": "A",
+      "solution": "Supplier evaluation considers several factors, including material quality, conformity with specifications, competitive pricing, delivery reliability, financial capacity and after-sales service. A low price alone does not guarantee good procurement performance.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 34462,
+      "question": "Material Requirement Planning (MRP) primarily uses which information to determine future material requirements?",
+      "question_image": null,
+      "options": {
+        "A": "Master schedule, bill of materials and inventory records",
+        "B": "Only the contractor's profit",
+        "C": "Only the total project duration",
+        "D": "Only the site attendance register"
+      },
+      "correct_answer": "A",
+      "solution": "MRP calculates the timing and quantities of materials required using a master production or project schedule, bill of materials and current inventory records. It helps coordinate procurement with planned construction activities.",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 34463,
+      "question": "Which procurement approach aims to receive materials shortly before they are required for use?",
+      "question_image": null,
+      "options": {
+        "A": "Just-in-Time procurement",
+        "B": "Maximum-stock procurement",
+        "C": "Bulk stocking without a schedule",
+        "D": "Emergency procurement for all items"
+      },
+      "correct_answer": "A",
+      "solution": "Just-in-Time (JIT) procurement aims to arrange delivery close to the time materials are required. It reduces storage costs and excess inventory but depends on reliable suppliers, accurate scheduling and dependable transportation.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 34464,
+      "question": "What is a major risk of applying Just-in-Time procurement at a remote construction site in Nepal?",
+      "question_image": null,
+      "options": {
+        "A": "Reduced requirement for planning",
+        "B": "Construction interruption due to unexpected transport or supply delays",
+        "C": "Automatic improvement in material quality",
+        "D": "Elimination of supplier dependency"
+      },
+      "correct_answer": "B",
+      "solution": "Remote construction sites may experience road blockages, weather disruptions and long delivery times. Since JIT maintains relatively low inventory, unexpected delays can cause material shortages and interrupt construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 34479,
+      "question": "Which material-handling equipment is generally used for moving workers and materials vertically in a high-rise construction project?",
+      "question_image": null,
+      "options": {
+        "A": "Construction hoist",
+        "B": "Belt conveyor only",
+        "C": "Road roller",
+        "D": "Concrete pump"
+      },
+      "correct_answer": "A",
+      "solution": "Construction hoists provide controlled vertical transportation of materials and, where designed and approved, personnel. They are commonly installed on multistorey construction projects to improve transportation efficiency.",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 34421,
+      "question": "Which document formally communicates an order for materials to a supplier?",
+      "question_image": null,
+      "options": {
+        "A": "Goods Received Note",
+        "B": "Purchase Order",
+        "C": "Bin Card",
+        "D": "Material Inspection Report"
+      },
+      "correct_answer": "B",
+      "solution": "A Purchase Order (PO) is a formal document issued to a supplier specifying the materials, quantities, agreed prices, delivery requirements and other purchase conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 6129,
+      "question": "Which one of the following is not an excavating and moving type of equipment?",
+      "question_image": null,
+      "options": {
+        "A": "Bulldozer",
+        "B": "Clam shell",
+        "C": "Scraper",
+        "D": "Dump truck"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because a dump truck is primarily used for transporting materials rather than excavating or moving them. The other options are directly involved in excavation processes.",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 6134,
+      "question": "Travel chart are used to ..........",
+      "question_image": null,
+      "options": {
+        "A": "analyse material handling",
+        "B": "determine inventory control difficulties",
+        "C": "plan material handling procedure and routes",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because travel charts are utilized to analyze material handling, determine inventory control difficulties, and plan material handling procedures and routes. They provide comprehensive insights into logistics.",
+      "difficulty": 2
+    },
+    {
+      "number": 61,
+      "id": 6137,
+      "question": "Size of a dragline is indicated by the size of ..........",
+      "question_image": null,
+      "options": {
+        "A": "bucket",
+        "B": "dipper",
+        "C": "cab",
+        "D": "boom"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the size of a dragline is primarily indicated by the size of the bucket. The bucket's capacity and dimensions are critical in determining the dragline's overall capability.",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 6161,
+      "question": "<p>Direct purchase can be done for procurement of consulting services or construction works upto ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>5 lakh in case of consulting services</p>",
+        "B": "<p>10 lakh in case of construction works</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C. Acoording to Updated PPA &amp; PPR.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 63,
+      "id": 3115,
+      "question": "Which of the document is prepared and submitted by contractor?",
+      "question_image": null,
+      "options": {
+        "A": "Bid document",
+        "B": "Quality control plan",
+        "C": "Quality assurance plan",
+        "D": "Specification"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 6181,
+      "question": "For a given size of bucket, the ideal output of a dragline will be least in ..........",
+      "question_image": null,
+      "options": {
+        "A": "moist loam",
+        "B": "sand and gravel",
+        "C": "good common earth",
+        "D": "wet sticky clay"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because wet sticky clay creates the most resistance for a dragline, leading to the least ideal output. The consistency and moisture content of wet sticky clay hinder effective excavation compared to other materials like sand and gravel.",
+      "difficulty": 2
+    },
+    {
+      "number": 65,
+      "id": 6409,
+      "question": "The construction works costing below rupees twenty thousand are classified as ..........",
+      "question_image": null,
+      "options": {
+        "A": "minor works",
+        "B": "major works",
+        "C": "projects",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because construction works costing below rupees twenty thousand are typically classified as minor works, reflecting their lower complexity and financial impact.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 6192,
+      "question": "The construction of ............ belongs to industrial construction.",
+      "question_image": null,
+      "options": {
+        "A": "transit sheds",
+        "B": "tunnels",
+        "C": "dams",
+        "D": "chemical plants"
+      },
+      "correct_answer": "D",
+      "solution": "Industrial construction encompasses projects that involve complex facilities, such as chemical plants, which require specialized skills and equipment. These projects are distinct from residential or commercial construction due to their scale and technical requirements. Thus, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 67,
+      "id": 6233,
+      "question": "Batching refers to ..........",
+      "question_image": null,
+      "options": {
+        "A": "controlling the total quantity at each bath",
+        "B": "weighing accurately, the quantity of each material for a job before mixing",
+        "C": "controlling the quantity of each material into each batch",
+        "D": "adjusting the water to be added in each batch according to the moisture content of the materials being mixed in the batch"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because batching specifically refers to controlling the quantity of each material that is included in each batch for mixing. This ensures consistency and quality in the final product.",
+      "difficulty": 2
+    },
+    {
+      "number": 68,
+      "id": 6260,
+      "question": "Which of the following is a primary process for procurement of goods and services from a competitive market?",
+      "question_image": null,
+      "options": {
+        "A": "Deposit",
+        "B": "Payment",
+        "C": "Order replacement",
+        "D": "Bidding"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because bidding is the primary process for procuring goods and services competitively, allowing multiple suppliers to offer their prices and terms for consideration.",
+      "difficulty": 2
+    },
+    {
+      "number": 69,
+      "id": 6407,
+      "question": "A golden rule for the procurement of construction stores is that ......",
+      "question_image": null,
+      "options": {
+        "A": "half of the construction stores should be at work site and half under procurement",
+        "B": "two-third of the construction stores should be at work site and one-third under procurement",
+        "C": "three-fourth of the construction stores should be at work site and one-fourth under procurement",
+        "D": "whole of the construction store should be at work site"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the golden rule states that two-thirds of the construction stores should be on-site while one-third is under procurement, ensuring efficient resource management during construction.",
+      "difficulty": 2
+    },
+    {
+      "number": 70,
+      "id": 6497,
+      "question": "<p>A canal is trimmed on its side and bottom by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>dragline</p>",
+        "B": "<p>trimmer</p>",
+        "C": "<p>trencher</p>",
+        "D": "<p>angle dozer</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because a trimmer is specifically designed for trimming the sides and bottom of a canal. This equipment ensures precise shaping and maintenance of the canal's structure.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 71,
+      "id": 6158,
+      "question": "<p>Which of the following earth moving machines has the shortest cycle time?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Drag line</p>",
+        "B": "<p>Hoe</p>",
+        "C": "<p>Clam shell</p>",
+        "D": "<p>Dipper shovel</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Power shovel, backhoe, dragline and clamshell, all are used as excavation equipment under a different set of condition and requirements.&nbsp;</p><ul><li><strong>Power shell is known as a hoe and Dipper shovel is known as a backhoe.</strong></li></ul><p>The table below shows a comparison between all different types of excavating equipment.</p><figure class=\"table\"><table><thead><tr><th>Item of Comparison</th><th>Power Shovel</th><th>Back Hoe</th><th>Drag Line</th><th>Clam Shell</th></tr></thead><tbody><tr><td>Excavation in hard soil or rock</td><td>Good</td><td>Good</td><td>Not Good</td><td>Poor</td></tr><tr><td>Excavation in wet soil or mud</td><td>Poor</td><td>Poor</td><td>Moderately good</td><td>Moderately good</td></tr><tr><td>Distance between footing and digging</td><td>Small</td><td>Small</td><td>Long</td><td>Long</td></tr><tr><td>Loading Efficiency</td><td>Very Good</td><td>Good</td><td>Moderately good</td><td>Precise but slow</td></tr><tr><td>Cycle time</td><td>Short</td><td>Slightly more than power shovel</td><td>More than power shovel</td><td>More than the other equipment</td></tr></tbody></table></figure>",
+      "difficulty": 2
+    },
+    {
+      "number": 72,
+      "id": 6116,
+      "question": "A drill most suitable for drilling down, horizontal, or up holes is ..........",
+      "question_image": null,
+      "options": {
+        "A": "jack hammer",
+        "B": "drifter",
+        "C": "blasto hole drill",
+        "D": "shot drill"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because a drifter is the most suitable drill for drilling down, horizontal, or up holes. It is versatile and commonly used in mining and construction for various drilling orientations.",
+      "difficulty": 2
+    },
+    {
+      "number": 73,
+      "id": 6095,
+      "question": "Identify the man out ..........",
+      "question_image": null,
+      "options": {
+        "A": "mix concrete",
+        "B": "excavate trench",
+        "C": "assemble parts",
+        "D": "design completed"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because 'excavate trench' is a specific task related to construction, while the other options involve activities that are part of the construction process but do not represent a distinct task. Thus, option B is the odd one out.",
+      "difficulty": 2
+    },
+    {
+      "number": 74,
+      "id": 34420,
+      "question": "Which activity normally initiates the procurement process for construction materials?",
+      "question_image": null,
+      "options": {
+        "A": "Preparation of a material requisition",
+        "B": "Preparation of a payment certificate",
+        "C": "Issuing a completion certificate",
+        "D": "Preparation of a final account"
+      },
+      "correct_answer": "A",
+      "solution": "A material requisition or purchase requisition identifies the materials required, their quantities, specifications and required delivery time. It initiates the internal purchasing process.",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 34419,
+      "question": "What is the primary objective of material management in construction?",
+      "question_image": null,
+      "options": {
+        "A": "To maximize material storage at the site",
+        "B": "To ensure the right material, quality, quantity, time and cost",
+        "C": "To minimize the number of suppliers",
+        "D": "To purchase all materials at the beginning of the project"
+      },
+      "correct_answer": "B",
+      "solution": "Material management ensures that the required materials are available in the correct quality and quantity, at the right time and place, and at an economical cost. It minimizes delays, wastage and unnecessary inventory.",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 5554,
+      "question": "The best method of procurement for complex and work of specific nature is ..........",
+      "question_image": null,
+      "options": {
+        "A": "ICB",
+        "B": "NCB",
+        "C": "Direct purchase",
+        "D": "Force account"
+      },
+      "correct_answer": "A",
+      "solution": "The best method of procurement for complex and specific work is International Competitive Bidding (ICB). This method ensures transparency and competitiveness, making it suitable for specialized projects, thus A is the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 77,
+      "id": 5559,
+      "question": "Vibratory rollers are more useful for compacting which of the following ............",
+      "question_image": null,
+      "options": {
+        "A": "sandy soils",
+        "B": "silty soils",
+        "C": "clayey soils",
+        "D": "mixed"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because vibratory rollers are most effective for compacting sandy soils. Their vibration helps to rearrange the soil particles, leading to better compaction in sandy conditions compared to other soil types.",
+      "difficulty": 2
+    },
+    {
+      "number": 78,
+      "id": 5562,
+      "question": "The handling of materials in the construction of a multistoreyed building will require for lifting ............",
+      "question_image": null,
+      "options": {
+        "A": "hoist",
+        "B": "power truck",
+        "C": "spiral conveyor",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because hoists are specifically designed for lifting materials in construction, especially in multistoreyed buildings. They provide the necessary height and capacity for efficient material handling.",
+      "difficulty": 2
+    },
+    {
+      "number": 79,
+      "id": 5567,
+      "question": "Which of the following is not an excavating equipment?",
+      "question_image": null,
+      "options": {
+        "A": "Power shovel",
+        "B": "Scraper",
+        "C": "Dragline",
+        "D": "Hoe"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because a scraper is primarily used for spreading and leveling soil rather than excavating. Other options are all types of excavating equipment.",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 5571,
+      "question": "The chart which gives an estimate about the amount of materials handling between various workstation is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "flowchart",
+        "B": "time chart",
+        "C": "travel chart",
+        "D": "operation chart"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a travel chart specifically estimates the amount of materials handling between various workstations, aiding in optimizing workflow and efficiency.",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 5568,
+      "question": "<p>For excavating solid rocks, the most suitable equipment is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Dragline</p>",
+        "B": "<p>Power Shovel</p>",
+        "C": "<p>Clamshell</p>",
+        "D": "<p>Hoe</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p><strong>Back hoe or hoe:</strong> Its size is denoted by the size of the bucket. Movement of the bucket is downward and inward direction. It is suitable for excavation below the track level for making of trenches and basement. It is suitable for the excavation of hard and tough material and it has the maximum thrust. Excavated material can be directly unloaded into a dumper</p><p><strong>Front Shovel:</strong> It is Used predominately for hard digging above track level and loading haul units. The loading of shot rock will be a typical application. The shovel is capable of developing a high break-out force. The material being excavated should be such that it will stand with a fairly vertical face. High excavation rate due to unique front shovel and side tip operation.&nbsp;</p><p><strong>Dragline</strong>: Its size is also denoted by the size of bucket. Soil is loosened by the impact of bucket. Bucket is then dragged horizontally during which bucket is then empty by overturning it. It is most suitable for under water excavation. Excavated material can be directly unloaded into a dumper. Digging range is more as compared to a power shovel or backhoe</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 5569,
+      "question": "The size of a power shovel is indicated by the size of ..........",
+      "question_image": null,
+      "options": {
+        "A": "boom",
+        "B": "hoist line",
+        "C": "dipper",
+        "D": "cab"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the size of a power shovel is indicated by the size of the dipper, which determines the volume of material it can handle.",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 5570,
+      "question": "<p>Which one of the following does not form a part of Derrick crane?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Mast</p>",
+        "B": "<p>Book</p>",
+        "C": "<p>Guys</p>",
+        "D": "<p>Jack</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>A <strong>Derrick Crane</strong> is a specialized type of lifting machine used in heavy construction, bridge building, and quarries. Its structure relies on a specific set of components to balance loads and provide stability.</p><h4>Why \"Jack\" is NOT a part:</h4><ul><li><strong>Jack:</strong> A jack is a separate mechanical device used for lifting heavy loads (like a car or a building foundation) from below or for leveling. It is not an integral component of the Derrick crane's assembly.</li><li><strong>Mast (A):</strong> The vertical member that stands on the ground or a pivot. It supports the boom and the guys.</li><li><strong>Boom (B):</strong> (Sometimes misspelled as \"Book\" in exam papers) The inclined or horizontal arm that extends out to lift the load. It is pivoted at the foot of the mast.</li><li><strong>Guys (C):</strong> These are the tension cables (Guy wires) used to hold the mast in its vertical position and provide stability against the load's pull.</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 6077,
+      "question": "A hand-held air-operated percussion type drill used for drilling down holes is ..........",
+      "question_image": null,
+      "options": {
+        "A": "jack hammer",
+        "B": "drifter",
+        "C": "wagon drill",
+        "D": "piston drill"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because a jack hammer is specifically designed as a hand-held air-operated percussion drill for drilling down holes. It is widely used in construction and demolition for its efficiency in breaking hard surfaces.",
+      "difficulty": 2
+    },
+    {
+      "number": 85,
+      "id": 34436,
+      "question": "Which inventory issue method assumes that the oldest materials are issued first?",
+      "question_image": null,
+      "options": {
+        "A": "LIFO",
+        "B": "FIFO",
+        "C": "EOQ",
+        "D": "VED"
+      },
+      "correct_answer": "B",
+      "solution": "FIFO stands for First In, First Out. Materials received earlier are issued first, reducing the risk of deterioration and expiry during prolonged storage. It is particularly suitable for cement.",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 6187,
+      "question": "The pump suitable for high discharge pressure is ..........",
+      "question_image": null,
+      "options": {
+        "A": "centrifugal type",
+        "B": "screw type",
+        "C": "rotary type",
+        "D": "reciprocating type"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because reciprocating pumps are designed to handle high discharge pressures effectively. They utilize a piston mechanism that allows them to generate significant pressure, making them suitable for applications requiring high pressure.",
+      "difficulty": 2
+    },
+    {
+      "number": 87,
+      "id": 5555,
+      "question": "A concrete mixer is specified by ..........",
+      "question_image": null,
+      "options": {
+        "A": "the volume of the mixing drum",
+        "B": "horse power of primemover",
+        "C": "volume of mixed concrete discharges after mixing of each batch",
+        "D": "mixer drum speed"
+      },
+      "correct_answer": "C",
+      "solution": "A concrete mixer is specified by the volume of mixed concrete discharges after mixing each batch. This measurement is crucial for determining the capacity and efficiency of the mixer, confirming that C is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 6108,
+      "question": "<p>When quarry rock is to be hauled, the body of a rear dump truck should be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>shallow</p>",
+        "B": "<p>deep</p>",
+        "C": "<p>shallow with sloping side boards</p>",
+        "D": "<p>deep with vertical or sloping side boards</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 89,
+      "id": 6032,
+      "question": "Screw pumps are used for pumping ..........",
+      "question_image": null,
+      "options": {
+        "A": "volatile liquids",
+        "B": "clear water",
+        "C": "muddy water",
+        "D": "highly viscous liquids"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because screw pumps are specifically designed for pumping highly viscous liquids. Their design allows for smooth and continuous flow, making them ideal for thick fluids that other pump types may struggle with.",
+      "difficulty": 2
+    },
+    {
+      "number": 90,
+      "id": 6099,
+      "question": "The most suitable equipment for excavating trenches when the sides are permitted to establish their angles of repose, without shoring is ..........",
+      "question_image": null,
+      "options": {
+        "A": "shovel",
+        "B": "hoe",
+        "C": "dragline",
+        "D": "clamshell"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a dragline is ideal for excavating trenches where the sides can establish their angles of repose without shoring, providing efficient digging capabilities.",
+      "difficulty": 2
+    },
+    {
+      "number": 91,
+      "id": 6410,
+      "question": "Which of the following conveyor is never used?",
+      "question_image": null,
+      "options": {
+        "A": "Spiral conveyor",
+        "B": "Roller conveyor",
+        "C": "Screw conveyor",
+        "D": "None of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because all the listed conveyor types (Spiral, Roller, and Screw conveyors) are used in various applications. Therefore, none of the options are conveyors that are never used.",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 6299,
+      "question": "<p>During excavation of earth work, supports are necessarily required if the depth of excavation is more than ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2 ft</p>",
+        "B": "<p>3 ft</p>",
+        "C": "<p>4 ft</p>",
+        "D": "<p>5 ft</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because supports are generally required for excavations deeper than 4 ft to ensure safety and stability during earthworks.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 6160,
+      "question": "For which of the following materials, the output of power shovels for a fixed shovel size will be maximum ............",
+      "question_image": null,
+      "options": {
+        "A": "moist loam",
+        "B": "good common earth",
+        "C": "well blasted rock",
+        "D": "wet sticky clay"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because moist loam provides the best balance of moisture and cohesion, allowing power shovels to operate efficiently and maximize output for a fixed shovel size.",
+      "difficulty": 2
+    },
+    {
+      "number": 94,
+      "id": 6146,
+      "question": "<p>Idlers are ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Excavating equipments</p>",
+        "B": "<p>dumping equipments</p>",
+        "C": "<p>used in hoes</p>",
+        "D": "<p>used to provide supports for belt conveyor system</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because idlers are components that provide support for belt conveyor systems. They are not excavating or dumping equipment, nor are they specifically used in hoes.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 95,
+      "id": 6145,
+      "question": "Hoe is primarily used to excavate ..........",
+      "question_image": null,
+      "options": {
+        "A": "below the natural surface of the ground on which the machine rests",
+        "B": "trenches requiring precise control of depth",
+        "C": "pits of basements requiring precise control of depth",
+        "D": "all the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because a hoe is versatile and can be used for excavating below the natural surface, in trenches, and for pits requiring precise depth control. Thus, all options are valid applications of a hoe.",
+      "difficulty": 2
+    },
+    {
+      "number": 96,
+      "id": 6144,
+      "question": "<p>Which of the following is not another name of Hoe?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Backhoe</p>",
+        "B": "<p>Back-shovel</p>",
+        "C": "<p>Pull shoval</p>",
+        "D": "<p>Trenching machine</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 6229,
+      "question": "Grader is used mainly for ..........",
+      "question_image": null,
+      "options": {
+        "A": "trimming and finishing",
+        "B": "shaping and finishing",
+        "C": "finishing and shaping",
+        "D": "finishing, shaping and trimming"
+      },
+      "correct_answer": "D",
+      "solution": "A grader is used mainly for finishing, shaping, and trimming surfaces. Its versatility allows it to perform multiple tasks, making it essential in construction and road maintenance.",
+      "difficulty": 2
+    },
+    {
+      "number": 98,
+      "id": 6195,
+      "question": "Weight-batching proceeds on ..........",
+      "question_image": null,
+      "options": {
+        "A": "the assumption of the declared weight in each bag of cement",
+        "B": "weighing the contents of each bag",
+        "C": "accurately estimating the weight of each material to be used in each batch",
+        "D": "the assumption of correct dry weight of each size range of each material and the weight of water"
+      },
+      "correct_answer": "C",
+      "solution": "Weight-batching relies on accurately estimating the weight of each material to ensure the correct proportions in a batch. This is critical for maintaining quality and consistency in construction materials.",
+      "difficulty": 2
+    },
+    {
+      "number": 99,
+      "id": 6110,
+      "question": "For three-dimensional movement of a weight, which one of the following is most suitable?",
+      "question_image": null,
+      "options": {
+        "A": "Chain hoist",
+        "B": "Winch",
+        "C": "Crane",
+        "D": "Jack"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a crane is the most suitable equipment for three-dimensional movement of a weight, allowing for lifting, lowering, and horizontal movement.",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 5543,
+      "question": "The horse power of driving motor of a 5 cubic metre concrete mixer would be about ..........",
+      "question_image": null,
+      "options": {
+        "A": "1 HP",
+        "B": "5 HP",
+        "C": "15 HP",
+        "D": "25 HP"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because a 5 cubic metre concrete mixer typically requires about 5 to 15 horsepower to operate efficiently. Given the size, 5 HP is a reasonable estimate for the driving motor.",
+      "difficulty": 2
+    },
+    {
+      "number": 101,
+      "id": 3212,
+      "question": "A golden rule for the procurement of construction stores is that",
+      "question_image": null,
+      "options": {
+        "A": "half of the construction stores should be at work site and half under procurement",
+        "B": "two-third of the construction stores should be at work site and one-third under procurement",
+        "C": "three-fourth of the construction stores should be at work site and one-fourth under procurement",
+        "D": "whole of the construction stores should be at work site"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 6386,
+      "question": "<p>Which of the following excavators is most suitable for digging under water?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Dragline</p>",
+        "B": "<p>Hoe</p>",
+        "C": "<p>Clam shell</p>",
+        "D": "<p>Dipper shovel</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because a dragline excavator is specifically designed for underwater operations. It uses a bucket attached to a wire rope to dig and remove material from below the water surface, making it ideal for such tasks. Other options like the hoe and clam shell are less effective in underwater conditions.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 103,
+      "id": 6351,
+      "question": "The most suitable type of equipment for compaction of cohesive soils is ..........",
+      "question_image": null,
+      "options": {
+        "A": "smooth-wheeled rollers",
+        "B": "vibratory rollers",
+        "C": "sheep foot rollers",
+        "D": "tampers"
+      },
+      "correct_answer": "C",
+      "solution": "The most suitable type of equipment for compaction of cohesive soils is the sheep foot roller, which is why the correct answer is C. This equipment effectively compacts cohesive materials.",
+      "difficulty": 2
+    },
+    {
+      "number": 104,
+      "id": 6097,
+      "question": "Trenching machines cannot be used for ..........",
+      "question_image": null,
+      "options": {
+        "A": "rocks",
+        "B": "hard clay",
+        "C": "muddy clay",
+        "D": "loose material"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because trenching machines are not effective for rocks, which are too hard and dense for these machines to efficiently excavate.",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 6083,
+      "question": "Sand is produced by crushing in ..........",
+      "question_image": null,
+      "options": {
+        "A": "hammer mill",
+        "B": "ball mill",
+        "C": "gyrator",
+        "D": "jaw crusher"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because a ball mill is specifically designed for grinding materials into fine powder, making it suitable for producing sand through crushing processes.",
+      "difficulty": 1
+    },
+    {
+      "number": 106,
+      "id": 6033,
+      "question": "Which information has least bearing on the selection of the pump?",
+      "question_image": null,
+      "options": {
+        "A": "Capacity in litres per minute",
+        "B": "Nature of liquid to be handled",
+        "C": "Suction lift",
+        "D": "Use of pumped fluid"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the use of the pumped fluid has the least bearing on pump selection compared to capacity, nature of the liquid, and suction lift. While all factors are important, the specific application of the fluid is less critical in determining pump type.",
+      "difficulty": 2
+    },
+    {
+      "number": 107,
+      "id": 5552,
+      "question": "The most suitable type of equipment for compaction of cohesive soils is ..........",
+      "question_image": null,
+      "options": {
+        "A": "smooth-wheeled roller",
+        "B": "vibratory roller",
+        "C": "sheeps foot roller",
+        "D": "tamper"
+      },
+      "correct_answer": "C",
+      "solution": "The sheeps foot roller is the most suitable for compaction of cohesive soils due to its ability to penetrate and compact the soil effectively. Its design allows for better handling of moisture and density in cohesive materials, confirming that C is the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 108,
+      "id": 5551,
+      "question": "<p>Which one of the following rollers is suitable for soil cement stabilized road construction?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>vibratory roller</p>",
+        "B": "<p>Sheep foot roller</p>",
+        "C": "<p>Pneumatic roller</p>",
+        "D": "<p>Smooth wheel roller</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Vibratory rollers are highly effective for compacting soil cement, as they use both static weight and dynamic vibratory forces to reduce air voids and increase the material's density. This makes them ideal for the stabilization process required in road construction, ensuring the structural integrity of the stabilized roadbed. thus making A the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 109,
+      "id": 5550,
+      "question": "Bottom-dump wagons are suitable for handling which of the following ..........",
+      "question_image": null,
+      "options": {
+        "A": "wet sticky clay",
+        "B": "sand and gravel",
+        "C": "quarry rocks",
+        "D": "any type of material"
+      },
+      "correct_answer": "B",
+      "solution": "Bottom-dump wagons are specifically designed for transporting loose materials like sand and gravel. They allow for quick unloading, making them ideal for these types of materials, which is why the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 110,
+      "id": 5545,
+      "question": "Which of the following equipments is not used for hauling ..........",
+      "question_image": null,
+      "options": {
+        "A": "tractors",
+        "B": "bulldozers",
+        "C": "dragline",
+        "D": "scrapers"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because scrapers are primarily used for moving material rather than hauling. Tractors, bulldozers, and draglines are designed for hauling tasks.",
+      "difficulty": 2
+    },
+    {
+      "number": 111,
+      "id": 5553,
+      "question": "A crusher which can be used as either primary or secondary crusher is ..........",
+      "question_image": null,
+      "options": {
+        "A": "hammer mill",
+        "B": "jaw crusher",
+        "C": "gyrator crusher",
+        "D": "cone crusher"
+      },
+      "correct_answer": "A",
+      "solution": "The hammer mill can function as both a primary and secondary crusher, making it versatile for different stages of crushing. Its design allows for the processing of various materials, which is why A is the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 112,
+      "id": 5544,
+      "question": "Material used for the construction of load bearing piles is ..........",
+      "question_image": null,
+      "options": {
+        "A": "wood",
+        "B": "concrete",
+        "C": "steel",
+        "D": "any of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because load bearing piles can be constructed from various materials including wood, concrete, and steel, depending on the specific requirements of the project.",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 6109,
+      "question": "Bottom dump wagons are not suitable for ..........",
+      "question_image": null,
+      "options": {
+        "A": "sand",
+        "B": "gravels",
+        "C": "lump of wet clay",
+        "D": "surkhi"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because bottom dump wagons are not suitable for handling lumps of wet clay, which can clog and hinder the dumping mechanism.",
+      "difficulty": 2
+    },
+    {
+      "number": 114,
+      "id": 3179,
+      "question": "<p>The chart which gives an estimate about the amount of materials handling between various work stations is known as</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>flow chart</p>",
+        "B": "<p>process chart</p>",
+        "C": "<p>travel chart</p>",
+        "D": "<p>operation chart</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 6443,
+      "question": "<p>Which of the following surfaces will give highest rolling resistance for a rubber tyred vehicle?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Concrete</p>",
+        "B": "<p>Loose sand</p>",
+        "C": "<p>Asphalt</p>",
+        "D": "<p>Firm earth</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because loose sand provides the highest rolling resistance due to its unstable surface, which increases friction and energy loss compared to more solid surfaces like concrete or asphalt.</p>",
+      "difficulty": 2
+    }
+  ]
+}

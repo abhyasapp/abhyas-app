@@ -1,0 +1,1088 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Index properties of soil",
+  "chapter_id": 228,
+  "count": 72,
+  "questions": [
+    {
+      "number": 1,
+      "id": 4989,
+      "question": "<p>Stability analysis shall be made considering ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>total stresses</p>",
+        "B": "<p>normal stresses</p>",
+        "C": "<p>effective stresses</p>",
+        "D": "<p>shear stresses</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Stability analysis must consider effective stresses because they account for the interstitial water pressure within the soil. Effective stress is defined as \\(\\sigma\\)' = \\(\\sigma\\) - u { where \\(\\sigma\\) is the total stress and } u is the pore water pressure. This concept is crucial for understanding soil behavior under load and ensuring stability.}</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 2,
+      "id": 5104,
+      "question": "The drop of the cup for the liquid limit determination is ..........",
+      "question_image": null,
+      "options": {
+        "A": "10 mm",
+        "B": "11 mm",
+        "C": "12 mm",
+        "D": "13 mm"
+      },
+      "correct_answer": "A",
+      "solution": "The drop of the cup for the liquid limit determination is standardized at 10 mm. This measurement is crucial for assessing the consistency of fine-grained soils, making A the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 5086,
+      "question": "Cohesionless soils are ..........",
+      "question_image": null,
+      "options": {
+        "A": "sands",
+        "B": "clays",
+        "C": "silts",
+        "D": "silt and clays"
+      },
+      "correct_answer": "A",
+      "solution": "Cohesionless soils are primarily composed of sands, which do not exhibit significant cohesion between particles. In contrast, clays and silts have cohesive properties. Thus, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 5074,
+      "question": "The soil which contains 'finest particles' is ..........",
+      "question_image": null,
+      "options": {
+        "A": "silt",
+        "B": "gravel",
+        "C": "clay",
+        "D": "sand"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because clay is defined as soil that contains the finest particles, typically less than 0.002 mm in diameter.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 5073,
+      "question": "Honey combed structure is found in ..........",
+      "question_image": null,
+      "options": {
+        "A": "gravels",
+        "B": "coarse sands",
+        "C": "fine silts and clays",
+        "D": "highly plastic clays"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because honeycombed structures are typically found in fine silts and clays, where the fine particles allow for such formations.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 5063,
+      "question": "The maximum water content of a saturated soil at which a reduction in its moisture does not cause a decrease in volume of the soil, is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "liquid limit",
+        "B": "plastic limit",
+        "C": "elastic limit",
+        "D": "shrinkage limit"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the shrinkage limit is the maximum water content at which a reduction in moisture does not lead to a decrease in soil volume. It represents the transition point from saturated to unsaturated conditions without volume change.",
+      "difficulty": 2
+    },
+    {
+      "number": 7,
+      "id": 5052,
+      "question": "The property of the soil which permits it to be deformed rapidly without volume change, rupture and elastic rebound is termed as ........",
+      "question_image": null,
+      "options": {
+        "A": "ductility",
+        "B": "malleability",
+        "C": "elasticity",
+        "D": "plasticity"
+      },
+      "correct_answer": "D",
+      "solution": "The property of soil that allows it to deform rapidly without volume change, rupture, and elastic rebound is termed plasticity. This property is crucial for understanding soil behavior under stress.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 5047,
+      "question": "Clays generally exhibit plasticity property when they are mixed with ...........",
+      "question_image": null,
+      "options": {
+        "A": "kerosene",
+        "B": "oil",
+        "C": "HCl",
+        "D": "water"
+      },
+      "correct_answer": "D",
+      "solution": "Clays exhibit plasticity when mixed with water. The addition of water allows clay particles to slide past one another, creating a malleable consistency that is essential for plastic behavior, unlike other substances like kerosene or HCl.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 5043,
+      "question": "<p>The consistency index is given by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{w_p - w}{I_p}\\)</p>",
+        "B": "<p>\\(\\frac{w_L - w}{I_p}\\)</p>",
+        "C": "<p>\\(\\frac{w_L - w_p}{I_p}\\)</p>",
+        "D": "<p>\\(\\frac{w - w_p}{I_p}\\)</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The consistency index is defined as \\(\\frac{w_L - w}{I_p}\\), where ext{CI} represents the consistency index, ext{w_L} is the liquid limit, ext{w} is the water content, and ext{I_p} is the plasticity index. This formula indicates how far the current water content is from the liquid limit in relation to the plasticity index.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 10,
+      "id": 5035,
+      "question": "If a soil suffers a change in volume by the application of external loads but recovers its volume immediately after the load gets removed, such a soil is termed as ............",
+      "question_image": null,
+      "options": {
+        "A": "compressible soil",
+        "B": "plastic soil",
+        "C": "elastic soil",
+        "D": "perfect soil"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a soil that recovers its volume immediately after the load is removed is termed elastic soil. This behavior indicates that the soil can deform under load and return to its original state, characteristic of elastic materials.",
+      "difficulty": 2
+    },
+    {
+      "number": 11,
+      "id": 5029,
+      "question": "The maximum compaction for any given water content corresponds to a per cent air-voids equal to ..........",
+      "question_image": null,
+      "options": {
+        "A": "0",
+        "B": "1.0",
+        "C": "0.1",
+        "D": "can't say"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the maximum compaction for any given water content corresponds to a per cent air-voids equal to 0. This means that at maximum compaction, the soil is fully dense with no air voids present.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 4994,
+      "question": "<p>The liquidity index is given as ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{w - P.L}{P.I.}\\)</p>",
+        "B": "<p>\\(\\frac{w + P.L}{P.I.}\\)</p>",
+        "C": "<p>\\(\\frac{P.I.}{w - P.L.}\\)</p>",
+        "D": "<p>\\(\\frac{P.I.}{w + P.L.}\\)</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The liquidity index is defined as \\(\\frac{w - P.L}{P.I.}\\), where extit{w} is the water content, extit{P.L} is the plastic limit, and extit{P.I.} is the plasticity index. This formula indicates the consistency of soil.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 4973,
+      "question": "<p>The value of compression index for a remoulded sample whose liquid limit is 40% is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.021</p>",
+        "B": "<p>0.027</p>",
+        "C": "<p>0.21</p>",
+        "D": "<p>0.27</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>\\section*{Concept}</p><p>For undisturbed low to medium sensitivity soils, the coefficient of compression or compression index (Terzaghi and Peck empirical index) is:</p><p>\\[<br>C_c = 0.009(w_L - 10)<br>\\]</p><p>For disturbed low to medium sensitive soil (Skempton's empirical index):</p><p>\\[<br>C_c = 0.007(w_L - 10)<br>\\]</p><p>Liquid limit of soil is given as \\(40\\)%.</p><p>\\[<br>C_c = 0.007(40 - 10)<br>\\]</p><p>\\[<br>C_c = 0.007 \\times 30<br>\\]</p><p>\\[<br>C_c = 0.21<br>\\]</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 14,
+      "id": 4970,
+      "question": "<p>The coefficient of permeability is proportional to void ratio as ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>e</p>",
+        "B": "<p>\\(\\frac{1}{e^3}\\)</p>",
+        "C": "<p>\\(\\frac{e^3}{1 + e}\\)</p>",
+        "D": "<p>\\(\\frac{e}{1 + e^2}\\)</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The coefficient of permeability is influenced by the void ratio, and it is expressed as\\(\\frac{e^3}{1 + e}\\). This relationship shows that option C is correct.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 15,
+      "id": 4967,
+      "question": "Submerged unit weight of soil is equal to the saturated density ...",
+      "question_image": null,
+      "options": {
+        "A": "plus unit weight of water",
+        "B": "minus unit weight of water",
+        "C": "multiplied by unit weight of water",
+        "D": "divided by unit weight of water"
+      },
+      "correct_answer": "B",
+      "solution": "The submerged unit weight of soil is calculated by subtracting the unit weight of water from the saturated density of the soil. This accounts for the buoyant force acting on the soil when submerged, thus the correct answer is B.",
+      "difficulty": 2
+    },
+    {
+      "number": 16,
+      "id": 4956,
+      "question": "When a static load is applied, the consolidation is fast the case of ..........",
+      "question_image": null,
+      "options": {
+        "A": "clays",
+        "B": "silty clays",
+        "C": "sandy silts",
+        "D": "sands"
+      },
+      "correct_answer": "D",
+      "solution": "When a static load is applied, consolidation occurs more rapidly in sands compared to clays and silty clays due to their larger particle size and higher permeability. Sands allow for quicker drainage of pore water, facilitating faster consolidation. Therefore, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 17,
+      "id": 5132,
+      "question": "<p>The shrinkage index is equal to ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>liquid limit + plastic limit</p>",
+        "B": "<p>plastic limit - liquid limit</p>",
+        "C": "<p>plastic limit - shrinkage limit</p>",
+        "D": "<p>shrinkage limit - liquid limit</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>\\[<br>\\boxed{I_s = w_P - w_S}<br>\\]</p><p>\\[<br>w_P = \\text{Plastic Limit}<br>\\]</p><p>\\[<br>w_S = \\text{Shrinkage Limit}<br>\\]</p><p>\\[<br>\\boxed{\\text{Shrinkage Index}=\\text{Plastic Limit}-\\text{Shrinkage Limit}}<br>\\]</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 18,
+      "id": 5133,
+      "question": "The flow index in soils indicates the ............",
+      "question_image": null,
+      "options": {
+        "A": "ratio of liquid limit to plastic limit",
+        "B": "variation of liquid limit",
+        "C": "variation of plastic limit",
+        "D": "shear strength variation with water content"
+      },
+      "correct_answer": "D",
+      "solution": "The flow index in soils is a measure of how the shear strength of a soil varies with water content. It indicates the change in consistency and behavior of the soil as it transitions from a plastic to a liquid state. Thus, option D is correct as it accurately describes this relationship.",
+      "difficulty": 2
+    },
+    {
+      "number": 19,
+      "id": 5135,
+      "question": "The activity of clay is defined as the ratio of ............",
+      "question_image": null,
+      "options": {
+        "A": "liquid limit to plastic limit",
+        "B": "liquidity index to plasticity index",
+        "C": "plasticity index to clay fraction",
+        "D": "plasticity index to shrinkage index"
+      },
+      "correct_answer": "C",
+      "solution": "The activity of clay is defined as the ratio of the plasticity index to the clay fraction. This ratio provides insight into the behavior of the clay in terms of its plasticity. Therefore, option C is correct as it accurately reflects the definition of clay activity.",
+      "difficulty": 2
+    },
+    {
+      "number": 20,
+      "id": 4957,
+      "question": "<p>Consolidation theory was enunciated by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Rankine</p>",
+        "B": "<p>Westergaard</p>",
+        "C": "<p>Skempton</p>",
+        "D": "<p>Terzaghi</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Consolidation theory, which explains the process of soil settlement due to the expulsion of pore water, was enunciated by Karl Terzaghi. He is often referred to as the father of soil mechanics, making option D the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 21,
+      "id": 5046,
+      "question": "<p>The deformations of soils under a strip footing are ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>one dimensional</p>",
+        "B": "<p>two dimensional</p>",
+        "C": "<p>three dimensional</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The type of soil deformation depends on the geometry of the footing:</p><ul><li><strong>Strip footing:</strong> It is assumed to be infinitely long compared to its width. Therefore, there is negligible deformation along its length, and the soil deforms only in the <strong>vertical</strong> and <strong>transverse</strong> directions. Hence, the deformation is <strong>two-dimensional (plane strain condition)</strong>.</li><li><strong>Square footing / Circular footing:</strong> Soil deforms in all three directions, resulting in <strong>three-dimensional</strong> deformation.</li><li><strong>Oedometer test:</strong> Soil deformation is <strong>one-dimensional</strong>, as lateral deformation is prevented.</li></ul><figure class=\"table\"><table><thead><tr><th>Foundation Type</th><th>Soil Deformation</th></tr></thead><tbody><tr><td>Strip footing</td><td><strong>Two-dimensional</strong></td></tr><tr><td>Square/Circular footing</td><td>Three-dimensional</td></tr><tr><td>Oedometer test</td><td>One-dimensional</td></tr></tbody></table></figure>",
+      "difficulty": 2
+    },
+    {
+      "number": 22,
+      "id": 5017,
+      "question": "<p>The type of shear failure that is expected for a dense sand (or) a stiff clay is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>general shear failure</p>",
+        "B": "<p>local shear failure</p>",
+        "C": "<p>punching shear failure</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p><i><strong>General shear failure-&nbsp;</strong></i></p><p>This type of failure is seen in dense and stiff soil. The following are some characteristics of general shear failure.&nbsp;</p><ul><li>Continuous, well-defined, and distinct failure surface develops between the edge of the footing and the ground surface.&nbsp;</li><li>Dense or stiff soil that undergoes low compressibility experiences this failure.&nbsp;</li><li>Continuous bulging of shear mass adjacent to footing is visible.&nbsp;</li></ul><p><i><strong>Local shear failure</strong></i>- This type of failure is seen in relatively loose and soft soil. The following are some characteristics of general shear failure.&nbsp;</p><ul><li>A significant compression of soil below the footing and partial development of plastic equilibrium is observed.&nbsp;</li><li>Failure is not sudden and there is no tilting of footing.&nbsp;</li><li>The failure surface does not reach the ground surface and a slight bulging of soil around the footing is observed.</li></ul><p>&nbsp;<i><strong>Punching Shear Failure</strong></i>- This type of failure is seen in loose and soft soil and at deeper elevations. The following are some characteristics of general shear failure.&nbsp;</p><ul><li>This type of failure occurs in soil of very high compressibility.&nbsp;</li><li>A failure pattern is not observed.&nbsp;</li><li>Bulging of soil around the footing is absent.</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 23,
+      "id": 5914,
+      "question": "Finest grain particles are contained in __________",
+      "question_image": null,
+      "options": {
+        "A": "fine sand",
+        "B": "silt",
+        "C": "clay",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "Clay consists of the finest grain particles, typically less than 0.002 mm in diameter. This small size contributes to its high plasticity and ability to retain water, distinguishing it from other soil types. Therefore, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 24,
+      "id": 5816,
+      "question": "The ratio of the unit weight of soil solids to that of water is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "void ratio",
+        "B": "porosity",
+        "C": "specific gravity",
+        "D": "degree of saturation"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because specific gravity is defined as the ratio of the unit weight of soil solids to that of water. This ratio helps in understanding the density of soil materials.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 5767,
+      "question": "A fine grained soil ............",
+      "question_image": null,
+      "options": {
+        "A": "has low permeability",
+        "B": "has high compressibility",
+        "C": "may or may not be plastic",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because fine-grained soils are characterized by low permeability, high compressibility, and varying plasticity, making all options applicable.",
+      "difficulty": 2
+    },
+    {
+      "number": 26,
+      "id": 5704,
+      "question": "<p>The ratio of the liquid limit minus the natural content of a soil to its plasticity index, is known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>toughness index</p>",
+        "B": "<p>liquidity index</p>",
+        "C": "<p>flow index</p>",
+        "D": "<p>relative consistency</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 27,
+      "id": 5679,
+      "question": "The maximum size of grains of silts is about ............",
+      "question_image": null,
+      "options": {
+        "A": "0.06 mm",
+        "B": "0.2 mm",
+        "C": "0.5 mm",
+        "D": "1 mm"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the maximum size of grains classified as silt is approximately 0.06 mm, which distinguishes it from finer clay particles and coarser sand particles.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 5676,
+      "question": "<p>The symbol OH indicates ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>other soils</p>",
+        "B": "<p>clay of high plasticity</p>",
+        "C": "<p>organic silts and organic silts of high plasticity</p>",
+        "D": "<p>silt of high plasticity</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To solve this, we recognize that the symbol OH indicates organic silts and organic silts of high plasticity. This classification is important for understanding the behavior of these soil types in engineering applications.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 29,
+      "id": 5675,
+      "question": "<p>The symbol CL indicates ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>silts</p>",
+        "B": "<p>clays</p>",
+        "C": "<p>inorganic clays</p>",
+        "D": "<p>organic clays</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In the Unified Soil Classification System (USCS), CL represents inorganic clays of low plasticity (lean clays).</p><ul><li>C = Clay</li><li>L = Low plasticity</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 5590,
+      "question": "In the field, coarse grained soils and fine grained soils are distinguished based on ............",
+      "question_image": null,
+      "options": {
+        "A": "the water content",
+        "B": "the specific gravity",
+        "C": "the colour",
+        "D": "appearance of individual grains to the naked eye"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because coarse grained soils and fine grained soils are distinguished based on the appearance of individual grains to the naked eye. Coarse grained soils have larger particles, while fine grained soils consist of smaller particles that are not easily visible.",
+      "difficulty": 2
+    },
+    {
+      "number": 31,
+      "id": 5218,
+      "question": "When the steady seepage occurs in an isotropic soil, the head causing the flow satisfies the following equation ............",
+      "question_image": null,
+      "options": {
+        "A": "Darcy's equation",
+        "B": "Hazen's equation",
+        "C": "Laplace's equation",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because when steady seepage occurs in isotropic soil, the head causing the flow satisfies Laplace's equation. This equation describes the relationship between hydraulic head and flow in porous media, ensuring that the flow is steady and uniform.",
+      "difficulty": 2
+    },
+    {
+      "number": 32,
+      "id": 5196,
+      "question": "Sensitivity of a clayey soil is defined as ..........",
+      "question_image": null,
+      "options": {
+        "A": "ratio of strength of an undisturbed soil sample to that of a remoulded sample",
+        "B": "ratio of strength of remoulded soil sample to that of an undisturbed soil sample",
+        "C": "ratio of deviator load to cross sectional area",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "Sensitivity of clayey soil is defined as the ratio of the strength of an undisturbed soil sample to that of a remoulded sample. This ratio indicates how much the soil's strength decreases when disturbed, reflecting its sensitivity to changes.",
+      "difficulty": 2
+    },
+    {
+      "number": 33,
+      "id": 5150,
+      "question": "When the plastic limit is equal to or greater than the liquid limit, then the plasticity index is ............",
+      "question_image": null,
+      "options": {
+        "A": "negative",
+        "B": "zero",
+        "C": "one",
+        "D": "more than one"
+      },
+      "correct_answer": "B",
+      "solution": "When the plastic limit is equal to or greater than the liquid limit, the plasticity index is zero. This indicates that the soil is at its boundary between plastic and liquid states, thus the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 5146,
+      "question": "Kaolinite, Illite and Montmorillonite represent ..........",
+      "question_image": null,
+      "options": {
+        "A": "residual soils",
+        "B": "cohesionless soils",
+        "C": "structural arrangement of soils",
+        "D": "clay minerals"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because Kaolinite, Illite, and Montmorillonite are all types of clay minerals, which are characterized by their fine particle size and specific chemical compositions.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 4949,
+      "question": "Coefficient of permeability of a soil ..........",
+      "question_image": null,
+      "options": {
+        "A": "increases with the decrease in temperature",
+        "B": "increases with the increase in temperature",
+        "C": "does not depend upon temperature",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the coefficient of permeability of soil increases with the increase in temperature. Higher temperatures reduce the viscosity of water, allowing it to flow more easily through the soil's pores, thus increasing permeability.",
+      "difficulty": 2
+    },
+    {
+      "number": 36,
+      "id": 4945,
+      "question": "Specific gravity of soil is ...",
+      "question_image": null,
+      "options": {
+        "A": "same for clays and sands",
+        "B": "determined by hydrometer",
+        "C": "less than 2.0 for most soils",
+        "D": "more than 2.5 for most soils"
+      },
+      "correct_answer": "D",
+      "solution": "The specific gravity of most soils is generally more than 2.5, as it reflects the density of soil particles, which are typically denser than water. This is particularly true for mineral soils, making option D the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 4943,
+      "question": "<p>The ratio of volume of air \\(V_a\\) to the volume of voids \\(V_v\\) is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>degree of saturation</p>",
+        "B": "<p>degree of aeration</p>",
+        "C": "<p>air content</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The ratio of the volume of air to the volume of voids is defined as the air content. This indicates how much of the void space in the soil is filled with air, making C the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 38,
+      "id": 4833,
+      "question": "<p>The symbol SC indicates .......…</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>sands</p>",
+        "B": "<p>sandy clay</p>",
+        "C": "<p>clay sands</p>",
+        "D": "<p>clays</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the symbol SC indicates clay sands. This classification highlights the presence of sand within clay, influencing its behavior under load.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 4830,
+      "question": "The ratio of plasticity index to clay fraction is known as ............",
+      "question_image": null,
+      "options": {
+        "A": "activity ratio",
+        "B": "flow index",
+        "C": "liquidity index",
+        "D": "toughness index"
+      },
+      "correct_answer": "A",
+      "solution": "The ratio of plasticity index to clay fraction is referred to as the activity ratio. This ratio helps in classifying the clay's behavior and its engineering properties. Therefore, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 4818,
+      "question": "<p>A soil which does not permit the passage or seepage of any permeant through its void known as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>solid soil</p>",
+        "B": "<p>heard soil</p>",
+        "C": "<p>impermeable soil</p>",
+        "D": "<p>acetone</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because an impermeable soil is defined as a type of soil that does not allow the passage or seepage of fluids through its voids. This characteristic is crucial for various engineering and environmental applications, where controlling water movement is essential. Solid soil and heard soil do not specifically refer to this property, while acetone is a chemical and not a type of soil. Therefore, the term that accurately describes soil that restricts fluid movement is impermeable soil.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 41,
+      "id": 4810,
+      "question": "The value of cohesion of a saturated clay will be ............ times the value of unconfined compression strength.",
+      "question_image": null,
+      "options": {
+        "A": "2",
+        "B": "1.0",
+        "C": "0.5",
+        "D": "zero"
+      },
+      "correct_answer": "C",
+      "solution": "The cohesion of saturated clay is typically about 0.5 times the value of unconfined compression strength. This relationship is due to the effective stress principle in soil mechanics, where the strength of saturated clay is influenced by pore water pressure. Hence, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 42,
+      "id": 4808,
+      "question": "<p>The basis for the classification of the grained soils is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>liquid limit</p>",
+        "B": "<p>grain size</p>",
+        "C": "<p>water content</p>",
+        "D": "<p>plasticity chart</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The classification of grained soils is primarily based on plasticity chart. This criterion is fundamental in soil mechanics and helps in understanding the soil's behavior and suitability for various engineering applications.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 4765,
+      "question": "Theoretically, the void ratio in a soil can have a value of ..........",
+      "question_image": null,
+      "options": {
+        "A": "more than one only",
+        "B": "less than one only",
+        "C": "equal to one",
+        "D": "can be less (or) more than one"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because theoretically, the void ratio in soil can be less than or more than one. This reflects the relationship between the volume of voids and the volume of solids in the soil.",
+      "difficulty": 2
+    },
+    {
+      "number": 44,
+      "id": 4763,
+      "question": "<p>Density index for a natural soil is used to express ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>percentage voids</p>",
+        "B": "<p>relative compactness</p>",
+        "C": "<p>shear strength of clays</p>",
+        "D": "<p>specific gravity</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The density index is a measure of the relative density of a soil, which indicates how compacted the soil is compared to its loosest and densest states. It is defined as the ratio of the difference between the maximum and the current void ratio to the difference between the maximum and minimum void ratios. This ratio effectively expresses the relative compactness of the soil, making option B the correct answer.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 45,
+      "id": 4760,
+      "question": "The unconfined compressive strength of a hard clay is ..........",
+      "question_image": null,
+      "options": {
+        "A": "10 to 25 kN/m²",
+        "B": "25 to 150 kN/m²",
+        "C": "150 to 400 kN/m²",
+        "D": "above 400 kN/m²"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the unconfined compressive strength of hard clay is generally above 400 kN/m². This indicates its high load-bearing capacity, making it suitable for various engineering applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 4750,
+      "question": "<p>The specific gravity of soil solids is determined by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>pycnometer method</p>",
+        "B": "<p>hydrometer analysis</p>",
+        "C": "<p>sieve analysis</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The specific gravity of soil solids is primarily determined using the pycnometer method, which involves measuring the weight of a known volume of soil solids and comparing it to the weight of an equal volume of water. This method is accurate and widely accepted for determining the specific gravity, which is essential for various geotechnical calculations. While hydrometer analysis and sieve analysis are important for other soil properties, they do not directly measure specific gravity. Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 4749,
+      "question": "The water content of soils can be accurately determined by ..........",
+      "question_image": null,
+      "options": {
+        "A": "sand bath method",
+        "B": "calcium carbide method",
+        "C": "oven drying method",
+        "D": "Pycnometer method"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the oven drying method is the most accurate technique for determining the water content of soils, as it completely removes moisture.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 4728,
+      "question": "The property a soil which is of great importance in finding settlement of structures, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "permeability",
+        "B": "shear strength",
+        "C": "consolidation",
+        "D": "compressibility"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because consolidation is a critical property of soil that determines its settlement behavior under load, reflecting the ability of soil to decrease in volume over time as pore water is expelled.",
+      "difficulty": 2
+    },
+    {
+      "number": 49,
+      "id": 4726,
+      "question": "Expansion of soils under shear is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "liquefaction",
+        "B": "volumetric deformation",
+        "C": "critical expansion",
+        "D": "dilatancy"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the expansion of soils under shear is known as dilatancy, which describes the increase in volume that occurs when a soil is subjected to shear stress.",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 4637,
+      "question": "<p>Stoke's law is used to determine the ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>specific gravity of soil solids</p>",
+        "B": "<p>density of soil suspension</p>",
+        "C": "<p>grain size distribution of those soils whose grain size is finer than 0.075 mm</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Stoke's law is primarily used to determine the grain size distribution of soils, particularly for particles finer than 0.075 mm. This is because Stoke's law relates the settling velocity of particles in a fluid to their size, allowing for accurate analysis of fine-grained soils.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 51,
+      "id": 4632,
+      "question": "<p>Hydrometer is a device which is used to measure ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>temperature of liquids</p>",
+        "B": "<p>density of liquids</p>",
+        "C": "<p>specific gravity of liquids</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because a hydrometer measures the specific gravity (or relative density) of liquids, indicating how heavy a liquid is compared to water, based on Archimedes' principle of buoyancy, helping determine properties like sugar content in brewing or salinity in marine applications. &nbsp;</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 4631,
+      "question": "The most commonly used specific gravity of a soil in soil mechanics is ........",
+      "question_image": null,
+      "options": {
+        "A": "mass specific gravity",
+        "B": "apparent specific gravity",
+        "C": "grain specific gravity",
+        "D": "bulk specific gravity"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the most commonly used specific gravity of soil in soil mechanics is the grain specific gravity, which refers to the specific gravity of the solid particles of the soil, excluding any voids or water.",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 4840,
+      "question": "<p>A reduction of liquid limit after oven drying to a value less than three-fourth of the liquid limit before oven-drying is an indication of ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>coarse grained soils</p>",
+        "B": "<p>fine grained soils</p>",
+        "C": "<p>organic soils</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Organic soils undergo significant and irreversible changes when oven dried. As a result, their liquid limit decreases considerably after drying. According to the Unified Soil Classification System (USCS) and IS 1498, if the liquid limit after oven drying is less than three-fourths of the liquid limit before oven drying, the soil is classified as {organic}.</p><p>\\[<br>LL_{\\text{oven dried}} &lt; \\frac{3}{4}\\,LL_{\\text{before oven drying}}<br>\\]</p><p>where,</p><p>\\[<br>LL_{\\text{oven dried}} = \\text{Liquid limit after oven drying}<br>\\]</p><p>\\[<br>LL_{\\text{before oven drying}} = \\text{Liquid limit before oven drying}<br>\\]</p><p>Since the given condition satisfies the criterion for organic soils, the correct answer is:</p><p>\\[<br>\\boxed{\\textbf{ Organic soils}}<br>\\]</p><p>{Reference:}<br>&nbsp; &nbsp;IS 1498: Classification and Identification of Soils for General Engineering Purposes.<br>&nbsp; ASTM D2487 -- Unified Soil Classification System (USCS).<br>&nbsp;</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 54,
+      "id": 4842,
+      "question": "According to IS classification, the value of liquid limit for fine grained soils of high compressibility is ............",
+      "question_image": null,
+      "options": {
+        "A": "15%",
+        "B": "35%",
+        "C": "50%",
+        "D": "75%"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because, according to IS classification, fine grained soils of high compressibility have a liquid limit value typically around 50%. This value indicates their ability to retain water and their compressibility characteristics.",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 4843,
+      "question": "The soil sample for the hydrometer analysis is pretreated with the following agent ............",
+      "question_image": null,
+      "options": {
+        "A": "oxidising agent",
+        "B": "reduction agent",
+        "C": "sulphuric agent",
+        "D": "all of the above"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the soil sample for hydrometer analysis is pretreated with an oxidizing agent. This treatment helps in breaking down organic matter, which could interfere with the analysis results.",
+      "difficulty": 2
+    },
+    {
+      "number": 56,
+      "id": 4937,
+      "question": "<p>Water content of a soil can ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>take a value only from 0% to 100%</p>",
+        "B": "<p>less than 0%</p>",
+        "C": "<p>be greater than 100%</p>",
+        "D": "<p>never be greater than 100%</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The water content of a soil can take value greater than 100%, as it represents the ratio of the mass of water to the mass of dry soil. Thus, the correct answer is C.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 4935,
+      "question": "The maximum temperature recommended in the oven dry method for water content determination is ..........",
+      "question_image": null,
+      "options": {
+        "A": "80°C",
+        "B": "100°C",
+        "C": "110°C",
+        "D": "130°C"
+      },
+      "correct_answer": "C",
+      "solution": "The maximum temperature recommended in the oven dry method for water content determination is 110°C. This temperature is sufficient to evaporate water without altering the soil's composition, making C the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 4929,
+      "question": "The liquid limit minus plastic limit is termed as ..........",
+      "question_image": null,
+      "options": {
+        "A": "flow index",
+        "B": "plasticity index",
+        "C": "shrinkage index",
+        "D": "liquidity index"
+      },
+      "correct_answer": "B",
+      "solution": "The plasticity index is defined as the difference between the liquid limit and the plastic limit of a soil. It quantifies the range of moisture content over which the soil exhibits plastic behavior. Thus, the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 4925,
+      "question": "Toughness test is also called as ............",
+      "question_image": null,
+      "options": {
+        "A": "shaking test",
+        "B": "rolling test",
+        "C": "strength test",
+        "D": "dispersion test"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the toughness test is commonly referred to as the rolling test, which evaluates the material's ability to withstand deformation under rolling conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 4912,
+      "question": "Samples from auger boring are ..........",
+      "question_image": null,
+      "options": {
+        "A": "undisturbed samples",
+        "B": "representative samples",
+        "C": "non-representative samples",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because samples obtained from auger boring are often disturbed and may not accurately represent the in-situ conditions. Thus, they are classified as non-representative samples.",
+      "difficulty": 2
+    },
+    {
+      "number": 61,
+      "id": 4908,
+      "question": "Plasticity index is obtained as the difference between ..........",
+      "question_image": null,
+      "options": {
+        "A": "liquid limit and shrinkage limit",
+        "B": "shrinkage limit and plastic limit",
+        "C": "liquid limit and plastic limit",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the plasticity index is defined as the difference between the liquid limit and the plastic limit of a soil. This index indicates the range of moisture content over which the soil behaves plastically.",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 4901,
+      "question": "With reference to shrinkage and swelling, the most active clay mineral is ..........",
+      "question_image": null,
+      "options": {
+        "A": "kaolinite",
+        "B": "montmorillonite",
+        "C": "illite",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "Montmorillonite is the most active clay mineral in terms of shrinkage and swelling due to its high capacity to absorb water and expand. This property makes it significantly more reactive than other clay types, hence the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 4900,
+      "question": "Any change in moisture content of a soil changes ..........",
+      "question_image": null,
+      "options": {
+        "A": "value of angle of shearing resistance",
+        "B": "strength of soil",
+        "C": "amount of compaction required",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because any change in moisture content affects the angle of shearing resistance, the strength of the soil, and the amount of compaction required. Thus, all options are influenced by moisture content.",
+      "difficulty": 2
+    },
+    {
+      "number": 64,
+      "id": 4896,
+      "question": "<p>The relative density of the soil is given by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{e_{max} - e}{e_{max} + e_{min}}\\)</p>",
+        "B": "<p>\\(\\frac{e_{max} - e}{e_{max} - e_{min}}\\)</p>",
+        "C": "<p>\\(\\frac{e_{max} + e}{e_{max} + e_{min}}\\)</p>",
+        "D": "<p>\\(\\frac{e_{max}}{e_{min}}\\)</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the relative density of soil is defined by the formula \\(\\text{Relative Density} = \\frac{e_{\\max} - e}{e_{\\max} - e_{\\min}}\\). This formula compares the void ratio of the soil to its maximum and minimum void ratios, providing a measure of its compactness.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 65,
+      "id": 4894,
+      "question": "In the laboratory determination of SL the volume of the dry soil pat is determined by ..........",
+      "question_image": null,
+      "options": {
+        "A": "oven dry method",
+        "B": "sand bath method",
+        "C": "radiation method",
+        "D": "mercury replacement method"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the volume of the dry soil pat in laboratory determination of shrinkage limit (SL) is typically determined using the mercury replacement method. This method provides accurate measurements of soil volume changes.",
+      "difficulty": 2
+    },
+    {
+      "number": 66,
+      "id": 4893,
+      "question": "The maximum water content at which a reduction in water content does not cause a decrease in volume of soil mass is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "liquid limit",
+        "B": "plastic limit",
+        "C": "shrinkage limit",
+        "D": "ductile limit"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the shrinkage limit is defined as the maximum water content at which a reduction in water content does not lead to a decrease in the volume of the soil mass. This limit is crucial for understanding soil behavior during drying.",
+      "difficulty": 2
+    },
+    {
+      "number": 67,
+      "id": 4888,
+      "question": "The ratio of plasticity index to flow index is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "activity ratio",
+        "B": "liquidity index",
+        "C": "toughness index",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the ratio of the plasticity index to the flow index is known as the toughness index. This index provides insight into the soil's ability to resist deformation under stress.",
+      "difficulty": 2
+    },
+    {
+      "number": 68,
+      "id": 4866,
+      "question": "Neutral stress refers to ............",
+      "question_image": null,
+      "options": {
+        "A": "major principal stress",
+        "B": "minor principal stress",
+        "C": "pore water pressure",
+        "D": "total stress"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because neutral stress refers to pore water pressure within the soil. It is a critical factor in effective stress analysis, influencing soil stability and behavior under loading conditions.",
+      "difficulty": 2
+    },
+    {
+      "number": 69,
+      "id": 4862,
+      "question": "The minimum water content at which the soil just begins to crumble when rolled into threads 3 mm in diameter is known as ............",
+      "question_image": null,
+      "options": {
+        "A": "Shrinkage limit",
+        "B": "plastic limit",
+        "C": "liquid limit",
+        "D": "consistency limit"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the plastic limit is defined as the minimum water content at which soil can be shaped without crumbling. This is crucial for understanding soil behavior in engineering applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 70,
+      "id": 4844,
+      "question": "In a hydrometer analysis the reason for addition of hydrogen peroxide and heating it is to remove ............",
+      "question_image": null,
+      "options": {
+        "A": "water present",
+        "B": "air present",
+        "C": "organic matter",
+        "D": "calcium compounds"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the addition of hydrogen peroxide and heating during hydrometer analysis is specifically aimed at removing organic matter from the soil sample. This step ensures that the analysis focuses on the mineral content without organic interference.",
+      "difficulty": 2
+    },
+    {
+      "number": 71,
+      "id": 4630,
+      "question": "<p>The specific gravity of a soil is the ratio of the unit weight of the soil solids to that of water at a temperature of ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>27°C</p>",
+        "B": "<p>36°C</p>",
+        "C": "<p>4°C</p>",
+        "D": "<p>17°C</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the specific gravity of soil is defined as the ratio of the unit weight of the soil solids to that of water, which is typically measured at a temperature of 27°C, where water has its maximum density.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 4959,
+      "question": "When the consistency index is zero, then the soil is at its ............",
+      "question_image": null,
+      "options": {
+        "A": "elastic limit",
+        "B": "plastic limit",
+        "C": "liquid limit",
+        "D": "semi-solid state"
+      },
+      "correct_answer": "C",
+      "solution": "When the consistency index is zero, it indicates that the soil has reached its liquid limit, where it behaves like a liquid. Therefore, option C is correct as it reflects the state of the soil at this consistency index.",
+      "difficulty": 1
+    }
+  ]
+}

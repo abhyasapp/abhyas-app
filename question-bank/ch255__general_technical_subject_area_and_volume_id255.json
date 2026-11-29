@@ -1,0 +1,488 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Area and Volume",
+  "chapter_id": 255,
+  "count": 32,
+  "questions": [
+    {
+      "number": 1,
+      "id": 1858,
+      "question": "<p>Cumulative error that occur in chaining are proportional to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>L</p>",
+        "B": "<p>\\(\\sqrt{L}\\)</p>",
+        "C": "<p>\\(\\frac{1}{L}\\)</p>",
+        "D": "<p>\\(\\frac{1}{\\sqrt{L}}\\)</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 2,
+      "id": 33879,
+      "question": "Which instrument is commonly used to measure the area of an irregular figure drawn on a map?",
+      "question_image": null,
+      "options": {
+        "A": "Planimeter",
+        "B": "Theodolite",
+        "C": "Dumpy level",
+        "D": "Prismatic compass"
+      },
+      "correct_answer": "A",
+      "solution": "A planimeter is a mechanical or electronic instrument used to determine the area of an irregular figure on a drawing or map by tracing its boundary.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 33880,
+      "question": "The coordinate method of calculating the area of a closed polygon is also known as:",
+      "question_image": null,
+      "options": {
+        "A": "Mid-ordinate method",
+        "B": "Shoelace method",
+        "C": "Radiation method",
+        "D": "Levelling method"
+      },
+      "correct_answer": "B",
+      "solution": "The coordinate or shoelace method calculates the area of a polygon using the coordinates of its consecutive vertices. It is useful for calculating the area of surveyed land parcels.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 33881,
+      "question": "The area of a triangular plot having base 40 m and perpendicular height 25 m is:",
+      "question_image": null,
+      "options": {
+        "A": "500 m²",
+        "B": "1000 m²",
+        "C": "250 m²",
+        "D": "750 m²"
+      },
+      "correct_answer": "A",
+      "solution": "The area of a triangle is calculated using \\(A=\\frac{1}{2}bh\\). Therefore, \\(A=\\frac{1}{2}\\times40\\times25=500\\text{ m}^2\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 33882,
+      "question": "The mean ordinate method is suitable for calculating the area of a plot when:",
+      "question_image": null,
+      "options": {
+        "A": "The boundary is divided into equal intervals",
+        "B": "Only the perimeter is known",
+        "C": "Only the radius is known",
+        "D": "The plot has no boundary"
+      },
+      "correct_answer": "A",
+      "solution": "In the mean ordinate method, the base length is multiplied by the average of the measured ordinates. It is particularly convenient when ordinates are taken at equal intervals along a baseline.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 33883,
+      "question": "The area by the mean ordinate method is calculated using:",
+      "question_image": null,
+      "options": {
+        "A": "\\(A=L\\times\\frac{\\sum O}{n}\\)",
+        "B": "\\(A=\\frac{L}{2}(O_1+O_n)\\)",
+        "C": "\\(A=\\pi r^2\\)",
+        "D": "\\(A=\\frac{L}{3}\\sum O\\)"
+      },
+      "correct_answer": "A",
+      "solution": "The mean ordinate method uses \\(A=L\\times O_{\\text{mean}}\\), where L is the baseline length and the mean ordinate is the sum of all measured ordinates divided by their number.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 33884,
+      "question": "Which method is commonly used to calculate the volume of earthwork from two consecutive cross-sections?",
+      "question_image": null,
+      "options": {
+        "A": "Average end area method",
+        "B": "Mean ordinate method",
+        "C": "Compass method",
+        "D": "Radiation method"
+      },
+      "correct_answer": "A",
+      "solution": "The average end area method estimates earthwork volume by taking the average of the cross-sectional areas at two consecutive sections and multiplying it by the distance between them.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 33885,
+      "question": "The formula for calculating volume by the average end area method is:",
+      "question_image": null,
+      "options": {
+        "A": "\\(V=\\frac{L}{2}(A_1+A_2)\\)",
+        "B": "\\(V=\\frac{L}{3}(A_1+A_2)\\)",
+        "C": "\\(V=L(A_1-A_2)\\)",
+        "D": "\\(V=\\frac{L}{6}(A_1+A_2)\\)"
+      },
+      "correct_answer": "A",
+      "solution": "The average end area formula is \\(V=\\frac{L}{2}(A_1+A_2)\\), where A₁ and A₂ are the cross-sectional areas at the two ends and L is the distance between them.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 33886,
+      "question": "The prismoidal formula for calculating earthwork volume is:",
+      "question_image": null,
+      "options": {
+        "A": "\\(V=\\frac{L}{2}(A_1+A_2)\\)",
+        "B": "\\(V=\\frac{L}{6}(A_1+4A_m+A_2)\\)",
+        "C": "\\(V=L(A_1+A_2)\\)",
+        "D": "\\(V=\\frac{L}{3}(A_1+A_m+A_2)\\)"
+      },
+      "correct_answer": "B",
+      "solution": "The prismoidal formula is \\(V=\\frac{L}{6}(A_1+4A_m+A_2)\\), where A₁ and A₂ are the end areas, Aₘ is the middle cross-sectional area, and L is the distance between the end sections.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 33887,
+      "question": "Which method generally provides a more accurate volume calculation for a regularly varying earthwork cross-section?",
+      "question_image": null,
+      "options": {
+        "A": "Average end area method",
+        "B": "Prismoidal method",
+        "C": "Mean ordinate method",
+        "D": "Mid-ordinate method"
+      },
+      "correct_answer": "B",
+      "solution": "The prismoidal method considers the areas at both ends and at the midpoint of the interval. It accounts for variation in cross-sectional shape more accurately than the average end area method when the cross-sectional area varies smoothly.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 33888,
+      "question": "If the two end areas of an earthwork section are 20 m² and 30 m², and their separation is 10 m, the volume by the average end area method is:",
+      "question_image": null,
+      "options": {
+        "A": "200 m³",
+        "B": "250 m³",
+        "C": "300 m³",
+        "D": "500 m³"
+      },
+      "correct_answer": "B",
+      "solution": "Using \\(V=\\frac{L}{2}(A_1+A_2)\\), \\(V=\\frac{10}{2}(20+30)=5\\times50=250\\text{ m}^3\\).",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 33889,
+      "question": "In earthwork calculation, the volume of excavation is generally known as:",
+      "question_image": null,
+      "options": {
+        "A": "Fill",
+        "B": "Cut",
+        "C": "Borrow",
+        "D": "Waste"
+      },
+      "correct_answer": "B",
+      "solution": "Cut refers to the earth or rock removed when the existing ground level is above the required formation level. Fill refers to the material required where the ground is below the formation level.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 33890,
+      "question": "When calculating the volume of a simple prismoid, which additional cross-sectional area is required besides the two end areas?",
+      "question_image": null,
+      "options": {
+        "A": "Area at one-quarter length",
+        "B": "Area at midpoint",
+        "C": "Area at starting point only",
+        "D": "Area outside the section"
+      },
+      "correct_answer": "B",
+      "solution": "The prismoidal formula requires the middle cross-sectional area in addition to the two end areas. This midpoint area improves the accuracy of the volume calculation.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 33891,
+      "question": "A mass haul diagram is primarily used in highway construction to:",
+      "question_image": null,
+      "options": {
+        "A": "Calculate horizontal angles",
+        "B": "Plan the movement of earthwork along the alignment",
+        "C": "Determine magnetic bearings",
+        "D": "Calculate the area of buildings"
+      },
+      "correct_answer": "B",
+      "solution": "A mass haul diagram represents cumulative earthwork volume along a project alignment. It helps determine the direction and distance of earth transportation and identify suitable balancing, borrowing and disposal locations.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 33892,
+      "question": "In a mass haul diagram, the horizontal axis generally represents:",
+      "question_image": null,
+      "options": {
+        "A": "Cumulative volume",
+        "B": "Distance along the alignment",
+        "C": "Cross-sectional area",
+        "D": "Formation gradient"
+      },
+      "correct_answer": "B",
+      "solution": "The horizontal axis represents chainage or distance along the road or project alignment, while the vertical axis represents cumulative earthwork volume.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 33878,
+      "question": "The formula for Simpson's one-third rule using equally spaced ordinates is:",
+      "question_image": null,
+      "options": {
+        "A": "\\(A=\\frac{d}{2}[O_1+O_n+2\\sum O_i]\\)",
+        "B": "\\(A=\\frac{d}{3}[O_1+O_n+4\\sum O_{\\text{even}}+2\\sum O_{\\text{odd internal}}]\\)",
+        "C": "\\(A=d\\sum O_i\\)",
+        "D": "\\(A=\\frac{d}{6}[O_1+O_n]\\)"
+      },
+      "correct_answer": "B",
+      "solution": "Simpson's one-third rule assigns a coefficient of 1 to the first and last ordinates, 4 to alternate intermediate ordinates, and 2 to the remaining intermediate ordinates. Here, d is the common interval between ordinates.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 33877,
+      "question": "Which rule generally gives a more accurate result for a smoothly varying curved boundary when compared with the trapezoidal rule?",
+      "question_image": null,
+      "options": {
+        "A": "Simpson's one-third rule",
+        "B": "Bowditch rule",
+        "C": "Compass rule",
+        "D": "Transit rule"
+      },
+      "correct_answer": "A",
+      "solution": "Simpson's one-third rule approximates the boundary using parabolic arcs, whereas the trapezoidal rule assumes straight-line boundaries between consecutive offsets. Simpson's rule is generally more accurate for smoothly curved boundaries.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 1897,
+      "question": "The area of any irregular figure of the plotted map is measured with ..........",
+      "question_image": null,
+      "options": {
+        "A": "pentagraph",
+        "B": "sextant",
+        "C": "clinometer",
+        "D": "planimeter"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 1931,
+      "question": "The Simpson's rule of areas assumes that the portions of the boundary between the ends of ordinates are ............",
+      "question_image": null,
+      "options": {
+        "A": "straight",
+        "B": "circular",
+        "C": "elliptical",
+        "D": "parabolic"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 20,
+      "id": 1932,
+      "question": "The difference between the sum of the angles of a spherical triangle on the earth's surface and the angles of the corresponding plane triangle for every 195.5 km² of area is only ............",
+      "question_image": null,
+      "options": {
+        "A": "1 second",
+        "B": "5 second",
+        "C": "10 second",
+        "D": "15 second"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 21,
+      "id": 1979,
+      "question": "An 'are' is the unit of area of a square of side ............",
+      "question_image": null,
+      "options": {
+        "A": "1 m",
+        "B": "5 m",
+        "C": "10 m",
+        "D": "20 m"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 2015,
+      "question": "Distance between two stations A and B is 200 m whereas their difference in elevations is 2 m. hence horizontal distance between A and B is ..........",
+      "question_image": null,
+      "options": {
+        "A": "199 m",
+        "B": "199.9 m",
+        "C": "199.99 m",
+        "D": "199.999 m"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 2108,
+      "question": "For a closed traverse the omitted measurements may be calculated ..........",
+      "question_image": null,
+      "options": {
+        "A": "length of one side only",
+        "B": "bearing of one side only",
+        "C": "length or bearing of adjacent side",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 2712,
+      "question": "To the sum of the first and last ordinates, ass twice the sum of the intermediate ordinates. The total sum thus obtained is multiplied by the common distance between the ordinates. One-half of this product gives that required area. This rule of finding the area is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "mid-ordinate rule",
+        "B": "trapezoidal rule",
+        "C": "average ordinate rule",
+        "D": "simpson's rule"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 25,
+      "id": 3807,
+      "question": "<p>To the sum of the first and last ordinates, add twice the sum of the remaining odd ordinates and four times the sum of all the even ordinates. The total sum thus obtained is multiplied by one third of the common distance between the ordinates and the result gives the required area. This rule of finding the area is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>mid-ordinate rule</p>",
+        "B": "<p>trapezoidal rule</p>",
+        "C": "<p>average ordinate rule</p>",
+        "D": "<p>simpson's rule</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>This rule is known as Simpson's rule, which is used for estimating the area under a curve by using parabolic segments.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 3748,
+      "question": "<p>To the sum of the first and last ordinates, ass twice the sum of the intermediate ordinates. The total sum thus obtained is multiplied by the common distance between the ordinates. One-half of this product gives that required area. This rule of finding the area is called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>mid-ordinate rule</p>",
+        "B": "<p>trapezoidal rule</p>",
+        "C": "<p>average ordinate rule</p>",
+        "D": "<p>Simpson's rule</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>This method of calculating area is known as the trapezoidal rule, which is used in numerical integration.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 27,
+      "id": 3774,
+      "question": "<p>Volume of the earth work may be calculated by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>mean areas</p>",
+        "B": "<p>end areas</p>",
+        "C": "<p>prismoidal formula</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 33874,
+      "question": "Which rule is commonly used to calculate the area of an irregular boundary using measured offsets at equal intervals? [PSC]",
+      "question_image": null,
+      "options": {
+        "A": "Trapezoidal rule",
+        "B": "Bowditch rule",
+        "C": "Transit rule",
+        "D": "Simpson's rule only"
+      },
+      "correct_answer": "A",
+      "solution": "The trapezoidal rule calculates area by dividing the surveyed boundary into trapezoids using measured offsets. It is commonly used for calculating areas of irregular plots.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 33875,
+      "question": "The trapezoidal rule for calculating area using equally spaced offsets is:",
+      "question_image": null,
+      "options": {
+        "A": "\\(A=\\frac{d}{2}[O_1+O_n+2(O_2+\\cdots+O_{n-1})]\\)",
+        "B": "\\(A=\\frac{d}{3}[O_1+O_n+4(O_2+\\cdots+O_{n-1})]\\)",
+        "C": "\\(A=\\frac{1}{2}bh\\)",
+        "D": "\\(A=\\pi r^2\\)"
+      },
+      "correct_answer": "A",
+      "solution": "The trapezoidal rule calculates the total area as the sum of trapezoidal strips. Here, d is the common interval between offsets, and O represents the measured ordinates. The first and last ordinates are added once, while intermediate ordinates are multiplied by 2.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 33876,
+      "question": "Simpson's one-third rule is applicable when the number of intervals is:",
+      "question_image": null,
+      "options": {
+        "A": "Odd",
+        "B": "Even",
+        "C": "Always one",
+        "D": "Any number"
+      },
+      "correct_answer": "B",
+      "solution": "Simpson's one-third rule requires an even number of equal intervals. Therefore, the number of ordinates must be odd, as the number of intervals is one less than the number of ordinates.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 33893,
+      "question": "Using the convention that cutting is positive and filling is negative, an upward-sloping mass haul curve generally indicates:",
+      "question_image": null,
+      "options": {
+        "A": "Earth filling",
+        "B": "Earth cutting",
+        "C": "No earthwork",
+        "D": "Only transportation cost"
+      },
+      "correct_answer": "B",
+      "solution": "In the usual mass haul convention, cutting is treated as positive and filling as negative. Therefore, the cumulative volume and mass curve rise during cutting and fall during filling.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 3794,
+      "question": "<p>An 'are' is the unit of area of a square of side ...............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1 m</p>",
+        "B": "<p>5 m</p>",
+        "C": "<p>10 m</p>",
+        "D": "<p>20 m</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>One are = 100 m².</p><p>Area of a square = Side × Side = 10 × 10 = 100 m².</p><p><strong>Note:</strong> An acre is a different land-area unit equal to approximately 4,046.86 m².</p>",
+      "difficulty": 1
+    }
+  ]
+}

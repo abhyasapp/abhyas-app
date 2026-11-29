@@ -1,0 +1,2033 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Compass Survey and terminology",
+  "chapter_id": 247,
+  "count": 135,
+  "questions": [
+    {
+      "number": 1,
+      "id": 2009,
+      "question": "An angle between the inclined line of sight and the horizontal is called ...........",
+      "question_image": null,
+      "options": {
+        "A": "direct angle",
+        "B": "vertical angle",
+        "C": "horizontal angle",
+        "D": "deflection angle"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 2098,
+      "question": "The power of a telescope to form distinguishable images of objects separated by small angular distance is called its ............",
+      "question_image": null,
+      "options": {
+        "A": "definition",
+        "B": "brightness",
+        "C": "sensitivity",
+        "D": "resolving power"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 2099,
+      "question": "The angle of field of the telescope ............",
+      "question_image": null,
+      "options": {
+        "A": "is independent of the size of the object glass",
+        "B": "increases as the size of the eye piece increases",
+        "C": "decreases as the distance between eye piece and object increases",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 2104,
+      "question": "<p>While measuring a chain line between two stations A and B intervened by a raised ground ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>vision gets obstructed</p>",
+        "B": "<p>chaining gets obstructed</p>",
+        "C": "<p>both vision and chaining get obstructed</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 2105,
+      "question": "Prolongation of chain line across an obstruction in chain surveying, is done by ..........",
+      "question_image": null,
+      "options": {
+        "A": "making angular measurements",
+        "B": "drawing perpendiculars with a chain",
+        "C": "solution of triangles",
+        "D": "all of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 6,
+      "id": 2106,
+      "question": "In chain surveying tie lines are primarily provided ..........",
+      "question_image": null,
+      "options": {
+        "A": "to check the accuracy of the survey",
+        "B": "to take offsets for detail survey",
+        "C": "to avoid long offsets from chain lines",
+        "D": "to increase the number of chain lines"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 2110,
+      "question": "The polar equation for a lemniscate curve is ..........",
+      "question_image": null,
+      "options": {
+        "A": "\\( l = k \\sqrt{\\sin \\theta} \\)",
+        "B": "\\( l = k \\sqrt{\\sin 2\\theta} \\)",
+        "C": "\\( l = k \\sqrt{\\cos \\theta} \\)",
+        "D": "\\( l = k \\sqrt{\\cos 2\\theta} \\)"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 2117,
+      "question": "The imaginary line passing through the intersection of cross hairs and the optical centre of the objective, is known as ...",
+      "question_image": null,
+      "options": {
+        "A": "line of sight",
+        "B": "line of collimation",
+        "C": "axis of the telescope",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 2118,
+      "question": "<p>Cross hairs in surveying telescope, are fitted ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>in the objective glass</p>",
+        "B": "<p>at the centre of the telescope</p>",
+        "C": "<p>at the optical centre of the eye piece</p>",
+        "D": "<p>in front of the eye piece</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 2119,
+      "question": "The real image of an object formed by the objective, must lie ..........",
+      "question_image": null,
+      "options": {
+        "A": "in the plane of cross hairs",
+        "B": "at the centre of the telescope",
+        "C": "at the optical centre of the eye-piece",
+        "D": "plano-convex less in the telescope"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 2120,
+      "question": "An internal focusing type surveying telescope, may be focused by the movement of ..........",
+      "question_image": null,
+      "options": {
+        "A": "objective glass of the telescope",
+        "B": "convex-lens in the telescope",
+        "C": "concave lens in the telescope",
+        "D": "plano-convex lens in the telescope"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 2124,
+      "question": "In plate tabling, the instrument used to measure horizontal and vertical distance directly is known as ............",
+      "question_image": null,
+      "options": {
+        "A": "plane alidade",
+        "B": "telescopic alidade",
+        "C": "tachometer",
+        "D": "clinometers"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 2125,
+      "question": "Can the vertical axis coincide with any other axis in any position of telescope?",
+      "question_image": null,
+      "options": {
+        "A": "Yes, with the geometric centre of level head",
+        "B": "Yes, with the axis of altitude levels",
+        "C": "Yes, with line of collimation",
+        "D": "No impossible"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 2145,
+      "question": "An important rule in using pantograph is ..........",
+      "question_image": null,
+      "options": {
+        "A": "pointer, pencil and weight should fall in a straight line",
+        "B": "pointer should never be put on the short arm",
+        "C": "the arm on to which the weight is attached should never move",
+        "D": "pencil is always attached to the arm on which the scale is marked"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 2163,
+      "question": "If whole circle bearing of a line is 120°, its reduced bearing is ..........",
+      "question_image": null,
+      "options": {
+        "A": "S 20° E",
+        "B": "S 60° E",
+        "C": "N 120° E",
+        "D": "N 60° E"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 2096,
+      "question": "<p>It is more convenient and gives better results while measuring horizontal distance __________ by stepping method.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>down the hill</p>",
+        "B": "<p>up the hill</p>",
+        "C": "<p>in plane areas</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 2089,
+      "question": "<p>Offsets are ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>short measurements from chain line</p>",
+        "B": "<p>ties or check lines which are perpendicular to chain line</p>",
+        "C": "<p>sets of minor instruments in chain surveying</p>",
+        "D": "<p>chain lines which go out of alignment</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Offsets are lateral, short-distance measurements taken from a main survey line (baseline) to fix the positions of objects like buildings, trees, or boundaries. Used in surveying, they are either perpendicular (at 90 degree) or oblique (at other angles) to the chain line, enabling accurate mapping of ground features.</p><p>In <strong>chain surveying</strong>, an <strong>offset</strong> is a lateral measurement taken from the <strong>chain line</strong> to locate details such as:</p><ul><li>Buildings</li><li>Roads</li><li>Trees</li><li>Fences</li><li>Boundaries, etc.</li></ul><p>Offsets may be:</p><ul><li><strong>Perpendicular offsets</strong> — measured at right angles to the chain line.</li><li><strong>Oblique offsets</strong> — measured at an angle other than 90∘.</li></ul><p>Therefore:</p><p>Offset&nbsp;=&nbsp;Short&nbsp;measurement&nbsp;from&nbsp;the&nbsp;chain&nbsp;line</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 2084,
+      "question": "The main difference between an optical square and prism square is ............",
+      "question_image": null,
+      "options": {
+        "A": "difference in principal of working",
+        "B": "that optical square is more accurate than prism square",
+        "C": "that no adjustment is required in a prism square since the angle between the reflecting surfaces cannot be changed",
+        "D": "all of the above"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 19,
+      "id": 2012,
+      "question": "Centering error of a theodolite produces an error ..........",
+      "question_image": null,
+      "options": {
+        "A": "in all angles equally",
+        "B": "which does not vary with the direction or pointing",
+        "C": "which varies with the direction of pointing and inversely with the length of sight",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 2014,
+      "question": "Removal of parallax, may be achieved by focusing ..........",
+      "question_image": null,
+      "options": {
+        "A": "the objective",
+        "B": "the eye-piece",
+        "C": "the objective and the eye-piece",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 2018,
+      "question": "Which of the following errors can be eliminated by taking mean of both face observations?",
+      "question_image": null,
+      "options": {
+        "A": "Errors due to imperfect graduations",
+        "B": "Errors due to eccentricity of verniers",
+        "C": "Errors due to imperfect adjustments of plate levels",
+        "D": "Errors due to collimation not being perpendicular to horizontal axis"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 2026,
+      "question": "A traverse deflection angle is ..........",
+      "question_image": null,
+      "options": {
+        "A": "less than \\(90^\\circ\\)",
+        "B": "more than \\(90^\\circ\\) but less than \\(180^\\circ\\)",
+        "C": "the difference between the included angle and \\(180^\\circ\\)",
+        "D": "the difference between \\(360^\\circ\\) and the included angle"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 2041,
+      "question": "<p>The distances AC and BC are measured from two fixed points A and B whose distance AB is known. The point C is plotted by intersection. This method is generally adopted in ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>chain surveying</p>",
+        "B": "<p>traverse method of surveying</p>",
+        "C": "<p>&nbsp;triangulation</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 2046,
+      "question": "In a theodolite the line of collimation is ........",
+      "question_image": null,
+      "options": {
+        "A": "parallel to axis of plate levels",
+        "B": "perpendicular to the vertical axis",
+        "C": "perpendicular to the trunnion axis",
+        "D": "parallel to the horizontal axis"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 2050,
+      "question": "A 15 cm theodolite means ............",
+      "question_image": null,
+      "options": {
+        "A": "length of the telescope is 15 cm",
+        "B": "height of standards is 15 cm",
+        "C": "diameter of lower plate is 15 cm",
+        "D": "radius of upper plate is 15 cm"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 2061,
+      "question": "<p>An angle between the inclined line of sight and the horizontal is measured ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>by angles and distances from the same station</p>",
+        "B": "<p>by angle from one station and distance from the other station</p>",
+        "C": "<p>by distance from two different stations</p>",
+        "D": "<p>by angles from two different stations</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the angle between the inclined line of sight and the horizontal is determined by measuring the angle from one station and the distance from another station. This method allows for accurate triangulation and is essential in surveying to establish the position of points relative to each other. By using angles from one point and distances from another, surveyors can create a more precise representation of the terrain and the relationships between different points.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 27,
+      "id": 2062,
+      "question": "In locating the details of inaccessible objects visible at least from transit stations, the method used is ..........",
+      "question_image": null,
+      "options": {
+        "A": "by angles and distances from the same station",
+        "B": "by angle from one station and distance from the other station",
+        "C": "by distances from two different stations",
+        "D": "none of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 28,
+      "id": 2073,
+      "question": "In case of a direct vernier scale ............",
+      "question_image": null,
+      "options": {
+        "A": "graduations increase in opposite direction in which graduations of the main scale increase",
+        "B": "smallest division is longer than smallest division of the main scale",
+        "C": "graduations increase in the same direction in which graduations of the main scale increase",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 2074,
+      "question": "In the prismatic compass ..........",
+      "question_image": null,
+      "options": {
+        "A": "the magnetic needle moves with the box",
+        "B": "the line of sight doesn’t move with the box",
+        "C": "the magnetic needle and graduated circle do not move with the box",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 2075,
+      "question": "Local attraction in compass surveying may exist due to ..........",
+      "question_image": null,
+      "options": {
+        "A": "incorrect leveling of the magnetic needle",
+        "B": "loss of magnetism of the needle",
+        "C": "friction of the needle at the pivot",
+        "D": "presence of magnetic substances near the instrument"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 2076,
+      "question": "The horizontal angle between true meridian and magnetic meridian at a place is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "azimuth",
+        "B": "declination",
+        "C": "local attraction",
+        "D": "magnetic bearing"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 2083,
+      "question": "The main object of running a tie line is ............",
+      "question_image": null,
+      "options": {
+        "A": "to check accuracy of the work",
+        "B": "to take details of nearby objects",
+        "C": "to take offsets for detailed surveying",
+        "D": "none"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 2164,
+      "question": "The reduced bearing of a line is N 87° W. Its whole bearing is ..........",
+      "question_image": null,
+      "options": {
+        "A": "87°",
+        "B": "273°",
+        "C": "93°",
+        "D": "3°"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 2171,
+      "question": "An angle measured clockwise from the proceeding survey line to the following survey line is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "a) direct angle",
+        "B": "b) vertical angle",
+        "C": "c) horizontal angle",
+        "D": "d) deflection angle"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 2172,
+      "question": "A freely floating needle slightly gets inclined to the horizontal anywhere except on the equator. It is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "a) declination",
+        "B": "b) dip",
+        "C": "c) local attraction",
+        "D": "d) secular variation"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 2618,
+      "question": "The projection of a traverse line on a line parallel to the meridian is known as ........... of the line.",
+      "question_image": null,
+      "options": {
+        "A": "latitude",
+        "B": "departure",
+        "C": "bearing",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 2619,
+      "question": "A negative declination shows that the magnetic meridian is to the ...........",
+      "question_image": null,
+      "options": {
+        "A": "eastern side of the true meridian",
+        "B": "western side of the true meridian",
+        "C": "southern side of true meridian",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 2611,
+      "question": "<p>Diurnal variation of magnetic declination is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>greater at equator than nearer the poles</p>",
+        "B": "<p>less at equator than nearer the poles</p>",
+        "C": "<p>less in summer than nearer the poles</p>",
+        "D": "<p>same at all latitudes and during different months</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p><strong>Diurnal variation:</strong> It is an oscillation of the needle from its mean position. The amount of this varies from 1 minute to 12 minutes at different places.&nbsp;</p><p>The following factors influence its magnitude.&nbsp;</p><ul><li>It is more in the day and less in the night&nbsp;</li><li>It is more in summer and less in winter.&nbsp;</li><li>It is more near magnetic poles and less near the equator.</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 39,
+      "id": 2610,
+      "question": "<p>During secular variation of magnetic meridian at different places ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>range of oscillations is constant</p>",
+        "B": "<p>range and period of oscillation both vary</p>",
+        "C": "<p>period of oscillation is constant</p>",
+        "D": "<p>period of oscillation only varies</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 40,
+      "id": 2661,
+      "question": "An angles of 45° with a chain line may be set out with ..........",
+      "question_image": null,
+      "options": {
+        "A": "optical square",
+        "B": "open cross staff",
+        "C": "french cross staff",
+        "D": "prismatic square"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 2713,
+      "question": "For taking offsets with an optical square on the right hand side of the chain line, it is held ..........",
+      "question_image": null,
+      "options": {
+        "A": "by right hand upside down",
+        "B": "by left hand upright",
+        "C": "by right hand upright",
+        "D": "by left hand upside down"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 3432,
+      "question": "<p>The amount of correction due to local attraction at a place ..............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>is a constant for all bearings</p>",
+        "B": "<p>varies with the bearing</p>",
+        "C": "<p>changes from time to time</p>",
+        "D": "<p>sometimes additive and sometimes subtractive</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Local attraction at a place (station) is caused by nearby magnetic influences (iron objects, electric currents, etc.).<br>At a <strong>given station</strong>, the magnetic needle is deflected by a <strong>fixed amount</strong>, so the <strong>correction due to local attraction remains the same for all bearings taken from that station</strong>.</p><p>&nbsp;Hence:</p><ul><li>At one station → <strong>correction is constant</strong></li><li>From station to station → <strong>correction may differ</strong></li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 3863,
+      "question": "<p>If bearing of \\(AB = 40^{\\circ}\\), bearing of \\(BC = 300^{\\circ}\\), then \\(\\angle ABC = \\)</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(80^{\\circ}\\)</p>",
+        "B": "<p>\\(100^{\\circ}\\)</p>",
+        "C": "<p>\\(180^{\\circ}\\)</p>",
+        "D": "<p>\\(260^{\\circ}\\)</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Using the bearing difference, we find \\(\\angle ABC = \\text{bearing of } BC - \\text{Back bearing of } AB = 300^{\\circ} - 220^{\\circ} = 80^{\\circ}\\).</p><p>where BB of AB= FB of AB+ \\(180^{\\circ}\\)=\\(220^{\\circ}\\)</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 44,
+      "id": 3862,
+      "question": "<p>If bearing of \\(OA = 20^{\\circ}\\), and bearing of \\(OB = 120^{\\circ}\\), then \\(\\angle AOB\\)</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(100^{\\circ}\\)</p>",
+        "B": "<p>\\(140^{\\circ}\\)</p>",
+        "C": "<p>\\(280^{\\circ}\\)</p>",
+        "D": "<p>\\(80^{\\circ}\\)</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>To find \\(\\angle AOB\\), we use the formula: \\(\\angle AOB = \\text{bearing of } OB - \\text{bearing of } OA = 120^{\\circ} - 20^{\\circ} = 100^{\\circ}\\).</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 45,
+      "id": 3429,
+      "question": "<p>In a precision traverse, included angles are measured by setting the vernier ..............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>to read zero exactly on back station</p>",
+        "B": "<p>to read 5° exactly on back station</p>",
+        "C": "<p>somewhere near zero and reading both verniers on back station</p>",
+        "D": "<p>all the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>In a precision traverse, the method of measuring included angles can vary based on the specific requirements and practices. setting the vernier somewhere near zero and reading both verniers on the back station (option C) is a technique used to minimize errors.&nbsp;</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 3423,
+      "question": "<p>An instrument error in compass survey is because of ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>inaccurate leveling</p>",
+        "B": "<p>variation in declination</p>",
+        "C": "<p>no counter weight provision to counteract dip</p>",
+        "D": "<p>local attraction due to bare current carrying conductors</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Instrumental errors in compass surveying arise from defects or improper adjustment of the instrument itself. One such error occurs when the magnetic needle is not properly balanced to compensate for the <strong>magnetic dip</strong>, i.e., <strong>lack of a counterweight to counteract dip</strong>.</p><ul><li><strong>A. Inaccurate leveling</strong> → Personal/operational error.</li><li><strong>B. Variation in declination</strong> → Natural error due to changes in magnetic meridian.</li><li><strong>C. No counterweight provision to counteract dip</strong> → <strong>Instrumental error</strong>&nbsp;</li><li><strong>D. Local attraction due to nearby current-carrying conductors</strong> → External/natural error, not an instrument defect.</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 47,
+      "id": 3864,
+      "question": "<p>If bearing of \\(AB = \\text{N } 10^{\\circ} \\text{ W}\\), bearing of \\(BC = \\text{N } 80^{\\circ} \\text{ W}\\), then \\(\\angle ABC = \\)</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>70°</p>",
+        "B": "<p>90°</p>",
+        "C": "<p>110°</p>",
+        "D": "<p>250°</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>To find \\\\angle ABC, we first convert the bearings to angles from the north. The bearing of \\(AB = \\text{N } 10^{\\circ} \\text{ W}\\) translates to \\(360^{\\circ} - 10^{\\circ} = 350^{\\circ}\\). The bearing of \\(BC = \\text{N } 80^{\\circ} \\text{ W}\\) translates to \\(360^{\\circ} - 80^{\\circ} = 280^{\\circ}\\). Now, we find \\(\\angle ABC\\) by calculating the difference: \\(\\angle ABC = 350^{\\circ} - 280^{\\circ} = 70^{\\circ}\\). Therefore, the correct answer is C, as the angle is measured clockwise from \\(AB\\) to \\(BC\\) i.e. 180-70=110.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 48,
+      "id": 3756,
+      "question": "<p>The true or geographical meridians through the various stations ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>are parallel</p>",
+        "B": "<p>converge to the poles</p>",
+        "C": "<p>converge from north pole to south pole</p>",
+        "D": "<p>converge from south pole to north pole</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because true or geographical meridians are lines of longitude that converge at the poles. This means they are not parallel, but instead meet at both the north and south poles.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 2166,
+      "question": "<p>When the magnetic declination is 5°20' east, the magnetic bearing of the sun at noon will be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>95°20'</p>",
+        "B": "<p>174°40'</p>",
+        "C": "<p>185°20'</p>",
+        "D": "<p>354°20'</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>At <strong>local noon</strong>, the Sun is exactly on the <strong>true meridian</strong>, so its:</p><ul><li><strong>True bearing = 180° (due south)</strong></li></ul><p>Given:</p><ul><li>Magnetic declination = <strong>5°20′ East</strong></li></ul><h3>Relationship:</h3><p>For <strong>east declination</strong>:</p><p>Magnetic&nbsp;Bearing=True&nbsp;Bearing−Declination</p><h3>Calculation:</h3><p>MB=180∘−5∘20′</p><p>MB=174∘40′</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 2617,
+      "question": "The projection of a traverse line on a line perpendicular to the meridian is known as ...........",
+      "question_image": null,
+      "options": {
+        "A": "latitude of the line",
+        "B": "departure of the line",
+        "C": "bearing of the line",
+        "D": "co-ordinate of the line"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 2558,
+      "question": "Magnetic bearing of a survey line at any place ........",
+      "question_image": null,
+      "options": {
+        "A": "remains constant",
+        "B": "changes systematically",
+        "C": "varies differently in different months of the year",
+        "D": "is always greater than true bearing"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 2557,
+      "question": "The direct angles may have any value between ........",
+      "question_image": null,
+      "options": {
+        "A": "0° and 90°",
+        "B": "0° and 120°",
+        "C": "0° and 180°",
+        "D": "0° and 360°"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 2173,
+      "question": "Isogonic lines are the lines having the same ..........",
+      "question_image": null,
+      "options": {
+        "A": "a) elevation",
+        "B": "b) bearing",
+        "C": "c) declination",
+        "D": "d) dip"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 2177,
+      "question": "<p>Chain surveying consists of the arrangement of framework of triangles because a triangle is the only simple plane figure which can be plotted uniquely if .......... of the triangle are known.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>three sides</p>",
+        "B": "<p>three angles</p>",
+        "C": "<p>one side and two angles</p>",
+        "D": "<p>one angle and two sides</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 2183,
+      "question": "In geodetic surveys higher accuracy is achieved, if ..........",
+      "question_image": null,
+      "options": {
+        "A": "curvature of the earth surface is ignored",
+        "B": "curvature of the earth surface is taken into account",
+        "C": "angles between the curved lines are treated as plane angles",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 56,
+      "id": 2524,
+      "question": "The type of surveying which requires least office work is ..........",
+      "question_image": null,
+      "options": {
+        "A": "tacheometry",
+        "B": "trigonometrical leveling",
+        "C": "plane table surveying",
+        "D": "theodolite surveying"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 2540,
+      "question": "The cross staff is carried out for ..........",
+      "question_image": null,
+      "options": {
+        "A": "city surveys",
+        "B": "topographical survey",
+        "C": "revenue surveys",
+        "D": "canal surveys"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 2541,
+      "question": "The zero of the graduated circle of prismatic compass is located at ..........",
+      "question_image": null,
+      "options": {
+        "A": "north end",
+        "B": "east end",
+        "C": "south end",
+        "D": "west end"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 2542,
+      "question": "<p>The true meridian of a place is the line in which earth's surface is intersected by a plane through ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>east and west points</p>",
+        "B": "<p>zenith and nadir points</p>",
+        "C": "<p>north and south geographical poles</p>",
+        "D": "<p>north and south magnetic poles</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>A <strong>true meridian</strong> (also called a <strong>geographical meridian</strong>) is the line formed by the intersection of the Earth's surface with a plane passing through:</p><ul><li>The <strong>North Geographical Pole</strong></li><li>The <strong>South Geographical Pole</strong></li><li>The observation point</li></ul><p>Therefore, the true meridian represents the <strong>true north-south direction</strong> at a place.</p><h3>Why the other options are incorrect:</h3><ul><li><strong>A) East and west points</strong> → Defines an east-west line, not a meridian.</li><li><strong>B) Zenith and nadir points</strong> → Defines the vertical line at a point.</li><li><strong>D) North and south magnetic poles</strong> → Refers to the <strong>magnetic meridian</strong>, not the true meridian.</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 2543,
+      "question": "True meridian of different places ..........",
+      "question_image": null,
+      "options": {
+        "A": "converge from the south pole to the north pole",
+        "B": "converge from the north pole to the south pole",
+        "C": "converge from the equator to the poles",
+        "D": "run parallel to each other"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 2544,
+      "question": "True meridians are generally preferred to magnetic meridians because ..........",
+      "question_image": null,
+      "options": {
+        "A": "these converge to a point",
+        "B": "these change due to change time",
+        "C": "these remain constant",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 2546,
+      "question": "Prismatic compass is considered more accurate than a surveyor's compass, because ..........",
+      "question_image": null,
+      "options": {
+        "A": "it is provided with a better magnetic needle",
+        "B": "it is provided with a sliding glass in the object vane",
+        "C": "its graduation are in whole-circle bearings",
+        "D": "it is provided with a prism to facilitate reading of its graduated circle"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 2547,
+      "question": "<p>If the whole circle bearing of a line is 180°, its reduced bearing is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>S 0 degree E</p>",
+        "B": "<p>S 0 degree W</p>",
+        "C": "<p>S</p>",
+        "D": "<p>N</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 2552,
+      "question": "An angle made by a survey line with the prolongation of the proceeding line, is known as ........",
+      "question_image": null,
+      "options": {
+        "A": "direct angle",
+        "B": "vertical angle",
+        "C": "horizontal angle",
+        "D": "deflection angle"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 2553,
+      "question": "<p>A deflection angle in a traverse is equal to the ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>difference between the included angle and 180°</p>",
+        "B": "<p>difference between 360° and the included and 180°</p>",
+        "C": "<p>sum of the included angle and 180°</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 66,
+      "id": 2556,
+      "question": "<p>The deflection angle may be directly obtained by setting the instrument to read ........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0°</p>",
+        "B": "<p>90°</p>",
+        "C": "<p>180°</p>",
+        "D": "<p>270°</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 8968,
+      "question": "<p>In a whole circle system, the bearing of a line is measured ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>always clockwise from the south point of the reference meridian towards the line right round the circle</p>",
+        "B": "<p>clockwise or anticlockwise from the east or west whichever is nearer the line towards east or west</p>",
+        "C": "<p>clockwise or anticlockwise from the north or south whichever is nearer the line towards east or west</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In a whole circle bearing (WCB) system, the bearing of a line is always measured <strong>clockwise from the North point</strong> of the reference meridian right round the circle (from 0° to 360°). Thus, the answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 68,
+      "id": 2008,
+      "question": "<p>The two point problem and three point problem are methods of ...........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>resection</p>",
+        "B": "<p>orientation</p>",
+        "C": "<p>traversing</p>",
+        "D": "<p>resection and orientation</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 1732,
+      "question": "Pick up the most accurate statement from the following ..........",
+      "question_image": null,
+      "options": {
+        "A": "survey lines in an area should be as many as possible",
+        "B": "number of base lines in an area is limited to one",
+        "C": "main chain lines should form well conditioned triangles",
+        "D": "oblique offsets are inferior to perpendicular offsets"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 70,
+      "id": 1776,
+      "question": "<p>A base line in a chain survey ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>checks the accuracy of the framework</p>",
+        "B": "<p>enables the survey or locate the interior details which are far away from the main chain lines</p>",
+        "C": "<p>fixes up the directions of all other lines</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 1777,
+      "question": "A plumb bob is required ............",
+      "question_image": null,
+      "options": {
+        "A": "when measuring distances along slopes in a hilly country",
+        "B": "for accurate centering of a theodolite over a station mark",
+        "C": "for testing the vertically of ranging poles",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 1778,
+      "question": "Chain surveying is most suitable when ............",
+      "question_image": null,
+      "options": {
+        "A": "area to be surveyed is small",
+        "B": "ground is fairly level and open with simple details",
+        "C": "plans are required on a large scale",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 1797,
+      "question": "Cross-staff is used for ...........",
+      "question_image": null,
+      "options": {
+        "A": "setting out right angles",
+        "B": "measuring contour gradient",
+        "C": "taking levels",
+        "D": "measuring distances"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 1799,
+      "question": "<p>In chain surveying, perpendiculars to the chain line, are set out by ...........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>a theodolite</p>",
+        "B": "<p>a prismatic compass</p>",
+        "C": "<p>a level</p>",
+        "D": "<p>an optical square</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 75,
+      "id": 1802,
+      "question": "Ramsden eye-piece consists of ...........",
+      "question_image": null,
+      "options": {
+        "A": "Two convex lenses short distance apart",
+        "B": "two concave lenses short distance apart",
+        "C": "one convex lens and one concave lens short distance apart",
+        "D": "two plano-convex lenses short distance apart, with the convex surfaces facing each other"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 1806,
+      "question": "<p>Imaginary line passing through points having equal magnetic declination is termed as ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>isogon</p>",
+        "B": "<p>agonic</p>",
+        "C": "<p>isoclinic line</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 1807,
+      "question": "Magnetic declination at any place ..........",
+      "question_image": null,
+      "options": {
+        "A": "remains constant",
+        "B": "doesn't remain constant",
+        "C": "fluctuates",
+        "D": "changes abruptly"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 78,
+      "id": 1815,
+      "question": "The horizontal angle between the truth meridian and magnetic meridian is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "true bearing",
+        "B": "dip",
+        "C": "local attraction",
+        "D": "magnetic declination"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 79,
+      "id": 1824,
+      "question": "An instrument used for ranging is ............",
+      "question_image": null,
+      "options": {
+        "A": "optical square",
+        "B": "line ranger",
+        "C": "clinometer",
+        "D": "pedometer"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 80,
+      "id": 1827,
+      "question": "In a whole circle bearing system N25°15'W corresponds to ..........",
+      "question_image": null,
+      "options": {
+        "A": "115°15'",
+        "B": "154°45'",
+        "C": "205°15'",
+        "D": "334°45'"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 81,
+      "id": 1828,
+      "question": "<p>If the fore bearing of a line is 36°15', its back bearing will be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>36°15'</p>",
+        "B": "<p>126°15'</p>",
+        "C": "<p>143°45'</p>",
+        "D": "<p>216°15'</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 82,
+      "id": 1829,
+      "question": "<p>If the fore bearing of a line is N26°35'W, its back bearing will be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>S26°35'E</p>",
+        "B": "<p>S26°35'W</p>",
+        "C": "<p>N26°35'W</p>",
+        "D": "<p>N26°35'E</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 83,
+      "id": 1830,
+      "question": "When the whole circle bearing of two lines AB and AC are 115° and 41° respectively, then the included angle BAC will be ..........",
+      "question_image": null,
+      "options": {
+        "A": "41°",
+        "B": "74°",
+        "C": "115°",
+        "D": "156°"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 84,
+      "id": 1765,
+      "question": "For setting out an offset at an angle 45°, .......... cross-staff is used.",
+      "question_image": null,
+      "options": {
+        "A": "open",
+        "B": "french",
+        "C": "adjustable",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 85,
+      "id": 1764,
+      "question": "<p>The adjustable cross-staff is used for setting out an offset ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>at an angle of 45°</p>",
+        "B": "<p>at an angle of 60°</p>",
+        "C": "<p>at a right angle</p>",
+        "D": "<p>at any angle</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 86,
+      "id": 1763,
+      "question": "<p>The instrument used for setting out an offset at a right angle, is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>open cross-staff</p>",
+        "B": "<p>french cross-staff</p>",
+        "C": "<p>adjustable cross-staff</p>",
+        "D": "<p>optical square</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The simplest instrument used for setting out the right angles is a cross staff. It consists of either a frame or box with pairs of vertical slits and is mounted on a pole shod for fixing in the ground.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 87,
+      "id": 1733,
+      "question": "When a chain line encounters a river ..........",
+      "question_image": null,
+      "options": {
+        "A": "chaining is obstructed but ranging is free",
+        "B": "ranging is obstructed but chaining is free",
+        "C": "both ranging and chaining are obstructed",
+        "D": "both ranging and chaining are free"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 88,
+      "id": 1735,
+      "question": "<p>Indirect ranging is adopted when the two ends of chain line are ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>mutually invisible</p>",
+        "B": "<p>too distant</p>",
+        "C": "<p>on a sloping ground</p>",
+        "D": "<p>separated by a valley</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 89,
+      "id": 1741,
+      "question": "The accuracy of measurement in chain surveying does not depend upon ..........",
+      "question_image": null,
+      "options": {
+        "A": "length of the offset",
+        "B": "scale of the plotting",
+        "C": "importance of the features",
+        "D": "general layout of the chain lines"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 90,
+      "id": 1742,
+      "question": "<p>The limiting length of an offset does not depend upon ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>accuracy of the work</p>",
+        "B": "<p>method of setting out perpendiculars</p>",
+        "C": "<p>scale of plotting</p>",
+        "D": "<p>indefinite features to be surveyed</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 91,
+      "id": 1744,
+      "question": "<p>The index glass in an optical square is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>wholly silvered</p>",
+        "B": "<p>wholly un silvered</p>",
+        "C": "<p>one-fourth silvered and half un silvered</p>",
+        "D": "<p>half silvered and half un silvered</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 92,
+      "id": 1745,
+      "question": "<p>The instrument, belonging to a class of reflecting instrument is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>line ranger</p>",
+        "B": "<p>box sextant</p>",
+        "C": "<p>prismatic compass</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 93,
+      "id": 1746,
+      "question": "In an optical square, the angle between the first incident ray and the last reflected ray is ..........",
+      "question_image": null,
+      "options": {
+        "A": "60°",
+        "B": "90°",
+        "C": "120°",
+        "D": "150°"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 94,
+      "id": 1747,
+      "question": "When the object lies on the left hand side of the chain line, it is held in ..........",
+      "question_image": null,
+      "options": {
+        "A": "left hand upside down",
+        "B": "right hand upside down",
+        "C": "left hand upright",
+        "D": "right hand upright"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 95,
+      "id": 1749,
+      "question": "<p>Check lines (or proof lines) in Chain Surveying are essentially required ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>to plot the chain lines</p>",
+        "B": "<p>to plot the offsets</p>",
+        "C": "<p>to indicate the accuracy of the survey work</p>",
+        "D": "<p>to increase the out-turn</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 96,
+      "id": 1750,
+      "question": "A well conditioned triangle has no angle less than ..........",
+      "question_image": null,
+      "options": {
+        "A": "20°",
+        "B": "30°",
+        "C": "45°",
+        "D": "60°"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 97,
+      "id": 1753,
+      "question": "<p>To instrument resembling an alidade is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>box sextant</p>",
+        "B": "<p>ghat tracer</p>",
+        "C": "<p>tangent clinometer</p>",
+        "D": "<p>abney level</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 98,
+      "id": 1755,
+      "question": "<p>The horizon glass of the box sextant is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>fully silvered</p>",
+        "B": "<p>full plane</p>",
+        "C": "<p>half silvered and half plane</p>",
+        "D": "<p>concave in shape to form sharp image</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 99,
+      "id": 1760,
+      "question": "<p>Then the position of a point is to be located accurately by a perpendicular offset, the direction of perpendicular is set out by means of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>theodolite</p>",
+        "B": "<p>optical square</p>",
+        "C": "<p>dumpy level</p>",
+        "D": "<p>planimeter</p>"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 100,
+      "id": 1761,
+      "question": "The accuracy in laying down the perpendicular offsets and in measuring them depends upon ..........",
+      "question_image": null,
+      "options": {
+        "A": "scale of plotting",
+        "B": "length of offset",
+        "C": "importance of the object",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 101,
+      "id": 1831,
+      "question": "The horizontal angle between the true meridian and a survey line is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "magnetic bearing",
+        "B": "azimuth",
+        "C": "dip",
+        "D": "magnetic declination"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 102,
+      "id": 1849,
+      "question": "A line joining the optical centre of the object glass and the centre of the eye piece is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "fundamental line",
+        "B": "axis of telescope",
+        "C": "axis of level tube",
+        "D": "line of collimation"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 103,
+      "id": 1850,
+      "question": "<p>In the surveying telescopes, cross hairs are fitted in ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>centre of the telescope</p>",
+        "B": "<p>&nbsp;optical centre of the eye piece</p>",
+        "C": "<p>front of the eye piece</p>",
+        "D": "<p>nearer to the objective</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 104,
+      "id": 1918,
+      "question": "<p>The line in which the plane passing through the given point and the north and south poles intersects the surface of the earth is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>arbitrary meridian</p>",
+        "B": "<p>magnetic meridian</p>",
+        "C": "<p>true meridian</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 105,
+      "id": 1945,
+      "question": "Cross staff is an instrument used for ............",
+      "question_image": null,
+      "options": {
+        "A": "measuring approximate horizontal angles",
+        "B": "setting out right angles",
+        "C": "measuring bearings of the lines",
+        "D": "none of the above"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 106,
+      "id": 1951,
+      "question": "Reduced bearing of a line is an angle between ...........",
+      "question_image": null,
+      "options": {
+        "A": "north line and given line measured clockwise",
+        "B": "north line and given line measured anti-clockwise",
+        "C": "east or west and the given line",
+        "D": "given line and the part of the meridian whether n end or s end, lying adjacent"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 107,
+      "id": 1954,
+      "question": "The ratio of the angles subtended at the eye, by the virtual image and the object, is known as telescope's ...........",
+      "question_image": null,
+      "options": {
+        "A": "resolving power",
+        "B": "brightness",
+        "C": "field of view",
+        "D": "magnification"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 108,
+      "id": 1955,
+      "question": "<p>A bearing of a line is also known as ...........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>magnetic bearing</p>",
+        "B": "<p>true bearing</p>",
+        "C": "<p>azimuth</p>",
+        "D": "<p>reduced bearing</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 109,
+      "id": 1957,
+      "question": "Back bearing of a line is equal to ...........",
+      "question_image": null,
+      "options": {
+        "A": "fore bearing ± 90°",
+        "B": "fore bearing ± 180°",
+        "C": "fore bearing ± 360°",
+        "D": "fore bearing ± 270°"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 110,
+      "id": 1959,
+      "question": "The magnetic meridian at any point, is the direction indicated by a freely suspended ...........",
+      "question_image": null,
+      "options": {
+        "A": "magnetic needle",
+        "B": "and properly balanced magnetic needle",
+        "C": "properly balanced and uninfluenced by local attractive",
+        "D": "magnetic needle over an iron pivot"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 111,
+      "id": 1960,
+      "question": "The horizontal angle between true meridian and magnetic meridian, is known ...........",
+      "question_image": null,
+      "options": {
+        "A": "bearing",
+        "B": "magnetic declination",
+        "C": "dip",
+        "D": "convergence"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 112,
+      "id": 1980,
+      "question": "The image formed by the objective in the plane of cross hairs is ..........",
+      "question_image": null,
+      "options": {
+        "A": "real and straight",
+        "B": "real and inverted",
+        "C": "virtual and straight",
+        "D": "virtual and inverted"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 113,
+      "id": 1982,
+      "question": "Stadia tacheometry was discovered by James Watt in the year ..........",
+      "question_image": null,
+      "options": {
+        "A": "1670",
+        "B": "1770",
+        "C": "1870",
+        "D": "1900"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 114,
+      "id": 1983,
+      "question": "<p>The diaphragm of a stadia theodolite is fitted with two additional ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>horizontal hairs</p>",
+        "B": "<p>vertical hairs</p>",
+        "C": "<p>horizontal and two vertical hairs</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 115,
+      "id": 1984,
+      "question": "An instrument error in compass survey is because of __________.",
+      "question_image": null,
+      "options": {
+        "A": "inaccurate leveling",
+        "B": "variation in declination",
+        "C": "no counter weight provision to counteract dip",
+        "D": "local attraction due to bare current carrying conductors"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 116,
+      "id": 1991,
+      "question": "<p>Analatic lens is a ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>convex lens</p>",
+        "B": "<p>concave lens</p>",
+        "C": "<p>compound concave and convex lens</p>",
+        "D": "<p>plain lens</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>An analatic lens is specifically designed to focus light and is classified as a convex lens. Convex lenses converge light rays that are parallel to the principal axis, allowing for the formation of real images. This property is essential in applications such as telescopes and microscopes, where magnification and clarity are crucial. Therefore, the correct answer is A.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 117,
+      "id": 1995,
+      "question": "The variation of magnetic declination within a day is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "diurnal variation",
+        "B": "irregular variation",
+        "C": "secular variation",
+        "D": "annual variation"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 118,
+      "id": 1917,
+      "question": "The true or geographical meridians through the various stations ..........",
+      "question_image": null,
+      "options": {
+        "A": "are parallel",
+        "B": "converge to the poles",
+        "C": "converge from north pole to south pole",
+        "D": "converge from south pole to north pole"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 119,
+      "id": 1914,
+      "question": "<p>The working from whole to the part is done in surveying in order to ensure that ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>surveying work is completed more quickly</p>",
+        "B": "<p>number of errors is minimum</p>",
+        "C": "<p>plotting is done more quickly</p>",
+        "D": "<p>errors and mistakes of one portion do not affected the remaining portion</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In surveying, working from whole to part ensures that errors and mistakes in one portion do not affect the remaining portion. This method allows surveyors to verify the integrity of the entire project by checking larger sections before moving to finer details. By maintaining this approach, the overall accuracy of the survey is enhanced, minimizing the risk of compounding errors that could arise if smaller sections were addressed independently. Therefore, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 120,
+      "id": 1913,
+      "question": "The fundamental principle of surveying is to work from the ..........",
+      "question_image": null,
+      "options": {
+        "A": "whole to the part",
+        "B": "part to the whole",
+        "C": "lower level to higher level",
+        "D": "higher level to lower that"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 121,
+      "id": 1851,
+      "question": "In the surveying telescope, diaphragm is held ..........",
+      "question_image": null,
+      "options": {
+        "A": "inside the eye piece",
+        "B": "inside the objective",
+        "C": "nearer to the eye piece",
+        "D": "nearer to the objective"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 122,
+      "id": 1869,
+      "question": "If the whole circle bearing of a line is 270° its reduced bearing is ..........",
+      "question_image": null,
+      "options": {
+        "A": "N 90° W",
+        "B": "S 90° W",
+        "C": "W 90°",
+        "D": "90° W"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 123,
+      "id": 1877,
+      "question": "The magnetic bearing of a line differs for the true bearing by ..........",
+      "question_image": null,
+      "options": {
+        "A": "magnetic declination east",
+        "B": "magnetic declination west",
+        "C": "the amount of local attraction",
+        "D": "both 'a' and 'b'"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 124,
+      "id": 1878,
+      "question": "If the whole circle bearing of a line is 120°, its quadrant bearing is ............",
+      "question_image": null,
+      "options": {
+        "A": "S60°E",
+        "B": "E30°S",
+        "C": "N120°E",
+        "D": "None of these"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 125,
+      "id": 1880,
+      "question": "The smaller horizontal angle between the true meridian and a survey line is known ..........",
+      "question_image": null,
+      "options": {
+        "A": "declination",
+        "B": "bearing",
+        "C": "azimuth",
+        "D": "bearing"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 126,
+      "id": 1881,
+      "question": "<p>The vertical angle between longitudinal axis of a freely suspended magnetic needle and horizontal line at its pivot is known ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>declination</p>",
+        "B": "<p>azimuth</p>",
+        "C": "<p>&nbsp;dip</p>",
+        "D": "<p>bearing</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 127,
+      "id": 1886,
+      "question": "If the smallest division of a vernier is longer than the smallest division of its primary scale, the vernier is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "direct vernier",
+        "B": "double vernier",
+        "C": "retrogade vernier",
+        "D": "simple vernier"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 128,
+      "id": 1890,
+      "question": "For indirect ranging, number of ranging rods required is ..........",
+      "question_image": null,
+      "options": {
+        "A": "1",
+        "B": "2",
+        "C": "5",
+        "D": "4"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 129,
+      "id": 1912,
+      "question": "The surveying used to determine additional details such as boundaries of fields, is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "city surveying",
+        "B": "location surveying",
+        "C": "cadastral surveying",
+        "D": "topographical surveying"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 130,
+      "id": 1996,
+      "question": "Local attraction at a place may be due to ..........",
+      "question_image": null,
+      "options": {
+        "A": "key bunches",
+        "B": "steel buttons",
+        "C": "current carrying bare wire",
+        "D": "electric storm"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 131,
+      "id": 1910,
+      "question": "Which of the following angles can be set out with the help of French cross staff?",
+      "question_image": null,
+      "options": {
+        "A": "45° only",
+        "B": "90° only",
+        "C": "Either 45° or 90°",
+        "D": "Any angle"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 132,
+      "id": 1906,
+      "question": "<p>In a whole circle system, the bearing of a line is measured ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>always clockwise from the south point of the reference meridian towards the line right round the circle</p>",
+        "B": "<p>clockwise or anticlockwise from the east or west whichever is nearer the line toward east or west</p>",
+        "C": "<p>clockwise or anticlockwise from the north or south whichever is nearer the line toward east or west</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>In a whole circle system, bearings are measured clockwise from the north point of the reference meridian towards the line. This means that the correct description should involve measuring from the north or south towards the line, not just from the east or west. Therefore, the options provided do not accurately reflect this method of measurement, making 'none of the above' (option D) the correct answer.</p><ul><li><strong>Reference:</strong> Always measured from Magnetic North.</li><li><strong>Direction:</strong> Always clockwise.</li><li><strong>Range:</strong> 0 to 360 degree.</li><li><strong>Instrument:</strong> Measured using a <a href=\"https://www.google.com/search?q=prismatic+compass&amp;rlz=1C1UEAD_enNP1171NP1172&amp;oq=In+a+whole+circle+system%2C+the+bearing+of+a+line+is+measured+............+A+always+clockwise+from+the+south+point+of+the+reference+meridian+towards+the+line+right+round+the+circle+B+clockwise+or+anticlockwise+from+the+east+or+west+whichever+is+nearer+the+line+towards+east+or+west+C+clockwise+or+anticlockwise+from+the+north+or+south+whichever+is+nearer+the+line+towards+east+or+west+D+none+of+the+above&amp;gs_lcrp=EgZjaHJvbWUyBggAEEUYOdIBBzY4NWowajeoAgiwAgHxBXXFkjWyia4F8QV1xZI1somuBQ&amp;sourceid=chrome&amp;ie=UTF-8&amp;mstk=AUtExfAzFNERMjedgnHYHM_MXiJPZVIzkaa1156AuWr_HPqW9NoFDs4gGOEUWqCgw2WGnYFHu8JgGQ4IVukluuGbjxQJwYqDHFSBZKVpLbzcHc8PPaVdP8KgleuEx9FVKtfET00-DhcBYFlFaxQp6vG696v8tfqxTIqfB-VT_Ib9UCSGCvU&amp;csui=3&amp;ved=2ahUKEwioyu_HnZOTAxUXVWwGHc4pC2AQgK4QegQIAxAG\">prismatic compass</a>.</li></ul>",
+      "difficulty": 1
+    },
+    {
+      "number": 133,
+      "id": 1899,
+      "question": "The angle between the reflecting surface of a prism square is ..........",
+      "question_image": null,
+      "options": {
+        "A": "30°",
+        "B": "45°",
+        "C": "60°",
+        "D": "75°"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 134,
+      "id": 1895,
+      "question": "Ranging is an operation of ..........",
+      "question_image": null,
+      "options": {
+        "A": "reconnaissance",
+        "B": "judging the distance",
+        "C": "determination of slope",
+        "D": "establishing intermediate points between terminals"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 135,
+      "id": 1892,
+      "question": "On a diagonal scale, it is possible to read up to ..........",
+      "question_image": null,
+      "options": {
+        "A": "one dimension",
+        "B": "two dimensions",
+        "C": "three dimensions",
+        "D": "four dimensions"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    }
+  ]
+}

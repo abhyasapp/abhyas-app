@@ -1,18 +1,19 @@
-// js/features/local-file.js — practise a set from files on this computer.
+// js/features/local-file.js — practise a set from files on this computer, or
+// from the question bank hosted with the app.
 //
-// This screen is ONLY for files the student chooses from their own machine —
-// e.g. the JSON exports in their "question bank" folder. It is not a second
-// copy of Chapters: the sets the app already navigates are opened there.
-//
-// Opening is READ-ONLY: nothing is downloaded, saved or attributed to a
-// chapter — this screen only fills S.localQs and starts the quiz the same way
-// a device file does.
+// Two sources, one loader:
+//   1. .json files (or a folder) picked from this computer;
+//   2. question-bank/index.json + question-bank/<file>, fetched from this site
+//      and treated exactly like a picked file.
+// Opening is READ-ONLY: it fills S.localQs and starts the quiz. Nothing is
+// downloaded into QDB, no chapter is changed and no progress is written.
 //
 // MUST load AFTER: core/state.js, core/question.js (normQ), core/text.js
-// (pluralize), core/toast.js (toast).
+// (pluralize, esc), core/toast.js (toast).
 
 const LOC = {
   _label: '',
+  _topics: null,
 
   /* Read one File as text. */
   _readFile(f) {
@@ -24,8 +25,7 @@ const LOC = {
     });
   },
 
-  /* Load one or many chosen .json files (a single file, a multi-select, or a
-     whole folder picked with webkitdirectory). Returns the questions loaded. */
+  /* Read picked files, then hand the parsed JSON to _ingest. */
   async _load(files) {
     const list = Array.from(files || []).filter(f => f && /\.json$/i.test(f.name));
     if (!list.length) { toast('❌ Choose a .json question file'); return []; }
@@ -44,7 +44,13 @@ const LOC = {
         else bad++;
       } catch (e) { bad++; }
     }
+    return this._ingest(raws, bad);
+  },
 
+  /* Parse already-read JSON documents into S.localQs. Used by both sources. */
+  _ingest(raws, bad) {
+    raws = raws || [];
+    bad = bad || 0;
     const all = [];
     let withQuestions = 0;
     let firstChapter = '';
@@ -52,8 +58,8 @@ const LOC = {
       /* A unique fid per file so question uids cannot collide when several
          files are opened together. A single file keeps the old 'local'. */
       const fid = raws.length === 1 ? 'local' : 'local' + (i + 1);
-      const qs = normQ(item.raw, fid);
-      if (!qs.length) { bad++; return; }
+      const qs = (() => { try { return normQ(item.raw, fid); } catch (e) { return []; } })();
+      if (!qs || !qs.length) { bad++; return; }
       withQuestions++;
       all.push(...qs);
       if (!firstChapter) {
@@ -62,22 +68,29 @@ const LOC = {
       }
     });
 
+    const info = document.getElementById('loc-info');
     if (!all.length) {
-      if (info) { info.style.color = 'var(--ros,#B3261E)'; info.textContent = '❌ No valid questions found in ' + pluralize(list.length, 'file') + '.'; }
+      if (info) {
+        info.style.display = '';
+        info.style.color = 'var(--ros,#B3261E)';
+        info.textContent = '❌ No valid questions found in ' + pluralize(raws.length, 'file') + '.';
+      }
       toast('❌ No valid questions found in those files');
       return [];
     }
 
     S.localQs = all;
+    const first = raws[0] && raws[0].name;
     LOC._label = withQuestions === 1
-      ? (firstChapter || raws[0].name)
+      ? (firstChapter || first || 'Local File')
       : (firstChapter ? firstChapter + ' + ' + (withQuestions - 1) + ' more' : withQuestions + ' files');
 
     const pr = document.getElementById('loc-pr'), ex = document.getElementById('loc-ex');
     if (pr) pr.disabled = false;
     if (ex) ex.disabled = false;
     if (info) {
-      info.style.display = ''; info.style.color = '';
+      info.style.display = '';
+      info.style.color = '';
       info.textContent = `✅ ${pluralize(all.length, 'question')} loaded from "${LOC._label}"` + (bad ? ` (${pluralize(bad, 'file')} skipped)` : '');
     }
     toast(`✅ ${pluralize(all.length, 'question')} ready`);
@@ -89,10 +102,94 @@ const LOC = {
     return this._load(input && input.files);
   },
 
+  /* ── the question bank hosted with the app ─────────────────────────── */
+
+  /* Fetch question-bank/index.json once and fill the chapter picker. */
+  async loadIndex() {
+    const sel = document.getElementById('loc-repo-file');
+    if (this._topics) { this.fillFiles(''); return this._topics; }
+    if (sel) sel.innerHTML = '<option value="">Loading…</option>';
+    try {
+      const r = await fetch('question-bank/index.json', { cache: 'no-cache' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const o = await r.json();
+      const topics = Array.isArray(o && o.topics) ? o.topics : [];
+      this._topics = topics.filter(t => t && t.chapter && t.file);
+      this.fillFiles('');
+      return this._topics;
+    } catch (e) {
+      if (sel) sel.innerHTML = '<option value="">Question bank unavailable offline</option>';
+      return [];
+    }
+  },
+
+  /* data-on-input on the search box: narrow the chapter list by name. */
+  fillFiles(q) {
+    const sel = document.getElementById('loc-repo-file');
+    if (!sel) return;
+    const needle = String(q || '').trim().toLowerCase();
+    const topics = (this._topics || []).filter(t => !needle
+      || (String(t.chapter) + ' ' + String(t.subject || '')).toLowerCase().indexOf(needle) !== -1);
+
+    const groups = [];
+    const by = new Map();
+    topics.forEach(t => {
+      const s = String(t.subject || 'Questions');
+      if (!by.has(s)) { by.set(s, []); groups.push(s); }
+      by.get(s).push(t);
+    });
+
+    let html = '<option value="">Choose a chapter…</option>';
+    groups.forEach(s => {
+      html += '<optgroup label="' + esc(s) + '">';
+      by.get(s).forEach(t => {
+        html += '<option value="' + esc(String(t.chapter_id)) + '">' + esc(String(t.chapter))
+          + ' — ' + (Number(t.count) || 0) + ' q</option>';
+      });
+      html += '</optgroup>';
+    });
+    sel.innerHTML = html;
+  },
+
+  /* data-on-click: fetch the chosen chapter from the site and load it. */
+  async openRepo() {
+    const sel = document.getElementById('loc-repo-file');
+    const id = sel && sel.value;
+    const t = (this._topics || []).find(x => String(x.chapter_id) === String(id));
+    if (!t) { toast('Choose a chapter first'); return []; }
+
+    /* index.json stores a Windows path; the files sit flat beside it. */
+    const base = String(t.file).split(/[\\/]/).pop();
+    const info = document.getElementById('loc-info');
+    if (info) { info.style.display = ''; info.style.color = ''; info.textContent = 'Downloading “' + t.chapter + '”…'; }
+
+    try {
+      const r = await fetch('question-bank/' + encodeURIComponent(base), { cache: 'no-cache' });
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const raw = await r.json();
+      return this._ingest([{ name: base, raw }]);
+    } catch (e) {
+      if (info) {
+        info.style.display = '';
+        info.style.color = 'var(--ros,#B3261E)';
+        info.textContent = '❌ Could not open that chapter. Check your connection and try again.';
+      }
+      toast('❌ Could not open that chapter');
+      return [];
+    }
+  },
+
   start(mode) {
-    if (!S.localQs) { toast('Open a set first'); return; }
+    if (!S.localQs || !S.localQs.length) { toast('Open a set first'); return; }
     QUIZ.startWith([...S.localQs], mode, LOC._label || 'Local File');
   }
 };
 
 window.LOC = LOC;
+
+/* Warm the hosted list when the screen opens (and when a direct #local load
+   settles), so the select is ready by the time the student looks at it. */
+if (typeof UI !== 'undefined' && UI.onEnter) UI.onEnter('local', () => LOC.loadIndex());
+function _repoBoot() { try { if (UI.cur === 'local') LOC.loadIndex(); } catch (e) { /* router not ready */ } }
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(_repoBoot, 0));
+else setTimeout(_repoBoot, 0);

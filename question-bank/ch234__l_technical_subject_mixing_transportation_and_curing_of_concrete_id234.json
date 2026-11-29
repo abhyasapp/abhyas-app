@@ -1,0 +1,1028 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Mixing, transportation and curing of concrete",
+  "chapter_id": 234,
+  "count": 68,
+  "questions": [
+    {
+      "number": 1,
+      "id": 5474,
+      "question": "The drying of concrete after casting results in ..........",
+      "question_image": null,
+      "options": {
+        "A": "expansion",
+        "B": "shrinkage",
+        "C": "neither expansion nor shrinkage",
+        "D": "difficult to predict"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the drying of concrete after casting results in shrinkage. As the moisture evaporates, the volume of the concrete decreases, leading to potential cracking if not properly managed.",
+      "difficulty": 2
+    },
+    {
+      "number": 2,
+      "id": 4603,
+      "question": "<p>For concreting tunnel linings, transportation of concrete is done by __________.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>pans</p>",
+        "B": "<p>wheel barrows</p>",
+        "C": "<p>containers</p>",
+        "D": "<p>pumps</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Transportation of concrete for tunnel linings is typically done using pumps for efficiency and speed.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 4590,
+      "question": "For the construction of cement concrete dams, the maximum permissible size of the aggregates is ...",
+      "question_image": null,
+      "options": {
+        "A": "40 mm",
+        "B": "50 mm",
+        "C": "60 mm",
+        "D": "70 mm"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because for the construction of cement concrete dams, the maximum permissible size of aggregates is typically limited to 40 mm to ensure proper compaction and strength in the concrete mix.",
+      "difficulty": 2
+    },
+    {
+      "number": 4,
+      "id": 4578,
+      "question": "<p>The construction joints on cement concrete ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>should be located where bending moment is large</p>",
+        "B": "<p>should be located where shear force is large</p>",
+        "C": "<p>should not be provided at the corners</p>",
+        "D": "<p>should be spaced at a distance of 3 m apart in case of huge structures</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 5,
+      "id": 4577,
+      "question": "In concrete walls, construction joints should be provided at the ..........",
+      "question_image": null,
+      "options": {
+        "A": "floor level",
+        "B": "soffit level",
+        "C": "sill level",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because construction joints in concrete walls are necessary at all levels, including floor, soffit, and sill levels, to accommodate movement and prevent cracking.",
+      "difficulty": 2
+    },
+    {
+      "number": 6,
+      "id": 4576,
+      "question": "The concrete can be lifted by pumps through a maximum vertical distance of ............",
+      "question_image": null,
+      "options": {
+        "A": "10 m",
+        "B": "20 m",
+        "C": "30 m",
+        "D": "50 m"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because concrete can be effectively lifted by pumps through a maximum vertical distance of 50 meters, which is crucial for high-rise construction projects.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 4575,
+      "question": "For concreting of tunnel lining, the concrete is transported by ............",
+      "question_image": null,
+      "options": {
+        "A": "pumps",
+        "B": "pans",
+        "C": "wheel barrows",
+        "D": "containers"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A as pumps are the most effective method for transporting concrete in tunnel lining applications, allowing for precise placement and minimizing labor requirements.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 4574,
+      "question": "For continuous transportation of concrete, the method used is ............",
+      "question_image": null,
+      "options": {
+        "A": "transport of concrete by pans",
+        "B": "transport of concrete by wheel barrows",
+        "C": "transport of concrete by belt conveyors",
+        "D": "transport of concrete by pumps"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because belt conveyors provide a continuous and efficient method for transporting concrete, especially over long distances, ensuring a steady flow of material during construction.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 4573,
+      "question": "The process of mixing, transporting and compacting the cement concrete should not take more than ............",
+      "question_image": null,
+      "options": {
+        "A": "30 minutes",
+        "B": "60 minutes",
+        "C": "90 minutes",
+        "D": "120 minutes"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the process of mixing, transporting, and compacting cement concrete should ideally be completed within 30 minutes to ensure the quality and workability of the concrete is maintained.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 4569,
+      "question": "For the construction of radiation shields, which one of the following concrete is preferred?",
+      "question_image": null,
+      "options": {
+        "A": "normal concrete",
+        "B": "light weight concrete",
+        "C": "heavy weight concrete",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because heavy weight concrete is preferred for radiation shields due to its density and ability to absorb radiation effectively. This type of concrete contains aggregates like barytes or magnetite, enhancing its shielding properties.",
+      "difficulty": 2
+    },
+    {
+      "number": 11,
+      "id": 4565,
+      "question": "<p>A compaction factor of 0.88 indicates that the workability of concrete mix is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>very low</p>",
+        "B": "<p>low</p>",
+        "C": "<p>medium</p>",
+        "D": "<p>high</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is <strong>C medium</strong>.</p><p>A compaction factor of <strong>0.88</strong> indicates a <strong>medium</strong> workability for concrete. According to standard engineering classifications (such as <strong>IS 1199</strong>), the workability levels based on the compaction factor are typically categorized as follows:&nbsp;</p><ul><li><figure class=\"table\"><table><thead><tr><th>Compaction Factor</th><th>Workability</th></tr></thead><tbody><tr><td><strong>0.70–0.80</strong></td><td>Very low</td></tr><tr><td><strong>0.80–0.85</strong></td><td>Low</td></tr><tr><td><strong>0.85–0.92</strong></td><td>Medium</td></tr><tr><td><strong>0.92–0.95</strong></td><td>High</td></tr></tbody></table></figure></li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 12,
+      "id": 4564,
+      "question": "If slump of concrete mix 70 mm, its workability is considered to be ..........",
+      "question_image": null,
+      "options": {
+        "A": "very low",
+        "B": "low",
+        "C": "medium",
+        "D": "high"
+      },
+      "correct_answer": "C",
+      "solution": "A slump of 70 mm indicates medium workability in concrete. This level of slump is generally acceptable for most concrete applications, balancing ease of placement and structural integrity. Therefore, the correct answer is C.",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 4563,
+      "question": "The slump test of concrete is used to measure its ..........",
+      "question_image": null,
+      "options": {
+        "A": "consistency",
+        "B": "mobility",
+        "C": "homogeneity",
+        "D": "all of these"
+      },
+      "correct_answer": "A",
+      "solution": "The slump test measures the consistency of concrete, indicating its workability. A higher slump indicates a more workable mix, while a lower slump indicates less workability. Thus, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 4559,
+      "question": "The preliminary test should be repeated if the difference of compressive strength of three test specimen exceeds.",
+      "question_image": null,
+      "options": {
+        "A": "0.5 N/mm²",
+        "B": "1 N/mm²",
+        "C": "1.5 N/mm²",
+        "D": "2 N/mm²"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the preliminary test should be repeated if the difference in compressive strength of three test specimens exceeds 1.5 N/mm². This threshold ensures reliable and consistent test results.",
+      "difficulty": 2
+    },
+    {
+      "number": 15,
+      "id": 4558,
+      "question": "In preliminary test, the concrete is placed in the mould in .......... layers of equal volume.",
+      "question_image": null,
+      "options": {
+        "A": "two",
+        "B": "three",
+        "C": "four",
+        "D": "five"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because in a preliminary test, concrete is placed in the mould in three layers of equal volume. This method ensures uniformity and consistency in the test results.",
+      "difficulty": 2
+    },
+    {
+      "number": 16,
+      "id": 4614,
+      "question": "<p>For mass concrete in piers and abutments, the concrete mix used is of proportion.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1 : 1 : 2</p>",
+        "B": "<p>1:1.5 : 3</p>",
+        "C": "<p>1 : 2 : 4</p>",
+        "D": "<p>1 : 3 : 6</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>For mass concrete in piers and abutments, the mix ratio of 1 : 3 : 6 is commonly used. This proportion provides the necessary strength and durability required for such structural elements.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 4615,
+      "question": "<p>For highly loaded columns, the concrete mix used is of proportion ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1 : 1 : 2</p>",
+        "B": "<p>1:1.5 : 3</p>",
+        "C": "<p>1 : 2 : 4</p>",
+        "D": "<p>1 : 3 : 6</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>For highly loaded columns, a concrete mix of proportion 1 : 1 : 2 is used. This mix ensures high compressive strength and stability, essential for supporting heavy loads.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 5470,
+      "question": "In slump test, each layer of concrete is compacted by a steel rod 60 cm long and 16 m diameter for ......",
+      "question_image": null,
+      "options": {
+        "A": "20 times",
+        "B": "25 times",
+        "C": "30 times",
+        "D": "35 times"
+      },
+      "correct_answer": "B",
+      "solution": "In the slump test, each layer of concrete is compacted by a steel rod 60 cm long and 16 mm in diameter for 25 times. This ensures proper compaction and consistency in the test results, confirming that the correct answer is B.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 5466,
+      "question": "<p>For compacting plain concrete or one way reinforced concrete floors, the vibrator used is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>internal vibrator</p>",
+        "B": "<p>screed vibrator</p>",
+        "C": "<p>form vibrator</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p><strong>Compaction of concrete by vibration:</strong>&nbsp;</p><ul><li>This is the most common and widely used method of compacting concrete for any structural element.&nbsp;</li><li>The vibrations imparted to the fresh concrete reduce the internal friction between the particles of concrete by setting the particles in motion and thus produced a dense and compacted mass.&nbsp;</li><li><p>On vibration, the concrete mix gets fluidized and the internal friction between the aggregate particles reduces, resulting in entrapped air to rise to the surface. On losing entrapped air the concrete get denser.</p><p>&nbsp;<strong>The various types of vibrators in use are needle</strong>, <strong>from work, table or platform, and surface vibrators.</strong></p><p><strong>&nbsp;Needle vibrator: </strong>These are also known as immersion, internal, or poker vibrator. Needle vibrator can be used for any type of concrete work.This consists of a steel tube, called poker, having an eccentric vibrating element inside it, a flexible shaft and power unit.</p><p>&nbsp;<strong>Formwork vibrator:</strong> These are also known as external or shutter vibrators. These are generally used under the following circumstances. Compaction of concrete is required to be done in a very thin or very densely congested reinforced section. In addition to internal vibrations, compaction is required to be done specially in the cover area where at time needle or poker vibrator is unable to do satisfactory compaction. Compaction of very stiff concrete is required to be done because such concrete cannot be compacted by internal vibrators. Formwork vibrators are used for concreting column, thin walls and precast units.</p><p>&nbsp;<strong>Surface vibrator</strong>: These are also known is screed board vibrators. Surface vibrators are used for floor and roof slabs and pavement surfaces. These are effective only up to a thickness of 150 mm of concrete but can be used up to 250 mm. Surface vibrator cause movement of fine particle to the top and hence add the finishing operation.</p></li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 20,
+      "id": 5459,
+      "question": "The diameter of pipeline used for transportation of concrete by pumps should not exceed ............",
+      "question_image": null,
+      "options": {
+        "A": "10 cm",
+        "B": "20 cm",
+        "C": "30 cm",
+        "D": "40 cm"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C since the diameter of the pipeline used for transporting concrete by pumps should not exceed 30 cm to maintain the flow and prevent blockages.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 5458,
+      "question": "<p>To prevent segregation of concrete, the concrete should not be thrown from a height of more than ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>\\(\\frac{1}{2} m\\)</p>",
+        "B": "<p>1 m</p>",
+        "C": "<p>1.5 m</p>",
+        "D": "<p>2 m</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>According to <strong>IS 456:2000</strong> (the Indian Standard Code of Practice for Plain and Reinforced Concrete), the specific limit is defined in <strong>Clause 13.2</strong>.</p><p>The code states:</p><blockquote><p><strong>\"Concrete shall be deposited as nearly as practicable in its final position to avoid rehandling. The maximum permissible free fall of concrete may be taken as 1.5 m.\"</strong></p></blockquote><h3>Key Provisions in IS 456 regarding Placement:</h3><ul><li><strong>Height Limit:</strong> The <strong>1.5-meter</strong> rule is strictly followed to maintain the homogeneity of the mix.</li><li><strong>Deposition:</strong> Concrete should be deposited in horizontal layers of uniform thickness. It should not be allowed to flow horizontally over long distances, as this also causes segregation.</li><li><strong>Rate of Placement:</strong> The concrete should be placed at a rate that ensures it remains in a plastic state and integrates fully with the previously placed layer (avoiding \"cold joints\").</li></ul><h3>Technical Tip</h3><p>In cases where you must pour concrete into deep columns or trenches (deeper than 1.5m), engineers use a <strong>chute</strong> or a <strong>tremie pipe</strong> to ensure the concrete reaches the bottom without crashing and separating.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 22,
+      "id": 5226,
+      "question": "The process of consolidating concrete mix after placing it in position is termed as ............",
+      "question_image": null,
+      "options": {
+        "A": "curing",
+        "B": "wetting",
+        "C": "compaction",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the process of consolidating concrete mix after placing it in position is termed as compaction, which is essential for achieving the desired strength and durability of the concrete.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 5224,
+      "question": "<p>For compacting plain concrete or one way reinforced concrete floors, the vibrator used is ...</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>internal vibrator</p>",
+        "B": "<p>screed vibrator</p>",
+        "C": "<p>form vibrator</p>",
+        "D": "<p>all of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 24,
+      "id": 5069,
+      "question": "The mixture which produces a steady stream of concrete as long as it is in operation is known as ............",
+      "question_image": null,
+      "options": {
+        "A": "non tilting batch mixer",
+        "B": "tilting type batch mixer",
+        "C": "continuous mixer",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because a continuous mixer produces a steady stream of concrete as long as it is in operation, which is essential for large-scale construction projects requiring constant concrete supply.",
+      "difficulty": 2
+    },
+    {
+      "number": 25,
+      "id": 5068,
+      "question": "<p>Under normal circumstances, the beams soffits may be removed after ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>2 days</p>",
+        "B": "<p>7 days</p>",
+        "C": "<p>14 days</p>",
+        "D": "<p>21 days</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because under normal circumstances, the soffits of beams may be removed after 7 days. This allows sufficient time for the concrete to gain adequate strength to support its own weight.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 4987,
+      "question": "The process of hardening the concrete mix by keeping its surface moist for a certain period is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "floating",
+        "B": "curing",
+        "C": "screeding",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the process of hardening the concrete mix by keeping its surface moist is referred to as curing. This is essential for achieving the desired strength and durability of the concrete.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 4921,
+      "question": "The final operation of finishing the concrete surface is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "screeding",
+        "B": "floating",
+        "C": "trowelling",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the final operation of finishing the concrete surface is known as trowelling. This process smooths and compacts the surface, ensuring a durable finish.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 4919,
+      "question": "Vertical sides of column may be stripped after ..........",
+      "question_image": null,
+      "options": {
+        "A": "1 to 2 days",
+        "B": "7 days",
+        "C": "14 days",
+        "D": "21 days"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because vertical sides of columns can be stripped after 1 to 2 days, allowing for sufficient curing time while maintaining structural integrity.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 4738,
+      "question": "Transport of concrete by pumps is done for a distance of __________.",
+      "question_image": null,
+      "options": {
+        "A": "100 m",
+        "B": "200 m",
+        "C": "300 m",
+        "D": "400 m"
+      },
+      "correct_answer": "D",
+      "solution": "Concrete pumps can effectively transport concrete over distances up to 400 m, depending on the type of pump and conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 4627,
+      "question": "The process of mixing, transporting, placing and compacting concrete using OPC should not take more than ............",
+      "question_image": null,
+      "options": {
+        "A": "30 minutes",
+        "B": "35 minutes",
+        "C": "40 minutes",
+        "D": "45 minutes"
+      },
+      "correct_answer": "A",
+      "solution": "The process of mixing, transporting, placing, and compacting concrete using Ordinary Portland Cement (OPC) should ideally be completed within 30 minutes to ensure quality and prevent premature setting. Therefore, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 4617,
+      "question": "For high degree of workability, the slump value should vary between ..........",
+      "question_image": null,
+      "options": {
+        "A": "0 to 25 mm",
+        "B": "25 to 50 mm",
+        "C": "50 to 80 mm",
+        "D": "80 to 100 mm"
+      },
+      "correct_answer": "D",
+      "solution": "For a high degree of workability, the slump value should vary between 80 to 100 mm. This range indicates a suitable consistency for easy handling and placement of concrete without segregation.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 4557,
+      "question": "The test conducted in the laboratory on the specimen made out of trial concrete mix is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "preliminary test",
+        "B": "slump test",
+        "C": "work test",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the test conducted in the laboratory on trial concrete mixes is referred to as a preliminary test. This test assesses the initial properties of the concrete mix before further testing.",
+      "difficulty": 2
+    },
+    {
+      "number": 33,
+      "id": 4472,
+      "question": "<p>If the effective working time is 7 hours and per batch time of concrete is 3 minutes, the output of concrete mixer of 150 liter capacity is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>15900 liters</p>",
+        "B": "<p>16900 liters</p>",
+        "C": "<p>17900 liters</p>",
+        "D": "<p>18900 liters</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because if the effective working time is 7 hours and each batch takes 3 minutes, the total output can be calculated as follows:</p><p>Effective working time = 420 minutes (7 hours).<br>Batching time = 3 minutes.<br>No : of batching = 420/3 = 140.<br>Output concrete for 1 batching = 150 liters.<br>For 140 batching = 150*140 = 21000 liters. (This is the actual value).<br>But the efficiency of the batch plant as 90% (Assume)</p><p>Output= 21000 * 90/100 = 18900 liters.</p>",
+      "difficulty": 3
+    },
+    {
+      "number": 34,
+      "id": 4354,
+      "question": "<p>In concrete mix design, allowance for surface water carried by aggregate is necessary in case of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>volume batching only</p>",
+        "B": "<p>weight batching only</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>According to IS 456, allowance for surface water carried by aggregates must be made in both volume batching and weight batching to maintain the correct water–cement ratio and concrete quality.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 35,
+      "id": 4353,
+      "question": "<p>Steam curing is not recommended for the concrete using ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>ordinary portland cement</p>",
+        "B": "<p>high alumina cement</p>",
+        "C": "<p>rapid hardening cement</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 36,
+      "id": 4345,
+      "question": "Setting time of cement increases by adding ..........",
+      "question_image": null,
+      "options": {
+        "A": "gypsum",
+        "B": "calcium chloride",
+        "C": "sodium oxide",
+        "D": "calcium sulphate"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because gypsum is added to cement to control the setting time, and it helps to slow down the hydration process, thus increasing the setting time.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 4344,
+      "question": "Addition of pozzolana to ordinary Portland cement causes ..........",
+      "question_image": null,
+      "options": {
+        "A": "decreases workability",
+        "B": "increases strength",
+        "C": "increases heat of hydration",
+        "D": "none of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because the addition of pozzolana to ordinary Portland cement does not decrease workability, increase strength, or increase heat of hydration; instead, it enhances durability and reduces heat generation.",
+      "difficulty": 2
+    },
+    {
+      "number": 38,
+      "id": 4326,
+      "question": "<p>For concreting of heavily reinforced sections without vibration, the workability of concrete expressed as compacting factor should be ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.75-0.80</p>",
+        "B": "<p>0.80-0.85</p>",
+        "C": "<p>0.85-0.92</p>",
+        "D": "<p>Above 0.92</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>For concreting of heavily reinforced sections without vibration, the workability of concrete expressed as compacting factor should be above 0.92. This ensures sufficient flowability and compaction. Thus, the correct answer is D.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 39,
+      "id": 4304,
+      "question": "The diameter of the vicat plunger is 10 mm and its length varies from ............",
+      "question_image": null,
+      "options": {
+        "A": "20 mm to 30 mm",
+        "B": "30 mm to 40 mm",
+        "C": "40 mm to 50 mm",
+        "D": "50 mm to 60 mm"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the standard diameter of the Vicat plunger is 10 mm, and its length typically varies from 40 mm to 50 mm. This range is essential for accurate consistency testing.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 4303,
+      "question": "Vicat's apparatus is used for ............",
+      "question_image": null,
+      "options": {
+        "A": "fineness test",
+        "B": "consistency test",
+        "C": "setting time test",
+        "D": "soundness test"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because Vicat's apparatus is specifically designed to test the consistency of cement paste. This test measures the penetration of the Vicat needle into the paste, indicating its workability.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 4299,
+      "question": "The process of proper and accurate measurement of concrete ingredients for uniformity of proportion is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "grading",
+        "B": "curing",
+        "C": "mixing",
+        "D": "batching"
+      },
+      "correct_answer": "D",
+      "solution": "The process of proper and accurate measurement of concrete ingredients for uniformity of proportion is known as \text{batching}. This ensures that the concrete mix has the desired strength and durability by maintaining consistent proportions of materials. Therefore, the answer is D.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 4298,
+      "question": "<p>Which of the following types of concrete mixers is most commonly used in precast concrete factories?</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Truck mounted mixer</p>",
+        "B": "<p>Pan type mixer</p>",
+        "C": "<p>Dual drum mixer</p>",
+        "D": "<p>Tilting drum mixer</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because pan type mixers are commonly used in precast concrete factories due to their efficiency in mixing and ability to produce a uniform concrete mix.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 4297,
+      "question": "<p>In concrete mix design, allowance for bulking of sand is necessary in case of ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>volume batching only</p>",
+        "B": "<p>weight batching only</p>",
+        "C": "<p>both 'a' and 'b'</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 44,
+      "id": 4290,
+      "question": "Curing period required is minimum for the concrete using ............",
+      "question_image": null,
+      "options": {
+        "A": "ordinary portland cement",
+        "B": "portland slag cement",
+        "C": "rapid hardening cement",
+        "D": "low heat portland cement"
+      },
+      "correct_answer": "C",
+      "solution": "The curing period required is minimum for concrete using rapid hardening cement because it is designed to gain strength quickly. This type of cement allows for faster setting and curing times, reducing the overall duration needed for effective curing compared to other types of cement.",
+      "difficulty": 2
+    },
+    {
+      "number": 45,
+      "id": 4280,
+      "question": "<p>The concrete in which no preliminary tests are performed for designing the mix is called __________.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>rich concrete</p>",
+        "B": "<p>controlled concrete</p>",
+        "C": "<p>lean concrete</p>",
+        "D": "<p>ordinary concrete</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The concrete in which no preliminary tests are performed for designing the mix is called &nbsp;Ordinary concrete</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 4277,
+      "question": "The concrete in which preliminary tests are performed for designing the mix is called __________.",
+      "question_image": null,
+      "options": {
+        "A": "rich concrete",
+        "B": "controlled concrete",
+        "C": "lean concrete",
+        "D": "ordinary concrete"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because controlled concrete refers to concrete for which preliminary tests are conducted to ensure the mix design meets specific strength and durability requirements.",
+      "difficulty": 2
+    },
+    {
+      "number": 47,
+      "id": 4248,
+      "question": "Setting time of cement decreases by adding ..........",
+      "question_image": null,
+      "options": {
+        "A": "gypsum",
+        "B": "calcium chloride",
+        "C": "sodium oxide",
+        "D": "calcium sulphate"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because calcium chloride is an accelerant that speeds up the setting time of cement, allowing it to harden more quickly.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 4368,
+      "question": "The process of hardening the concrete by keeping its surface moist is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "placing",
+        "B": "wetting",
+        "C": "curing",
+        "D": "compacting"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because curing is the process of maintaining adequate moisture, temperature, and time to allow the concrete to achieve its desired strength and durability. Proper curing helps prevent cracking and ensures the concrete hardens effectively.",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 4369,
+      "question": "<p>Curing of pavements, floors, roofs and slabs is done by ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>membrane method</p>",
+        "B": "<p>ponding method</p>",
+        "C": "<p>sprinkling water method</p>",
+        "D": "<p>covering surafe with bag</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the ponding method involves creating small pools of water on the surface of the concrete to keep it moist. This method is effective for curing pavements, floors, roofs, and slabs, ensuring proper hydration.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 4370,
+      "question": "While compacting the concrete by mechanical vibrator, slump should not exceed ..........",
+      "question_image": null,
+      "options": {
+        "A": "25 mm",
+        "B": "50 mm",
+        "C": "75 mm",
+        "D": "100 mm"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because when compacting concrete with a mechanical vibrator, a slump not exceeding 50 mm is recommended. This ensures that the concrete is workable yet retains sufficient stiffness to avoid segregation.",
+      "difficulty": 2
+    },
+    {
+      "number": 51,
+      "id": 4473,
+      "question": "<p>For compacting plain concrete road surface of thickness less than 20 cm, we use ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>internal vibrator</p>",
+        "B": "<p>screed vibrator</p>",
+        "C": "<p>form vibrator</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because for compacting plain concrete road surfaces of thickness less than 20 cm, a screed vibrator is typically used. This type of vibrator is effective for achieving a smooth and even finish.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 4474,
+      "question": "<p>The final operation of finishing floors, is known as ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>screeding</p>",
+        "B": "<p>floating</p>",
+        "C": "<p>troweling</p>",
+        "D": "<p>finishing</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because the final operation of finishing floors is known as troweling. This process involves smoothing the surface to achieve the desired finish and texture.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 4475,
+      "question": "<p>The operation of removing humps and hollows of uniform concrete surface is known as ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>floating</p>",
+        "B": "<p>screeding</p>",
+        "C": "<p>troweling</p>",
+        "D": "<p>finishing</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because the operation of removing humps and hollows from a uniform concrete surface is known as screeding. This technique ensures a level surface before further finishing.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 54,
+      "id": 4480,
+      "question": "<p>Slump test is done for ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>clay</p>",
+        "B": "<p>sand</p>",
+        "C": "<p>lime</p>",
+        "D": "<p>concrete</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the slump test is specifically designed to measure the consistency and workability of concrete. It helps determine the water-cement ratio and the potential for segregation in the mix.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 4485,
+      "question": "Workability of concrete is measured by ............",
+      "question_image": null,
+      "options": {
+        "A": "vicat apparatus test",
+        "B": "slump test",
+        "C": "minimum void method",
+        "D": "talbot richard test"
+      },
+      "correct_answer": "B",
+      "solution": "The workability of concrete is typically measured using the slump test, which assesses the consistency and flow of fresh concrete. This method provides a quick and effective way to evaluate workability, making option B the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 4471,
+      "question": "The shuttering of hall measuring 4 m × 5 m can be removed after ............",
+      "question_image": null,
+      "options": {
+        "A": "5 days",
+        "B": "7 days",
+        "C": "14 days",
+        "D": "21 days"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because shuttering for a hall measuring 4 m × 5 m can typically be removed after 7 days, allowing sufficient time for the concrete to gain adequate strength.",
+      "difficulty": 2
+    },
+    {
+      "number": 57,
+      "id": 4467,
+      "question": "Horizontal construction joint in concrete walls are generally provided at ..........",
+      "question_image": null,
+      "options": {
+        "A": "soffit level",
+        "B": "floor level",
+        "C": "window sill level",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because horizontal construction joints in concrete walls are typically provided at various levels, including soffit, floor, and window sill levels. This flexibility allows for practical construction practices and structural considerations.",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 4456,
+      "question": "In making pre cast structural units for partition and wall lining purposes, the concrete should be ..........",
+      "question_image": null,
+      "options": {
+        "A": "saw dust concrete",
+        "B": "air entrained concrete",
+        "C": "light weight concrete",
+        "D": "vacuum concrete"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because in making precast structural units for partition and wall lining purposes, light weight concrete is preferred due to its lower density and ease of handling.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 4378,
+      "question": "<p>To prevent segregation, the maximum height for placing concrete is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>100 cm</p>",
+        "B": "<p>125 cm</p>",
+        "C": "<p>150 cm</p>",
+        "D": "<p>200 cm</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>As a general practice, the <strong>maximum height for placing/dropping concrete is about 1.5 m</strong>.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 4381,
+      "question": "The value of vee bee time for low workability as per IS is prescribed as ...",
+      "question_image": null,
+      "options": {
+        "A": "2.5 seconds",
+        "B": "5-10 seconds",
+        "C": "10-20 seconds",
+        "D": "20-30 seconds"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the IS code specifies that the vee bee time for low workability concrete is between 5 to 10 seconds. This range indicates a mix that is not easily workable, requiring more effort to achieve proper consistency.",
+      "difficulty": 2
+    },
+    {
+      "number": 61,
+      "id": 4390,
+      "question": "<p>The mix used in the grouting of ducts in post tensioned pre-stressed concrete is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>cement grout only</p>",
+        "B": "<p>cement sand mortar grout</p>",
+        "C": "<p>cement or cement sand mortar grout</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because the mix used in the grouting of ducts in post-tensioned pre-stressed concrete typically includes cement grout or a cement-sand mortar grout. This ensures proper bonding and strength in the ducts.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 4392,
+      "question": "For the construction of cement concrete floor, the maximum permissible size of aggregate is ..........",
+      "question_image": null,
+      "options": {
+        "A": "6 mm",
+        "B": "8 mm",
+        "C": "10 mm",
+        "D": "12 mm"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because for cement concrete floors, the maximum permissible size of aggregate is typically limited to 10 mm to ensure proper compaction and finish. Larger aggregates can lead to difficulties in achieving a smooth surface.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 4414,
+      "question": "The maximum thickness of concrete floor of cement warehouse is ..........",
+      "question_image": null,
+      "options": {
+        "A": "10 cm",
+        "B": "15 cm",
+        "C": "20 cm",
+        "D": "25 cm"
+      },
+      "correct_answer": "D",
+      "solution": "The maximum thickness of a concrete floor in a cement warehouse is typically around 25 cm. This thickness provides adequate support for heavy loads and ensures durability under operational conditions.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 4420,
+      "question": "<p>The center needle of attachment of the vicat plunger projects the circular cutting edge by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.2 mm</p>",
+        "B": "<p>0.5 mm</p>",
+        "C": "<p>1 mm</p>",
+        "D": "<p>5 mm</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>To determine the correct answer, we note that the center needle of attachment of the vicat plunger projects the circular cutting edge by 0.5 mm. This measurement is crucial for assessing the consistency and setting characteristics of cement.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 4312,
+      "question": "<p>For walls, columns and vertical faces of all structural members, the formwork is generally removed after ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>24 to 48 hours</p>",
+        "B": "<p>3 days</p>",
+        "C": "<p>7 days</p>",
+        "D": "<p>14 days</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Formwork for walls, columns, and vertical faces is typically removed after 24 to 48 hrs to ensure adequate strength development in the concrete. This duration allows the concrete to gain sufficient strength while minimizing the risk of damage.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 4465,
+      "question": "The operation of removing humps and hollows of uniform concrete surface is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "floating",
+        "B": "screeding",
+        "C": "troweling",
+        "D": "finishing"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because screeding is the process used to remove humps and hollows from a concrete surface, ensuring a smooth finish. This technique is essential for achieving a level surface before further finishing steps.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 4466,
+      "question": "<p>The ratio of length to breadth of a wooden float is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>4.5</p>",
+        "B": "<p>5.5</p>",
+        "C": "<p>6.5</p>",
+        "D": "<p>7.5</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because the standard ratio of length to breadth for a wooden float used in construction is typically 7.5. This ratio is important for ensuring effective handling and application during concrete finishing.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 4445,
+      "question": "Segregation in concrete results in ..........",
+      "question_image": null,
+      "options": {
+        "A": "honey combing",
+        "B": "porous layer",
+        "C": "surface scaling",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "Segregation in concrete leads to various issues such as honeycombing, porous layers, and surface scaling. Therefore, the correct answer is D, as all these problems arise from segregation.",
+      "difficulty": 2
+    }
+  ]
+}

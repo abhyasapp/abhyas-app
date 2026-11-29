@@ -1,0 +1,1163 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Techniques of free hand drawing",
+  "chapter_id": 215,
+  "count": 77,
+  "questions": [
+    {
+      "number": 1,
+      "id": 35017,
+      "question": "Which is the best way to check the overall quality of a completed freehand technical sketch?",
+      "question_image": null,
+      "options": {
+        "A": "Check proportion, alignment, clarity and consistency of the represented features",
+        "B": "Check only whether the sketch is dark",
+        "C": "Check only the number of lines",
+        "D": "Ensure that every part has been shaded"
+      },
+      "correct_answer": "A",
+      "solution": "A good technical sketch should have consistent proportions, clear outlines, appropriate alignment and understandable representation of its features.",
+      "difficulty": 1
+    },
+    {
+      "number": 2,
+      "id": 34997,
+      "question": "What is foreshortening in drawing?",
+      "question_image": null,
+      "options": {
+        "A": "Increasing the actual length of an object",
+        "B": "Representing a dimension shorter than its actual length because of its orientation to the viewer",
+        "C": "Removing hidden lines from a sketch",
+        "D": "Increasing the thickness of visible outlines"
+      },
+      "correct_answer": "B",
+      "solution": "Foreshortening is the apparent reduction in the length of an object or dimension when it is inclined relative to the picture plane or direction of view.",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 34996,
+      "question": "What does the horizon line represent in a conventional perspective drawing?",
+      "question_image": null,
+      "options": {
+        "A": "The ground surface of the object",
+        "B": "The eye level of the observer",
+        "C": "The top edge of the drawing sheet",
+        "D": "The vertical centre line of the object"
+      },
+      "correct_answer": "B",
+      "solution": "The horizon line represents the observer's eye level and is an important reference for locating vanishing points.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 34995,
+      "question": "Which type of perspective is commonly used when viewing the corner of a rectangular building?",
+      "question_image": null,
+      "options": {
+        "A": "One-point perspective",
+        "B": "Two-point perspective",
+        "C": "Isometric perspective",
+        "D": "Orthographic perspective"
+      },
+      "correct_answer": "B",
+      "solution": "Two-point perspective is commonly used when the viewer faces a corner of an object, causing two horizontal sets of receding edges to converge towards separate vanishing points.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 34994,
+      "question": "In one-point perspective, how many principal vanishing points are used?",
+      "question_image": null,
+      "options": {
+        "A": "One",
+        "B": "Two",
+        "C": "Three",
+        "D": "Four"
+      },
+      "correct_answer": "A",
+      "solution": "One-point perspective uses a single principal vanishing point, commonly for objects with one face parallel to the picture plane.",
+      "difficulty": 1
+    },
+    {
+      "number": 6,
+      "id": 34993,
+      "question": "What is a vanishing point in perspective drawing?",
+      "question_image": null,
+      "options": {
+        "A": "The point where the object touches the ground",
+        "B": "The point where receding parallel lines appear to converge",
+        "C": "The centre of a circular object",
+        "D": "The point where two visible outlines intersect"
+      },
+      "correct_answer": "B",
+      "solution": "A vanishing point is the apparent point at which parallel lines extending into the distance converge in perspective representation.",
+      "difficulty": 1
+    },
+    {
+      "number": 7,
+      "id": 34992,
+      "question": "Which type of pictorial drawing represents parallel edges as converging towards one or more vanishing points?",
+      "question_image": null,
+      "options": {
+        "A": "Isometric drawing",
+        "B": "Oblique drawing",
+        "C": "Perspective drawing",
+        "D": "Orthographic drawing"
+      },
+      "correct_answer": "C",
+      "solution": "Perspective drawing represents depth through apparent convergence of parallel edges towards vanishing points.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 34991,
+      "question": "In cabinet projection, how is the receding depth generally represented?",
+      "question_image": null,
+      "options": {
+        "A": "At full scale",
+        "B": "At half scale",
+        "C": "At twice the actual scale",
+        "D": "At one-fourth of the actual scale"
+      },
+      "correct_answer": "B",
+      "solution": "In cabinet projection, receding dimensions are generally represented at half their actual length to produce a more realistic appearance.",
+      "difficulty": 1
+    },
+    {
+      "number": 9,
+      "id": 34990,
+      "question": "Which type of oblique drawing represents the receding depth at its full actual length?",
+      "question_image": null,
+      "options": {
+        "A": "Cabinet projection",
+        "B": "Cavalier projection",
+        "C": "Isometric projection",
+        "D": "Perspective projection"
+      },
+      "correct_answer": "B",
+      "solution": "In cavalier projection, the receding dimensions are generally drawn at full scale.",
+      "difficulty": 1
+    },
+    {
+      "number": 10,
+      "id": 34989,
+      "question": "What is the main characteristic of an oblique sketch?",
+      "question_image": null,
+      "options": {
+        "A": "All three principal axes are equally inclined to the horizontal",
+        "B": "The front face is drawn in its true shape and receding edges are inclined",
+        "C": "All receding edges converge towards one vanishing point",
+        "D": "Only circular features are represented"
+      },
+      "correct_answer": "B",
+      "solution": "In an oblique sketch, the front face is represented in its true shape while the depth is shown using inclined receding lines.",
+      "difficulty": 1
+    },
+    {
+      "number": 11,
+      "id": 34988,
+      "question": "Which type of freehand sketch is most suitable for showing the overall three-dimensional appearance of an object?",
+      "question_image": null,
+      "options": {
+        "A": "Orthographic sketch",
+        "B": "Pictorial sketch",
+        "C": "Detail sketch",
+        "D": "Sectional sketch"
+      },
+      "correct_answer": "B",
+      "solution": "A pictorial sketch represents an object in a three-dimensional form, making its overall appearance easier to understand.",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 34987,
+      "question": "Which type of freehand sketch represents an object using its front, top and side views?",
+      "question_image": null,
+      "options": {
+        "A": "Pictorial sketch",
+        "B": "Orthographic sketch",
+        "C": "Perspective sketch",
+        "D": "Exploded sketch"
+      },
+      "correct_answer": "B",
+      "solution": "An orthographic sketch represents an object through separate two-dimensional views, such as front, top and side views.",
+      "difficulty": 1
+    },
+    {
+      "number": 13,
+      "id": 34986,
+      "question": "What should be done after completing the final outlines of a freehand sketch?",
+      "question_image": null,
+      "options": {
+        "A": "Darken all construction lines",
+        "B": "Remove unnecessary guidelines and check the overall proportions",
+        "C": "Erase all visible outlines",
+        "D": "Add random shading to every surface"
+      },
+      "correct_answer": "B",
+      "solution": "Removing unnecessary guidelines and checking proportions improves the clarity, neatness and overall quality of the final sketch.",
+      "difficulty": 1
+    },
+    {
+      "number": 14,
+      "id": 34985,
+      "question": "Which practice is most effective for improving freehand drawing skills?",
+      "question_image": null,
+      "options": {
+        "A": "Practising basic lines, curves, geometric shapes and object sketches regularly",
+        "B": "Drawing only one complex object repeatedly",
+        "C": "Avoiding observation of real objects",
+        "D": "Using heavy pencil pressure in every sketch"
+      },
+      "correct_answer": "A",
+      "solution": "Regular practice of basic strokes, geometric forms, proportions and observed objects improves hand control and sketching ability.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 34984,
+      "question": "What is the main purpose of gesture sketching?",
+      "question_image": null,
+      "options": {
+        "A": "To record the essential form, movement or overall character of an object quickly",
+        "B": "To prepare detailed reinforcement drawings",
+        "C": "To produce dimensionally exact working drawings",
+        "D": "To show only hidden lines"
+      },
+      "correct_answer": "A",
+      "solution": "Gesture sketching quickly captures the overall form, movement or character of a subject without focusing on minor details.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 34983,
+      "question": "What is the purpose of negative space analysis in freehand drawing?",
+      "question_image": null,
+      "options": {
+        "A": "To study the empty spaces around and between the parts of an object",
+        "B": "To calculate the weight of the object",
+        "C": "To determine the material strength",
+        "D": "To eliminate all surrounding spaces"
+      },
+      "correct_answer": "A",
+      "solution": "Negative space analysis examines the shapes of empty areas around and between object features, helping improve proportion and alignment.",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 34982,
+      "question": "Which practice helps improve the accuracy of freehand angular sketches?",
+      "question_image": null,
+      "options": {
+        "A": "Estimating the angle by comparing it with known reference angles",
+        "B": "Drawing every angle as 90 degrees",
+        "C": "Avoiding construction lines completely",
+        "D": "Using random pencil movements"
+      },
+      "correct_answer": "A",
+      "solution": "Comparing an angle with familiar reference angles such as 30, 45, 60 and 90 degrees improves visual estimation.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 34981,
+      "question": "What is the main purpose of a centre line in a freehand technical sketch of a symmetrical object?",
+      "question_image": null,
+      "options": {
+        "A": "To indicate the axis of symmetry",
+        "B": "To represent the object's surface texture",
+        "C": "To indicate the light source",
+        "D": "To show only the hidden edges"
+      },
+      "correct_answer": "A",
+      "solution": "A centre line helps establish the axis of symmetry and maintain balanced proportions when sketching symmetrical objects.",
+      "difficulty": 1
+    },
+    {
+      "number": 19,
+      "id": 34998,
+      "question": "Which type of projection is characterized by parallel projectors that do not converge?",
+      "question_image": null,
+      "options": {
+        "A": "Perspective projection",
+        "B": "Parallel projection",
+        "C": "Curvilinear projection",
+        "D": "Panoramic projection"
+      },
+      "correct_answer": "B",
+      "solution": "In parallel projection, the projectors remain parallel to one another rather than converging towards a viewpoint.",
+      "difficulty": 1
+    },
+    {
+      "number": 20,
+      "id": 34999,
+      "question": "Which approach is most suitable when making a quick freehand sketch of an unfamiliar machine component?",
+      "question_image": null,
+      "options": {
+        "A": "Observe its overall form and identify the major features before sketching",
+        "B": "Draw small details without examining the object",
+        "C": "Assume that all components are symmetrical",
+        "D": "Ignore the orientation of the component"
+      },
+      "correct_answer": "A",
+      "solution": "Observing the overall form and identifying major features first helps produce a more complete and proportionate sketch.",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 35016,
+      "question": "What is the purpose of line-weight variation in a freehand technical sketch?",
+      "question_image": null,
+      "options": {
+        "A": "To create visual hierarchy and distinguish important outlines from lighter details",
+        "B": "To make all lines equally dark",
+        "C": "To represent only the material colour",
+        "D": "To eliminate the need for dimensions"
+      },
+      "correct_answer": "A",
+      "solution": "Variation in line weight helps distinguish primary outlines, secondary details and construction marks, improving the readability of a sketch.",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 35015,
+      "question": "Which technique is most appropriate for sketching a symmetrical mechanical component?",
+      "question_image": null,
+      "options": {
+        "A": "Establishing a centre axis and developing corresponding features on both sides",
+        "B": "Drawing each side with unrelated proportions",
+        "C": "Ignoring the component's centre",
+        "D": "Drawing only one half without indicating symmetry"
+      },
+      "correct_answer": "A",
+      "solution": "A centre axis provides a reference for maintaining symmetry and consistent placement of corresponding features.",
+      "difficulty": 1
+    },
+    {
+      "number": 23,
+      "id": 35014,
+      "question": "Why is it useful to sketch the bounding box of an object before adding its individual features?",
+      "question_image": null,
+      "options": {
+        "A": "To establish the object's overall width, height and depth",
+        "B": "To show only its material texture",
+        "C": "To calculate its weight directly",
+        "D": "To replace all visible outlines"
+      },
+      "correct_answer": "A",
+      "solution": "A bounding box provides a simple framework for establishing overall dimensions, orientation and proportions before adding details.",
+      "difficulty": 1
+    },
+    {
+      "number": 24,
+      "id": 35013,
+      "question": "Which practice helps maintain the relative alignment of repeated features, such as holes or bolts, in a freehand sketch?",
+      "question_image": null,
+      "options": {
+        "A": "Establishing common reference axes or guidelines",
+        "B": "Placing each feature independently at random",
+        "C": "Changing the viewing direction for every feature",
+        "D": "Drawing all features with different sizes"
+      },
+      "correct_answer": "A",
+      "solution": "Common reference axes and guidelines help keep repeated features aligned and consistently spaced.",
+      "difficulty": 1
+    },
+    {
+      "number": 25,
+      "id": 35012,
+      "question": "In a freehand sketch of a transparent object, which approach is most useful?",
+      "question_image": null,
+      "options": {
+        "A": "Representing relevant visible and background features through the transparent surfaces",
+        "B": "Drawing the object as a completely opaque block in every case",
+        "C": "Removing all outlines",
+        "D": "Representing only the object's shadow"
+      },
+      "correct_answer": "A",
+      "solution": "A transparent object can be represented by showing its boundaries and selected features visible through its surfaces.",
+      "difficulty": 1
+    },
+    {
+      "number": 26,
+      "id": 35011,
+      "question": "What is the main purpose of using overlapping lines carefully when sketching complex forms?",
+      "question_image": null,
+      "options": {
+        "A": "To clarify the relationship and continuity of different parts",
+        "B": "To make every outline appear hidden",
+        "C": "To eliminate the object's depth",
+        "D": "To represent dimensions only"
+      },
+      "correct_answer": "A",
+      "solution": "Controlled overlapping helps communicate which parts are in front of or behind other parts and improves the sense of form.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 35010,
+      "question": "Which technique can help estimate the relative length of an object while observing it from a fixed position?",
+      "question_image": null,
+      "options": {
+        "A": "Pencil held at arm's length as a visual measuring reference",
+        "B": "Pressing the pencil against the paper",
+        "C": "Measuring the object using the drawing sheet margin",
+        "D": "Estimating length from its shadow only"
+      },
+      "correct_answer": "A",
+      "solution": "Holding a pencil at arm's length and visually comparing dimensions can help estimate relative lengths and proportions.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 35009,
+      "question": "What is the primary advantage of using a fixed viewing position when sketching an object by observation?",
+      "question_image": null,
+      "options": {
+        "A": "It helps maintain consistent proportions and perspective",
+        "B": "It makes all edges appear equal",
+        "C": "It eliminates the need to observe the object",
+        "D": "It converts the sketch into an orthographic drawing"
+      },
+      "correct_answer": "A",
+      "solution": "A fixed viewing position maintains a consistent relationship between visible surfaces, apparent angles and proportions.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 35008,
+      "question": "What is the main purpose of using an eraser carefully during freehand sketching?",
+      "question_image": null,
+      "options": {
+        "A": "To remove unwanted guidelines while preserving the final drawing",
+        "B": "To increase the thickness of every line",
+        "C": "To create hidden lines",
+        "D": "To replace the use of construction lines"
+      },
+      "correct_answer": "A",
+      "solution": "Careful erasing removes unnecessary marks and helps maintain the neatness of the finished sketch.",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 35007,
+      "question": "Why should excessive pressure on the pencil be avoided during initial sketching?",
+      "question_image": null,
+      "options": {
+        "A": "It makes construction lines difficult to erase and may damage the paper",
+        "B": "It automatically improves proportional accuracy",
+        "C": "It creates a correct perspective",
+        "D": "It eliminates the need for final outlines"
+      },
+      "correct_answer": "A",
+      "solution": "Excessive pressure can leave deep marks on the paper and make unwanted construction lines difficult to remove.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 35006,
+      "question": "Which pencil grade is commonly considered suitable for general-purpose sketching?",
+      "question_image": null,
+      "options": {
+        "A": "HB",
+        "B": "9H",
+        "C": "9B",
+        "D": "10H"
+      },
+      "correct_answer": "A",
+      "solution": "HB provides a balance between hardness and softness, making it suitable for general-purpose sketching and writing.",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 35005,
+      "question": "Which pencil grade generally produces darker and softer marks than an HB pencil?",
+      "question_image": null,
+      "options": {
+        "A": "2H",
+        "B": "4H",
+        "C": "6H",
+        "D": "2B"
+      },
+      "correct_answer": "D",
+      "solution": "B-grade pencils contain softer graphite and generally produce darker marks. A 2B pencil is softer and darker than HB.",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 35004,
+      "question": "Which pencil grade is generally harder and produces lighter lines than an HB pencil?",
+      "question_image": null,
+      "options": {
+        "A": "2B",
+        "B": "4B",
+        "C": "2H",
+        "D": "6B"
+      },
+      "correct_answer": "C",
+      "solution": "H-grade pencils contain harder graphite and generally produce lighter lines than HB pencils. A 2H pencil is harder than HB.",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 35003,
+      "question": "When sketching an irregular curved profile, which technique is generally most effective?",
+      "question_image": null,
+      "options": {
+        "A": "Join widely spaced points using sharp straight segments",
+        "B": "Mark important points along the curve and connect them smoothly",
+        "C": "Draw the curve as a rectangle",
+        "D": "Use only vertical and horizontal lines"
+      },
+      "correct_answer": "B",
+      "solution": "Marking important points along the profile helps control its shape before connecting them with a smooth continuous curve.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 35002,
+      "question": "Which type of sketch is most useful for explaining the internal arrangement of a component by imagining it cut through a plane?",
+      "question_image": null,
+      "options": {
+        "A": "Exploded sketch",
+        "B": "Sectional sketch",
+        "C": "Perspective sketch",
+        "D": "Thumbnail sketch"
+      },
+      "correct_answer": "B",
+      "solution": "A sectional sketch represents the internal features of an object as revealed by an imaginary cutting plane.",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 35001,
+      "question": "What is the primary purpose of an exploded freehand sketch?",
+      "question_image": null,
+      "options": {
+        "A": "To show components separated from one another while maintaining their assembly relationship",
+        "B": "To show only the external surface of an object",
+        "C": "To represent an object using contour lines",
+        "D": "To show the object in a single sectional plane"
+      },
+      "correct_answer": "A",
+      "solution": "An exploded sketch separates components visually to explain their arrangement, assembly sequence and relationship.",
+      "difficulty": 1
+    },
+    {
+      "number": 37,
+      "id": 35000,
+      "question": "What is a thumbnail sketch?",
+      "question_image": null,
+      "options": {
+        "A": "A small, quick preliminary sketch used to explore ideas or compositions",
+        "B": "A detailed drawing made at full scale",
+        "C": "A sketch showing only hidden components",
+        "D": "A final construction drawing with complete dimensions"
+      },
+      "correct_answer": "A",
+      "solution": "A thumbnail sketch is a small and quick preliminary drawing used to explore alternative ideas, layouts or compositions.",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 34980,
+      "question": "Which technique is most suitable for sketching a cylindrical object?",
+      "question_image": null,
+      "options": {
+        "A": "Representing its ends as circles or ellipses and connecting them with parallel side lines",
+        "B": "Representing it only by a triangle",
+        "C": "Drawing only its centre line",
+        "D": "Drawing its ends as rectangles in every view"
+      },
+      "correct_answer": "A",
+      "solution": "A cylindrical form can be represented by circular or elliptical ends connected by parallel side lines, depending on the viewing direction.",
+      "difficulty": 1
+    },
+    {
+      "number": 39,
+      "id": 34979,
+      "question": "Why should the direction of hatching generally remain consistent within a single shaded surface?",
+      "question_image": null,
+      "options": {
+        "A": "To improve visual uniformity and clarity",
+        "B": "To indicate different drawing scales",
+        "C": "To represent hidden edges",
+        "D": "To eliminate the object's outline"
+      },
+      "correct_answer": "A",
+      "solution": "Consistent hatching direction creates a more uniform appearance and makes the shaded surface easier to interpret.",
+      "difficulty": 1
+    },
+    {
+      "number": 40,
+      "id": 34978,
+      "question": "What determines the direction of shadows in a freehand shaded sketch?",
+      "question_image": null,
+      "options": {
+        "A": "The sheet orientation only",
+        "B": "The assumed direction of the light source",
+        "C": "The pencil length",
+        "D": "The drawing scale"
+      },
+      "correct_answer": "B",
+      "solution": "Shadows are represented according to the assumed direction and position of the light source.",
+      "difficulty": 1
+    },
+    {
+      "number": 41,
+      "id": 34961,
+      "question": "What is the recommended method for drawing a long straight line freehand?",
+      "question_image": null,
+      "options": {
+        "A": "Move the pencil slowly using only the fingertips",
+        "B": "Use a smooth, continuous movement of the arm",
+        "C": "Draw the line using many short, disconnected strokes",
+        "D": "Press the pencil heavily against the paper"
+      },
+      "correct_answer": "B",
+      "solution": "A smooth and continuous arm movement helps produce a more uniform and controlled straight line.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 34960,
+      "question": "Which part of the arm is generally more useful for drawing long, smooth freehand lines?",
+      "question_image": null,
+      "options": {
+        "A": "Fingers only",
+        "B": "Wrist only",
+        "C": "Shoulder and upper arm",
+        "D": "Thumb only"
+      },
+      "correct_answer": "C",
+      "solution": "Long lines are generally drawn using movement of the shoulder and upper arm, while the wrist and fingers are useful for shorter lines and details.",
+      "difficulty": 1
+    },
+    {
+      "number": 43,
+      "id": 2204,
+      "question": "Free hand sketching can be done only when, one has ............",
+      "question_image": null,
+      "options": {
+        "A": "proper patience",
+        "B": "good practice",
+        "C": "proper patience",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 34958,
+      "question": "Which pencil grip is generally recommended for producing controlled freehand sketches?",
+      "question_image": null,
+      "options": {
+        "A": "Holding the pencil extremely tightly",
+        "B": "Holding the pencil comfortably with relaxed fingers",
+        "C": "Holding the pencil only at its extreme end",
+        "D": "Holding the pencil perpendicular to the paper in every situation"
+      },
+      "correct_answer": "B",
+      "solution": "A relaxed and comfortable grip improves pencil control and helps produce smooth, continuous lines.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 34957,
+      "question": "What is the primary purpose of freehand drawing in engineering?",
+      "question_image": null,
+      "options": {
+        "A": "To prepare final construction drawings with exact dimensions",
+        "B": "To communicate ideas and represent objects quickly",
+        "C": "To replace all working drawings",
+        "D": "To prepare only artistic paintings"
+      },
+      "correct_answer": "B",
+      "solution": "Freehand drawing is useful for quickly communicating design ideas, shapes, proportions and technical concepts.",
+      "difficulty": 1
+    },
+    {
+      "number": 46,
+      "id": 34956,
+      "question": "What is freehand drawing?",
+      "question_image": null,
+      "options": {
+        "A": "Drawing an object using only a compass",
+        "B": "Drawing without using drawing instruments to guide the lines",
+        "C": "Drawing only with computer software",
+        "D": "Drawing using a mechanical drafting machine"
+      },
+      "correct_answer": "B",
+      "solution": "Freehand drawing is the technique of producing sketches directly by hand without using instruments such as rulers, set squares or compasses to guide the drawing.",
+      "difficulty": 1
+    },
+    {
+      "number": 47,
+      "id": 34959,
+      "question": "Which body position is most suitable for freehand drawing?",
+      "question_image": null,
+      "options": {
+        "A": "Leaning excessively over the drawing sheet",
+        "B": "Maintaining a comfortable and balanced posture",
+        "C": "Holding the drawing sheet vertically in all cases",
+        "D": "Keeping the drawing arm completely rigid"
+      },
+      "correct_answer": "B",
+      "solution": "A comfortable and balanced posture reduces fatigue and supports better control during sketching.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 2633,
+      "question": "<p>Size of letter means the .......... of the letter.</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>length</p>",
+        "B": "<p>number</p>",
+        "C": "<p>height</p>",
+        "D": "<p>none of the above</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 49,
+      "id": 2447,
+      "question": "<p>The technique for freehand sketch to drawing straight line is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>fixing two end points</p>",
+        "B": "<p>fixing length of line</p>",
+        "C": "<p>fixing the centre of line</p>",
+        "D": "<p>all of the above</p>"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 50,
+      "id": 2365,
+      "question": "The drawing prepared by a pencil without use of drawing instrument is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "isometric drawing",
+        "B": "orthographic projection",
+        "C": "cadastral map",
+        "D": "free hand sketching"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 2353,
+      "question": "Free hand sketching can be done only when one has ..........",
+      "question_image": null,
+      "options": {
+        "A": "proper proficiency",
+        "B": "good practice",
+        "C": "proper patience",
+        "D": "all of these"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 52,
+      "id": 2251,
+      "question": "The techniques for free hand sketch to drawing straight line is ............",
+      "question_image": null,
+      "options": {
+        "A": "fixing two end points",
+        "B": "fixing the center of line",
+        "C": "fixing length of the line",
+        "D": "all of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 53,
+      "id": 2236,
+      "question": "Free hand sketch is normally used for ..........",
+      "question_image": null,
+      "options": {
+        "A": "concept",
+        "B": "final",
+        "C": "discussion",
+        "D": "none of the above"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 34962,
+      "question": "What is the purpose of drawing light construction lines before completing a freehand sketch?",
+      "question_image": null,
+      "options": {
+        "A": "To make the drawing permanently dark",
+        "B": "To establish the basic shape, position and proportions",
+        "C": "To replace the final outlines",
+        "D": "To indicate the material texture"
+      },
+      "correct_answer": "B",
+      "solution": "Light construction lines establish the basic framework and help maintain correct proportions before final outlines are added.",
+      "difficulty": 1
+    },
+    {
+      "number": 55,
+      "id": 34963,
+      "question": "Which technique is most useful for maintaining correct proportions while sketching an object?",
+      "question_image": null,
+      "options": {
+        "A": "Estimating relative dimensions and comparing major parts",
+        "B": "Drawing every part independently without comparison",
+        "C": "Making all dimensions equal",
+        "D": "Using only dark outlines"
+      },
+      "correct_answer": "A",
+      "solution": "Comparing the relative heights, widths and sizes of different parts helps maintain the overall proportions of a sketch.",
+      "difficulty": 1
+    },
+    {
+      "number": 56,
+      "id": 34964,
+      "question": "What is the best approach when beginning a freehand sketch of a complex object?",
+      "question_image": null,
+      "options": {
+        "A": "Start with the smallest details",
+        "B": "Start with the overall basic shape and major proportions",
+        "C": "Shade the entire object first",
+        "D": "Draw all hidden lines before visible outlines"
+      },
+      "correct_answer": "B",
+      "solution": "Starting with the overall form and major proportions provides a framework for adding smaller features accurately.",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 34971,
+      "question": "Which set of axes is used in a standard isometric sketch?",
+      "question_image": null,
+      "options": {
+        "A": "Two horizontal axes and one vertical axis",
+        "B": "Three mutually perpendicular axes",
+        "C": "One vertical axis and two axes inclined at 30 degrees to the horizontal",
+        "D": "Three parallel axes"
+      },
+      "correct_answer": "C",
+      "solution": "A standard isometric sketch uses one vertical axis and two receding axes inclined at 30 degrees to the horizontal.",
+      "difficulty": 1
+    },
+    {
+      "number": 58,
+      "id": 34973,
+      "question": "Which sequence is generally most appropriate for producing a neat freehand technical sketch?",
+      "question_image": null,
+      "options": {
+        "A": "Details, shading, construction lines, outlines",
+        "B": "Basic framework, proportions, outlines, details",
+        "C": "Shading, lettering, erasing, basic framework",
+        "D": "Dark outlines, random lines, dimensions, shading"
+      },
+      "correct_answer": "B",
+      "solution": "A systematic sequence begins with the basic framework, establishes proportions, adds final outlines and completes the details.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 34974,
+      "question": "Why should construction lines be drawn lightly?",
+      "question_image": null,
+      "options": {
+        "A": "So they can be removed or de-emphasized after the final outlines are completed",
+        "B": "To make them more prominent than object outlines",
+        "C": "To indicate hidden edges",
+        "D": "To replace all dimension lines"
+      },
+      "correct_answer": "A",
+      "solution": "Light construction lines can be erased easily and do not interfere with the visibility of the finished sketch.",
+      "difficulty": 1
+    },
+    {
+      "number": 60,
+      "id": 34975,
+      "question": "Which pencil technique is most suitable for creating different tonal values in a freehand sketch?",
+      "question_image": null,
+      "options": {
+        "A": "Using uniform heavy pressure everywhere",
+        "B": "Varying pencil pressure and applying controlled shading strokes",
+        "C": "Drawing only vertical lines",
+        "D": "Using only the pencil tip for all areas"
+      },
+      "correct_answer": "B",
+      "solution": "Varying pencil pressure and stroke density produces different tonal values and helps represent light and shadow.",
+      "difficulty": 1
+    },
+    {
+      "number": 61,
+      "id": 34976,
+      "question": "What is hatching in freehand drawing?",
+      "question_image": null,
+      "options": {
+        "A": "Drawing a series of parallel lines to represent tone or surface shading",
+        "B": "Erasing all construction lines",
+        "C": "Drawing only circular outlines",
+        "D": "Adding dimensions to a sketch"
+      },
+      "correct_answer": "A",
+      "solution": "Hatching uses a series of parallel lines to represent shading, tonal variation or surface characteristics.",
+      "difficulty": 1
+    },
+    {
+      "number": 62,
+      "id": 34977,
+      "question": "What is cross-hatching?",
+      "question_image": null,
+      "options": {
+        "A": "Drawing parallel lines in only one direction",
+        "B": "Drawing intersecting sets of parallel lines to create darker tones",
+        "C": "Drawing curved lines around a circle",
+        "D": "Drawing only dashed lines"
+      },
+      "correct_answer": "B",
+      "solution": "Cross-hatching involves overlapping sets of parallel lines in different directions to create darker tonal areas.",
+      "difficulty": 1
+    },
+    {
+      "number": 63,
+      "id": 34970,
+      "question": "In a freehand isometric sketch, at what angle are the two inclined isometric axes generally drawn to the horizontal?",
+      "question_image": null,
+      "options": {
+        "A": "15 degrees",
+        "B": "30 degrees",
+        "C": "45 degrees",
+        "D": "60 degrees"
+      },
+      "correct_answer": "B",
+      "solution": "In the standard isometric representation, the two receding axes are drawn at approximately 30 degrees to the horizontal, while the vertical axis remains vertical.",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 34969,
+      "question": "What is the primary purpose of drawing the major and minor axes before sketching an ellipse?",
+      "question_image": null,
+      "options": {
+        "A": "To determine the material type",
+        "B": "To establish the size, orientation and symmetry of the ellipse",
+        "C": "To indicate the object's weight",
+        "D": "To determine the drawing sheet size"
+      },
+      "correct_answer": "B",
+      "solution": "The major and minor axes establish the overall dimensions and orientation of an ellipse and help maintain its symmetry.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 34968,
+      "question": "Which shape is commonly used to represent a circle when it is viewed at an inclined angle in a freehand pictorial sketch?",
+      "question_image": null,
+      "options": {
+        "A": "Rectangle",
+        "B": "Ellipse",
+        "C": "Triangle",
+        "D": "Trapezium only"
+      },
+      "correct_answer": "B",
+      "solution": "A circle viewed at an inclination appears elliptical in the drawing because of its projected shape.",
+      "difficulty": 1
+    },
+    {
+      "number": 66,
+      "id": 34967,
+      "question": "When sketching a circle freehand, which technique generally produces a smoother result?",
+      "question_image": null,
+      "options": {
+        "A": "Drawing it with one forceful movement",
+        "B": "Marking approximate centre and diameter, then using controlled curved strokes",
+        "C": "Drawing only straight lines",
+        "D": "Pressing the pencil heavily at the starting point"
+      },
+      "correct_answer": "B",
+      "solution": "Marking the centre and approximate diameter provides guidance for drawing a balanced circular shape using controlled curved movements.",
+      "difficulty": 1
+    },
+    {
+      "number": 67,
+      "id": 34966,
+      "question": "What is the main purpose of sighting or visual measurement in freehand drawing?",
+      "question_image": null,
+      "options": {
+        "A": "To determine the exact weight of an object",
+        "B": "To compare angles and proportions by observation",
+        "C": "To identify the chemical composition of materials",
+        "D": "To calculate the structural load"
+      },
+      "correct_answer": "B",
+      "solution": "Sighting helps estimate relative lengths, angles and proportions by visually comparing features of the object.",
+      "difficulty": 1
+    },
+    {
+      "number": 68,
+      "id": 34965,
+      "question": "Which method is commonly used to estimate the relative size of an object while sketching from observation?",
+      "question_image": null,
+      "options": {
+        "A": "Visual comparison of dimensions",
+        "B": "Random selection of dimensions",
+        "C": "Using the paper margin as the only reference",
+        "D": "Assuming all sides have equal lengths"
+      },
+      "correct_answer": "A",
+      "solution": "Visual comparison involves observing the relative dimensions of different parts and using them to maintain proportional accuracy.",
+      "difficulty": 1
+    },
+    {
+      "number": 69,
+      "id": 34972,
+      "question": "What is the main advantage of using simple geometric shapes as the initial framework for sketching complex objects?",
+      "question_image": null,
+      "options": {
+        "A": "It eliminates the need for proportion checking",
+        "B": "It simplifies the representation of complex forms",
+        "C": "It removes the need for visible outlines",
+        "D": "It makes all objects appear symmetrical"
+      },
+      "correct_answer": "B",
+      "solution": "Breaking complex forms into basic geometric shapes makes their overall structure easier to understand and sketch.",
+      "difficulty": 1
+    },
+    {
+      "number": 70,
+      "id": 2216,
+      "question": "The most suitable tool to draw freehand is ..........",
+      "question_image": null,
+      "options": {
+        "A": "rotring pen",
+        "B": "HB pencil",
+        "C": "graphos",
+        "D": "charcoal pencil stick"
+      },
+      "correct_answer": "B",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 71,
+      "id": 2297,
+      "question": "Chisel pencils are used to draw ..........",
+      "question_image": null,
+      "options": {
+        "A": "straight lines",
+        "B": "curved lines",
+        "C": "irregular lines",
+        "D": "free hand sketch"
+      },
+      "correct_answer": "A",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 72,
+      "id": 2291,
+      "question": "The curve traced by a point on a straight line which rolls on a circle, without slipping is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "cycloid",
+        "B": "epicycloid",
+        "C": "hypocycloid",
+        "D": "involute"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 73,
+      "id": 2292,
+      "question": "<p>When a straight line rolls on the circumference of a semi-circle, the locus of its end point is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>cycloid</p>",
+        "B": "<p>epicycloid</p>",
+        "C": "<p>hypocycloid</p>",
+        "D": "<p>involute</p>"
+      },
+      "correct_answer": "D",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 74,
+      "id": 2327,
+      "question": "<p>When a pendulum oscillates, name the locus of a point moving along its string at a constant speed ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>cycloid</p>",
+        "B": "<p>involute</p>",
+        "C": "<p>spiral</p>",
+        "D": "<p>helix</p>"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 2
+    },
+    {
+      "number": 75,
+      "id": 2429,
+      "question": "Name the curve traced out by a point on the circumference of a circle, which rolls outside another circle of same diameter ..........",
+      "question_image": null,
+      "options": {
+        "A": "cycloid",
+        "B": "hypocycloid",
+        "C": "cardioid",
+        "D": "none of these"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 76,
+      "id": 2270,
+      "question": "French curve are used to draw ..........",
+      "question_image": null,
+      "options": {
+        "A": "straight lines",
+        "B": "horizontal lines",
+        "C": "irregular curves",
+        "D": "free hand sketch"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    },
+    {
+      "number": 77,
+      "id": 2207,
+      "question": "When a bullet is short in air the path traversed by the bullet is called ............",
+      "question_image": null,
+      "options": {
+        "A": "cycloid",
+        "B": "semicircle",
+        "C": "parabola",
+        "D": "hyperbola"
+      },
+      "correct_answer": "C",
+      "solution": "",
+      "difficulty": 1
+    }
+  ]
+}

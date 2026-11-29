@@ -1,0 +1,1028 @@
+{
+  "subject": "General Technical Subject",
+  "chapter": "Metals & its Properties",
+  "chapter_id": 241,
+  "count": 68,
+  "questions": [
+    {
+      "number": 1,
+      "id": 4028,
+      "question": "<p>The steel used in R.C.C. work is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>stainless steel</p>",
+        "B": "<p>mild steel</p>",
+        "C": "<p>high carbon steel</p>",
+        "D": "<p>wrought iron</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because mild steel is commonly used in Reinforced Cement Concrete (R.C.C.) work due to its good tensile strength and ductility, which helps in absorbing stress without breaking.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 2,
+      "id": 4078,
+      "question": "<p>Invar contains ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>12 % of nickel</p>",
+        "B": "<p>24% of nickel</p>",
+        "C": "<p>30 % to nickel</p>",
+        "D": "<p>36% of nickel</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>Invar is an alloy primarily composed of iron and nickel, specifically containing approximately 36 % of nickel. This unique composition allows Invar to exhibit minimal thermal expansion, making it ideal for precision instruments and applications where dimensional stability is crucial. The high nickel content contributes significantly to its properties, distinguishing it from other alloys. Therefore, the correct answer is D.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 3,
+      "id": 4013,
+      "question": "The steel used for rails under heavy traffic and on sharp curves is ..........",
+      "question_image": null,
+      "options": {
+        "A": "nickel steel",
+        "B": "chrome steel",
+        "C": "manganese steel",
+        "D": "vanadium steel"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because manganese steel is specifically designed to withstand heavy traffic and sharp curves. Its high tensile strength and toughness make it suitable for rail applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 4,
+      "id": 4012,
+      "question": "Whitworth compressed steel is obtained when molten steel is subjected to a pressure of ..........",
+      "question_image": null,
+      "options": {
+        "A": "5 kg/ mm²",
+        "B": "9 kg/ mm²",
+        "C": "13 kg/mm²",
+        "D": "15 kg/mm²"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because Whitworth compressed steel is produced under a pressure of approximately 9 kg/mm². This pressure helps in achieving the desired density and strength of the steel.",
+      "difficulty": 1
+    },
+    {
+      "number": 5,
+      "id": 4005,
+      "question": "The ultimate tensile strength of structural mild steel is about ............",
+      "question_image": null,
+      "options": {
+        "A": "160 N/mm²",
+        "B": "260 N/mm²",
+        "C": "420 N/mm²",
+        "D": "520 N/mm²"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the ultimate tensile strength of structural mild steel typically ranges around 400-450 N/mm², with 420 N/mm² being a commonly accepted value for structural applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 6,
+      "id": 4004,
+      "question": "Which of the following ingredients exerts maximum influence on properties of steel?",
+      "question_image": null,
+      "options": {
+        "A": "Iron",
+        "B": "Carbon",
+        "C": "Manganese",
+        "D": "Sulphur"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because carbon is the primary alloying element that significantly influences the hardness, strength, and ductility of steel. Higher carbon content increases strength but reduces ductility, making it a crucial factor in steel properties.",
+      "difficulty": 2
+    },
+    {
+      "number": 7,
+      "id": 3998,
+      "question": "Pig iron made from haematite ore, free from sulphur, phosphorus and copper, is known as ............",
+      "question_image": null,
+      "options": {
+        "A": "bessemer pig",
+        "B": "grey or foundry pig",
+        "C": "white or forge pig",
+        "D": "mottled pig"
+      },
+      "correct_answer": "A",
+      "solution": "Pig iron made from haematite ore, which is free from sulphur, phosphorus, and copper, is known as bessemer pig. This type of pig iron is suitable for further processing in steelmaking. Hence, the correct answer is A.",
+      "difficulty": 1
+    },
+    {
+      "number": 8,
+      "id": 3984,
+      "question": "The compressive strength of granite is ..........",
+      "question_image": null,
+      "options": {
+        "A": "50 to 7 MN/m²",
+        "B": "70 to 130 MN/m²",
+        "C": "130 to 170 MN/m²",
+        "D": "170 to 200 MN/m²"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because the compressive strength of granite typically ranges from 70 to 130 MN/m², making it one of the strongest natural stones used in construction.",
+      "difficulty": 2
+    },
+    {
+      "number": 9,
+      "id": 3982,
+      "question": "Granite is mainly composed of ..........",
+      "question_image": null,
+      "options": {
+        "A": "quartz and mica",
+        "B": "feldspar and mica",
+        "C": "quartz and feldspar",
+        "D": "quartz, feldspar and mica"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because granite is primarily composed of quartz, feldspar, and mica, which contribute to its strength and durability, making it a popular choice in construction.",
+      "difficulty": 2
+    },
+    {
+      "number": 10,
+      "id": 3840,
+      "question": "Which of the following steel is used in manufacture of rails?",
+      "question_image": null,
+      "options": {
+        "A": "Mild steel",
+        "B": "Manganese steel",
+        "C": "Cast steel",
+        "D": "Bessemer steel"
+      },
+      "correct_answer": "B",
+      "solution": "Manganese steel is primarily used in the manufacture of rails due to its high strength and resistance to wear. Therefore, the correct answer is B.",
+      "difficulty": 2
+    },
+    {
+      "number": 11,
+      "id": 3686,
+      "question": "<p>Minimum of 40% of iron, is available in ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>magnetite</p>",
+        "B": "<p>black band</p>",
+        "C": "<p>limonite</p>",
+        "D": "<p>siderite</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because black band is an iron ore that contains a minimum of 40% iron content, making it one of the richest sources of iron among the listed options.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 12,
+      "id": 3642,
+      "question": "The variety of pig iron used for manufacture of wrought iron, is ............",
+      "question_image": null,
+      "options": {
+        "A": "Bessemer pig",
+        "B": "Grey or foundry pig",
+        "C": "White forge pig",
+        "D": "Mottled pig"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because white forge pig iron is specifically used in the manufacture of wrought iron due to its lower carbon content, allowing for better malleability and ductility.",
+      "difficulty": 2
+    },
+    {
+      "number": 13,
+      "id": 3631,
+      "question": "<p>For light and ornamental casting, the most unsuitable pig Iron, is ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>Bessemer pig</p>",
+        "B": "<p>Grey or foundry pig</p>",
+        "C": "<p>White or forge pig</p>",
+        "D": "<p>Mottled pig</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>White pig iron contains a high proportion of combined carbon and is <strong>hard, brittle, and difficult to machine</strong>. It has poor casting properties and is therefore <strong>unsuitable for light and ornamental castings</strong>.</p><ul><li><strong>Grey/foundry pig iron</strong> → suitable for castings due to good fluidity.</li><li><strong>White/forge pig iron</strong> → mainly used for conversion into wrought iron; <strong>most unsuitable for light and ornamental casting</strong>.</li></ul>",
+      "difficulty": 2
+    },
+    {
+      "number": 14,
+      "id": 3604,
+      "question": "The constituent metals of brazing solders are ............",
+      "question_image": null,
+      "options": {
+        "A": "tin-lead-copper",
+        "B": "tin-lead-zinc",
+        "C": "tin-zinc-copper",
+        "D": "tin-zinc-iron"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because brazing solders typically consist of tin, zinc, and copper. This combination allows for strong joints at lower temperatures compared to welding, making it effective for joining various metals in manufacturing and repair processes.",
+      "difficulty": 1
+    },
+    {
+      "number": 15,
+      "id": 3603,
+      "question": "The constituent metals of the solder are ............",
+      "question_image": null,
+      "options": {
+        "A": "lead and tin",
+        "B": "lead and zinc",
+        "C": "lead and copper",
+        "D": "lead and iron"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because solder is primarily composed of lead and tin. This combination has been utilized for its low melting point and excellent electrical conductivity, making it suitable for joining metal components in electronics and plumbing.",
+      "difficulty": 1
+    },
+    {
+      "number": 16,
+      "id": 3602,
+      "question": "<p>The composition of copper and tin in the alloy bronze is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>90% and 10%</p>",
+        "B": "<p>80% and 20%</p>",
+        "C": "<p>70% and 30%</p>",
+        "D": "<p>60% and 40%</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is C because the typical composition of bronze is approximately 0% copper and 10% tin. This ratio provides the alloy with desirable mechanical properties and corrosion resistance, making it widely used in various applications.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 17,
+      "id": 4079,
+      "question": "The type of steel used for precision leveling staff, is ............",
+      "question_image": null,
+      "options": {
+        "A": "Titanium steel",
+        "B": "carbon steel",
+        "C": "Invar",
+        "D": "Stainless steel"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because Invar is a special alloy known for its low thermal expansion properties, making it ideal for precision instruments like leveling staffs. Its composition allows it to maintain dimensional stability across varying temperatures.",
+      "difficulty": 1
+    },
+    {
+      "number": 18,
+      "id": 4080,
+      "question": "Vanadium steel is generally used for ............",
+      "question_image": null,
+      "options": {
+        "A": "railway switches and crossing",
+        "B": "bearing balls",
+        "C": "magnets",
+        "D": "axles and springs"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because vanadium steel is commonly used for axles and springs due to its high strength and toughness. This alloy provides excellent wear resistance and is ideal for applications requiring durability and resilience under stress.",
+      "difficulty": 2
+    },
+    {
+      "number": 19,
+      "id": 4030,
+      "question": "<p>Cast steel is manufactured by ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>cementation process</p>",
+        "B": "<p>crucible process</p>",
+        "C": "<p>bessemer process</p>",
+        "D": "<p>open hearth process</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Cast steel is primarily manufactured using the crucible process, which involves melting steel in a crucible to achieve a uniform composition and desired properties. This method allows for precise control over the alloying elements, resulting in high-quality steel. The crucible process is particularly effective for producing small quantities of high-grade steel, making it a preferred choice for specialized applications. Therefore, the correct answer is B.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 20,
+      "id": 4115,
+      "question": "<p>Steel contains carbon approximately ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1.50% to 5.6%</p>",
+        "B": "<p>0.05% to 1.75%</p>",
+        "C": "<p>0.15%</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>Steel typically contains carbon in the range of approximately 0.05% to 1.75%. This range is characteristic of the carbon content found in steel, making option B the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 21,
+      "id": 4352,
+      "question": "<p>The carbon content in cast iron is in the range of ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.1 to 0.2%</p>",
+        "B": "<p>0.15 to 0.30%</p>",
+        "C": "<p>1 to 1.5%</p>",
+        "D": "<p>2 to 4.5%</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because cast iron typically contains a carbon content ranging from 2% to 4.5%. This high carbon content is what gives cast iron its characteristic properties, such as excellent castability and wear resistance. In contrast, options A, B, and C represent carbon content ranges for other types of iron or steel, which do not apply to cast iron.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 22,
+      "id": 4238,
+      "question": "Mica, mainly, is composed of ..........",
+      "question_image": null,
+      "options": {
+        "A": "calcium carbonate",
+        "B": "magnesium and calcium silicate",
+        "C": "silica with oxygen",
+        "D": "potassium and aluminium silicate"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because mica is primarily composed of potassium and aluminum silicate. This mineral is known for its sheet-like structure and is widely used in various applications due to its unique properties.",
+      "difficulty": 2
+    },
+    {
+      "number": 23,
+      "id": 4229,
+      "question": "<p>The property due to which steel can withstand hammer blows is called ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>toughness</p>",
+        "B": "<p>hardness</p>",
+        "C": "<p>resilience</p>",
+        "D": "<p>plasticity</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because toughness is defined as the ability of a material to absorb energy and plastically deform without fracturing. It is a measure of how much energy a material can absorb before failing, which is crucial for materials like steel that must withstand dynamic loads such as hammer blows. In contrast, hardness refers to resistance to deformation, resilience is the ability to recover from deformation, and plasticity is the ability to undergo permanent deformation without breaking. Therefore, toughness is the most appropriate term in this context.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 24,
+      "id": 4223,
+      "question": "The carbon content in mild steel is in the range of ..........",
+      "question_image": null,
+      "options": {
+        "A": "0.1 to 0.2%",
+        "B": "0.15 to 0.30%",
+        "C": "1 to 1.5%",
+        "D": "2 to 4.5%"
+      },
+      "correct_answer": "B",
+      "solution": "The carbon content in mild steel typically ranges from 0.15% to 0.30%. This range is crucial for determining the steel's properties, including its strength and ductility, making it suitable for various applications.",
+      "difficulty": 2
+    },
+    {
+      "number": 25,
+      "id": 4137,
+      "question": "<p>Cast iron is used for ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>structural works in beams</p>",
+        "B": "<p>small sized water pipes</p>",
+        "C": "<p>columns and struts</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 26,
+      "id": 4128,
+      "question": "The steel used for the manufacture of rails, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "Bessemer steel",
+        "B": "mild steel",
+        "C": "cast steel",
+        "D": "stainless steel"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because Bessemer steel is specifically designed for high strength and durability, making it suitable for rail manufacturing.",
+      "difficulty": 1
+    },
+    {
+      "number": 27,
+      "id": 4118,
+      "question": "Wrought iron is used for ..........",
+      "question_image": null,
+      "options": {
+        "A": "structural works in beams",
+        "B": "small sized water pipes",
+        "C": "columns and struts",
+        "D": "none of these"
+      },
+      "correct_answer": "B",
+      "solution": "Wrought iron is often used for small sized water pipes because of its malleability and resistance to corrosion. This makes option B the correct choice.",
+      "difficulty": 1
+    },
+    {
+      "number": 28,
+      "id": 4117,
+      "question": "Mild steel is used for ..........",
+      "question_image": null,
+      "options": {
+        "A": "structural works in beams, joints and girders",
+        "B": "small sized water pipes",
+        "C": "columns and struts",
+        "D": "none of these"
+      },
+      "correct_answer": "A",
+      "solution": "Mild steel is commonly used for structural works, particularly in beams, joints, and girders due to its strength and ductility. Therefore, option A is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 29,
+      "id": 4116,
+      "question": "<p>Wrought iron contains carbon about ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>1.5% to 5.5%</p>",
+        "B": "<p>0.5% to 1.75%</p>",
+        "C": "<p>0.15%</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>Wrought iron contains carbon in a range of about 0.15%. This low carbon content is what distinguishes wrought iron from other types of iron, confirming option C as the correct answer.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 30,
+      "id": 4112,
+      "question": "Which of the following has more fire resisting characteristics?",
+      "question_image": null,
+      "options": {
+        "A": "Marble",
+        "B": "Limestone",
+        "C": "Compact sandstone",
+        "D": "Granite"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because compact sandstone has better fire-resisting characteristics compared to marble, limestone, and granite, making it suitable for high-temperature applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 31,
+      "id": 4092,
+      "question": "<p>Cast iron contains carbon approximately ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>0.15 to 5.5%</p>",
+        "B": "<p>0.05% to 1.75%</p>",
+        "C": "<p>0.250%</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because cast iron contains approximately 0.15 to 5.5% carbon, which is essential for its properties, including hardness and brittleness.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 32,
+      "id": 4090,
+      "question": "<p>Stainless steel contains ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>18% of chromium and 8% nickel</p>",
+        "B": "<p>8% of chromium and 18% of nickel</p>",
+        "C": "<p>12% of chromium and 36% of nickel</p>",
+        "D": "<p>36% of chromium and 12% of nickel</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because stainless steel typically contains about 18% chromium and 8% nickel, which contribute to its corrosion resistance and strength.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 33,
+      "id": 4083,
+      "question": "<p>For the manufacture of stainless steel, steel is mixed with ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>chromium</p>",
+        "B": "<p>nickel</p>",
+        "C": "<p>tungsten</p>",
+        "D": "<p>none of these</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>Stainless steel is primarily produced by alloying steel with <strong>chromium</strong>, generally at a minimum of about <strong>10.5% chromium</strong>, which provides corrosion resistance.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 34,
+      "id": 3601,
+      "question": "The constituent metal of Bronze alloy are ............",
+      "question_image": null,
+      "options": {
+        "A": "copper and tin",
+        "B": "copper and zinc",
+        "C": "copper and aluminium",
+        "D": "copper and manganese"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because bronze is primarily an alloy of copper and tin. This combination has been used historically for its strength and resistance to corrosion, making it ideal for various applications including tools and weapons.",
+      "difficulty": 1
+    },
+    {
+      "number": 35,
+      "id": 3600,
+      "question": "<p>The chromium content in stainless steel is more than ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>6%</p>",
+        "B": "<p>11%</p>",
+        "C": "<p>16%</p>",
+        "D": "<p>20%</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 36,
+      "id": 3055,
+      "question": "If the iron ore contains clay as an impurity, the flux added during calcinations is ..........",
+      "question_image": null,
+      "options": {
+        "A": "clay",
+        "B": "lime stone",
+        "C": "argillaceous iron ore",
+        "D": "all of the above"
+      },
+      "correct_answer": "B",
+      "solution": "During calcination, the flux added to iron ore containing clay as an impurity is lime stone. This is because lime stone helps to combine with impurities, facilitating their removal during the smelting process.",
+      "difficulty": 2
+    },
+    {
+      "number": 37,
+      "id": 3022,
+      "question": "<p>German silver is an alloy of ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>zinc, lead and nickel</p>",
+        "B": "<p>silver, gold and lead</p>",
+        "C": "<p>copper, nickel and zinc</p>",
+        "D": "<p>copper, nickel and gold</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because German silver is an alloy composed of copper, nickel, and zinc. This combination gives it a silvery appearance and makes it resistant to corrosion.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 38,
+      "id": 3021,
+      "question": "<p>The yield strength and tensile strength of low carbon steel may be improved by the addition of ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>manganese</p>",
+        "B": "<p>chromium</p>",
+        "C": "<p>nickel</p>",
+        "D": "<p>vanadium</p>"
+      },
+      "correct_answer": "D",
+      "solution": "<p>The correct answer is D because vanadium is added to low carbon steel to improve its yield strength and tensile strength. It promotes fine grain structure and precipitation hardening, raising strength.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 39,
+      "id": 3020,
+      "question": "<p>Spalling hammer is used for ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>driving wooden headed chisels</p>",
+        "B": "<p>rough dressing of stones</p>",
+        "C": "<p>carving of stones</p>",
+        "D": "<p>breaking small projection of stones</p>"
+      },
+      "correct_answer": "B",
+      "solution": "<p>The correct answer is B because a spalling hammer is primarily used for used primarily by stonemasons and in demolition for shaping and rough-dressing stone and concrete. This tool is essential in stone masonry for achieving a smooth surface.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 40,
+      "id": 3014,
+      "question": "Stainless steel resists corrosion due to ..........",
+      "question_image": null,
+      "options": {
+        "A": "carbon",
+        "B": "sulphur",
+        "C": "vanadium",
+        "D": "chromium"
+      },
+      "correct_answer": "D",
+      "solution": "Stainless steel resists corrosion primarily due to the presence of chromium, which forms a protective oxide layer on the surface. This layer prevents further oxidation, making the steel more durable. Hence, the correct answer is D.",
+      "difficulty": 2
+    },
+    {
+      "number": 41,
+      "id": 3008,
+      "question": "Brass is an alloy of ..........",
+      "question_image": null,
+      "options": {
+        "A": "copper and zinc",
+        "B": "zinc and lead",
+        "C": "tin and silver",
+        "D": "zinc and nickel"
+      },
+      "correct_answer": "A",
+      "solution": "Brass is an alloy primarily composed of copper and zinc. The combination of these two metals results in improved strength and corrosion resistance, making option A the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 42,
+      "id": 2988,
+      "question": "The process of decarbonising the pig iron completely and then adding proper percentage of carbon for manufacturing steel is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "cementation process",
+        "B": "crucible process",
+        "C": "bessemer process",
+        "D": "open hearth process"
+      },
+      "correct_answer": "A",
+      "solution": "The process of decarbonizing pig iron completely and then adding the proper percentage of carbon for manufacturing steel is known as the cementation process. Therefore, option A is correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 43,
+      "id": 2987,
+      "question": "Red short iron cracks when bent due to the presence of ..........",
+      "question_image": null,
+      "options": {
+        "A": "sulphur",
+        "B": "carbon",
+        "C": "phosphorus",
+        "D": "silicon"
+      },
+      "correct_answer": "A",
+      "solution": "Red short iron cracks when bent due to the presence of sulphur, which makes the iron brittle at high temperatures. Thus, option A is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 44,
+      "id": 2986,
+      "question": "Brittleness of cold is due to an excess of ..........",
+      "question_image": null,
+      "options": {
+        "A": "sulphur",
+        "B": "carbon",
+        "C": "phosphorus",
+        "D": "silicon"
+      },
+      "correct_answer": "C",
+      "solution": "Brittleness of cold iron is primarily due to an excess of phosphorus, which makes the iron more brittle and less ductile. Therefore, option C is the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 45,
+      "id": 2985,
+      "question": "Forge pig may be converted to wrought iron by ..........",
+      "question_image": null,
+      "options": {
+        "A": "rolling",
+        "B": "pudding",
+        "C": "shingling",
+        "D": "refining"
+      },
+      "correct_answer": "B",
+      "solution": "Forge pig can be converted to wrought iron primarily through the pudding process, which involves heating and working the iron to remove impurities. Thus, option B is the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 46,
+      "id": 2984,
+      "question": "Wrought iron is manufactured from pig iron by ..........",
+      "question_image": null,
+      "options": {
+        "A": "refining",
+        "B": "pudding",
+        "C": "shingling",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "Wrought iron is manufactured from pig iron through refining, pudding, and shingling processes. Each method contributes to reducing carbon content and improving the iron's properties, confirming option D as correct.",
+      "difficulty": 2
+    },
+    {
+      "number": 47,
+      "id": 2983,
+      "question": "Wrought iron contains carbon upto ..........",
+      "question_image": null,
+      "options": {
+        "A": "0.15%",
+        "B": "1.0%",
+        "C": "1.5%",
+        "D": "2%"
+      },
+      "correct_answer": "A",
+      "solution": "Wrought iron contains carbon up to 0.15%, which is essential for its ductility and malleability. This low carbon content distinguishes it from other forms of iron, making option A the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 48,
+      "id": 2970,
+      "question": "The proportions of copper and zinc in Muntz metal are ..........",
+      "question_image": null,
+      "options": {
+        "A": "60% - 40%",
+        "B": "70% - 30%",
+        "C": "80% - 20%",
+        "D": "90% - 20%"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because Muntz metal consists of 60% copper and 40% zinc, making it a type of brass used for its durability and corrosion resistance.",
+      "difficulty": 2
+    },
+    {
+      "number": 49,
+      "id": 2969,
+      "question": "Monel metal is an alloy of ..........",
+      "question_image": null,
+      "options": {
+        "A": "nickel and lead",
+        "B": "copper and zinc",
+        "C": "zinc and tin",
+        "D": "nickel and copper"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because Monel metal is primarily an alloy of nickel and copper, known for its corrosion resistance and strength.",
+      "difficulty": 2
+    },
+    {
+      "number": 50,
+      "id": 2959,
+      "question": "The base metal in Y-alloy is ..........",
+      "question_image": null,
+      "options": {
+        "A": "aluminium",
+        "B": "copper",
+        "C": "iron",
+        "D": "zinc"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because Y-alloy is primarily based on aluminium, which provides a lightweight yet strong material suitable for various applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 51,
+      "id": 3056,
+      "question": "Pit iron made from haematite ores free from sulphur, phosphorus and copper, is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "bessemer pig",
+        "B": "grey or foundry pig",
+        "C": "white or forge pig",
+        "D": "mottled pig"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because pit iron made from haematite ores that are free from sulphur, phosphorus, and copper is specifically referred to as bessemer pig iron, which is suitable for steel production.",
+      "difficulty": 2
+    },
+    {
+      "number": 52,
+      "id": 3057,
+      "question": "Pig iron obtained from the furnace which is properly provided with fuel at a very high temperature, is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "bessemer pig",
+        "B": "grey or foundry pig",
+        "C": "white or forge pig",
+        "D": "mottled pig"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because pig iron obtained from a furnace that is properly fueled at a very high temperature is called grey or foundry pig iron, which has a higher carbon content and is suitable for casting.",
+      "difficulty": 2
+    },
+    {
+      "number": 53,
+      "id": 3599,
+      "question": "The carbon content in high tension steel is ..........",
+      "question_image": null,
+      "options": {
+        "A": "< 0.15%",
+        "B": "< 0.30%",
+        "C": "< 0.45%",
+        "D": "< 2%"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because high tension steel typically has a carbon content of less than 0.15%. This low carbon content allows for better ductility and tensile strength, which are essential for high tension applications.",
+      "difficulty": 1
+    },
+    {
+      "number": 54,
+      "id": 3598,
+      "question": "In the heat treatment of steel, the process of heating steel to red hot and dipping it in a bath of cold water or oil is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "annealing",
+        "B": "normalizing",
+        "C": "hardening",
+        "D": "none of the above"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because the process of heating steel to red hot and then rapidly cooling it in water or oil is known as hardening. This process increases the hardness and strength of the steel by altering its microstructure.",
+      "difficulty": 2
+    },
+    {
+      "number": 55,
+      "id": 3588,
+      "question": "Mastic asphalt is ............",
+      "question_image": null,
+      "options": {
+        "A": "water proof",
+        "B": "fire proof",
+        "C": "elastic",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "Mastic asphalt is known for its waterproof, fireproof, and elastic properties, making it suitable for various construction applications. Thus, option D, which includes all these characteristics, is the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 56,
+      "id": 3587,
+      "question": "<p>Dextrine is ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>animal glue</p>",
+        "B": "<p>albumin glue</p>",
+        "C": "<p>starch glue</p>",
+        "D": "<p>rubber based adhesive</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p><strong>Dextrin</strong> is a carbohydrate obtained by the partial hydrolysis of <strong>starch</strong>. It is commonly used as an adhesive in:</p><ul><li>Paper and cardboard products</li><li>Envelopes and stamps</li><li>Labels and packaging materials</li></ul><p>Therefore, dextrin-based adhesives are classified as <strong>starch glues</strong>.</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 57,
+      "id": 3586,
+      "question": "Bullet proof glass is made of thick glass sheet sandwiched by a layer of ............",
+      "question_image": null,
+      "options": {
+        "A": "steel",
+        "B": "stainless steel",
+        "C": "high test plastic",
+        "D": "chromium plate"
+      },
+      "correct_answer": "C",
+      "solution": "Bulletproof glass is constructed by sandwiching a thick glass sheet between layers of high test plastic, which provides the necessary strength and flexibility to absorb impacts. Thus, option C is the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 58,
+      "id": 3583,
+      "question": "Which of the following metals is poisonous?",
+      "question_image": null,
+      "options": {
+        "A": "Aluminium",
+        "B": "Copper",
+        "C": "Lead",
+        "D": "Tin"
+      },
+      "correct_answer": "C",
+      "solution": "Lead is known to be a toxic metal that can cause serious health issues upon exposure. Unlike aluminium, copper, and tin, lead is classified as poisonous, making option C the correct answer.",
+      "difficulty": 1
+    },
+    {
+      "number": 59,
+      "id": 3582,
+      "question": "Invar is a nickel steel with nickel content between ............",
+      "question_image": null,
+      "options": {
+        "A": "30-40%",
+        "B": "20-30%",
+        "C": "10-20%",
+        "D": "40-50%"
+      },
+      "correct_answer": "A",
+      "solution": "Invar is a nickel steel alloy characterized by its low thermal expansion. The nickel content in Invar typically ranges between 30-40%. This composition is essential for its unique properties, making option A the correct answer.",
+      "difficulty": 2
+    },
+    {
+      "number": 60,
+      "id": 3562,
+      "question": "A prime coat is given to steel work with ..........",
+      "question_image": null,
+      "options": {
+        "A": "an oxide of iron paint",
+        "B": "a mixture of white lead and lead paint",
+        "C": "a special paint",
+        "D": "cement paint"
+      },
+      "correct_answer": "B",
+      "solution": "The correct answer is B because a prime coat for steel work is typically applied using a mixture of white lead and lead paint. This combination provides effective corrosion resistance and enhances the durability of the steel.",
+      "difficulty": 2
+    },
+    {
+      "number": 61,
+      "id": 3561,
+      "question": "<p>The cast iron when heated to red heat with powder red haemetite in an oven for increasing toughness converted to ..........</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>grey cast iron</p>",
+        "B": "<p>white cast iron</p>",
+        "C": "<p>mottled cast iron</p>",
+        "D": "<p>toughed cast iron</p>"
+      },
+      "correct_answer": "C",
+      "solution": "<p>The correct answer is C because when cast iron is heated with powdered red haematite, it undergoes a transformation that increases its toughness, resulting in mottled cast iron. This process alters the microstructure of the iron.</p>",
+      "difficulty": 2
+    },
+    {
+      "number": 62,
+      "id": 3560,
+      "question": "For melting one tone of cast iron ..........",
+      "question_image": null,
+      "options": {
+        "A": "700 \\(m^3\\) air is required",
+        "B": "20 kg limestone is required",
+        "C": "one quintal coke is required",
+        "D": "all of the above"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because melting one ton of cast iron requires various materials, including 700 m³ of air, 20 kg of limestone, and one quintal of coke. All these components are essential for the melting process.",
+      "difficulty": 2
+    },
+    {
+      "number": 63,
+      "id": 3550,
+      "question": "<p>The property of metals because of which they can be transformed into different shapes by heating is called ............</p>",
+      "question_image": null,
+      "options": {
+        "A": "<p>malleability</p>",
+        "B": "<p>ductility</p>",
+        "C": "<p>flowability</p>",
+        "D": "<p>resilience</p>"
+      },
+      "correct_answer": "A",
+      "solution": "<p>The correct answer is A because malleability refers to is the ability to deform under compressive stress without breaking, allowing for plastic deformation into sheets or other forms.&nbsp;</p>",
+      "difficulty": 1
+    },
+    {
+      "number": 64,
+      "id": 3549,
+      "question": "The property of material enabling it to be drawn into thin wires is called ............",
+      "question_image": null,
+      "options": {
+        "A": "toughness",
+        "B": "hardness",
+        "C": "ductility",
+        "D": "malleability"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because ductility is the property of a material that allows it to be stretched into thin wires without breaking. This property is essential for materials used in electrical wiring and other applications where flexibility is required.",
+      "difficulty": 1
+    },
+    {
+      "number": 65,
+      "id": 3061,
+      "question": "Refractory bricks are used for ..........",
+      "question_image": null,
+      "options": {
+        "A": "retaining walls",
+        "B": "columns",
+        "C": "piers",
+        "D": "combustion chambers"
+      },
+      "correct_answer": "D",
+      "solution": "The correct answer is D because refractory bricks are specifically designed to withstand high temperatures and are primarily used in combustion chambers to contain heat during industrial processes.",
+      "difficulty": 2
+    },
+    {
+      "number": 66,
+      "id": 3059,
+      "question": "The variety of pig iron used for the manufacture of steel by Bessemer process, is ..........",
+      "question_image": null,
+      "options": {
+        "A": "bessemer pig",
+        "B": "grey pig",
+        "C": "white forge pig",
+        "D": "mottled pig"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the variety of pig iron used for the manufacture of steel by the Bessemer process is known as bessemer pig iron, which has specific properties suitable for steelmaking.",
+      "difficulty": 2
+    },
+    {
+      "number": 67,
+      "id": 3058,
+      "question": "If the furnace is provided with insufficient fuel at low temperatures, the type of pig iron produced, is called ..........",
+      "question_image": null,
+      "options": {
+        "A": "bessemer pig",
+        "B": "grey or foundry pig",
+        "C": "white or forge pig",
+        "D": "mottled pig"
+      },
+      "correct_answer": "C",
+      "solution": "The correct answer is C because if the furnace is provided with insufficient fuel at low temperatures, the type of pig iron produced is known as white or forge pig iron, which has a lower carbon content and is harder.",
+      "difficulty": 2
+    },
+    {
+      "number": 68,
+      "id": 2949,
+      "question": "The operation of removal of impurities or clay adhering to iron ores, is known as ..........",
+      "question_image": null,
+      "options": {
+        "A": "dressing",
+        "B": "calcination",
+        "C": "roasting",
+        "D": "smelting"
+      },
+      "correct_answer": "A",
+      "solution": "The correct answer is A because the operation of removing impurities or clay from iron ores is known as dressing.",
+      "difficulty": 1
+    }
+  ]
+}
