@@ -19,7 +19,8 @@ function _dueItems(){
     if (typeof SUBJ !== 'undefined' && SUBJ._hasBank && SUBJ._hasBank() && SUBJ._qotdPublicState) {
       const st = SUBJ._qotdPublicState();
       if (!st || st.phase === 'idle') {
-        out.push({ icon:'ph-sun-horizon', title:"Today's written question", sub:'Ready when you are', meta:(st && st.marks ? st.marks + ' marks' : ''), go:"UI.go('subj-qotd')" });
+        /* Idle "Today's written question" notice removed from Home — the daily
+           written question stays on its own Written answers screen. */
       } else if (st.phase === 'solving') {
         out.push({ icon:'ph-pencil-line', title:'You are writing now', sub:'Time left to finish', meta:st.left, urgent:(st.leftSec || 0) < 120, go:"UI.go('subj-qotd')" });
       } else if (st.phase === 'upload') {
@@ -218,7 +219,6 @@ function _refreshHints(){
   try { if (typeof DIGEST            !== 'undefined') DIGEST.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof CALENDAR          !== 'undefined') CALENDAR.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof FORECAST          !== 'undefined') FORECAST.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
-  try { if (typeof MARKS_MAP          !== 'undefined') MARKS_MAP.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof EXAM_MODE          !== 'undefined') EXAM_MODE.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof SYLLABUS_PROGRESS !== 'undefined') SYLLABUS_PROGRESS.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
 }

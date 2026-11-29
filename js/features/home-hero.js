@@ -76,15 +76,6 @@ window.HOME_HERO = (function () {
     } catch (e) { return null; }
   }
 
-  function sprintLine() {
-    try {
-      if (typeof SPRINT_PAGE === 'undefined' || !SPRINT_PAGE.plan) return '';
-      const p = SPRINT_PAGE.plan();
-      if (!p || !p.dayNum) return '';
-      return T('Day {d} of {n}', { d: p.dayNum, n: p.N || 60 });
-    } catch (e) { return ''; }
-  }
-
   function stat(n, label) {
     return '<span class="hh-stat"><span class="n">' + E(n) + '</span><span class="l">' + E(label) + '</span></span>';
   }
@@ -97,11 +88,10 @@ window.HOME_HERO = (function () {
     const greet = greeting() + (who ? ', ' + who : '');
     const acc = accuracy();
     const streak = streakDays();
-    const sprint = sprintLine();
     const last = lastRef();
 
     /* Only say something the CTA does not already say. */
-    const sub = [sprint, acc === null ? '' : T('{n}% accuracy so far', { n: acc })]
+    const sub = [acc === null ? '' : T('{n}% accuracy so far', { n: acc })]
       .filter(Boolean).join(' \u00b7 ');
 
     const stats = [];

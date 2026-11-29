@@ -33,6 +33,9 @@ const SEED = `
   S.cov = { f_soil: { p: '1', a: 10 }, f_survey: { p: '1', a: 10 }, f_gk: { p: '1', a: 10 } };
   S.wr = [];
   S.prog = { total: 30, correct: 21, sessions: [] };
+  /* The card is no longer on Home, so give the module a slot to paint into. */
+  let _mm = document.getElementById('marks-map-slot');
+  if (!_mm) { _mm = document.createElement('div'); _mm.id = 'marks-map-slot'; document.getElementById('home-alerts').appendChild(_mm); }
   MARKS_MAP._cache.at = 0;
   QSTATS._cache = null;
 `;

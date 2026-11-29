@@ -21,7 +21,6 @@
 
   const CARDS = [
     { id:'start',    title:'Start session', sub:'Greeting + main action', size:'full', on:true  },
-    { id:'sprint',   title:'60-day sprint', sub:'Progress strip',         size:'full', on:true  },
     { id:'streak',   title:'Streak',        sub:'7-day strip',            size:'half', on:false },
     { id:'forecast', title:'Exam forecast', sub:'Readiness score',        size:'half', on:false },
     { id:'badges',   title:'Achievements',  sub:'Earned badges',          size:'full', on:false },
@@ -31,9 +30,8 @@
   ];
 
   const PRESETS = {
-    simple:   ['start', 'sprint'],
-    detailed: ['start', 'sprint', 'streak', 'forecast'],
-    sprint:   ['sprint'],
+    simple:   ['start'],
+    detailed: ['start', 'streak', 'forecast'],
     all:      CARDS.map(c => c.id),
   };
 
@@ -94,7 +92,7 @@
         startAlt:     todayCard ? todayCard.querySelector('.start-alt') : null,
         homeFoot:     todayCard ? todayCard.querySelector('.home-foot') : null,
       },
-      sprint:   _g('sprint-card'),
+      // 'sprint' — removed from Home. #sprint-card stays in the hidden source block.
       // 'today' — removed. #today-body stays in the hidden source block;
       // TODAY_PLAN.render() writing into it is invisible and harmless.
       streak:   _g('streak-card'),

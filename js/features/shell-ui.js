@@ -53,11 +53,13 @@ window.BN = {
      rows were dropped by the parser with "Unsupported handler", so every row
      of the phone bottom bar did nothing when tapped. */
   go(view){
-    BN.close();
+    /* Close cannot be allowed to swallow the navigation: if it threw, the row
+       would look dead. Always schedule the move. */
+    try { BN.close(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
     setTimeout(() => { try { if (typeof UI !== 'undefined' && UI.go) UI.go(view); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); } }, 100);
   },
   tour(){
-    BN.close();
+    try { BN.close(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
     setTimeout(() => { try { if (typeof TUTORIAL !== 'undefined' && TUTORIAL.open) TUTORIAL.open(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); } }, 140);
   },
   close(){
