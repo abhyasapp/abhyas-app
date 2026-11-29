@@ -144,15 +144,25 @@ const NORM_CACHE = typeof WeakMap === 'function' ? new WeakMap() : null;
    (\(…\), \[…\], $…$) are left alone because KaTeX renders them. Strings with
    no tag in them come back untouched, so this cannot rewrite normal content. */
 const HTML_TAG_RE = /<\/?([a-zA-Z][a-zA-Z0-9]*)\b[^>]*>/g;
-const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”' };
+const ENTITIES = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ', ndash: '–', mdash: '—', hellip: '…', rsquo: '’', lsquo: '‘', ldquo: '“', rdquo: '”', sup1: '¹', sup2: '²', sup3: '³' };
+
+/* Map a plain character to its unicode superscript/subscript equivalent so that
+   <sup>…</sup> / <sub>…</sub> keep their meaning instead of being flattened
+   to the base line. Characters without an equivalent are kept as-is. */
+const SUP_MAP = { '0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','=':'⁼','(':'⁽',')':'⁾','a':'ᵃ','b':'ᵇ','c':'ᶜ','d':'ᵈ','e':'ᵉ','f':'ᶠ','g':'ᵍ','h':'ʰ','i':'ⁱ','j':'ʲ','k':'ᵏ','l':'ˡ','m':'ᵐ','n':'ⁿ','o':'ᵒ','p':'ᵖ','r':'ʳ','s':'ˢ','t':'ᵗ','u':'ᵘ','v':'ᵛ','w':'ʷ','x':'ˣ','y':'ʸ','z':'ᶻ','A':'ᴬ','B':'ᴮ','D':'ᴰ','E':'ᴱ','G':'ᴳ','H':'ᴴ','I':'ᴵ','J':'ᴶ','K':'ᴷ','L':'ᴸ','M':'ᴹ','N':'ᴺ','O':'ᴼ','P':'ᴾ','R':'ᴿ','T':'ᵀ','U':'ᵁ','V':'ⱽ','W':'ᵂ' };
+const SUB_MAP = { '0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋','=':'₌','(':'₍',')':'₎','a':'ₐ','e':'ₑ','h':'ₕ','i':'ᵢ','j':'ⱼ','k':'ₖ','l':'ₗ','m':'ₘ','n':'ₙ','o':'ₒ','p':'ₚ','r':'ᵣ','s':'ₛ','t':'ₜ','u':'ᵤ','v':'ᵥ','x':'ₓ' };
+function _toSuperscript(s) { return String(s).split('').map(c => SUP_MAP[c] !== undefined ? SUP_MAP[c] : c).join(''); }
+function _toSubscript(s) { return String(s).split('').map(c => SUB_MAP[c] !== undefined ? SUB_MAP[c] : c).join(''); }
 function _plainText(s) {
   const v = String(s == null ? '' : s);
   if (v.indexOf('<') === -1 && v.indexOf('&') === -1) return v;
   return v
     .replace(/<br\s*\/?>/gi, ' ')
     .replace(/<\/(p|div|li|tr|h[1-6])>/gi, ' ')
+    .replace(/<sup\b[^>]*>([\s\S]*?)<\/sup>/gi, (_, inner) => _toSuperscript(inner.replace(/<[^>]+>/g, '')))
+    .replace(/<sub\b[^>]*>([\s\S]*?)<\/sub>/gi, (_, inner) => _toSubscript(inner.replace(/<[^>]+>/g, '')))
     .replace(HTML_TAG_RE, '')
-    .replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z]+);/g, (m, name) => {
+    .replace(/&(#x?[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);/g, (m, name) => {
       if (name[0] === '#') {
         const code = name[1] === 'x' || name[1] === 'X' ? parseInt(name.slice(2), 16) : parseInt(name.slice(1), 10);
         return isFinite(code) && code > 0 && code < 0x110000 ? String.fromCodePoint(code) : m;
