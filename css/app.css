@@ -2454,3 +2454,130 @@ html.reduce-motion .skeleton::after{animation:none}
 .refresh-status .card-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-2);padding-bottom:var(--sp-2)}
 .refresh-status .refresh-status-title{display:flex;align-items:center;gap:.4rem;margin:0;font-size:var(--fs-callout);font-weight:700}
 @media (prefers-reduced-motion:reduce){.is-busy>i,.refresh-spin{animation:none}}
+
+/* ═══════════════════════════════════════════════════════════════════════
+   v2.70 · UI REFRESH — one page rhythm, calmer surfaces, a dashboard Home.
+   Loaded last on purpose: these rules refine the components every screen
+   already uses (card, page head, rail, bottom bar) instead of restyling each
+   screen one by one.
+   ═══════════════════════════════════════════════════════════════════════ */
+:root{
+  --content-max:1200px;
+  --card-pad:1.15rem;
+}
+
+/* ── Page frame ─────────────────────────────────────────────────────── */
+#main{padding:var(--sp-5) var(--sp-6) var(--sp-12)}
+@media (max-width:960px){#main{padding:var(--sp-4) var(--sp-3) calc(var(--tabbar-h) + var(--safe-b) + var(--sp-6))}}
+#main .inner{max-width:var(--content-max)}
+
+/* ── Top bar: quieter, one line ─────────────────────────────────────── */
+#tb{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px) saturate(1.2);box-shadow:none}
+.tb-btn{border-radius:10px}
+.tb-btn:hover{background:var(--bg-sunken)}
+
+/* ── Sidebar: labelled groups, one clear active row ─────────────────── */
+#sb{padding:var(--sp-4) var(--sp-3);gap:2px}
+.sb-sec-lbl,.sb-lbl-btn{font-size:var(--fs-cap);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3)}
+.sb-item{border-radius:10px;min-height:40px}
+.sb-item:hover{background:var(--bg-sunken)}
+.sb-item.active{background:var(--accent-soft);color:var(--accent)}
+.sb-item.active::before{display:none}
+.sb-you{border-radius:14px;padding:var(--sp-3)}
+
+/* ── Cards: paper, not panels ───────────────────────────────────────── */
+.card{border-radius:16px;box-shadow:var(--sh-1);border-color:var(--sep)}
+.card-hd{margin-bottom:var(--sp-3)}
+.card-hd h3,.card-hd h2{font-weight:650;letter-spacing:-.01em}
+.pg-head{margin-bottom:var(--sp-5)}
+.pg-head h2{font-size:1.3rem;letter-spacing:-.02em}
+
+/* ── HOME: header, then a two-column dashboard ──────────────────────── */
+#view-home{display:flex;flex-direction:column;gap:var(--sp-4)}
+#view-home > .home-hero{margin-bottom:0}
+#home-alerts{display:flex;flex-direction:column;gap:var(--sp-3);margin:0}
+#home-alerts:empty{display:none}
+#home-alerts > *:empty{display:none}
+#home-alerts > .banner,#home-alerts > .due-strip,#home-alerts > .marquee-bar{margin:0}
+
+.home-dash{
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.85fr);
+  gap:var(--sp-4);align-items:start
+}
+@media (max-width:1080px){.home-dash{grid-template-columns:1fr}}
+.home-main,.home-rail{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.home-main > *:empty,.home-rail > *:empty{display:none}
+.home-main > .card,.home-rail > .card{margin-bottom:0}
+.home-duo{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4)}
+@media (max-width:760px){.home-duo{grid-template-columns:1fr}}
+.home-duo > div{display:flex;min-width:0}
+.home-duo .card{width:100%;margin-bottom:0}
+#home-detail{margin-top:0;gap:var(--sp-4)}
+.home-rail .card{padding:var(--sp-4)}
+.home-rail .card-hd h3{font-size:var(--fs-callout)}
+
+/* ── Home hero: greeting on the left, numbers on the right ──────────── */
+.home-hero{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--sp-5);
+  align-items:center;padding:var(--sp-5);margin-bottom:0;
+  border-radius:var(--r-panel);border:var(--hairline-w) solid var(--accent-line);
+  background:linear-gradient(135deg,var(--surface) 0%,var(--surface-alt) 100%);
+  box-shadow:var(--sh-1);overflow:hidden
+}
+.home-hero::after{
+  content:'';position:absolute;right:-80px;top:-110px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,var(--halo-accent),transparent 70%);pointer-events:none
+}
+.dark .home-hero{background:linear-gradient(135deg,var(--surface-2),var(--surface))}
+@media (max-width:860px){.home-hero{grid-template-columns:1fr;gap:var(--sp-4);padding:var(--sp-4)}}
+.hh-lead{position:relative;z-index:1;min-width:0}
+.hh-top{justify-content:flex-start;gap:var(--sp-2)}
+.hh-kicker{color:var(--ink-3);letter-spacing:.08em;font-size:var(--fs-cap);font-weight:700}
+.hh-greet{font-size:clamp(1.45rem,2.2vw,1.95rem);font-weight:750;letter-spacing:-.028em;line-height:1.15;margin:var(--sp-2) 0 0}
+.hh-top .hh-refresh{margin-left:auto}
+.hh-actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:var(--sp-2);margin-top:var(--sp-4)}
+.hh-cta{
+  width:auto;margin:0;min-height:46px;padding:0 var(--sp-5);border-radius:var(--r-input);
+  display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);
+  border:0;cursor:pointer;font-family:var(--font);font-size:var(--fs-body);font-weight:700;
+  background:var(--accent);color:var(--on-accent);
+  box-shadow:var(--sh-cta);
+  transition:background var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)
+}
+.hh-cta:hover{background:var(--accent-hover)}
+.hh-cta:active{transform:scale(.99)}
+.hh-cta .ph{font-size:1.05rem}
+.hh-actions .btn{min-height:46px;border-radius:var(--r-input);padding:0 var(--sp-4)}
+.hh-side{
+  position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(84px,1fr));
+  gap:var(--sp-2);align-self:stretch;align-content:center
+}
+@media (max-width:860px){.hh-side{grid-template-columns:repeat(3,1fr)}}
+.hh-stat{
+  display:flex;flex-direction:column;gap:2px;padding:var(--sp-3);
+  background:var(--surface);border:var(--hairline-w) solid var(--sep);
+  border-radius:var(--r-input);text-align:left;min-width:0
+}
+.hh-stat .n{font-size:1.25rem;font-weight:750;letter-spacing:-.03em;color:var(--ink);line-height:1.1}
+.hh-stat .l{font-size:var(--fs-cap);font-weight:600;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:420px){.hh-stat{padding:var(--sp-2) var(--sp-3)}.hh-stat .n{font-size:1.05rem}}
+
+/* ── Jump into practice: three doorways, always present —─────────────────
+   A brand-new student has nothing to continue, so this is what the main
+   column shows instead of an empty space. */
+.home-jump-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+@media (max-width:640px){.home-jump-grid{grid-template-columns:1fr}}
+.home-jump-tile{
+  display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto;
+  column-gap:var(--sp-3);row-gap:1px;align-items:center;
+  min-height:var(--tap-min);padding:var(--sp-3);text-align:left;cursor:pointer;
+  font-family:var(--font);color:var(--ink);
+  background:var(--surface-alt);border:var(--hairline-w) solid var(--sep);
+  border-radius:var(--r-input);
+  transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)
+}
+.home-jump-tile:hover{background:var(--surface);border-color:var(--accent-line);transform:translateY(-1px)}
+.home-jump-tile .ph{grid-row:1/span 2;font-size:1.15rem;color:var(--accent)}
+.home-jump-tile b{font-size:var(--fs-body);font-weight:650;letter-spacing:-.01em}
+.home-jump-tile span{font-size:var(--fs-cap);color:var(--ink-3);overflow-wrap:anywhere}
+@media (prefers-reduced-motion:reduce){.home-jump-tile:hover{transform:none}}

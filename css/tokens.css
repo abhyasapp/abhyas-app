@@ -83,6 +83,10 @@
   --sh-2:0 4px 16px rgba(18,28,22,.07),0 1px 2px rgba(18,28,22,.05);
   --sh-3:0 12px 32px rgba(18,28,22,.10),0 2px 6px rgba(18,28,22,.05);
   --sh-modal:0 24px 64px rgba(18,28,22,.22),0 4px 16px rgba(18,28,22,.10);
+  /* the one accent button press shadow (Home hero and other primary actions) */
+  --sh-cta:0 2px 4px rgba(18,28,22,.12),0 10px 22px -14px rgba(30,122,76,.85);
+  /* the soft accent halo behind a hero card */
+  --halo-accent:rgba(30,122,76,.10);
   /* motion */
   --dur-fast:150ms; --dur-base:220ms; --dur-slow:320ms;
   --ease:cubic-bezier(.4,0,.2,1);
@@ -152,6 +156,8 @@
   --sh-2:0 4px 18px rgba(0,0,0,.50);
   --sh-3:0 12px 34px rgba(0,0,0,.60);
   --sh-modal:0 28px 72px rgba(0,0,0,.68);
+  --sh-cta:0 2px 4px rgba(0,0,0,.45),0 10px 22px -14px rgba(70,196,110,.55);
+  --halo-accent:rgba(70,196,110,.12);
 }
 
 /* Aliases are var() references: they resolve where they are DEFINED. Declared only on :root they

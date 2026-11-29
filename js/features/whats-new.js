@@ -13,6 +13,10 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.70', date: '2026-11-29', title: 'A calmer Home, arranged like a dashboard', items: [
+      { icon: 'ph-layout', title: 'Work on the left, progress on the right', text: 'Home is now one dashboard instead of a long stack: the greeting and your next action at the top, the work you came to do beside it, and streak, forecast, achievements and tools in a rail on the right. On a phone the rail folds underneath.' },
+      { icon: 'ph-broom', title: 'No more saying the same thing twice', text: 'The duplicate greeting card, the two layout toggles at the bottom and the empty hidden blocks are gone. The card, heading and page spacing are one system, so every other screen is calmer too.' }
+    ] },
     { version: '2.69', date: '2026-11-29', title: 'The Practice tab finishes what the dot starts', items: [
       { icon: 'ph-play', title: 'Continue right from Practice', text: 'Tapping the dot on the Practice tab now opens the same continue card you see on Home, at the top of the Practice screen — one tap and you are back on your question. It also disappears the moment you finish, submit or discard the run.' }
     ] },

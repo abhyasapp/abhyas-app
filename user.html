@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="abhyas-version" content="2.69">
+<meta name="abhyas-version" content="2.70">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://accounts.google.com https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.supabase.co https://script.googleusercontent.com https://accounts.google.com https://*.googleapis.com https://www.gstatic.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://fcm.googleapis.com https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://raw.githubusercontent.com; frame-src https://accounts.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080B14" media="(prefers-color-scheme: dark)">
@@ -161,53 +161,61 @@
           </div>
           <div class="due-strip" id="due-strip" hidden></div>
           <div id="recovery-slot"></div>
-          <!-- One ranked "Next up" card is the only continue affordance on
-               Home; the bottom Practice tab carries a dot while a run is open. -->
-          <div id="nextup-slot"></div>
-          <div id="daily10-slot"></div>
-          <div id="exam-mode-slot"></div>
         </div>
 
-        <div id="home-grid"></div>
-        <div id="home-detail"></div>
+        <!-- Dashboard: the work you came to do on the left, where you stand on
+             the right. One continue card, two timed actions, then progress. -->
+        <div class="home-dash">
+          <div class="home-main">
+            <div id="nextup-slot"></div>
+            <div class="home-duo">
+              <div id="daily10-slot"></div>
+              <div id="exam-mode-slot"></div>
+            </div>
 
-        <div class="home-tools" role="group" aria-label="Home layout controls">
-          <button class="btn btn-quiet btn-sm" type="button" data-on-click="HOME_LAYOUT.openCustomize()">
-            <i class="ph ph-sliders-horizontal"></i> Customize Home
-          </button>
-          <button class="home-mode" id="home-mode-btn" type="button" data-on-click="HOMEFOCUS.toggleMode()" aria-pressed="false">Show more on Home</button>
-        </div>
+            <!-- Always here: a new student has no history to continue, so the
+                 main column would otherwise be empty on first open. -->
+            <section class="card home-jump" aria-labelledby="home-jump-h">
+              <div class="card-hd"><h3 id="home-jump-h"><i class="ph ph-compass"></i> Jump into practice</h3></div>
+              <div class="home-jump-grid">
+                <button class="home-jump-tile" type="button" data-on-click="UI.go('online')">
+                  <i class="ph ph-books" aria-hidden="true"></i>
+                  <b>Chapters</b><span>Every chapter, by level</span>
+                </button>
+                <button class="home-jump-tile" type="button" data-on-click="UI.go('psycho')">
+                  <i class="ph ph-shuffle" aria-hidden="true"></i>
+                  <b>Mixed practice</b><span>Questions from everywhere</span>
+                </button>
+                <button class="home-jump-tile" type="button" data-on-click="ON.start('exam')">
+                  <i class="ph ph-note-pencil" aria-hidden="true"></i>
+                  <b>Timed test</b><span>Under exam conditions</span>
+                </button>
+              </div>
+            </section>
 
-        <div hidden aria-hidden="true">
-          <section class="today-card" id="today-card">
-            <div class="greet-line">
-              <h2 id="greeting-title">Ready to study</h2>
-              <span id="greeting-icon">🌅</span>
-            </div>
-            <p id="greeting">Loksewa Civil Engineering practice, online or off.</p>
-            <div id="sprint-card" class="sprint-strip" style="display:none"></div>
-            <div id="today-body"></div>
-            <button class="btn-start" id="session-start" data-on-click="SESSION.start()">
-              <i class="ph ph-play-circle"></i> Start 30-minute session
-            </button>
-            <div class="start-alt">
-              <button class="btn btn-quiet" data-on-click="TODAY_PLAN.quick5()"><i class="ph ph-lightning"></i> Just 5</button>
-              <button class="btn btn-quiet" data-on-click="UI.go('online')"><i class="ph ph-books"></i> Pick a chapter</button>
-            </div>
-            <p class="t-foot home-foot"><i class="ph ph-clock"></i> <span id="hs-time">0m</span> studied in the last 7 days</p>
-          </section>
-          <section class="streak-card" id="streak-card">
-            <div class="streak-top">
-              <h2><i class="ph ph-flame"></i> Your streak</h2>
-              <span class="stk-tag" id="stk-tag">0 days</span>
-            </div>
-            <div class="sk-bar" id="sk-bar"></div>
-          </section>
-          <div id="predict-card"></div>
-          <div id="badges-strip"></div>
-          <div id="weekly-board-slot"></div>
-          <div id="digest-slot"></div>
-          <div id="forecast-slot"></div>
+            <div id="home-detail"></div>
+          </div>
+
+          <aside class="home-rail" aria-label="Your progress">
+            <section class="card" id="streak-card">
+              <div class="card-hd">
+                <h3><i class="ph ph-flame"></i> Streak</h3>
+                <span class="ctag tw" id="stk-tag">0 days</span>
+              </div>
+              <div class="sk-bar" id="sk-bar"></div>
+            </section>
+            <div id="forecast-slot"></div>
+            <div id="badges-strip"></div>
+            <div id="weekly-board-slot"></div>
+            <div id="digest-slot"></div>
+            <section class="card">
+              <div class="card-hd"><h3><i class="ph ph-squares-four"></i> Tools</h3></div>
+              <div class="bg">
+                <button class="btn btn-quiet" type="button" data-on-click="SHARECARD.run()"><i class="ph ph-share-network"></i> Share my progress</button>
+                <button class="btn btn-quiet" type="button" data-on-click="EXPORTNOTES.run()"><i class="ph ph-download-simple"></i> Export my notes</button>
+              </div>
+            </section>
+          </aside>
         </div>
       </div>
 

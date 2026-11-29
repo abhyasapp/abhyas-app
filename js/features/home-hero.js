@@ -82,7 +82,7 @@ window.HOME_HERO = (function () {
   }
 
   function stat(n, label) {
-    return '<span class="hh-stat"><span class="n">' + E(n) + '</span><span class="l">' + E(label) + '</span></span>';
+    return '<div class="hh-stat"><span class="n">' + E(n) + '</span><span class="l">' + E(label) + '</span></div>';
   }
 
   function render() {
@@ -95,10 +95,8 @@ window.HOME_HERO = (function () {
     const streak = streakDays();
     const last = lastRef();
 
-    /* Only say something the CTA does not already say. */
-    const sub = [acc === null ? '' : T('{n}% accuracy so far', { n: acc })]
-      .filter(Boolean).join(' \u00b7 ');
-
+    /* The numbers live in the tiles to the right, so the heading is not
+       repeated as a sentence underneath it. */
     const stats = [];
     if (streak) stats.push(stat(streak, T('day streak')));
     if (acc !== null) stats.push(stat(acc + '%', T('accuracy')));
@@ -116,14 +114,18 @@ window.HOME_HERO = (function () {
 
     box.innerHTML =
       '<section class="home-hero" aria-labelledby="hh-greet">' +
-        '<div class="hh-top"><p class="hh-kicker">' + E(todayLine()) + '</p>' +
-          '<button type="button" class="hh-refresh' + ((typeof REFRESH !== 'undefined' && REFRESH.running) ? ' is-busy' : '') + '" data-refresh-btn data-on-click="REFRESH.run()" ' +
-            'aria-label="' + E(T('Refresh chapters and questions')) + '" title="' + E(T('Refresh chapters and questions')) + '">' +
-            '<i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button></div>' +
-        '<h2 class="hh-greet" id="hh-greet">' + E(greet) + '</h2>' +
-        (sub ? '<p class="hh-sub">' + E(sub) + '</p>' : '') +
-        (stats.length ? '<div class="hh-stats">' + stats.join('') + '</div>' : '') +
-        cta +
+        '<div class="hh-lead">' +
+          '<div class="hh-top"><p class="hh-kicker">' + E(todayLine()) + '</p>' +
+            '<button type="button" class="hh-refresh' + ((typeof REFRESH !== 'undefined' && REFRESH.running) ? ' is-busy' : '') + '" data-refresh-btn data-on-click="REFRESH.run()" ' +
+              'aria-label="' + E(T('Refresh chapters and questions')) + '" title="' + E(T('Refresh chapters and questions')) + '">' +
+              '<i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button></div>' +
+          '<h2 class="hh-greet" id="hh-greet">' + E(greet) + '</h2>' +
+          '<div class="hh-actions">' + cta +
+            '<button type="button" class="btn btn-quiet" data-on-click="SESSION.start()"><i class="ph ph-clock" aria-hidden="true"></i> 30-minute session</button>' +
+            '<button type="button" class="btn btn-quiet" data-on-click="TODAY_PLAN.quick5()"><i class="ph ph-lightning" aria-hidden="true"></i> Just 5</button>' +
+          '</div>' +
+        '</div>' +
+        (stats.length ? '<div class="hh-side">' + stats.join('') + '</div>' : '') +
       '</section>';
   }
 

@@ -3,21 +3,9 @@
 const HOME = {
   render(){
     try {
-      const h = new Date().getHours();
-      const G = [
-        {t:'Burning midnight oil?', i:'🌙', r:[0,5]},
-        {t:'Good morning!',          i:'🌅', r:[5,12]},
-        {t:'Good afternoon!',        i:'☀️', r:[12,17]},
-        {t:'Good evening!',          i:'🌆', r:[17,21]},
-        {t:'Working late?',          i:'🌙', r:[21,24]}
-      ];
-      const g = G.find(x=>h>=x.r[0] && h<x.r[1]) || G[1];
-
-      const gt = document.getElementById('greeting-title'); if(gt) gt.textContent = g.t;
-      const gi = document.getElementById('greeting-icon');  if(gi) gi.textContent = g.i;
-      const gEl = document.getElementById('greeting');
-      if(gEl) gEl.textContent = `${S.user?.name||S.user?.username||'Student'} — Nepal Engineering & PSC exam prep.`;
-
+      /* The greeting, date and headline numbers are the hero's job
+         (js/features/home-hero.js); this only refreshes the numbers that live
+         in other cards. */
       HOME.updateStats();
       HOME.updateBadges();
       if (typeof EXAM_MODE !== 'undefined') EXAM_MODE.render();
