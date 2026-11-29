@@ -41,7 +41,10 @@
     setTimeout(() => { try { _refreshHints(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); } }, 50); 
   });
   
-  UI.onEnter('online',   () => { if (typeof CH_GRID !== 'undefined') CH_GRID.render(); });
+  UI.onEnter('online',   () => {
+    if (typeof RESUME_UI !== 'undefined') RESUME_UI.render();
+    if (typeof CH_GRID !== 'undefined') CH_GRID.render();
+  });
   
   UI.onEnter('weekly',   () => {
     if (typeof WEEKLY === 'undefined') return;

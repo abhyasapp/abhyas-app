@@ -718,7 +718,9 @@ const QUIZ = {
   },
   _clearExamSnapshot(){
     localStorage.removeItem(LS.EXAM_SNAP);
-    try { if (typeof RESUME_DOT !== 'undefined') RESUME_DOT.render(); }
+    try { if (typeof NEXTUP !== 'undefined') NEXTUP.render(); }
+    catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
+    try { if (typeof RESUME_UI !== 'undefined') RESUME_UI.render(); }
     catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
   },
 
@@ -869,7 +871,7 @@ const QUIZ = {
         QUIZ._stopTimer();
         S.quiz.active = false;
         document.getElementById('quiz-wrap').style.display = 'none';
-        try { if(typeof RESUME_DOT !== 'undefined') RESUME_DOT.render(); }
+        try { if(typeof RESUME_UI !== 'undefined') RESUME_UI.render(); }
         catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
         if(afterQuit) afterQuit();
       };
@@ -881,7 +883,7 @@ const QUIZ = {
       if(canResume){ try { if(typeof PRACTICE_RESUME !== 'undefined') PRACTICE_RESUME.clear(); } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); } }
       S.quiz.active = false;
       document.getElementById('quiz-wrap').style.display = 'none';
-      try { if(typeof RESUME_DOT !== 'undefined') RESUME_DOT.render(); }
+      try { if(typeof RESUME_UI !== 'undefined') RESUME_UI.render(); }
       catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
       if(afterQuit) afterQuit();
     };

@@ -90,26 +90,45 @@ window.BN = {
   }
 };
 
-/* A dot on the Practice tab while a practice run or a timed exam is still
-   waiting to be finished. Home's Next up card says what it is; this is the
-   only hint you get from the other screens. */
-window.RESUME_DOT = {
+/* An unfinished practice run or a timed exam is announced in two places: a dot
+   on the Practice tab, so it is visible from every screen, and a banner at the
+   top of the Practice screen, so tapping the dot lands on the button itself
+   instead of a chapter picker. Both read the state Home's Next up card uses. */
+window.RESUME_UI = {
   pending(){
     try {
-      if (typeof QUIZ !== 'undefined' && QUIZ.examSnapshot && QUIZ.examSnapshot()) return true;
+      if (typeof QUIZ !== 'undefined' && QUIZ.examSnapshot && QUIZ.examSnapshot()) return 'exam';
     } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
     try {
-      if (typeof PRACTICE_RESUME !== 'undefined' && PRACTICE_RESUME.valid && PRACTICE_RESUME.valid()) return true;
+      if (typeof PRACTICE_RESUME !== 'undefined' && PRACTICE_RESUME.valid && PRACTICE_RESUME.valid()) return 'practice';
     } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
-    return false;
+    return '';
   },
   render(){
+    const kind = this.pending();
     const dot = $('bn-resume-dot');
-    if (!dot) return;
-    const on = this.pending();
-    dot.hidden = !on;
+    if (dot) dot.hidden = !kind;
     const tab = $('bn-study');
-    if (tab) tab.classList.toggle('has-resume', on);
+    if (tab) tab.classList.toggle('has-resume', !!kind);
+    this._banner(kind);
+  },
+  /* Reuse the Home card's wording, so the same run is never described twice in
+     two different ways. Reading and chapter positions stay on Home only. */
+  _banner(kind){
+    const slot = $('on-resume-slot');
+    if (!slot) return;
+    let item = null;
+    try { item = (kind && typeof NEXTUP !== 'undefined') ? NEXTUP.pick() : null; }
+    catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
+    if (!item || (item.tag !== 'Exam' && item.tag !== 'Practice')) { slot.innerHTML = ''; return; }
+    slot.innerHTML =
+      '<section class="card" style="border-color:var(--accent-line);background:var(--accent-soft)">' +
+        '<div class="card-hd"><h3><i class="ph ' + item.icon + '"></i> ' + esc(item.title) + '</h3>' +
+          '<span class="ctag tp">' + esc(item.tag) + '</span></div>' +
+        '<p class="t-foot" style="margin-bottom:var(--sp-3);line-height:1.55;color:var(--ink-2)">' + item.sub + '</p>' +
+        '<button class="btn btn-solid btn-blk" data-on-click="' + item.go + '">' +
+          '<i class="ph ph-play"></i> ' + esc(item.cta) + '</button>' +
+      '</section>';
   }
 };
 

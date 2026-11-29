@@ -13,6 +13,9 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.69', date: '2026-11-29', title: 'The Practice tab finishes what the dot starts', items: [
+      { icon: 'ph-play', title: 'Continue right from Practice', text: 'Tapping the dot on the Practice tab now opens the same continue card you see on Home, at the top of the Practice screen — one tap and you are back on your question. It also disappears the moment you finish, submit or discard the run.' }
+    ] },
     { version: '2.68', date: '2026-11-29', title: 'A dot says a run is waiting', items: [
       { icon: 'ph-circle', title: 'A dot on the Practice tab', text: 'While an unfinished practice run or a timed exam is waiting, the Practice tab in the bottom bar carries a small dot, so you can see it from any screen. The Home card still says exactly where you stopped, and the dot goes away when you finish or discard the run.' }
     ] },

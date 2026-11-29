@@ -330,7 +330,7 @@ window.PRACTICE_RESUME = {
      is announced; both read localStorage, which just changed. */
   _dot() {
     try { if (typeof NEXTUP !== 'undefined') NEXTUP.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/session.js', e); }
-    try { if (typeof RESUME_DOT !== 'undefined') RESUME_DOT.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/session.js', e); }
+    try { if (typeof RESUME_UI !== 'undefined') RESUME_UI.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/session.js', e); }
   }
 };
 

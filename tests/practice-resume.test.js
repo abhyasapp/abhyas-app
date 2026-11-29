@@ -46,7 +46,7 @@ describe('practice continuity', () => {
     expect(snap).toMatchObject({ run: 2, bestRunBefore: 3, elapsed: 95, conf: { 0: 'sure' } });
     expect(snap.shown).toContain(0);
 
-    await p.ev('S.quiz = null; NEXTUP.render(); RESUME_DOT.render();');
+    await p.ev('S.quiz = null; NEXTUP.render(); RESUME_UI.render();');
     const card = p.w.document.getElementById('nextup-slot');
     expect(card.textContent).toContain('question 2 of 3');
     expect(card.textContent).toContain('Continue at Q2');
