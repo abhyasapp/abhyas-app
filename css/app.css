@@ -2581,3 +2581,10 @@ html.reduce-motion .skeleton::after{animation:none}
 .home-jump-tile b{font-size:var(--fs-body);font-weight:650;letter-spacing:-.01em}
 .home-jump-tile span{font-size:var(--fs-cap);color:var(--ink-3);overflow-wrap:anywhere}
 @media (prefers-reduced-motion:reduce){.home-jump-tile:hover{transform:none}}
+
+/* Achievements: seven badges wrap inside the rail instead of scrolling sideways. */
+.badge-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:var(--sp-3) var(--sp-2);text-align:center}
+.badge-cell{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:0}
+.badge-cell .ph{font-size:1.35rem;color:var(--ink-3);opacity:.45}
+.badge-cell.is-got .ph{color:var(--accent);opacity:1}
+.badge-cell .t-cap{line-height:1.2;overflow-wrap:anywhere}

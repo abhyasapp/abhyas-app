@@ -204,13 +204,14 @@ window.BADGES_UI = {
       slot.innerHTML =
         '<div class="card"><div class="card-hd"><h3><i class="ph ph-medal"></i> Achievements</h3>' +
           '<span class="t-cap">' + earned + ' / ' + this.DEFS.length + '</span></div>' +
-          '<div tabindex="0" role="group" aria-label="Achievements" style="display:flex;gap:var(--sp-3);overflow-x:auto;padding-bottom:var(--sp-2)">' +
+          /* A wrapping grid, not a sideways scroller: in the Home rail the
+             seven badges would otherwise hide behind a horizontal scroll. */
+          '<div class="badge-grid" role="group" aria-label="Achievements">' +
             this.DEFS.map(d => {
               const got = !!S.prog.badges[d.id];
-              return '<div title="' + esc(d.name) + (got ? ' (earned)' : ' (locked)') + '" style="flex-shrink:0;width:82px;text-align:center">' +
-                '<div style="font-size:1.5rem;opacity:' + (got ? 1 : 0.4) + ';color:' + (got ? 'var(--accent)' : 'var(--ink-3)') + '">' +
-                  '<i class="ph ' + d.icon + '"></i></div>' +
-                '<div class="t-cap" style="margin-top:2px;line-height:1.25">' + esc(d.name) + '</div>' +
+              return '<div class="badge-cell' + (got ? ' is-got' : '') + '" title="' + esc(d.name) + (got ? ' (earned)' : ' (locked)') + '">' +
+                '<i class="ph ' + d.icon + '" aria-hidden="true"></i>' +
+                '<span class="t-cap">' + esc(d.name) + '</span>' +
               '</div>';
             }).join('') +
           '</div></div>';
