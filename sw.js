@@ -13,7 +13,7 @@ const CACHE_NAME = 'abhyas-v' + APP_VERSION;
    importScripts below) does not trigger an update, so an already-installed
    app keeps its old shell cache and never sees a deployed fix. Bump SW_BUILD
    together with APP_VERSION in config.js, version.js and package.json. */
-const SW_BUILD = '2.65';
+const SW_BUILD = '2.66';
 const CDN_CACHE  = 'abhyas-cdn-v1';
 const NETWORK_TIMEOUT_MS = 2500;
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
@@ -199,6 +199,9 @@ async function clearStaleShellEntries() {
     const url = new URL(req.url);
     if (url.hostname.includes('script.google.com')) return Promise.resolve();
     if (url.pathname.indexOf('/tools/vendor/') !== -1) return Promise.resolve();
+    /* The hosted question bank is meant to stay usable offline; it has its own
+       revalidation below, so it must not be purged with the old shell. */
+    if (url.pathname.indexOf('/question-bank/') !== -1) return Promise.resolve();
     if (!shellAbs.has(req.url)) return cache.delete(req);
     return Promise.resolve();
   }));
@@ -273,6 +276,24 @@ async function networkFirst(req) {
   }
 }
 
+/* Question files hosted with the app: show the saved copy immediately and
+   refresh it in the background. That way a chapter opened once works with no
+   connection, and a redeployed file still updates on the next visit. */
+async function staleWhileRevalidate(req) {
+  const cache = await caches.open(CACHE_NAME);
+  const hit = await cache.match(req);
+  const net = fetchWithTimeout(req, hit ? NETWORK_TIMEOUT_MS : 0)
+    .then(res => {
+      if (res && res.ok && res.type === 'basic') cache.put(req, res.clone()).catch(() => {});
+      return res;
+    })
+    .catch(() => null);
+  if (hit) { net.catch(() => {}); return hit; }
+  const res = await net;
+  if (res) return res;
+  return new Response('', { status: 503, statusText: 'Offline' });
+}
+
 async function localCacheFirst(req) {
   const hit = await caches.match(req);
   if (hit) return hit;
@@ -335,6 +356,11 @@ self.addEventListener('fetch', e => {
 
   if (/\/tools\/vendor\//.test(url.pathname) || /\/(icon-\d+|favicon)\.png$/.test(url.pathname)) {
     e.respondWith(localCacheFirst(req)); return;
+  }
+
+  /* Hosted question-bank chapters and index.json. */
+  if (url.pathname.indexOf('/question-bank/') !== -1) {
+    e.respondWith(staleWhileRevalidate(req)); return;
   }
 
   e.respondWith(networkFirst(req));

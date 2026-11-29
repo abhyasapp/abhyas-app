@@ -3,6 +3,23 @@
 
 window.BN = {
   _activeKey: null,
+  /* Where a tab lands on the first tap. "More" has no single home screen, so it
+     keeps opening its sheet. */
+  PRIMARY: { study: 'online', subjective: 'subj-qotd', progress: 'progress' },
+
+  /* Bottom bar: go straight to the tab's main screen. Tapping the tab you are
+     already on opens its sheet, so every destination is still one tap away. */
+  tab(key){
+    const target = this.PRIMARY[key];
+    let onTab = false;
+    try {
+      onTab = (typeof UI !== 'undefined' && typeof NAV !== 'undefined' && NAV.tabForView)
+        ? NAV.tabForView(UI.cur) === 'bn-' + key : false;
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
+    if (!target || onTab) { this.open(key); return; }
+    this.go(target);
+  },
+
   open(key){
     const sec = NAV.sheet(key);
     if (!sec) return;
@@ -388,7 +405,7 @@ window.QUICK = {
       });
     }
     [
-      { key: 'action:search', label: 'Search questions', sub: 'Find a word in the questions on this device', group: 'Actions', icon: 'ph-magnifying-glass', run: () => QSEARCH.open() },
+      { key: 'action:search', label: 'Search questions', sub: 'Find a word in the questions on this device', group: 'Questions', icon: 'ph-magnifying-glass', run: () => QSEARCH.open() },
       { key: 'action:theme', label: 'Switch light or dark', sub: 'Change the app appearance', group: 'Actions', icon: 'ph-circle-half', run: () => UI.theme() },
       { key: 'action:focus', label: 'Toggle focus mode', sub: 'Hide streaks and badges while studying', group: 'Actions', icon: 'ph-eye', run: () => FOCUSMODE.toggle() },
       { key: 'action:font', label: 'Change text size', sub: 'Cycle the reading size on this device', group: 'Actions', icon: 'ph-text-aa', run: () => FONT.cycle() },
@@ -417,7 +434,7 @@ window.QUICK = {
             '<button class="mcl" type="button" aria-label="Close" data-on-click="QUICK.close()"><i class="ph ph-x"></i></button></div>' +
           '<div class="mbody quick-body">' +
             '<div class="quick-search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>' +
-              '<input class="input" id="quick-input" type="search" placeholder="Go to a screen or run a command\u2026" autocomplete="off" spellcheck="false" aria-label="Search screens and commands" aria-controls="quick-list" aria-autocomplete="list" role="combobox" aria-expanded="true">' +
+              '<input class="input" id="quick-input" type="search" placeholder="Search screens, actions or questions\u2026" autocomplete="off" spellcheck="false" aria-label="Search screens and commands" aria-controls="quick-list" aria-autocomplete="list" role="combobox" aria-expanded="true">' +
             '</div>' +
             '<div id="quick-list" class="quick-list" role="listbox" aria-label="Quick switch results"></div>' +
             '<div class="quick-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open</span><span id="quick-count"></span></div>' +
@@ -470,6 +487,18 @@ window.QUICK = {
         if (ap !== bp) return ap - bp;
         return al.localeCompare(bl);
       });
+      /* One search box: the words you typed can also be searched inside the
+         questions, without opening a second, separate search panel. */
+      const typed = String(input.value || '').trim();
+      if (typed.length >= 2 && typeof QSEARCH !== 'undefined') {
+        items = items.concat([{
+          key: 'action:qsearch',
+          label: 'Search questions for \u201c' + typed + '\u201d',
+          sub: 'Every word in the question, options and solution',
+          group: 'Questions', icon: 'ph-magnifying-glass',
+          run: () => QSEARCH.open(typed)
+        }]);
+      }
     }
     this._results = items.slice(0, 40);
     this._active = Math.min(this._active, Math.max(0, this._results.length - 1));

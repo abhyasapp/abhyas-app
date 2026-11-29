@@ -13,6 +13,11 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.66', date: '2026-11-29', title: 'One place to pick up, and one box to search', items: [
+      { icon: 'ph-arrow-clockwise', title: 'One “Next up” card on Home', text: 'An unfinished exam, then unfinished practice, then a reading position, then the chapter you opened last — one card, one button, instead of three competing continue chips. An exam now comes back on the question that was on screen, not at question 1.' },
+      { icon: 'ph-house', title: 'The bottom bar takes you straight there', text: 'Practice, Written and Progress now open their main screen on the first tap; tap the tab you are already on to see everything else in that section.' },
+      { icon: 'ph-magnifying-glass', title: 'One search box', text: 'The top-bar search now finds screens, actions and, as you type, the questions themselves. The hosted question bank is saved on your device after the first visit, so those chapters open with no connection.' }
+    ] },
     { version: '2.65', date: '2026-11-23', title: 'One Refresh for everything', items: [
       { icon: 'ph-arrows-clockwise', title: 'Refresh everything, from the Home screen or the More menu', text: 'One tap checks for new chapters and a new app version, fetches the newest question files, backs up your progress and clears broken files. Each step is shown in place, with no loading screen, and it is not available during a quiz.' },
       { icon: 'ph-cell-signal-low', title: 'Works on a slow connection too', text: 'A Refresh you tap yourself no longer skips itself on mobile data, data saver or a slow network.' },

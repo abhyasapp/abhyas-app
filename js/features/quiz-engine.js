@@ -699,6 +699,9 @@ const QUIZ = {
       ch: S.quiz.ch,
       ans: S.quiz.ans,
       left: S.quiz.left,
+      /* Which question was on screen — resuming at question 1 loses the
+         student's place even though every answer is kept. */
+      idx: Math.max(0, Number(S.quiz.idx) || 0),
       scope: S.quiz.scope || null,
       startedAt: S.quiz.startedAt || now,
       savedAt: now
@@ -714,6 +717,23 @@ const QUIZ = {
     _save(LS.EXAM_SNAP, { ...header, qs: liteQs });
   },
   _clearExamSnapshot(){ localStorage.removeItem(LS.EXAM_SNAP); },
+
+  /* Read-only summary of a saved exam, for Home's "Next up" card. Returns
+     null when there is nothing worth resuming. */
+  examSnapshot(){
+    const snap = _load(LS.EXAM_SNAP, null);
+    if(!snap || !S.user || snap.username !== S.user.username) return null;
+    if(!Array.isArray(snap.qs) || !snap.qs.length) return null;
+    const left = Math.max(0, (Number(snap.left) || 0) - Math.floor((Date.now() - (Number(snap.savedAt) || 0)) / 1000));
+    if(left <= 0) return null;
+    return {
+      ch: snap.ch || 'Exam',
+      answered: (snap.ans || []).filter(a => a !== null && a !== undefined).length,
+      total: snap.qs.length,
+      left,
+      idx: Math.max(0, Math.min(Number(snap.idx) || 0, snap.qs.length - 1))
+    };
+  },
 
   checkResumableExam(){
     const snap = _load(LS.EXAM_SNAP, null);
@@ -773,7 +793,8 @@ const QUIZ = {
     const spentBeforeSnap = Math.max(0, originalTotal - (snap.left||0));
     const startedAt = snap.startedAt || (snap.savedAt - spentBeforeSnap*1000) || Date.now();
     S.quiz = {
-      qs: snap.qs, ans: snap.ans, mode:'exam', idx:0, timer:null, elapsed:0,
+      qs: snap.qs, ans: snap.ans, mode:'exam',
+      idx: Math.max(0, Math.min(Number(snap.idx) || 0, snap.qs.length - 1)), timer:null, elapsed:0,
       left: adjustedLeft,
       examEndAt: Date.now() + adjustedLeft*1000,
       examTotal: (snap && snap.qs ? snap.qs.length : 0) * 90, warned: [],

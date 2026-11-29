@@ -53,7 +53,7 @@ window.QSEARCH = {
     });
     return hits.slice(0, 60).map(h => h.q);
   },
-  open(){
+  open(term){
     let modal = document.getElementById('qsearch-modal');
     if (!modal){
       modal = document.createElement('div');
@@ -79,10 +79,14 @@ window.QSEARCH = {
     }
     modal.classList.add('show');
     document.body.style.overflow = 'hidden';
-    setTimeout(() => { const inp = document.getElementById('qs-input'); if (inp){ inp.value=''; inp.focus(); } }, 40);
+    const typed = String(term || '').trim();
+    setTimeout(() => {
+      const inp = document.getElementById('qs-input');
+      if (inp) { inp.value = typed; inp.focus(); }
+    }, 40);
     /* Tab-trap the panel; Escape already closes it via the input keydown below. */
     DIALOG.open(modal);
-    this._run('');
+    this._run(typed);
   },
   close(){
     const m = document.getElementById('qsearch-modal');

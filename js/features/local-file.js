@@ -104,10 +104,29 @@ const LOC = {
 
   /* ── the question bank hosted with the app ─────────────────────────── */
 
+  /* Tell the student whether the hosted bank is on this device. The service
+     worker keeps question-bank/* in its shell cache, so this is a cache
+     lookup, not a second download. */
+  _bankUrl(p) {
+    try { return new URL('question-bank/' + p, document.baseURI).href; } catch (e) { return ''; }
+  },
+  async repoState() {
+    const el = document.getElementById('loc-repo-state');
+    if (!el) return;
+    let saved = false;
+    try {
+      const url = this._bankUrl('index.json');
+      if (url && typeof caches !== 'undefined' && caches.match) saved = !!(await caches.match(url));
+    } catch (e) { saved = false; }
+    el.innerHTML = saved
+      ? '<i class="ph ph-check-circle" style="color:var(--success)"></i> Saved on this device \u2014 chapters you open here also open with no connection.'
+      : '<i class="ph ph-cloud-arrow-down"></i> Opens with a connection; after that it is saved on this device.';
+  },
+
   /* Fetch question-bank/index.json once and fill the chapter picker. */
   async loadIndex() {
     const sel = document.getElementById('loc-repo-file');
-    if (this._topics) { this.fillFiles(''); return this._topics; }
+    if (this._topics) { this.fillFiles(''); this.repoState(); return this._topics; }
     if (sel) sel.innerHTML = '<option value="">Loading…</option>';
     try {
       const r = await fetch('question-bank/index.json', { cache: 'no-cache' });
@@ -116,9 +135,11 @@ const LOC = {
       const topics = Array.isArray(o && o.topics) ? o.topics : [];
       this._topics = topics.filter(t => t && t.chapter && t.file);
       this.fillFiles('');
+      this.repoState();
       return this._topics;
     } catch (e) {
       if (sel) sel.innerHTML = '<option value="">Question bank unavailable offline</option>';
+      this.repoState();
       return [];
     }
   },
@@ -167,6 +188,7 @@ const LOC = {
       const r = await fetch('question-bank/' + encodeURIComponent(base), { cache: 'no-cache' });
       if (!r.ok) throw new Error('HTTP ' + r.status);
       const raw = await r.json();
+      this.repoState();
       return this._ingest([{ name: base, raw }]);
     } catch (e) {
       if (info) {

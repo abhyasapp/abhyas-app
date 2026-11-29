@@ -53,6 +53,21 @@ describe('Phone bottom bar', () => {
     expect(p.ev(`document.body.style.overflow`)).toBe('');
   });
 
+  it('a tab goes straight to its main screen, and a second tap opens the sheet', async () => {
+    p.ev(`UI._goRaw('home')`);
+    p.ev(`BN.tab('study')`);
+    await tick(400);
+    expect(p.ev(`(document.querySelector('.view.on') || {}).id`)).toBe('view-online');
+    expect(p.ev(`document.getElementById('bn-sheet').classList.contains('show')`)).toBe(false);
+
+    /* Already on the Practice tab: the tap now reveals the rest of the section. */
+    p.ev(`BN.tab('study')`);
+    await tick(150);
+    expect(p.ev(`document.getElementById('bn-sheet').classList.contains('show')`)).toBe(true);
+    expect(p.ev(`document.getElementById('bn-study').classList.contains('active')`)).toBe(true);
+    p.ev(`BN.close(); UI._goRaw('home')`);
+  });
+
   it('the how-it-works row opens the tour from the Tools sheet', async () => {
     expect(p.ev(`typeof BN.tour`)).toBe('function');
     p.ev(`

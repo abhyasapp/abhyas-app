@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="abhyas-version" content="2.65">
+<meta name="abhyas-version" content="2.66">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://accounts.google.com https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.supabase.co https://script.googleusercontent.com https://accounts.google.com https://*.googleapis.com https://www.gstatic.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://fcm.googleapis.com https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://raw.githubusercontent.com; frame-src https://accounts.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080B14" media="(prefers-color-scheme: dark)">
@@ -75,7 +75,7 @@
       </button>
       <button class="tb-btn" id="net-mode-btn" data-on-click="NET.toggle()" title="Online — tap to work offline" aria-label="Online — tap to work offline" aria-pressed="false"><i class="ph ph-wifi-high"></i></button>
       <button class="tb-btn" id="tb-sync-btn" data-on-click="UI.go('data')" title="Sync and backup" aria-label="Sync and backup" style="position:relative"><i class="ph ph-cloud-check"></i><span id="tb-sync-dot"></span></button>
-      <button class="tb-btn tb-search" data-on-click="QSEARCH.open()" title="Search questions (press /)" aria-label="Search questions"><i class="ph ph-magnifying-glass"></i></button>
+      <button class="tb-btn tb-search" data-on-click="QUICK.open()" title="Search screens, actions and questions (Ctrl+K)" aria-label="Search the app and the questions"><i class="ph ph-magnifying-glass"></i></button>
       <div class="tb-more">
         <button class="tb-btn" id="tb-more-btn" type="button" data-on-click="HEADERMENU.toggle()" aria-haspopup="menu" aria-expanded="false" aria-controls="tb-menu-pop" aria-label="More options" title="More"><i class="ph ph-dots-three-vertical"></i></button>
         <div class="tb-pop" id="tb-menu-pop" role="menu" aria-label="More options" hidden>
@@ -161,9 +161,15 @@
           </div>
           <div class="due-strip" id="due-strip" hidden></div>
           <div id="recovery-slot"></div>
-          <div id="resume-slot"></div>
-          <div id="practice-resume-slot"></div>
-          <div id="reading-resume-slot"></div>
+          <!-- One ranked "Next up" card replaces the three separate continue
+               chips. The old slots stay in the DOM (hidden) because their
+               render functions are also used elsewhere. -->
+          <div id="nextup-slot"></div>
+          <div id="home-resume-legacy" hidden>
+            <div id="resume-slot"></div>
+            <div id="practice-resume-slot"></div>
+            <div id="reading-resume-slot"></div>
+          </div>
           <div id="daily10-slot"></div>
           <div id="exam-mode-slot"></div>
         </div>
@@ -531,6 +537,7 @@
         <div class="card" id="loc-repo-card">
           <div class="card-hd"><h3><i class="ph ph-database"></i> From the app's question bank</h3><span class="ctag tp">Hosted</span></div>
           <p class="t-foot mb3">Every chapter file is hosted with the app, so you can open one without a file on this computer. It is fetched and loaded exactly like a local file — your chapters and downloads are not touched.</p>
+          <div id="loc-repo-state" class="t-foot mb2" aria-live="polite"></div>
           <div class="toolbar">
             <input type="search" id="loc-repo-q" placeholder="Search a chapter or subject" autocomplete="off" data-on-input="LOC.fillFiles(this.value)" aria-label="Search the hosted question bank">
             <select id="loc-repo-file" aria-label="Choose a hosted chapter file"><option value="">Loading…</option></select>
@@ -1031,9 +1038,9 @@
   <!-- BOTTOM TABS -->
   <nav id="bnav" role="navigation" aria-label="Main">
     <button class="bn-item active" id="bn-home" data-on-click="UI.go('home')"><span class="bn-ic"><i class="ph ph-house"></i></span>Home</button>
-    <button class="bn-item" id="bn-study" data-on-click="BN.open('study')"><span class="bn-ic"><i class="ph ph-books"></i></span>Practice</button>
-    <button class="bn-item" id="bn-subjective" data-on-click="BN.open('subjective')"><span class="bn-ic"><i class="ph ph-note-pencil"></i></span>Written</button>
-    <button class="bn-item" id="bn-progress" data-on-click="BN.open('progress')"><span class="bn-ic"><i class="ph ph-chart-bar"></i><span id="bn-badge" style="display:none"></span></span>Progress</button>
+    <button class="bn-item" id="bn-study" data-on-click="BN.tab('study')"><span class="bn-ic"><i class="ph ph-books"></i></span>Practice</button>
+    <button class="bn-item" id="bn-subjective" data-on-click="BN.tab('subjective')"><span class="bn-ic"><i class="ph ph-note-pencil"></i></span>Written</button>
+    <button class="bn-item" id="bn-progress" data-on-click="BN.tab('progress')"><span class="bn-ic"><i class="ph ph-chart-bar"></i><span id="bn-badge" style="display:none"></span></span>Progress</button>
     <button class="bn-item" id="bn-more" data-on-click="BN.open('more')"><span class="bn-ic"><i class="ph ph-dots-three"></i></span>More</button>
     <button class="bn-item bn-admin" id="bn-admin" data-on-click="APP_SWITCH.toAdmin()" hidden><span class="bn-ic"><i class="ph ph-shield-check"></i></span>Admin</button>
   </nav>

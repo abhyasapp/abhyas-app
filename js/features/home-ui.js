@@ -192,6 +192,84 @@ window.HARDQ = {
   forUid(uid){ return (this._map && this._map[uid]) || 0; }
 };
 
+/* One "Next up" card instead of three competing continue chips: an unfinished
+   exam, then unfinished practice, then a reading position, then the chapter
+   opened last. Only the most valuable one is shown; nothing here repeats the
+   due strip, which is today's queue rather than a place you left. */
+window.NEXTUP = {
+  pick(){
+    try {
+      const ex = (typeof QUIZ !== 'undefined' && QUIZ.examSnapshot) ? QUIZ.examSnapshot() : null;
+      if (ex) {
+        return {
+          icon:'ph-note-pencil', tag:'Exam', title:'Unfinished exam',
+          sub:esc(ex.ch || 'Timed test') + ' \u2014 ' + ex.answered + ' of ' + ex.total +
+              ' answered, ' + Math.max(1, Math.round(ex.left / 60)) + ' min left on the clock.',
+          cta:'Resume exam', go:'QUIZ.checkResumableExam()'
+        };
+      }
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
+
+    try {
+      const s = (typeof PRACTICE_RESUME !== 'undefined') ? PRACTICE_RESUME.valid() : null;
+      if (s) {
+        const at = Math.max(0, Math.min(Number(s.idx) || 0, s.qs.length - 1)) + 1;
+        const answered = (s.ans || []).filter(a => a !== null && a !== undefined).length;
+        const mins = Math.max(1, Math.round((Date.now() - (s.savedAt || 0)) / 60000));
+        return {
+          icon:'ph-arrow-clockwise', tag:'Practice', title:'Unfinished practice',
+          sub:esc(s.ch || 'Practice') + ' \u2014 question ' + at + ' of ' + s.qs.length +
+              ', ' + answered + ' answered, ' +
+              (mins < 60 ? mins + ' min ago' : Math.round(mins / 60) + ' h ago') + '.',
+          cta:'Continue at Q' + at, go:'PRACTICE_RESUME.start()'
+        };
+      }
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
+
+    try {
+      const r = (typeof READING_RESUME !== 'undefined') ? READING_RESUME.recent() : null;
+      if (r) {
+        return {
+          icon:'ph-book-open', tag:r.kind === 'qna' ? 'Question & answer' : 'Notes', title:'Unfinished reading',
+          sub:esc(r.title) + ' \u2014 page ' + r.page + (r.total ? ' of ' + r.total : '') + '.',
+          cta:'Continue reading', go:'READING_RESUME.open()'
+        };
+      }
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
+
+    try {
+      const ctx = (typeof TODAY_PLAN !== 'undefined' && TODAY_PLAN._resumeCtx) ? TODAY_PLAN._resumeCtx() : null;
+      if (ctx) {
+        const mins = Math.max(1, Math.round((Date.now() - ctx.when) / 60000));
+        return {
+          icon:'ph-play', tag:'Chapter', title:'Pick up where you stopped',
+          sub:esc(ctx.title) + (ctx.subtopic ? ' \u00b7 ' + esc(ctx.subtopic) : '') +
+              ' \u2014 last opened ' + (mins < 60 ? mins + ' min ago' : Math.round(mins / 60) + ' h ago') + '.',
+          cta:'Continue chapter', go:'TODAY_PLAN.resume()'
+        };
+      }
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
+
+    return null;
+  },
+
+  render(){
+    const box = $('nextup-slot');
+    if (!box) return;
+    const item = this.pick();
+    if (!item) { box.innerHTML = ''; return; }
+    box.innerHTML =
+      '<section class="card" style="border-color:var(--accent-line);background:var(--accent-soft)">' +
+        '<div class="card-hd"><h3><i class="ph ' + item.icon + '"></i> Next up</h3>' +
+          '<span class="ctag tp">' + esc(item.tag) + '</span></div>' +
+        '<p class="t-foot" style="margin-bottom:var(--sp-3);line-height:1.55;color:var(--ink-2)">' +
+          '<b>' + esc(item.title) + '</b> \u2014 ' + item.sub + '</p>' +
+        '<button class="btn btn-solid btn-blk" data-on-click="' + item.go + '">' +
+          '<i class="ph ph-play"></i> ' + esc(item.cta) + '</button>' +
+      '</section>';
+  }
+};
+
 function _renderHomeExtras(){
   try { if (typeof RECOVERY !== 'undefined') RECOVERY.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof TODAY_PLAN !== 'undefined') TODAY_PLAN.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
@@ -214,6 +292,7 @@ function _refreshHints(){
   try { if (typeof SYLLABUS_MOCK     !== 'undefined') SYLLABUS_MOCK.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof PRACTICE_RESUME   !== 'undefined') PRACTICE_RESUME.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof READING_RESUME    !== 'undefined') READING_RESUME.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
+  try { if (typeof NEXTUP            !== 'undefined') NEXTUP.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof SPRINT_PAGE !== 'undefined' && SPRINT_PAGE.renderHomeStrip) SPRINT_PAGE.renderHomeStrip(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof DAILY10           !== 'undefined') DAILY10.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof DIGEST            !== 'undefined') DIGEST.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
