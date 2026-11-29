@@ -39,13 +39,13 @@ const UI = {
     if (UI._histTouched) return;
     UI._histTouched = true;
     const start = UI._viewForHash(location.hash);
-    try {
-      if (start) history.replaceState({ view: start }, '', '#' + start);
-      else history.replaceState({ view: UI.cur }, '', location.href);
-    } catch (e) { window.warnCaught && window.warnCaught('js/core/router.js', e); }
+    UI._enteredFromHash = start;
 
+    /* No history write on load, not even replaceState: a same-document history
+       call counts as a navigation to the browser, which made a version-mismatch
+       reload look like a reload loop. */
     window.addEventListener('popstate', e => {
-      const v = (e.state && e.state.view) || UI._viewForHash(location.hash);
+      const v = (e.state && e.state.view) || UI._viewForHash(location.hash) || 'home';
       if (!v) return;
       UI._replaying = true;
       try { UI.go(v); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
@@ -110,10 +110,15 @@ const UI = {
     UI.cur = v;
     if (!opts || opts.hash !== false) {
       try {
-        if (UI._replaying) history.replaceState({ view: v }, '', '#' + v);
-        else if (prev === v || !UI._scrollDone) history.replaceState({ view: v }, '', '#' + v);
-        else history.pushState({ view: v }, '', '#' + v);
-        UI._scrollDone = true;
+        const want = '#' + v;
+        /* Only a real move creates an entry. Boot, a re-render of the current
+           screen, a hash that already names this screen, and a Back replay all
+           leave history untouched — no duplicate Back steps, and no extra
+           "navigation" that a reload test could mistake for a loop. */
+        if (!UI._replaying && prev !== v && v !== UI._enteredFromHash && location.hash !== want) {
+          history.pushState({ view: v }, '', want);
+        }
+        UI._enteredFromHash = '';
       } catch (e) { window.warnCaught && window.warnCaught('js/core/router.js', e); }
     }
     UI._syncViewTitle(v, el);
