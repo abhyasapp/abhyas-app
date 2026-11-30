@@ -130,7 +130,8 @@ window.BADGES_UI = {
     { id:'due_clear',   icon:'ph-target',    name:'Caught up',    need:() => S.wr && S.wr.length > 20 && REV.dueCount() === 0 }
   ],
   render(){
-    const slot = $('badges-strip');
+    /* Home's rail no longer carries the badges; Progress paints its own copy. */
+    const slot = $('badges-strip-2') || $('badges-strip');
     if (!slot) return;
     if (!S.prog.badges) S.prog.badges = {};
     let changed = false;
@@ -186,7 +187,7 @@ window.WEEKLY_BOARD = {
     } catch(e){ this._cache[id] = null; return null; }
   },
   async render(){
-    const slot = $('weekly-board-slot');
+    const slot = $('weekly-board-slot-2') || $('weekly-board-slot');
     if (!slot) return;
     slot.innerHTML = '';
     if (typeof WEEKLY === 'undefined') return;
@@ -469,7 +470,7 @@ window.CALENDAR = {
 
 window.FORECAST = {
   render(){
-    const box = document.getElementById('forecast-slot');
+    const box = document.getElementById('forecast-slot-2') || document.getElementById('forecast-slot');
     if (!box) return;
     const sessions = (S.prog && Array.isArray(S.prog.sessions)) ? S.prog.sessions : [];
     const since = Date.now() - 14 * 86400000;
@@ -503,16 +504,22 @@ window.FORECAST = {
     if (!lines.length){ box.innerHTML = ''; return; }
     
     requestAnimationFrame(() => {
+      /* One line per level: what is left and when it lands. The old copy put a
+         count, a projection and a raw date in a sentence nobody scanned. */
+      const short = (d) => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
       box.innerHTML =
         '<div class="card">' +
           '<div class="card-hd"><h3><i class="ph ph-trend-up"></i> At this pace</h3></div>' +
-          '<p class="t-foot" style="margin-bottom:var(--sp-3);line-height:1.55">Based on the last 14 days \u2014 about <b>' + perDay.toFixed(1) + ' questions a day</b>.</p>' +
-          lines.map(function(l){
-            return '<div class="fc-line"><b>' + esc(l.label) + '</b> \u2014 ' + l.seen + ' of ' + l.totalQ + ' seen. ' +
-              (l.remaining === 0
-                ? '<span style="color:var(--success);font-weight:700">Complete</span>'
-                : 'Finish in <b>' + l.days + ' day' + (l.days === 1 ? '' : 's') + '</b> <span class="t-foot">(' + l.target.toLocaleDateString() + ')</span>') + '</div>';
-          }).join('') +
+          '<p class="t-foot" style="margin-bottom:var(--sp-3);line-height:1.5">About <b>' + perDay.toFixed(1) + ' questions a day</b> over the last two weeks.</p>' +
+          '<div class="fc-lines">' +
+            lines.map(function(l){
+              return '<div class="fc-line"><b>' + esc(l.label) + '</b>' +
+                '<span>' + l.seen + '/' + l.totalQ + '</span>' +
+                (l.remaining === 0
+                  ? '<em class="fc-done">Done</em>'
+                  : '<em>' + short(l.target) + '</em>') + '</div>';
+            }).join('') +
+          '</div>' +
         '</div>';
     });
   }

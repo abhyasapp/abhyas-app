@@ -46,10 +46,11 @@ describe('practice continuity', () => {
     expect(snap).toMatchObject({ run: 2, bestRunBefore: 3, elapsed: 95, conf: { 0: 'sure' } });
     expect(snap.shown).toContain(0);
 
-    await p.ev('S.quiz = null; NEXTUP.render(); RESUME_UI.render();');
-    const card = p.w.document.getElementById('nextup-slot');
-    expect(card.textContent).toContain('question 2 of 3');
-    expect(card.textContent).toContain('Continue at Q2');
+    /* The hero carries the run now, so the promise has to survive there. */
+    await p.ev('S.quiz = null; HOME_HERO.render(); RESUME_UI.render();');
+    const hero = p.w.document.getElementById('home-hero');
+    expect(hero.textContent).toContain('question 2 of 3');
+    expect(hero.textContent).toContain('Continue at Q2');
     expect(p.w.document.getElementById('bn-resume-dot').hidden).toBe(false);
 
     await p.ev('PRACTICE_RESUME.start()');

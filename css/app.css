@@ -1350,6 +1350,12 @@ html.focus-mode .marquee-bar{display:none!important}
 .sp-l{display:flex;justify-content:space-between;margin-bottom:var(--sp-1);font-size:var(--fs-callout);font-weight:600}
 .fc-line{padding:var(--sp-2) 0;border-top:var(--hairline-w) solid var(--hairline);font-size:var(--fs-callout);line-height:1.55}
 .fc-line:first-of-type{border-top:none;padding-top:0}
+/* At this pace: one row per level — name, seen/total, and when it lands. */
+.fc-lines .fc-line{display:flex;align-items:baseline;gap:var(--sp-3)}
+.fc-lines .fc-line b{flex:1;min-width:0}
+.fc-lines .fc-line span{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.fc-lines .fc-line em{font-style:normal;color:var(--ink-3);font-size:var(--fs-foot);white-space:nowrap}
+.fc-lines .fc-line .fc-done{color:var(--success);font-weight:700}
 .syl-row{display:flex;justify-content:space-between;gap:var(--sp-2);padding:.3rem 0;font-size:var(--fs-foot);border-bottom:var(--hairline-w) solid var(--hairline);align-items:center}
 .syl-row:last-of-type{border-bottom:none}
 .syl-label{flex:1;color:var(--ink-2)}
@@ -2394,9 +2400,12 @@ html.reduce-motion .skeleton::after{animation:none}
 /* Nothing to continue and no timed cards yet: the main column is only the
    doorway card, so it fills the rail's height instead of leaving a column of
    empty page beside it. */
+/* Two cards already fill the column, so the doorways would only repeat the
+   sidebar. With one card they stay: leaving half the column blank is worse. */
+.home-dash.has-work .home-jump{display:none}
 @media (min-width:1081px){
-  .home-dash.is-sparse{align-items:stretch}
-  .home-dash.is-sparse .home-jump{flex:1;display:flex;flex-direction:column;min-height:0}
+  .home-dash.is-sparse:not(.is-new){align-items:stretch}
+  .home-dash.is-sparse:not(.is-new) .home-jump{flex:1;display:flex;flex-direction:column;min-height:0}
   .home-dash.is-sparse .home-jump-grid{flex:1;grid-template-columns:1fr;grid-auto-rows:1fr;gap:var(--sp-3)}
   /* Each doorway becomes a full-width row: a larger icon, then the name and
      caption, then a chevron, so a tall card reads as a list and not as three
@@ -2407,6 +2416,16 @@ html.reduce-motion .skeleton::after{animation:none}
   .home-dash.is-sparse .home-jump-tile > .home-jump-chev{display:grid;place-items:center;grid-column:3;grid-row:1/span 2;font-size:1.1rem;color:var(--ink-3)}
 }
 #home-detail{margin-top:0;gap:var(--sp-4)}
+/* The two-step setup card a brand-new account sees above the doorways. */
+.home-start .t-foot{margin-bottom:var(--sp-3);line-height:1.55}
+.home-start .card-hd h2{display:flex;align-items:center;gap:var(--sp-2)}
+
+/* The rail's single progress surface. */
+.teaser-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2);margin-bottom:var(--sp-2)}
+.teaser-cell{display:flex;flex-direction:column;gap:2px;min-width:0}
+.teaser-cell .n{font-size:1.15rem;font-weight:750;letter-spacing:-.02em;color:var(--ink);line-height:1.1}
+.teaser-cell .l{font-size:var(--fs-cap);font-weight:600;color:var(--ink-3);line-height:1.25;overflow-wrap:normal}
+.home-teaser .quiet-btn{margin-top:0}
 .home-rail .card{padding:var(--sp-4)}
 /* Four mini stats in a 329px rail squeeze "Answered" onto two lines; 2×2 reads better. */
 .home-rail .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -2431,6 +2450,9 @@ html.reduce-motion .skeleton::after{animation:none}
 .hh-top{justify-content:flex-start;gap:var(--sp-2)}
 .hh-kicker{color:var(--ink-3);letter-spacing:.08em;font-size:var(--fs-cap);font-weight:700}
 .hh-greet{font-size:clamp(1.45rem,2.2vw,1.95rem);font-weight:750;letter-spacing:-.028em;line-height:1.15;margin:var(--sp-2) 0 0}
+.hh-count{color:var(--accent);font-weight:700}
+.hh-next{margin:var(--sp-2) 0 0;font-size:var(--fs-callout);line-height:1.5;color:var(--ink-2);max-width:62ch}
+.hh-next b{color:var(--ink)}
 .hh-top .hh-refresh{margin-left:auto}
 .hh-actions{display:flex;flex-wrap:wrap;align-items:stretch;gap:var(--sp-2);margin-top:var(--sp-4)}
 .hh-cta{

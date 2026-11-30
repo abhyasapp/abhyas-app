@@ -288,7 +288,15 @@
   })();
 
   /* ── First paint — _refreshHints lives in home-ui.js ── */
-  setInterval(() => { try { _refreshHints(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); } }, 30000);
+  /* The timed refresh used to repaint Home's forecast, weekly and digest cards
+     every 30 seconds even in the middle of a quiz. It only matters while Home
+     is the visible screen. */
+  const _homeOnScreen = () => document.visibilityState === 'visible' &&
+    (typeof UI === 'undefined' || !UI.cur || UI.cur === 'home');
+  setInterval(() => {
+    if (!_homeOnScreen()) return;
+    try { _refreshHints(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); }
+  }, 30000);
   let _lastHintAt = 0;
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {

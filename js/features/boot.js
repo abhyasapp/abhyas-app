@@ -8,6 +8,13 @@ const APP = {
 
     try {
       if(_load('abhyas_theme','light')==='dark') document.body.classList.add('dark');
+
+      /* The two Home layout toggles are gone; their keys are cleared so an old
+         install does not keep a setting nothing reads. */
+      try {
+        localStorage.removeItem('abhyas_home_layout_v1');
+        localStorage.removeItem('abhyas_home_mode_v1');
+      } catch (e) { /* storage blocked */ }
       const verEl = document.getElementById('sb-version');
       if(verEl) verEl.textContent = `${APP_NAME} (v${typeof APP_VERSION!=='undefined'?APP_VERSION:'—'})`;
 

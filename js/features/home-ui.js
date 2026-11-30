@@ -192,10 +192,11 @@ window.HARDQ = {
   forUid(uid){ return (this._map && this._map[uid]) || 0; }
 };
 
-/* One "Next up" card instead of three competing continue chips: an unfinished
-   exam, then unfinished practice, then a reading position, then the chapter
-   opened last. Only the most valuable one is shown; nothing here repeats the
-   due strip, which is today's queue rather than a place you left. */
+/* The one answer to "what do I do next": an unfinished exam, then unfinished
+   practice, then a reading position, then the chapter opened last. The hero
+   renders it (js/features/home-hero.js), so Home has a single primary action
+   instead of a card that competes with the button above it. Nothing here
+   repeats the due strip, which is today's queue rather than a place you left. */
 window.NEXTUP = {
   pick(){
     try {
@@ -253,21 +254,6 @@ window.NEXTUP = {
     return null;
   },
 
-  render(){
-    const box = $('nextup-slot');
-    if (!box) return;
-    const item = this.pick();
-    if (!item) { box.innerHTML = ''; return; }
-    box.innerHTML =
-      '<section class="card" style="border-color:var(--accent-line);background:var(--accent-soft)">' +
-        '<div class="card-hd"><h3><i class="ph ' + item.icon + '"></i> Next up</h3>' +
-          '<span class="ctag tp">' + esc(item.tag) + '</span></div>' +
-        '<p class="t-foot" style="margin-bottom:var(--sp-3);line-height:1.55;color:var(--ink-2)">' +
-          '<b>' + esc(item.title) + '</b> \u2014 ' + item.sub + '</p>' +
-        '<button class="btn btn-solid btn-blk" data-on-click="' + item.go + '">' +
-          '<i class="ph ph-play"></i> ' + esc(item.cta) + '</button>' +
-      '</section>';
-  }
 };
 
 function _renderHomeExtras(){
@@ -287,7 +273,6 @@ function _refreshHints(){
   try { _renderHomeExtras(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { HARDQ.load(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof SYLLABUS_MOCK     !== 'undefined') SYLLABUS_MOCK.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
-  try { if (typeof NEXTUP            !== 'undefined') NEXTUP.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof RESUME_UI         !== 'undefined') RESUME_UI.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof SPRINT_PAGE !== 'undefined' && SPRINT_PAGE.renderHomeStrip) SPRINT_PAGE.renderHomeStrip(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof DAILY10           !== 'undefined') DAILY10.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }

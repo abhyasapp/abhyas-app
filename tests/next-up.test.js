@@ -18,32 +18,39 @@ describe('Home next up', () => {
   }, 120000);
   afterAll(() => p && p.close());
 
-  it('stays empty when there is nothing to continue', async () => {
+  it('offers the doorway instead when there is nothing to continue', async () => {
     await p.ev(`
       localStorage.removeItem('abhyas_practice_snap');
       localStorage.removeItem('abhyas_exam_snap');
       S.user = { username: 'nextup_test' };
       S.quiz = null;
       S.prog = { total: 0, correct: 0, sessions: [] };
-      document.getElementById('nextup-slot').innerHTML = '';
-      NEXTUP.render();
+      HOME_HERO.render();
     `);
-    expect(await p.ev(`document.getElementById('nextup-slot').innerHTML`)).toBe('');
+    expect(await p.ev(`NEXTUP.pick()`)).toBeNull();
+    expect(await p.ev(`document.querySelector('#home-hero .hh-next')`)).toBeNull();
+    const hero = await p.ev(`document.getElementById('home-hero').textContent`);
+    expect(hero).toContain('Pick a chapter');
+    expect(await p.ev(`document.querySelectorAll('#home-hero .hh-cta').length`)).toBe(1);
   });
 
-  it('shows one card for unfinished practice, with the exact question', async () => {
+  it('makes unfinished practice the hero action, with the exact question', async () => {
     await p.ev(`
       localStorage.setItem('abhyas_practice_snap', JSON.stringify({
         username: 'nextup_test', ch: 'Surveying', qs: ${JSON.stringify(QUESTIONS)},
         ans: [0, null, null], idx: 1, savedAt: Date.now(), scope: null
       }));
-      NEXTUP.render();
+      HOME_HERO.render();
     `);
-    const txt = await p.ev(`document.getElementById('nextup-slot').textContent`);
-    expect(txt).toContain('Next up');
+    const txt = await p.ev(`document.getElementById('home-hero').textContent`);
     expect(txt).toContain('Unfinished practice');
     expect(txt).toContain('question 2 of 3');
-    expect(await p.ev(`document.querySelectorAll('#nextup-slot .card').length`)).toBe(1);
+    /* One primary action, and it is the one the line above describes. */
+    expect(await p.ev(`document.querySelectorAll('#home-hero .hh-cta').length`)).toBe(1);
+    const cta = await p.ev(`document.querySelector('#home-hero .hh-cta').textContent`);
+    expect(cta).toContain('Continue at Q2');
+    expect(await p.ev(`document.querySelector('#home-hero .hh-cta').getAttribute('data-on-click')`))
+      .toBe('PRACTICE_RESUME.start()');
   });
 
   it('keeps the old resume slots out and dots the Practice tab instead', async () => {

@@ -13,6 +13,12 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.80', date: '2026-11-30', title: 'One next step, one progress card', items: [
+      { icon: 'ph-play-circle', title: 'One button that knows where you stopped', text: 'The hero now carries the single next action — an unfinished exam, an unfinished run, a page you were reading or the chapter you opened last — so Home no longer offers a Continue button above a card that says something different.' },
+      { icon: 'ph-chart-bar', title: 'Progress lives in one place', text: 'Streak, accuracy and this week stay on Home; your pace, achievements and the weekly board moved to Progress, where the rest of your numbers already are. The rail is shorter and the same number is never reported twice.' },
+      { icon: 'ph-flag', title: 'A dashboard from day one', text: 'A new account now gets two steps — set your exam date, open a first chapter — instead of an empty page, and the exam date shows as a countdown beside the day.' },
+      { icon: 'ph-devices', title: 'Pick up on either device', text: 'An unfinished practice run now travels with your progress, so starting it on the phone and opening the site on a laptop continues the same question.' }
+    ] },
     { version: '2.70', date: '2026-11-29', title: 'A calmer Home, arranged like a dashboard', items: [
       { icon: 'ph-layout', title: 'Work on the left, progress on the right', text: 'Home is now one dashboard instead of a long stack: the greeting and your next action at the top, the work you came to do beside it, and streak, forecast, achievements and tools in a rail on the right. On a phone the rail folds underneath.' },
       { icon: 'ph-broom', title: 'No more saying the same thing twice', text: 'The duplicate greeting card, the two layout toggles at the bottom and the empty hidden blocks are gone. The card, heading and page spacing are one system, so every other screen is calmer too.' }

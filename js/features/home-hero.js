@@ -85,6 +85,31 @@ window.HOME_HERO = (function () {
     return '<div class="hh-stat"><span class="n">' + E(n) + '</span><span class="l">' + E(label) + '</span></div>';
   }
 
+  /* The one place that decides what "continue" means. NEXTUP knows the
+     unfinished exam, the unfinished run and the chapter opened last, in that
+     order, so Home does not offer two competing versions of the next step. */
+  function nextAction() {
+    try {
+      if (typeof NEXTUP !== 'undefined' && NEXTUP.pick) return NEXTUP.pick();
+    } catch (e) { /* no history */ }
+    return null;
+  }
+
+  /* "· 23 days to exam" next to the date, when a date is set. */
+  function countdown() {
+    try {
+      const iso = (typeof EXAM_DATE !== 'undefined' && EXAM_DATE.get) ? EXAM_DATE.get() : '';
+      if (!iso) return '';
+      const p = String(iso).split('-').map(Number);
+      const at = new Date(p[0], p[1] - 1, p[2]).getTime();
+      if (isNaN(at)) return '';
+      const days = Math.ceil((at - Date.now()) / 86400000);
+      if (days < 0) return '';
+      const label = days === 1 ? T('1 day to exam') : T('{n} days to exam', { n: days });
+      return ' <span class="hh-count">\u00b7 ' + E(label) + '</span>';
+    } catch (e) { return ''; }
+  }
+
   function render() {
     const box = document.getElementById('home-hero');
     if (!box) return;
@@ -94,6 +119,7 @@ window.HOME_HERO = (function () {
     const acc = accuracy();
     const streak = streakDays();
     const last = lastRef();
+    const next = nextAction();
 
     /* The numbers live in the tiles to the right, so the heading is not
        repeated as a sentence underneath it. */
@@ -105,21 +131,31 @@ window.HOME_HERO = (function () {
       if (p.total) stats.push(stat(p.total, T('questions answered')));
     } catch (e) { /* no progress yet */ }
 
-    const cta = last
+    const cta = next
+      ? '<button type="button" class="hh-cta" data-on-click="' + next.go + '">' +
+          '<i class="ph ph-play-circle" aria-hidden="true"></i> ' + E(next.cta) + '</button>'
+      : last
       ? '<button type="button" class="hh-cta" data-on-click="HOME_HERO.continueLast()">' +
           '<i class="ph ph-play-circle" aria-hidden="true"></i> ' +
           E(T('Continue') + (last.chapter ? ': ' + last.chapter : '')) + '</button>'
       : '<button type="button" class="hh-cta" data-on-click="UI.go(\'online\')">' +
           '<i class="ph ph-books" aria-hidden="true"></i> ' + E(T('Pick a chapter and begin')) + '</button>';
 
+    /* What that button will do, in one line, so the primary action is not a
+       bare verb. */
+    const nextLine = next
+      ? '<p class="hh-next"><b>' + E(next.title) + '</b> \u2014 ' + next.sub + '</p>'
+      : '';
+
     box.innerHTML =
       '<section class="home-hero" aria-labelledby="hh-greet">' +
         '<div class="hh-lead">' +
-          '<div class="hh-top"><p class="hh-kicker">' + E(todayLine()) + '</p>' +
+          '<div class="hh-top"><p class="hh-kicker">' + E(todayLine()) + countdown() + '</p>' +
             '<button type="button" class="hh-refresh' + ((typeof REFRESH !== 'undefined' && REFRESH.running) ? ' is-busy' : '') + '" data-refresh-btn data-on-click="REFRESH.run()" ' +
               'aria-label="' + E(T('Refresh chapters and questions')) + '" title="' + E(T('Refresh chapters and questions')) + '">' +
               '<i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button></div>' +
           '<h2 class="hh-greet" id="hh-greet">' + E(greet) + '</h2>' +
+          nextLine +
           '<div class="hh-actions">' + cta +
             /* The two quieter options travel together: a long "Continue: <chapter>" */
             '<span class="hh-more">' +

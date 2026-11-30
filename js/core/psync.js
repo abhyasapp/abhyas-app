@@ -226,6 +226,7 @@ const PSYNC = {
     this._snapshot(reason || 'before-merge');
     const before = this._counts(local);
     this._applyMergedObject(merged);
+    this._applyRemoteSnap(r.snap);
     const after = this._counts(merged);
     return { ok:true, added:{ wr:after.wr-before.wr, bk:after.bk-before.bk, fl:after.fl-before.fl, sessions:after.sessions-before.sessions, notes:after.notes-before.notes } };
   },
@@ -254,8 +255,50 @@ const PSYNC = {
       sprint,
       sprintLog: (opts && opts.noLog) || typeof SPRINT_LOG === 'undefined' ? undefined : SPRINT_LOG.exportForSync(),
       resets: (typeof PROGRESS_RESET !== 'undefined') ? PROGRESS_RESET.load() : {},
+      snap: this._snapForSync(),
       wr: [], bk: [], fl: [], qnotes: {}
     };
+  },
+
+  /* An unfinished practice run, minus the pictures, so it can travel with the
+     rest of the progress: starting on the phone and opening the site on a
+     laptop should continue the same question. */
+  _snapForSync(){
+    try {
+      if (typeof PRACTICE_RESUME === 'undefined' || !PRACTICE_RESUME.get) return undefined;
+      const s = PRACTICE_RESUME.get();
+      if (!s || !Array.isArray(s.qs) || !s.qs.length) return undefined;
+      if (!Array.isArray(s.ans) || !s.ans.some(a => a !== null && a !== undefined)) return undefined;
+      const user = (S.user && S.user.username) ? String(S.user.username) : '';
+      if (!user || String(s.username || '') !== user) return undefined;
+      return Object.assign({}, s, {
+        qs: s.qs.map(q => {
+          if (!q || typeof q !== 'object') return q;
+          const c = Object.assign({}, q);
+          delete c.img; delete c.imgCaption;
+          return c;
+        }),
+        shown: [], conf: {}
+      });
+    } catch (e) { return undefined; }
+  },
+
+  /* Adopt a run from another device only when it is newer than this one and
+     belongs to the signed-in student. */
+  _applyRemoteSnap(snap){
+    try {
+      if (!snap || typeof snap !== 'object' || typeof PRACTICE_RESUME === 'undefined') return;
+      const user = (S.user && S.user.username) ? String(S.user.username) : '';
+      if (!user || String(snap.username || '') !== user) return;
+      if (!Array.isArray(snap.qs) || !snap.qs.length || !Array.isArray(snap.ans)) return;
+      if (!snap.ans.some(a => a !== null && a !== undefined)) return;
+      const local = PRACTICE_RESUME.get();
+      if (local && (Number(local.savedAt) || 0) >= (Number(snap.savedAt) || 0)) return;
+      const json = JSON.stringify(snap);
+      if (json.length > (PRACTICE_RESUME.SIZE_CEILING || 500 * 1024)) return;
+      localStorage.setItem(PRACTICE_RESUME.KEY, json);
+      if (typeof PRACTICE_RESUME._dot === 'function') PRACTICE_RESUME._dot();
+    } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
   },
 
   async pushNow(_isRetry){

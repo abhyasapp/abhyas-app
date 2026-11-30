@@ -14,6 +14,7 @@ const HOME = {
 
       if(typeof WEEKLY!=='undefined') WEEKLY._renderHomeCard();
       if(typeof SB_HINTS!=='undefined') SB_HINTS.refresh();
+      HOME.renderTeaser();
       HOME._markSparse();
     } catch (e) {
       console.error('[HOME.render] Failed:', e);
@@ -41,16 +42,54 @@ const HOME = {
     if(oldDueBadge){ oldDueBadge.textContent = dueWr; oldDueBadge.style.display = dueWr>0?'':'none'; }
   },
 
+  /* A brand-new account: nothing answered and no chapter opened yet. */
+  _isNew(){
+    try {
+      const sessions = (S.prog && Array.isArray(S.prog.sessions)) ? S.prog.sessions.length : 0;
+      const opened = Object.keys(S.cov || {}).some(f => (S.cov[f] || {}).a > 0);
+      return !sessions && !opened;
+    } catch (e) { return false; }
+  },
+
+  /* The rail's one progress surface: the three numbers a student checks, and
+     a way through to Progress for everything else. */
+  renderTeaser(){
+    const box = document.getElementById('home-teaser-body');
+    if (!box) return;
+    const p = (S.prog || {});
+    const total = Number(p.total) || 0;
+    const acc = total ? Math.round((Number(p.correct) || 0) / total * 100) : 0;
+    const weekAgo = Date.now() - 7 * 86400000;
+    const week = ((p.sessions) || []).filter(s => s && (Number(s.at) || 0) >= weekAgo).length;
+    const T = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
+    box.innerHTML =
+      '<div class="teaser-grid">' +
+        '<div class="teaser-cell"><span class="n">' + acc + '%</span><span class="l">' + esc(T('accuracy')) + '</span></div>' +
+        '<div class="teaser-cell"><span class="n">' + total + '</span><span class="l">' + esc(T('questions answered')) + '</span></div>' +
+        '<div class="teaser-cell"><span class="n">' + week + '</span><span class="l">' + esc(T('sessions this week')) + '</span></div>' +
+      '</div>';
+  },
+
   /* The main column is only the doorway card until there is something to
      continue or a timed card to show. Mark the dashboard so CSS can size
-     that card against the rail instead of leaving a near-empty column. */
+     that card against the rail instead of leaving a near-empty column, and
+     swap in the two-step setup card while the account has no history. */
   _markSparse(){
     const dash = document.querySelector('.home-dash');
     const main = dash && dash.querySelector('.home-main');
     if (!main) return;
-    /* Cards arrive inside the slot divs, not as direct children. */
-    const busy = main.querySelector('.card:not(.home-jump)');
-    dash.classList.toggle('is-sparse', !busy);
+    /* Cards arrive inside the slot divs, and the hidden setup card still
+       matches a selector, so both are excluded from "there is work here". */
+    const cards = main.querySelectorAll('.card:not(.home-jump):not(.home-start)').length;
+    const fresh = HOME._isNew();
+    dash.classList.toggle('is-sparse', cards === 0);
+    /* One card leaves half the column white on a desktop; the doorway card
+       fills it. Two cards already do, and the doorways only repeat the
+       sidebar there. */
+    dash.classList.toggle('has-work', cards >= 2);
+    dash.classList.toggle('is-new', fresh);
+    const setup = document.getElementById('home-start');
+    if (setup) setup.hidden = !fresh;
   },
 
   renderRecent(){

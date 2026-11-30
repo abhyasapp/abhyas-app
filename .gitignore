@@ -62,5 +62,6 @@ scratch/
 __pycache__/
 *.pyc
 
-# v2.64 review pack (tools/e2e/shots.py) is a local aid, not app content
+# Review screenshots (tools/e2e/shots.py, tools/e2e/home-states.py) are local aids
 shots/v264/
+shots/home/
