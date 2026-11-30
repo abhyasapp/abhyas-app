@@ -13,6 +13,10 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.82', date: '2026-11-30', title: 'One streak, and Progress that remembers', items: [
+      { icon: 'ph-fire', title: 'The same streak on both screens', text: 'Home counted every day you had ever studied and called it a streak, while Progress showed a card that was never filled in. Both now show the real consecutive-run length from one calculation, and the seven-day bar fills in on both cards.' },
+      { icon: 'ph-tabs', title: 'Progress opens where you left it', text: 'The Overview, Trends and Chapters tabs are remembered, the address bar shows which one you are on, and a link such as #progress/coverage opens that tab directly — the \'See all progress\' link on Home is one.' }
+    ] },
     { version: '2.81', date: '2026-11-30', title: 'Your unfinished run follows you', items: [
       { icon: 'ph-arrow-clockwise', title: 'Start on one device, continue on another', text: 'The app now asks the cloud for an unfinished practice run once each time it opens, so a run started on your phone continues at the same question on a laptop — not only when the two copies collide.' },
       { icon: 'ph-device-mobile', title: 'One promise, three places', text: 'The button on Home, the banner on Practice and the dot on the tab are drawn from one answer, so they can no longer point at different runs. If you finished the run, or it expired, none of them mentions it.' }

@@ -54,22 +54,31 @@ const STREAK = {
     }
     return longest;
   },
-  renderBar(){
-    const el = document.getElementById('sk-bar');
+  /* Every streak card is painted here: Home's rail (sk-bar/stk-tag) and
+     Progress's card (sk-bar-2/stk-tag-2). Only the first pair used to be
+     written, so Progress kept the "0 days" its HTML ships with while Home
+     showed a number — and Home counted study days, not the streak. */
+  _paint(barId, tagId){
+    const el = document.getElementById(barId);
     if(!el) return;
-    const days = [];
+    const days = Array.isArray(S.stk && S.stk.days) ? S.stk.days : [];
+    const week = [];
     const d = new Date();
-    for(let i=6;i>=0;i--) days.push(localDateOffset(d,-i));
-    el.innerHTML = days.map(ds=>{
-      const isDone = Array.isArray(S.stk.days) && S.stk.days.includes(ds);
+    for(let i=6;i>=0;i--) week.push(localDateOffset(d,-i));
+    el.innerHTML = week.map(ds=>{
+      const isDone = days.includes(ds);
       const isToday = ds===today();
       const [yy,mm,dd] = ds.split('-').map(Number);
       const labelDate = new Date(yy,mm-1,dd);
       const label = isNaN(labelDate.getTime()) ? '?' : labelDate.toLocaleDateString(undefined,{weekday:'short'})[0];
       return `<div class="sk-d ${isDone?'done':''} ${isToday?'today':''}">${label}</div>`;
     }).join('');
-    const tag = document.getElementById('stk-tag');
+    const tag = document.getElementById(tagId);
     if(tag) tag.textContent = `🔥 ${STREAK.currentStreak()} day streak`;
+  },
+  renderBar(){
+    STREAK._paint('sk-bar', 'stk-tag');
+    STREAK._paint('sk-bar-2', 'stk-tag-2');
   }
 };
 

@@ -4,6 +4,8 @@
 const UI = {
   cur: 'home',
   ALIAS: { 'subjective': 'subj-qotd', 'heatmap': 'progress', 'server-progress': 'progress' },
+  /* The tab a deep link such as #progress/coverage asked for. */
+  hashTab: '',
   _enter: {},
   _leave: {},
   _enterAny: [],
@@ -28,11 +30,16 @@ const UI = {
   _replaying: false,
 
   _viewForHash(h) {
-    const k = String(h || '').replace(/^#/, '').trim().toLowerCase();
-    if (!k) return '';
+    const full = String(h || '').replace(/^#/, '').trim().toLowerCase();
+    if (!full) return '';
+    /* #progress/heatmap opens Progress on one tab; other views ignore the tail. */
+    const parts = full.split('/');
+    const k = parts[0];
     const v = UI.HASH_ALIAS[k] || k;
     const canon = UI.ALIAS[v] || v;
-    return document.getElementById('view-' + canon) ? canon : '';
+    const view = document.getElementById('view-' + canon) ? canon : '';
+    UI.hashTab = (view === 'progress' && parts[1]) ? parts[1] : '';
+    return view;
   },
 
   _initHistory() {
@@ -57,6 +64,10 @@ const UI = {
       if (UI._replaying) return;
       const v = UI._viewForHash(location.hash);
       if (v && v !== UI.cur) UI.go(v);
+      /* Already on Progress: a second link may just name another tab. */
+      else if (v === 'progress' && UI.hashTab && typeof PROG_TABS !== 'undefined') {
+        try { PROG_TABS.show(UI.hashTab); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
+      }
     });
 
     if (start && start !== UI.cur) {

@@ -43,12 +43,14 @@ window.HOME_HERO = (function () {
     } catch (e) { return ''; }
   }
 
+  /* STREAK owns the arithmetic and this only displays it. The tile used to
+     count days.length, so three study days spread over a month read as a
+     "3 day streak" while Progress said 0. */
   function streakDays() {
     try {
-      const st = S.stk || {};
-      const days = Array.isArray(st.days) ? st.days : [];
-      return days.length;
-    } catch (e) { return 0; }
+      if (typeof STREAK !== 'undefined' && STREAK.currentStreak) return STREAK.currentStreak();
+    } catch (e) { /* fall through */ }
+    return 0;
   }
 
   function accuracy() {

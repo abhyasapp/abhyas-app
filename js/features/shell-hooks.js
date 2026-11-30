@@ -182,8 +182,31 @@
     const TABS = ['accuracy', 'heatmap', 'coverage'];
     const bar = document.getElementById('prog-tabs');
     if (!bar) return;
-    function show(name) {
+    const KEY = 'abhyas_prog_tab';
+    const recall = () => {
+      try { const v = localStorage.getItem(KEY); return TABS.indexOf(v) !== -1 ? v : ''; } catch (e) { return ''; }
+    };
+    /* Where a visit lands: the tab a link named (#progress/coverage), else the
+       one used last. The link wins once; after that the URL is rewritten to
+       match what is on screen. */
+    const wanted = () => {
+      const h = (typeof UI !== 'undefined' && UI.hashTab) ? UI.hashTab : '';
+      if (TABS.indexOf(h) !== -1) {
+        if (typeof UI !== 'undefined') UI.hashTab = '';
+        return h;
+      }
+      return recall() || 'accuracy';
+    };
+    /* opts.write puts the tab in the address bar: only an explicit choice does,
+       so plain navigation to Progress keeps the plain #progress it arrived on. */
+    function show(name, opts) {
       if (TABS.indexOf(name) === -1) name = 'accuracy';
+      try { localStorage.setItem(KEY, name); } catch (e) { /* storage blocked */ }
+      try {
+        if (opts && opts.write && typeof UI !== 'undefined' && UI.cur === 'progress' && history.replaceState) {
+          history.replaceState(history.state, '', '#progress/' + name);
+        }
+      } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); }
       bar.querySelectorAll('button').forEach(b => {
         const on = b.dataset.tab === name;
         b.classList.toggle('active', on);
@@ -199,35 +222,37 @@
         if (name === 'accuracy') {
           if (typeof PROG !== 'undefined' && typeof PROG.render === 'function') PROG.render();
           if (typeof INSIGHTS !== 'undefined') INSIGHTS.render();
+          /* Opening Progress straight from a link never renders Home, so the
+             streak card is painted here too. */
+          if (typeof STREAK !== 'undefined' && STREAK.renderBar) STREAK.renderBar();
         }
       } catch (e) { console.warn('[progress tabs] render failed:', e); }
     }
     bar.querySelectorAll('button').forEach(btn => {
-      btn.addEventListener('click', () => setTimeout(() => show(btn.dataset.tab), 0));
+      btn.addEventListener('click', () => setTimeout(() => show(btn.dataset.tab, { write: true }), 0));
     });
     try {
       if (typeof PROG !== 'undefined' && typeof PROG.tab === 'function' && !PROG.tab.__wired) {
         const orig = PROG.tab.bind(PROG);
         PROG.tab = function (name) {
           const r = orig(name);
-          try { setTimeout(() => show(name), 0); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); }
+          try { setTimeout(() => show(name, { write: true }), 0); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); }
           return r;
         };
         PROG.tab.__wired = true;
       }
     } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); }
-    UI.onEnter('progress', () => {
-      setTimeout(() => {
-        const active = bar.querySelector('button.active');
-        show((active && active.dataset.tab) || 'accuracy');
-      }, 80);
-    });
+    /* Other code can open a tab the same way a link does. */
+    window.PROG_TABS = {
+      show: (name) => show(name, { write: true }),
+      current: () => { const a = bar.querySelector('button.active'); return a ? a.dataset.tab : 'accuracy'; }
+    };
+    UI.onEnter('progress', () => { setTimeout(() => show(wanted()), 80); });
     let tries = 0;
     (function settle() {
       const ready = typeof HEATMAP !== 'undefined' && typeof SERVER_PROG !== 'undefined';
       if (!ready && ++tries < 20) return setTimeout(settle, 250);
-      const active = bar.querySelector('button.active');
-      show((active && active.dataset.tab) || 'accuracy');
+      show(wanted());
     })();
   })();
 
