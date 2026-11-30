@@ -48,7 +48,8 @@ const HOME = {
     const dash = document.querySelector('.home-dash');
     const main = dash && dash.querySelector('.home-main');
     if (!main) return;
-    const busy = [...main.children].some(el => el.classList && el.classList.contains('card') && !el.classList.contains('home-jump'));
+    /* Cards arrive inside the slot divs, not as direct children. */
+    const busy = main.querySelector('.card:not(.home-jump)');
     dash.classList.toggle('is-sparse', !busy);
   },
 

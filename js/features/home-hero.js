@@ -121,8 +121,11 @@ window.HOME_HERO = (function () {
               '<i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button></div>' +
           '<h2 class="hh-greet" id="hh-greet">' + E(greet) + '</h2>' +
           '<div class="hh-actions">' + cta +
-            '<button type="button" class="btn btn-quiet" data-on-click="SESSION.start()"><i class="ph ph-clock" aria-hidden="true"></i> 30-minute session</button>' +
-            '<button type="button" class="btn btn-quiet" data-on-click="TODAY_PLAN.quick5()"><i class="ph ph-lightning" aria-hidden="true"></i> Just 5</button>' +
+            /* The two quieter options travel together: a long "Continue: <chapter>" */
+            '<span class="hh-more">' +
+              '<button type="button" class="btn btn-quiet" data-on-click="SESSION.start()"><i class="ph ph-clock" aria-hidden="true"></i> 30-minute session</button>' +
+              '<button type="button" class="btn btn-quiet" data-on-click="TODAY_PLAN.quick5()"><i class="ph ph-lightning" aria-hidden="true"></i> Just 5</button>' +
+            '</span>' +
           '</div>' +
         '</div>' +
         (stats.length ? '<div class="hh-side">' + stats.join('') + '</div>' : '') +
