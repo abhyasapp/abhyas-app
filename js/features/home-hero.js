@@ -118,8 +118,10 @@ window.HOME_HERO = (function () {
     const next = nextAction();
     const last = lastRef();
 
+    /* The sentence under the button explains it, so it is attached to the
+       button for screen readers instead of being read as unrelated text. */
     const cta = next
-      ? '<button type="button" class="hh-cta" data-on-click="' + next.go + '">' +
+      ? '<button type="button" class="hh-cta" data-on-click="' + next.go + '" aria-describedby="hh-next">' +
           '<i class="ph ph-play-circle" aria-hidden="true"></i> ' + E(next.cta) + '</button>'
       : last
       ? '<button type="button" class="hh-cta" data-on-click="HOME_HERO.continueLast()">' +
@@ -131,7 +133,7 @@ window.HOME_HERO = (function () {
     /* What that button will do, in one line, so the primary action is not a
        bare verb. */
     const line = next
-      ? '<p class="hh-next"><b>' + E(next.title) + '</b> \u2014 ' + next.sub + '</p>'
+      ? '<p class="hh-next" id="hh-next"><b>' + E(next.title) + '</b> \u2014 ' + next.sub + '</p>'
       : '';
 
     return { next: next, cta: cta, line: line };

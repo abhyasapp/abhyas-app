@@ -112,4 +112,12 @@ describe('home has one next action', () => {
   it('the doorway card is a heading level below the hero', () => {
     expect(html).toMatch(/<h2 id="home-jump-h">/);
   });
+
+  it('only lays Home out while it is the visible screen', () => {
+    /* An id rule beats .view{display:none}, so a bare #view-home left the whole
+       dashboard above Progress, Sprint and Settings. */
+    const css = read('css/app.css');
+    expect(css).not.toMatch(/#view-home\s*\{[^}]*display:/);
+    expect(css).toContain('#view-home.on{display:flex');
+  });
 });

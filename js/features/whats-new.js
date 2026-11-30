@@ -13,6 +13,14 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.83', date: '2026-11-30', title: 'An honest forecast, and a shorter Home', items: [
+      { icon: 'ph-target', title: 'A prediction needs a timed test', text: 'Practice on its own can describe how you practise, not how you would score in the exam. Until you take one timed test, Progress shows your practice accuracy and a button to take it, instead of a score you have never earned. The \u00b1 range now widens when there is little to go on, and confidence is never better than the number of sessions allows.' },
+      { icon: 'ph-books', title: 'A new account sees one way to start', text: 'An empty Progress page used to show four zeros above a locked score. It now shows one card that says what appears here and a button to open the first chapter.' },
+      { icon: 'ph-device-mobile', title: 'Less to scroll on a phone', text: 'On a phone Home no longer repeats the doorway card once you have work in progress, and the rail fits more cards per screen — Home is about a screen and a quarter instead of two.' },
+      { icon: 'ph-layout', title: 'Home stays on Home', text: 'A layout rule kept the whole Home dashboard on the page underneath Progress, Sprint and Settings, so every screen opened with Home above it. Each screen now shows only itself.' },
+      { icon: 'ph-keyboard', title: 'Keyboard and screen-reader fixes', text: 'The Progress tabs are one tab stop, with arrow keys, Home and End moving between them. The seven-day streak bar now says how many days you studied and names the streak, and the hero\u2019s primary button is described by the line under it.' },
+      { icon: 'ph-cloud-arrow-down', title: 'An old run stays closed', text: 'A run saved on another device is only picked up if it is newer than the practice you have finished here, so a chapter you have since worked through no longer reopens behind you.' }
+    ] },
     { version: '2.82', date: '2026-11-30', title: 'One streak, and Progress that remembers', items: [
       { icon: 'ph-fire', title: 'The same streak on both screens', text: 'Home counted every day you had ever studied and called it a streak, while Progress showed a card that was never filled in. Both now show the real consecutive-run length from one calculation, and the seven-day bar fills in on both cards.' },
       { icon: 'ph-tabs', title: 'Progress opens where you left it', text: 'The Overview, Trends and Chapters tabs are remembered, the address bar shows which one you are on, and a link such as #progress/coverage opens that tab directly — the \'See all progress\' link on Home is one.' }

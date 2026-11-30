@@ -65,6 +65,7 @@ const STREAK = {
     const week = [];
     const d = new Date();
     for(let i=6;i>=0;i--) week.push(localDateOffset(d,-i));
+    const done = week.filter(ds => days.includes(ds)).length;
     el.innerHTML = week.map(ds=>{
       const isDone = days.includes(ds);
       const isToday = ds===today();
@@ -73,6 +74,11 @@ const STREAK = {
       const label = isNaN(labelDate.getTime()) ? '?' : labelDate.toLocaleDateString(undefined,{weekday:'short'})[0];
       return `<div class="sk-d ${isDone?'done':''} ${isToday?'today':''}">${label}</div>`;
     }).join('');
+    /* Seven coloured squares mean nothing read aloud, so the strip describes
+       itself: five of the last seven days, and the streak it adds up to. */
+    el.setAttribute('role', 'img');
+    el.setAttribute('aria-label',
+      `${done} of the last 7 days studied · ${STREAK.currentStreak()} day streak`);
     const tag = document.getElementById(tagId);
     if(tag) tag.textContent = `🔥 ${STREAK.currentStreak()} day streak`;
   },

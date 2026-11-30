@@ -207,10 +207,13 @@
           history.replaceState(history.state, '', '#progress/' + name);
         }
       } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); }
+      /* Roving tabindex: the tab strip is one stop in the page's tab order, and
+         the arrow keys move inside it. */
       bar.querySelectorAll('button').forEach(b => {
         const on = b.dataset.tab === name;
         b.classList.toggle('active', on);
         b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
       });
       TABS.forEach(t => {
         const el = document.getElementById('prog-tab-' + t);
@@ -231,6 +234,22 @@
     bar.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => setTimeout(() => show(btn.dataset.tab, { write: true }), 0));
     });
+    const currentTab = () => { const a = bar.querySelector('button.active'); return a ? a.dataset.tab : 'accuracy'; };
+    /* Arrow keys, Home and End are what a tablist promises; without them the
+       strip is reachable but its other tabs are not. */
+    bar.addEventListener('keydown', (e) => {
+      const at = Math.max(0, TABS.indexOf(currentTab()));
+      let next = '';
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = TABS[(at + 1) % TABS.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = TABS[(at - 1 + TABS.length) % TABS.length];
+      else if (e.key === 'Home') next = TABS[0];
+      else if (e.key === 'End') next = TABS[TABS.length - 1];
+      if (!next) return;
+      e.preventDefault();
+      show(next, { write: true });
+      const btn = [...bar.querySelectorAll('button')].find(b => b.dataset.tab === next);
+      if (btn) btn.focus();
+    });
     try {
       if (typeof PROG !== 'undefined' && typeof PROG.tab === 'function' && !PROG.tab.__wired) {
         const orig = PROG.tab.bind(PROG);
@@ -245,7 +264,7 @@
     /* Other code can open a tab the same way a link does. */
     window.PROG_TABS = {
       show: (name) => show(name, { write: true }),
-      current: () => { const a = bar.querySelector('button.active'); return a ? a.dataset.tab : 'accuracy'; }
+      current: currentTab
     };
     UI.onEnter('progress', () => { setTimeout(() => show(wanted()), 80); });
     let tries = 0;

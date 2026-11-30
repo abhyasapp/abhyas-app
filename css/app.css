@@ -2373,7 +2373,9 @@ html.reduce-motion .skeleton::after{animation:none}
 .pg-head h2{font-size:1.3rem;letter-spacing:-.02em}
 
 /* ── HOME: header, then a two-column dashboard ──────────────────────── */
-#view-home{display:flex;flex-direction:column;gap:var(--sp-4)}
+/* Only while Home is the visible screen. An id rule outranks `.view{display:none}`,
+   so a bare #view-home left the whole dashboard above every other screen. */
+#view-home.on{display:flex;flex-direction:column;gap:var(--sp-4)}
 #view-home > .home-hero{margin-bottom:0}
 #home-alerts{display:flex;flex-direction:column;gap:var(--sp-3);margin:0}
 #home-alerts:empty{display:none}
@@ -2403,6 +2405,10 @@ html.reduce-motion .skeleton::after{animation:none}
 /* Two cards already fill the column, so the doorways would only repeat the
    sidebar. With one card they stay: leaving half the column blank is worse. */
 .home-dash.has-work .home-jump{display:none}
+/* Below 1081px the dashboard is one column, so there is no half-blank side
+   column for the doorways to fill: after the first card they are only length.
+   A brand-new account still opens on them. */
+@media (max-width:1080px){.home-dash:not(.is-sparse) .home-jump{display:none}}
 @media (min-width:1081px){
   .home-dash.is-sparse:not(.is-new){align-items:stretch}
   .home-dash.is-sparse:not(.is-new) .home-jump{flex:1;display:flex;flex-direction:column;min-height:0}
@@ -2430,6 +2436,14 @@ html.reduce-motion .skeleton::after{animation:none}
 /* Four mini stats in a 329px rail squeeze "Answered" onto two lines; 2×2 reads better. */
 .home-rail .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
 .home-rail .card-hd h3{font-size:var(--fs-callout)}
+/* Phone pass: the same blocks with less air between and inside them, so Home
+   stays around one and a half screens instead of two. */
+@media (max-width:640px){
+  #view-home.on{gap:var(--sp-3)}
+  .home-main,.home-rail{gap:var(--sp-3)}
+  .home-rail .card{padding:var(--sp-3) var(--sp-4)}
+  .teaser-grid{margin-bottom:var(--sp-1)}
+}
 
 /* ── Home hero: greeting on the left, numbers on the right ──────────── */
 .home-hero{

@@ -283,10 +283,22 @@ const PSYNC = {
     } catch (e) { return undefined; }
   },
 
-  /* Adopt a run from another device only when it is newer than this one and
-     belongs to the signed-in student. Returns true when the run on this device
-     changed, so the caller knows whether to say so and the surfaces can be
-     repainted from the new state. */
+  /* The newest moment this device recorded finished practice. A run saved
+     before that was abandoned here on purpose (or finished since), so it must
+     not come back from the cloud. */
+  _localActivity(){
+    let at = 0;
+    try {
+      const sessions = (S.prog && Array.isArray(S.prog.sessions)) ? S.prog.sessions : [];
+      sessions.forEach(s => { const t = Number(s && s.at) || 0; if (t > at) at = t; });
+    } catch (e) { /* no progress yet */ }
+    return at;
+  },
+
+  /* Adopt a run from another device only when it is newer than this one, newer
+     than anything done on this device, and belongs to the signed-in student.
+     Returns true when the run on this device changed, so the caller knows
+     whether to say so and the surfaces can be repainted from the new state. */
   _applyRemoteSnap(snap){
     try {
       if (!snap || typeof snap !== 'object' || typeof PRACTICE_RESUME === 'undefined') return false;
@@ -296,6 +308,10 @@ const PSYNC = {
       if (!snap.ans.some(a => a !== null && a !== undefined)) return false;
       const local = PRACTICE_RESUME.get();
       if (local && (Number(local.savedAt) || 0) >= (Number(snap.savedAt) || 0)) return false;
+      /* A run from a phone is only the truth while it is the newest thing the
+         student has; practice finished after it was saved wins. */
+      const activity = this._localActivity();
+      if (activity && (Number(snap.savedAt) || 0) < activity) return false;
       const json = JSON.stringify(snap);
       if (json.length > (PRACTICE_RESUME.SIZE_CEILING || 500 * 1024)) return false;
       localStorage.setItem(PRACTICE_RESUME.KEY, json);

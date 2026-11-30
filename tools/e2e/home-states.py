@@ -67,6 +67,7 @@ PROBE = """
 (() => {
   const q = (s) => document.querySelector(s);
   const dash = q('.home-dash');
+  const home = q('#view-home');
   const hero = q('.hh-cta');
   const jump = q('.home-jump');
   const teaser = q('#home-teaser-body');
@@ -86,6 +87,8 @@ PROBE = """
     countdown: (q('.hh-count') || {}).textContent || '',
     teaserText: teaser ? teaser.textContent.replace(/\\s+/g, ' ').trim() : '',
     daily10: !!q('#daily10-slot .card'),
+    homeH: home ? Math.round(home.getBoundingClientRect().height) : 0,
+    vh: window.innerHeight,
     docW: document.documentElement.scrollWidth,
     vw: window.innerWidth,
     outside,
@@ -101,8 +104,9 @@ def expect(state, width, got):
         'isNew': state == 'empty',
         'setupShown': state == 'empty',
         # The doorways stay with at most one card in the column (a single card
-        # leaves the desktop column half empty); they hide at two.
-        'jumpShown': True,
+        # leaves the desktop column half empty); they hide at two. On a phone
+        # the dashboard is one column, so past the first card they go too.
+        'jumpShown': state == 'empty' or width >= 1081,
         'daily10': state != 'empty',
         'nextLine': state != 'empty',
     }
@@ -120,6 +124,11 @@ def expect(state, width, got):
         bad.append('progress teaser is empty with history')
     if state != 'empty' and not got['countdown'].strip():
         bad.append('no exam countdown next to the date')
+    # Home is the screen a student opens most; on a phone it must not become a
+    # scroll of repeated blocks. 1.5 screens is the budget it is built to.
+    if width < 700 and got['homeH'] > got['vh'] * 1.5:
+        bad.append('phone Home is %dpx tall on a %dpx screen (budget %.0fpx)'
+                   % (got['homeH'], got['vh'], got['vh'] * 1.5))
     return bad
 
 
@@ -153,7 +162,8 @@ def main():
                     failures += 1
                     print('FAIL ' + label + '  ' + '; '.join(bad))
                 else:
-                    print('ok   ' + label + '  teaser="' + got['teaserText'][:42] + '"')
+                    print('ok   ' + label + '  %4dpx  teaser="%s"'
+                          % (got['homeH'], got['teaserText'][:38]))
                 if SHOTS:
                     pg.screenshot(path=os.path.join(out, '%s-%d-%s.png' % (theme, width, state)),
                                   full_page=True)

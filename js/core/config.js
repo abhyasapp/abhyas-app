@@ -4,7 +4,7 @@
    MUST load EXACTLY ONCE (do not reference from any shim or app.js).
    ═══════════════════════════════════════════════════════════════════════ */
 
-const APP_VERSION = '2.82';
+const APP_VERSION = '2.83';
 window.APP_VERSION = APP_VERSION;
 
 /* The page (HTML) and its scripts must come from the same deploy. On a slow

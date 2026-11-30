@@ -68,6 +68,10 @@ const PROG = {
     if (typeof HOME !== 'undefined') HOME.render();
   },
 
+  /* A prediction is a claim about an exam, so it is only made from exam-mode
+     practice and only as precise as the number of sessions allows. Three
+     practice runs used to be shown as "72% ± 3%" — a precision the data never
+     had, and no timed test at all was still called a predicted exam score. */
   predict(){
     const sessions = (S.prog.sessions||[]).filter(s => s && s.total > 0).slice(0,20);
     if(sessions.length < 3) return null;
@@ -88,8 +92,23 @@ const PROG = {
     const mean = pcts.reduce((a,b)=>a+b,0)/pcts.length;
     const variance = pcts.reduce((a,b)=>a+(b-mean)**2,0)/pcts.length;
     const stdDev = Math.round(Math.sqrt(variance)) || 0;
-    const confidence = sessions.length>=10 && stdDev<15 ? 'High' : sessions.length>=5 ? 'Medium' : 'Low';
-    return { predicted, margin: Math.max(3,stdDev), confidence, sampleSize: sessions.length };
+    const examSessions = sessions.filter(s => s.mode === 'exam').length;
+    const n = sessions.length;
+    /* Confidence is a statement about the sample, so it can never be better
+       than the sample size allows. */
+    const confidence = (n >= 20 && examSessions >= 2 && stdDev <= 12) ? 'High'
+      : (n >= 10 && stdDev <= 18) ? 'Medium'
+      : 'Low';
+    /* A ±3% band on four sessions is noise dressed as precision: the floor
+       widens with every session still missing. */
+    const floor = n >= 20 ? 5 : n >= 10 ? 8 : 12;
+    return {
+      predicted, margin: Math.max(floor, stdDev), confidence,
+      sampleSize: n, examSessions,
+      /* No timed test yet: the number is the student's practice accuracy, not
+         an exam prediction, and the card says so. */
+      provisional: examSessions === 0
+    };
   },
 
   /* Aggregate the compact calibration record saved with each session. Older
@@ -119,10 +138,34 @@ const PROG = {
     if (!els.length) return;
 
     const p = PROG.predict();
+    const total = Number(S.prog && S.prog.total) || 0;
     let html;
     if(!p){
-      html = `<div class="card"><div class="card-hd"><h3><i class="ph ph-target"></i> Predicted Exam Score</h3></div>
-        <div class="empty"><div class="empty-i"><i class="ph ph-target"></i></div><p>Complete at least 3 quizzes (exam mode helps most) to unlock a prediction</p></div></div>`;
+      /* A brand-new account gets one card that says how to begin, not four
+         zeros above a locked score. */
+      const done = (S.prog.sessions || []).filter(s => s && s.total > 0).length;
+      const left = Math.max(1, 3 - done);
+      html = total
+        ? `<div class="card"><div class="card-hd"><h3><i class="ph ph-target"></i> Predicted Exam Score</h3></div>
+            <div class="empty"><div class="empty-i"><i class="ph ph-target"></i></div><p>${left} more quiz${left === 1 ? ' unlocks' : 'zes unlock'} a prediction</p><p>A timed test counts most, because it is the only run that looks like the exam.</p></div></div>`
+        : `<div class="card"><div class="card-hd"><h3><i class="ph ph-books"></i> Nothing recorded yet</h3></div>
+            <div class="empty"><div class="empty-i"><i class="ph ph-books"></i></div>
+              <p>Start with one chapter</p>
+              <p>Accuracy, trends, chapter coverage and a predicted score all appear here after your first questions.</p>
+              <button class="btn btn-solid" type="button" data-on-click="UI.go('online')" style="margin-top:var(--sp-3)"><i class="ph ph-books" aria-hidden="true"></i> Start practising</button>
+            </div></div>`;
+    } else if (p.provisional){
+      /* Practice alone never took an exam, so it can describe practice but not
+         predict an exam score. */
+      html = `<div class="card">
+        <div class="card-hd"><h3><i class="ph ph-target"></i> Predicted Exam Score</h3><span class="ctag ta">No timed test yet</span></div>
+        <div style="display:flex;align-items:baseline;gap:.5rem;margin:.3rem 0 .5rem">
+          <span style="font-size:2rem;font-weight:800;color:var(--t1);font-family:var(--fd)">${p.predicted}%</span>
+          <span style="font-size:.76rem;color:var(--t3)">practice accuracy over ${p.sampleSize} session${p.sampleSize!==1?'s':''}</span>
+        </div>
+        <p class="t-foot" style="line-height:1.5">Practice questions are untimed and often hinted, so this is not an exam score. One timed test — same clock, no hints — turns it into a prediction.</p>
+        <button class="btn btn-solid" type="button" data-on-click="ON.start('exam')" style="margin-top:var(--sp-2)"><i class="ph ph-note-pencil" aria-hidden="true"></i> Take a timed test</button>
+      </div>`;
     } else {
       const barColor = p.predicted>=70?'var(--grn)':p.predicted>=50?'var(--amb)':'var(--ros)';
       const confColor = p.confidence==='High'?'tg':p.confidence==='Medium'?'ta':'tr';
@@ -130,7 +173,7 @@ const PROG = {
         <div class="card-hd"><h3><i class="ph ph-target"></i> Predicted Exam Score</h3><span class="ctag ${confColor}">${p.confidence} confidence</span></div>
         <div style="display:flex;align-items:baseline;gap:.5rem;margin:.3rem 0 .5rem">
           <span style="font-size:2rem;font-weight:800;color:var(--t1);font-family:var(--fd)">${p.predicted}%</span>
-          <span style="font-size:.76rem;color:var(--t3)">± ${p.margin}% · based on your last ${p.sampleSize} session${p.sampleSize!==1?'s':''}</span>
+          <span style="font-size:.76rem;color:var(--t3)">± ${p.margin}% · last ${p.sampleSize} session${p.sampleSize!==1?'s':''}, ${p.examSessions} timed</span>
         </div>
         <div class="pb"><div class="pb-f" style="width:${p.predicted}%;background:${barColor};transition:width 0.6s ease-out"></div></div>
         <div style="font-size:.7rem;color:var(--t3);margin-top:.55rem">Recent and exam-mode sessions count more. Not a guarantee — use it to gauge where you stand.</div>
@@ -148,6 +191,9 @@ const PROG = {
 
     const statsEl = document.getElementById('prog-stats');
     if(statsEl){
+      /* Four zeros read as failure, and the empty card below already explains
+         what to do, so the grid only appears once there is a number in it. */
+      statsEl.style.display = total ? '' : 'none';
       statsEl.innerHTML = `
         <div class="sc"><div class="sv tcy">${total}</div><div class="stat-lbl">Answered</div></div>
         <div class="sc"><div class="sv tc2">${correct}</div><div class="stat-lbl">Correct</div></div>

@@ -217,6 +217,30 @@ describe('an unfinished run follows the student between devices', () => {
     expect(JSON.parse(store.get('abhyas_practice_snap')).username).toBe('ram');
   });
 
+  it('refuses a run that is older than practice finished on this device', async () => {
+    /* The cloud run was saved an hour ago; this device has answered questions
+       since, so the run is behind and would reopen a finished chapter. */
+    store.set('abhyas_practice_snap', JSON.stringify(run({ savedAt: Date.now() - 7200000 })));
+    S.prog.sessions = [{ at: Date.now() - 60000, total: 10, correct: 7 }];
+    const remote = run({ savedAt: Date.now() - 3600000 });
+    netImpl = async () => ({ json: async () => ({ success: true, data: JSON.stringify({ snap: remote }) }) });
+
+    await PSYNC.pullRun();
+
+    expect(JSON.parse(store.get('abhyas_practice_snap')).savedAt).toBeLessThanOrEqual(Date.now() - 7200000);
+  });
+
+  it('still adopts a run saved after everything done here', async () => {
+    store.set('abhyas_practice_snap', JSON.stringify(run({ savedAt: Date.now() - 7200000 })));
+    S.prog.sessions = [{ at: Date.now() - 3600000, total: 10, correct: 7 }];
+    const remote = run({ savedAt: Date.now() - 60000 });
+    netImpl = async () => ({ json: async () => ({ success: true, data: JSON.stringify({ snap: remote }) }) });
+
+    await PSYNC.pullRun();
+
+    expect(JSON.parse(store.get('abhyas_practice_snap')).savedAt).toBe(remote.savedAt);
+  });
+
   it('does not revive an older run from the cloud', async () => {
     const mine = run({ savedAt: Date.now() - 3600000 });
     store.set('abhyas_practice_snap', JSON.stringify(mine));
