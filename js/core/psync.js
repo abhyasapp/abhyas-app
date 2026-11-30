@@ -284,21 +284,31 @@ const PSYNC = {
   },
 
   /* Adopt a run from another device only when it is newer than this one and
-     belongs to the signed-in student. */
+     belongs to the signed-in student. Returns true when the run on this device
+     changed, so the caller knows whether to say so and the surfaces can be
+     repainted from the new state. */
   _applyRemoteSnap(snap){
     try {
-      if (!snap || typeof snap !== 'object' || typeof PRACTICE_RESUME === 'undefined') return;
+      if (!snap || typeof snap !== 'object' || typeof PRACTICE_RESUME === 'undefined') return false;
       const user = (S.user && S.user.username) ? String(S.user.username) : '';
-      if (!user || String(snap.username || '') !== user) return;
-      if (!Array.isArray(snap.qs) || !snap.qs.length || !Array.isArray(snap.ans)) return;
-      if (!snap.ans.some(a => a !== null && a !== undefined)) return;
+      if (!user || String(snap.username || '') !== user) return false;
+      if (!Array.isArray(snap.qs) || !snap.qs.length || !Array.isArray(snap.ans)) return false;
+      if (!snap.ans.some(a => a !== null && a !== undefined)) return false;
       const local = PRACTICE_RESUME.get();
-      if (local && (Number(local.savedAt) || 0) >= (Number(snap.savedAt) || 0)) return;
+      if (local && (Number(local.savedAt) || 0) >= (Number(snap.savedAt) || 0)) return false;
       const json = JSON.stringify(snap);
-      if (json.length > (PRACTICE_RESUME.SIZE_CEILING || 500 * 1024)) return;
+      if (json.length > (PRACTICE_RESUME.SIZE_CEILING || 500 * 1024)) return false;
       localStorage.setItem(PRACTICE_RESUME.KEY, json);
-      if (typeof PRACTICE_RESUME._dot === 'function') PRACTICE_RESUME._dot();
-    } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
+      /* The hero, the Practice banner and the tab dot all read NEXTUP, so they
+         are repainted together: none of them may still promise the old step. */
+      if (typeof HOME_HERO !== 'undefined' && HOME_HERO.refreshNext) HOME_HERO.refreshNext();
+      if (typeof RESUME_UI !== 'undefined' && RESUME_UI.render) RESUME_UI.render();
+      else if (typeof PRACTICE_RESUME._dot === 'function') PRACTICE_RESUME._dot();
+      return true;
+    } catch (e) {
+      window.warnCaught && window.warnCaught('js/core/psync.js', e);
+      return false;
+    }
   },
 
   async pushNow(_isRetry){
@@ -358,11 +368,27 @@ const PSYNC = {
     if(!looksEmpty) return;
     await this._pull(false);
   },
+
+  /* An unfinished run is not progress, so "this device already has progress"
+     is not a reason to keep a stale one. Once per launch, unless a run here was
+     saved in the last ten minutes (that student is practising on this device
+     right now), ask the cloud for a newer run and adopt it. */
+  async pullRun(){
+    if(!S.online || S.forcedOffline || !S.user || !S.user.token) return;
+    if(this._runAsked) return;
+    this._runAsked = true;
+    try {
+      const s = (typeof PRACTICE_RESUME !== 'undefined' && PRACTICE_RESUME.valid) ? PRACTICE_RESUME.valid() : null;
+      if (s && Date.now() - (Number(s.savedAt) || 0) < 10 * 60 * 1000) return;
+    } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
+    await this._pull(false, { snapOnly: true });
+  },
   async forceRestore(){
     if(!S.online || !S.user || !S.user.token){ toast('Need internet to check your cloud backup'); return; }
     await this._pull(true);
   },
-  async _pull(force){
+  async _pull(force, opts){
+    const snapOnly = !!(opts && opts.snapOnly);
     try{
       const r = await netFetch(APPS, {
         method:'POST', headers:{'Content-Type':'text/plain'},
@@ -371,6 +397,16 @@ const PSYNC = {
       const res = await r.json();
       if(!res || !res.success || !res.data){
         if(force) toast('No cloud backup found for this account yet.');
+        return;
+      }
+      /* A quiet check for a run started elsewhere: adopted, never merged, and
+         it leaves the cloud revision and every other list alone. */
+      if (snapOnly) {
+        let d = res.data;
+        try { if (typeof d === 'string') d = await syncDecode(d); } catch (e) { return; }
+        if (this._applyRemoteSnap(d && d.snap)) {
+          toast('\ud83d\udcf1 Picked up where you left off on another device.', 4500);
+        }
         return;
       }
       const out = await this.mergeIn(res.data, 'before-restore');

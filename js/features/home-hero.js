@@ -110,26 +110,11 @@ window.HOME_HERO = (function () {
     } catch (e) { return ''; }
   }
 
-  function render() {
-    const box = document.getElementById('home-hero');
-    if (!box) return;
-
-    const who = name();
-    const greet = greeting() + (who ? ', ' + who : '');
-    const acc = accuracy();
-    const streak = streakDays();
-    const last = lastRef();
+  /* The button and the sentence under it, built in one place so the full render
+     and the in-place refresh can never disagree about what comes next. */
+  function nextBlock() {
     const next = nextAction();
-
-    /* The numbers live in the tiles to the right, so the heading is not
-       repeated as a sentence underneath it. */
-    const stats = [];
-    if (streak) stats.push(stat(streak, T('day streak')));
-    if (acc !== null) stats.push(stat(acc + '%', T('accuracy')));
-    try {
-      const p = (S.prog || {});
-      if (p.total) stats.push(stat(p.total, T('questions answered')));
-    } catch (e) { /* no progress yet */ }
+    const last = lastRef();
 
     const cta = next
       ? '<button type="button" class="hh-cta" data-on-click="' + next.go + '">' +
@@ -143,9 +128,54 @@ window.HOME_HERO = (function () {
 
     /* What that button will do, in one line, so the primary action is not a
        bare verb. */
-    const nextLine = next
+    const line = next
       ? '<p class="hh-next"><b>' + E(next.title) + '</b> \u2014 ' + next.sub + '</p>'
       : '';
+
+    return { next: next, cta: cta, line: line };
+  }
+
+  /* Repaint only what NEXTUP decides. The tab dot and the Practice banner call
+     this through RESUME_UI, so all three describe the same run at every
+     moment: after a run ends, after one is adopted from another device, and
+     after a stale run ages out. */
+  function refreshNext() {
+    const box = document.getElementById('home-hero');
+    if (!box) return;
+    const b = nextBlock();
+    const btn = box.querySelector('.hh-actions .hh-cta');
+    if (btn) btn.outerHTML = b.cta;
+    const line = box.querySelector('.hh-next');
+    if (b.line) {
+      if (line) line.outerHTML = b.line;
+      else {
+        const greet = box.querySelector('.hh-greet');
+        if (greet) greet.insertAdjacentHTML('afterend', b.line);
+      }
+    } else if (line) {
+      line.remove();
+    }
+  }
+
+  function render() {
+    const box = document.getElementById('home-hero');
+    if (!box) return;
+
+    const who = name();
+    const greet = greeting() + (who ? ', ' + who : '');
+    const acc = accuracy();
+    const streak = streakDays();
+    const b = nextBlock();
+
+    /* The numbers live in the tiles to the right, so the heading is not
+       repeated as a sentence underneath it. */
+    const stats = [];
+    if (streak) stats.push(stat(streak, T('day streak')));
+    if (acc !== null) stats.push(stat(acc + '%', T('accuracy')));
+    try {
+      const p = (S.prog || {});
+      if (p.total) stats.push(stat(p.total, T('questions answered')));
+    } catch (e) { /* no progress yet */ }
 
     box.innerHTML =
       '<section class="home-hero" aria-labelledby="hh-greet">' +
@@ -155,8 +185,8 @@ window.HOME_HERO = (function () {
               'aria-label="' + E(T('Refresh chapters and questions')) + '" title="' + E(T('Refresh chapters and questions')) + '">' +
               '<i class="ph ph-arrows-clockwise" aria-hidden="true"></i></button></div>' +
           '<h2 class="hh-greet" id="hh-greet">' + E(greet) + '</h2>' +
-          nextLine +
-          '<div class="hh-actions">' + cta +
+          b.line +
+          '<div class="hh-actions">' + b.cta +
             /* The two quieter options travel together: a long "Continue: <chapter>" */
             '<span class="hh-more">' +
               '<button type="button" class="btn btn-quiet" data-on-click="SESSION.start()"><i class="ph ph-clock" aria-hidden="true"></i> 30-minute session</button>' +
@@ -181,5 +211,5 @@ window.HOME_HERO = (function () {
   document.addEventListener('abhyas:lang', render);
   document.addEventListener('abhyas:progress', render);
 
-  return { render, continueLast };
+  return { render, refreshNext, continueLast };
 })();

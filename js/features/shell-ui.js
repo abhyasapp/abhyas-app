@@ -90,17 +90,18 @@ window.BN = {
   }
 };
 
-/* An unfinished practice run or a timed exam is announced in two places: a dot
-   on the Practice tab, so it is visible from every screen, and a banner at the
-   top of the Practice screen, so tapping the dot lands on the button itself
-   instead of a chapter picker. Both read the state Home's Next up card uses. */
+/* An unfinished practice run or a timed exam is announced in two more places: a
+   dot on the Practice tab, so it is visible from every screen, and a banner at
+   the top of the Practice screen, so tapping the dot lands on the button itself
+   instead of a chapter picker. Both read the same NEXTUP.pick() the hero
+   renders, and the hero is repainted from here, so the dot, the banner and the
+   button on Home always describe one run. A finished run, an expired one or one
+   started for another account is announced by none of them. */
 window.RESUME_UI = {
   pending(){
     try {
-      if (typeof QUIZ !== 'undefined' && QUIZ.examSnapshot && QUIZ.examSnapshot()) return 'exam';
-    } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
-    try {
-      if (typeof PRACTICE_RESUME !== 'undefined' && PRACTICE_RESUME.valid && PRACTICE_RESUME.valid()) return 'practice';
+      const it = (typeof NEXTUP !== 'undefined' && NEXTUP.pick) ? NEXTUP.pick() : null;
+      if (it && (it.tag === 'Exam' || it.tag === 'Practice')) return it.tag;
     } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
     return '';
   },
@@ -111,16 +112,19 @@ window.RESUME_UI = {
     const tab = $('bn-study');
     if (tab) tab.classList.toggle('has-resume', !!kind);
     this._banner(kind);
+    try { if (typeof HOME_HERO !== 'undefined' && HOME_HERO.refreshNext) HOME_HERO.refreshNext(); }
+    catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
   },
-  /* Reuse the Home card's wording, so the same run is never described twice in
-     two different ways. Reading and chapter positions stay on Home only. */
+  /* Reuse the hero's wording, so the same run is never described twice in two
+     different ways. Reading and chapter positions are not announced here. */
   _banner(kind){
     const slot = $('on-resume-slot');
     if (!slot) return;
+    if (!kind) { slot.innerHTML = ''; return; }
     let item = null;
-    try { item = (kind && typeof NEXTUP !== 'undefined') ? NEXTUP.pick() : null; }
+    try { item = (typeof NEXTUP !== 'undefined') ? NEXTUP.pick() : null; }
     catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
-    if (!item || (item.tag !== 'Exam' && item.tag !== 'Practice')) { slot.innerHTML = ''; return; }
+    if (!item) { slot.innerHTML = ''; return; }
     slot.innerHTML =
       '<section class="card" style="border-color:var(--accent-line);background:var(--accent-soft)">' +
         '<div class="card-hd"><h3><i class="ph ' + item.icon + '"></i> ' + esc(item.title) + '</h3>' +

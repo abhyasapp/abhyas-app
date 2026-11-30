@@ -53,6 +53,105 @@ describe('Home next up', () => {
       .toBe('PRACTICE_RESUME.start()');
   });
 
+  it('dot, banner and hero describe the same run', async () => {
+    const res = await p.ev(`
+      localStorage.setItem('abhyas_practice_snap', JSON.stringify({
+        username: 'nextup_test', ch: 'Surveying', qs: ${JSON.stringify(QUESTIONS)},
+        ans: [0, 1, null], idx: 2, savedAt: Date.now(), scope: null
+      }));
+      localStorage.removeItem('abhyas_exam_snap');
+      S.quiz = null;
+      HOME_HERO.render(); RESUME_UI.render();
+      const b = document.querySelector('#on-resume-slot .btn');
+      ({
+        heroCta: document.querySelector('#home-hero .hh-cta').textContent.trim(),
+        heroGo: document.querySelector('#home-hero .hh-cta').getAttribute('data-on-click'),
+        bannerCta: b ? b.textContent.trim() : '',
+        bannerGo: b ? b.getAttribute('data-on-click') : '',
+        bannerText: document.getElementById('on-resume-slot').textContent,
+        dot: document.getElementById('bn-resume-dot').hidden
+      })
+    `);
+    expect(res.heroCta).toContain('Continue at Q3');
+    expect(res.heroGo).toBe('PRACTICE_RESUME.start()');
+    expect(res.bannerText).toContain('Unfinished practice');
+    expect(res.bannerCta).toBe(res.heroCta);
+    expect(res.bannerGo).toBe(res.heroGo);
+    expect(res.dot).toBe(false);
+  });
+
+  it('an unfinished exam outranks a practice run on every surface', async () => {
+    const res = await p.ev(`
+      QUIZ._doStart(${JSON.stringify(QUESTIONS)}, 'exam', 'Next up exam', false, {});
+      S.quiz.idx = 1; QUIZ._snapshotExam(true); S.quiz = null;
+      localStorage.setItem('abhyas_practice_snap', JSON.stringify({
+        username: 'nextup_test', ch: 'Surveying', qs: ${JSON.stringify(QUESTIONS)},
+        ans: [0, null, null], idx: 1, savedAt: Date.now(), scope: null
+      }));
+      HOME_HERO.render(); RESUME_UI.render();
+      ({
+        hero: document.getElementById('home-hero').textContent,
+        banner: document.getElementById('on-resume-slot').textContent,
+        dot: document.getElementById('bn-resume-dot').hidden
+      })
+    `);
+    expect(res.hero).toContain('Unfinished exam');
+    expect(res.hero).not.toContain('Unfinished practice');
+    expect(res.banner).toContain('Unfinished exam');
+    expect(res.banner).not.toContain('Unfinished practice');
+    expect(res.dot).toBe(false);
+  });
+
+  it('repaints the hero when a run arrives while Home is open', async () => {
+    const res = await p.ev(`
+      localStorage.removeItem('abhyas_practice_snap');
+      localStorage.removeItem('abhyas_exam_snap');
+      S.quiz = null; S.prog = { total: 0, correct: 0, sessions: [] };
+      HOME_HERO.render(); RESUME_UI.render();
+      const before = document.getElementById('home-hero').textContent;
+      localStorage.setItem('abhyas_practice_snap', JSON.stringify({
+        username: 'nextup_test', ch: 'Surveying', qs: ${JSON.stringify(QUESTIONS)},
+        ans: [0, 1, null], idx: 2, savedAt: Date.now(), scope: null
+      }));
+      RESUME_UI.render();
+      ({
+        before: before, after: document.getElementById('home-hero').textContent,
+        lines: document.querySelectorAll('#home-hero .hh-next').length,
+        ctas: document.querySelectorAll('#home-hero .hh-cta').length
+      })
+    `);
+    expect(res.before).toContain('Pick a chapter');
+    expect(res.after).toContain('Continue at Q3');
+    expect(res.lines).toBe(1);
+    expect(res.ctas).toBe(1);
+  });
+
+  it('announces nothing for a run saved for another account', async () => {
+    const res = await p.ev(`
+      localStorage.setItem('abhyas_practice_snap', JSON.stringify({
+        username: 'someone_else', ch: 'Surveying', qs: ${JSON.stringify(QUESTIONS)},
+        ans: [0, null, null], idx: 1, savedAt: Date.now(), scope: null
+      }));
+      localStorage.removeItem('abhyas_exam_snap');
+      S.quiz = null; S.prog = { total: 0, correct: 0, sessions: [] };
+      HOME_HERO.render(); RESUME_UI.render();
+      const out = {
+        heroLine: !!document.querySelector('#home-hero .hh-next'),
+        banner: document.getElementById('on-resume-slot').innerHTML,
+        dot: document.getElementById('bn-resume-dot').hidden
+      };
+      /* Leave a run of this account behind for the tests that follow. */
+      localStorage.setItem('abhyas_practice_snap', JSON.stringify({
+        username: 'nextup_test', ch: 'Surveying', qs: ${JSON.stringify(QUESTIONS)},
+        ans: [0, null, null], idx: 1, savedAt: Date.now(), scope: null
+      }));
+      out
+    `);
+    expect(res.heroLine).toBe(false);
+    expect(res.banner).toBe('');
+    expect(res.dot).toBe(true);
+  });
+
   it('keeps the old resume slots out and dots the Practice tab instead', async () => {
     await p.ev('RESUME_UI.render()');
     expect(await p.ev(`document.getElementById('home-resume-legacy')`)).toBeNull();

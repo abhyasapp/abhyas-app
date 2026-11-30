@@ -16,12 +16,26 @@ const LS = {
   USER: 'abhyas_session',
 };
 
-let store, S, saved, mergeImpl, g, PSYNC;
+let store, S, saved, mergeImpl, netImpl, g, PSYNC;
+
+const practice = {
+  KEY: 'abhyas_practice_snap',
+  SIZE_CEILING: 500 * 1024,
+  get(){ try { const r = store.get('abhyas_practice_snap'); return r ? JSON.parse(r) : null; } catch { return null; } },
+  valid(){
+    const s = practice.get();
+    if (!s || !s.username || !Array.isArray(s.qs)) return null;
+    if (!S.user || S.user.username !== s.username) return null;
+    return Date.now() - (Number(s.savedAt) || 0) > 30 * DAY ? null : s;
+  },
+  _dot(){}
+};
 
 function reset() {
   store = new Map();
   saved = [];
   mergeImpl = (local, remote) => remote;
+  netImpl = async () => ({ json: async () => ({ success: false }) });
   S = {
     user: { username: 'ram', token: 't' },
     online: true, forcedOffline: false,
@@ -43,6 +57,10 @@ beforeEach(() => {
   reset();
   g = loadGlobals(['js/core/psync.js'], {
     localStorage, LS, S, setTimeout, clearTimeout,
+    netFetch: (...args) => netImpl(...args),
+    toast: () => {},
+    APPS: 'https://apps.example/',
+    PRACTICE_RESUME: practice,
     _save: (k, v) => { saved.push([k, v]); store.set(k, JSON.stringify(v)); return true; },
     mergeSyncData: (local, remote) => mergeImpl(local, remote),
     syncDecode: async v => (typeof v === 'string' ? JSON.parse(v) : v),
@@ -147,6 +165,67 @@ describe('payload sent to the server', () => {
     g.SPRINT_LOG = { exportForSync: () => ({ days: { '2026-02-10': { q: 10 } } }) };
     expect(PSYNC._syncPayloadForServer().sprintLog).toBeTruthy();
     expect(PSYNC._syncPayloadForServer({ noLog: true }).sprintLog).toBeUndefined();
+  });
+});
+
+describe('an unfinished run follows the student between devices', () => {
+  const run = (over) => ({
+    username: 'ram', ch: 'Surveying', qs: [{ q: 'a' }, { q: 'b' }],
+    ans: [1, null], idx: 1, savedAt: Date.now(), ...over
+  });
+
+  it('adopts a newer run on a normal pull even though this device has progress', async () => {
+    store.set('abhyas_practice_snap', JSON.stringify(run({ savedAt: Date.now() - 3600000 })));
+    const remote = run({ savedAt: Date.now() });
+    netImpl = async () => ({ json: async () => ({ success: true, updatedAt: 'r2', data: JSON.stringify({ snap: remote }) }) });
+
+    await PSYNC.pullRun();
+
+    expect(JSON.parse(store.get('abhyas_practice_snap')).savedAt).toBe(remote.savedAt);
+    /* Only the run moved: the lists were never merged and no revision claimed. */
+    expect(S.prog.total).toBe(10);
+    expect(PSYNC._rev()).toBe('');
+  });
+
+  it('never asks while a run on this device was saved minutes ago', async () => {
+    let calls = 0;
+    netImpl = async () => { calls++; return { json: async () => ({ success: false }) }; };
+    store.set('abhyas_practice_snap', JSON.stringify(run({ savedAt: Date.now() - 60000 })));
+
+    await PSYNC.pullRun();
+
+    expect(calls).toBe(0);
+  });
+
+  it('asks once per launch, not on every render', async () => {
+    let calls = 0;
+    netImpl = async () => { calls++; return { json: async () => ({ success: false }) }; };
+
+    await PSYNC.pullRun();
+    await PSYNC.pullRun();
+
+    expect(calls).toBe(1);
+  });
+
+  it('ignores a run saved for another account', async () => {
+    const mine = run({ savedAt: Date.now() - 3600000 });
+    store.set('abhyas_practice_snap', JSON.stringify(mine));
+    netImpl = async () => ({ json: async () => ({ success: true, data: JSON.stringify({ snap: run({ username: 'sita' }) }) }) });
+
+    await PSYNC.pullRun();
+
+    expect(JSON.parse(store.get('abhyas_practice_snap')).username).toBe('ram');
+  });
+
+  it('does not revive an older run from the cloud', async () => {
+    const mine = run({ savedAt: Date.now() - 3600000 });
+    store.set('abhyas_practice_snap', JSON.stringify(mine));
+    netImpl = async () => ({ json: async () => ({ success: true, data: JSON.stringify({ snap: run({ savedAt: Date.now() - 7200000 }) }) }) });
+
+    /* The fresh-run guard is for pullRun; the age rule itself is tested here. */
+    await PSYNC._pull(false, { snapOnly: true });
+
+    expect(JSON.parse(store.get('abhyas_practice_snap')).savedAt).toBe(mine.savedAt);
   });
 });
 

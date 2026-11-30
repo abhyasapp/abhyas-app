@@ -13,6 +13,10 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.81', date: '2026-11-30', title: 'Your unfinished run follows you', items: [
+      { icon: 'ph-arrow-clockwise', title: 'Start on one device, continue on another', text: 'The app now asks the cloud for an unfinished practice run once each time it opens, so a run started on your phone continues at the same question on a laptop — not only when the two copies collide.' },
+      { icon: 'ph-device-mobile', title: 'One promise, three places', text: 'The button on Home, the banner on Practice and the dot on the tab are drawn from one answer, so they can no longer point at different runs. If you finished the run, or it expired, none of them mentions it.' }
+    ] },
     { version: '2.80', date: '2026-11-30', title: 'One next step, one progress card', items: [
       { icon: 'ph-play-circle', title: 'One button that knows where you stopped', text: 'The hero now carries the single next action — an unfinished exam, an unfinished run, a page you were reading or the chapter you opened last — so Home no longer offers a Continue button above a card that says something different.' },
       { icon: 'ph-chart-bar', title: 'Progress lives in one place', text: 'Streak, accuracy and this week stay on Home; your pace, achievements and the weekly board moved to Progress, where the rest of your numbers already are. The rail is shorter and the same number is never reported twice.' },

@@ -231,6 +231,7 @@ const AUTH = {
     if (typeof APP !== 'undefined' && APP.init) APP.init();
     if (typeof TUTORIAL !== 'undefined' && TUTORIAL.maybeAutoOpen) TUTORIAL.maybeAutoOpen(user);
     if (typeof PSYNC !== 'undefined' && PSYNC.pullIfEmpty) PSYNC.pullIfEmpty();
+    if (typeof PSYNC !== 'undefined' && PSYNC.pullRun) PSYNC.pullRun();
     if (typeof TT !== 'undefined' && TT._startReminderChecker) TT._startReminderChecker();
     if (typeof PUSH !== 'undefined' && PUSH.silentRefresh) PUSH.silentRefresh();
     if (typeof WEEKLY !== 'undefined' && WEEKLY.init) WEEKLY.init();
