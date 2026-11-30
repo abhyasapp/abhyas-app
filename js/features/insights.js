@@ -87,6 +87,133 @@ window.INSIGHTS = {
   }
 };
 
+/* ── Pace ────────────────────────────────────────────────────────────────────
+   A timed test in this app allows 90 seconds a question
+   (js/features/quiz-engine.js), and every session already stores how long it
+   took, so the app can say how much of that clock you use and whether the
+   speed is costing accuracy. Loksewa papers are lost to pacing as often as to
+   knowledge, and until now no screen mentioned time at all.
+   Timed tests are the only honest figure for this: practice time runs through
+   reading the explanation, so it would understate how fast you answer. */
+window.PACE = {
+  BUDGET: 90,
+  WINDOW_DAYS: 90,
+  MIN_SEC: 20,
+  MIN_TOTAL: 5,
+
+  _list(examOnly){
+    const since = Date.now() - this.WINDOW_DAYS * 86400000;
+    const sessions = (S.prog && Array.isArray(S.prog.sessions)) ? S.prog.sessions : [];
+    return sessions.filter(s =>
+      s && (Number(s.at) || 0) >= since &&
+      (Number(s.durationSec) || 0) >= this.MIN_SEC &&
+      (Number(s.total) || 0) >= this.MIN_TOTAL &&
+      (!examOnly || s.mode === 'exam'));
+  },
+
+  _sum(list){
+    let q = 0, sec = 0, cor = 0;
+    list.forEach(s => {
+      q += Number(s.total) || 0;
+      sec += Number(s.durationSec) || 0;
+      cor += Number(s.correct) || 0;
+    });
+    return { q, sec, cor };
+  },
+
+  data(){
+    const exam = this._list(true);
+    const all = this._list(false);
+    const timed = exam.length >= 2;
+    const base = timed ? exam : all;
+    const t = this._sum(base);
+    if (!t.q || !t.sec) return { kind: 'none', sessions: all.length, timed: exam.length, q: 0 };
+    const perQ = Math.round(t.sec / t.q);
+    const share = t.sec / (t.q * this.BUDGET);
+    const accuracy = Math.round((t.cor / t.q) * 100);
+    return {
+      kind: timed ? 'timed' : 'practice', sessions: all.length, timed: exam.length,
+      q: t.q, perQ, share, accuracy,
+      verdict: this.verdict({ timed, perQ, share, accuracy })
+    };
+  },
+
+  /* Four honest readings of speed against accuracy, because "slow" is only a
+     problem when it buys accuracy and "fast" only a problem when it does not. */
+  verdict(d){
+    const sharePct = Math.round(d.share * 100);
+    if (!d.timed) {
+      return 'Practice time includes reading the answer, so it overstates how long a question takes. A timed test measures your real pace \u2014 your accuracy is ' + d.accuracy + '%.';
+    }
+    const right = d.accuracy >= 60, quick = d.share <= 0.8;
+    if (right && quick)  return 'Right and quick: ' + d.accuracy + '% right using ' + sharePct + '% of the clock. Hold this pace.';
+    if (right && !quick) return 'Right but slow: ' + sharePct + '% of the clock for ' + d.accuracy + '% right, so a longer paper would run you out of time. Practise this chapter against the clock.';
+    if (!right && quick) return 'Quick but wrong: ' + sharePct + '% of the clock and ' + d.accuracy + '% right. One more read of the question is cheaper than a wrong answer.';
+    return 'Rushed: ' + d.accuracy + '% right using ' + sharePct + '% of the clock. Slow down until accuracy clears 60% before pushing the pace.';
+  },
+
+  /* The chapters where the clock goes, so the advice is "this chapter", not "go
+     faster". Only chapters with a real number of questions appear. */
+  slowest(n){
+    const exam = this._list(true);
+    const list = exam.length >= 2 ? exam : this._list(false);
+    const map = {};
+    list.forEach(s => {
+      const name = s.chapterKey || s.chapter;
+      if (!name) return;
+      const r = map[name] || (map[name] = { name: name, q: 0, sec: 0, cor: 0 });
+      r.q += Number(s.total) || 0;
+      r.sec += Number(s.durationSec) || 0;
+      r.cor += Number(s.correct) || 0;
+    });
+    return Object.keys(map).map(k => map[k])
+      .filter(r => r.q >= 10 && r.sec > 0)
+      .map(r => ({ name: r.name, perQ: Math.round(r.sec / r.q), accuracy: Math.round((r.cor / r.q) * 100) }))
+      .sort((a, b) => b.perQ - a.perQ)
+      .slice(0, (n || 3));
+  },
+
+  render(){
+    const box = document.getElementById('pace-card');
+    if (!box) return;
+    const d = this.data();
+    if (d.kind === 'none') {
+      box.innerHTML = (S.prog && S.prog.total)
+        ? '<section class="card"><div class="card-hd"><h3><i class="ph ph-timer"></i> Your pace</h3></div>' +
+            '<p class="t-foot" style="margin-bottom:var(--sp-3);line-height:1.5">Nothing has been timed yet, so there is no pace to show. A timed test records how long each paper takes you.</p>' +
+            '<button class="btn btn-secondary" type="button" data-on-click="ON.start(\'exam\')"><i class="ph ph-timer"></i> Take a timed test</button></section>'
+        : '';
+      return;
+    }
+    const used = Math.max(2, Math.min(100, Math.round(d.share * 100)));
+    const barColor = d.share > 0.95 ? 'var(--danger)' : d.share > 0.8 ? 'var(--warning)' : 'var(--success)';
+    const rows = this.slowest(3);
+
+    box.innerHTML =
+        '<section class="card">' +
+          '<div class="card-hd"><h3><i class="ph ph-timer"></i> Your pace</h3>' +
+            '<span class="ctag ta">' + (d.kind === 'timed' ? d.timed + ' timed test' + (d.timed === 1 ? '' : 's') : 'practice only') + '</span></div>' +
+          '<div class="stats-row" style="margin-bottom:var(--sp-3)">' +
+            '<div class="scard"><div class="sv ta2">' + d.perQ + 's</div><div class="stat-lbl">Per question</div></div>' +
+            '<div class="scard"><div class="sv">' + Math.round(d.share * 100) + '%</div><div class="stat-lbl">Of the clock</div></div>' +
+            '<div class="scard"><div class="sv ' + (d.accuracy >= 60 ? 'tc2' : 'tb2') + '">' + d.accuracy + '%</div><div class="stat-lbl">Right</div></div>' +
+          '</div>' +
+          '<div class="pb" title="' + used + '% of the ' + this.BUDGET + ' seconds a question"><div class="pb-f" style="width:' + used + '%;background:' + barColor + '"></div></div>' +
+          '<p class="t-foot" style="margin-top:var(--sp-2);line-height:1.5">' + esc(d.verdict) + '</p>' +
+          (rows.length
+            ? '<div class="rows" style="margin-top:var(--sp-2)">' + rows.map(r =>
+                '<div class="row" style="padding:.45rem 0;border-top:1px solid var(--sep-soft)">' +
+                  '<span class="grow" style="font-size:.8rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">' + esc(r.name) + '</span>' +
+                  '<span class="mono" style="font-size:.75rem;color:var(--ink-2)">' + r.perQ + 's \u00b7 ' + r.accuracy + '%</span>' +
+                '</div>').join('') + '</div>'
+            : '') +
+          (d.kind !== 'timed'
+            ? '<button class="btn btn-secondary" style="margin-top:var(--sp-3)" type="button" data-on-click="ON.start(\'exam\')"><i class="ph ph-timer"></i> Take a timed test</button>'
+            : '') +
+        '</section>';
+  }
+};
+
 window.READINESS = {
   render(){
     const card = $('readiness-card');

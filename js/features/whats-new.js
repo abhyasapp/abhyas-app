@@ -13,6 +13,12 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.84', date: '2026-11-30', title: 'Where your next marks are, and how fast you answer', items: [
+      { icon: 'ph-target', title: 'The next chapter is the one worth the most marks', text: 'Home\u2019s button used to end at \u201cpick a chapter\u201d once there was nothing to resume. It now names the chapter with the most marks at stake in your paper \u2014 the marks that group carries in the scheme, times the gap in your accuracy \u2014 and starts it. Progress \u203a Trends shows the whole ranking, which you can sort by best gap or weakest first.' },
+      { icon: 'ph-scales', title: 'A single wrong answer no longer tops the list', text: 'Accuracy is now adjusted for how little evidence stands behind it, so a chapter you tried once is not ranked as if you had failed it forty times, and a chapter nobody has opened counts as half its marks at stake rather than all of them.' },
+      { icon: 'ph-timer', title: 'Your pace, in seconds a question', text: 'A timed test in Abhyas allows 90 seconds a question, and Progress \u203a Trends now says how much of that clock you actually use, whether the speed is buying accuracy or costing it, and which chapters take the longest. A paper is lost to pacing as often as to knowledge, so the card gives one sentence of advice instead of a chart.' },
+      { icon: 'ph-bug', title: 'Quiet failures now reach the log', text: 'Errors that were caught and swallowed, and requests that failed on every server, used to vanish. Both now send one deduplicated line each \u2014 the file, the message and the app version, never your answers or anything you typed \u2014 so a screen that breaks for everybody is found in hours instead of releases.' }
+    ] },
     { version: '2.83', date: '2026-11-30', title: 'An honest forecast, and a shorter Home', items: [
       { icon: 'ph-target', title: 'A prediction needs a timed test', text: 'Practice on its own can describe how you practise, not how you would score in the exam. Until you take one timed test, Progress shows your practice accuracy and a button to take it, instead of a score you have never earned. The \u00b1 range now widens when there is little to go on, and confidence is never better than the number of sessions allows.' },
       { icon: 'ph-books', title: 'A new account sees one way to start', text: 'An empty Progress page used to show four zeros above a locked score. It now shows one card that says what appears here and a button to open the first chapter.' },

@@ -4,7 +4,7 @@
    MUST load EXACTLY ONCE (do not reference from any shim or app.js).
    ═══════════════════════════════════════════════════════════════════════ */
 
-const APP_VERSION = '2.83';
+const APP_VERSION = '2.84';
 window.APP_VERSION = APP_VERSION;
 
 /* The page (HTML) and its scripts must come from the same deploy. On a slow
@@ -93,9 +93,14 @@ function abhyasTimeoutFor(kind) {
 window.abhyasTimeoutFor = abhyasTimeoutFor;
 
 /* Every catch block that has nothing useful to do reports here instead of
-   vanishing. Silent by default (a blocked localStorage read or an offline CDN
-   request is normal); set localStorage.abhyas_debug = '1' to see them. */
+   vanishing. Silent on screen (a blocked localStorage read or an offline CDN
+   request is normal); set localStorage.abhyas_debug = '1' to also see them in
+   the console. The ones that are not routine are queued for the crash log by
+   js/core/crash-report.js, deduped and capped, so a screen that starts
+   throwing on every tap shows up in the log within a day. */
 window.warnCaught = function (where, err) {
-  if (!window.ABHYAS_DEBUG) return;
-  console.warn('[caught ' + where + ']', err);
+  if (window.ABHYAS_DEBUG) console.warn('[caught ' + where + ']', err);
+  try {
+    if (window.CLIENT_LOG && window.CLIENT_LOG.caught) window.CLIENT_LOG.caught(where, err);
+  } catch (e) { /* reporting must never throw */ }
 };

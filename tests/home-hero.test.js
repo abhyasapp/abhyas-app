@@ -44,12 +44,29 @@ describe('home hero', () => {
     expect(html).not.toContain("UI.go('online')");
   });
 
-  it('offers "Pick a chapter" when this device has no history at all', async () => {
+  it('names the chapter worth the most marks when this device has no history at all', async () => {
     const html = await p.ev(`(() => {
       S.user = { name: 'Sita', token: 't' };
       S.stk = { days: [], last: '' };
       S.prog = { total: 0, correct: 0, sessions: [] };
       HOME_HERO.render();
+      return document.getElementById('home-hero').innerHTML;
+    })()`);
+    expect(html).toContain('MARKS_MAP.start(');
+    expect(html).toContain('Start with');
+    expect(html).toContain('marks at stake');
+    expect(html).not.toContain('Continue');
+  });
+
+  it('falls back to "Pick a chapter" when there is no scheme to rank', async () => {
+    const html = await p.ev(`(() => {
+      S.user = { name: 'Sita', token: 't' };
+      S.stk = { days: [], last: '' };
+      S.prog = { total: 0, correct: 0, sessions: [] };
+      const real = MARKS_MAP.next;
+      MARKS_MAP.next = () => null;
+      HOME_HERO.render();
+      MARKS_MAP.next = real;
       return document.getElementById('home-hero').innerHTML;
     })()`);
     expect(html).toContain("UI.go('online')");

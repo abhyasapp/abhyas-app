@@ -4,11 +4,25 @@
 // data/chapters-data.js (ChapterData), core/loksewa.js (via LKS),
 // features/chapter-stats.js (CHAPSTATS), features/syllabus.js (LKS).
 // CH_GRID and WRONGBY are referenced at call time only.
+//
+// The card had no slot on any page after the 2.80 Home cleanup, so the ranking
+// existed but nothing ever asked it anything. Progress > Trends paints it
+// again, and next() is what Home's hero offers when there is no run to resume.
 
 const MARKS_MAP = {
   CACHE_MS: 5000,
+  /* Evidence, in questions, before an accuracy figure is taken at face value.
+     One wrong answer used to read as 0% and put a chapter at the top of the
+     "highest return" list on the strength of a single guess. */
+  ACC_PRIOR: 8,
   _cache: { at: 0, rows: [] },
   _sort: 'gap',
+
+  /* Accuracy pulled towards a coin flip by how little has been tried: 0.5 for a
+     chapter nobody has opened, and the observed rate once there is evidence. */
+  _adj(correct, attempted){
+    return (Number(correct) + this.ACC_PRIOR * 0.5) / (Number(attempted) + this.ACC_PRIOR);
+  },
 
   _name(ref){
     try { return ChapterData.chapterName(ref.lv, ref.ch) || ref.ch; } catch (e) { return ref.ch; }
@@ -92,7 +106,7 @@ const MARKS_MAP = {
           attempted: stats.attempted,
           accuracy: stats.accuracy,
           wrong: wrong,
-          score: Math.round(marks * (1 - stats.accuracy) * 10) / 10
+          score: Math.round(marks * (1 - this._adj(stats.correct, stats.attempted)) * 10) / 10
         });
       });
 
@@ -123,6 +137,24 @@ const MARKS_MAP = {
   },
 
   best(){ return this._sortRows(this.rows().filter(r => r.marks > 0))[0] || null; },
+
+  /* The next study block, described the way NEXTUP describes one, so Home's
+     single primary action can be "the chapter worth the most marks" when
+     there is no unfinished run, exam or reading position to return to. */
+  next(){
+    const r = this.best();
+    if(!r || !(r.marks > 0)) return null;
+    const ident = v => String(v == null ? '' : v).replace(/[^A-Za-z0-9_-]/g, '');
+    const pct = Math.round(r.accuracy * 100);
+    return {
+      icon:'ph-target', tag:'Marks',
+      title: r.attempted ? r.name + ' carries the most marks' : 'Start with ' + r.name,
+      sub: esc(r.marks + ' marks at stake \u00b7 ' +
+        (r.attempted ? pct + '% on ' + r.attempted + ' question' + (r.attempted === 1 ? '' : 's') : 'not started yet') + '.'),
+      cta:'Study ' + r.name,
+      go:"MARKS_MAP.start('" + ident(r.lv) + "','" + ident(r.ch) + "')"
+    };
+  },
 
   _groups(rows){
     const seen = new Set();

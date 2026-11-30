@@ -306,6 +306,18 @@ async function netFetch(url, opts, timeoutMs) {
     }
   }
 
+  /* Worth a line in the crash log: the app is running but nothing it asks for
+     is arriving. Action names only — never the query, which can carry a token. */
+  try {
+    if (window.CLIENT_LOG && window.CLIENT_LOG.net) {
+      window.CLIENT_LOG.net({
+        action: routing.action || '',
+        status: (primaryErr && primaryErr.message) || 'down',
+        why: 'both backends'
+      });
+    }
+  } catch (e) { window.warnCaught && window.warnCaught('js/core/net.js', e); }
+
   throw primaryErr || new Error('Could not reach the server — both backends are unavailable.');
 }
 

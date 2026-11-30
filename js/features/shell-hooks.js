@@ -220,7 +220,13 @@
         if (el) el.hidden = (t !== name);
       });
       try {
-        if (name === 'heatmap' && typeof HEATMAP !== 'undefined') HEATMAP.render();
+        if (name === 'heatmap') {
+          if (typeof HEATMAP !== 'undefined') HEATMAP.render();
+          /* The marks ranking and the pace card live on this tab; they were
+             only ever drawn on Home, which no longer has the room. */
+          if (typeof MARKS_MAP !== 'undefined' && MARKS_MAP.render) MARKS_MAP.render();
+          if (typeof PACE !== 'undefined' && PACE.render) PACE.render();
+        }
         if (name === 'coverage' && typeof SERVER_PROG !== 'undefined') SERVER_PROG.load(false);
         if (name === 'accuracy') {
           if (typeof PROG !== 'undefined' && typeof PROG.render === 'function') PROG.render();

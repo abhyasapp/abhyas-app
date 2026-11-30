@@ -114,9 +114,22 @@ window.HOME_HERO = (function () {
 
   /* The button and the sentence under it, built in one place so the full render
      and the in-place refresh can never disagree about what comes next. */
+  /* With nothing to resume, name the chapter whose marks are worth the most
+     (exam weight x the gap in accuracy) rather than a bare "Pick a chapter".
+     It sits below the continue branch because getting back to the chapter you
+     were in is more immediate than a suggestion; MARKS_MAP also paints the
+     whole ranking on Progress > Trends. */
+  function marksNext() {
+    try {
+      if (typeof MARKS_MAP !== 'undefined' && MARKS_MAP.next) return MARKS_MAP.next();
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/home-hero.js', e); }
+    return null;
+  }
+
   function nextBlock() {
-    const next = nextAction();
-    const last = lastRef();
+    let next = nextAction();
+    const last = next ? null : lastRef();
+    if (!next && !last) next = marksNext();
 
     /* The sentence under the button explains it, so it is attached to the
        button for screen readers instead of being read as unrelated text. */
