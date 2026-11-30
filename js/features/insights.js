@@ -87,60 +87,6 @@ window.INSIGHTS = {
   }
 };
 
-window.PACE = {
-  render(){
-    const el = $('hs-time');
-    if (!el || !el.parentElement) return;
-    let pace = null;
-    try { pace = PACE._compute(); } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
-    let line = el.parentElement.querySelector('.pace-line');
-    if (!line) {
-      line = document.createElement('span');
-      line.className = 'pace-line';
-      el.parentElement.appendChild(line);
-    }
-    if (!pace) { line.textContent = ''; return; }
-
-    /* First run: "300 min behind your weekly pace" scolds someone who has not
-       studied yet. An empty state should say how to start, not how far behind
-       they are. */
-    const sessions = (S.prog && Array.isArray(S.prog.sessions)) ? S.prog.sessions : [];
-    if (!sessions.length) {
-      line.innerHTML = ' \u00b7 <span class="on-track"><i class="ph ph-play-circle"></i> start your first session to set a pace</span>';
-      return;
-    }
-
-    if (pace.onTrack) {
-      line.innerHTML = ' \u00b7 <span class="on-track"><i class="ph ph-check-circle"></i> on pace for your target</span>';
-    } else {
-      const gap = Math.max(1, Math.round((pace.target - pace.actual) / 60));
-      line.innerHTML = ' \u00b7 <span class="behind"><i class="ph ph-warning-circle"></i> ' + gap + ' min behind your weekly pace</span>';
-    }
-  },
-  _compute(){
-    /* A brand-new account has no history, so "behind pace" would be a scolding on day one. */
-    if (!((S.prog && S.prog.sessions) || []).length) return null;
-    const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
-    let actualSec = 0;
-    ((S.prog && S.prog.sessions) || []).forEach(s => {
-      if (s && Number(s.at) >= weekAgo) actualSec += (Number(s.durationSec) || 0);
-    });
-    let targetSec = 5 * 3600;
-    try {
-      const v = (typeof EXAM_DATE !== 'undefined' && EXAM_DATE.get) ? EXAM_DATE.get() : '';
-      if (v) {
-        const p = v.split('-').map(Number);
-        const target = new Date(p[0], p[1] - 1, p[2]).getTime();
-        if (!isNaN(target)) {
-          const days = Math.max(1, Math.round((target - Date.now()) / 86400000));
-          targetSec = Math.min(20 * 3600, Math.max(3 * 3600, (120 * 3600) / Math.max(7, days) * 7));
-        }
-      }
-    } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
-    return { actual: actualSec, target: targetSec, onTrack: actualSec >= targetSec * 0.85 };
-  }
-};
-
 window.READINESS = {
   render(){
     const card = $('readiness-card');

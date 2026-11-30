@@ -4,7 +4,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect } from 'vitest';
-import { ROOT, loadGlobals } from './helpers/load-globals.js';
+import { ROOT } from './helpers/load-globals.js';
 
 const read = (f) => fs.readFileSync(path.join(ROOT, f), 'utf8');
 // The page's styles live in css/app.css; HTML assertions and CSS-rule assertions both read this combined text.
@@ -71,21 +71,6 @@ describe('accessible names and semantics', () => {
   });
   it('landing footer is a footer landmark', () => {
     expect(read('index.html')).toMatch(/<footer class="foot">/);
-  });
-});
-
-describe('weekly pace message', () => {
-  const sandbox = { S: { prog: { sessions: [] } }, $: () => null };
-  const g = loadGlobals(['js/features/insights.js'], sandbox);
-
-  it('says nothing to an account that has never studied', () => {
-    expect(g.PACE._compute()).toBeNull();
-  });
-  it('still reports pace once there is study history', () => {
-    sandbox.S.prog.sessions = [{ at: Date.now() - 3600_000, durationSec: 600 }];
-    const p = g.PACE._compute();
-    expect(p).not.toBeNull();
-    expect(p.onTrack).toBe(false);
   });
 });
 

@@ -6,7 +6,6 @@ const HOME = {
       /* The greeting, date and headline numbers are the hero's job
          (js/features/home-hero.js); this only refreshes the numbers that live
          in other cards. */
-      HOME.updateStats();
       HOME.updateBadges();
       if (typeof EXAM_MODE !== 'undefined') EXAM_MODE.render();
       if (typeof STREAK !== 'undefined') STREAK.renderBar();
@@ -15,32 +14,10 @@ const HOME = {
 
       if(typeof WEEKLY!=='undefined') WEEKLY._renderHomeCard();
       if(typeof SB_HINTS!=='undefined') SB_HINTS.refresh();
+      HOME._markSparse();
     } catch (e) {
       console.error('[HOME.render] Failed:', e);
     }
-  },
-
-  updateStats(){
-    const total = S.prog.total || 0, correct = S.prog.correct || 0, wrong = total - correct;
-    const pct = total ? Math.round((correct/total)*100) : 0;
-    const set = (id,v)=>{ const e=document.getElementById(id); if(e) e.textContent = v; };
-    set('hs-tot', total); set('hs-cor', correct); set('hs-wrg', wrong); set('hs-pct', pct+'%');
-    HOME._updateStudyTime();
-  },
-
-  _updateStudyTime(){
-    const el = document.getElementById('hs-time');
-    if(!el) return;
-    const weekAgo = Date.now() - 7*24*60*60*1000;
-    const totalSec = (S.prog.sessions||[])
-      .filter(s => s && s.at && s.at >= weekAgo)
-      .reduce((sum,s)=> sum + (Number(s.durationSec)||0), 0);
-    const hrs = Math.floor(totalSec/3600);
-    const mins = Math.round((totalSec%3600)/60);
-    
-    if (hrs > 0) el.textContent = `${hrs}h ${mins}m`;
-    else if (mins > 0) el.textContent = `${mins}m`;
-    else el.textContent = '0m';
   },
 
   updateBadges(){
@@ -62,6 +39,17 @@ const HOME = {
     
     const oldDueBadge = document.getElementById('nav-wr-due-badge');
     if(oldDueBadge){ oldDueBadge.textContent = dueWr; oldDueBadge.style.display = dueWr>0?'':'none'; }
+  },
+
+  /* The main column is only the doorway card until there is something to
+     continue or a timed card to show. Mark the dashboard so CSS can size
+     that card against the rail instead of leaving a near-empty column. */
+  _markSparse(){
+    const dash = document.querySelector('.home-dash');
+    const main = dash && dash.querySelector('.home-main');
+    if (!main) return;
+    const busy = [...main.children].some(el => el.classList && el.classList.contains('card') && !el.classList.contains('home-jump'));
+    dash.classList.toggle('is-sparse', !busy);
   },
 
   renderRecent(){

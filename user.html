@@ -176,19 +176,22 @@
             <!-- Always here: a new student has no history to continue, so the
                  main column would otherwise be empty on first open. -->
             <section class="card home-jump" aria-labelledby="home-jump-h">
-              <div class="card-hd"><h3 id="home-jump-h"><i class="ph ph-compass"></i> Jump into practice</h3></div>
+              <div class="card-hd"><h2 id="home-jump-h"><i class="ph ph-compass"></i> Jump into practice</h2></div>
               <div class="home-jump-grid">
                 <button class="home-jump-tile" type="button" data-on-click="UI.go('online')">
                   <i class="ph ph-books" aria-hidden="true"></i>
                   <b>Chapters</b><span>Every chapter, by level</span>
+                  <i class="ph ph-caret-right home-jump-chev" aria-hidden="true"></i>
                 </button>
                 <button class="home-jump-tile" type="button" data-on-click="UI.go('psycho')">
                   <i class="ph ph-shuffle" aria-hidden="true"></i>
                   <b>Mixed practice</b><span>Questions from everywhere</span>
+                  <i class="ph ph-caret-right home-jump-chev" aria-hidden="true"></i>
                 </button>
                 <button class="home-jump-tile" type="button" data-on-click="ON.start('exam')">
                   <i class="ph ph-note-pencil" aria-hidden="true"></i>
                   <b>Timed test</b><span>Under exam conditions</span>
+                  <i class="ph ph-caret-right home-jump-chev" aria-hidden="true"></i>
                 </button>
               </div>
             </section>

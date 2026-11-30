@@ -16,7 +16,7 @@ const PROG = {
     if(PROG._homePaint) return;
     const run = () => {
       PROG._homePaint = 0;
-      if (typeof HOME !== 'undefined') { HOME.updateStats(); HOME.updateBadges(); }
+      if (typeof HOME !== 'undefined') HOME.updateBadges();
     };
     PROG._homePaint = (typeof requestAnimationFrame === 'function')
       ? requestAnimationFrame(run)

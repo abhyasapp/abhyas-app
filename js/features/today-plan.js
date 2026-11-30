@@ -155,8 +155,6 @@ Object.assign(window.SPRINT = window.SPRINT || {}, {
 });
 
 window.TODAY_PLAN = {
-  _plan: null,
-
   _entries(){
     try {
       if (typeof CHAPSTATS === 'undefined' || !CHAPSTATS.entries) return [];
@@ -169,13 +167,6 @@ window.TODAY_PLAN = {
       .slice()
       .sort((a, b) => a.accuracy - b.accuracy)
       .slice(0, n);
-  },
-
-  _dueReview(){
-    try {
-      if (typeof REV === 'undefined' || !REV.dueWrong) return 0;
-      return REV.dueWrong().length;
-    } catch(e){ return 0; }
   },
 
   _resumeCtx(){
@@ -206,71 +197,15 @@ window.TODAY_PLAN = {
       { lv: ref.lv, ch: ref.ch, book: ref.book, sub: ref.subtopic, fid: ref.fid });
   },
 
-  render(){
-    const box = $('today-body');
-    if (!box) return;
-
-    const due = this._dueReview();
-    const weak = this._weakest(3);
-    const newRef = this._pickNew();
-    this._plan = { due, weak, newRef, total: 30 };
-
-    let html = '';
-    if (due > 0) {
-      html += '<div class="banner banner-warning"><i class="ph ph-repeat"></i><span>You have <b>' + due + '</b> review questions due.</span></div>';
-    }
-    if (weak.length) {
-      html += '<div class="t-foot mb2">Focus areas: ' + weak.map(w => '<b>' + esc(w.chapter) + '</b>').join(', ') + '</div>';
-    }
-    box.innerHTML = html;
-  },
-
-  _pickNew(){
-    try {
-      const all = ChapterData.allFileRefs();
-      const seen = new Set();
-      Object.keys(S.cov || {}).forEach(fid => {
-        const c = S.cov[fid];
-        if (c && c.a > 0) seen.add(fid);
-      });
-      const fresh = all.filter(r => !seen.has(r.fid));
-      if (!fresh.length) return null;
-      return fresh[Math.floor(Math.random() * fresh.length)];
-    } catch(e){ return null; }
-  },
-
+  /* The today card that carried the plan is gone, so a session is the daily
+     set Home offers: there is no plan to read and no partial plan to fall back from. */
   start(){
-    const p = this._plan;
-    if (!p) { QUIZ.daily(); return; }
-    if (p.due > 0 && typeof REV !== 'undefined' && REV.start) { REV.start('wr', 'flashcard', true); return; }
-    if (p.weak.length) {
-      const first = p.weak[0];
-      const ref = ChapterData.allFileRefs().find(r =>
-        ChapterData.chapterName(r.lv, r.ch) === first.chapter
-      );
-      if (ref) {
-        QUIZ.load(ref.fid, ref.key, 'flashcard',
-          ChapterData.chapterName(ref.lv, ref.ch) + ' \u2014 ' + ref.book,
-          { lv: ref.lv, ch: ref.ch, book: ref.book, sub: ref.subtopic, fid: ref.fid });
-        return;
-      }
-    }
-    if (p.newRef) {
-      const r = p.newRef;
-      QUIZ.load(r.fid, r.key, 'flashcard',
-        ChapterData.chapterName(r.lv, r.ch) + ' \u2014 ' + r.book,
-        { lv: r.lv, ch: r.ch, book: r.book, sub: r.subtopic, fid: r.fid });
-      return;
-    }
     QUIZ.daily();
   },
 
   quick5(){
     toast('Loading 5 questions\u2026', 1500);
-    const p = this._plan;
-    const refs = p && p.newRef
-      ? [p.newRef]
-      : (typeof ChapterData !== 'undefined' ? ChapterData.allFileRefs() : []).slice(0, 3);
+    const refs = (typeof ChapterData !== 'undefined' ? ChapterData.allFileRefs() : []).slice(0, 3);
     if (!refs.length) { toast('No content available yet.'); return; }
     (async () => {
       const all = [];

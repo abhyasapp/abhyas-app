@@ -1240,9 +1240,6 @@ body{
 .chap-verdict.ready .mark{color:var(--success)}
 .chap-verdict.needs .mark{color:var(--warning)}
 .chap-verdict.weak .mark{color:var(--danger)}
-.pace-line{display:inline;font-size:var(--fs-foot);color:var(--ink-2)}
-.pace-line .on-track{color:var(--success);font-weight:600}
-.pace-line .behind{color:var(--warning);font-weight:600}
 .img-fullscreen{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:10050;display:none;align-items:center;justify-content:center;padding:1rem}
 .img-fullscreen.show{display:flex}
 .img-fullscreen img{max-width:100%;max-height:100%;border-radius:var(--r-input);object-fit:contain;touch-action:pinch-zoom}
@@ -2391,6 +2388,21 @@ html.reduce-motion .skeleton::after{animation:none}
 @media (max-width:760px){.home-duo{grid-template-columns:1fr}}
 .home-duo > div{display:flex;min-width:0}
 .home-duo .card{width:100%;margin-bottom:0}
+/* Nothing to continue and no timed cards yet: the main column is only the
+   doorway card, so it fills the rail's height instead of leaving a column of
+   empty page beside it. */
+@media (min-width:1081px){
+  .home-dash.is-sparse{align-items:stretch}
+  .home-dash.is-sparse .home-jump{flex:1;display:flex;flex-direction:column;min-height:0}
+  .home-dash.is-sparse .home-jump-grid{flex:1;grid-template-columns:1fr;grid-auto-rows:1fr;gap:var(--sp-3)}
+  /* Each doorway becomes a full-width row: a larger icon, then the name and
+     caption, then a chevron, so a tall card reads as a list and not as three
+     thin strips with empty space beside them. */
+  .home-dash.is-sparse .home-jump-tile{grid-template-columns:auto minmax(0,1fr) auto;column-gap:var(--sp-4);padding:var(--sp-4) var(--sp-5);align-content:center}
+  .home-dash.is-sparse .home-jump-tile > .ph:not(.home-jump-chev){font-size:1.6rem;width:2rem;text-align:center}
+  .home-dash.is-sparse .home-jump-tile b{font-size:1.05rem}
+  .home-dash.is-sparse .home-jump-tile > .home-jump-chev{display:grid;place-items:center;grid-column:3;grid-row:1/span 2;font-size:1.1rem;color:var(--ink-3)}
+}
 #home-detail{margin-top:0;gap:var(--sp-4)}
 .home-rail .card{padding:var(--sp-4)}
 .home-rail .card-hd h3{font-size:var(--fs-callout)}
@@ -2460,6 +2472,7 @@ html.reduce-motion .skeleton::after{animation:none}
 .home-jump-tile .ph{grid-row:1/span 2;font-size:1.15rem;color:var(--accent)}
 .home-jump-tile b{font-size:var(--fs-body);font-weight:650;letter-spacing:-.01em}
 .home-jump-tile span{font-size:var(--fs-cap);color:var(--ink-3);overflow-wrap:anywhere}
+.home-jump-tile > .home-jump-chev{display:none}
 @media (prefers-reduced-motion:reduce){.home-jump-tile:hover{transform:none}}
 
 /* Achievements: seven badges wrap inside the rail instead of scrolling sideways. */
