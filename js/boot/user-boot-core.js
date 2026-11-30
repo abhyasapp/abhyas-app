@@ -16,20 +16,4 @@
     };
     document.addEventListener('click', function (e) { if (e.target && e.target.closest && !e.target.closest('.tb-more')) { try { window.HEADERMENU.close(); } catch (x) {} } });
   }
-  if (typeof window.HOMEFOCUS === 'undefined') {
-    var K = 'abhyas_home_mode_v1';
-    function m() { try { return localStorage.getItem(K) === 'detailed' ? 'detailed' : 'simple'; } catch (e) { return 'simple'; } }
-    function paint() {
-      var mode = m();
-      document.querySelectorAll('.home-mode-opt').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-mode') === mode)); });
-      var btn = document.getElementById('home-mode-btn');
-      if (btn) { btn.setAttribute('aria-pressed', String(mode === 'detailed')); btn.textContent = mode === 'detailed' ? 'Show less on Home' : 'Show more on Home'; }
-    }
-    window.HOMEFOCUS = {
-      mode: m,
-      setMode: function (mode) { mode = mode === 'detailed' ? 'detailed' : 'simple'; try { localStorage.setItem(K, mode); } catch (e) {} if (typeof HOME_LAYOUT !== 'undefined' && typeof HOME_LAYOUT.applyPreset === 'function') { try { HOME_LAYOUT.applyPreset(mode); } catch (e) {} } paint(); },
-      toggleMode: function () { window.HOMEFOCUS.setMode(m() === 'detailed' ? 'simple' : 'detailed'); }
-    };
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', paint, { once: true }); else paint();
-  }
 })();

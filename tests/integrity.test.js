@@ -71,7 +71,7 @@ describe('HTML pages reference only files that exist', () => {
 describe('every data-on-* handler resolves to a real global', () => {
   // tools/audit-handlers.js can't see these: the first four are stubbed inline in
   // user.html (window.X = ...), and "index" is a false hit from ACT.go('index.html').
-  const KNOWN_FALSE_POSITIVES = new Set(['CLOUD_UI', 'HEADERMENU', 'HOMEFOCUS', 'PUSH', 'index']);
+  const KNOWN_FALSE_POSITIVES = new Set(['CLOUD_UI', 'HEADERMENU', 'PUSH', 'index']);
   it('no NEW unresolved handler names', () => {
     const r = spawnSync(process.execPath, ['tools/audit-handlers.js'], { cwd: ROOT, encoding: 'utf8' });
     const missing = [...(r.stdout + r.stderr).matchAll(/✗\s+(\S+)\s+used at/g)].map((m) => m[1]);

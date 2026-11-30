@@ -272,9 +272,7 @@ window.NEXTUP = {
 
 function _renderHomeExtras(){
   try { if (typeof RECOVERY !== 'undefined') RECOVERY.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
-  try { if (typeof TODAY_PLAN !== 'undefined') TODAY_PLAN.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof READINESS !== 'undefined') READINESS.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
-  try { if (typeof PACE !== 'undefined') PACE.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof BADGES_UI !== 'undefined') BADGES_UI.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof WEEKLY_BOARD !== 'undefined') WEEKLY_BOARD.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
 }

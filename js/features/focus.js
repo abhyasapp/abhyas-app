@@ -27,7 +27,6 @@
     try { if (typeof EXAM_DATE !== 'undefined' && EXAM_DATE.render) EXAM_DATE.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/focus.js', e); }
     try { if (typeof DAILY10 !== 'undefined' && DAILY10.render) DAILY10.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/focus.js', e); }
     try { if (typeof SPRINT !== 'undefined' && SPRINT.render) SPRINT.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/focus.js', e); }
-    try { if (typeof TODAY_PLAN !== 'undefined' && TODAY_PLAN.render) TODAY_PLAN.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/focus.js', e); }
     try { if (typeof SYLLABUS_MOCK !== 'undefined' && SYLLABUS_MOCK.render) SYLLABUS_MOCK.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/focus.js', e); }
   }
   setInterval(check, 60000);

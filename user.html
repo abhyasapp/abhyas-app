@@ -38,7 +38,7 @@
 <script defer src="js/core/config.js"></script>
 <script defer src="js/core/actions.js"></script>
 <script defer src="js/core/no-autofill.js"></script>
-<!-- Shim: globals referenced by markup (HOMEFOCUS, HEADERMENU, ACT.go/autosync) -->
+<!-- Shim: globals referenced by markup (HEADERMENU, ACT.go/autosync) -->
 <script src="js/boot/user-boot-core.js"></script><script src="js/boot/async-css.js"></script>
 </head>
 <body>
@@ -815,14 +815,6 @@
 
         <details class="grp">
           <summary><span>Display and accessibility</span><small>Text size, contrast</small></summary>
-          <div class="card" id="home-mode-card">
-            <div class="card-hd"><h3>Home screen</h3><span class="ctag tr">This device</span></div>
-            <p class="t-callout mb4">Simple shows only what to do next. Detailed also shows this week, your streak and achievements on Home.</p>
-            <div class="bg" role="group" aria-label="Home screen layout">
-              <button class="btn btn-sm home-mode-opt" type="button" data-mode="simple" aria-pressed="true" data-on-click="HOMEFOCUS.setMode('simple')">Simple</button>
-              <button class="btn btn-sm home-mode-opt" type="button" data-mode="detailed" aria-pressed="false" data-on-click="HOMEFOCUS.setMode('detailed')">Detailed</button>
-            </div>
-          </div>
           <div class="card" id="display-card">
             <div class="card-hd"><h3>Display and accessibility</h3><span class="ctag tg">This device</span></div>
             <div id="display-card-body"><p class="t-foot">Loading…</p></div>
@@ -1057,30 +1049,6 @@
   <div class="bn-sheet-grid" id="bn-sheet-grid"></div>
 </div>
 
-<!-- HOME CUSTOMIZE SHEET -->
-<div class="mbg" id="mbg-home-customize" role="dialog" aria-modal="true" aria-labelledby="home-customize-title" data-on-click="event.target===this&&HOME_LAYOUT.closeCustomize()">
-  <div class="mbox" data-on-click="event.stopPropagation()">
-    <div class="mhd">
-      <h3 id="home-customize-title">Customize Home</h3>
-      <button class="mcl" type="button" data-on-click="HOME_LAYOUT.closeCustomize()" aria-label="Close"><i class="ph ph-x"></i></button>
-    </div>
-    <div class="mbody">
-      <div class="section-head"><h2>Presets</h2></div>
-      <div class="home-customize-presets">
-        <button class="home-customize-preset" type="button" data-on-click="HOME_LAYOUT.applyPreset('simple')">Simple<small>Just what to do next</small></button>
-        <button class="home-customize-preset" type="button" data-on-click="HOME_LAYOUT.applyPreset('detailed')">Detailed<small>Adds streak + forecast</small></button>
-        <button class="home-customize-preset" type="button" data-on-click="HOME_LAYOUT.applyPreset('all')">Everything<small>All cards on</small></button>
-      </div>
-      <div class="section-head"><h2>Cards</h2><span class="hint">Tap ↑ ↓ to reorder</span></div>
-      <div class="home-customize-list" id="home-customize-list"></div>
-      <div style="display:flex;gap:var(--sp-2)">
-        <button class="btn btn-quiet" style="flex:1" type="button" data-on-click="HOME_LAYOUT.reset()">Reset</button>
-        <button class="btn btn-solid" style="flex:1" type="button" data-on-click="HOME_LAYOUT.closeCustomize()">Done</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <div id="img-fullscreen" class="img-fullscreen" role="dialog" aria-modal="true" aria-label="Question image" data-on-click="IMGZOOM.close()">
   <button class="close" aria-label="Close image" data-on-click="event.stopPropagation();IMGZOOM.close()"><i class="ph ph-x"></i></button>
   <img id="img-fullscreen-img" alt="" data-on-click="event.stopPropagation()">
@@ -1186,7 +1154,7 @@
 <script defer src="js/features/exam-mode.js"></script>
 <script defer src="js/features/home-ui.js"></script>
 <script defer src="js/features/home-hero.js"></script>
-<script defer src="js/features/home-layout.js"></script>
+<script defer src="js/features/export-notes.js"></script>
 <script defer src="js/features/sprint-plan.js"></script>
 <script defer src="js/features/sprint-log.js"></script>
 <script defer src="js/features/sprint-report.js"></script>

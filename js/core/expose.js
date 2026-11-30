@@ -23,8 +23,6 @@
   try { if (typeof EXPORTNOTES !== 'undefined') window.EXPORTNOTES = EXPORTNOTES; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof FONT !== 'undefined') window.FONT = FONT; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof HEADERMENU !== 'undefined') window.HEADERMENU = HEADERMENU; } catch (e) { /* not yet defined at this point */ }
-  try { if (typeof HOMEFOCUS !== 'undefined') window.HOMEFOCUS = HOMEFOCUS; } catch (e) { /* not yet defined at this point */ }
-  try { if (typeof HOME_LAYOUT !== 'undefined') window.HOME_LAYOUT = HOME_LAYOUT; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof HOURLY !== 'undefined') window.HOURLY = HOURLY; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof IMGZOOM !== 'undefined') window.IMGZOOM = IMGZOOM; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof IMPORT !== 'undefined') window.IMPORT = IMPORT; } catch (e) { /* not yet defined at this point */ }
