@@ -13,6 +13,13 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.85', date: '2026-12-01', title: 'One top bar for Backup, and one answer to "is my work safe?"', items: [
+      { icon: 'ph-tabs', title: 'Backup uses the same top bar as Progress', text: 'The page was four collapsible sections, so one of them always hid the thing you came for. Backup, Display, Storage and Recover are now tabs in the same bar Progress uses: one tab stop, arrow keys inside it, the tab you used last remembered, and a link such as #backup/storage opens Storage directly.' },
+      { icon: 'ph-shield-check', title: 'Backup at a glance', text: 'A single panel at the top of Backup says where each group of your work stands \u2014 progress and practice, notes and saved questions, downloaded question files \u2014 with Backed up, In progress, Waiting, Offline, Failed or This device next to each one. It never claims a backup that has not happened.' },
+      { icon: 'ph-books', title: 'How far through each paper group you are', text: 'Progress \u203a Chapters now leads with the groups your paper is marked on, with their marks and how many of their questions you have answered, instead of only Level 7 and GK. The by-level breakdown stays underneath.' },
+      { icon: 'ph-list-dashes', title: 'The sidebar leads with what you left open', text: 'When a run is half-finished, the item that continues it moves to the top of its group with an "In progress" chip, so the first thing in the list is the thing you were doing.' },
+      { icon: 'ph-text-align-left', title: 'A long chapter name fits', text: 'The primary button on Home now wraps its label inside the card instead of pushing the row past it, and the refresh report keeps its own surface so scrolled content never shows through it.' }
+    ] },
     { version: '2.84', date: '2026-11-30', title: 'Where your next marks are, and how fast you answer', items: [
       { icon: 'ph-target', title: 'The next chapter is the one worth the most marks', text: 'Home\u2019s button used to end at \u201cpick a chapter\u201d once there was nothing to resume. It now names the chapter with the most marks at stake in your paper \u2014 the marks that group carries in the scheme, times the gap in your accuracy \u2014 and starts it. Progress \u203a Trends shows the whole ranking, which you can sort by best gap or weakest first.' },
       { icon: 'ph-scales', title: 'A single wrong answer no longer tops the list', text: 'Accuracy is now adjusted for how little evidence stands behind it, so a chapter you tried once is not ranked as if you had failed it forty times, and a chapter nobody has opened counts as half its marks at stake rather than all of them.' },

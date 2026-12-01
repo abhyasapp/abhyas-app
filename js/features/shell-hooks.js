@@ -177,38 +177,40 @@
     .observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'src'] });
   _queueShellDecorate();
 
-  /* ── Progress tabs ── */
-  (function progressTabs() {
-    const TABS = ['accuracy', 'heatmap', 'coverage'];
-    const bar = document.getElementById('prog-tabs');
-    if (!bar) return;
-    const KEY = 'abhyas_prog_tab';
+  /* ── Tab strips ──────────────────────────────────────────────────────────
+     Progress and Backup are the same control, so they are built here once: a
+     row of tabs, one visible panel, one stop in the page's tab order with the
+     arrow keys (and Home/End) inside it, the chosen tab remembered per device,
+     and the address bar naming it (#progress/coverage, #backup/storage) so a
+     link opens that tab and pressing back does not walk through every tab that
+     was opened. Only an explicit choice rewrites the URL. */
+  function tabStrip(cfg) {
+    const TABS = cfg.tabs;
+    const bar = document.getElementById(cfg.bar);
+    if (!bar || !TABS.length) return null;
+    const KEY = cfg.key;
     const recall = () => {
       try { const v = localStorage.getItem(KEY); return TABS.indexOf(v) !== -1 ? v : ''; } catch (e) { return ''; }
     };
-    /* Where a visit lands: the tab a link named (#progress/coverage), else the
-       one used last. The link wins once; after that the URL is rewritten to
-       match what is on screen. */
-    const wanted = () => {
+    const current = () => { const a = bar.querySelector('button.active'); return a ? a.dataset.tab : TABS[0]; };
+    /* Where a visit lands: the tab a link named, else the one used last. */
+    function wanted() {
       const h = (typeof UI !== 'undefined' && UI.hashTab) ? UI.hashTab : '';
       if (TABS.indexOf(h) !== -1) {
         if (typeof UI !== 'undefined') UI.hashTab = '';
         return h;
       }
-      return recall() || 'accuracy';
-    };
-    /* opts.write puts the tab in the address bar: only an explicit choice does,
-       so plain navigation to Progress keeps the plain #progress it arrived on. */
+      return recall() || TABS[0];
+    }
     function show(name, opts) {
-      if (TABS.indexOf(name) === -1) name = 'accuracy';
+      if (TABS.indexOf(name) === -1) name = TABS[0];
       try { localStorage.setItem(KEY, name); } catch (e) { /* storage blocked */ }
       try {
-        if (opts && opts.write && typeof UI !== 'undefined' && UI.cur === 'progress' && history.replaceState) {
-          history.replaceState(history.state, '', '#progress/' + name);
+        if (opts && opts.write && typeof UI !== 'undefined' && UI.cur === cfg.view && history.replaceState) {
+          history.replaceState(history.state, '', '#' + (cfg.hash || cfg.view) + '/' + name);
         }
       } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); }
-      /* Roving tabindex: the tab strip is one stop in the page's tab order, and
-         the arrow keys move inside it. */
+      /* Roving tabindex: the strip is one stop in the page's tab order. */
       bar.querySelectorAll('button').forEach(b => {
         const on = b.dataset.tab === name;
         b.classList.toggle('active', on);
@@ -216,35 +218,18 @@
         b.tabIndex = on ? 0 : -1;
       });
       TABS.forEach(t => {
-        const el = document.getElementById('prog-tab-' + t);
+        const el = document.getElementById(cfg.panel + t);
         if (el) el.hidden = (t !== name);
       });
-      try {
-        if (name === 'heatmap') {
-          if (typeof HEATMAP !== 'undefined') HEATMAP.render();
-          /* The marks ranking and the pace card live on this tab; they were
-             only ever drawn on Home, which no longer has the room. */
-          if (typeof MARKS_MAP !== 'undefined' && MARKS_MAP.render) MARKS_MAP.render();
-          if (typeof PACE !== 'undefined' && PACE.render) PACE.render();
-        }
-        if (name === 'coverage' && typeof SERVER_PROG !== 'undefined') SERVER_PROG.load(false);
-        if (name === 'accuracy') {
-          if (typeof PROG !== 'undefined' && typeof PROG.render === 'function') PROG.render();
-          if (typeof INSIGHTS !== 'undefined') INSIGHTS.render();
-          /* Opening Progress straight from a link never renders Home, so the
-             streak card is painted here too. */
-          if (typeof STREAK !== 'undefined' && STREAK.renderBar) STREAK.renderBar();
-        }
-      } catch (e) { console.warn('[progress tabs] render failed:', e); }
+      try { if (cfg.onShow) cfg.onShow(name); } catch (e) { console.warn('[' + cfg.bar + '] render failed:', e); }
     }
     bar.querySelectorAll('button').forEach(btn => {
       btn.addEventListener('click', () => setTimeout(() => show(btn.dataset.tab, { write: true }), 0));
     });
-    const currentTab = () => { const a = bar.querySelector('button.active'); return a ? a.dataset.tab : 'accuracy'; };
     /* Arrow keys, Home and End are what a tablist promises; without them the
        strip is reachable but its other tabs are not. */
     bar.addEventListener('keydown', (e) => {
-      const at = Math.max(0, TABS.indexOf(currentTab()));
+      const at = Math.max(0, TABS.indexOf(current()));
       let next = '';
       if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = TABS[(at + 1) % TABS.length];
       else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = TABS[(at - 1 + TABS.length) % TABS.length];
@@ -256,12 +241,41 @@
       const btn = [...bar.querySelectorAll('button')].find(b => b.dataset.tab === next);
       if (btn) btn.focus();
     });
+    if (typeof UI !== 'undefined' && UI.onEnter) UI.onEnter(cfg.view, () => { setTimeout(() => show(wanted()), 80); });
+    return { show, current, wanted };
+  }
+
+  /* ── Progress tabs ── */
+  (function progressTabs() {
+    const P = tabStrip({
+      bar: 'prog-tabs', panel: 'prog-tab-', tabs: ['accuracy', 'heatmap', 'coverage'],
+      key: 'abhyas_prog_tab', view: 'progress',
+      onShow(name) {
+        if (name === 'heatmap') {
+          if (typeof HEATMAP !== 'undefined') HEATMAP.render();
+          /* The marks ranking and the pace card live on this tab; they were
+             only ever drawn on Home, which no longer has the room. */
+          if (typeof MARKS_MAP !== 'undefined' && MARKS_MAP.render) MARKS_MAP.render();
+          if (typeof PACE !== 'undefined' && PACE.render) PACE.render();
+        }
+        if (name === 'coverage' && typeof SERVER_PROG !== 'undefined') SERVER_PROG.load(false);
+        if (name === 'coverage' && typeof SYLLABUS_PROGRESS !== 'undefined') SYLLABUS_PROGRESS.render();
+        if (name === 'accuracy') {
+          if (typeof PROG !== 'undefined' && typeof PROG.render === 'function') PROG.render();
+          if (typeof INSIGHTS !== 'undefined') INSIGHTS.render();
+          /* Opening Progress straight from a link never renders Home, so the
+             streak card is painted here too. */
+          if (typeof STREAK !== 'undefined' && STREAK.renderBar) STREAK.renderBar();
+        }
+      }
+    });
+    if (!P) return;
     try {
       if (typeof PROG !== 'undefined' && typeof PROG.tab === 'function' && !PROG.tab.__wired) {
         const orig = PROG.tab.bind(PROG);
         PROG.tab = function (name) {
           const r = orig(name);
-          try { setTimeout(() => show(name, { write: true }), 0); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); }
+          try { setTimeout(() => P.show(name, { write: true }), 0); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); }
           return r;
         };
         PROG.tab.__wired = true;
@@ -269,16 +283,39 @@
     } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); }
     /* Other code can open a tab the same way a link does. */
     window.PROG_TABS = {
-      show: (name) => show(name, { write: true }),
-      current: currentTab
+      show: (name) => P.show(name, { write: true }),
+      current: P.current
     };
-    UI.onEnter('progress', () => { setTimeout(() => show(wanted()), 80); });
     let tries = 0;
     (function settle() {
       const ready = typeof HEATMAP !== 'undefined' && typeof SERVER_PROG !== 'undefined';
       if (!ready && ++tries < 20) return setTimeout(settle, 250);
-      show(wanted());
+      P.show(P.wanted());
     })();
+  })();
+
+  /* ── Backup tabs (the same control, for the page that used to be four
+         accordions nobody could compare) ── */
+  (function backupTabs() {
+    const P = tabStrip({
+      bar: 'data-tabs', panel: 'data-tab-', tabs: ['backup', 'display', 'storage', 'recover'],
+      key: 'abhyas_data_tab', view: 'data', hash: 'backup',
+      onShow(name) {
+        if (name === 'backup') {
+          if (typeof BACKUP_OVERVIEW !== 'undefined' && BACKUP_OVERVIEW.render) BACKUP_OVERVIEW.render();
+          if (typeof CLOUD_UI !== 'undefined' && CLOUD_UI.render) CLOUD_UI.render();
+        }
+        if (name === 'display' && typeof SETTINGS !== 'undefined' && SETTINGS.renderDisplay) SETTINGS.renderDisplay();
+        if (name === 'storage' && typeof SETTINGS !== 'undefined' && SETTINGS.renderStorage) SETTINGS.renderStorage();
+        if (name === 'recover' && typeof RECOVER !== 'undefined' && RECOVER.render) RECOVER.render();
+      }
+    });
+    if (!P) return;
+    window.BACKUP_TABS = {
+      show: (name) => P.show(name, { write: true }),
+      current: P.current
+    };
+    P.show(P.wanted());
   })();
 
   /* ── Search reset: every view search gets one tap back to the full list ── */

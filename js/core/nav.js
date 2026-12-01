@@ -105,6 +105,22 @@
     []
   );
 
+  /* ───────────────── Work in progress leads its group ─────────────────
+     A run left half-done is the one thing a student comes back to the Practice
+     group for, so that item moves to the top of its group and says so. The rest
+     keep the order they are designed in; nothing is hidden or renamed. */
+  let _busy = '';
+  function busyView() {
+    try {
+      const kind = (typeof RESUME_UI !== 'undefined' && RESUME_UI.pending) ? RESUME_UI.pending() : '';
+      /* A timed paper is resumed from Mixed practice, a chapter run from
+         Chapters; those are the screens the dot and the banner lead to. */
+      if (kind === 'Exam') return 'psycho';
+      if (kind === 'Practice') return 'online';
+    } catch (e) { window.warnCaught && window.warnCaught('js/core/nav.js', e); }
+    return '';
+  }
+
   /* ─────────────────────── Sidebar item markup ─────────────────────── */
   function itemHtml(it) {
     const go = it.special === 'tutorial'
@@ -113,18 +129,22 @@
     const ic = '<span class="sb-ic"><i class="ph ' + esc(it.icon) + '"></i></span>';
     const open = '<button type="button" class="sb-item" id="nav-' + esc(it.view) + '" data-on-click="' + go + '">';
 
+    const live = (_busy && it.view === _busy)
+      ? '<span class="sb-badge busy" id="sb-progress-badge">' + esc(T('In progress')) + '</span>'
+      : '';
+
     if (it.hint) {
       const b = it.badge
         ? '<span class="sb-badge ' + esc(it.badge.cls) + '" id="' + esc(it.badge.id) + '"' + (it.badge.hidden ? ' hidden' : '') + '>' + esc(it.badge.text) + '</span>'
         : '';
-      return open + ic + '<span class="grow"><span style="display:flex;align-items:center;gap:.35rem">' + esc(T(it.label)) + b +
+      return open + ic + '<span class="grow"><span style="display:flex;align-items:center;gap:.35rem">' + esc(T(it.label)) + b + live +
         '</span><span class="sb-sub" id="' + esc(it.hint.id) + '">' + esc(it.hint.text) + '</span></span></button>';
     }
 
     const c = it.count
       ? '<span class="sb-badge ' + esc(it.count.cls) + '" id="' + esc(it.count.id) + '"' + (it.count.hidden ? ' hidden' : '') + '>0</span>'
       : '';
-    return open + ic + esc(T(it.label)) + c + '</button>';
+    return open + ic + esc(T(it.label)) + live + c + '</button>';
   }
 
   /* ─────────────────── Collapsed groups (per device) ───────────────── */
@@ -150,15 +170,31 @@
         '<span class="sb-ic"><i class="ph ' + HOME.icon + '"></i></span>' + esc(T(HOME.label)) +
       '</button></div>';
 
+    _busy = busyView();
     box.innerHTML = homeBtn + GROUPS.map(g => {
       const shut = !!collapsed[g.key];
+      const items = (_busy && g.items.some(it => it.view === _busy))
+        ? g.items.slice().sort((a, b) => (b.view === _busy) - (a.view === _busy))
+        : g.items;
       return '<div class="sb-sec' + (shut ? ' shut' : '') + '" data-group="' + esc(g.key) + '">' +
         '<button type="button" class="sb-lbl sb-lbl-btn" aria-expanded="' + (!shut) + '" data-on-click="NAV.toggle(\'' + escAttrJs(g.key) + '\')">' +
           '<span>' + esc(T(g.label)) + '</span><i class="ph ph-caret-down sb-caret" aria-hidden="true"></i>' +
         '</button>' +
-        '<div class="sb-items">' + g.items.map(itemHtml).join('') + '</div>' +
+        '<div class="sb-items">' + items.map(itemHtml).join('') + '</div>' +
       '</div>';
     }).join('');
+  }
+
+  /* Repaint only when the in-progress item changed, and put the current
+     screen's highlight back afterwards: this runs after a run starts, resumes
+     or finishes, not on every repaint of the page. */
+  function syncBusy() {
+    const now = busyView();
+    if (now === _busy) return;
+    const active = (typeof UI !== 'undefined' && UI.cur) || '';
+    renderSidebar();
+    const btn = active ? document.getElementById('nav-' + active) : null;
+    if (btn) { btn.classList.add('active'); btn.setAttribute('aria-current', 'page'); }
   }
 
   function toggle(key) {
@@ -215,7 +251,7 @@
   /* ─────────────────────── Public API ─────────────────────────────── */
   window.NAV = {
     HEADS, GROUPS, TABS, ALL, VIEW_TAB,
-    renderSidebar, renderHeads, sheet, itemHtml, toggle, reveal,
+    renderSidebar, renderHeads, sheet, itemHtml, toggle, reveal, syncBusy,
     tabForView: v => VIEW_TAB[v] || ''
   };
 

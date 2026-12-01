@@ -506,6 +506,9 @@ input[type=checkbox],input[type=radio]{width:17px;height:17px;accent-color:var(-
 .sb-badge{margin-left:auto;background:var(--bg-sunken);color:var(--ink-3);font-size:var(--fs-cap);font-weight:700;padding:.06rem .4rem;border-radius:var(--r-full);min-width:20px;text-align:center}
 .sb-badge.ok{background:var(--success-soft);color:var(--success)}
 .sb-badge.amb{background:var(--accent);color:var(--on-accent)}
+/* v2.85: the sidebar's "In progress" item. A soft chip, not a filled one — the
+   item it sits on is already the first thing in its group. */
+.sb-badge.busy{background:var(--accent-soft);color:var(--accent)}
 .sb-you{display:flex;align-items:center;gap:var(--sp-2);padding:var(--sp-3);border-radius:var(--r-card);background:var(--surface);border:var(--hairline-w) solid var(--sep);margin-bottom:var(--sp-3)}
 .sb-you .grow{min-width:0}
 #sb-uname{font-size:var(--fs-callout);font-weight:650;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2329,7 +2332,7 @@ html.reduce-motion .skeleton::after{animation:none}
 .hh-refresh.is-busy{opacity:.85}
 /* The step report when Refresh starts from the Home header or the More menu: it sticks under
    the toolbar, so the result stays readable while the page scrolls. */
-.refresh-status{position:sticky;top:0;z-index:40;margin-bottom:var(--sp-3)}
+.refresh-status{position:sticky;top:0;z-index:40;margin-bottom:var(--sp-3);background:var(--surface);box-shadow:var(--sh-1)}
 .refresh-status[hidden]{display:none}
 .refresh-status .card-hd{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-2);padding-bottom:var(--sp-2)}
 .refresh-status .refresh-status-title{display:flex;align-items:center;gap:.4rem;margin:0;font-size:var(--fs-callout);font-weight:700}
@@ -2482,6 +2485,12 @@ html.reduce-motion .skeleton::after{animation:none}
 .hh-cta .ph{font-size:1.05rem}
 .hh-actions .btn{min-height:46px;border-radius:var(--r-input);padding:0 var(--sp-4)}
 .hh-more{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+/* v2.85: a long chapter name in the primary button wraps inside the hero
+   instead of pushing the row wider than the card, and the row keeps its own
+   vertical rhythm when it wraps on a phone. */
+.hh-actions{gap:var(--sp-2);row-gap:var(--sp-2)}
+.hh-cta{max-width:100%;white-space:normal;text-align:center;line-height:1.2;padding-block:var(--sp-2)}
+.hh-actions .btn{white-space:normal;max-width:100%}
 .hh-side{
   position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(84px,1fr));
   gap:var(--sp-2);align-self:stretch;align-content:center

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="abhyas-version" content="2.84">
+<meta name="abhyas-version" content="2.85">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://accounts.google.com https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.supabase.co https://script.googleusercontent.com https://accounts.google.com https://*.googleapis.com https://www.gstatic.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://fcm.googleapis.com https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://raw.githubusercontent.com; frame-src https://accounts.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080B14" media="(prefers-color-scheme: dark)">
@@ -754,8 +754,17 @@
       <!-- DATA -->
       <div class="view" id="view-data">
         <div class="pg-head" data-head="data"></div>
-        <details class="grp" open>
-          <summary><span>Sync and backup</span><small>Account, Drive, file</small></summary>
+        <!-- The same tab bar as Progress (js/features/shell-hooks.js builds both):
+             one tab stop, arrow keys inside it, the tab remembered per device and
+             named in the address bar, so #backup/storage opens Storage directly. -->
+        <div class="tabbar" id="data-tabs" role="tablist" aria-label="Backup sections">
+          <button class="active" id="data-tab-btn-backup" data-tab="backup" role="tab" aria-controls="data-tab-backup" aria-selected="true">Backup</button>
+          <button id="data-tab-btn-display" data-tab="display" role="tab" aria-controls="data-tab-display" aria-selected="false">Display</button>
+          <button id="data-tab-btn-storage" data-tab="storage" role="tab" aria-controls="data-tab-storage" aria-selected="false">Storage</button>
+          <button id="data-tab-btn-recover" data-tab="recover" role="tab" aria-controls="data-tab-recover" aria-selected="false">Recover</button>
+        </div>
+        <div id="data-tab-backup" role="tabpanel" aria-labelledby="data-tab-btn-backup">
+          <div id="backup-overview" class="u-mb-4"></div>
           <div id="sync-backup-group">
             <div class="card">
               <div class="card-hd"><h3>Backup to your account</h3><span class="ctag tg">Automatic</span></div>
@@ -834,26 +843,23 @@
             </div>
           </div>
           <div id="backup-nudge-slot-data"></div>
-        </details>
+        </div>
 
-        <details class="grp">
-          <summary><span>Display and accessibility</span><small>Text size, contrast</small></summary>
+        <div id="data-tab-display" role="tabpanel" aria-labelledby="data-tab-btn-display" hidden>
           <div class="card" id="display-card">
             <div class="card-hd"><h3>Display and accessibility</h3><span class="ctag tg">This device</span></div>
             <div id="display-card-body"><p class="t-foot">Loading…</p></div>
           </div>
-        </details>
+        </div>
 
-        <details class="grp" open>
-          <summary><span>Storage and downloads</span><small>Space and offline files</small></summary>
+        <div id="data-tab-storage" role="tabpanel" aria-labelledby="data-tab-btn-storage" hidden>
           <div class="card" id="storage-card">
             <div class="card-hd"><h3>Storage</h3><span class="ctag tg">This device</span></div>
             <div id="storage-card-body" aria-live="polite"><p class="t-foot">Checking…</p></div>
           </div>
-        </details>
+        </div>
 
-        <details class="grp">
-          <summary><span>Recover, reset and delete</span><small>Careful</small></summary>
+        <div id="data-tab-recover" role="tabpanel" aria-labelledby="data-tab-btn-recover" hidden>
           <div id="reset-recover-slot"></div>
           <div class="card" id="recover-card">
             <div class="card-hd"><h3><i class="ph ph-lifebuoy"></i> Recover data</h3><span class="ctag tg">Safe</span></div>
@@ -885,7 +891,7 @@
             <input class="input" type="text" id="del-typed" autocomplete="off" style="margin:var(--sp-1) 0 var(--sp-3)">
             <div class="bg"><button class="btn btn-r" data-on-click="DATA.deleteAccount()"><i class="ph ph-trash"></i> Delete my account</button></div>
           </div>
-        </details>
+        </div>
       </div>
 
       <!-- TIMETABLE -->

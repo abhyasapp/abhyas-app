@@ -38,7 +38,9 @@ const UI = {
     const v = UI.HASH_ALIAS[k] || k;
     const canon = UI.ALIAS[v] || v;
     const view = document.getElementById('view-' + canon) ? canon : '';
-    UI.hashTab = (view === 'progress' && parts[1]) ? parts[1] : '';
+    /* A view with a tab strip can be opened on one tab: #progress/heatmap,
+       #backup/storage. Every other view ignores the tail. */
+    UI.hashTab = ((view === 'progress' || view === 'data') && parts[1]) ? parts[1] : '';
     return view;
   },
 
@@ -67,6 +69,9 @@ const UI = {
       /* Already on Progress: a second link may just name another tab. */
       else if (v === 'progress' && UI.hashTab && typeof PROG_TABS !== 'undefined') {
         try { PROG_TABS.show(UI.hashTab); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
+      }
+      else if (v === 'data' && UI.hashTab && typeof BACKUP_TABS !== 'undefined') {
+        try { BACKUP_TABS.show(UI.hashTab); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
       }
     });
 
@@ -182,7 +187,10 @@ const UI = {
      old hash router used. */
   HASH_ALIAS: {
     chapters: 'online', downloads: 'offline', written: 'subjective',
-    subjective: 'subj-qotd', weak: 'wrong', favourites: 'library', saved: 'library'
+    subjective: 'subj-qotd', weak: 'wrong', favourites: 'library', saved: 'library',
+    /* The page is called Backup everywhere a student sees it; #backup/storage
+       is what a link should say. */
+    backup: 'data'
   },
 
   _VIEW_TITLES: {

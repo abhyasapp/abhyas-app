@@ -10,6 +10,87 @@
 // RESET_SNAPSHOT.save(); that is a stub today and returns silently, so
 // these buttons work but do not snapshot until progress-reset.js lands.
 
+/* ── Backup at a glance ─────────────────────────────────────────────────────
+   The Backup page used to state its position in five different corners: a small
+   line under the account card, one under Drive, a version in About, a nudge
+   card. This is the one place that answers "is my work safe?" for every group
+   of data the app holds, in the same order wherever you look, with the state
+   the rest of the app already knows. It never claims a backup that has not
+   happened: "This device" means this device.
+   Declared before DATA so the two can be read in either order. */
+window.BACKUP_OVERVIEW = {
+  /* state -> [chip class, words]. The chip classes are the ones every card
+     already uses, so the board cannot drift from the rest of the app. */
+  STATES: {
+    synced:  ['tg', 'Backed up'],
+    syncing: ['ta', 'In progress'],
+    pending: ['ta', 'Waiting'],
+    offline: ['tp', 'Offline'],
+    error:   ['tr', 'Failed'],
+    local:   ['tp', 'This device']
+  },
+
+  _listener: false,
+
+  groups(){
+    const ps = (typeof PSYNC !== 'undefined' && PSYNC.describe)
+      ? PSYNC.describe() : { state: 'local', text: 'Saved on this device.' };
+    const drive = !!(typeof CLOUD_UI !== 'undefined' && CLOUD_UI._accessToken);
+    return [
+      { icon: 'ph-cloud-check', title: 'Progress and practice',
+        hint: ps.text, state: ps.state },
+      { icon: 'ph-note', title: 'Notes, saved questions and the miss list',
+        hint: drive ? 'On this device, and in the Drive copy below.'
+                    : 'Only on this device until you connect Drive.',
+        state: drive ? 'synced' : 'local' },
+      { icon: 'ph-download-simple', title: 'Downloaded question files',
+        hint: 'On this device. Home → Refresh everything keeps them current.',
+        state: 'local' }
+    ];
+  },
+
+  render(){
+    const box = document.getElementById('backup-overview');
+    if (!box) return;
+    const groups = this.groups();
+    const bad = groups.filter(g => g.state === 'error' || g.state === 'local').length;
+    const busy = groups.some(g => g.state === 'syncing' || g.state === 'pending');
+    const chip = (s) => this.STATES[s] || this.STATES.local;
+
+    box.innerHTML =
+      '<section class="card">' +
+        '<div class="card-hd"><h3><i class="ph ph-shield-check"></i> Backup at a glance</h3>' +
+          '<span class="ctag ' + (bad ? 'ta' : 'tg') + '">' + (busy ? 'Working' : bad ? 'Partly here' : 'All safe') + '</span></div>' +
+        groups.map((g, i) => {
+          const c = chip(g.state);
+          return '<div class="row"' + (i ? '' : ' style="border-top:0"') + '><span class="tool-ic"><i class="ph ' + g.icon + '" aria-hidden="true"></i></span>' +
+            '<div class="row-text"><div class="row-label">' + esc(g.title) + '</div>' +
+            '<div class="row-hint">' + esc(g.hint) + '</div></div>' +
+            '<span class="ctag ' + c[0] + '">' + esc(c[1]) + '</span></div>';
+        }).join('') +
+        '<div class="bg" style="margin-top:var(--sp-3)">' +
+          '<button class="btn btn-secondary" type="button" data-on-click="DATA.syncNow()">' +
+            '<i class="ph ph-cloud-arrow-up"></i> Back up now</button>' +
+          '<button class="btn btn-quiet" type="button" data-on-click="BACKUP_TABS.show(\'storage\')">' +
+            '<i class="ph ph-hard-drives"></i> What is on this device</button>' +
+        '</div>' +
+      '</section>';
+
+    /* One repaint when progress changes (a sync finishing, a run saved), so the
+       chip never shows "In progress" long after it stopped. */
+    if (!this._listener) {
+      this._listener = true;
+      const repaint = () => {
+        if (typeof UI !== 'undefined' && UI.cur === 'data') {
+          try { window.BACKUP_OVERVIEW.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
+        }
+      };
+      document.addEventListener('abhyas:progress', repaint);
+      document.addEventListener('visibilitychange', repaint);
+    }
+  }
+};
+
 const DATA = {
   /* One payload for the downloaded file and for tests. It deliberately uses
      PSYNC's full-local shape so notes, the sprint log and reset history travel

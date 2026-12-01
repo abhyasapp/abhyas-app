@@ -6,36 +6,68 @@
 // QUIZ._fetch / startWith / _showLoader / _hideLoader are call-time only.
 
 window.SYLLABUS_PROGRESS = {
+  /* Progress for a set of files: questions answered against questions known. */
+  _span(refs, cov, fcount){
+    let total = 0, seen = 0;
+    refs.forEach(r => {
+      const n = fcount[r.fid];
+      if (n != null) total += n;
+      const c = cov[r.fid];
+      if (c && c.p) for (let i = 0; i < c.p.length; i++) if (c.p[i] !== '0') seen++;
+    });
+    return { seen: seen, total: total, pct: total ? Math.min(100, Math.round((seen / total) * 100)) : 0 };
+  },
+
+  _bar(label, s, marks){
+    return '<div class="sp-item"><div class="sp-l"><span>' + esc(label) + '</span>' +
+      '<span class="t-cap mono">' + (marks ? esc(marks) + ' marks \u00b7 ' : '') +
+      s.seen + ' / ' + (s.total || '?') + ' \u00b7 ' + s.pct + '%</span></div>' +
+      '<div class="pb"><div class="pb-f" style="width:' + s.pct + '%"></div></div></div>';
+  },
+
   render(){
     const box = document.getElementById('syllabus-slot');
     if (!box) return;
     const allRefs = (typeof ChapterData !== 'undefined') ? ChapterData.allFileRefs() : [];
     if (!allRefs.length){ box.innerHTML = ''; return; }
     const cov = S.cov || {}, fcount = S.fcount || {};
-    const levels = [['level7','Level 7'], ['level5','Level 5'], ['gk','GK']];
-    const rows = [];
-    for (const entry of levels){
-      const lv = entry[0], label = entry[1];
-      const refs = allRefs.filter(r => r.lv === lv);
-      if (!refs.length) continue;
-      let total = 0, seen = 0;
-      refs.forEach(r => {
-        const n = fcount[r.fid];
-        if (n != null) total += n;
-        const c = cov[r.fid];
-        if (c && c.p) for (let i = 0; i < c.p.length; i++) if (c.p[i] !== '0') seen++;
-      });
-      rows.push({ label: label, seen: seen, total: total, pct: total ? Math.min(100, Math.round((seen / total) * 100)) : 0 });
-    }
-    if (!rows.length){ box.innerHTML = ''; return; }
+
+    /* First the groups that carry marks in this student's paper: the same
+       groups the marks map and the mock paper rank by, so "how far through
+       Geotechnical Engineering am I" has an answer that matches the exam. */
+    const scheme = (typeof LKS !== 'undefined' && LKS.scheme) ? LKS.scheme() : null;
+    const groups = [];
+    ((scheme && scheme.groups) || []).forEach(g => {
+      if (!(g.marks > 0)) return;
+      const refs = allRefs.filter(r =>
+        (Array.isArray(g.chapters) && g.chapters.length)
+          ? g.chapters.indexOf(r.ch) !== -1
+          : (g.level && r.lv === g.level));
+      if (!refs.length) return;
+      groups.push({ label: g.name, marks: g.marks, s: this._span(refs, cov, fcount) });
+    });
+
+    /* Then the levels, which is the only breakdown that exists before a scheme
+       is known (a first visit, offline, or a paper without groups). */
+    const levels = [];
+    [['level7','Level 7'], ['level5','Level 5'], ['gk','GK']].forEach(entry => {
+      const refs = allRefs.filter(r => r.lv === entry[0]);
+      if (refs.length) levels.push({ label: entry[1], s: this._span(refs, cov, fcount) });
+    });
+
+    if (!groups.length && !levels.length){ box.innerHTML = ''; return; }
     box.innerHTML =
       '<div class="card">' +
-        '<div class="card-hd"><h3><i class="ph ph-books"></i> Syllabus progress</h3></div>' +
-        rows.map(function(r){
-          return '<div class="sp-item"><div class="sp-l"><span>' + esc(r.label) + '</span>' +
-            '<span class="t-cap mono">' + r.seen + ' / ' + (r.total || '?') + ' \u00b7 ' + r.pct + '%</span></div>' +
-            '<div class="pb"><div class="pb-f" style="width:' + r.pct + '%"></div></div></div>';
-        }).join('') +
+        '<div class="card-hd"><h3><i class="ph ph-books"></i> Syllabus progress</h3>' +
+          (groups.length ? '<span class="ctag ta">By marks</span>' : '') + '</div>' +
+        (groups.length
+          ? '<div class="t-foot" style="margin-bottom:var(--sp-2)">How far you have got in each group your paper is marked on.</div>' +
+            groups.map(g => this._bar(g.label, g.s, g.marks)).join('')
+          : '') +
+        (levels.length
+          ? (groups.length ? '<div class="t-foot" style="margin:var(--sp-4) 0 var(--sp-2)"><b>By level</b></div>' : '') +
+            levels.map(l => this._bar(l.label, l.s)).join('')
+          : '') +
       '</div>';
   }
 };

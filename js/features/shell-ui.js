@@ -111,6 +111,10 @@ window.RESUME_UI = {
     if (dot) dot.hidden = !kind;
     const tab = $('bn-study');
     if (tab) tab.classList.toggle('has-resume', !!kind);
+    /* The sidebar marks the same run on its Practice group; it repaints only
+       when the answer changed. */
+    try { if (typeof NAV !== 'undefined' && NAV.syncBusy) NAV.syncBusy(); }
+    catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
     this._banner(kind);
     try { if (typeof HOME_HERO !== 'undefined' && HOME_HERO.refreshNext) HOME_HERO.refreshNext(); }
     catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
