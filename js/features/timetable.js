@@ -2,6 +2,12 @@
 // MUST load AFTER: core/constants.js (LS, DAYS), core/storage.js,
 // core/state.js, core/format.js (today). Uses toast() at call time only.
 
+/* One place for this screen's messages, so they follow the app's language.
+   I18N falls back to the English key, so an untranslated string still reads. */
+const TT_T = (s, v) => (typeof I18N !== 'undefined'
+  ? I18N.t(s, v)
+  : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? String(v[k]) : m)));
+
 const TT = {
   add(){
     const day = Number(document.getElementById('tt-day')?.value);
@@ -13,12 +19,12 @@ const TT = {
       const name = nameEl.value.trim();
       const start = startEl.value;
       const end = endEl.value;
-      if(!name || !start || !end){ toast('Fill in all fields'); return; }
+      if(!name || !start || !end){ toast(TT_T('Fill in all fields')); return; }
       S.tt.sessions.push({id: Date.now()+'', day, name, start, end});
       _save(LS.TT, S.tt);
       nameEl.value = '';
       TT.render();
-      toast('✅ Session added');
+      toast(TT_T('✅ Session added'));
       return;
     }
     const timeEl = document.getElementById('tt-time');
@@ -26,7 +32,7 @@ const TT = {
     if(timeEl && labelEl){
       const time = timeEl.value;
       const label = labelEl.value.trim();
-      if(!time){ toast('Pick a time'); return; }
+      if(!time){ toast(TT_T('Pick a time')); return; }
       S.tt.sessions.push({
         id: Date.now()+'_'+Math.random().toString(36).slice(2),
         day, time, label,
@@ -35,7 +41,7 @@ const TT = {
       _save(LS.TT, S.tt);
       labelEl.value = '';
       TT.render();
-      toast('✅ Session added');
+      toast(TT_T('✅ Session added'));
     }
   },
   remove(id){
@@ -50,7 +56,7 @@ const TT = {
   async toggleReminders(enabled){
     if(enabled){
       if(!('Notification' in window)){
-        toast('❌ Notifications aren\'t supported in this browser');
+        toast(TT_T('❌ Notifications aren\'t supported in this browser'));
         const t = document.getElementById('tt-remind-toggle'); if(t) t.checked = false;
         const t2 = document.getElementById('tt-reminders-toggle'); if(t2) t2.checked = false;
         return;
@@ -58,7 +64,7 @@ const TT = {
       let perm = Notification.permission;
       if(perm === 'default') perm = await Notification.requestPermission();
       if(perm !== 'granted'){
-        toast('❌ Notifications blocked — enable them in your browser/site settings');
+        toast(TT_T('❌ Notifications blocked — enable them in your browser/site settings'));
         const t = document.getElementById('tt-remind-toggle'); if(t) t.checked = false;
         const t2 = document.getElementById('tt-reminders-toggle'); if(t2) t2.checked = false;
         return;
@@ -67,7 +73,7 @@ const TT = {
     S.tt.reminders.enabled = enabled;
     _save(LS.TT, S.tt);
     TT._startReminderChecker();
-    toast(enabled ? '🔔 Reminders on' : '🔕 Reminders off');
+    toast(enabled ? TT_T('🔔 Reminders on') : TT_T('🔕 Reminders off'));
   },
   setLeadMinutes(mins){
     const n = Math.max(0, Math.min(60, Number(mins)||0));
@@ -232,7 +238,7 @@ const TT = {
 
   exportICS(){
     const sess = (S.tt.sessions || []).filter(s => (s.start || s.time));
-    if(!sess.length){ toast('Add a session to your study plan first.'); return; }
+    if(!sess.length){ toast(TT_T('Add a session to your study plan first.')); return; }
     const pad = n => String(n).padStart(2, '0');
     const codes = ['SU','MO','TU','WE','TH','FR','SA'];
     const clean = t => String(t).replace(/([,;\\])/g, '\\$1').replace(/[\r\n]+/g, ' ');
@@ -261,7 +267,7 @@ const TT = {
     a.download = 'abhyas-study-plan.ics';
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
-    toast('Open the file to add your study plan to your calendar.', 4500);
+    toast(TT_T('Open the file to add your study plan to your calendar.'), 4500);
   },
   exportJ(){
     const blob = new Blob([JSON.stringify(S.tt,null,2)],{type:'application/json'});
@@ -285,9 +291,9 @@ const TT = {
             if(!S.tt.reminders) S.tt.reminders = {enabled:false, leadMinutes:5};
             _save(LS.TT, S.tt);
             TT.render();
-            toast('✅ Timetable imported');
-          } else toast('❌ Invalid timetable file');
-        }catch{ toast('❌ Invalid JSON'); }
+            toast(TT_T('✅ Timetable imported'));
+          } else toast(TT_T('❌ Invalid timetable file'));
+        }catch{ toast(TT_T('❌ Invalid JSON')); }
       };
       r.readAsText(f);
     };

@@ -1,3 +1,9 @@
+/* One place for this screen's messages, so they follow the app's language.
+   I18N falls back to the English key, so an untranslated string still reads. */
+const DRIVE_T = (s, v) => (typeof I18N !== 'undefined'
+  ? I18N.t(s, v)
+  : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? String(v[k]) : m)));
+
 window.CLOUD_UI = {
   _tokenClient: null,
   _accessToken: null,
@@ -13,12 +19,12 @@ window.CLOUD_UI = {
       scope: 'https://www.googleapis.com/auth/drive.appdata',
       callback: (tokenResponse) => {
         if (tokenResponse.error !== undefined) {
-          if (typeof toast === 'function') toast('Google Drive connection failed.', 4000);
+          if (typeof toast === 'function') toast(DRIVE_T('Google Drive connection failed.'), 4000);
           return;
         }
         this._accessToken = tokenResponse.access_token;
         this.render();
-        if (typeof toast === 'function') toast('Connected to Google Drive.');
+        if (typeof toast === 'function') toast(DRIVE_T('Connected to Google Drive.'));
       },
     });
     this.render();
@@ -32,7 +38,7 @@ window.CLOUD_UI = {
   signOut() {
     this._accessToken = null;
     this.render();
-    if (typeof toast === 'function') toast('Disconnected from Google Drive.');
+    if (typeof toast === 'function') toast(DRIVE_T('Disconnected from Google Drive.'));
   },
 
   async backup() {
@@ -40,7 +46,7 @@ window.CLOUD_UI = {
     if (!S.user) return;
 
     try {
-      if (typeof toast === 'function') toast('Backing up to Drive…', 3000);
+      if (typeof toast === 'function') toast(DRIVE_T('Backing up to Drive…'), 3000);
       const payload = {
         exportedAt: new Date().toISOString(),
         version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.0'),
@@ -75,10 +81,10 @@ window.CLOUD_UI = {
 
       if (!res.ok) throw new Error('Upload failed');
       
-      if (typeof toast === 'function') toast('✅ Backup saved to Google Drive.');
+      if (typeof toast === 'function') toast(DRIVE_T('✅ Backup saved to Google Drive.'));
     } catch (e) {
       console.error(e);
-      if (typeof toast === 'function') toast('❌ Drive backup failed.', 5000);
+      if (typeof toast === 'function') toast(DRIVE_T('❌ Drive backup failed.'), 5000);
     }
   },
 
@@ -87,13 +93,13 @@ window.CLOUD_UI = {
     if (!S.user) return;
 
     try {
-      if (typeof toast === 'function') toast('Searching Drive…', 3000);
+      if (typeof toast === 'function') toast(DRIVE_T('Searching Drive…'), 3000);
       const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name='${this.FILE_NAME}'`, {
         headers: { Authorization: `Bearer ${this._accessToken}` }
       });
       const searchData = await searchRes.json();
       if (!searchData.files || searchData.files.length === 0) {
-        if (typeof toast === 'function') toast('No backup found in Drive.');
+        if (typeof toast === 'function') toast(DRIVE_T('No backup found in Drive.'));
         return;
       }
 
@@ -108,16 +114,16 @@ window.CLOUD_UI = {
       if (typeof PSYNC !== 'undefined' && PSYNC.mergeIn) {
         const out = await PSYNC.mergeIn(data, 'before-restore');
         if (out.ok) {
-          if (typeof toast === 'function') toast('✅ Restored from Drive.');
+          if (typeof toast === 'function') toast(DRIVE_T('✅ Restored from Drive.'));
           if (typeof HOME !== 'undefined') HOME.render();
           if (typeof PROG !== 'undefined') PROG.render();
         } else {
-          if (typeof toast === 'function') toast('Restore failed: ' + out.error);
+          if (typeof toast === 'function') toast(DRIVE_T('Restore failed: {why}', { why: out.error }));
         }
       }
     } catch (e) {
       console.error(e);
-      if (typeof toast === 'function') toast('❌ Could not restore from Drive.', 5000);
+      if (typeof toast === 'function') toast(DRIVE_T('❌ Could not restore from Drive.'), 5000);
     }
   },
 

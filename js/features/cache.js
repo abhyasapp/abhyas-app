@@ -1,5 +1,11 @@
 // js/features/cache.js — offline downloads, per-level picker, autosync.
 
+/* One place for this screen's messages, so they follow the app's language.
+   I18N falls back to the English key, so an untranslated string still reads. */
+const CACHE_T = (s, v) => (typeof I18N !== 'undefined'
+  ? I18N.t(s, v)
+  : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? String(v[k]) : m)));
+
 const CACHE = {
   async render(){
     const refs = ChapterData.allFileRefs();
@@ -65,13 +71,13 @@ const CACHE = {
   async remove(key){
     await QDB.del(key);
     CACHE.render();
-    toast('🗑 Removed from offline cache');
+    toast(CACHE_T('🗑 Removed from offline cache'));
   },
   async clearAll(){
     if(!(await ASK.confirm({title:'Remove all downloads?', body:'You will need to be online to study again until you download the chapters again.', ok:'Remove all', danger:true}))) return;
     await QDB.clear();
     CACHE.render();
-    toast('🗑 Offline cache cleared');
+    toast(CACHE_T('🗑 Offline cache cleared'));
   },
   async clr(){ return CACHE.clearAll(); },
 
@@ -99,7 +105,7 @@ const CACHE = {
   },
   async dlSelected(){
     const picked = CACHE._picked();
-    if(!picked.length){ toast('Tick Level 5, Level 7 or GK first'); return; }
+    if(!picked.length){ toast(CACHE_T('Tick Level 5, Level 7 or GK first')); return; }
     return CACHE.dl(picked);
   },
 
@@ -114,12 +120,12 @@ const CACHE = {
   },
 
   async dl(groups){
-    if (CACHE._running) { toast('A download is already running'); return; }
+    if (CACHE._running) { toast(CACHE_T('A download is already running')); return; }
     
     const only = Array.isArray(groups) && groups.length ? new Set(groups) : null;
     const refs = ChapterData.allFileRefs().filter(r => !only || only.has(r.lv));
-    if(!refs.length){ toast('No content configured to cache'); return; }
-    if(!S.online){ toast('❌ You need to be online to download the cache'); return; }
+    if(!refs.length){ toast(CACHE_T('No content configured to cache')); return; }
+    if(!S.online){ toast(CACHE_T('❌ You need to be online to download the cache')); return; }
     
     if (navigator.vibrate) navigator.vibrate(10);
 
@@ -261,17 +267,17 @@ const CACHE = {
 
   /* Settings → "Download all question sets": every set the chapter data knows about. */
   async downloadAll(){
-    if (CACHE._running) { toast('A download is already running'); return; }
-    if (typeof S !== 'undefined' && (!S.online || S.forcedOffline)) { toast('Connect to the internet to download sets.'); return; }
+    if (CACHE._running) { toast(CACHE_T('A download is already running')); return; }
+    if (typeof S !== 'undefined' && (!S.online || S.forcedOffline)) { toast(CACHE_T('Connect to the internet to download sets.')); return; }
     return CACHE.dl();
   },
 
   async removeSelected(){
     const picked = new Set(CACHE._picked());
-    if(!picked.size){ toast('Tick a group first'); return; }
+    if(!picked.size){ toast(CACHE_T('Tick a group first')); return; }
     const keys = new Set(ChapterData.allFileRefs().filter(r=>picked.has(r.lv)).map(r=>r.key));
     const have = (await QDB.keys()).filter(k=>keys.has(k));
-    if(!have.length){ toast('Nothing from those groups is saved on this device'); return; }
+    if(!have.length){ toast(CACHE_T('Nothing from those groups is saved on this device')); return; }
     const names = [...picked].map(lv=>ChapterData.levelLabel(lv)).join(', ');
     if(!(await ASK.confirm({title:`Remove ${names} downloads?`, body:`This frees space by removing ${have.length} saved question sets from this device. Your progress stays. You can download them again any time.`, ok:'Remove', danger:true}))) return;
     for(const k of have) await QDB.del(k);
@@ -323,7 +329,7 @@ const CACHE = {
       }
     }
     if(purged > 0){ toast(`🧹 Removed ${purged} stale error cache entry${purged>1?'s':''}`); CACHE.render(); }
-    else toast('✅ No stale cache entries found');
+    else toast(CACHE_T('✅ No stale cache entries found'));
   },
 
   async autoSync(){
@@ -495,13 +501,13 @@ const CACHE = {
       summary = { skipped: '', added, updated, orphans, orphansKept, failed, total: total0 };
       if (force) return summary;                       // the Refresh button reports for itself
       const bits = [];
-      if (added) bits.push(added + ' new question ' + (added === 1 ? 'set' : 'sets') + ' added to your downloads');
-      if (updated) bits.push(updated + (updated === 1 ? ' set was' : ' sets were') + ' updated for offline use');
-      if (orphans) bits.push(orphans + ' removed ' + (orphans === 1 ? 'download' : 'downloads') + ' cleaned up');
-      try { if (bits.length) toast('🔄 ' + bits.join(' · '), 7000); } catch (e) { window.warnCaught && window.warnCaught('js/features/cache.js', e); }
+      if (added) bits.push(CACHE_T(added === 1 ? '1 new question set added to your downloads' : '{n} new question sets added to your downloads', { n: added }));
+      if (updated) bits.push(CACHE_T(updated === 1 ? '1 set was updated for offline use' : '{n} sets were updated for offline use', { n: updated }));
+      if (orphans) bits.push(CACHE_T(orphans === 1 ? '1 removed download cleaned up' : '{n} removed downloads cleaned up', { n: orphans }));
+      try { if (bits.length) toast(CACHE_T('🔄 {msg}', { msg: bits.join(' · ') }), 7000); } catch (e) { window.warnCaught && window.warnCaught('js/features/cache.js', e); }
       try {
         if (!bits.length && reason === 'pending') {
-          toast('✅ Your downloaded sets already match the latest chapter data', 6000);
+          toast(CACHE_T('✅ Your downloaded sets already match the latest chapter data'), 6000);
         }
       } catch (e) { window.warnCaught && window.warnCaught('js/features/cache.js', e); }
     } finally {

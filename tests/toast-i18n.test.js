@@ -22,10 +22,16 @@ describe('wrapped messages have a Nepali line', () => {
     'js/features/quiz-engine.js',
     'js/features/weekly.js',
     'js/features/wrong-bank-ui.js',
-    'js/features/today-plan.js'
+    'js/features/today-plan.js',
+    'js/features/cache.js',
+    'js/features/cloud-drive.js',
+    'js/features/timetable.js',
+    'js/features/print-q.js',
+    'js/features/subj-exam.js',
+    'js/features/hourly.js'
   ];
   const have = dictionaryKeys();
-  const literal = /\b(?:QUIZ_T|WEEKLY_T|WRONGBY_T|PLAN_T|DATA_T|REV_T|T)\(\s*'((?:\\.|[^'\\])*)'/g;
+  const literal = /\b(?:QUIZ_T|WEEKLY_T|WRONGBY_T|PLAN_T|DATA_T|REV_T|CACHE_T|DRIVE_T|TT_T|PRINT_T|SUBJEX_T|HOURLY_T|T)\(\s*'((?:\\.|[^'\\])*)'/g;
 
   for (const file of files) {
     it(file, () => {

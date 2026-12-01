@@ -1,4 +1,4 @@
 {
-  "unwrappedToasts": 219,
-  "note": "toast('…') literals that still bypass I18N, measured by tools/check-toasts.mjs. This number may fall but never rise: wrap a new message in T('…') and add its Nepali line to js/core/i18n.js instead of raising it. 2.86: 299. 2.88: 219 (the practice loop — quiz engine, weekly test, weak spots, today's plan)."
+  "unwrappedToasts": 147,
+  "note": "toast('…') literals that still bypass I18N, measured by tools/check-toasts.mjs. This number may fall but never rise: wrap a new message in T('…') and add its Nepali line to js/core/i18n.js instead of raising it. 2.86: 299. 2.88: 219 (the practice loop — quiz engine, weekly test, weak spots, today's plan). 2.89: 147 (offline downloads, Google Drive backup, the timetable, printed sheets and papers, the written paper and the hourly sprint)."
 }

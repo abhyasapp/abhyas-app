@@ -1,6 +1,12 @@
 // js/features/subj-exam.js — the 100-mark paper and its 3-hour + 20-minute
 // two-phase timer.
 
+/* One place for this screen's messages, so they follow the app's language.
+   I18N falls back to the English key, so an untranslated string still reads. */
+const SUBJEX_T = (s, v) => (typeof I18N !== 'undefined'
+  ? I18N.t(s, v)
+  : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? String(v[k]) : m)));
+
 const EXAM_GROUPS = {
   A: { name: "Group A — Structure + Geotech",    marks: 30, chapterIds: ["structure","geotech"] },
   B: { name: "Group B — Water Resource",         marks: 25, chapterIds: ["irrigationAndCo"] },
@@ -289,7 +295,7 @@ function _startExamTick(){
       if(left <= 0 && !EXAM._enteredUpload){
         EXAM._enteredUpload = true;
         _persistExam();
-        toast('⏰ Writing time is up — upload your PDF now. You have ' + Math.round(TIMERS.examUploadSeconds/60) + ' minutes.', 8000);
+        toast(SUBJEX_T('⏰ Writing time is up — upload your PDF now. You have {n} minutes.', { n: Math.round(TIMERS.examUploadSeconds/60) }), 8000);
         _renderExam();
       }
     } else if(uploading){
@@ -310,7 +316,7 @@ function _startExamTick(){
       if(!EXAM._enteredExpired){
         EXAM._enteredExpired = true;
         _persistExam();
-        toast('⏰ Upload window closed. This paper cannot be submitted.', 8000);
+        toast(SUBJEX_T('⏰ Upload window closed. This paper cannot be submitted.'), 8000);
         _stopExamTick();
         _renderExam();
       }
@@ -348,7 +354,7 @@ async function _examReset(){
 async function _examFile(input){
   const files = Array.from(input.files || []);
   if(!files.length) return;
-  if(files.some(f => /^image\//i.test(f.type || ''))) toast('Preparing your PDF…', 2500);
+  if(files.some(f => /^image\//i.test(f.type || ''))) toast(SUBJEX_T('Preparing your PDF…'), 2500);
   try{
     const picked = await _prepareUpload(files);
     _pendingExamFile = picked;
@@ -361,7 +367,7 @@ async function _examFile(input){
     </div>`;
     const btn = document.getElementById('exam-submit'); if(btn) btn.disabled = false;
   }catch(e){
-    toast('❌ ' + (e.message || 'Could not read that file'));
+    toast(SUBJEX_T('❌ {msg}', { msg: e.message || SUBJEX_T('Could not read that file') }));
     input.value = '';
   }
 }
@@ -369,13 +375,13 @@ function _examFileLegacy(input){
   const f = input.files && input.files[0];
   if(!f) return;
   if(f.size > MAX_PDF_BYTES){
-    toast('❌ PDF too large — max ' + Math.round(MAX_PDF_BYTES/1024/1024) + ' MB');
+    toast(SUBJEX_T('❌ PDF too large — max {n} MB', { n: Math.round(MAX_PDF_BYTES/1024/1024) }));
     input.value = '';
     return;
   }
   const looksPdf = /pdf/i.test(f.type || '') || /\.pdf$/i.test(f.name);
   if(!looksPdf){
-    toast('❌ Only PDF files are accepted');
+    toast(SUBJEX_T('❌ Only PDF files are accepted'));
     input.value = '';
     return;
   }
@@ -391,7 +397,7 @@ function _examFileLegacy(input){
     </div>`;
     const btn = document.getElementById('exam-submit'); if(btn) btn.disabled = false;
   };
-  r.onerror = () => toast('❌ Could not read that file');
+  r.onerror = () => toast(SUBJEX_T('❌ Could not read that file'));
   r.readAsDataURL(f);
 }
 function _examClearFile(){
@@ -402,11 +408,11 @@ function _examClearFile(){
 }
 
 async function _examSubmit(){
-  if(!EXAM || !_pendingExamFile){ toast('Attach the PDF first'); return; }
+  if(!EXAM || !_pendingExamFile){ toast(SUBJEX_T('Attach the PDF first')); return; }
   /* v1.32: the exam now has two windows — 3 hours to write, then 20 minutes
      to upload. Submitting past the upload window is refused. */
   if(EXAM.uploadEndsAt && Date.now() > EXAM.uploadEndsAt){
-    toast('❌ The upload window for this paper has closed. Start a fresh paper from the Full paper tab.', 7000);
+    toast(SUBJEX_T('❌ The upload window for this paper has closed. Start a fresh paper from the Full paper tab.'), 7000);
     return;
   }
   const btn = document.getElementById('exam-submit');
@@ -418,7 +424,7 @@ async function _examSubmit(){
   if(_offline){
     if(_pendingExamFile.dataUrl.length * 0.75 > SUBJ_QUEUE.MAX_BYTES){
       if(btn){ btn.disabled = false; btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Submit Paper for Grading'; }
-      toast('❌ That paper is too large to queue offline. Reconnect and try again.', 6000);
+      toast(SUBJEX_T('❌ That paper is too large to queue offline. Reconnect and try again.'), 6000);
       return;
     }
     const paperTextQ = EXAM.sections.map(s =>
@@ -438,7 +444,7 @@ async function _examSubmit(){
     });
     if (!queued) {
       if(btn){ btn.disabled = false; btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Submit Paper for Grading'; }
-      toast('❌ This device could not save the paper. Reconnect and submit again — your PDF is still selected.', 7000);
+      toast(SUBJEX_T('❌ This device could not save the paper. Reconnect and submit again — your PDF is still selected.'), 7000);
       return;
     }
     EXAM.submitted = true;
@@ -447,7 +453,7 @@ async function _examSubmit(){
     _persistExam();
     _pendingExamFile = null;
     _stopExamTick();
-    toast('💾 Saved on this device — it will send automatically when you are back online.', 6000);
+    toast(SUBJEX_T('💾 Saved on this device — it will send automatically when you are back online.'), 6000);
     _renderExam();
     SUBJ_QUEUE.scheduleProcess();
     return;
@@ -471,7 +477,7 @@ async function _examSubmit(){
 
   if(!res || !res.success){
     if(btn){ btn.disabled = false; btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Submit Paper for Grading'; }
-    toast('❌ ' + ((res && res.error) || 'Submit failed'));
+    toast(SUBJEX_T('❌ {msg}', { msg: (res && res.error) || SUBJEX_T('Submit failed') }));
     return;
   }
 
@@ -480,6 +486,6 @@ async function _examSubmit(){
   _persistExam();
   _pendingExamFile = null;
   _stopExamTick();
-  toast('✅ Paper submitted for grading');
+  toast(SUBJEX_T('✅ Paper submitted for grading'));
   _renderExam();
 }

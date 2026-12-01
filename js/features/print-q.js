@@ -3,6 +3,12 @@
 // features/quiz-engine.js (QUIZ), data/chapters-data.js (ChapterData).
 // Uses toast at call time only.
 
+/* One place for this screen's messages, so they follow the app's language.
+   I18N falls back to the English key, so an untranslated string still reads. */
+const PRINT_T = (s, v) => (typeof I18N !== 'undefined'
+  ? I18N.t(s, v)
+  : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? String(v[k]) : m)));
+
 window.PRINT_Q = {
   _slug(s){
     return String(s || 'missed').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_+|_+$/g, '') || 'missed';
@@ -94,30 +100,32 @@ window.PRINT_Q = {
 
   missed(items, title){
     const qs = (Array.isArray(items) ? items : []).filter(q => q && (q.q || q.question || q.text));
-    if (!qs.length) { toast('No missed questions to download here.'); return false; }
+    if (!qs.length) { toast(PRINT_T('No missed questions to download here.')); return false; }
     const label = title || 'Missed questions';
     const ok = this._download(this.missedHtml(qs, label), 'Abhyas_missed_' + this._slug(label) + '.html');
     toast(ok
-      ? 'Downloaded ' + qs.length + ' missed question' + (qs.length === 1 ? '' : 's') + '. Open the file to print or save as PDF.'
-      : 'Could not create the download. Try again.', ok ? 6000 : 4000);
+      ? (qs.length === 1
+          ? PRINT_T('Downloaded 1 missed question. Open the file to print or save as PDF.')
+          : PRINT_T('Downloaded {n} missed questions. Open the file to print or save as PDF.', { n: qs.length }))
+      : PRINT_T('Could not create the download. Try again.'), ok ? 6000 : 4000);
     return ok;
   },
 
   async sheet(fid, title){
-    if(!fid){ toast('Not available.'); return; }
+    if(!fid){ toast(PRINT_T('Not available.')); return; }
     const ref = (typeof chapterRef === 'function') ? chapterRef(fid) : null;
-    if(!ref){ toast('That chapter is not registered.'); return; }
+    if(!ref){ toast(PRINT_T('That chapter is not registered.')); return; }
 
-    toast('Preparing the sheet…', 2500);
+    toast(PRINT_T('Preparing the sheet…'), 2500);
     let qs;
     try {
       const raw = await QUIZ._fetch(ref.fid, ref.key);
       qs = normQ(raw, ref.fid);
     } catch(e){
-      toast('Could not load the questions — try again online.');
+      toast(PRINT_T('Could not load the questions — try again online.'));
       return;
     }
-    if(!qs.length){ toast('No questions to print.'); return; }
+    if(!qs.length){ toast(PRINT_T('No questions to print.')); return; }
 
     const label = title || (ChapterData.chapterName(ref.lv, ref.ch) + ' — ' + ref.book + ' — ' + ref.subtopic);
     const html =
@@ -171,7 +179,7 @@ window.PRINT_Q = {
       a.download = (label.replace(/[^a-zA-Z0-9]+/g, '_') || 'sheet') + '.html';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(() => URL.revokeObjectURL(url), 4000);
-      toast('Pop-up blocked — the sheet was downloaded instead.', 5000);
+      toast(PRINT_T('Pop-up blocked — the sheet was downloaded instead.'), 5000);
       return;
     }
      w.document.open();
@@ -237,13 +245,13 @@ window.PRINT_Q = {
   },
 
   async subjSheet(chapterId, title){
-    if (!chapterId) { toast('Choose a written chapter first.'); return; }
+    if (!chapterId) { toast(PRINT_T('Choose a written chapter first.')); return; }
     let bank = (typeof BANK !== 'undefined') ? BANK : null;
     if (!bank || !bank.loaded) {
       try { bank = await loadBank(); } catch (e) { bank = null; }
     }
     const qs = (bank && bank.byChapter && bank.byChapter[chapterId]) || [];
-    if (!qs.length) { toast('No written questions to print in this chapter.'); return; }
+    if (!qs.length) { toast(PRINT_T('No written questions to print in this chapter.')); return; }
     const ch = (window.SUBJECTIVE_DATA && window.SUBJECTIVE_DATA[chapterId]) || {};
     const label = title || ((ch.icon ? ch.icon + ' ' : '') + (ch.name || chapterId));
     const group = ch.group ? 'Group ' + ch.group : '';
@@ -252,7 +260,7 @@ window.PRINT_Q = {
     try { w = window.open('', '_blank'); } catch (e) { w = null; }
     if (!w) {
       const ok = this._download(html, 'Abhyas_written_' + this._slug(label) + '.html');
-      toast(ok ? 'Pop-up blocked \u2014 the written set was downloaded instead.' : 'Could not create the download. Try again.', 5000);
+      toast(ok ? PRINT_T('Pop-up blocked \u2014 the written set was downloaded instead.') : PRINT_T('Could not create the download. Try again.'), 5000);
       return;
     }
     w.document.open();
@@ -340,13 +348,13 @@ window.PRINT_Q = {
   },
 
   examSheet(exam, opts){
-    if (!exam || !Array.isArray(exam.sections)) { toast('Generate a paper first.'); return; }
+    if (!exam || !Array.isArray(exam.sections)) { toast(PRINT_T('Generate a paper first.')); return; }
     const html = this.examSheetHtml(exam, opts || {});
     let w = null;
     try { w = window.open('', '_blank'); } catch (e) { w = null; }
     if (!w) {
       const ok = this._download(html, 'Abhyas_full_paper.html');
-      toast(ok ? 'Pop-up blocked \u2014 the full paper was downloaded instead.' : 'Could not create the download. Try again.', 5000);
+      toast(ok ? PRINT_T('Pop-up blocked \u2014 the full paper was downloaded instead.') : PRINT_T('Could not create the download. Try again.'), 5000);
       return;
     }
     w.document.open();

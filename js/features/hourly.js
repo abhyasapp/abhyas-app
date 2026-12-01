@@ -1,5 +1,11 @@
 // js/features/hourly.js — hourly written question + hourly sprint.
 
+/* One place for this screen's messages, so they follow the app's language.
+   I18N falls back to the English key, so an untranslated string still reads. */
+const HOURLY_T = (s, v) => (typeof I18N !== 'undefined'
+  ? I18N.t(s, v)
+  : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? String(v[k]) : m)));
+
 window.HOURLY = {
   LS_LV:    'abhyas_hourly_lv',
   LS_SUBJ:  'abhyas_hourly_subj_v1',
@@ -282,7 +288,7 @@ window.HOURLY = {
 
   startSubj(){
     const q = this._pick;
-    if (!q){ toast('Still loading the written bank — try again in a moment.'); return; }
+    if (!q){ toast(HOURLY_T('Still loading the written bank — try again in a moment.')); return; }
     this._setSubj({
       hourKey:    this._hourKey(),
       level:      this.level,
@@ -297,7 +303,7 @@ window.HOURLY = {
     });
     if (typeof _markSubjAttempted === 'function') _markSubjAttempted(q.id);
     this._pendingFile = null;
-    toast('Write on paper, then upload. ' + Math.round(this.SUBJ_SECONDS/60) + ' minutes on the clock.', 4000);
+    toast(HOURLY_T('Write on paper, then upload. {n} minutes on the clock.', { n: Math.round(this.SUBJ_SECONDS/60) }), 4000);
     this.render();
   },
 
@@ -316,12 +322,12 @@ window.HOURLY = {
   async onFile(input){
     const files = Array.from(input.files || []);
     if (!files.length) return;
-    if (files.some(f => /^image\//i.test(f.type || ''))) toast('Preparing your PDF…', 2500);
+    if (files.some(f => /^image\//i.test(f.type || ''))) toast(HOURLY_T('Preparing your PDF…'), 2500);
     try {
       this._pendingFile = await this._prepareUpload(files);
       this.render();
     } catch(e){
-      toast('❌ ' + (e.message || 'Could not read that file'));
+      toast(HOURLY_T('❌ {msg}', { msg: e.message || HOURLY_T('Could not read that file') }));
       input.value = '';
     }
   },
@@ -336,14 +342,14 @@ window.HOURLY = {
 
     const user = (typeof S !== 'undefined' && S.user) || null;
     if (!user || !user.token){
-      toast('Please sign in again.');
+      toast(HOURLY_T('Please sign in again.'));
       if (btn){ btn.disabled = false; btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Submit for review'; }
       return;
     }
 
     if (typeof S !== 'undefined' && S && (!S.online || S.forcedOffline)){
       if (btn){ btn.disabled = false; btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Submit for review'; }
-      toast('❌ You are offline. Reconnect to submit.', 5000);
+      toast(HOURLY_T('❌ You are offline. Reconnect to submit.'), 5000);
       return;
     }
 
@@ -366,10 +372,10 @@ window.HOURLY = {
       st.submittedAt = Date.now();
       this._setSubj(st);
       this._pendingFile = null;
-      toast('✅ Submitted — admin will grade it.');
+      toast(HOURLY_T('✅ Submitted — admin will grade it.'));
       this.render();
     } catch(e){
-      toast('❌ ' + (e.message || 'Could not submit.'));
+      toast(HOURLY_T('❌ {msg}', { msg: e.message || HOURLY_T('Could not submit.') }));
       if (btn){ btn.disabled = false; btn.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Submit for review'; }
     }
   },
@@ -421,7 +427,7 @@ window.HOURLY = {
   async startObj(){
     const lv = this.level;
     const refs = (typeof ChapterData !== 'undefined' ? ChapterData.allFileRefs() : []).filter(r => r.lv === lv);
-    if (!refs.length){ toast('No chapters for this level yet.'); return; }
+    if (!refs.length){ toast(HOURLY_T('No chapters for this level yet.')); return; }
 
     let canNet = false;
     try {
@@ -500,7 +506,7 @@ window.HOURLY = {
         console.warn('[HOURLY] sprint load failed', {
           level: lv, canNet, cacheHits, netHits, tried, errors
         });
-        toast('❌ ' + head + detail, 8000);
+        toast(HOURLY_T('❌ {msg}', { msg: head + detail }), 8000);
         return;
       }
 
@@ -510,11 +516,11 @@ window.HOURLY = {
 
       const picked = this._shuffle(all, seed ^ 0x9E3779B9).slice(0, Math.min(this.OBJ_COUNT, all.length));
       if (!picked.length){
-        toast('Not enough questions at this level for a sprint.');
+        toast(HOURLY_T('Not enough questions at this level for a sprint.'));
         return;
       }
       if (picked.length < this.OBJ_COUNT){
-        toast('Running a ' + picked.length + '-question sprint — the full 50 aren\'t available at this level.', 5000);
+        toast(HOURLY_T('Running a {n}-question sprint — the full 50 aren\'t available at this level.', { n: picked.length }), 5000);
       }
 
       this._setObj({
@@ -540,7 +546,7 @@ window.HOURLY = {
     } catch(e){
       QUIZ._hideLoader();
       console.error('[HOURLY] sprint start threw', e);
-      toast(e && e.message ? e.message : 'Could not start the sprint.');
+      toast(e && e.message ? e.message : HOURLY_T('Could not start the sprint.'));
     }
   },
 
@@ -682,7 +688,7 @@ window.HOURLY = {
     this._setSubj(null);
     this._pendingFile = null;
     this._pick = null;
-    try { toast('This hour\'s hourly state has been cleared.'); } catch (e) { window.warnCaught && window.warnCaught('js/features/hourly.js', e); }
+    try { toast(HOURLY_T('This hour\'s hourly state has been cleared.')); } catch (e) { window.warnCaught && window.warnCaught('js/features/hourly.js', e); }
     try { if (typeof UI !== 'undefined' && UI.cur === 'hourly') this.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/hourly.js', e); }
   },
 
