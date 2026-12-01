@@ -1,5 +1,9 @@
 // js/features/quiz-engine.js — the MCQ engine. Classic script, top-level const.
 
+/* The session's own messages, in the student's language. I18N falls back to the
+   English key, so an untranslated one still reads correctly rather than as a key. */
+const QUIZ_T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
+
 const QUIZ = {
   CDN_BASE: (window.ABHYAS_CONFIG && window.ABHYAS_CONFIG.CONTENT_CDN_BASE) || '',
 
@@ -43,7 +47,7 @@ const QUIZ = {
       if(data && data.rateLimited && attempt < 4){
         const waitSec = Math.min(20, Math.max(3, Number(data.retryAfterSec) || 6));
         if(typeof GETFILE_GATE !== 'undefined') GETFILE_GATE.backoff(waitSec * 1000 + 500);
-        toast('⏳ Server is busy — retrying in ' + waitSec + 's…', 3000);
+        toast(QUIZ_T('⏳ Server is busy — retrying in {s}s…', { s: waitSec }), 3000);
         await new Promise(res => setTimeout(res, waitSec * 1000));
         return QUIZ._fetch(fileId, cacheKey, attempt + 1, kind);
       }
@@ -65,15 +69,15 @@ const QUIZ = {
         const ok = await QDB.set(cacheKey, data);
         if(!ok && !QUIZ._cacheWarned){
           QUIZ._cacheWarned = true;
-          toast('⚠️ Device storage is full — quizzes still work, but new sets won\'t be saved for offline use. Clear some cached sets from the Offline Cache tab to free space.', 6000);
+          toast(QUIZ_T('⚠️ Device storage is full — quizzes still work, but new sets won\'t be saved for offline use. Clear some cached sets from the Offline Cache tab to free space.'), 6000);
         }
       }
       return data;
     } catch(err){
       const cached = kind === 'fresh' ? null : await QDB.get(cacheKey);
-      if(_validCache(cached)){ toast('📦 Loaded from cache (network error)'); return cached; }
+      if(_validCache(cached)){ toast(QUIZ_T('📦 Loaded from cache (network error)')); return cached; }
       if(attempt < 2 && (err.message.includes('timed out') || err.message.includes('Failed to fetch') || err.message.includes('NetworkError'))){
-        toast('⚠️ Slow connection — retrying…');
+        toast(QUIZ_T('⚠️ Slow connection — retrying…'));
         await new Promise(res => setTimeout(res, 1500));
         return QUIZ._fetch(fileId, cacheKey, attempt + 1, kind);
       }
@@ -201,7 +205,7 @@ const QUIZ = {
       const ok = await QDB.set(ref.key, v);
       if(!ok && !QUIZ._cacheWarned){
         QUIZ._cacheWarned = true;
-        toast('⚠️ Device storage is full — quizzes still work, but new sets won\'t be saved for offline use.', 6000);
+        toast(QUIZ_T('⚠️ Device storage is full — quizzes still work, but new sets won\'t be saved for offline use.'), 6000);
       }
       if(ok) out.saved.push(ref);
       else out.failed.push({ ref, error:'Device storage is full.', storageFull:true });
@@ -290,7 +294,7 @@ const QUIZ = {
       }
       if(!S.online || S.forcedOffline){
         QUIZ._hideLoader();
-        toast('❌ No valid questions found in this file. Check the file format.');
+        toast(QUIZ_T('❌ No valid questions found in this file. Check the file format.'));
         return;
       }
       /* A cached copy we cannot parse must not be handed straight back to us
@@ -311,7 +315,7 @@ const QUIZ = {
       clearTimeout(msgTimer0); clearTimeout(msgTimer); clearTimeout(msgTimer2);
       const qsArr = normQ(raw, fileId);
       QUIZ._hideLoader();
-      if(!qsArr.length){ toast('❌ No valid questions found in this file. Check the file format.'); return; }
+      if(!qsArr.length){ toast(QUIZ_T('❌ No valid questions found in this file. Check the file format.')); return; }
       QUIZ.startWith(qsArr, mode, chapterName, scope);
       setTimeout(()=>{ try{ CACHE.prefetchNext(fileId); }catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); } }, 2000);
     } catch(err){
@@ -374,7 +378,7 @@ const QUIZ = {
   },
 
   startWith(qsArr, mode, chapterName, scope=null){
-    if(!qsArr || !qsArr.length){ toast('No questions to study'); return; }
+    if(!qsArr || !qsArr.length){ toast(QUIZ_T('No questions to study')); return; }
     QUIZ._stopTimer();
     if(mode !== 'exam' && !(scope && scope.weeklyId) && S.cov){
       const seenQ = q => {
@@ -456,7 +460,9 @@ const QUIZ = {
     const modeLabel = reviewMode
       ? '👁️ Review'
       : (mode==='exam' ? '📝 Exam' : '⚡ Flashcard');
-    toast(`${modeLabel} — ${qsArr.length} question${qsArr.length!==1?'s':''} · ${chapterName||'Study'}`, 2500);
+    toast(qsArr.length !== 1
+      ? QUIZ_T('{mode} — {n} questions · {ch}', { mode: modeLabel, n: qsArr.length, ch: chapterName || 'Study' })
+      : QUIZ_T('{mode} — 1 question · {ch}', { mode: modeLabel, ch: chapterName || 'Study' }), 2500);
 
     const examSeconds = (mode==='exam' && !reviewMode) ? qsArr.length*90 : 0;
     S.quiz = {
@@ -493,7 +499,7 @@ const QUIZ = {
       console.error('[QUIZ._doStart] render failed:', err);
       S.quiz.active = false;
       document.getElementById('quiz-wrap').style.display = 'none';
-      toast('❌ Could not display this quiz — one of the questions may be malformed. Try a different set.', 5000);
+      toast(QUIZ_T('❌ Could not display this quiz — one of the questions may be malformed. Try a different set.'), 5000);
       return;
     }
     if(!reviewMode) QUIZ._startTimer();
@@ -502,8 +508,8 @@ const QUIZ = {
 
   daily(){
     const refs = ChapterData.allFileRefs();
-    if(!refs.length){ toast('No content configured yet'); return; }
-    toast('⏳ Building today\'s challenge…');
+    if(!refs.length){ toast(QUIZ_T('No content configured yet')); return; }
+    toast(QUIZ_T('⏳ Building today\'s challenge…'));
     (async()=>{
       const picks = shuf(refs).slice(0, Math.min(10, refs.length));
       const all = [];
@@ -522,8 +528,8 @@ const QUIZ = {
         }
       };
       await Promise.all(Array.from({length: Math.min(4, picks.length)}, _dworker));
-      if(!all.length){ toast('❌ Could not load daily challenge — try caching data first'); return; }
-      if(failed>0) toast(`⚠️ ${failed} file(s) failed — challenge uses ${all.length} questions`);
+      if(!all.length){ toast(QUIZ_T('❌ Could not load daily challenge — try caching data first')); return; }
+      if(failed>0) toast(QUIZ_T('⚠️ {f} files failed — challenge uses {n} questions', { f: failed, n: all.length }));
       const qsArr = shuf(all).slice(0,30);
       QUIZ.startWith(qsArr, 'flashcard', '🌟 Daily Challenge');
     })();
@@ -546,9 +552,9 @@ const QUIZ = {
     const refs = ChapterData.allFileRefs();
     if(!refs.length){
       if(pool.length){ QUIZ.startWith(shuf(pool), 'flashcard', '🎯 Adaptive Practice'); return; }
-      toast('No content configured yet'); return;
+      toast(QUIZ_T('No content configured yet')); return;
     }
-    toast('⏳ Building your adaptive practice set…');
+    toast(QUIZ_T('⏳ Building your adaptive practice set…'));
     const need = TARGET - pool.length;
     const _acc = ref => {
       const rec = S.chapStats[`${ChapterData.chapterName(ref.lv, ref.ch)} — ${ref.book}`];
@@ -556,7 +562,7 @@ const QUIZ = {
     };
     const _weak = refs.filter(r => { const a = _acc(r); return a !== null && a < 60; });
     const _rest = refs.filter(r => !_weak.includes(r));
-    if(_weak.length) toast('Focusing on the chapters you find hardest.', 3000);
+    if(_weak.length) toast(QUIZ_T('Focusing on the chapters you find hardest.'), 3000);
     const picks = shuf(_weak).slice(0, 5).concat(shuf(_rest)).slice(0, Math.min(8, refs.length));
     let failed = 0;
     const stopAt = pool.length + need*2;
@@ -570,8 +576,8 @@ const QUIZ = {
         console.warn('[adaptive] Failed to load', ref.key, e.message);
       }
     }
-    if(!pool.length){ toast('❌ Could not build a practice set — try caching data first'); return; }
-    if(failed>0) toast(`⚠️ ${failed} file(s) failed — practice set uses what loaded`);
+    if(!pool.length){ toast(QUIZ_T('❌ Could not build a practice set — try caching data first')); return; }
+    if(failed>0) toast(QUIZ_T('⚠️ {f} files failed — practice set uses what loaded', { f: failed }));
     QUIZ.startWith(shuf(pool).slice(0,TARGET), 'flashcard', '🎯 Adaptive Practice');
   },
 
@@ -582,7 +588,7 @@ const QUIZ = {
       if(S.quiz.mode==='exam'){
         S.quiz.left = Math.max(0, Math.round((S.quiz.examEndAt - Date.now())/1000));
         const tEl=document.getElementById('ex-tmr'); if(tEl) tEl.textContent=fmt(S.quiz.left);
-        if(S.quiz.left<=0){ toast('⏰ Time\'s up!'); QUIZ.submitExam(); return; }
+        if(S.quiz.left<=0){ toast(QUIZ_T('⏰ Time\'s up!')); QUIZ.submitExam(); return; }
         QUIZ._timerWarn(S.quiz.left);
         if(S.quiz.left % 15 === 0) QUIZ._snapshotExam();
       } else {
@@ -756,7 +762,7 @@ const QUIZ = {
 
     if(adjustedLeft <= 0){
       QUIZ._resumeSnapshot(snap, 0);
-      toast('⏰ Your exam timer ran out while you were away — showing your results.');
+      toast(QUIZ_T('⏰ Your exam timer ran out while you were away — showing your results.'));
       QUIZ.submitExam();
       return;
     }
@@ -815,7 +821,7 @@ const QUIZ = {
     document.getElementById('res-wrap').style.display='none';
     QUIZ._renderExam();
     QUIZ._startTimer();
-    toast('▶️ Exam resumed');
+    toast(QUIZ_T('▶️ Exam resumed'));
   },
     quit(){
     QUIZ._exitGuard(()=>{ UI._goRaw('home'); });
@@ -1031,7 +1037,7 @@ const QUIZ = {
       } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
     } catch(err){
       console.error('[QUIZ._renderFlashcard] question at idx', S.quiz.idx, 'failed to render:', err, q);
-      toast('⚠️ Skipped a malformed question', 2000);
+      toast(QUIZ_T('⚠️ Skipped a malformed question'), 2000);
       if(S.quiz.idx < S.quiz.qs.length-1){ S.quiz.idx++; QUIZ._renderFlashcard(); }
       else QUIZ.fcFinish();
     }
@@ -1313,7 +1319,7 @@ const QUIZ = {
       catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
       return;
     }
-    if(typeof toast === 'function') toast('No other unanswered questions — finish this one or move on.');
+    if(typeof toast === 'function') toast(QUIZ_T('No other unanswered questions — finish this one or move on.'));
   },
   _star(){
     if(S.quiz.reviewOnly) return;
@@ -1430,7 +1436,7 @@ const QUIZ = {
         return;
       }
     }
-    toast('🎉 Nothing left unanswered');
+    toast(QUIZ_T('🎉 Nothing left unanswered'));
   },
   async submitExam(){
     if (!S.quiz.active) return;
@@ -1481,40 +1487,40 @@ const QUIZ = {
   },
 
   retryWrong(){
-    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast('🔒 Weekly sets are one attempt only'); return; }
+    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('🔒 Weekly sets are one attempt only')); return; }
     const wrongIdx = S.quiz.qs.map((q,i)=>({q,i})).filter(({i})=>!isOk(S.quiz.ans[i], S.quiz.qs[i].correct));
-    if(!wrongIdx.length){ toast('🎉 Nothing to retry — all correct!'); UI.go('home'); return; }
+    if(!wrongIdx.length){ toast(QUIZ_T('🎉 Nothing to retry — all correct!')); UI.go('home'); return; }
     QUIZ.startWith(wrongIdx.map(x=>x.q), 'flashcard', S.quiz.ch + ' (Retry)');
   },
 
   retrySkipped(){
     if(!S.quiz || !Array.isArray(S.quiz.qs)) return;
-    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast('🔒 Weekly sets are one attempt only'); return; }
+    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('🔒 Weekly sets are one attempt only')); return; }
     const skipped = S.quiz.qs.filter((q, i) => S.quiz.ans[i] === null || S.quiz.ans[i] === undefined);
-    if(!skipped.length){ toast('You answered every question in this set.'); return; }
+    if(!skipped.length){ toast(QUIZ_T('You answered every question in this set.')); return; }
     QUIZ.startWith(skipped, 'flashcard', S.quiz.ch + ' (Skipped)');
   },
 
   practiceWeeklyMissed(){
     const scope = S.quiz && S.quiz.scope;
-    if(!scope || !scope.weeklyId){ toast('This is not a weekly result.'); return; }
-    if(typeof WEEKLY === 'undefined' || !WEEKLY.practiceMissedById){ toast('Weekly practice is unavailable.'); return; }
+    if(!scope || !scope.weeklyId){ toast(QUIZ_T('This is not a weekly result.')); return; }
+    if(typeof WEEKLY === 'undefined' || !WEEKLY.practiceMissedById){ toast(QUIZ_T('Weekly practice is unavailable.')); return; }
     WEEKLY.practiceMissedById(scope.weeklyId);
   },
 
   retryMarked(){
     if(!S.quiz || !Array.isArray(S.quiz.qs)) return;
-    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast('🔒 Weekly sets are one attempt only'); return; }
+    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('🔒 Weekly sets are one attempt only')); return; }
     const marked = (S.quiz.marked instanceof Set) ? S.quiz.marked : new Set();
     const qs = Array.from(marked).sort((a, b) => a - b).map(i => S.quiz.qs[i]).filter(Boolean);
-    if(!qs.length){ toast('No questions were marked for review in this set.'); return; }
+    if(!qs.length){ toast(QUIZ_T('No questions were marked for review in this set.')); return; }
     QUIZ.startWith(qs, 'flashcard', S.quiz.ch + ' (Marked)');
   },
 
   practiceAgain(){
     if(!S.quiz || !Array.isArray(S.quiz.qs) || !S.quiz.qs.length) return;
-    if(S.quiz.reviewOnly){ toast('This is a recorded review.'); return; }
-    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast('🔒 Weekly sets are one attempt only'); return; }
+    if(S.quiz.reviewOnly){ toast(QUIZ_T('This is a recorded review.')); return; }
+    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('🔒 Weekly sets are one attempt only')); return; }
     const qs = S.quiz.qs.slice();
     const scope = S.quiz.scope ? Object.assign({}, S.quiz.scope) : null;
     if(scope){ delete scope.weeklyRetake; delete scope.weeklyAttempt; }
@@ -1525,11 +1531,11 @@ const QUIZ = {
   reviewGuesses(){ QUIZ._reviewCalibration('luckyGuesses', 'Lucky guesses'); },
   _reviewCalibration(key, label){
     if(!S.quiz || !Array.isArray(S.quiz.qs)) return;
-    if(S.quiz.reviewOnly){ toast('This is a recorded review.'); return; }
-    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast('🔒 Weekly sets are one attempt only'); return; }
+    if(S.quiz.reviewOnly){ toast(QUIZ_T('This is a recorded review.')); return; }
+    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('🔒 Weekly sets are one attempt only')); return; }
     const cal = QUIZ._calibration();
     const list = Array.isArray(cal[key]) ? cal[key].slice() : [];
-    if(!list.length){ toast('Nothing to review from this session.'); return; }
+    if(!list.length){ toast(QUIZ_T('Nothing to review from this session.')); return; }
     QUIZ.startWith(list, 'flashcard', (S.quiz.ch || 'Practice') + ' (' + label + ')');
   },
 
@@ -1651,7 +1657,7 @@ const QUIZ = {
       recapEl.remove();
     }
     if(newChapterBest && !practiceRetake){
-      toast('🏅 New best on ' + S.quiz.ch + ' — ' + pct + '%', 3200);
+      toast(QUIZ_T('🏅 New best on {ch} — {pct}%', { ch: S.quiz.ch, pct }), 3200);
     }
 
     document.getElementById('res-stats').innerHTML = `

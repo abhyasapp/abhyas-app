@@ -7,6 +7,9 @@
 // features/online-study.js (prettySub), data/chapters-data.js (ChapterData).
 // All symbols the object references are resolved at call time via the shared global scope.
 
+/* The weak-spots views' own messages, in the student's language. */
+const WRONGBY_T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
+
 window.WRONGBY = {
   _open: {},
   _last: [],
@@ -86,7 +89,7 @@ window.WRONGBY = {
       ? wanted.filter(q => q && !q._withdrawn)
       : (S.wr || []).filter(q => !q._withdrawn && (fids || []).indexOf(this._fidOf(q)) !== -1);
     if (dueOnly) items = items.filter(q => this._due(q));
-    if (!items.length) { toast(dueOnly ? 'Nothing due here right now.' : 'No missed questions here.'); return; }
+    if (!items.length) { toast(dueOnly ? WRONGBY_T('Nothing due here right now.') : WRONGBY_T('No missed questions here.')); return; }
     const useFids = (fids && fids.length) ? fids : [...new Set(items.map(q => this._fidOf(q)).filter(Boolean))];
     QUIZ._showLoader('Getting your missed questions…');
     /* Fresh copies are looked up by the permanent id first (a teacher may have
@@ -146,7 +149,7 @@ window.WRONGBY = {
     term = String(term || '').trim();
     if (!term) return;
     if (typeof QNA === 'undefined' || typeof QNA.openQuery !== 'function') {
-      toast('Notes and Q&A are not available right now.');
+      toast(WRONGBY_T('Notes and Q&A are not available right now.'));
       return;
     }
     QNA.openQuery(term);
@@ -164,24 +167,24 @@ window.WRONGBY = {
   },
   notesQuestion(uid){
     const ref = this._ref(this._fidOf({ uid: uid }));
-    if (!ref){ toast('Notes are not available for this question.'); return; }
+    if (!ref){ toast(WRONGBY_T('Notes are not available for this question.')); return; }
     const sub = (typeof prettySub === 'function') ? prettySub(ref.subtopic) : ref.subtopic;
     this._notes(sub || ref.ch);
   },
   toggle(i){ const c = this._last[i]; if (!c) return; this._open[c.key] = !this._open[c.key]; this.render(); },
   downloadChapter(i){
     const c = this._last[i];
-    if (!c) { toast('That chapter is not available.'); return; }
+    if (!c) { toast(WRONGBY_T('That chapter is not available.')); return; }
     const items = c.files.reduce((all, f) => all.concat((f && f.items) || []), []).filter(q => q && !q._withdrawn);
-    if (!items.length) { toast('No missed questions to download here.'); return; }
-    if (typeof PRINT_Q === 'undefined' || typeof PRINT_Q.missed !== 'function') { toast('Download is not available right now.'); return; }
+    if (!items.length) { toast(WRONGBY_T('No missed questions to download here.')); return; }
+    if (typeof PRINT_Q === 'undefined' || typeof PRINT_Q.missed !== 'function') { toast(WRONGBY_T('Download is not available right now.')); return; }
     PRINT_Q.missed(items, c.name + ' \u2014 Missed questions');
   },
 
   downloadAll(){
     const items = this._items();
-    if (!items.length) { toast('No missed questions to download yet.'); return; }
-    if (typeof PRINT_Q === 'undefined' || typeof PRINT_Q.missed !== 'function') { toast('Download is not available right now.'); return; }
+    if (!items.length) { toast(WRONGBY_T('No missed questions to download yet.')); return; }
+    if (typeof PRINT_Q === 'undefined' || typeof PRINT_Q.missed !== 'function') { toast(WRONGBY_T('Download is not available right now.')); return; }
     PRINT_Q.missed(items, 'All missed questions');
   },
 
@@ -226,17 +229,17 @@ window.WRONGBY = {
     if (!uid) return;
     const fid = fidFromUid(String(uid));
     const ref = this._ref(fid);
-    if (!ref){ toast('That chapter is not available.'); return; }
+    if (!ref){ toast(WRONGBY_T('That chapter is not available.')); return; }
     QUIZ._showLoader('Finding similar questions…');
     let pool;
     try {
       const raw = await QUIZ._fetch(ref.fid, ref.key);
       pool = normQ(raw, ref.fid);
-    } catch(e){ QUIZ._hideLoader(); toast('Could not load the chapter.'); return; }
+    } catch(e){ QUIZ._hideLoader(); toast(WRONGBY_T('Could not load the chapter.')); return; }
     QUIZ._hideLoader();
-    if (pool.length < 2){ toast('Not enough questions in this file.'); return; }
+    if (pool.length < 2){ toast(WRONGBY_T('Not enough questions in this file.')); return; }
     const current = pool.find(q => QKEY.same(q, key || uid));
-    if (!current){ toast('Could not find this question.'); return; }
+    if (!current){ toast(WRONGBY_T('Could not find this question.')); return; }
     const STOP = new Set(['which','whose','what','where','when','there',
       'their','these','those','about','following','correct','choose',
       'select','given','below','above','value','values','calculate',
@@ -254,7 +257,7 @@ window.WRONGBY = {
     });
     scored.sort((a,b) => b.score - a.score);
     const picked = scored.filter(x => x.score > 0).slice(0, 5).map(x => x.q);
-    if (!picked.length){ toast('No similar questions found in this file.'); return; }
+    if (!picked.length){ toast(WRONGBY_T('No similar questions found in this file.')); return; }
     const chapName = ChapterData.chapterName(ref.lv, ref.ch) + ' \u2014 ' + ref.book;
     QUIZ.startWith(picked, 'flashcard', 'Similar \u2014 ' + chapName,
       { lv: ref.lv, ch: ref.ch, book: ref.book, sub: ref.subtopic, fid: ref.fid });
@@ -280,7 +283,7 @@ window.WRONGBY = {
 
   dueAll(){
     const allFids = this._last.flatMap(c => c.files.map(f => f.fid));
-    if (!allFids.length) { toast('Nothing to review yet.'); return; }
+    if (!allFids.length) { toast(WRONGBY_T('Nothing to review yet.')); return; }
     this.start(allFids, true);
   },
 
@@ -310,7 +313,7 @@ window.WRONGBY = {
     WRONGBY.render();
   },
   startList(items, label){
-    if (!items.length) { toast('Nothing to practise here yet.'); return; }
+    if (!items.length) { toast(WRONGBY_T('Nothing to practise here yet.')); return; }
     QUIZ.startWith(shuf(items.slice()), 'flashcard', label);
   },
   startReason(r){
@@ -358,7 +361,7 @@ window.WRONGBY = {
   },
   smartStart(limit){
     const plan = this.reviewPlan(limit || 10);
-    if (!plan.items.length) { toast('Nothing is due right now.'); return; }
+    if (!plan.items.length) { toast(WRONGBY_T('Nothing is due right now.')); return; }
     this.start([], true, 'flashcard', {
       items: plan.items,
       keepOrder: true,

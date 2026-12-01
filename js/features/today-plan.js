@@ -13,7 +13,7 @@ Object.assign(window.SPRINT = window.SPRINT || {}, {
 
   begin(){
     try { localStorage.setItem(this.KEY, this._iso(new Date())); } catch (e) { window.warnCaught && window.warnCaught('js/features/today-plan.js', e); }
-    toast('\ud83d\ude80 Day 1 of your 60-day sprint. Let\u2019s go!');
+    toast(PLAN_T('\ud83d\ude80 Day 1 of your 60-day sprint. Let\u2019s go!'));
     this._refreshStrip();
   },
 
@@ -104,15 +104,15 @@ Object.assign(window.SPRINT = window.SPRINT || {}, {
   startItem(i){
     const it = (this._items || [])[i];
     if (!it) return;
-    if (it.kind === 'review') { try { if (REV.start) { REV.start('wr', 'flashcard', true); return; } } catch (e) { window.warnCaught && window.warnCaught('js/features/today-plan.js', e); } toast('Nothing to review right now.'); return; }
-    if (it.kind === 'mock') { try { if (SYLLABUS_MOCK && SYLLABUS_MOCK.start) { SYLLABUS_MOCK.start(); return; } } catch (e) { window.warnCaught && window.warnCaught('js/features/today-plan.js', e); } toast('Mock papers are not available yet.'); return; }
+    if (it.kind === 'review') { try { if (REV.start) { REV.start('wr', 'flashcard', true); return; } } catch (e) { window.warnCaught && window.warnCaught('js/features/today-plan.js', e); } toast(PLAN_T('Nothing to review right now.')); return; }
+    if (it.kind === 'mock') { try { if (SYLLABUS_MOCK && SYLLABUS_MOCK.start) { SYLLABUS_MOCK.start(); return; } } catch (e) { window.warnCaught && window.warnCaught('js/features/today-plan.js', e); } toast(PLAN_T('Mock papers are not available yet.')); return; }
     if (it.lv && it.ch && typeof CH_GRID !== 'undefined') CH_GRID.startChapter(it.lv, it.ch, 'flashcard');
   },
 
   restDay(){
     const t = this._iso(new Date()), list = this._offDays(), at = list.indexOf(t);
-    if (at === -1) { list.push(t); toast('Rest day set. The other days will carry a little more.'); }
-    else { list.splice(at, 1); toast('Rest day cancelled.'); }
+    if (at === -1) { list.push(t); toast(PLAN_T('Rest day set. The other days will carry a little more.')); }
+    else { list.splice(at, 1); toast(PLAN_T('Rest day cancelled.')); }
     this._saveOff(list);
     this._refreshStrip();
   },
@@ -128,9 +128,9 @@ Object.assign(window.SPRINT = window.SPRINT || {}, {
   },
   saveExam(){
     const v = (document.getElementById('sp-exam') || {}).value || '';
-    if (!this._ISO.test(v) || v <= this._iso(new Date())) { toast('Pick a date after today.'); return; }
+    if (!this._ISO.test(v) || v <= this._iso(new Date())) { toast(PLAN_T('Pick a date after today.')); return; }
     try { localStorage.setItem(this.EXAM_KEY, v); } catch (e) { window.warnCaught && window.warnCaught('js/features/today-plan.js', e); }
-    closeMod(); toast('Exam date saved.');
+    closeMod(); toast(PLAN_T('Exam date saved.'));
     this._refreshStrip();
   },
   clearExam(){
@@ -153,6 +153,9 @@ Object.assign(window.SPRINT = window.SPRINT || {}, {
     TODAY_PLAN.start();
   }
 });
+
+/* Today's plan messages, in the student's language. */
+const PLAN_T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
 
 window.TODAY_PLAN = {
   _entries(){
@@ -189,9 +192,9 @@ window.TODAY_PLAN = {
 
   resume(){
     const ctx = this._resumeCtx();
-    if (!ctx) { toast('Nothing to continue yet \u2014 pick a chapter to start.'); return; }
+    if (!ctx) { toast(PLAN_T('Nothing to continue yet \u2014 pick a chapter to start.')); return; }
     const ref = chapterRef(ctx.fid);
-    if (!ref) { toast('That chapter is not available right now.'); return; }
+    if (!ref) { toast(PLAN_T('That chapter is not available right now.')); return; }
     QUIZ.load(ref.fid, ref.key, 'flashcard',
       ChapterData.chapterName(ref.lv, ref.ch) + ' \u2014 ' + ref.book,
       { lv: ref.lv, ch: ref.ch, book: ref.book, sub: ref.subtopic, fid: ref.fid });
@@ -204,9 +207,9 @@ window.TODAY_PLAN = {
   },
 
   quick5(){
-    toast('Loading 5 questions\u2026', 1500);
+    toast(PLAN_T('Loading 5 questions\u2026'), 1500);
     const refs = (typeof ChapterData !== 'undefined' ? ChapterData.allFileRefs() : []).slice(0, 3);
-    if (!refs.length) { toast('No content available yet.'); return; }
+    if (!refs.length) { toast(PLAN_T('No content available yet.')); return; }
     (async () => {
       const all = [];
       for (const ref of refs) {
@@ -216,7 +219,7 @@ window.TODAY_PLAN = {
         } catch (e) { window.warnCaught && window.warnCaught('js/features/today-plan.js', e); }
         if (all.length >= 15) break;
       }
-      if (!all.length) { toast('Could not load a quick set \u2014 try again.'); return; }
+      if (!all.length) { toast(PLAN_T('Could not load a quick set \u2014 try again.')); return; }
       const picked = shuf(all).slice(0, 5);
       QUIZ.startWith(picked, 'flashcard', '\u26a1 Quick 5', null);
     })();
@@ -303,7 +306,7 @@ window.DAILY10 = {
     let picked = [];
     try { picked = await this.build(); } catch (e) { window.warnCaught && window.warnCaught('js/features/today-plan.js', e); }
     QUIZ._hideLoader();
-    if (!picked.length){ toast('Open a chapter once and the daily set begins tomorrow.', 5000); return; }
+    if (!picked.length){ toast(PLAN_T('Open a chapter once and the daily set begins tomorrow.'), 5000); return; }
     QUIZ.startWith(picked, 'flashcard', '\u2600\ufe0f Daily 10 \u2014 ' + this._dateKey(),
       { daily10: true, daily10Date: this._dateKey() });
   },

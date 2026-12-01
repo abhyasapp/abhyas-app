@@ -1,5 +1,8 @@
 // js/features/weekly.js — weekly test sets, one graded attempt + local retakes.
 
+/* The weekly test's own messages, in the student's language. */
+const WEEKLY_T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
+
 const WEEKLY = {
   LS_RETAKES: 'abhyas_weekly_last_retake',
   LS_PAPERS:  'abhyas_weekly_papers',
@@ -234,12 +237,12 @@ const WEEKLY = {
     
     if (res.alreadyAttempted && res.attempt) {
       this.attempts[s.id] = res.attempt; this._saveAttempts(); this._renderHomeCard();
-      toast('Already submitted. Showing your recorded result.', 4000);
+      toast(WEEKLY_T('Already submitted. Showing your recorded result.'), 4000);
       this._startReview(s, res.attempt);
       return 'stop';
     }
     if (res.windowClosed) {
-      toast('The exam window has closed. Viewing answers only.', 4000);
+      toast(WEEKLY_T('The exam window has closed. Viewing answers only.'), 4000);
       this._startReview(s, null);
       return 'stop';
     }
@@ -250,15 +253,15 @@ const WEEKLY = {
         const adj = (snap.left || 0) - Math.floor((Date.now() - (snap.savedAt || Date.now())) / 1000);
         if (adj <= 0) {
           QUIZ._resumeSnapshot(snap, 0);
-          toast('Time ran out while you were away. Submitting what you had.', 5000);
+          toast(WEEKLY_T('Time ran out while you were away. Submitting what you had.'), 5000);
           QUIZ.submitExam();
         } else {
           QUIZ._resumeSnapshot(snap, adj);
-          toast('Continuing your test where you left off.', 3000);
+          toast(WEEKLY_T('Continuing your test where you left off.'), 3000);
         }
         return 'stop';
       }
-      toast('You started this test earlier without submitting, so your one attempt is used. Showing the answers.', 7000);
+      toast(WEEKLY_T('You started this test earlier without submitting, so your one attempt is used. Showing the answers.'), 7000);
       this._startReview(s, null);
       return 'stop';
     }
@@ -293,8 +296,8 @@ const WEEKLY = {
 
   async open(id) {
     const s = this.sets.find(x => x.id === id);
-    if (!s || !s.released) { toast('Not unlocked yet.'); return; }
-    if (!s.fileId) { toast('This weekly set has no question file attached. Ask your admin to fix it.', 7000); return; }
+    if (!s || !s.released) { toast(WEEKLY_T('Not unlocked yet.')); return; }
+    if (!s.fileId) { toast(WEEKLY_T('This weekly set has no question file attached. Ask your admin to fix it.'), 7000); return; }
 
     let attempt = this.attempts[id];
     if (!attempt && S.online && !S.forcedOffline) {
@@ -315,7 +318,7 @@ const WEEKLY = {
 
     if (attempt) {
       if (s.status === 'archived') {
-        toast(`🔒 Archived — showing your recorded result (${attempt.pct}%)`, 3500);
+        toast(WEEKLY_T('🔒 Archived — showing your recorded result ({pct}%)', { pct: attempt.pct }), 3500);
         this._startReview(s, attempt);
         return;
       }
@@ -336,7 +339,7 @@ const WEEKLY = {
       return;
     }
 
-    toast(`📝 Graded exam — one official attempt. Retests are practice only.`, 5000);
+    toast(WEEKLY_T('📝 Graded exam — one official attempt. Retests are practice only.'), 5000);
     if (await WEEKLY._startOnServer(s) === 'stop') return;
     
     QUIZ.load(s.fileId, `weekly_${s.id}`, 'exam', s.title, {
@@ -401,12 +404,12 @@ const WEEKLY = {
 
   async _startRetake(id) {
     const s = this.sets.find(x => x.id === id);
-    if (!s) { toast('Not available.'); return; }
+    if (!s) { toast(WEEKLY_T('Not available.')); return; }
     if (!s.fileId) {
       toast('This weekly set has no question file attached. Ask your admin to fix it.', 7000);
       return;
     }
-    toast('🎯 Retest — for practice. Your official score will not change.', 4000);
+    toast(WEEKLY_T('🎯 Retest — for practice. Your official score will not change.'), 4000);
     QUIZ.load(s.fileId, `weekly_${s.id}_retake`, 'exam', s.title, {
       weeklyId: s.id, weeklyTitle: s.title, weeklyRetake: true
     });
@@ -426,19 +429,19 @@ const WEEKLY = {
     const s = (WEEKLY.sets || []).find(x => x.id === id);
     if (!s) return;
     const missed = this._missedPaper(s);
-    if (!missed) { toast('The saved paper is not on this device — use Retest instead.', 5000); return; }
-    if (!missed.qs.length) { toast('Nothing missed in this attempt — a clean paper.'); return; }
+    if (!missed) { toast(WEEKLY_T('The saved paper is not on this device — use Retest instead.'), 5000); return; }
+    if (!missed.qs.length) { toast(WEEKLY_T('Nothing missed in this attempt — a clean paper.')); return; }
     QUIZ._doStart(missed.qs, 'flashcard', s.title + ' — Practice missed', false, {
       weeklyTitle: s.title, weeklyPracticeMissed: true
     });
   },
 
   async _startReview(s, attempt, missedOnly = false) {
-    if (!s) { toast('Weekly set not found.', 5000); return; }
+    if (!s) { toast(WEEKLY_T('Weekly set not found.'), 5000); return; }
 
     const paper = this._loadPaper(s.id);
     if (missedOnly && !(paper && paper.qs.length)) {
-      toast('The saved paper is not on this device — opening the full review.', 4000);
+      toast(WEEKLY_T('The saved paper is not on this device — opening the full review.'), 4000);
       missedOnly = false;
     }
     if (paper && paper.qs.length) {
@@ -448,7 +451,7 @@ const WEEKLY = {
         : new Array(qs.length).fill(null);
       if (missedOnly) {
         const missed = this._missedPaper(s);
-        if (!missed || !missed.qs.length) { toast('Nothing missed in this attempt — a clean paper.'); return; }
+        if (!missed || !missed.qs.length) { toast(WEEKLY_T('Nothing missed in this attempt — a clean paper.')); return; }
         qs = missed.qs;
         ans = missed.ans;
       }
@@ -461,7 +464,7 @@ const WEEKLY = {
     }
 
     if (!s.fileId) {
-      toast('No saved paper on this device and no attached file to review.', 7000);
+      toast(WEEKLY_T('No saved paper on this device and no attached file to review.'), 7000);
       return;
     }
     QUIZ.load(s.fileId, `weekly_${s.id}`, 'flashcard', s.title, {
@@ -525,7 +528,7 @@ const WEEKLY = {
         this.attempts[attempt.weeklyId] = res.attempt;
         this._saveAttempts();
         this._renderHomeCard();
-        toast('ℹ️ This set was already submitted on another device — showing the recorded result.', 5000);
+        toast(WEEKLY_T('ℹ️ This set was already submitted on another device — showing the recorded result.'), 5000);
       }
     } catch (e) { window.warnCaught && window.warnCaught('js/features/weekly.js', e); }
   },

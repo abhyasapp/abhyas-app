@@ -18,15 +18,23 @@ describe('wrapped messages have a Nepali line', () => {
     'js/features/data.js',
     'js/features/review.js',
     'js/features/export-notes.js',
-    'js/features/settings-ui.js'
+    'js/features/settings-ui.js',
+    'js/features/quiz-engine.js',
+    'js/features/weekly.js',
+    'js/features/wrong-bank-ui.js',
+    'js/features/today-plan.js'
   ];
   const have = dictionaryKeys();
-  const literal = /\b(?:DATA_T|REV_T|T)\(\s*'((?:\\.|[^'\\])*)'/g;
+  const literal = /\b(?:QUIZ_T|WEEKLY_T|WRONGBY_T|PLAN_T|DATA_T|REV_T|T)\(\s*'((?:\\.|[^'\\])*)'/g;
 
   for (const file of files) {
     it(file, () => {
       const src = read(file);
-      const keys = [...src.matchAll(literal)].map(m => m[1].replace(/\\'/g, "'"));
+      /* Source may spell a character as \u2019 or as itself; the dictionary holds the
+         character, so decode before comparing. */
+      const keys = [...src.matchAll(literal)].map(m => m[1]
+        .replace(/\\u([0-9a-fA-F]{4})/g, (x, h) => String.fromCharCode(parseInt(h, 16)))
+        .replace(/\\'/g, "'"));
       expect(keys.length).toBeGreaterThan(0);
       const missing = keys.filter(k => !have.has(k));
       expect(missing).toEqual([]);
