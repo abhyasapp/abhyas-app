@@ -282,7 +282,9 @@ const REV = {
   },
   
   dueWrong() {
-    return REV._store('wr').filter(x => x && !x._withdrawn && ((x._nextDue == null) || x._nextDue <= Date.now()));
+    /* A missing or malformed due date is treated as due, never as "not yet":
+       NaN would otherwise make a question unreachable forever. */
+    return REV._store('wr').filter(x => x && !x._withdrawn && !(x._nextDue > Date.now()));
   },
   
   dueCount() { return REV.dueWrong().length; },
@@ -357,7 +359,7 @@ const REV = {
           
           let srBadge = '';
           if (kind === 'wr') {
-            const isDue = (q._nextDue == null) || q._nextDue <= Date.now();
+            const isDue = !(q._nextDue > Date.now());
             const streak = q._streak || 0;
             if (isDue) srBadge = `<span class="ctag tr" style="margin-left:.3rem"><i class="ph ph-repeat"></i> Due now</span>`;
             else {

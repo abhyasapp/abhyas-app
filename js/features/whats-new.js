@@ -13,6 +13,11 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.90', date: '2026-12-01', title: 'Missed questions now come back on a schedule, and a broken due date can no longer hide them', items: [
+      { icon: 'ph-arrow-counter-clockwise', title: 'Missed questions return on a 1/3/7/14-day schedule', text: 'A question you miss is added to your wrong bank and comes back for review the next day, then after three, seven and fourteen days. Each correct answer moves it one step up the ladder; five correct answers graduate it out of the bank. A guessed-correct answer does not buy a holiday. The due queue is what Home and the Wrong Bank show you each day.' },
+      { icon: 'ph-calendar-check', title: 'Due items surface every day', text: 'Home shows how many questions are ready again and starts the smart review; the Wrong Bank opens on the Due tab with a ranked queue. Items that are not due yet stay out of the queue until their day comes.' },
+      { icon: 'ph-shield-check', title: 'A missing or bad due date can no longer hide a question', text: 'If a question\u2019s due date was missing or damaged in storage or sync, it used to be treated as "not due yet" and stayed hidden forever. It is now treated as due, so it reappears for review.' }
+    ] },
     { version: '2.89', date: '2026-12-01', title: 'The offline and paper screens answer in Nepali, and the APK cannot ship a stale copy', items: [
       { icon: 'ph-translate', title: 'Seventy-two more messages speak Nepali', text: 'The screens around your work are translated now: downloading chapters for offline study, the Google Drive backup, your study timetable and its reminders, printing a revision sheet or a paper, the three-hour written paper and its upload window, and the hourly written question with its sprint. Each says the same thing it said in English, and a message with no Nepali line still falls back to English instead of showing a raw key.' },
       { icon: 'ph-package', title: 'The Android build refuses a stale copy', text: 'The APK is packed from a copy of the web app, and a copy made before the version bump used to ship silently under the new name. The build now stops if that copy, the Android version and the app version disagree, so an APK can no longer be newer on the outside than on the inside.' },

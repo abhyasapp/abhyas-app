@@ -32,7 +32,7 @@ window.WRONGBY = {
     return map;
   },
   _ref(fid){ return this._refMap().get(fid) || null; },
-  _due(q){ return q._nextDue == null || q._nextDue <= Date.now(); },
+  _due(q){ return !(q._nextDue > Date.now()); },   // missing/malformed dates are due, never stuck
   _fidOf(q){ return fidFromUid(String((q && q.uid) || '')); },
   _reason(q){
     if (!q) return '';
@@ -335,7 +335,8 @@ window.WRONGBY = {
     const now = Date.now();
     const day = 24 * 60 * 60 * 1000;
     const ranked = this._items().filter(q => this._due(q)).map(q => {
-      const overdueDays = q._nextDue == null ? 0 : Math.max(0, Math.floor((now - q._nextDue) / day));
+      const dueAt = q._nextDue == null ? NaN : Number(q._nextDue);
+      const overdueDays = Number.isFinite(dueAt) ? Math.max(0, Math.floor((now - dueAt) / day)) : 0;
       const reason = this._reason(q);
       const missed = this.missCount(q);
       return {
