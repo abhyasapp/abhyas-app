@@ -8,6 +8,9 @@
 (function () {
   'use strict';
 
+  /* The export's own messages follow the app's language (English when the key is missing). */
+  const T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
+
   const _noteRows = () => {
     let notes = {};
     try { notes = JSON.parse(localStorage.getItem('abhyas_qnotes') || '{}') || {}; } catch (e) { notes = {}; }
@@ -43,7 +46,7 @@
     run() {
       try {
         const rows = _noteRows();
-        if (!rows.length) { if (typeof toast === 'function') toast('You have no question notes yet.'); return; }
+        if (!rows.length) { if (typeof toast === 'function') toast(T('You have no question notes yet.')); return; }
         const raw = JSON.parse(localStorage.getItem('abhyas_qnotes') || '{}');
         const payload = {
           exportedAt: new Date().toISOString(),
@@ -54,9 +57,9 @@
           raw: raw
         };
         _download('abhyas_notes_' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify(payload, null, 2), 'application/json');
-        if (typeof toast === 'function') toast('Exported ' + rows.length + ' note' + (rows.length === 1 ? '' : 's'));
+        if (typeof toast === 'function') toast(T(rows.length === 1 ? 'Exported {n} note' : 'Exported {n} notes', { n: rows.length }));
       } catch (e) {
-        if (typeof toast === 'function') toast('Could not export notes: ' + (e && e.message || 'unknown'), 5000);
+        if (typeof toast === 'function') toast(T('Could not export notes: {e}', { e: (e && e.message) || 'unknown' }), 5000);
       }
     },
     /* Plain text: something to print, or hand to a teacher, with the QN to quote. */
@@ -74,11 +77,11 @@
     runText() {
       try {
         const rows = _noteRows();
-        if (!rows.length) { if (typeof toast === 'function') toast('You have no question notes yet.'); return; }
+        if (!rows.length) { if (typeof toast === 'function') toast(T('You have no question notes yet.')); return; }
         _download('abhyas_notes_' + new Date().toISOString().slice(0, 10) + '.txt', window.EXPORTNOTES.text(), 'text/plain');
-        if (typeof toast === 'function') toast('Exported ' + rows.length + ' note' + (rows.length === 1 ? '' : 's') + ' as text');
+        if (typeof toast === 'function') toast(T(rows.length === 1 ? 'Exported {n} note as text' : 'Exported {n} notes as text', { n: rows.length }));
       } catch (e) {
-        if (typeof toast === 'function') toast('Could not export notes: ' + (e && e.message || 'unknown'), 5000);
+        if (typeof toast === 'function') toast(T('Could not export notes: {e}', { e: (e && e.message) || 'unknown' }), 5000);
       }
     }
   };

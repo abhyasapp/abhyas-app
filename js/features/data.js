@@ -91,6 +91,11 @@ window.BACKUP_OVERVIEW = {
   }
 };
 
+/* Every message this screen shows goes through here, so a Backup/Data toast speaks
+   Nepali when the app is set to Nepali and English otherwise (i18n.js falls back to
+   the key, so a missing translation degrades to English, never to a bare key). */
+const DATA_T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
+
 const DATA = {
   /* One payload for the downloaded file and for tests. It deliberately uses
      PSYNC's full-local shape so notes, the sprint log and reset history travel
@@ -115,21 +120,21 @@ const DATA = {
     a.download = `abhyas_backup_${today()}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    toast('📥 Backup downloaded');
+    toast(DATA_T('📥 Backup downloaded'));
   },
   importFile(){
     const input = document.getElementById('data-import-file');
     const file = input?.files?.[0];
-    if(!file){ toast('Choose a backup file first'); return; }
+    if(!file){ toast(DATA_T('Choose a backup file first')); return; }
     const r = new FileReader();
     r.onload = e=>{
       let data;
       try{ data = JSON.parse(e.target.result); }
-      catch{ toast('❌ Invalid backup file'); return; }
+      catch{ toast(DATA_T('❌ Invalid backup file')); return; }
       if(!confirm('Import this backup? It will be merged with your current data (existing chapter accuracy is kept if it\'s higher).')) return;
       DATA._applyImport(data);
     };
-    r.onerror = ()=>toast('❌ Could not read file');
+    r.onerror = ()=>toast(DATA_T('❌ Could not read file'));
     r.readAsText(file);
   },
 
@@ -144,7 +149,7 @@ const DATA = {
         try{
           const data = JSON.parse(e.target.result);
           DATA._applyImport(data);
-        }catch{ toast('❌ Invalid backup file'); }
+        }catch{ toast(DATA_T('❌ Invalid backup file')); }
       };
       r.readAsText(f);
     };
@@ -170,20 +175,21 @@ const DATA = {
       _save(LS.WK_ATTEMPTS, S.weeklyAttempts);
     }
     const a = out.added, n = a.wr + a.bk + a.fl + a.sessions + a.notes;
-    toast(n > 0 ? '\u2705 Backup added to this device. Nothing was removed.' : '\u2705 That backup had nothing new. Nothing was removed.', 5000);
+    toast(n > 0 ? DATA_T('✅ Backup added to this device. Nothing was removed.')
+                : DATA_T('✅ That backup had nothing new. Nothing was removed.'), 5000);
     PSYNC.scheduleSync();
     if(typeof WEEKLY !== 'undefined') WEEKLY._renderHomeCard();
     if(typeof RECOVER !== 'undefined') RECOVER.render();
   },
 
   async syncNow(){
-    if(!S.online){ toast('❌ Need internet to back up'); return; }
+    if(!S.online){ toast(DATA_T('❌ Need internet to back up')); return; }
     PSYNC._setStatus('Backing up…');
     await PSYNC.pushNow();
   },
 
   async restoreCloud(){
-    if(!S.online){ toast('Need internet to check your cloud backup'); return; }
+    if(!S.online){ toast(DATA_T('Need internet to check your cloud backup')); return; }
     PSYNC._setStatus('Checking your cloud backup\u2026');
     await PSYNC.forceRestore();
     if(typeof RECOVER !== 'undefined') RECOVER.render();
@@ -192,7 +198,7 @@ const DATA = {
   async clearQ(){
     if(!confirm('Clear cached question downloads? Your progress/bookmarks stay intact.')) return;
     await QDB.clear();
-    toast('🧹 Question cache cleared');
+    toast(DATA_T('🧹 Question cache cleared'));
   },
 
   /* ── Device housekeeping (Settings → Data tools) ─────────────────────────── */
@@ -255,8 +261,8 @@ const DATA = {
   async refreshQuestions(opts){
     const quiet = !!(opts && opts.quiet);
     this._lastRefresh = null;
-    if (typeof S !== 'undefined' && S.quiz && S.quiz.active){ if (!quiet) toast('Finish the quiz first, then refresh.'); return false; }
-    if (typeof S !== 'undefined' && (!S.online || S.forcedOffline)){ if (!quiet) toast('Connect to the internet to fetch the latest questions.'); return false; }
+    if (typeof S !== 'undefined' && S.quiz && S.quiz.active){ if (!quiet) toast(DATA_T('Finish the quiz first, then refresh.')); return false; }
+    if (typeof S !== 'undefined' && (!S.online || S.forcedOffline)){ if (!quiet) toast(DATA_T('Connect to the internet to fetch the latest questions.')); return false; }
     try { localStorage.removeItem('abhyas_qts'); } catch (e) { /* no stamps stored */ }
     let ref = null;
     try {
@@ -269,7 +275,7 @@ const DATA = {
     if (typeof CACHE !== 'undefined' && CACHE.refreshFromUpdate){
       try { this._lastRefresh = await CACHE.refreshFromUpdate('manual', { force: true }); } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
     }
-    if (!quiet) toast('Questions refreshed from the server.');
+    if (!quiet) toast(DATA_T('Questions refreshed from the server.'));
     return true;
   },
 
@@ -287,14 +293,14 @@ const DATA = {
     if (recovery) { try { localStorage.setItem('abhyas_pre_reset_snapshot', recovery); } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); } }
     S.fcount = {};
     try { localStorage.removeItem(LS.FCOUNT); } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
-    toast('All data reset');
+    toast(DATA_T('All data reset'));
     location.reload();
   },
 
   async resetCloud(){
-    if(!S.user || !S.user.token){ toast('Log in first'); return; }
-    if(!S.online || S.forcedOffline){ toast('Go online first. This also clears your cloud copy.'); return; }
-    if(!(await ASK.confirm({title:'Reset your progress everywhere?', body:'This deletes your progress, bookmarks, flags and wrong-answer bank from the server and from this device. Other devices keep their local copy until you reset them too. This cannot be undone.', ok:'Reset everywhere', danger:true, requireText:'RESET'}))){ toast('Cancelled. Nothing was changed.'); return; }
+    if(!S.user || !S.user.token){ toast(DATA_T('Log in first')); return; }
+    if(!S.online || S.forcedOffline){ toast(DATA_T('Go online first. This also clears your cloud copy.')); return; }
+    if(!(await ASK.confirm({title:'Reset your progress everywhere?', body:'This deletes your progress, bookmarks, flags and wrong-answer bank from the server and from this device. Other devices keep their local copy until you reset them too. This cannot be undone.', ok:'Reset everywhere', danger:true, requireText:'RESET'}))){ toast(DATA_T('Cancelled. Nothing was changed.')); return; }
     RESET_SNAPSHOT.save('resetCloud');
     let res;
     try{
@@ -303,25 +309,25 @@ const DATA = {
         body: JSON.stringify({action:'resetMyProgress', username:S.user.username, token:S.user.token, confirm:'RESET'})
       }, 30000);
       res = await r.json();
-    }catch(e){ toast('Could not reach the server. Nothing was changed.'); return; }
-    if(!res || !res.success){ toast((res && res.error) || 'Reset failed'); return; }
+    }catch(e){ toast(DATA_T('Could not reach the server. Nothing was changed.')); return; }
+    if(!res || !res.success){ toast((res && res.error) || DATA_T('Reset failed')); return; }
     clearTimeout(PSYNC._timer); PSYNC._timer = null;
     S.prog = {total:0,correct:0,sessions:[],bestRun:0}; S.bk = []; S.fl = []; S.wr = [];
     S.stk = {days:[],last:''}; S.chapStats = {}; S.fcount = {}; S.cov = {};
     [LS.PROG, LS.BK, LS.FL, LS.WR, LS.STK, LS.CHAPSTATS, LS.FCOUNT, LS.EXAM_SNAP, LS.COV, 'abhyas_practice_snap'].forEach(k=>localStorage.removeItem(k));
-    toast('Progress reset everywhere. Reloading…');
+    toast(DATA_T('Progress reset everywhere. Reloading…'));
     setTimeout(()=>location.reload(), 900);
   },
 
   async deleteAccount(){
-    if(!S.user || !S.user.token){ toast('❌ Log in first'); return; }
-    if(!S.online || S.forcedOffline){ toast('❌ Go online first — your account lives on the server'); return; }
+    if(!S.user || !S.user.token){ toast(DATA_T('❌ Log in first')); return; }
+    if(!S.online || S.forcedOffline){ toast(DATA_T('❌ Go online first — your account lives on the server')); return; }
     const pwEl = document.getElementById('del-pw');
     const cfEl = document.getElementById('del-typed');
     const password = pwEl ? pwEl.value : '';
     const typed = cfEl ? cfEl.value.trim().toUpperCase() : '';
-    if(!password){ toast('Enter your password first'); return; }
-    if(typed !== 'DELETE'){ toast('Type DELETE in the box to confirm'); return; }
+    if(!password){ toast(DATA_T('Enter your password first')); return; }
+    if(typed !== 'DELETE'){ toast(DATA_T('Type DELETE in the box to confirm')); return; }
     if(!(await ASK.confirm({title:'Delete your account?', body:'Your login, progress, payment record, weekly-set attempts and written answers (including uploaded files) are removed from the server. This cannot be undone.', ok:'Delete my account', danger:true}))) return;
     RESET_SNAPSHOT.save('deleteAccount');
     let res;
@@ -331,12 +337,12 @@ const DATA = {
         body: JSON.stringify({action:'deleteMyAccount', username:S.user.username, token:S.user.token, password, confirm:'DELETE'})
       }, 45000);
       res = await r.json();
-    }catch(e){ toast('❌ Could not reach the server — nothing was deleted'); return; }
-    if(!res || !res.success){ toast('❌ ' + ((res && res.error) || 'Could not delete the account')); return; }
+    }catch(e){ toast(DATA_T('❌ Could not reach the server — nothing was deleted')); return; }
+    if(!res || !res.success){ toast('❌ ' + ((res && res.error) || DATA_T('Could not delete the account'))); return; }
     clearTimeout(PSYNC._timer); PSYNC._timer = null;
     try{ Object.keys(localStorage).filter(k=>k.indexOf('abhyas')===0).forEach(k=>localStorage.removeItem(k)); }catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
     try{ await QDB.clear(); }catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
-    toast('✅ Account deleted');
+    toast(DATA_T('✅ Account deleted'));
     setTimeout(()=>{ window.location.href = 'index.html'; }, 1200);
   }
 };

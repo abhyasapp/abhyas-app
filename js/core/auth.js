@@ -240,6 +240,48 @@ const AUTH = {
     if (user.needsPayment) AUTH._notifyPaymentNeeded();
   },
 
+  /* What the line under the student's name says. It used to be an emoji plus a full
+     timestamp ("⏳ Trial until 12/3/2026, 4:15:00 PM"), which is unreadable at that size,
+     cannot be translated, and never said the one thing that matters: how long is left.
+     One sentence, in the student's language, and a title with the exact moment. */
+  _accessStatus(user, now) {
+    const t = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v)
+      : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? String(v[k]) : m)));
+    const a = (user && user.access) || {};
+    const day = (v) => { try { return new Date(v).toLocaleDateString(); } catch (e) { return ''; } };
+    /* Whole days left, not a rounded-up day count: 30 hours left is 1 day, and
+       anything under a day is "today", which is what a student would say. */
+    const left = (v) => { const ms = new Date(v).getTime(); return isNaN(ms) ? NaN : Math.floor((ms - (now || Date.now())) / 86400000); };
+
+    if (a.level === 'permanent') {
+      if (a.accessExpiresAt) {
+        const d = left(a.accessExpiresAt);
+        return { level: 'permanent', warn: d <= 30, text: t('Access until {d}', { d: day(a.accessExpiresAt) }) };
+      }
+      return { level: 'permanent', warn: false, text: t('Permanent access') };
+    }
+    if (a.level === 'trial') {
+      if (!a.trialExpiresAt) return { level: 'trial', warn: true, text: t('Trial access') };
+      const d = left(a.trialExpiresAt);
+      const text = isNaN(d) ? t('Trial access')
+        : d < 0 ? t('Your trial has ended')
+        : d === 0 ? t('Your trial ends today')
+        : d === 1 ? t('Trial · 1 day left')
+        : t('Trial · {n} days left', { n: d });
+      return {
+        level: 'trial',
+        warn: !isNaN(d) && d <= 3,
+        text,
+        title: t('Trial ends {d}', { d: new Date(a.trialExpiresAt).toLocaleString() })
+      };
+    }
+    if (a.level === 'pending_review') return { level: 'pending_review', warn: false, text: t('Payment under review') };
+    if (a.level === 'expired' || (user && user.needsPayment)) {
+      return { level: 'expired', warn: true, text: t('Access expired — renew to continue') };
+    }
+    return { level: 'unknown', warn: false, text: '—' };
+  },
+
   _updateSidebarCard(user) {
     const nameEl = document.getElementById('sb-uname');
     const statusEl = document.getElementById('sb-ustatus');
@@ -251,18 +293,10 @@ const AUTH = {
       avatarEl.textContent = initial.toUpperCase();
     }
     if (statusEl) {
-      const a = user?.access || {};
-      if (a.level === 'permanent' && a.accessType === 'yearly') {
-        statusEl.textContent = a.accessExpiresAt ? `📅 Access until ${new Date(a.accessExpiresAt).toLocaleDateString()}` : '📅 Yearly access';
-      } else if (a.level === 'permanent') {
-        statusEl.textContent = '✅ Permanent access';
-      } else if (a.level === 'trial') {
-        statusEl.textContent = a.trialExpiresAt ? `⏳ Trial until ${new Date(a.trialExpiresAt).toLocaleString()}` : '⏳ Trial access';
-      } else if (user?.needsPayment) {
-        statusEl.textContent = '⚠️ Access expired';
-      } else {
-        statusEl.textContent = '—';
-      }
+      const st = AUTH._accessStatus(user);
+      if (statusEl.textContent !== st.text) statusEl.textContent = st.text;
+      statusEl.classList.toggle('is-warn', !!st.warn);
+      if (st.title) statusEl.setAttribute('title', st.title); else statusEl.removeAttribute('title');
     }
   },
 

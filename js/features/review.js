@@ -1,5 +1,9 @@
 // js/features/review.js — bookmarks, flags, wrong bank, spaced repetition.
 
+/* One place for this screen's messages, so they follow the app's language. I18N falls
+   back to the English key, so an untranslated string still reads correctly. */
+const REV_T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
+
 const REV = {
   _filters: { bk: '', fl: '', wr: '' },
   _FILTERS_KEY: 'abhyas_rev_filters',
@@ -54,10 +58,10 @@ const REV = {
     const i = QKEY.indexOf(arr, question);
     if (i > -1) {
       arr.splice(i, 1);
-      toast(kind === 'bk' ? '⭐ Removed bookmark' : '🚩 Removed flag');
+      toast(kind === 'bk' ? REV_T('⭐ Removed bookmark') : REV_T('🚩 Removed flag'));
     } else {
       arr.push(kind === 'bk' ? { ...REV._stripHeavy(question), tag: '' } : REV._stripHeavy(question));
-      toast(kind === 'bk' ? '⭐ Bookmarked' : '🚩 Flagged');
+      toast(kind === 'bk' ? REV_T('⭐ Bookmarked') : REV_T('🚩 Flagged'));
     }
     _save(REV._lsKey(kind), arr);
     if (typeof HOME !== 'undefined') HOME.updateBadges();
@@ -146,7 +150,7 @@ const REV = {
     const list = REV._masteredLoad();
     list.unshift({ ...item, _masteredAt: Date.now() });
     if (!REV._masteredSave(list)) {
-      toast('Storage is full, so this question stays in your wrong bank. Free up space in Data.');
+      toast(REV_T('Storage is full, so this question stays in your wrong bank. Free up space in Data.'));
       return false;
     }
     S.wr.splice(i, 1);
@@ -183,10 +187,11 @@ const REV = {
   
   restoreMastered() {
     const items = REV._masteredLoad().filter(x => x && (x.qid || x.uid));
-    if (!items.length) { toast('No mastered questions yet'); return; }
+    if (!items.length) { toast(REV_T('No mastered questions yet')); return; }
     let n = 0;
     items.forEach(it => { if (REV._restoreOne(it)) n++; });
-    toast('Brought back ' + n + ' mastered question' + (n === 1 ? '' : 's') + ' for revision');
+    toast(n === 1 ? REV_T('Brought back {n} mastered question for revision', { n })
+                 : REV_T('Brought back {n} mastered questions for revision', { n }));
   },
   
   _updateMasteredBtn() {
@@ -475,14 +480,14 @@ const REV = {
       }
       REV.renderList(kind);
       if (typeof HOME !== 'undefined') HOME.updateBadges();
-      toast('↩️ Restored');
+      toast(REV_T('↩️ Restored'));
     });
   },
 
   start(kind, mode, dueOnly) {
     let arr = [...REV._store(kind)].filter(x => x && !x._withdrawn);
     if (kind === 'wr' && dueOnly) arr = REV.dueWrong();
-    if (!arr.length) { toast(dueOnly ? 'Nothing due for review right now 🎉' : 'Nothing to study here yet'); return; }
+    if (!arr.length) { toast(dueOnly ? REV_T('Nothing due for review right now 🎉') : REV_T('Nothing to study here yet')); return; }
     QUIZ.startWith(shuf(arr), mode, kind === 'bk' ? '⭐ Bookmarks' : kind === 'fl' ? '🚩 Flagged' : (dueOnly ? '🔁 Wrong Bank (Due Today)' : '❌ Wrong Bank'),
       { sessionKind: 'review' });
   }

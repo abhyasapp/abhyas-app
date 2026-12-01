@@ -513,6 +513,9 @@ input[type=checkbox],input[type=radio]{width:17px;height:17px;accent-color:var(-
 .sb-you .grow{min-width:0}
 #sb-uname{font-size:var(--fs-callout);font-weight:650;color:var(--ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #sb-ustatus{font-size:var(--fs-cap);color:var(--ink-3);margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* v2.86: a trial with days left, or an expired licence, is worth a second look — the
+   same warning ink the rest of the app uses, never a new colour. */
+#sb-ustatus.is-warn{color:var(--warning);font-weight:650}
 .sb-admin-card{background:var(--violet-soft);border:var(--hairline-w) solid var(--violet-line);border-radius:var(--r-card);padding:var(--sp-3);margin-bottom:var(--sp-3)}
 .sb-admin-card h4{font-size:var(--fs-callout);font-weight:700;color:var(--violet);display:flex;align-items:center;gap:var(--sp-1);margin-bottom:var(--sp-1)}
 .sb-admin-card p{font-size:var(--fs-cap);color:var(--ink-2);line-height:1.45;margin-bottom:var(--sp-2)}

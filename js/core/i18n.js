@@ -445,7 +445,69 @@
     'Use "Forgot your password?" on the sign-in form. If the username or email matches an account, a reset code goes to that account\'s email address.': 'साइन इन फारमको "पासवर्ड बिर्सनुभयो?" प्रयोग गर्नुहोस्। प्रयोगकर्ता नाम वा इमेल कुनै खातासँग मिल्यो भने त्यो खाताको इमेल ठेगानामा रिसेट कोड जान्छ।',
     'Abhyas — Civil Loksewa practice for Nepal': 'अभ्यास — नेपालका लागि सिभिल लोकसेवा अभ्यास',
     'Updated 4 November 2026': 'अद्यावधिक ४ नोभेम्बर २०२६',
-    'Updated 13 November 2026': 'अद्यावधिक १३ नोभेम्बर २०२६'
+    'Updated 13 November 2026': 'अद्यावधिक १३ नोभेम्बर २०२६',
+
+    /* ── access line in the sidebar (core/auth.js) ──────────────── */
+    'Access until {d}': 'पहुँच {d} सम्म',
+    'Permanent access': 'स्थायी पहुँच',
+    'Trial access': 'परीक्षण पहुँच',
+    'Your trial ends today': 'तपाईंको परीक्षण आजै सकिन्छ',
+    'Your trial has ended': 'तपाईंको परीक्षण सकिएको छ',
+    'Trial · 1 day left': 'परीक्षण · १ दिन बाँकी',
+    'Trial · {n} days left': 'परीक्षण · {n} दिन बाँकी',
+    'Trial ends {d}': 'परीक्षण {d} मा सकिन्छ',
+    'Payment under review': 'भुक्तानी समीक्षामा छ',
+    'Access expired — renew to continue': 'पहुँच सकियो — जारी राख्न नवीकरण गर्नुहोस्',
+
+    /* ── Backup and Data messages (features/data.js) ────────────── */
+    '📥 Backup downloaded': '📥 ब्याकअप डाउनलोड भयो',
+    'Choose a backup file first': 'पहिले ब्याकअप फाइल छान्नुहोस्',
+    '❌ Invalid backup file': '❌ अमान्य ब्याकअप फाइल',
+    '❌ Could not read file': '❌ फाइल पढ्न सकिएन',
+    '✅ Backup added to this device. Nothing was removed.': '✅ ब्याकअप यो उपकरणमा थपियो। केही हटाइएको छैन।',
+    '✅ That backup had nothing new. Nothing was removed.': '✅ त्यो ब्याकअपमा नयाँ केही थिएन। केही हटाइएको छैन।',
+    '❌ Need internet to back up': '❌ ब्याकअप गर्न इन्टरनेट चाहिन्छ',
+    'Need internet to check your cloud backup': 'क्लाउड ब्याकअप जाँच्न इन्टरनेट चाहिन्छ',
+    '🧹 Question cache cleared': '🧹 प्रश्न क्यास खाली भयो',
+    'Finish the quiz first, then refresh.': 'पहिले क्विज सक्नुहोस्, त्यसपछि रिफ्रेस गर्नुहोस्।',
+    'Connect to the internet to fetch the latest questions.': 'नयाँ प्रश्न ल्याउन इन्टरनेटमा जोडिनुहोस्।',
+    'Questions refreshed from the server.': 'प्रश्नहरू सर्भरबाट रिफ्रेस भए।',
+    'All data reset': 'सबै डाटा रिसेट भयो',
+    'Log in first': 'पहिले लग इन गर्नुहोस्',
+    'Go online first. This also clears your cloud copy.': 'पहिले अनलाइन हुनुहोस्। यसले तपाईंको क्लाउड प्रतिलिपि पनि मेट्छ।',
+    'Cancelled. Nothing was changed.': 'रद्द भयो। केही परिवर्तन भएन।',
+    'Could not reach the server. Nothing was changed.': 'सर्भरमा पुग्न सकिएन। केही परिवर्तन भएन।',
+    'Reset failed': 'रिसेट असफल भयो',
+    'Progress reset everywhere. Reloading…': 'सबैतिर प्रगति रिसेट भयो। पुनः लोड हुँदैछ…',
+    '❌ Log in first': '❌ पहिले लग इन गर्नुहोस्',
+    '❌ Go online first — your account lives on the server': '❌ पहिले अनलाइन हुनुहोस् — तपाईंको खाता सर्भरमा छ',
+    'Enter your password first': 'पहिले आफ्नो पासवर्ड हाल्नुहोस्',
+    'Type DELETE in the box to confirm': 'पुष्टि गर्न बाकसमा DELETE लेख्नुहोस्',
+    '❌ Could not reach the server — nothing was deleted': '❌ सर्भरमा पुग्न सकिएन — केही मेटिएन',
+    'Could not delete the account': 'खाता मेट्न सकिएन',
+    '✅ Account deleted': '✅ खाता मेटियो',
+
+    /* ── bookmarks, flags and the wrong bank (features/review.js) ── */
+    '⭐ Removed bookmark': '⭐ बुकमार्क हटाइयो',
+    '🚩 Removed flag': '🚩 फ्ल्याग हटाइयो',
+    '⭐ Bookmarked': '⭐ बुकमार्क गरियो',
+    '🚩 Flagged': '🚩 फ्ल्याग गरियो',
+    'Storage is full, so this question stays in your wrong bank. Free up space in Data.': 'स्टोरेज भरिएको छ, त्यसैले यो प्रश्न तपाईंको गल्ती बैंकमा रहन्छ। डाटा पेजमा ठाउँ खाली गर्नुहोस्।',
+    'No mastered questions yet': 'अहिलेसम्म महारत हासिल भएका प्रश्न छैनन्',
+    'Brought back {n} mastered question for revision': '{n} महारत भएको प्रश्न दोहोर्‍याउन फर्काइयो',
+    'Brought back {n} mastered questions for revision': '{n} महारत भएका प्रश्न दोहोर्‍याउन फर्काइए',
+    '↩️ Restored': '↩️ पुनःस्थापित भयो',
+    'Question details': 'प्रश्न विवरण',
+    'Shows the question ID, set, year and topic on each question.': 'प्रत्येक प्रश्नमा प्रश्न आईडी, सेट, वर्ष र विषय देखाउँछ।',
+    'Nothing to study here yet': 'यहाँ अझै अध्ययन गर्न केही छैन',
+
+    /* ── question-note export (features/export-notes.js) ─────────── */
+    'You have no question notes yet.': 'तपाईंसँग अझै प्रश्न नोट छैन।',
+    'Exported {n} note': '{n} नोट निर्यात भयो',
+    'Exported {n} notes': '{n} नोट निर्यात भए',
+    'Exported {n} note as text': '{n} नोट पाठको रूपमा निर्यात भयो',
+    'Exported {n} notes as text': '{n} नोट पाठको रूपमा निर्यात भए',
+    'Could not export notes: {e}': 'नोट निर्यात गर्न सकिएन: {e}'
   };
 
   const DICTS = { en: null, ne: NE };
