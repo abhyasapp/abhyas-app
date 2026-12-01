@@ -1,5 +1,7 @@
 // js/features/pwa.js — install banner, fullscreen, service-worker registration.
 
+const PWA_T = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
+
 const PWA = {
   init() {
     window.addEventListener('beforeinstallprompt', e => {
@@ -81,13 +83,13 @@ const PWA = {
       + 'background:var(--surface,#fff);color:var(--ink,#111);border:1px solid var(--accent-line,var(--sep,#ccc));border-radius:12px;padding:.6rem .8rem;box-shadow:var(--sh-3,0 6px 20px rgba(0,0,0,.18))';
     const t = document.createElement('div');
     t.style.cssText = 'flex:1;font-size:.8rem;line-height:1.35';
-    t.textContent = 'A new version of Abhyas is ready.';
+    t.textContent = PWA_T('A new version of Abhyas is ready.');
     const go = document.createElement('button');
-    go.type = 'button'; go.textContent = 'Reload';
+    go.type = 'button'; go.textContent = PWA_T('Reload');
     go.style.cssText = 'min-height:44px;padding:0 1rem;border:none;border-radius:10px;background:var(--accent,#1E7A4C);color:var(--on-accent,#fff);font-weight:700;font-size:.8rem;cursor:pointer;font-family:inherit';
     go.addEventListener('click', () => PWA.reloadForUpdate());
     const x = document.createElement('button');
-    x.type = 'button'; x.setAttribute('aria-label', 'Dismiss'); x.textContent = '\u00d7';
+    x.type = 'button'; x.setAttribute('aria-label', PWA_T('Dismiss')); x.textContent = '\u00d7';
     x.style.cssText = 'min-width:44px;min-height:44px;border:none;background:none;color:var(--ink-3,#555);font-size:1.2rem;cursor:pointer';
     x.addEventListener('click', () => bar.remove());
     bar.append(t, go, x);

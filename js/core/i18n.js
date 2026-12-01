@@ -26,6 +26,11 @@
   /* Every Nepali string the app currently uses. Add a line here, then add
      data-i18n="<English>" (or I18N.t) where it is shown. */
   const NE = {
+    /* ── PWA update bar ─────────────────────────────────────────── */
+    'A new version of Abhyas is ready.': 'अभ्यासको नयाँ संस्करण तयार छ।',
+    'Reload': 'पुनः लोड गर्नुहोस्',
+    'Dismiss': 'बन्द गर्नुहोस्',
+    'No repeated misses yet — keep going': 'अझै दोहोरिएर छुटेका प्रश्न छैनन् — जारी राख्नुहोस्',
     /* ── landing + auth ─────────────────────────────────────────── */
     'Skip to sign in': 'साइन इनमा जानुहोस्',
     'Switch theme': 'रङ बदल्नुहोस्',

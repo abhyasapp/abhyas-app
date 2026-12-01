@@ -13,6 +13,12 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.92', date: '2026-12-01', title: 'Reviews you can plan around: forecasts, repeated misses and self-healing progress', items: [
+      { icon: 'ph-calendar', title: 'Review forecast', text: 'Home now shows how many questions come back tomorrow and this week, so the daily queue is no longer a surprise.' },
+      { icon: 'ph-warning', title: 'Repeated misses get attention', text: 'Questions you have missed four or more times are flagged in your wrong bank and can be practised on their own.' },
+      { icon: 'ph-wrench', title: 'Progress repairs itself', text: 'A bad sync or an old build can no longer hide a question: malformed due dates and streaks are repaired automatically.' },
+      { icon: 'ph-translate', title: 'Update notice in Nepali', text: 'The "new version ready" bar now follows your language like the rest of the app.' }
+    ] },
     { version: '2.91', date: '2026-12-01', title: 'A new build now actually reaches you, and the service worker can no longer lag behind', items: [
       { icon: 'ph-arrows-clockwise', title: 'The service worker is versioned with the app', text: 'The browser only installs a new service worker when the file itself changes. The build marker that tells it to update was stuck at 2.70, so an installed app could keep running an old shell no matter how many releases shipped. That marker is now tied to the app version and checked by the build, so every release changes it.' },
       { icon: 'ph-shield-check', title: 'The update path is verified', text: 'A test now proves that a new worker reaching the page shows the update bar and reloads, and that the build refuses to ship a service worker whose marker disagrees with the app version.' }

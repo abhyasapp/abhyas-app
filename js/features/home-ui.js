@@ -58,10 +58,19 @@ function _dueItems(){
       const n = REV.dueCount();
       if (n > 0) {
         const smart = n > 10 && typeof WRONGBY !== 'undefined' && typeof WRONGBY.smartStart === 'function';
+        /* A forecast turns spaced repetition from a surprise into a plan:
+           "12 tomorrow · 40 this week" next to today's due count. */
+        const forecast = [];
+        try {
+          const tomorrow = typeof REV.dueTomorrow === 'function' ? REV.dueTomorrow() : 0;
+          const week = typeof REV.dueWeek === 'function' ? REV.dueWeek() : 0;
+          if (tomorrow > 0) forecast.push(tomorrow + ' tomorrow');
+          if (week > n) forecast.push(week + ' this week');
+        } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
         out.push({
           icon:'ph-arrow-counter-clockwise',
           title:(n === 1 ? '1 question is' : n + ' questions are') + ' ready again',
-          sub: smart ? 'Smart review picks the most urgent 10' : 'You missed these before',
+          sub: forecast.length ? forecast.join(' · ') : (smart ? 'Smart review picks the most urgent 10' : 'You missed these before'),
           meta: smart ? 'Review 10' : 'Review',
           go: smart ? "WRONGBY.smartStart()" : "REV.start('wr','flashcard',true)"
         });

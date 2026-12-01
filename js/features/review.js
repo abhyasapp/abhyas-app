@@ -289,6 +289,69 @@ const REV = {
   
   dueCount() { return REV.dueWrong().length; },
 
+  /* ── Review forecast (follow-up #7): how many reviews land tomorrow / this
+     week, so the student can plan instead of being surprised. Boundaries use
+     local midnight so "tomorrow" is the next calendar day. */
+  _dayStart(ts) { const d = new Date(Number(ts) || Date.now()); d.setHours(0, 0, 0, 0); return d.getTime(); },
+  dueBetween(from, to) {
+    return REV._store('wr').filter(x => {
+      if (!x || x._withdrawn) return false;
+      const t = Number(x._nextDue);
+      /* malformed/missing due dates count as due now, matching dueWrong() */
+      if (!Number.isFinite(t)) return true;
+      if (t >= to) return false;
+      return t >= from;
+    }).length;
+  },
+  dueTomorrow() {
+    const t = REV._dayStart(Date.now());
+    return REV.dueBetween(t + 86400000, t + 2 * 86400000);
+  },
+  dueWeek() {
+    const t = REV._dayStart(Date.now());
+    return REV.dueBetween(-Infinity, t + 7 * 86400000);
+  },
+
+  /* ── Leeches (follow-up #8): questions missed 4+ times need a different
+     treatment than "review again". */
+  LEECH_AT: 4,
+  leeches() {
+    if (typeof WRONGBY === 'undefined' || typeof WRONGBY.missCount !== 'function') return [];
+    return REV._store('wr').filter(x => x && !x._withdrawn && WRONGBY.missCount(x) >= REV.LEECH_AT);
+  },
+  startLeeches() {
+    const arr = REV.leeches();
+    if (!arr.length) { toast(REV_T('No repeated misses yet — keep going')); return; }
+    QUIZ.startWith(shuf(arr), 'flashcard', '🔁 Repeated misses', { sessionKind: 'review' });
+  },
+
+  /* ── Storage self-heal (follow-up #14): repair malformed progress so a bad
+     sync or an old build can never hide a question. Returns records changed. */
+  _healed: false,
+  heal() {
+    let fixed = 0;
+    REV._store('wr').forEach(x => {
+      if (!x || typeof x !== 'object') return;
+      const due = Number(x._nextDue);
+      if (!Number.isFinite(due)) { x._nextDue = Date.now(); fixed++; }
+      const streak = Number(x._streak);
+      if (!Number.isFinite(streak) || streak < 0) { x._streak = 0; fixed++; }
+      const added = Number(x._addedAt);
+      if (!Number.isFinite(added)) { x._addedAt = Date.now(); fixed++; }
+    });
+    if (fixed) { _save(LS.WR, S.wr); if (typeof HOME !== 'undefined') HOME.updateBadges?.(); }
+    return fixed;
+  },
+  healOnce() { if (REV._healed) return 0; REV._healed = true; return REV.heal(); },
+
+  _updateLeechBtn() {
+    const b = document.getElementById('wr-leeches-btn');
+    if (!b) return;
+    const n = REV.leeches().length;
+    b.hidden = n === 0;
+    b.textContent = 'Focus repeated misses (' + n + ')';
+  },
+
   /* Long lists are drawn PAGE cards at a time. Drawing 1,500 wrong answers at once
      meant ~39,000 DOM nodes and a multi-second freeze on a mid-range phone. */
   PAGE: 40,
@@ -406,7 +469,7 @@ const REV = {
     
     const filter = this._filters[kind] || '';
     if (filter) arr = arr.filter(q => this._matches(q, filter));
-    if (kind === 'wr') REV._updateMasteredBtn();
+    if (kind === 'wr') { REV.healOnce(); REV._updateMasteredBtn(); REV._updateLeechBtn(); }
     
     const el = document.getElementById(REV._listEl(kind));
     if (!el) return;
