@@ -74,6 +74,11 @@ fs.writeFileSync(htmlPath, html);
 // sw.js: precache the bundle instead of the 103 files it contains.
 const swPath = path.join(OUT, 'sw.js');
 let sw = fs.readFileSync(swPath, 'utf8');
+// SW_BUILD must track APP_VERSION, or the browser never sees a new worker and the
+// deployed fix never reaches an installed device. Fail the build rather than ship a stale marker.
+const _appVer = fs.readFileSync(path.join(ROOT, 'js', 'core', 'version.js'), 'utf8').match(/APP_VERSION\s*=\s*'([^']+)'/)?.[1];
+const _swBuild = sw.match(/SW_BUILD\s*=\s*'([^']+)'/)?.[1];
+if (_appVer && _swBuild && _appVer !== _swBuild) throw new Error('build-dist: SW_BUILD (' + _swBuild + ') does not match APP_VERSION (' + _appVer + '). Bump SW_BUILD in sw.js.');
 const bundled = new Set(files.map((f) => './' + f));
 sw = sw.replace(/const SHELL = \[([\s\S]*?)\];/, (_all, body) => {
   const entries = [...body.matchAll(/'([^']+)'/g)].map((m) => m[1]).filter((e) => !bundled.has(e));

@@ -13,6 +13,10 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.91', date: '2026-12-01', title: 'A new build now actually reaches you, and the service worker can no longer lag behind', items: [
+      { icon: 'ph-arrows-clockwise', title: 'The service worker is versioned with the app', text: 'The browser only installs a new service worker when the file itself changes. The build marker that tells it to update was stuck at 2.70, so an installed app could keep running an old shell no matter how many releases shipped. That marker is now tied to the app version and checked by the build, so every release changes it.' },
+      { icon: 'ph-shield-check', title: 'The update path is verified', text: 'A test now proves that a new worker reaching the page shows the update bar and reloads, and that the build refuses to ship a service worker whose marker disagrees with the app version.' }
+    ] },
     { version: '2.90', date: '2026-12-01', title: 'Missed questions now come back on a schedule, and a broken due date can no longer hide them', items: [
       { icon: 'ph-arrow-counter-clockwise', title: 'Missed questions return on a 1/3/7/14-day schedule', text: 'A question you miss is added to your wrong bank and comes back for review the next day, then after three, seven and fourteen days. Each correct answer moves it one step up the ladder; five correct answers graduate it out of the bank. A guessed-correct answer does not buy a holiday. The due queue is what Home and the Wrong Bank show you each day.' },
       { icon: 'ph-calendar-check', title: 'Due items surface every day', text: 'Home shows how many questions are ready again and starts the smart review; the Wrong Bank opens on the Due tab with a ranked queue. Items that are not due yet stay out of the queue until their day comes.' },

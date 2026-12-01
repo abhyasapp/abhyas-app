@@ -60,6 +60,11 @@ describe('dist build', () => {
     expect(bundle).toContain('window.QKEY');
   });
 
+  it('the service-worker build marker matches the app version', () => {
+    const swBuild = sw.match(/SW_BUILD = '([^']+)'/)[1];
+    expect(swBuild).toBe(read('js/core/version.js').match(/APP_VERSION = '([^']+)'/)[1]);
+  });
+
   it('precaches the bundle and no longer the files inside it', () => {
     const shell = [...sw.match(/const SHELL = \[([\s\S]*?)\];/)[1].matchAll(/'([^']+)'/g)].map((m) => m[1]);
     expect(shell).toContain('./js/bundle.js');
