@@ -61,6 +61,8 @@ with sync_playwright() as p:
 
     # 3. Settings -> Data tools: the row, the step list, the result
     pg.evaluate("UI.go('data')"); pg.wait_for_timeout(500)
+    # Backup is tabbed since 2.85; the storage tools live on their own tab.
+    pg.evaluate("BACKUP_TABS.show('storage')"); pg.wait_for_timeout(400)
     check('Data tools has the Refresh everything row', pg.evaluate("document.querySelector('#storage-card-body').textContent.includes('Refresh everything')"))
     pg.click('#storage-card-body [data-on-click="SETTINGS.refreshQuestions()"]')
     check('it works in place and shows five steps', wait(pg, "!REFRESH.running && document.querySelectorAll('#refresh-steps li').length === 5"))

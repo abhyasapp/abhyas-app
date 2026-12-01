@@ -9,18 +9,24 @@ SKIP="localStorage.setItem('abhyas_tutorial_seen',JSON.stringify({demo:true}));"
 def opened(pg):
     pg.goto(base+'/user.html'); pg.wait_for_timeout(1800); pg.keyboard.press('Escape'); pg.wait_for_timeout(300)   # welcome tour
     pg.evaluate("UI.go('data')"); pg.wait_for_timeout(600)
-    pg.evaluate("document.querySelectorAll('#view-data details.grp').forEach(d=>d.open=true)"); pg.wait_for_timeout(500)
+def tab(pg,name):
+    """Backup is a tabbed page since 2.85, so a card on another tab has no innerText."""
+    pg.evaluate("BACKUP_TABS.show('%s')"%name); pg.wait_for_timeout(350)
 def text(pg,sel): return pg.evaluate("(s)=>(document.querySelector(s)||{innerText:''}).innerText",sel)
 with sync_playwright() as p:
     b=p.chromium.launch()
     R=Run(b,base,width=1280,height=900,init=SKIP); pg=R.pg; opened(pg)
-    d=text(pg,'#display-card-body'); s=text(pg,'#storage-card-body')
+    tab(pg,'display')
+    d=text(pg,'#display-card-body')
     check('D1 Display card has content (was empty)', len(d.strip())>40, d[:60].replace('\n',' | '))
     for w in ['Theme','Text size','Language','Reduce motion','Focus mode']: check('D2 Display shows "%s"'%w, w in d)
+    tab(pg,'storage')
+    s=text(pg,'#storage-card-body')
     check('S1 Storage card has content (was stuck on "Checking…")', 'Checking' not in s and len(s.strip())>40, s[:60].replace('\n',' | '))
     for w in ['Progress, notes and settings','Downloaded question sets','Download backup','Remove downloaded sets']: check('S2 Storage shows "%s"'%w, w in s)
     check('S3 storage meter has a numeric value', pg.evaluate("(()=>{const m=document.querySelector('#storage-card-body [role=progressbar]');return !!m && m.getAttribute('aria-valuenow')!==null})()"))
     # theme
+    tab(pg,'display')
     pg.click("#display-card-body button:has-text('Dark')"); pg.wait_for_timeout(300)
     check('T1 Dark applies and is stored', pg.evaluate("document.documentElement.classList.contains('dark') && JSON.parse(localStorage.getItem('abhyas_theme'))==='dark'"))
     check('T2 pressed state follows the choice', pg.evaluate("[...document.querySelectorAll('#display-card-body [aria-label=Theme] button[aria-pressed=true]')].map(b=>b.textContent.trim()).join()")=='Dark')
@@ -51,7 +57,7 @@ with sync_playwright() as p:
     check('P1 text size and motion choice survive a reload', pg.evaluate("document.documentElement.style.fontSize==='125%' && document.documentElement.classList.contains('reduce-motion')"))
     pg.evaluate("SETTINGS.textSize('100'); if(localStorage.getItem('abhyas_reduce_motion')==='1') SETTINGS.toggleMotion();")
     # storage warning and nothing-deleted promise
-    pg.evaluate("UI.go('data'); document.querySelectorAll('#view-data details.grp').forEach(d=>d.open=true)"); pg.wait_for_timeout(400)
+    pg.evaluate("UI.go('data')"); tab(pg,'storage')
     pg.evaluate("localStorage.setItem('zz_filler','x'.repeat(Math.floor(STORE_GUARD.LIMIT*0.85/2))); SETTINGS.renderStorage()"); pg.wait_for_timeout(700)
     s2=text(pg,'#storage-card-body')
     check('S4 near-full shows the warning and the no-auto-delete promise', 'Nothing is ever deleted automatically' in s2, s2[:90].replace('\n',' | '))
