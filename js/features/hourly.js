@@ -46,7 +46,7 @@ window.HOURLY = {
   _nextHourLabel(){
     const d = new Date();
     const n = new Date(d.getFullYear(), d.getMonth(), d.getDate(), d.getHours()+1, 0, 0, 0);
-    return n.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    return fmtTime(n, { hour: 'numeric', minute: '2-digit' });
   },
 
   // ── deterministic shuffle ────────────────────────────────────────────
@@ -192,7 +192,7 @@ window.HOURLY = {
         '<div class="qotd-done">' +
           '<span class="big"><i class="ph ph-check-circle" style="color:var(--grn)"></i></span>' +
           '<h3>Submitted for review</h3>' +
-          '<p>Your answer was sent to admin at ' + new Date(st.submittedAt).toLocaleTimeString() + '.</p>' +
+          '<p>Your answer was sent to admin at ' + fmtTime(st.submittedAt) + '.</p>' +
           '<p style="margin-top:.5rem">A fresh question is served at the top of the next hour.</p>' +
         '</div>';
       return;

@@ -516,6 +516,10 @@ input[type=checkbox],input[type=radio]{width:17px;height:17px;accent-color:var(-
 /* v2.86: a trial with days left, or an expired licence, is worth a second look — the
    same warning ink the rest of the app uses, never a new colour. */
 #sb-ustatus.is-warn{color:var(--warning);font-weight:650}
+.sb-status-link{color:inherit;text-decoration:underline;text-underline-offset:2px}
+/* v2.87: the last three days of a trial — the pill the student taps to pay is
+   the one that should look like it is running out. */
+.tb-btn.tb-trial.is-urgent{color:var(--warning)}
 .sb-admin-card{background:var(--violet-soft);border:var(--hairline-w) solid var(--violet-line);border-radius:var(--r-card);padding:var(--sp-3);margin-bottom:var(--sp-3)}
 .sb-admin-card h4{font-size:var(--fs-callout);font-weight:700;color:var(--violet);display:flex;align-items:center;gap:var(--sp-1);margin-bottom:var(--sp-1)}
 .sb-admin-card p{font-size:var(--fs-cap);color:var(--ink-2);line-height:1.45;margin-bottom:var(--sp-2)}

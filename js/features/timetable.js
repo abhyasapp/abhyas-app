@@ -142,8 +142,8 @@ const TT = {
     if(TT._clockTimer) clearInterval(TT._clockTimer);
     const tick = ()=>{
       const now = new Date();
-      const cl = document.getElementById('tt-clock'); if(cl) cl.textContent = now.toLocaleTimeString();
-      const dt = document.getElementById('tt-date');  if(dt) dt.textContent = now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+      const cl = document.getElementById('tt-clock'); if(cl) cl.textContent = fmtTime(now);
+      const dt = document.getElementById('tt-date');  if(dt) dt.textContent = fmtDate(now,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
       TT.renderCurrentSessionWidget('tt-now');
     };
     tick();

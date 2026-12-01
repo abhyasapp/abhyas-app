@@ -507,7 +507,31 @@
     'Exported {n} notes': '{n} नोट निर्यात भए',
     'Exported {n} note as text': '{n} नोट पाठको रूपमा निर्यात भयो',
     'Exported {n} notes as text': '{n} नोट पाठको रूपमा निर्यात भए',
-    'Could not export notes: {e}': 'नोट निर्यात गर्न सकिएन: {e}'
+    'Could not export notes: {e}': 'नोट निर्यात गर्न सकिएन: {e}',
+
+    /* ── Home hero and greeting (features/home-hero.js, features/home.js) ──
+       These nine were passed through T() but had no line here, so Home — the
+       first screen — still greeted a Nepali student in English. */
+    'Good morning': 'शुभ बिहानी',
+    'Good afternoon': 'शुभ दिउँसो',
+    'Good evening': 'शुभ सन्ध्या',
+    'Good night': 'शुभ रात्री',
+    'Still up': 'अझै जागै छ',
+    'Pick a chapter and begin': 'एउटा अध्याय छानेर सुरु गर्नुहोस्',
+    'day streak': 'दिनको लगातार',
+    'accuracy': 'शुद्धता',
+    'questions answered': 'प्रश्न हल गरिए',
+
+    /* ── the trial pill and the status actions ──────────────────── */
+    'Trial ended': 'परीक्षण सकियो',
+    '{n}d left': '{n} दिन बाँकी',
+    '{h}h {m}m left': '{h} घण्टा {m} मिनेट बाँकी',
+    '{m}m left': '{m} मिनेट बाँकी',
+    'Your free trial. Tap to pay and keep your access.': 'तपाईंको नि:शुल्क परीक्षण। पहुँच कायम राख्न ट्याप गरेर भुक्तानी गर्नुहोस्।',
+    'Free trial time left. Tap to pay.': 'परीक्षण समय बाँकी। भुक्तानी गर्न ट्याप गर्नुहोस्।',
+    'Retry backup': 'ब्याकअप पुनः प्रयास',
+    'Connect Drive': 'ड्राइभ जोड्नुहोस्',
+    'Open storage': 'स्टोरेज खोल्नुहोस्'
   };
 
   const DICTS = { en: null, ne: NE };

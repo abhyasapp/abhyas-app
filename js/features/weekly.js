@@ -156,7 +156,7 @@ const WEEKLY = {
 
         if (!s.released) {
           const when = s.releaseAt ? new Date(s.releaseAt) : null;
-          const whenTxt = (when && !isNaN(when.getTime())) ? when.toLocaleString([], { weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }) : 'soon';
+          const whenTxt = (when && !isNaN(when.getTime())) ? fmtDateTime(when, { weekday:'short', month:'short', day:'numeric', hour:'numeric', minute:'2-digit' }) : 'soon';
           return `<div class="qb-btn" style="width:100%;justify-content:flex-start;opacity:.6;cursor:default">
             <i class="ph ph-lock-simple"></i> ${esc(s.title)} <span style="opacity:.7">— unlocks ${whenTxt}</span>
           </div>`;
@@ -353,7 +353,7 @@ const WEEKLY = {
     const wrong   = lk.wrong;
     const pct     = lk.pct;
     const isRetake = last !== attempt;
-    const stamp = last.at ? new Date(last.at).toLocaleString() : '';
+    const stamp = last.at ? fmtDateTime(last.at) : '';
     const lkOff = this.loksewaScore(attempt);
     const officialPct = lkOff ? lkOff.pct : (Number(attempt && attempt.pct) || 0);
     const missed = this._missedPaper(s);

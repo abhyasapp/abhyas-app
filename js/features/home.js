@@ -121,8 +121,8 @@ const HOME = {
         let dt = new Date(s.at);
         if (isNaN(dt.getTime())) dt = new Date();
         
-        let dateStr = dt.toLocaleDateString(undefined,{month:'short',day:'numeric'});
-        let timeStr = dt.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
+        let dateStr = fmtDate(dt,{month:'short',day:'numeric'});
+        let timeStr = fmtTime(dt,{hour:'2-digit',minute:'2-digit'});
         
         if (dt.toDateString() === new Date().toDateString()) {
           dateStr = 'Today';
@@ -153,8 +153,8 @@ const HOME = {
         return;
       }
       const now = new Date();
-      const cl = document.getElementById('hclock'); if(cl) cl.textContent = now.toLocaleTimeString();
-      const dt = document.getElementById('hdate');   if(dt) dt.textContent = now.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+      const cl = document.getElementById('hclock'); if(cl) cl.textContent = fmtTime(now);
+      const dt = document.getElementById('hdate');   if(dt) dt.textContent = fmtDate(now,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
       if(typeof TT !== 'undefined') TT.renderCurrentSessionWidget('h-session');
     };
     tick();

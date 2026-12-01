@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="abhyas-version" content="2.86">
+<meta name="abhyas-version" content="2.87">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://accounts.google.com https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.supabase.co https://script.googleusercontent.com https://accounts.google.com https://*.googleapis.com https://www.gstatic.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://fcm.googleapis.com https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://raw.githubusercontent.com; frame-src https://accounts.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080B14" media="(prefers-color-scheme: dark)">
@@ -69,7 +69,7 @@
 
     <div class="tb-r">
       <div class="uchip" id="uchip">—</div>
-      <button class="tb-btn tb-trial" id="tb-trial" type="button" data-on-click="ACT.go('index.html?pay=1')" title="Your free trial. Tap to pay and keep your access." aria-label="Free trial time left. Tap to pay." hidden><i class="ph ph-hourglass-medium"></i><span id="tb-trial-txt"></span></button>
+      <button class="tb-btn tb-trial" id="tb-trial" type="button" data-on-click="ACT.go('index.html?pay=1')" data-i18n-title="Your free trial. Tap to pay and keep your access." data-i18n-aria="Free trial time left. Tap to pay." title="Your free trial. Tap to pay and keep your access." aria-label="Free trial time left. Tap to pay." hidden><i class="ph ph-hourglass-medium"></i><span id="tb-trial-txt"></span></button>
       <button class="tb-btn tb-admin" id="tb-admin-btn" data-on-click="APP_SWITCH.toAdmin()" title="Open the admin console" aria-label="Open the admin console" hidden>
         <i class="ph ph-shield-check"></i><span class="tb-admin-label">Admin</span>
       </button>

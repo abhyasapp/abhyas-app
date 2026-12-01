@@ -248,7 +248,7 @@ const AUTH = {
     const t = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v)
       : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? String(v[k]) : m)));
     const a = (user && user.access) || {};
-    const day = (v) => { try { return new Date(v).toLocaleDateString(); } catch (e) { return ''; } };
+    const day = (v) => (typeof fmtDate === 'function' ? fmtDate(v) : '');
     /* Whole days left, not a rounded-up day count: 30 hours left is 1 day, and
        anything under a day is "today", which is what a student would say. */
     const left = (v) => { const ms = new Date(v).getTime(); return isNaN(ms) ? NaN : Math.floor((ms - (now || Date.now())) / 86400000); };
@@ -272,12 +272,12 @@ const AUTH = {
         level: 'trial',
         warn: !isNaN(d) && d <= 3,
         text,
-        title: t('Trial ends {d}', { d: new Date(a.trialExpiresAt).toLocaleString() })
+        title: t('Trial ends {d}', { d: (typeof fmtDateTime === 'function' ? fmtDateTime(a.trialExpiresAt) : '') })
       };
     }
     if (a.level === 'pending_review') return { level: 'pending_review', warn: false, text: t('Payment under review') };
     if (a.level === 'expired' || (user && user.needsPayment)) {
-      return { level: 'expired', warn: true, text: t('Access expired — renew to continue') };
+      return { level: 'expired', warn: true, link: true, text: t('Access expired — renew to continue') };
     }
     return { level: 'unknown', warn: false, text: '—' };
   },
@@ -294,7 +294,15 @@ const AUTH = {
     }
     if (statusEl) {
       const st = AUTH._accessStatus(user);
-      if (statusEl.textContent !== st.text) statusEl.textContent = st.text;
+      /* An expired licence is the one state with something to do about it, so the
+         line is a link to the payment page rather than a sentence with no handle. */
+      if (st.link) {
+        const html = '<a class="sb-status-link" href="index.html?pay=1">' +
+          (typeof esc === 'function' ? esc(st.text) : st.text) + '</a>';
+        if (statusEl.innerHTML !== html) statusEl.innerHTML = html;
+      } else if (statusEl.textContent !== st.text) {
+        statusEl.textContent = st.text;
+      }
       statusEl.classList.toggle('is-warn', !!st.warn);
       if (st.title) statusEl.setAttribute('title', st.title); else statusEl.removeAttribute('title');
     }

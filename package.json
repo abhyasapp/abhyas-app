@@ -1,6 +1,6 @@
 {
   "name": "abhyas",
-  "version": "2.86",
+  "version": "2.87",
   "private": true,
   "description": "Abhyas: Loksewa Civil Engineering exam prep (static PWA; backend in ../backend)",
   "scripts": {
@@ -13,11 +13,12 @@
     "audit:handlers": "node tools/audit-handlers.js",
     "check-i18n": "node tools/check-i18n.mjs",
     "check-toasts": "node tools/check-toasts.mjs",
+    "check-i18n:runtime": "node tools/i18n-runtime-gaps.mjs",
     "audit:seo": "node tools/audit-seo.mjs",
     "audit": "node tools/audit.mjs",
     "build:sites": "node tools/build-sites.mjs",
     "sync-shell": "node tools/sync-shell.mjs",
-    "verify": "npm run check-syntax && npm run audit:handlers && npm run audit:buttons && npm run check-i18n && npm run check-toasts && npm run audit:seo && npm run lint && npm test",
+    "verify": "npm run check-syntax && npm run audit:handlers && npm run audit:buttons && npm run check-i18n && npm run check-toasts && npm run check-i18n:runtime && npm run audit:seo && npm run lint && npm test",
     "build": "node tools/build-dist.mjs",
     "serve:dist": "npm run build && npx --yes serve -l 5501 dist"
   },

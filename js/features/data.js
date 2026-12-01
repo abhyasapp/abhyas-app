@@ -36,16 +36,22 @@ window.BACKUP_OVERVIEW = {
     const ps = (typeof PSYNC !== 'undefined' && PSYNC.describe)
       ? PSYNC.describe() : { state: 'local', text: 'Saved on this device.' };
     const drive = !!(typeof CLOUD_UI !== 'undefined' && CLOUD_UI._accessToken);
+    /* Each row carries the one thing that would change it. A board that says
+       "Failed" and puts the retry button two rows below it is a report, not a
+       fix — the student has to work out which control belongs to which line. */
     return [
       { icon: 'ph-cloud-check', title: 'Progress and practice',
-        hint: ps.text, state: ps.state },
+        hint: ps.text, state: ps.state,
+        act: ps.state === 'error' ? { label: 'Retry backup', go: 'DATA.syncNow()' } : null },
       { icon: 'ph-note', title: 'Notes, saved questions and the miss list',
         hint: drive ? 'On this device, and in the Drive copy below.'
                     : 'Only on this device until you connect Drive.',
-        state: drive ? 'synced' : 'local' },
+        state: drive ? 'synced' : 'local',
+        act: drive ? null : { label: 'Connect Drive', go: 'CLOUD_UI.signIn()' } },
       { icon: 'ph-download-simple', title: 'Downloaded question files',
         hint: 'On this device. Home → Refresh everything keeps them current.',
-        state: 'local' }
+        state: 'local',
+        act: { label: 'Open storage', go: "BACKUP_TABS.show('storage')" } }
     ];
   },
 
@@ -66,6 +72,8 @@ window.BACKUP_OVERVIEW = {
           return '<div class="row"' + (i ? '' : ' style="border-top:0"') + '><span class="tool-ic"><i class="ph ' + g.icon + '" aria-hidden="true"></i></span>' +
             '<div class="row-text"><div class="row-label">' + esc(g.title) + '</div>' +
             '<div class="row-hint">' + esc(g.hint) + '</div></div>' +
+            (g.act ? '<button class="btn btn-quiet btn-sm" type="button" data-on-click="' + g.act.go + '">' +
+              esc(DATA_T(g.act.label)) + '</button>' : '') +
             '<span class="ctag ' + c[0] + '">' + esc(c[1]) + '</span></div>';
         }).join('') +
         '<div class="bg" style="margin-top:var(--sp-3)">' +

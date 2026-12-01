@@ -166,7 +166,7 @@ function _renderQotd(){
       <div class="card qotd-done">
         <span class="big"><i class="ph ph-check-circle" style="color:var(--grn)"></i></span>
         <h3>Submitted for review</h3>
-        <p>Your answer was sent to admin at ${new Date(QOTD.submittedAt).toLocaleTimeString()}.</p>
+        <p>Your answer was sent to admin at ${fmtTime(QOTD.submittedAt)}.</p>
         <p style="margin-top:.5rem">Come back tomorrow for a fresh question.</p>
       </div>`;
     _stopQotdTick();

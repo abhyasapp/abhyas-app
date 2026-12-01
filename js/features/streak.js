@@ -71,7 +71,7 @@ const STREAK = {
       const isToday = ds===today();
       const [yy,mm,dd] = ds.split('-').map(Number);
       const labelDate = new Date(yy,mm-1,dd);
-      const label = isNaN(labelDate.getTime()) ? '?' : labelDate.toLocaleDateString(undefined,{weekday:'short'})[0];
+      const label = isNaN(labelDate.getTime()) ? '?' : fmtDate(labelDate,{weekday:'short'})[0];
       return `<div class="sk-d ${isDone?'done':''} ${isToday?'today':''}">${label}</div>`;
     }).join('');
     /* Seven coloured squares mean nothing read aloud, so the strip describes

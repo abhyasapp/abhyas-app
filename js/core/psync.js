@@ -61,7 +61,7 @@ const PSYNC = {
     let who;
     try { who = (S.user && S.user.username) || ''; } catch (e) { who = ''; }
     try { localStorage.setItem(this.LAST_KEY, JSON.stringify({ u: who, at: at })); } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
-    this._setStatus('Last backed up: ' + new Date(at).toLocaleString());
+    this._setStatus('Last backed up: ' + fmtDateTime(at));
     this._setPending(0);
     this._setState('synced');
   },
@@ -83,7 +83,7 @@ const PSYNC = {
     if(!at){ el.textContent = 'Not backed up yet on this device.'; return; }
     const mins = Math.floor((Date.now() - at) / 60000);
     const when = mins < 1 ? 'just now' : mins < 60 ? mins + ' min ago' : Math.round(mins / 60) + (Math.round(mins / 60) === 1 ? ' hour ago' : ' hours ago');
-    el.textContent = 'Last backed up ' + when + ' \u00b7 ' + new Date(at).toLocaleString();
+    el.textContent = 'Last backed up ' + when + ' \u00b7 ' + fmtDateTime(at);
   },
   _setState(state){
     this._state = state;
@@ -430,7 +430,7 @@ const PSYNC = {
       this._setRev(res.updatedAt);
       const a = out.added, n = a.wr + a.bk + a.fl + a.sessions + a.notes;
       toast(n > 0 ? '\u2705 Added your saved progress from the cloud. Nothing on this device was removed.' : '\u2705 Already up to date. Nothing was removed.', 5000);
-      this._setStatus('Checked cloud backup: ' + new Date().toLocaleString());
+      this._setStatus('Checked cloud backup: ' + fmtDateTime(new Date()));
       if(n >= 0) this.scheduleSync(); 
     }catch(e){
       if(force) toast('Could not reach your cloud backup. Check your connection and try again.');

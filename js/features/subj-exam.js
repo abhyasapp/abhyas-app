@@ -122,7 +122,7 @@ function _renderExam(){
             ? 'The PDF is still on this device, but the last sends did not reach the server. Nothing has been deleted. Try again while you are online, or open My submissions to manage it.'
             : EXAM.queued
               ? 'Your paper is saved locally and will be sent to admin automatically when you are back online.'
-              : 'Submitted at ' + new Date(EXAM.submittedAt).toLocaleString() + '. Admin will grade it and you\'ll get a push notification when it\'s done.'}
+              : 'Submitted at ' + fmtDateTime(EXAM.submittedAt) + '. Admin will grade it and you\'ll get a push notification when it\'s done.'}
         </p>
         ${failed && qItem && qItem.lastError ? `<p style="font-size:.72rem;color:var(--t3);margin-top:-.4rem;margin-bottom:.85rem">${esc(qItem.lastError)}</p>` : ''}
         ${EXAM.queued ? `<div class="bg" style="margin-bottom:.55rem">

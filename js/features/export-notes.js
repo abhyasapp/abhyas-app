@@ -65,7 +65,7 @@
     /* Plain text: something to print, or hand to a teacher, with the QN to quote. */
     text() {
       const rows = _noteRows();
-      const lines = ['Abhyas \u2014 my question notes', 'Exported ' + new Date().toLocaleDateString(), ''];
+      const lines = ['Abhyas \u2014 my question notes', 'Exported ' + fmtDate(new Date()), ''];
       rows.forEach((r, i) => {
         lines.push((i + 1) + '. ' + (r.qn ? 'QN ' + r.qn : 'Question') + (r.nid && String(r.nid) !== r.qn ? '  (id ' + r.nid + ')' : ''));
         if (r.question) lines.push('   ' + r.question.replace(/\s+/g, ' ').trim());

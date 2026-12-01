@@ -50,6 +50,29 @@ function localDateOffset(baseDate, daysOffset) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
+/* ── Dates in the student's language ──────────────────────────────────────────
+   Every date the app shows goes through these three. Untouched, `toLocaleDateString()`
+   follows the PHONE, so a Nepali screen read "परीक्षण · ३ दिन बाँकी" beside 12/3/2026, and
+   a phone set to English put English dates inside Nepali sentences and on printed sheets.
+   I18N.lang decides the locale; a browser without Nepali data falls back to its own,
+   which is still better than English in a Nepali sentence. */
+function appLocale() {
+  try { return (typeof I18N !== 'undefined' && I18N.lang === 'ne') ? 'ne-NP' : undefined; }
+  catch (e) { return undefined; }
+}
+function fmtDate(v, opts) {
+  const d = (v instanceof Date) ? v : new Date(v);
+  return isNaN(d.getTime()) ? '' : d.toLocaleDateString(appLocale(), opts);
+}
+function fmtDateTime(v, opts) {
+  const d = (v instanceof Date) ? v : new Date(v);
+  return isNaN(d.getTime()) ? '' : d.toLocaleString(appLocale(), opts);
+}
+function fmtTime(v, opts) {
+  const d = (v instanceof Date) ? v : new Date(v);
+  return isNaN(d.getTime()) ? '' : d.toLocaleTimeString(appLocale(), opts);
+}
+
 function isOk(sel, cor) {
   if (sel === null || sel === undefined || cor === null || cor === undefined) return false;
   const s = String(sel).trim(), c = String(cor).trim();

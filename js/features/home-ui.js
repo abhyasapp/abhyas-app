@@ -283,18 +283,26 @@ function _refreshHints(){
   try { if (typeof SYLLABUS_PROGRESS !== 'undefined') SYLLABUS_PROGRESS.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
 }
 
+/* The trial pill in the top bar. It already linked to the payment page; what it
+   never did was say it in the student's language, or look any different in the
+   last three days than on day one of a month-long trial. */
 window.TRIAL_PILL = {
+  URGENT_MS: 3 * 86400000,
   render(){
     const b = $('tb-trial'), t = $('tb-trial-txt');
     if (!b || !t) return;
+    const T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
     let a = null;
     try { a = (S.user && S.user.access) || null; } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
-    if (!a || a.level !== 'trial' || !a.trialExpiresAt) { b.hidden = true; return; }
+    if (!a || a.level !== 'trial' || !a.trialExpiresAt) { b.hidden = true; b.classList.remove('is-urgent'); return; }
     const ms = new Date(a.trialExpiresAt).getTime() - Date.now();
     b.hidden = false;
-    if (!(ms > 0)) { t.textContent = 'Trial ended'; return; }
+    b.classList.toggle('is-urgent', ms < this.URGENT_MS);
+    if (!(ms > 0)) { t.textContent = T('Trial ended'); return; }
     const h = Math.floor(ms / 3600000), m = Math.floor((ms % 3600000) / 60000);
-    t.textContent = h >= 48 ? Math.floor(h / 24) + 'd left' : h > 0 ? h + 'h ' + m + 'm left' : m + 'm left';
+    t.textContent = h >= 48 ? T('{n}d left', { n: Math.floor(h / 24) })
+      : h > 0 ? T('{h}h {m}m left', { h, m })
+      : T('{m}m left', { m });
   }
 };
 

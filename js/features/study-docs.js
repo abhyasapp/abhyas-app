@@ -473,7 +473,7 @@ window.RECOVER = {
     'before-recover': 'Before adding back a copy', 'before-account-switch': 'Before signing in as someone else', 'test': 'Test'
   },
   _msg(t, bad){ const m = $('recover-msg'); if (m) { m.textContent = t || ''; m.style.color = bad ? 'var(--danger)' : ''; } },
-  _when(ms){ const d = new Date(ms); return isNaN(d) ? '' : d.toLocaleString([], { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); },
+  _when(ms){ return fmtDateTime(ms, { day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' }); },
   _line(c){ return [c.wr + ' missed', c.bk + ' saved', c.fl + ' flagged', c.sessions + ' sessions'].join(' \u00b7 '); },
 
   render(){

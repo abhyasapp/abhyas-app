@@ -28,7 +28,7 @@ window.PRINT_Q = {
   missedHtml(items, title){
     const qs = (Array.isArray(items) ? items : []).filter(q => q && (q.q || q.question || q.text));
     const label = title || 'Missed questions';
-    const date = new Date().toLocaleDateString();
+    const date = fmtDate(new Date());
     const textOf = q => String(q.q || q.question || q.text || '');
     const optionsOf = q => Array.isArray(q.options) ? q.options : [];
     const correctIndex = q => optionsOf(q).findIndex((o, j) => String(j) === String(q.correct) || j === Number(q.correct));
@@ -140,7 +140,7 @@ window.PRINT_Q = {
         '.footer{margin-top:16px;font-size:8pt;color:#999;text-align:center}' +
       '</style></head><body>' +
       '<h1>' + esc(label) + '</h1>' +
-      '<div class="meta">Abhyas revision sheet · ' + qs.length + ' questions · ' + new Date().toLocaleDateString() + '</div>' +
+      '<div class="meta">Abhyas revision sheet · ' + qs.length + ' questions · ' + fmtDate(new Date()) + '</div>' +
       qs.map((q,i) => {
         const opts = (q.options || []).map((o,j) =>
           '<span class="opt">' + String.fromCharCode(65+j) + '. ' + esc(String(o)) + '</span>'
@@ -186,7 +186,7 @@ window.PRINT_Q = {
   subjSheetHtml(items, title, meta){
     const qs = (Array.isArray(items) ? items : []).filter(q => q && q.q);
     const label = title || 'Written questions';
-    const date = new Date().toLocaleDateString();
+    const date = fmtDate(new Date());
     const marksOf = q => q.marks ? String(q.marks).replace(/\.0$/, '') + ' M' : '';
     const rows = qs.map((q, i) => {
       const bits = [q.topic, q.source].filter(Boolean).map(String);
@@ -273,7 +273,7 @@ window.PRINT_Q = {
     const all = sections.reduce((a, sec) => a.concat(sec.questions), []);
     const total = all.reduce((n, q) => n + (Number(q.marks) || 0), 0);
     const marksOf = q => q.marks ? String(q.marks).replace(/\.0$/, '') + ' M' : '';
-    const date = new Date().toLocaleDateString();
+    const date = fmtDate(new Date());
     const groups = sections.map(sec => {
       const m = sec.questions.reduce((n, q) => n + (Number(q.marks) || 0), 0);
       return esc(sec.name) + ' \u2014 ' + m + ' marks';

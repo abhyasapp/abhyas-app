@@ -633,7 +633,7 @@ window.FORECAST = {
     requestAnimationFrame(() => {
       /* One line per level: what is left and when it lands. The old copy put a
          count, a projection and a raw date in a sentence nobody scanned. */
-      const short = (d) => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+      const short = (d) => fmtDate(d, { day: 'numeric', month: 'short' });
       box.innerHTML =
         '<div class="card">' +
           '<div class="card-hd"><h3><i class="ph ph-trend-up"></i> At this pace</h3></div>' +

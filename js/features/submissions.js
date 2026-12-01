@@ -93,7 +93,7 @@ window.MY_SUBJ = {
     const failed = items.filter(x => x.failed).length;
     const rows = items.map(item => {
       const kind = item.kind === 'exam' ? 'Full 100-mark paper' : 'Question of the day';
-      const when = item.queuedAt ? new Date(item.queuedAt).toLocaleString() : '—';
+      const when = item.queuedAt ? fmtDateTime(item.queuedAt) : '—';
       const q = String(item.questionText || '').replace(/\s+/g, ' ').trim();
       const preview = q.length > 150 ? q.slice(0, 147) + '…' : q;
       const error = item.failed && item.lastError ? '<div style="font-size:.68rem;color:var(--ros);margin-top:.2rem">' + esc(item.lastError) + '</div>' : '';
@@ -178,7 +178,7 @@ window.MY_SUBJ = {
     const cls = graded ? 'graded' : s.status === 'rejected' ? 'rejected' : 'pending';
     const kind = (s.kind === 'exam') ? 'Full paper' : 'Question of the day';
     const marks = s.questionMarks || (s.kind === 'exam' ? 100 : 10);
-    const when = s.submittedAt ? new Date(s.submittedAt).toLocaleString() : '—';
+    const when = s.submittedAt ? fmtDateTime(s.submittedAt) : '—';
 
     const marked = !!s.pdfReplacedAt;
     const pdfBtn = s.pdfUrl
