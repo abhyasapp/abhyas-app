@@ -81,7 +81,7 @@
     '{n} of {m} saved': '{m} मध्ये {n} सुरक्षित',
     '{size} on device': 'उपकरणमा {size}',
     '{size} when complete': 'पूरा हुँदा {size}',
-    '{n} sets · size shown after download': '{n} सेट · आकार डाउनलोडपछि देखिन्छ',
+    'size shown after download': 'आकार डाउनलोडपछि देखिन्छ',
     '{n} sets': '{n} सेट',
     'Download {n}': '{n} डाउनलोड गर्नुहोस्',
     'Check for updates': 'अद्यावधिक जाँच्नुहोस्',

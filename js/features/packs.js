@@ -143,7 +143,7 @@ const PACKS = {
       const size = r.cached
         ? esc(PACK_T('{size} on device', { size: this.fmt(r.bytes) })) +
           (r.est != null && r.est > r.bytes ? ' · ' + esc(PACK_T('{size} when complete', { size: '≈ ' + this.fmt(r.est) })) : '')
-        : esc(PACK_T('{n} sets · size shown after download', { n: r.total }));
+        : esc(PACK_T('size shown after download'));
       const idJs = escAttrJs(r.id);
       const action = r.missing
         ? '<button class="btn btn-sm btn-solid" type="button" data-on-click="PACKS.sync(\'' + idJs + '\')"><i class="ph ph-download-simple"></i> ' +

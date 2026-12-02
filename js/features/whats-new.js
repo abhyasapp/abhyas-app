@@ -13,7 +13,7 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
-    { version: '2.95', date: '2026-12-02', title: 'Download a whole subject for the exam, see its size first, and update only what changed', items: [
+    { version: '2.96', date: '2026-12-02', title: 'Download a whole subject for the exam, see its size first, and update only what changed', items: [
       { icon: 'ph-package', title: 'Subject packs', text: 'Offline used to mean opening chapters one at a time and hoping you had them all. Every subject now has a pack: all its question sets in one download, grouped by level, in the same order as the syllabus. Take Soil Mechanics to the exam centre in one tap.' },
       { icon: 'ph-gauge', title: 'The size is on screen before you start', text: 'Each pack shows what it already uses on this device and roughly what it will take when complete, measured from the sets actually saved rather than guessed. A pack that has never been downloaded says so instead of inventing a number, and the whole collection has a total at the top.' },
       { icon: 'ph-arrows-clockwise', title: 'A delta, not a re-download', text: 'Downloading a pack fetches only the sets you are missing. Checking later re-reads what you already have and replaces only the sets whose content actually changed; a set that cannot be reached keeps the copy on your phone. Neither action touches another subject.' }
