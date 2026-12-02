@@ -190,7 +190,7 @@ const PROG = {
         <i class="ph ${verdict.icon}"></i><span>${esc(verdict.text)}</span>
       </div>
       ${action ? `<button class="btn btn-sm btn-quiet" type="button" data-on-click="${action.go}" style="margin-top:var(--sp-2)"><i class="ph ${action.icon}"></i> ${esc(action.label)}</button>` : ''}
-      <div class="t-foot" style="margin-top:.45rem">${esc(T('Last {n} sessions', { n: c.sessions }))}</div>
+      <div class="t-foot" style="margin-top:.45rem">${esc(c.sessions === 1 ? T('Last {n} session', { n: 1 }) : T('Last {n} sessions', { n: c.sessions }))}</div>
     </div>`;
   },
 

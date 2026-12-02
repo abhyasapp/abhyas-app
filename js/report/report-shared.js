@@ -145,6 +145,7 @@ function reportSection(scope, mode, where) {
   if (where) return where;
   const sc = scope || {};
   if (sc.weeklyId) return 'weekly';
+  if (sc.examDay) return 'exam-day';
   if (sc.loksewaMock) return 'daily-paper';
   if (sc.hourlySprint) return 'hourly';
   return mode === 'exam' ? 'exam' : 'practice';

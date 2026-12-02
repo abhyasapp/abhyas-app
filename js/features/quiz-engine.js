@@ -1602,9 +1602,19 @@ const QUIZ = {
       const verdict = lk.passed
         ? '<span style="color:var(--success);font-weight:700">above the usual 40% cut-off</span>'
         : '<span style="color:var(--danger);font-weight:700">below the usual 40% cut-off</span>';
+      /* An exam-day rehearsal shows what negative marking actually cost, not just
+         the scheme: "+1 / -0.2" says nothing about 17 wrong answers. */
+      const deduction = (Number(wrong) || 0) * LOKSEWA_NEGATIVE;
+      const examBit = (S.quiz.scope && S.quiz.scope.examDay)
+        ? '<br><span class="t-cap" id="res-deduction">' +
+            esc(QUIZ_T('Negative marking cost you {n} marks.', { n: deduction.toFixed(1) })) + ' ' +
+            esc(QUIZ_T('({w} wrong, {s} blank)', { w: wrong, s: skipped })) +
+          '</span>'
+        : '';
       negEl.innerHTML =
         'Loksewa score: <b>' + score.toFixed(1) + ' / ' + total + '</b> (' + pctLok + '%) \u2014 ' + verdict +
-        '<br><span class="t-cap">+1 correct \u00b7 \u22120.2 wrong \u00b7 0 skipped</span>';
+        '<br><span class="t-cap">+1 correct \u00b7 \u22120.2 wrong \u00b7 0 skipped</span>' +
+        examBit;
       negEl.style.fontSize = 'var(--fs-foot)';
       negEl.style.lineHeight = '1.55';
       negEl.style.textAlign = 'center';
