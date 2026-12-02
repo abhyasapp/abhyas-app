@@ -13,6 +13,11 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.95', date: '2026-12-02', title: 'Download a whole subject for the exam, see its size first, and update only what changed', items: [
+      { icon: 'ph-package', title: 'Subject packs', text: 'Offline used to mean opening chapters one at a time and hoping you had them all. Every subject now has a pack: all its question sets in one download, grouped by level, in the same order as the syllabus. Take Soil Mechanics to the exam centre in one tap.' },
+      { icon: 'ph-gauge', title: 'The size is on screen before you start', text: 'Each pack shows what it already uses on this device and roughly what it will take when complete, measured from the sets actually saved rather than guessed. A pack that has never been downloaded says so instead of inventing a number, and the whole collection has a total at the top.' },
+      { icon: 'ph-arrows-clockwise', title: 'A delta, not a re-download', text: 'Downloading a pack fetches only the sets you are missing. Checking later re-reads what you already have and replaces only the sets whose content actually changed; a set that cannot be reached keeps the copy on your phone. Neither action touches another subject.' }
+    ] },
     { version: '2.94', date: '2026-12-02', title: 'Sit the full paper whenever you want, and see exactly what negative marking cost', items: [
       { icon: 'ph-hourglass-medium', title: 'An exam-day rehearsal, on demand', text: 'The full paper at the real length and clock \u2014 75 marks in 60 minutes, Loksewa scoring \u2014 drawn fresh each time from every group you have cached. Before this you could sit the one paper the day gave you; now you can rehearse as often as you like. A reload or a closed tab resumes where you left off, and the timer still submits for you at zero.' },
       { icon: 'ph-warning-circle', title: 'A short cache is named, not hidden', text: 'If a chapter you have never opened leaves the paper short, the app says which group is missing and how many questions it got, and asks before starting a shorter paper. A quietly shortened paper makes the clock and the 40% cut-off look easier than the exam.' },
