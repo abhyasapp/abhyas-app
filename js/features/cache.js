@@ -74,7 +74,7 @@ const CACHE = {
 
   async remove(key){
     await QDB.del(key);
-    try { if (typeof PACKS !== 'undefined' && PACKS._sizes) PACKS._sizes.delete(key); }
+    try { if (typeof PACKS !== 'undefined' && PACKS._sizes) { PACKS._sizes.delete(key); PACKS._forget([key]); } }
     catch (e) { window.warnCaught && window.warnCaught('js/features/cache.js', e); }
     CACHE.render();
     toast(CACHE_T('🗑 Removed from offline cache'));
@@ -82,7 +82,7 @@ const CACHE = {
   async clearAll(){
     if(!(await ASK.confirm({title:'Remove all downloads?', body:'You will need to be online to study again until you download the chapters again.', ok:'Remove all', danger:true}))) return;
     await QDB.clear();
-    try { if (typeof PACKS !== 'undefined' && PACKS._sizes) PACKS._sizes.clear(); }
+    try { if (typeof PACKS !== 'undefined' && PACKS._sizes) { PACKS._sizes.clear(); PACKS._hashes = null; PACKS._hashesDirty = false; try { localStorage.removeItem(PACKS.HASH_KEY); } catch (e) { window.warnCaught && window.warnCaught('js/features/cache.js', e); } } }
     catch (e) { window.warnCaught && window.warnCaught('js/features/cache.js', e); }
     CACHE.render();
     toast(CACHE_T('🗑 Offline cache cleared'));

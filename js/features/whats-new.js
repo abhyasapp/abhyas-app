@@ -13,6 +13,11 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.98', date: '2026-12-02', title: 'A subject update check is one small request instead of re-reading every set', items: [
+      { icon: 'ph-list-checks', title: 'One request, not one per set', text: 'The content list now carries a fingerprint and a size for every question set, so checking a downloaded subject asks for that single small list and compares it with what is on your phone. Before this, the check re-read all nine, or all forty, sets just to discover they had not changed.' },
+      { icon: 'ph-database', title: 'No data spent learning nothing changed', text: 'A subject with 40 sets used to cost about a megabyte of downloads before it could say \u201calready up to date\u201d. It now costs about a tenth of that, and the sets that did change are still fetched one by one \u2014 only those.' },
+      { icon: 'ph-ruler', title: 'The size is real before you download', text: 'A pack you have not downloaded still shows roughly what it will take, now taken from the published size of each set rather than a guessed average. It is still marked as approximate, because the space used on the device is measured after the download.' }
+    ] },
     { version: '2.97', date: '2026-12-02', title: 'Download a whole subject for the exam, see its size first, and update only what changed', items: [
       { icon: 'ph-package', title: 'Subject packs', text: 'Offline used to mean opening chapters one at a time and hoping you had them all. Every subject now has a pack: all its question sets in one download, grouped by level, in the same order as the syllabus. Take Soil Mechanics to the exam centre in one tap.' },
       { icon: 'ph-gauge', title: 'The size is on screen before you start', text: 'Each pack shows what it already uses on this device and roughly what it will take when complete, measured from the sets actually saved rather than guessed. A pack that has never been downloaded says so instead of inventing a number, and the whole collection has a total at the top.' },

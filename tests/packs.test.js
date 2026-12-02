@@ -35,6 +35,13 @@ const SETUP = `
   ASK.confirm = async () => true;
   PACKS._sizes.clear();
   PACKS._running = false;
+  localStorage.removeItem(PACKS.HASH_KEY);
+  PACKS._hashes = null;
+  PACKS._hashesDirty = false;
+  PACKS._mf = undefined;
+  PACKS._mfAt = 0;
+  PACKS._mfP = null;
+  PACKS._fetchManifest = async () => null;
 `;
 
 describe('offline subject packs (2.95)', () => {
@@ -133,6 +140,71 @@ describe('offline subject packs (2.95)', () => {
     await p.ev('PACKS.remove("level7:5")');
     expect(await p.ev(`window.__db.has('k_soil_a')`)).toBe(false);
     expect(await p.ev(`window.__db.has('k_str_a')`)).toBe(true);
+  });
+
+  it('checks the manifest once and reads no set whose hash still matches', async () => {
+    await p.ev(SETUP);
+    await p.ev(`
+      window.__db.set('k_soil_a', { q: 'same' });
+      window.__db.set('k_soil_b', { q: 'same' });
+      localStorage.setItem(PACKS.HASH_KEY, JSON.stringify({ k_soil_a: 'aaa', k_soil_b: 'bbb' }));
+      PACKS._hashes = null;
+      PACKS._fetchManifest = async () => ({ f_soil_a: { md5: 'aaa', size: 10 }, f_soil_b: { md5: 'bbb', size: 10 }, f_soil_c: { md5: 'ccc', size: 10 } });
+    `);
+    const out = await p.ev('PACKS.sync("level7:5")');
+    // Both saved sets are trusted from the manifest; only the missing one is fetched.
+    expect(await p.ev('window.__fromCdn')).toEqual([]);
+    expect(await p.ev('window.__fetched')).toEqual(['k_soil_c']);
+    expect(out).toMatchObject({ added: 1, updated: 0, unchanged: 2, failed: 0 });
+  });
+
+  it('re-reads only the sets whose manifest hash changed', async () => {
+    await p.ev(SETUP);
+    await p.ev(`
+      window.__db.set('k_soil_a', { q: 'same' });
+      window.__db.set('k_soil_b', { q: 'old' });
+      localStorage.setItem(PACKS.HASH_KEY, JSON.stringify({ k_soil_a: 'aaa', k_soil_b: 'old-b' }));
+      PACKS._hashes = null;
+      window.__cdn = { f_soil_b: { q: 'new' } };
+      PACKS._fetchManifest = async () => ({ f_soil_a: { md5: 'aaa', size: 10 }, f_soil_b: { md5: 'new-b', size: 10 }, f_soil_c: { md5: 'ccc', size: 10 } });
+    `);
+    const out = await p.ev('PACKS.sync("level7:5")');
+    expect(await p.ev('window.__fromCdn')).toEqual(['f_soil_b']);
+    expect(out).toMatchObject({ added: 1, updated: 1, unchanged: 1, failed: 0 });
+    expect(await p.ev(`window.__db.get('k_soil_b').q`)).toBe('new');
+  });
+
+  it('records the manifest hash of what it downloaded, so the next check asks for nothing', async () => {
+    await p.ev(SETUP);
+    await p.ev(`PACKS._fetchManifest = async () => ({ f_soil_a: { md5: 'aaa', size: 10 }, f_soil_b: { md5: 'bbb', size: 10 }, f_soil_c: { md5: 'ccc', size: 10 } });`);
+    const first = await p.ev('PACKS.sync("level7:5")');
+    expect(first.added).toBe(3);
+    const stored = await p.ev(`JSON.parse(localStorage.getItem(PACKS.HASH_KEY))`);
+    expect(stored).toMatchObject({ k_soil_a: 'aaa', k_soil_b: 'bbb', k_soil_c: 'ccc' });
+    await p.ev('window.__fromCdn = []');
+    const second = await p.ev('PACKS.sync("level7:5")');
+    expect(second).toMatchObject({ added: 0, updated: 0, unchanged: 3, failed: 0 });
+    expect(await p.ev('window.__fromCdn')).toEqual([]);
+  });
+
+  it('falls back to reading each set when the manifest is unavailable', async () => {
+    await p.ev(SETUP);
+    await p.ev(`
+      window.__db.set('k_soil_a', { q: 'same' });
+      window.__cdn = { f_soil_a: { q: 'same' } };
+    `);
+    const out = await p.ev('PACKS.sync("level7:5")');
+    expect(out).toMatchObject({ added: 2, updated: 0, unchanged: 1, failed: 0 });
+    expect(await p.ev('window.__fromCdn')).toEqual(['f_soil_a']);
+  });
+
+  it('states the published download size before a pack is downloaded', async () => {
+    await p.ev(SETUP);
+    await p.ev(`PACKS._fetchManifest = async () => ({ f_soil_a: { md5: 'a', size: 5000 }, f_soil_b: { md5: 'b', size: 5000 }, f_soil_c: { md5: 'c', size: 5000 } });`);
+    const s = await p.ev('PACKS.stats().then(r => r.rows.find(x => x.id === "level7:5"))');
+    expect(s.dl).toBe(15000);
+    expect(s.est).toBe(15000);
+    expect(await p.ev('PACKS.fmt(15000)')).toBe('15 KB');
   });
 
   it('renders a pack row with its size and a download button', async () => {

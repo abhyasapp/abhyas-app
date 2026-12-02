@@ -8,6 +8,11 @@
 // replaces only the sets whose content actually changed — a delta, not a
 // re-download.
 //
+// Since 2.98 a check costs one small request: content/manifest.json lists every
+// set with the md5 and byte size of the file the CDN serves (scripts/sync.py
+// verifies both before it commits), so a set whose recorded hash still matches
+// the manifest is never re-read.
+//
 // MUST load AFTER: core/storage.js (QDB), features/cache.js (CACHE), and
 // features/quiz-engine.js (QUIZ._fetch / _fetchFromCDN). ChapterData, S, ASK at
 // call time.
@@ -20,6 +25,11 @@ const PACKS = {
   SLOT: 'packs-slot',
   _sizes: new Map(),       /* cacheKey -> stored JSON length, measured once */
   _running: false,
+  HASH_KEY: 'abhyas_pack_hash',   /* cacheKey -> md5 of the set as downloaded */
+  META_TTL: 5 * 60 * 1000,        /* how long a failed manifest read is remembered */
+  _mf: undefined,                 /* fileId -> { md5, size }, or null once tried */
+  _mfAt: 0, _mfP: null,
+  _hashes: null, _hashesDirty: false,
 
   id(lv, ch){ return String(lv) + ':' + String(ch); },
 
@@ -69,6 +79,80 @@ const PACKS = {
   },
   _bytes(v){ try { return JSON.stringify(v == null ? null : v).length; } catch (e) { return 0; } },
 
+  /* ── the content manifest ────────────────────────────────────────────
+     One 98 KB manifest replaces 563 conditional re-reads of ~25 KB each
+     (about 14 MB) just to learn that nothing changed. Raw GitHub is asked
+     first because jsDelivr keeps a branch URL at its edge for hours. */
+  _bases(){
+    const out = [];
+    const raw = (typeof QUIZ !== 'undefined' && QUIZ._rawBase) ? QUIZ._rawBase() : '';
+    const cdn = (typeof QUIZ !== 'undefined' && QUIZ.CDN_BASE) || '';
+    if (raw) out.push(raw);
+    if (cdn && out.indexOf(cdn) === -1) out.push(cdn);
+    return out;
+  },
+  async _fetchManifest(){
+    if (typeof fetch !== 'function') return null;
+    for (const base of this._bases()) {
+      let ctl = null;
+      try { ctl = ('AbortController' in window) ? new AbortController() : null; } catch (e) { ctl = null; }
+      const timer = setTimeout(() => { try { if (ctl) ctl.abort(); } catch (e) { /* already settled */ } }, 8000);
+      try {
+        const opts = ctl ? { signal: ctl.signal, cache: 'no-cache' } : { cache: 'no-cache' };
+        const r = await fetch(base + '/manifest.json', opts);
+        if (!r.ok) continue;
+        const j = await r.json();
+        if (j && j.files && typeof j.files === 'object') return j.files;
+      } catch (e) { /* next mirror */ }
+      finally { clearTimeout(timer); }
+    }
+    return null;
+  },
+  /* Memoised: the Offline screen, a sync and a stats pass all want the same
+     manifest, and a failed read is retried after META_TTL rather than on
+     every paint. Null means "no manifest right now"; the old per-set check
+     still applies then. */
+  async manifest(){
+    if (this._mf && this._mf !== true) return this._mf;
+    if (this._mf === null && this._mfAt && Date.now() - this._mfAt < this.META_TTL) return null;
+    if (this._mfP) return this._mfP;
+    if (typeof S !== 'undefined' && (!S.online || S.forcedOffline)) return null;
+    this._mfAt = Date.now();
+    this._mfP = this._fetchManifest().catch(() => null).then(files => {
+      this._mf = (files && Object.keys(files).length) ? files : null;
+      this._mfP = null;
+      return this._mf;
+    });
+    return this._mfP;
+  },
+
+  /* The hash of the version a set was downloaded from, kept beside the set
+     itself. It is what lets the next check trust the manifest without
+     fetching the set: a corrected set has a new md5 in the manifest. */
+  _hashMap(){
+    if (!this._hashes) {
+      let v = null;
+      try { v = (typeof _load === 'function') ? _load(this.HASH_KEY, null) : null; } catch (e) { v = null; }
+      this._hashes = (v && typeof v === 'object') ? v : {};
+    }
+    return this._hashes;
+  },
+  _remember(key, md5){
+    const m = this._hashMap();
+    if (md5) { if (m[key] !== md5) { m[key] = md5; this._hashesDirty = true; } }
+    else if (key in m) { delete m[key]; this._hashesDirty = true; }
+  },
+  _forget(keys){
+    const m = this._hashMap();
+    (keys || []).forEach(k => { if (k in m) { delete m[k]; this._hashesDirty = true; } });
+    this._flushHashes();
+  },
+  _flushHashes(){
+    if (!this._hashesDirty) return;
+    this._hashesDirty = false;
+    try { if (typeof _save === 'function') _save(this.HASH_KEY, this._hashes); } catch (e) { /* cosmetic */ }
+  },
+
   /* Measure only what is on the device, so a pack's size never invents data for
      sets that were never downloaded. Results are cached for the session. */
   async measure(keys){
@@ -93,24 +177,41 @@ const PACKS = {
     const wanted = [];
     packs.forEach(p => p.refs.forEach(r => { if (have.has(r.key)) wanted.push(r.key); }));
     const sizes = await this.measure(wanted);
+    const mf = await this.manifest();
     let measured = 0, measuredBytes = 0;
     sizes.forEach(n => { measured++; measuredBytes += n; });
     const avg = measured ? measuredBytes / measured : 0;
+    /* The manifest states the real size of a set that has not been downloaded
+       yet, so a projected size is no longer an average when it can be exact. */
     const rows = packs.map(p => {
-      let cached = 0, bytes = 0;
-      p.refs.forEach(r => { if (sizes.has(r.key)) { cached++; bytes += sizes.get(r.key); } });
+      let cached = 0, bytes = 0, dl = 0, dlKnown = 0;
+      p.refs.forEach(r => {
+        if (sizes.has(r.key)) { cached++; bytes += sizes.get(r.key); return; }
+        const e = mf && mf[r.fid];
+        if (e && e.size > 0) { dl += e.size; dlKnown++; }
+      });
       const missing = p.refs.length - cached;
+      const est = missing === 0 ? bytes
+        : (dlKnown === missing ? bytes + dl
+        : (avg > 0 ? Math.round(bytes + missing * avg) : null));
       return {
         id: p.id, name: p.name, lv: p.lv, level: p.level, total: p.refs.length,
         cached, missing, bytes,
-        est: missing ? (avg > 0 ? Math.round(bytes + missing * avg) : null) : bytes
+        dl: (missing && dlKnown === missing) ? dl : null,
+        est
       };
     });
     const totalBytes = rows.reduce((n, r) => n + r.bytes, 0);
     const totalSets = rows.reduce((n, r) => n + r.total, 0);
     const cachedSets = rows.reduce((n, r) => n + r.cached, 0);
-    const estAll = measured ? Math.round(totalBytes + (totalSets - cachedSets) * avg) : null;
-    return { rows, measured, avg, totalBytes, totalSets, cachedSets, estAll };
+    const missingSets = totalSets - cachedSets;
+    const dlKnownSets = rows.reduce((n, r) => n + (r.dl != null ? (r.total - r.cached) : 0), 0);
+    const dlTotal = rows.reduce((n, r) => n + (r.dl || 0), 0);
+    const dlAll = (missingSets && dlKnownSets === missingSets) ? dlTotal : null;
+    const estAll = !missingSets ? totalBytes
+      : (dlAll != null ? totalBytes + dlAll
+      : (avg > 0 ? Math.round(totalBytes + missingSets * avg) : null));
+    return { rows, measured, avg, totalBytes, totalSets, cachedSets, missingSets, dlAll, estAll };
   },
 
   async render(){
@@ -130,6 +231,8 @@ const PACKS = {
     const sizeLine = s.measured
       ? esc(PACK_T('{size} on this device', { size: this.fmt(s.totalBytes) })) +
         (s.estAll > s.totalBytes ? ' · ' + esc(PACK_T('{size} for everything', { size: '≈ ' + this.fmt(s.estAll) })) : '')
+      : s.dlAll != null
+      ? esc(PACK_T('{size} to download everything', { size: '≈ ' + this.fmt(s.dlAll) }))
       : esc(PACK_T('Sizes appear after the first download'));
 
     let lastLevel = '';
@@ -143,6 +246,8 @@ const PACKS = {
       const size = r.cached
         ? esc(PACK_T('{size} on device', { size: this.fmt(r.bytes) })) +
           (r.est != null && r.est > r.bytes ? ' · ' + esc(PACK_T('{size} when complete', { size: '≈ ' + this.fmt(r.est) })) : '')
+        : r.dl != null
+        ? esc(PACK_T('{size} to download', { size: '≈ ' + this.fmt(r.dl) }))
         : esc(PACK_T('size shown after download'));
       const idJs = escAttrJs(r.id);
       const action = r.missing
@@ -196,6 +301,8 @@ const PACKS = {
     this._running = true;
     const total = pack.refs.length;
     const scope = pack.id;
+    const mf = await this.manifest();
+    const hashes = this._hashMap();
     let done = 0, added = 0, updated = 0, unchanged = 0, failed = 0;
     const pb = document.getElementById('cpb');
     const pf = document.getElementById('cpf');
@@ -217,9 +324,15 @@ const PACKS = {
         if (!ref) return;
         try {
           const prev = await QDB.get(ref.key);
+          const entry = mf ? mf[ref.fid] : null;
           if (prev == null) {
             await QUIZ._fetch(ref.fid, ref.key);
             added++;
+            this._remember(ref.key, entry && entry.md5);
+          } else if (entry && hashes[ref.key] === entry.md5) {
+            /* The manifest's hash matches the copy saved from that same version:
+               nothing to read, nothing to write, no request at all. */
+            unchanged++;
           } else {
             let fresh = null;
             try { fresh = await QUIZ._fetchFromCDN(ref.fid, 12000, { fresh: true }); }
@@ -228,9 +341,11 @@ const PACKS = {
               unchanged++;                        /* keep the saved copy */
             } else if (JSON.stringify(prev) === JSON.stringify(fresh)) {
               unchanged++;
+              this._remember(ref.key, entry && entry.md5);
             } else if (await QDB.set(ref.key, fresh)) {
               updated++;
               this._sizes.delete(ref.key);
+              this._remember(ref.key, entry && entry.md5);
             } else {
               failed++;
             }
@@ -246,6 +361,7 @@ const PACKS = {
     await Promise.all(Array.from({ length: Math.min(3, total) }, worker));
 
     this._running = false;
+    this._flushHashes();
     if (pb) pb.style.display = 'none';
     if (pf) pf.style.width = '0%';
 
@@ -283,6 +399,7 @@ const PACKS = {
       try { await QDB.del(k); } catch (e) { window.warnCaught && window.warnCaught('js/features/packs.js', e); }
       this._sizes.delete(k);
     }
+    this._forget(have);
     toast(PACK_T('🗑 Removed {n} sets from {name}', { n: have.length, name: pack.name }));
     await this.render();
   }

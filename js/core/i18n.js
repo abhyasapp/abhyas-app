@@ -82,6 +82,8 @@
     '{size} on device': 'उपकरणमा {size}',
     '{size} when complete': 'पूरा हुँदा {size}',
     'size shown after download': 'आकार डाउनलोडपछि देखिन्छ',
+    '{size} to download': 'डाउनलोड गर्न {size}',
+    '{size} to download everything': 'सबै डाउनलोड गर्न {size}',
     '{n} sets': '{n} सेट',
     'Download {n}': '{n} डाउनलोड गर्नुहोस्',
     'Check for updates': 'अद्यावधिक जाँच्नुहोस्',
