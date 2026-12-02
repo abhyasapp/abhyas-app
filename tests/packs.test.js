@@ -89,6 +89,20 @@ describe('offline subject packs (2.95)', () => {
     expect(await p.ev('window.__fetched')).toEqual(['k_soil_c']);
   });
 
+  it('shows the progress bar while it works and hides it after', async () => {
+    await p.ev(SETUP);
+    await p.ev(`QUIZ._fetch = async (fid, key) => { await new Promise(r => setTimeout(r, 400)); window.__db.set(key, { q: fid }); return { q: fid }; };`);
+    await p.ev(`(window.__syncP = PACKS.sync('level7:5'), 'started')`);
+    await new Promise(r => setTimeout(r, 120));
+    const during = await p.ev(`getComputedStyle(document.getElementById('cpb')).display`);
+    const label = await p.ev(`document.getElementById('cptxt').textContent.trim()`);
+    await p.ev(`window.__syncP.then(() => 'done')`);
+    const after = await p.ev(`getComputedStyle(document.getElementById('cpb')).display`);
+    expect(during).toBe('block');
+    expect(label).toMatch(/Construction|Soil/);
+    expect(after).toBe('none');
+  });
+
   it('keeps the saved copy when a re-check cannot be reached', async () => {
     await p.ev(SETUP);
     await p.ev(`

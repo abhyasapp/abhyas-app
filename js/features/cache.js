@@ -140,7 +140,8 @@ const CACHE = {
     const pb = document.getElementById('cpb');
     const pf = document.getElementById('cpf');
     const txt = document.getElementById('cptxt');
-    if(pb) pb.style.display = '';
+    /* css/app.css keeps .cpb at display:none; only an inline value reveals it. */
+    if(pb) pb.style.display = 'block';
     let done = 0, failed = 0, fetched = 0, fatal = '', rlStreak = 0;
     const startedAt = Date.now();
     

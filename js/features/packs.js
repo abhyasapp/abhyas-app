@@ -200,7 +200,8 @@ const PACKS = {
     const pb = document.getElementById('cpb');
     const pf = document.getElementById('cpf');
     const txt = document.getElementById('cptxt');
-    if (pb) pb.style.display = '';
+    /* css/app.css keeps .cpb at display:none; only an inline value reveals it. */
+    if (pb) pb.style.display = 'block';
 
     const paint = (msg) => {
       if (txt) txt.textContent = msg;
