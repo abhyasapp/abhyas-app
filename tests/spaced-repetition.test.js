@@ -34,9 +34,9 @@ describe('spaced repetition for the wrong bank', () => {
     await p.ev(`S.wr = [{ uid: 'f_soil_0', q: 'Which soil holds water?', options: ['Clay', 'Sand'], correct: 0, _streak: 0, _nextDue: Date.now() }];`);
     await p.ev(`REV.trackAnswer({ uid: 'f_soil_0' }, true)`);
     expect(await p.ev('S.wr[0]._streak')).toBe(1);
-    const delta = await p.ev('S.wr[0]._nextDue - Date.now()');
-    expect(delta).toBeGreaterThan(23 * 60 * 60 * 1000);
-    expect(delta).toBeLessThan(25 * 60 * 60 * 1000);
+    /* One ladder step is one day, and a day now means "the start of that
+       calendar day" rather than the same clock time tomorrow. */
+    expect(await p.ev('S.wr[0]._nextDue')).toBe(await p.ev('REV._dueAt(1)'));
   });
 
   it('brings a missed question back immediately', async () => {

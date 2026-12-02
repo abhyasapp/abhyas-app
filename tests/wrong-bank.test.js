@@ -41,8 +41,9 @@ describe('wrong-bank mastery and chapter downloads', () => {
       REV.trackAnswer({ uid: 'f_soil_0' }, true, { conf: 'guess' });
     `);
     expect(await p.ev('S.wr[0]._streak')).toBe(0);
-    expect(await p.ev('S.wr[0]._nextDue - Date.now()')).toBeGreaterThan(23 * 60 * 60 * 1000);
-    expect(await p.ev('S.wr[0]._nextDue - Date.now()')).toBeLessThan(25 * 60 * 60 * 1000);
+    /* A one-day interval now means "tomorrow": the due stamp is the start of
+       the next local day, not the same clock time 24 hours later. */
+    expect(await p.ev('S.wr[0]._nextDue')).toBe(await p.ev('REV._dueAt(1)'));
 
     await p.ev(`REV.trackAnswer({ uid: 'f_survey_0' }, false, { conf: 'sure' })`);
     expect(await p.ev(`S.wr.find(x => x.uid === 'f_survey_0')._reason`)).toBe('careless');
@@ -61,11 +62,11 @@ describe('wrong-bank mastery and chapter downloads', () => {
 
     await p.ev(`REV.applyConfidence('f_soil_0', 'guess', { correct: true })`);
     expect(await p.ev('S.wr[0]._streak')).toBe(2);
-    expect(await p.ev('S.wr[0]._nextDue - Date.now()')).toBeGreaterThan(23 * 60 * 60 * 1000);
+    expect(await p.ev('S.wr[0]._nextDue')).toBe(await p.ev('REV._dueAt(1)'));
 
     await p.ev(`REV.applyConfidence('f_soil_0', 'sure', { correct: true })`);
     expect(await p.ev('S.wr[0]._streak')).toBe(3);
-    expect(await p.ev('S.wr[0]._nextDue - Date.now()')).toBeGreaterThan(6 * 24 * 60 * 60 * 1000);
+    expect(await p.ev('S.wr[0]._nextDue')).toBe(await p.ev('REV._dueAt(7)'));
   });
 
   it('offers a focused smart start when more than ten questions are due', async () => {

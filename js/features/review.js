@@ -97,12 +97,12 @@ const REV = {
     if (existing) {
       QKEY.adopt(existing, question);
       existing._streak = 0;
-      existing._nextDue = Date.now();
+      existing._nextDue = REV._dueAt(0);
       _save(LS.WR, S.wr);
       if (typeof HOME !== 'undefined') HOME.updateBadges();
       return;
     }
-    S.wr.push({ ...REV._stripHeavy(question), _streak: 0, _nextDue: Date.now(), _addedAt: Date.now() });
+    S.wr.push({ ...REV._stripHeavy(question), _streak: 0, _nextDue: REV._dueAt(0), _addedAt: Date.now() });
     _save(LS.WR, S.wr);
     if (typeof HOME !== 'undefined') HOME.updateBadges();
   },
@@ -226,7 +226,7 @@ const REV = {
     if (!correct) {
       if (level === 'sure') { item._reason = 'careless'; item._misconception = true; }
       else if (level === 'unsure' || level === 'guess') { item._reason = 'concept'; item._misconception = false; }
-      item._nextDue = Date.now();
+      item._nextDue = REV._dueAt(0);
     } else {
       /* Flashcards record the answer before the confidence tap. Recompute
          from the streak before that answer so “guessed” really does take
@@ -236,11 +236,11 @@ const REV = {
         const next = level === 'guess' ? last.before : last.before + 1;
         if (next >= WR_GRADUATE_AT) { REV.graduate(item); return true; }
         item._streak = next;
-        item._nextDue = Date.now() + REV.intervalFor(last.before, level) * 24 * 60 * 60 * 1000;
+        item._nextDue = REV._dueAt(REV.intervalFor(last.before, level));
         if (level === 'guess') item._guessed = (Number(item._guessed) || 0) + 1;
       } else if (level === 'guess' || level === 'unsure') {
         const before = Math.max(0, (Number(item._streak) || 0) - 1);
-        item._nextDue = Date.now() + REV.intervalFor(before, level) * 24 * 60 * 60 * 1000;
+        item._nextDue = REV._dueAt(REV.intervalFor(before, level));
       }
     }
     _save(LS.WR, S.wr);
@@ -265,7 +265,7 @@ const REV = {
       if (next >= WR_GRADUATE_AT) { REV.graduate(item); return; }
       item._streak = next;
       const wait = REV.intervalFor(prev, confidence);
-      item._nextDue = Date.now() + wait * 24 * 60 * 60 * 1000;
+      item._nextDue = REV._dueAt(wait);
       _save(LS.WR, S.wr);
       if (typeof HOME !== 'undefined') HOME.updateBadges?.();
     } else {
@@ -275,7 +275,7 @@ const REV = {
         item._lastConfidence = confidence;
         if (confidence === 'sure') { item._reason = 'careless'; item._misconception = true; }
         else if (confidence === 'unsure' || confidence === 'guess') { item._reason = 'concept'; item._misconception = false; }
-        item._nextDue = Date.now();
+        item._nextDue = REV._dueAt(0);
         _save(LS.WR, S.wr);
       }
     }
@@ -289,18 +289,43 @@ const REV = {
   
   dueCount() { return REV.dueWrong().length; },
 
-  /* ── Review forecast (follow-up #7): how many reviews land tomorrow / this
-     week, so the student can plan instead of being surprised. Boundaries use
-     local midnight so "tomorrow" is the next calendar day. */
+  /* ── Review forecast: how many reviews land tomorrow / this week, so the
+     student can plan instead of being surprised. Boundaries use local midnight
+     so "tomorrow" is the next calendar day. */
   _dayStart(ts) { const d = new Date(Number(ts) || Date.now()); d.setHours(0, 0, 0, 0); return d.getTime(); },
+
+  /* ── Day-granular scheduling (2.93): a review unlocks at the start of its
+     day, not at the exact clock time it was answered. A question missed at
+     11pm used to come back at 11pm, and one due "today" could stay hidden
+     until late afternoon. Now the queue you see in the morning is the whole
+     day's work, and the next review is booked for the morning of its day. */
+  _dueAt(days) {
+    const d = new Date(REV._dayStart(Date.now()));
+    d.setDate(d.getDate() + Math.max(0, Math.floor(Number(days) || 0)));
+    d.setHours(0, 0, 0, 0);
+    return d.getTime();
+  },
+  /* Calendar days between today and the due day. A malformed date is due now,
+     matching dueWrong(). */
+  daysUntil(ts) {
+    const t = Number(ts);
+    if (!Number.isFinite(t)) return 0;
+    return Math.round((REV._dayStart(t) - REV._dayStart(Date.now())) / 86400000);
+  },
+  dueLabel(ts) {
+    const n = REV.daysUntil(ts);
+    if (n <= 0) return REV_T('Due now');
+    if (n === 1) return REV_T('Due tomorrow');
+    return REV_T('Due in {n}d', { n });
+  },
   dueBetween(from, to) {
     return REV._store('wr').filter(x => {
       if (!x || x._withdrawn) return false;
       const t = Number(x._nextDue);
       /* malformed/missing due dates count as due now, matching dueWrong() */
       if (!Number.isFinite(t)) return true;
-      if (t >= to) return false;
-      return t >= from;
+      const day = REV._dayStart(t);
+      return day >= from && day < to;
     }).length;
   },
   dueTomorrow() {
@@ -333,7 +358,14 @@ const REV = {
     REV._store('wr').forEach(x => {
       if (!x || typeof x !== 'object') return;
       const due = Number(x._nextDue);
-      if (!Number.isFinite(due)) { x._nextDue = Date.now(); fixed++; }
+      if (!Number.isFinite(due)) { x._nextDue = REV._dueAt(0); fixed++; }
+      else {
+        /* Records saved before 2.93 were due at the clock time they were
+           answered. Move each onto the start of its day so one rule schedules
+           everything, old and new. */
+        const day = REV._dayStart(due);
+        if (day !== due) { x._nextDue = day; fixed++; }
+      }
       const streak = Number(x._streak);
       if (!Number.isFinite(streak) || streak < 0) { x._streak = 0; fixed++; }
       const added = Number(x._addedAt);
@@ -424,11 +456,8 @@ const REV = {
           if (kind === 'wr') {
             const isDue = !(q._nextDue > Date.now());
             const streak = q._streak || 0;
-            if (isDue) srBadge = `<span class="ctag tr" style="margin-left:.3rem"><i class="ph ph-repeat"></i> Due now</span>`;
-            else {
-              const daysLeft = Math.ceil((q._nextDue - Date.now()) / (24 * 60 * 60 * 1000));
-              srBadge = `<span class="ctag ta" style="margin-left:.3rem">⏳ Due in ${daysLeft}d</span>`;
-            }
+            if (isDue) srBadge = `<span class="ctag tr" style="margin-left:.3rem"><i class="ph ph-repeat"></i> ${esc(REV.dueLabel(q._nextDue))}</span>`;
+            else srBadge = `<span class="ctag ta" style="margin-left:.3rem">⏳ ${esc(REV.dueLabel(q._nextDue))}</span>`;
             if (streak > 0) srBadge += `<span class="ctag tg" style="margin-left:.3rem"><i class="ph ph-check"></i>×${streak}</span>`;
           }
           

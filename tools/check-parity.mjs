@@ -8,7 +8,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const MOBILE = path.resolve(ROOT, '..', 'abhyas-mobile');
+/* The APK checkout has lived in two places: beside the web app and beside the
+ * frontend folder. Check both, so the mobile copies are never silently skipped. */
+const MOBILE = [
+  path.resolve(ROOT, '..', 'abhyas-mobile'),
+  path.resolve(ROOT, '..', '..', 'abhyas-mobile')
+].find(p => fs.existsSync(p)) || null;
 
 const read = (p) => (fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null);
 const first = (src, re) => { const m = src && src.match(re); return m ? m[1] : null; };
@@ -28,7 +33,7 @@ const checks = [
   ['sw.js (SW_BUILD)', swBuild]
 ];
 
-if (fs.existsSync(MOBILE)) {
+if (MOBILE) {
   const mPkg = JSON.parse(read(path.join(MOBILE, 'package.json')) || '{}').version || null;
   checks.push(['../abhyas-mobile/package.json', mPkg]);
   checks.push(['../abhyas-mobile/android/app/build.gradle', first(read(path.join(MOBILE, 'android', 'app', 'build.gradle')), /versionName\s+"([^"]+)"/)]);
@@ -45,4 +50,4 @@ if (bad.length) {
   console.error('check-parity: expected ' + expected + ' everywhere; ' + bad.length + ' copy/copies disagree.');
   process.exit(1);
 }
-console.log('check-parity: all ' + checks.length + ' copies are ' + expected + (fs.existsSync(MOBILE) ? '' : ' (mobile checkout not present, skipped)') + '.');
+console.log('check-parity: all ' + checks.length + ' copies are ' + expected + (MOBILE ? '' : ' (mobile checkout not present, skipped)') + '.');

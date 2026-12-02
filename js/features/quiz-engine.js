@@ -1966,6 +1966,7 @@ const QUIZ = {
       qres,
       calibration: cal.tagged ? {
         tagged: cal.tagged, sure: cal.sure, sureCorrect: cal.sureCorrect,
+        unsure: cal.unsure, unsureCorrect: cal.unsureCorrect,
         guessed: cal.guessed, guessedCorrect: cal.guessedCorrect,
         confidentMisses: confidentMisses
       } : null

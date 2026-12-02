@@ -13,6 +13,10 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.93', date: '2026-12-02', title: 'Reviews unlock at midnight, and a report that shows whether you really know what you think you know', items: [
+      { icon: 'ph-calendar-check', title: 'A review is due on its day, not at its hour', text: 'Spaced review used to schedule the exact minute you answered, so a question missed at 11pm came back at 11pm and one due \u201ctoday\u201d could stay hidden until late afternoon. Every review now unlocks at the start of its day: the queue you see in the morning is the whole day\u2019s work, and an answer at any hour books the next review for the following morning. Records saved by older builds move onto the same rule on their own.' },
+      { icon: 'ph-target', title: 'A confidence report', text: 'Progress now breaks your answers down by how sure you felt: how often \u201csure\u201d answers were right, how often \u201cnot sure\u201d ones were, and how often a guess landed. If you are confident and wrong it says to slow down on familiar-looking questions; if you know more than you credit yourself for, it says so. The verdict waits for ten tagged answers instead of guessing from a handful, and the rows always show even before then.' }
+    ] },
     { version: '2.92', date: '2026-12-01', title: 'Reviews you can plan around: forecasts, repeated misses and self-healing progress', items: [
       { icon: 'ph-calendar', title: 'Review forecast', text: 'Home now shows how many questions come back tomorrow and this week, so the daily queue is no longer a surprise.' },
       { icon: 'ph-warning', title: 'Repeated misses get attention', text: 'Questions you have missed four or more times are flagged in your wrong bank and can be practised on their own.' },

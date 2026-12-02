@@ -120,14 +120,78 @@ const PROG = {
     if(!sessions.length) return null;
     const sum = (key) => sessions.reduce((n, s) => n + (Number(s.calibration[key]) || 0), 0);
     const sure = sum('sure'), sureCorrect = sum('sureCorrect');
+    const unsure = sum('unsure'), unsureCorrect = sum('unsureCorrect');
+    const guessed = sum('guessed'), guessedCorrect = sum('guessedCorrect');
+    const tagged = sum('tagged');
+    const surePct = sure ? Math.round((sureCorrect / sure) * 100) : null;
+    const unsurePct = unsure ? Math.round((unsureCorrect / unsure) * 100) : null;
+    const guessPct = guessed ? Math.round((guessedCorrect / guessed) * 100) : null;
+    /* A verdict needs enough signal to mean anything: a handful of "sure"
+       answers can be all right, or all lucky. Below the threshold the report
+       shows the rows and says the verdict is still waiting. */
+    const enough = tagged >= 10;
+    const verdict = !enough ? 'sample'
+      : (surePct !== null && sure >= 3 && surePct < 70) ? 'overconfident'
+      : (guessPct !== null && guessed >= 3 && guessPct >= 50) ? 'underconfident'
+      : 'calibrated';
     return {
       sessions: sessions.length,
-      tagged: sum('tagged'),
-      sure, sureCorrect,
-      surePct: sure ? Math.round((sureCorrect / sure) * 100) : null,
-      guessed: sum('guessed'), guessedCorrect: sum('guessedCorrect'),
-      confidentMisses: sum('confidentMisses')
+      tagged, sure, sureCorrect, surePct,
+      unsure, unsureCorrect, unsurePct,
+      guessed, guessedCorrect, guessPct,
+      confidentMisses: sum('confidentMisses'),
+      enough, verdict
     };
+  },
+
+  /* The calibration report: how sure the learner felt against how often they
+     were actually right. It is the one number that separates "I know it" from
+     "I have seen it", and it is built only from the compact record each
+     session saves — older sessions simply contribute nothing. */
+  renderCalibration(){
+    const el = document.getElementById('calibration-card');
+    if (!el) return;
+    const c = PROG.calibration();
+    if (!c || !c.tagged) { el.hidden = true; el.innerHTML = ''; return; }
+    el.hidden = false;
+    const T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
+    const color = p => p >= 85 ? 'var(--grn)' : p >= 60 ? 'var(--amb)' : 'var(--ros)';
+    const row = (label, n, correct, pct) => {
+      if (!n || pct === null) return '';
+      return `<div class="pb-w">
+        <div class="pb-l">
+          <span style="font-size:.78rem">${esc(label)}</span>
+          <div style="display:flex;align-items:center;gap:.35rem">
+            <span style="font-size:.68rem;color:var(--t3)">${correct} of ${n} right</span>
+            <span class="ctag t${pct >= 85 ? 'g' : pct >= 60 ? 'a' : 'r'}" style="font-size:.65rem">${pct}%</span>
+          </div>
+        </div>
+        <div class="pb"><div class="pb-f" style="width:${pct}%;background:${color(pct)};transition:width .5s"></div></div>
+      </div>`;
+    };
+    const verdict = {
+      overconfident: { icon: 'ph-warning-circle', text: T('You are often sure and wrong — slow down on familiar-looking questions.') },
+      underconfident: { icon: 'ph-lightbulb', text: T("You know more than you think — trust your 'not sure' answers.") },
+      calibrated: { icon: 'ph-check-circle', text: T('Your confidence matches your answers well.') },
+      sample: { icon: 'ph-hourglass', text: T('Answer a few more questions with a confidence tap to see a verdict.') }
+    }[c.verdict] || { icon: 'ph-target', text: '' };
+    const action = c.verdict === 'overconfident'
+      ? { go: 'MISCONCEPTIONS.start()', icon: 'ph-target', label: T('Review confident misses') }
+      : c.verdict === 'underconfident'
+      ? { go: 'QUIZ.daily()', icon: 'ph-play', label: T('Take a practice set') }
+      : null;
+    el.innerHTML = `<div class="card">
+      <div class="card-hd"><h3><i class="ph ph-target"></i> ${esc(T('Confidence check'))}</h3><span class="ctag">${esc(T('{n} tagged', { n: c.tagged }))}</span></div>
+      <p class="t-foot" style="margin:0 0 .6rem;line-height:1.5">${esc(T('How sure you felt, against how often you were right.'))}</p>
+      ${row(T('Sure'), c.sure, c.sureCorrect, c.surePct)}
+      ${row(T('Not sure'), c.unsure, c.unsureCorrect, c.unsurePct)}
+      ${row(T('Guessed'), c.guessed, c.guessedCorrect, c.guessPct)}
+      <div class="t-cap" style="margin-top:.55rem;color:var(--ink-2);display:flex;gap:.35rem;align-items:flex-start">
+        <i class="ph ${verdict.icon}"></i><span>${esc(verdict.text)}</span>
+      </div>
+      ${action ? `<button class="btn btn-sm btn-quiet" type="button" data-on-click="${action.go}" style="margin-top:var(--sp-2)"><i class="ph ${action.icon}"></i> ${esc(action.label)}</button>` : ''}
+      <div class="t-foot" style="margin-top:.45rem">${esc(T('Last {n} sessions', { n: c.sessions }))}</div>
+    </div>`;
   },
 
   renderPredict(){
@@ -185,6 +249,7 @@ const PROG = {
 
   render(){
     PROG.renderPredict();
+    PROG.renderCalibration();
 
     const total = S.prog.total || 0, correct = S.prog.correct || 0, wrong = total - correct;
     const pct = total ? Math.round((correct/total)*100) : 0;
