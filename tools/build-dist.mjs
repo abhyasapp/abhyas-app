@@ -63,6 +63,17 @@ for (const f of files) {
   parts.push('/*! ' + f + ' */\n' + code.replace(/\s+$/, '') + '\n;');
 }
 const bundle = parts.join('\n');
+
+/* The bundle is parsed on the critical path of every cold start, and this is
+   a budget-Android audience. The gate makes growth a decision instead of a
+   surprise: raise it deliberately, with the numbers in the commit message. */
+const BUDGET_KB = 1200;
+const bundleKb = Buffer.byteLength(bundle) / 1024;
+if (bundleKb > BUDGET_KB) {
+  throw new Error('build-dist: js/bundle.js is ' + bundleKb.toFixed(0) + ' KB, over the ' + BUDGET_KB +
+    ' KB budget. Move a feature out of the shell, or raise BUDGET_KB here and say why.');
+}
+
 fs.writeFileSync(path.join(OUT, 'js', 'bundle.js'), bundle);
 
 // user.html: one tag where the first script was, the others removed.
@@ -90,4 +101,5 @@ fs.writeFileSync(swPath, sw);
 const gz = zlib.gzipSync(bundle).length;
 console.log('build-dist: ' + files.length + ' scripts -> js/bundle.js');
 console.log('  source ' + (rawBytes / 1024).toFixed(0) + ' KB -> ' + (bundle.length / 1024).toFixed(0) + ' KB minified -> ' + (gz / 1024).toFixed(0) + ' KB gzip');
+console.log('  budget ' + bundleKb.toFixed(0) + '/' + BUDGET_KB + ' KB used');
 console.log('  output: ' + path.relative(process.cwd(), OUT));

@@ -21,12 +21,18 @@ const QNA_ADMIN = {
   list: [], loaded: false,
   MAX_SRC_BYTES: 40 * 1024 * 1024,
 
+  DRAFT_KEY: 'abhyas_qna_draft',
+
   /* canvas scratch for the splitter, cleared when the sheet closes */
   _src: null, _pdf: null, _pages: 0,
   _starts: new Set([1]),
   _thumbs: {}, _text: {}, _rows: [],
   _chapter: '', _topic: '',
   _thumbToken: 0,
+  /* rows already created on the server, keyed by row uid, so pressing
+     Create again after a failure finishes the rest instead of duplicating */
+  _created: {},
+  _draft: null, _resume: null, _saveT: 0,
 
   /* ── list ─────────────────────────────────────────────────────────── */
   async load(force){
@@ -207,8 +213,11 @@ const QNA_ADMIN = {
     this._thumbToken++;
     const chapters = window.SUBJECTIVE_CHAPTERS || [];
     this._chapter = ''; this._topic = '';
+    this._created = {}; this._resume = null;
+    this._draft = this._readDraft();
 
     MODAL.sheet('Split a question paper',
+      this._paintDraftBanner() +
       '<p class="t-callout">Upload the paper once. Mark the page where each question starts, name the questions, ' +
         'and the console cuts one PDF per question — question pages plus its solution — and files each under the syllabus.</p>' +
       '<div class="field mt3"><span class="field-label">Step 1 — the paper</span>' +
@@ -252,13 +261,14 @@ const QNA_ADMIN = {
   },
 
   closeSplit(){
+    this._saveDraft();
     this._thumbToken++;
     try { if (this._pdf) this._pdf.destroy(); } catch (e) { window.warnCaught && window.warnCaught('js/admin/features/qna.js', e); }
     this._pdf = null; this._src = null; this._thumbs = {};
     MODAL.close('sheet');
   },
 
-  onFile(input){
+  async onFile(input){
     const f = input && input.files && input.files[0];
     const status = $('qna-src-status'), nameEl = $('qna-src-name');
     if (!f) return;
@@ -270,15 +280,32 @@ const QNA_ADMIN = {
       if (status) status.innerHTML = '<span style="color:var(--danger)">That file is ' + formatBytes(f.size) + '. Keep it under 40 MB.</span>';
       input.value = ''; return;
     }
+    if (this._draft && !this._resume) {
+      /* Picking the paper named in the draft is the resume the teacher meant,
+         even without pressing Continue. A different paper replaces an
+         unfinished split — ask, because the banner can be scrolled away. */
+      if (this._draft.fileName === f.name) this._resume = this._draft;
+      else if ((this._draft.rows || []).length) {
+        const ok = await CONFIRM.ask({
+          title: 'Open a different paper?',
+          body: 'You have an unfinished split of <b>' + esc(this._draft.fileName) + '</b> (' +
+            this._draft.rows.length + ' question' + (this._draft.rows.length === 1 ? '' : 's') +
+            '). Opening this file replaces it.',
+          confirmText: 'Open this one', tone: 'danger'
+        });
+        if (!ok) { input.value = ''; return; }
+        this.discardDraft();
+      }
+    }
     if (nameEl) nameEl.textContent = f.name + ' · ' + formatBytes(f.size);
     if (status) status.innerHTML = '<span class="inline-loader">Opening the paper</span>';
     const rd = new FileReader();
     rd.onerror = () => { if (status) status.innerHTML = '<span style="color:var(--danger)">Could not read that file.</span>'; };
-    rd.onload = () => this._openBytes(new Uint8Array(rd.result));
+    rd.onload = () => this._openBytes(new Uint8Array(rd.result), f.name);
     rd.readAsArrayBuffer(f);
   },
 
-  async _openBytes(bytes){
+  async _openBytes(bytes, name){
     const status = $('qna-src-status');
     if (typeof pdfjsLib === 'undefined' || typeof PDFLib === 'undefined') {
       if (status) status.innerHTML = '<span style="color:var(--danger)">The PDF tools did not load. Reload the page and try again.</span>';
@@ -286,7 +313,7 @@ const QNA_ADMIN = {
     }
     try {
       try { pdfjsLib.GlobalWorkerOptions.workerSrc = './tools/vendor/pdfjs/pdf.worker.min.js'; } catch (e) { window.warnCaught && window.warnCaught('js/admin/features/qna.js', e); }
-      this._src = { bytes };
+      this._src = { bytes, name: name || '' };
       this._pdf = await pdfjsLib.getDocument({ data: bytes.slice(0) }).promise;
       this._pages = this._pdf.numPages;
       this._starts = new Set([1]);
@@ -294,6 +321,7 @@ const QNA_ADMIN = {
       if (status) status.textContent = this._pages + ' page' + (this._pages === 1 ? '' : 's') + ' loaded.';
       const work = $('qna-split-work'); if (work) work.hidden = false;
       await this._extractText();
+      if (this._resume) this._restoreDraft(this._resume);
       this._rebuild();
       this._paintPages();
       this._renderThumbs();
@@ -316,21 +344,63 @@ const QNA_ADMIN = {
 
   _segments(){ return qnaSegments(this._starts, this._pages); },
 
-  preset(kind){
+  async preset(kind){
+    let next;
     if (kind === 'each') {
-      this._starts = new Set(); for (let n = 1; n <= this._pages; n++) this._starts.add(n);
+      next = new Set(); for (let n = 1; n <= this._pages; n++) next.add(n);
     } else if (kind === 'pairs') {
-      this._starts = new Set(); for (let n = 1; n <= this._pages; n += 2) this._starts.add(n);
+      next = new Set(); for (let n = 1; n <= this._pages; n += 2) next.add(n);
     } else {
-      this._starts = new Set([1]);
+      next = new Set([1]);
     }
+    const lost = this._wouldLose(next);
+    if (lost.length && !(await this._confirmLost(lost))) return;
+    this._starts = next;
     this._rebuild(); this._paintPages();
   },
 
-  toggleStart(n){
+  /* Removing a mark merges its pages into the question before it and would
+     discard the text typed for that question — one accidental tap away while
+     marking a 30-page paper, so ask first. */
+  _wouldLose(nextStarts){
+    return qnaCarryRows(this._rows, qnaSegments(nextStarts, this._pages)).dropped;
+  },
+
+  /* Name what is actually discarded. A row protected only by its marks has no
+     text to lose, so the old wording claimed something that was never there. */
+  async _confirmLost(dropped){
+    const lost = dropped[0];
+    const work = lost.work || [];
+    const bits = [];
+    if (work.indexOf('title') !== -1) bits.push('a typed question');
+    if (work.indexOf('chapter') !== -1) bits.push('a chapter');
+    if (work.indexOf('topic') !== -1) bits.push('a topic');
+    if (work.indexOf('marks') !== -1) bits.push((Number(lost.marks) || 0) + ' mark' + (Number(lost.marks) === 1 ? '' : 's'));
+    if (work.indexOf('note') !== -1) bits.push('a note');
+    const list = bits.length > 1
+      ? bits.slice(0, -1).join(', ') + ' and ' + bits[bits.length - 1]
+      : (bits[0] || 'work');
+    const pages = lost.end > lost.start ? 'pages ' + lost.start + '–' + lost.end : 'page ' + lost.start;
+    return await CONFIRM.ask({
+      title: 'Discard this question?',
+      body: 'The question on ' + pages + ' has ' + list + '. Removing its page mark merges those pages into the question before it, and that is discarded.',
+      confirmText: 'Discard it', tone: 'danger'
+    });
+  },
+
+  async toggleStart(n){
     n = Number(n) || 0;
     if (n <= 1 || n > this._pages) return;
-    if (this._starts.has(n)) this._starts.delete(n); else this._starts.add(n);
+    if (!this._starts.has(n)) {
+      this._starts.add(n);
+      this._rebuild(); this._paintPages();
+      return;
+    }
+    const next = new Set(this._starts);
+    next.delete(n);
+    const lost = this._wouldLose(next);
+    if (lost.length && !(await this._confirmLost(lost))) return;
+    this._starts = next;
     this._rebuild(); this._paintPages();
   },
 
@@ -374,34 +444,20 @@ const QNA_ADMIN = {
     }
   },
 
-  /* Segments → editable rows. Text already typed for a page range survives
-     adding or removing a later mark. */
+  /* Segments → editable rows. A typed question follows the pages it belongs
+     to; text a change would discard is reported by qnaCarryRows and confirmed
+     before any mark is removed. */
   _rebuild(){
     const segs = this._segments();
-    const prev = {};
-    (this._rows || []).forEach(r => { prev[r.start] = r; });
     const chapters = window.SUBJECTIVE_CHAPTERS || [];
-
-    this._rows = segs.map((s, i) => {
-      const old = prev[s.start];
-      if (old) {
-        old.end = s.end; old.pages = s.pages; old.number = i + 1;
-        /* A placeholder follows the question's new position; text the teacher
-           typed (or that came from the paper) never changes. */
-        if (old.auto) old.title = 'Question ' + (i + 1);
-        return old;
-      }
-      const sample = String(this._text[s.start] || '').trim().slice(0, 118);
-      return {
-        number: i + 1, start: s.start, end: s.end, pages: s.pages,
-        title: sample || ('Question ' + (i + 1)),
-        auto: !sample,
-        note: '', marks: 0,
-        chapter: this._chapter || (chapters[0] || {}).id || '',
-        topic: ''
-      };
-    });
+    const carried = qnaCarryRows(this._rows, segs, { sample: n => this._text[n] });
+    const fallback = this._chapter || (chapters[0] || {}).id || '';
+    /* Remember that the chapter was filled in, not chosen, so a row the
+       teacher never touched is not mistaken for protected work. */
+    carried.rows.forEach(r => { if (!r.chapter) { r.chapter = fallback; r.chapterDefault = true; } });
+    this._rows = carried.rows;
     this._paintRows();
+    this._saveDraftSoon();
   },
 
   _paintRows(){
@@ -413,6 +469,7 @@ const QNA_ADMIN = {
       return '<div class="qna-row-edit">' +
         '<div class="qna-row-h"><b>Question ' + r.number + '</b>' +
           '<span>page' + (r.pages === 1 ? ' ' : 's ') + r.start + (r.pages > 1 ? '–' + r.end : '') + '</span>' +
+          (this._created[r.uid] ? '<span class="badge badge-info flat">created</span>' : '') +
           '<button type="button" class="icon-btn sm" title="Open these pages" aria-label="Preview pages ' + r.start + '–' + r.end + '" data-on-click="QNA_ADMIN.previewRow(' + i + ')"><i class="ph ph-eye"></i></button>' +
         '</div>' +
         '<textarea class="input" rows="2" maxlength="120" placeholder="The question, as written on the paper" data-on-input="QNA_ADMIN.setRow(' + i + ',\'title\',this.value)">' + esc(r.title) + '</textarea>' +
@@ -442,7 +499,14 @@ const QNA_ADMIN = {
     if (!row) return;
     row[field] = value;
     if (field === 'title') row.auto = false;
-    if (field === 'chapter') { row.topic = ''; this._chapter = value; this._paintRows(); }
+    /* The row now differs from the copy already on the server, so a retry
+       must create it again rather than skip it. */
+    if (row.uid) delete this._created[row.uid];
+    if (field === 'chapter') {
+      delete row.chapterDefault;
+      row.topic = ''; this._chapter = value; this._paintRows();
+    }
+    this._saveDraftSoon();
   },
 
   /* One question per line, laid over the marked page ranges in order. Extra
@@ -469,8 +533,10 @@ const QNA_ADMIN = {
     for (let i = 0; i < n; i++) {
       this._rows[i].title = qnaTitle(lines[i]);
       this._rows[i].auto = false;
+      if (this._rows[i].uid) delete this._created[this._rows[i].uid];
     }
     this._paintRows();
+    this._saveDraftSoon();
 
     if (msg) {
       msg.textContent = lines.length === this._rows.length
@@ -478,6 +544,94 @@ const QNA_ADMIN = {
         : n + ' of ' + lines.length + ' lines used — ' + this._rows.length + ' page range' + (this._rows.length === 1 ? '' : 's') + ' marked.' +
           (lines.length > this._rows.length ? ' Mark another page for each extra question.' : ' Add a line for each remaining range.');
     }
+  },
+
+  /* ── the draft ──────────────────────────────────────────────────────
+     Page marks and typed questions live in memory, so closing the sheet,
+     reloading, or a crashed tab used to throw a whole paper's work away.
+     Only the small metadata is kept: the PDF itself is re-picked from disk,
+     which is why the resume banner names the file it wants. */
+  _readDraft(){
+    try {
+      const raw = localStorage.getItem(this.DRAFT_KEY);
+      if (!raw) return null;
+      const d = JSON.parse(raw);
+      if (!d || d.v !== 1 || !Array.isArray(d.rows) || !Array.isArray(d.starts)) return null;
+      if (!Number(d.pages)) return null;
+      return d;
+    } catch (e){ return null; }
+  },
+
+  _saveDraftSoon(){
+    clearTimeout(this._saveT);
+    this._saveT = setTimeout(() => this._saveDraft(), 400);
+  },
+
+  _saveDraft(){
+    if (!this._rows.length || !this._pages) return;
+    try {
+      localStorage.setItem(this.DRAFT_KEY, JSON.stringify({
+        v: 1,
+        fileName: (this._src && this._src.name) || '',
+        pages: this._pages, chapter: this._chapter,
+        starts: [...this._starts].sort((a, b) => a - b),
+        rows: this._rows,
+        created: this._created
+      }));
+    } catch (e){ window.warnCaught && window.warnCaught('js/admin/features/qna.js', e); }
+  },
+
+  _clearDraft(){
+    clearTimeout(this._saveT);
+    try { localStorage.removeItem(this.DRAFT_KEY); } catch (e) { window.warnCaught && window.warnCaught('js/admin/features/qna.js', e); }
+  },
+
+  _paintDraftBanner(){
+    const d = this._draft;
+    if (!d) return '';
+    const n = (d.rows || []).length;
+    return '<div class="banner banner-info mt3" id="qna-draft"><i class="ph ph-clock-counter-clockwise"></i><span>' +
+      'Unfinished split: <b>' + esc(d.fileName || 'a paper') + '</b> · ' + d.pages + ' page' + (Number(d.pages) === 1 ? '' : 's') +
+      ' · ' + n + ' question' + (n === 1 ? '' : 's') + '. ' +
+      '<button class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.resumeDraft()">Continue it</button> ' +
+      '<button class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.discardDraft()">Throw it away</button></span></div>';
+  },
+
+  resumeDraft(){
+    const d = this._draft || this._readDraft();
+    if (!d) return;
+    this._resume = d;
+    this._draft = d;
+    const nameEl = $('qna-src-name');
+    if (nameEl) nameEl.textContent = 'Choose “' + (d.fileName || 'the same paper') + '” again to continue';
+    const banner = $('qna-draft');
+    if (banner) banner.innerHTML = '<i class="ph ph-clock-counter-clockwise"></i><span>Waiting for <b>' +
+      esc(d.fileName || 'the same paper') + '</b> — your page marks and text come back when it opens.</span>';
+    TOAST.show('Pick the same PDF; your page marks and text come back with it.', 'info', 5000);
+  },
+
+  discardDraft(){
+    this._resume = null;
+    this._draft = null;
+    this._clearDraft();
+    const banner = $('qna-draft');
+    if (banner) banner.remove();
+  },
+
+  _restoreDraft(d){
+    if (!d) return;
+    if (Number(d.pages) !== this._pages) {
+      this._resume = null;
+      TOAST.show('That file has ' + this._pages + ' pages; the saved split had ' + d.pages + '. Choose the same paper.', 'warning', 6000);
+      return;
+    }
+    const starts = new Set((d.starts || []).map(Number).filter(n => n >= 1 && n <= this._pages));
+    this._starts = starts.size ? starts : new Set([1]);
+    this._rows = (d.rows || []).map(r => Object.assign({}, r));
+    this._chapter = d.chapter || this._chapter;
+    this._created = Object.assign({}, d.created || {});
+    this._resume = null;
+    TOAST.show('Draft restored — ' + this._rows.length + ' question' + (this._rows.length === 1 ? '' : 's') + ' back.', 'success', 4000);
   },
 
   async previewRow(i){
@@ -520,9 +674,17 @@ const QNA_ADMIN = {
     const noChapter = rows.filter(r => !r.chapter);
     if (noChapter.length) return TOAST.show('Choose a chapter for question ' + noChapter[0].number + '.', 'warning');
 
+    /* A run that failed halfway keeps the questions it managed to create.
+       Pressing Create again must finish the rest, not upload the same
+       question a second time under the same title. */
+    const pending = qnaPendingRows(rows, this._created);
+    if (!pending.length) return TOAST.show('Every question on this paper is already created.', 'info');
+    const already = rows.length - pending.length;
+
     const ok = await CONFIRM.ask({
-      title: 'Create ' + rows.length + ' question PDF' + (rows.length === 1 ? '' : 's') + '?',
-      body: 'The paper is cut into ' + rows.length + ' PDF' + (rows.length === 1 ? '' : 's') +
+      title: 'Create ' + pending.length + ' question PDF' + (pending.length === 1 ? '' : 's') + '?',
+      body: 'The paper is cut into ' + pending.length + ' PDF' + (pending.length === 1 ? '' : 's') +
+        (already ? ' (the ' + already + ' already created stay as they are)' : '') +
         ', one for each marked range, and each one is filed under the chapter and topic you chose. ' +
         'Students see them in <b>Questions &amp; answers</b>.',
       confirmText: 'Create them'
@@ -537,8 +699,8 @@ const QNA_ADMIN = {
     const say = (html) => { if (log) log.innerHTML = html; };
 
     try {
-      for (const row of rows) {
-        say('<span class="inline-loader">Question ' + row.number + ' of ' + rows.length + '</span>');
+      for (const row of pending) {
+        say('<span class="inline-loader">Question ' + row.number + ' — ' + (done + failed + 1) + ' of ' + pending.length + '</span>');
         try {
           const pdf = await this._slice(this._src.bytes, row.start, row.end);
           const res = await ADMIN.post('adminAddStudyDoc', {
@@ -551,6 +713,10 @@ const QNA_ADMIN = {
             pdfData: 'data:application/pdf;base64,' + this._base64(pdf)
           }, { fallback: false });
           if (!res || !res.success) throw new Error((res && res.error) || 'The server refused it.');
+          /* Remembered against the row, and saved with the draft, so a
+             refresh mid-run resumes instead of re-creating. */
+          this._created[row.uid] = res.id || true;
+          this._saveDraft();
           done++;
         } catch (e){
           failed++;
@@ -558,14 +724,20 @@ const QNA_ADMIN = {
         }
       }
 
-      say('Created ' + done + ' of ' + rows.length + (failed ? ' · ' + failed + ' failed — the rest are saved, re-run only the missing ones' : ''));
+      say('Created ' + done + ' of ' + pending.length +
+        (already ? ' · ' + already + ' already created' : '') +
+        (failed ? ' · ' + failed + ' failed — press Create again to retry only those' : ''));
       if (done) {
         TOAST.show(done + ' question PDF' + (done === 1 ? '' : 's') + ' created', 'success', 5000);
         this.loaded = false;
         await this.load(true);
-        if (!failed) this.closeSplit();
+        /* closeSplit saves a draft; clearing after it removes that copy too. */
+        if (!failed) { this.closeSplit(); this._clearDraft(); }
       }
-      if (failed) TOAST.show(failed + ' could not be uploaded. See the log.', 'error', 7000);
+      if (failed) {
+        if (btn) btn.innerHTML = '<i class="ph ph-scissors"></i> Retry the ' + failed + ' that failed';
+        TOAST.show(failed + ' could not be uploaded. See the log.', 'error', 7000);
+      }
     } finally {
       BUSY.stop();
       if (btn) { btn.disabled = false; btn.classList.remove('loading'); }

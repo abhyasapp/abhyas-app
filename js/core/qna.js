@@ -233,6 +233,87 @@ function qnaSegments(starts, pageCount) {
   });
 }
 
+/* ── Carrying typed questions across a change to the marks ──────────────
+   A row is identified by a stable uid, never by its start page: adding or
+   removing one mark moves every later start, and the text a teacher typed
+   must follow the question it belongs to. A row left with no page of its
+   own — its mark was removed and its pages merged into the neighbour — is
+   reported in `dropped` with its text, so the caller can ask before
+   discarding it instead of losing it silently. */
+/* What makes a row worth protecting: text the teacher typed, a chapter or
+   topic they chose, marks, or a note. A bare placeholder contributes nothing
+   and may be discarded silently. `chapterDefault` marks the chapter the
+   splitter filled in for every row, so an untouched row is not promoted to
+   "work" merely by carrying that default. */
+function qnaRowWork(r) {
+  if (!r) return [];
+  const out = [];
+  if (!r.auto && String(r.title || '').trim()) out.push('title');
+  if (String(r.chapter || '').trim() && !r.chapterDefault) out.push('chapter');
+  if (String(r.topic || '').trim()) out.push('topic');
+  if (Number(r.marks) > 0) out.push('marks');
+  if (String(r.note || '').trim()) out.push('note');
+  return out;
+}
+
+function qnaCarryRows(prevRows, segs, opts) {
+  const sample = (opts && typeof opts.sample === 'function') ? opts.sample : () => '';
+  const prev = (Array.isArray(prevRows) ? prevRows : []).filter(Boolean);
+  const used = new Set();
+  const rows = [];
+  const dropped = [];
+
+  (Array.isArray(segs) ? segs : []).forEach((s, i) => {
+    let hit = prev.find(r => !used.has(r) && Number(r.start) === s.start);
+    if (!hit) {
+      let best = null, bestN = 0;
+      prev.forEach(r => {
+        if (used.has(r)) return;
+        const from = Math.max(Number(r.start) || 0, s.start);
+        const to = Math.min(Number(r.end) || 0, s.end);
+        const n = to - from + 1;
+        if (n > bestN) { bestN = n; best = r; }
+      });
+      if (best) hit = best;
+    }
+    if (hit) {
+      used.add(hit);
+      rows.push(Object.assign({}, hit, {
+        number: i + 1, start: s.start, end: s.end, pages: s.pages,
+        /* A placeholder follows its position; typed text never changes. */
+        title: hit.auto ? 'Question ' + (i + 1) : hit.title
+      }));
+      return;
+    }
+    const text = String(sample(s.start) || '').trim().slice(0, 118);
+    rows.push({
+      /* Unique across sessions too: a draft keeps its rows, and a fresh
+         counter would hand a new row the uid of a restored one. */
+      uid: 'r' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4),
+      number: i + 1, start: s.start, end: s.end, pages: s.pages,
+      title: text || ('Question ' + (i + 1)), auto: !text, note: '', marks: 0, chapter: '', topic: ''
+    });
+  });
+
+  prev.forEach(r => {
+    if (used.has(r) || !qnaRowWork(r).length) return;
+    dropped.push({
+      uid: r.uid, start: Number(r.start) || 0, end: Number(r.end) || 0, title: r.title,
+      marks: Number(r.marks) || 0, work: qnaRowWork(r)
+    });
+  });
+
+  return { rows, dropped };
+}
+
+/* Rows that still need creating. `created` maps a row uid to the document id
+   the server returned, so a run that failed halfway finishes the rest
+   instead of uploading the same question twice. */
+function qnaPendingRows(rows, created) {
+  const done = (created && typeof created === 'object') ? created : {};
+  return (Array.isArray(rows) ? rows : []).filter(r => r && !done[r.uid]);
+}
+
 if (typeof window !== 'undefined') {
   window.QNA_PREFIX = QNA_PREFIX;
   window.qnaSlug = qnaSlug;
@@ -246,4 +327,7 @@ if (typeof window !== 'undefined') {
   window.qnaTree = qnaTree;
   window.qnaGroups = qnaGroups;
   window.qnaSegments = qnaSegments;
+  window.qnaCarryRows = qnaCarryRows;
+  window.qnaPendingRows = qnaPendingRows;
+  window.qnaRowWork = qnaRowWork;
 }

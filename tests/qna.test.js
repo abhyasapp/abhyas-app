@@ -211,6 +211,26 @@ describe('the student screen (user.html)', () => {
        row hands off to the same code path as the notes screen. */
     expect(p.ev('typeof PDFVIEW')).toBe('object');
   });
+
+  /* The scheduled warm-up must not outlive the question it was queued for. */
+  it('drops the warm-up when the reader moves to another question or closes', async () => {
+    p.ev('window.__warm = []; STUDYDOCS.prefetch = (id) => { window.__warm.push(id); return Promise.resolve(true); }; QNA.WARM_DELAY_MS = 5;');
+    p.ev("QNA._openId = 'a'; QNA._scheduleWarm('b', 'a'); QNA._openId = 'c';");
+    await new Promise(r => setTimeout(r, 40));
+    expect(p.ev('window.__warm')).toEqual([]);
+
+    p.ev("QNA._openId = 'c'; QNA._scheduleWarm('d', 'c');");
+    p.ev('try { PDFVIEW.close(); } catch (e) {}');
+    await new Promise(r => setTimeout(r, 40));
+    expect(p.ev('window.__warm')).toEqual([]);
+  });
+
+  it('warms only the question the reader has settled on', async () => {
+    p.ev("Object.defineProperty(PDFVIEW, 'isOpen', { value: () => true, configurable: true }); QNA.WARM_DELAY_MS = 5;");
+    p.ev("window.__warm = []; QNA._openId = 'a'; QNA._scheduleWarm('b', 'a'); QNA._scheduleWarm('c', 'a');");
+    await new Promise(r => setTimeout(r, 40));
+    expect(p.ev('window.__warm')).toEqual(['c']);
+  });
 });
 
 describe('the splitter (admin.html)', () => {
@@ -280,5 +300,187 @@ describe('the splitter (admin.html)', () => {
     /* the three ranges keep the first three lines, in order */
     expect(p.ev('[...document.querySelectorAll("#qna-rows textarea")].map(t => t.value)'))
       .toEqual(['one', 'two', 'three']);
+  });
+
+  /* Closing the sheet, reloading or losing the tab used to throw away every
+     page mark and typed question for the paper being split. */
+  it('keeps the page marks and text as a draft the next session can resume', () => {
+    p.ev('QNA_ADMIN._pages = 4; QNA_ADMIN._starts = new Set([1, 3]); QNA_ADMIN._rows = []; QNA_ADMIN._created = {}; QNA_ADMIN._done = false; QNA_ADMIN._chapter = "geotech"; QNA_ADMIN._src = { bytes: new Uint8Array(), name: "paper.pdf", size: 10 }; QNA_ADMIN._rebuild();');
+    p.ev('QNA_ADMIN.setRow(0, "title", "Define bearing capacity")');
+    p.ev('QNA_ADMIN._saveDraft()');
+    const d = p.ev('JSON.stringify(QNA_ADMIN._readDraft())');
+    const draft = JSON.parse(d);
+    expect(draft.v).toBe(1);
+    expect(draft.pages).toBe(4);
+    expect(draft.fileName).toBe('paper.pdf');
+    expect(draft.starts).toEqual([1, 3]);
+    expect(draft.rows[0].title).toBe('Define bearing capacity');
+    expect(draft.rows[0].chapter).toBe('geotech');
+    p.ev('QNA_ADMIN.discardDraft()');
+    expect(p.ev('QNA_ADMIN._readDraft()')).toBe(null);
+  });
+
+  /* The real path, not the helper: the file picker hands the same paper back
+     and the saved marks and text return with it. */
+  it('resumes a saved split when the same paper is picked again', async () => {
+    p.ev('QNA_ADMIN.openSplit();');
+    p.ev("window.pdfjsLib = { GlobalWorkerOptions: {}, getDocument: () => ({ promise: Promise.resolve({ numPages: 4, getPage: async () => ({ getTextContent: async () => ({ items: [] }) }) }) }) }; window.PDFLib = {};");
+    p.ev("QNA_ADMIN._draft = { v:1, pages:4, fileName:'paper.pdf', size:4, chapter:'geotech', starts:[1,3], rows:[" +
+      "{ uid:'a', start:1, end:2, pages:2, number:1, title:'Define bearing capacity', auto:false, note:'', marks:10, chapter:'geotech', topic:'soil-mechanics' }," +
+      "{ uid:'b', start:3, end:4, pages:2, number:2, title:'Question 2', auto:true, note:'', marks:0, chapter:'geotech', topic:'' }" +
+      "], created:{ a:'doc-1' } };");
+    await p.ev(`(async () => {
+      const f = new File([new Uint8Array([37, 80, 68, 70])], 'paper.pdf', { type: 'application/pdf' });
+      const opened = new Promise(res => {
+        const orig = QNA_ADMIN._openBytes.bind(QNA_ADMIN);
+        QNA_ADMIN._openBytes = async (b, m) => { try { await orig(b, m); } finally { res(true); } };
+      });
+      QNA_ADMIN.onFile({ files: [f], value: '' });
+      await Promise.race([opened, new Promise(res => setTimeout(() => res(false), 5000))]);
+    })()`);
+
+    expect(p.ev('[...QNA_ADMIN._starts]')).toEqual([1, 3]);
+    expect(p.ev('QNA_ADMIN._rows.map(r => r.title)')).toEqual(['Define bearing capacity', 'Question 2']);
+    expect(p.ev('QNA_ADMIN._rows[0].marks')).toBe(10);
+    expect(p.ev('QNA_ADMIN._rows[0].chapter')).toBe('geotech');
+    expect(p.ev('QNA_ADMIN._created.a')).toBe('doc-1');
+    expect(p.ev('[...document.querySelectorAll("#qna-rows textarea")].map(t => t.value)'))
+      .toEqual(['Define bearing capacity', 'Question 2']);
+    expect(p.ev('document.querySelector("#qna-src-status").textContent')).toContain('4 pages');
+  });
+
+  it('does not apply an old split to a paper with a different page count', async () => {
+    p.ev('QNA_ADMIN.openSplit();');
+    p.ev("QNA_ADMIN._draft = { v:1, pages:6, fileName:'paper.pdf', size:4, chapter:'geotech', starts:[1,4], rows:" +
+      "[{ uid:'a', start:1, end:3, pages:3, number:1, title:'Define bearing capacity', auto:false, note:'', marks:10, chapter:'geotech', topic:'' }], created:{ a:'doc-1' } };");
+    await p.ev(`(async () => {
+      const f = new File([new Uint8Array([37, 80, 68, 70])], 'paper.pdf', { type: 'application/pdf' });
+      const opened = new Promise(res => {
+        const orig = QNA_ADMIN._openBytes.bind(QNA_ADMIN);
+        QNA_ADMIN._openBytes = async (b, m) => { try { await orig(b, m); } finally { res(true); } };
+      });
+      QNA_ADMIN.onFile({ files: [f], value: '' });
+      await Promise.race([opened, new Promise(res => setTimeout(() => res(false), 5000))]);
+    })()`);
+
+    /* the file really opened, and the 4-page paper kept its own single range */
+    expect(p.ev('document.querySelector("#qna-src-status").textContent')).toContain('4 pages');
+    expect(p.ev('[...QNA_ADMIN._starts]')).toEqual([1]);
+    expect(p.ev('QNA_ADMIN._rows.length')).toBe(1);
+    expect(p.ev('QNA_ADMIN._rows[0].title')).toBe('Question 1');
+    expect(p.ev('QNA_ADMIN._created')).toEqual({});
+    expect(p.ev('QNA_ADMIN._resume')).toBe(null);
+  });
+
+  it('knows which typed question a removed mark would discard', () => {
+    p.ev('QNA_ADMIN._pages = 6; QNA_ADMIN._starts = new Set([1, 4]); QNA_ADMIN._rows = []; QNA_ADMIN._rebuild();');
+    p.ev('QNA_ADMIN.setRow(0, "title", "Define bearing capacity"); QNA_ADMIN.setRow(1, "title", "Compute the transmissivity")');
+    expect(p.ev('QNA_ADMIN._wouldLose(new Set([1])).map(d => d.title)')).toEqual(['Compute the transmissivity']);
+    expect(p.ev('QNA_ADMIN._wouldLose(new Set([1, 4])).length')).toBe(0);
+  });
+
+  it('asks before discarding a question that only has marks set', () => {
+    p.ev('QNA_ADMIN._pages = 6; QNA_ADMIN._starts = new Set([1, 4]); QNA_ADMIN._rows = []; QNA_ADMIN._rebuild();');
+    /* both rows are untouched placeholders carrying only the filled-in chapter */
+    expect(p.ev('QNA_ADMIN._wouldLose(new Set([1])).length')).toBe(0);
+    p.ev('QNA_ADMIN.setRow(1, "marks", "10")');
+    expect(p.ev('QNA_ADMIN._wouldLose(new Set([1])).map(d => d.uid).length')).toBe(1);
+  });
+});
+
+describe('carrying typed questions across a page-mark change', () => {
+  const typed = (uid, start, end, title) => ({
+    uid, start, end, pages: end - start + 1, title, auto: false,
+    chapter: 'geotech', topic: '', marks: 10, note: ''
+  });
+
+  it('keeps a typed question when a mark is added above it', () => {
+    const out = g.qnaCarryRows([typed('a', 3, 6, 'Seepage')], g.qnaSegments([1, 3], 6));
+    expect(out.rows.map(r => r.title)).toEqual(['Question 1', 'Seepage']);
+    expect(out.rows[1].uid).toBe('a');
+    expect(out.dropped).toEqual([]);
+  });
+
+  it('keeps its pages and text when a mark is added after it', () => {
+    const out = g.qnaCarryRows([typed('a', 1, 4, 'Bearing capacity')], g.qnaSegments([1, 3], 4));
+    expect(out.rows.map(r => r.title)).toEqual(['Bearing capacity', 'Question 2']);
+    expect(out.rows[0].start).toBe(1);
+    expect(out.rows[0].end).toBe(2);
+  });
+
+  it('reports the text a removed mark would discard', () => {
+    const out = g.qnaCarryRows(
+      [typed('a', 1, 3, 'Bearing capacity'), typed('b', 4, 6, 'Seepage')],
+      g.qnaSegments([1], 6)
+    );
+    expect(out.rows).toHaveLength(1);
+    expect(out.rows[0].title).toBe('Bearing capacity');
+    expect(out.dropped.map(d => d.title)).toEqual(['Seepage']);
+  });
+
+  it('never reports a placeholder as lost text', () => {
+    const auto = { uid: 'c', start: 4, end: 6, pages: 3, title: 'Question 2', auto: true, chapter: '', topic: '', marks: 0, note: '' };
+    const out = g.qnaCarryRows([typed('a', 1, 3, 'Bearing capacity'), auto], g.qnaSegments([1], 6));
+    expect(out.dropped).toEqual([]);
+  });
+
+  it('renumbers a placeholder but never renames typed text', () => {
+    const auto = { uid: 'c', start: 3, end: 4, pages: 2, title: 'Question 2', auto: true, chapter: '', topic: '', marks: 0, note: '' };
+    const out = g.qnaCarryRows([typed('a', 1, 2, 'Bearing capacity'), auto], g.qnaSegments([1, 3, 5], 6));
+    expect(out.rows.map(r => r.title)).toEqual(['Bearing capacity', 'Question 2', 'Question 3']);
+  });
+
+  it('fills a new range from that page’s text layer when there is one', () => {
+    const out = g.qnaCarryRows([], g.qnaSegments([1, 3], 4), {
+      sample: n => (n === 3 ? 'Compute the transmissivity' : '')
+    });
+    expect(out.rows.map(r => r.title)).toEqual(['Question 1', 'Compute the transmissivity']);
+    expect(out.rows[1].auto).toBe(false);
+  });
+
+  /* A placeholder with marks, a chosen chapter, a topic or a note is still
+     work: the teacher put it there, so it must not vanish silently when its
+     page mark goes away. */
+  it('protects a placeholder that carries marks, a chapter, a topic or a note', () => {
+    const first = { uid: 'a', start: 1, end: 3, pages: 3, title: 'Question 1', auto: true, chapter: '', topic: '', marks: 0, note: '' };
+    const bare  = { uid: 'b', start: 4, end: 6, pages: 3, title: 'Question 2', auto: true, chapter: '', topic: '', marks: 0, note: '' };
+    const droppedFor = extra => g.qnaCarryRows(
+      [first, Object.assign({}, bare, extra)],
+      g.qnaSegments([1], 6)
+    ).dropped.map(d => d.uid);
+
+    expect(droppedFor({})).toEqual([]);
+    expect(droppedFor({ marks: 10 })).toEqual(['b']);
+    expect(droppedFor({ chapter: 'geotech' })).toEqual(['b']);
+    expect(droppedFor({ topic: 'seepage' })).toEqual(['b']);
+    expect(droppedFor({ note: 'Terzaghi first' })).toEqual(['b']);
+    /* the chapter the splitter filled in for every row is not work of its own */
+    expect(droppedFor({ chapter: 'geotech', chapterDefault: true })).toEqual([]);
+  });
+
+  /* The confirm dialog names these, so it says "10 marks" rather than claiming
+     text that the row never had. */
+  it('lists the parts of a row that count as work', () => {
+    const full = Object.assign(typed('a', 1, 3, 'Bearing capacity'), {
+      chapter: 'geotech', topic: 'seepage', marks: 10, note: 'Terzaghi first'
+    });
+    expect(g.qnaRowWork(full)).toEqual(['title', 'chapter', 'topic', 'marks', 'note']);
+    expect(g.qnaRowWork({ auto: true, title: 'Question 1', chapter: 'geotech' })).toEqual(['chapter']);
+    expect(g.qnaRowWork({ auto: true, title: 'Question 1', chapter: 'geotech', chapterDefault: true })).toEqual([]);
+    expect(g.qnaRowWork(null)).toEqual([]);
+  });
+});
+
+describe('a failed run is finished, not repeated', () => {
+  it('leaves only the rows that were not created yet', () => {
+    const rows = [{ uid: 'a', title: 'one' }, { uid: 'b', title: 'two' }, { uid: 'c', title: 'three' }];
+    expect(g.qnaPendingRows(rows, { a: 'doc-1', c: 'doc-3' }).map(r => r.uid)).toEqual(['b']);
+  });
+
+  it('treats a missing or empty record as nothing created', () => {
+    const rows = [{ uid: 'a', title: 'one' }];
+    expect(g.qnaPendingRows(rows, {})).toHaveLength(1);
+    expect(g.qnaPendingRows(rows, null)).toHaveLength(1);
+    expect(g.qnaPendingRows(null, { a: 'x' })).toEqual([]);
   });
 });
