@@ -400,14 +400,16 @@
       <!-- SUBJ-QOTD -->
       <div class="view" id="view-subj-qotd">
         <div class="pg-head" data-head="subj-qotd"></div>
-        <div id="syllabus-mock-slot"></div>
-        <div id="exam-day-slot"></div>
-        <!-- The day's question from the question bank (js/features/qotd-daily.js); the written
-             question that admin grades stays below it. -->
+        <!-- 1. the day's question from the question bank (js/features/qotd-daily.js): first,
+                and gone once it is answered -->
         <div id="qotd-daily-slot"></div>
+        <!-- 2. subjective: the written question admin grades -->
         <div id="subj-qotd-body">
           <div class="card u-p-4"><div class="skel w40"></div><div class="skel w100"></div><div class="skel w100"></div><div class="skel w60"></div></div>
         </div>
+        <!-- 3. objective: the day's paper, then the exam-day rehearsal -->
+        <div id="syllabus-mock-slot"></div>
+        <div id="exam-day-slot"></div>
       </div>
 
       <!-- SUBJ-MINE -->
@@ -779,10 +781,25 @@
                 <button class="btn btn-quiet" data-on-click="DATA.restoreCloud()"><i class="ph ph-cloud-arrow-down"></i> Add missing from cloud</button>
               </div>
             </div>
-            
-            <div class="card" id="whats-new-card">
-              <div class="card-hd"><h3><i class="ph ph-sparkle"></i> What's new</h3><span class="ctag ta" id="whats-new-version"></span></div>
-              <div id="whats-new-list"></div>
+
+            <div class="card">
+              <div class="card-hd"><h3>Backup to your own Drive</h3><span class="ctag tp">Optional</span></div>
+              <p class="t-callout mb3">Keep a second copy in your own Google Drive, separate from the Abhyas server. Each backup is saved as its own version and the newest 5 are kept. Restoring <b>adds</b> a copy's data to this device; nothing on this device is removed.</p>
+              <div id="cloud-status" class="t-foot mb3">Sign in with Google to turn this on.</div>
+              <div class="bg" id="cloud-btn-row">
+                <button class="btn btn-p" id="cloud-signin-btn" data-on-click="CLOUD_UI.signIn()"><i class="ph ph-google-logo"></i> Sign in with Google</button>
+                <button class="btn btn-a" id="cloud-backup-btn" style="display:none" data-on-click="CLOUD_UI.backup()"><i class="ph ph-cloud-arrow-up"></i> Back up to Drive</button>
+                <button class="btn btn-quiet" id="cloud-restore-btn" style="display:none" data-on-click="CLOUD_UI.restore()"><i class="ph ph-cloud-arrow-down"></i> Restore a version…</button>
+                <button class="btn btn-r btn-sm" id="cloud-signout-btn" style="display:none" data-on-click="CLOUD_UI.signOut()">Sign out</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><h3>Security</h3><span class="ctag tr">Careful</span></div>
+              <p class="t-callout mb3">If you've signed in on another device or a shared computer, you can sign out of all other sessions. Your current session will remain active.</p>
+              <div class="bg">
+                <button class="btn btn-r" data-on-click="AUTH.logoutOtherDevices()"><i class="ph ph-devices"></i> Log out of all other devices</button>
+              </div>
             </div>
 
             <div class="card">
@@ -805,35 +822,21 @@
             </div>
 
             <div class="card">
-              <div class="card-hd"><h3>About this app</h3></div>
-              <p class="t-callout">Version <b id="set-app-version"></b>. If something looks wrong, tell support this number.</p>
-              <p class="t-foot" id="set-content-status" role="status">Chapters: checking\u2026</p>
-              <button class="btn btn-quiet btn-sm" type="button" data-on-click="ChapterDataStatus.checkNow()"><i class="ph ph-arrows-clockwise"></i> Check for new chapters now</button>
-            </div>
-
-            <div class="card">
-              <div class="card-hd"><h3>Security</h3><span class="ctag tr">Careful</span></div>
-              <p class="t-callout mb3">If you've signed in on another device or a shared computer, you can sign out of all other sessions. Your current session will remain active.</p>
-              <div class="bg">
-                <button class="btn btn-r" data-on-click="AUTH.logoutOtherDevices()"><i class="ph ph-devices"></i> Log out of all other devices</button>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-hd"><h3>Backup to your own Drive</h3><span class="ctag tp">Optional</span></div>
-              <p class="t-callout mb3">Keep a second copy in your own Google Drive, separate from the Abhyas server. Each backup is saved as its own version and the newest 5 are kept. Restoring <b>adds</b> a copy's data to this device; nothing on this device is removed.</p>
-              <div id="cloud-status" class="t-foot mb3">Sign in with Google to turn this on.</div>
-              <div class="bg" id="cloud-btn-row">
-                <button class="btn btn-p" id="cloud-signin-btn" data-on-click="CLOUD_UI.signIn()"><i class="ph ph-google-logo"></i> Sign in with Google</button>
-                <button class="btn btn-a" id="cloud-backup-btn" style="display:none" data-on-click="CLOUD_UI.backup()"><i class="ph ph-cloud-arrow-up"></i> Back up to Drive</button>
-                <button class="btn btn-quiet" id="cloud-restore-btn" style="display:none" data-on-click="CLOUD_UI.restore()"><i class="ph ph-cloud-arrow-down"></i> Restore a version…</button>
-                <button class="btn btn-r btn-sm" id="cloud-signout-btn" style="display:none" data-on-click="CLOUD_UI.signOut()">Sign out</button>
-              </div>
-            </div>
-            <div class="card">
               <div class="card-hd"><h3>Notifications</h3></div>
               <p class="t-callout mb3" id="push-status-desc">Get told when your trial is about to end, when a payment is verified, and when a written answer is graded.</p>
               <div class="bg"><button class="btn btn-a" id="push-enable-btn" data-on-click="PUSH.enable()"><i class="ph ph-bell"></i> Turn on notifications</button></div>
+            </div>
+
+            <div class="card" id="whats-new-card">
+              <div class="card-hd"><h3><i class="ph ph-sparkle"></i> What's new</h3><span class="ctag ta" id="whats-new-version"></span></div>
+              <div id="whats-new-list"></div>
+            </div>
+
+            <div class="card">
+              <div class="card-hd"><h3>About this app</h3></div>
+              <p class="t-callout">Version <b id="set-app-version"></b>. If something looks wrong, tell support this number.</p>
+              <p class="t-foot" id="set-content-status" role="status">Chapters: checking…</p>
+              <button class="btn btn-quiet btn-sm" type="button" data-on-click="ChapterDataStatus.checkNow()"><i class="ph ph-arrows-clockwise"></i> Check for new chapters now</button>
             </div>
           </div>
           <div class="card">
@@ -921,18 +924,7 @@
             </div>
           </div>
           <div>
-            <div class="card">
-              <div class="card-hd"><h3><i class="ph ph-bell"></i> Reminders</h3></div>
-              <label class="flex center between" for="tt-remind-toggle" style="gap:var(--sp-3);padding:var(--sp-1) 0;cursor:pointer">
-                <span class="t-callout" style="color:var(--ink)">Nudge me before each session</span>
-                <input type="checkbox" id="tt-remind-toggle" data-on-change="TT.toggleReminders(this.checked)">
-              </label>
-              <div class="flex center g2" style="padding:var(--sp-2) 0">
-                <label for="tt-remind-lead" class="t-foot" style="white-space:nowrap">Minutes before</label>
-                <input type="number" id="tt-remind-lead" min="0" max="60" class="input" style="width:5rem;min-height:34px" data-on-change="TT.setLeadMinutes(this.value)">
-              </div>
-              <p class="t-cap u-mt-2">These nudges only fire while Abhyas is open. For reminders that always work, use the calendar button in Today.</p>
-            </div>
+            <div class="card"><div class="card-hd"><h3>Your week</h3></div><div id="tt-week"></div></div>
             <div class="card">
               <div class="card-hd"><h3>Add a session</h3></div>
               <div class="tt-form">
@@ -948,7 +940,18 @@
                 <button class="btn btn-a btn-blk mt2" data-on-click="TT.add()"><i class="ph ph-plus"></i> Add session</button>
               </div>
             </div>
-            <div class="card"><div class="card-hd"><h3>Your week</h3></div><div id="tt-week"></div></div>
+            <div class="card">
+              <div class="card-hd"><h3><i class="ph ph-bell"></i> Reminders</h3></div>
+              <label class="flex center between" for="tt-remind-toggle" style="gap:var(--sp-3);padding:var(--sp-1) 0;cursor:pointer">
+                <span class="t-callout" style="color:var(--ink)">Nudge me before each session</span>
+                <input type="checkbox" id="tt-remind-toggle" data-on-change="TT.toggleReminders(this.checked)">
+              </label>
+              <div class="flex center g2" style="padding:var(--sp-2) 0">
+                <label for="tt-remind-lead" class="t-foot" style="white-space:nowrap">Minutes before</label>
+                <input type="number" id="tt-remind-lead" min="0" max="60" class="input" style="width:5rem;min-height:34px" data-on-change="TT.setLeadMinutes(this.value)">
+              </div>
+              <p class="t-cap u-mt-2">These nudges only fire while Abhyas is open. For reminders that always work, use the calendar button in Today.</p>
+            </div>
           </div>
         </div>
       </div>

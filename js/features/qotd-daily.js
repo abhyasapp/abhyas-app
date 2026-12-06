@@ -11,8 +11,10 @@
 //
 // The pick is fixed for the date (same question all day, new one tomorrow) and read-only: the
 // file comes from this device when it is already downloaded, otherwise it is fetched, and the
-// set is never saved. The answer is given in place — one tap, right or wrong, with the reason —
-// and only that small result is kept, so the card can say "done today" and count a streak.
+// set is never saved. It is the first thing on the page and one tap answers it: the card then
+// leaves, so the written question and the papers move up, and a one-line result stays in its
+// place with the verdict, the right letter and the explanation — the reason is not thrown away
+// with the card. Only that small result is kept, to count a streak.
 //
 // The result is tied to the QUESTION, not just the day: if the bank changes under the app and
 // today's pick becomes a different question, yesterday's answer is not shown against it.
@@ -141,49 +143,48 @@ window.QOTD_DAILY = (function () {
     try { if (typeof CHAPSTATS !== 'undefined' && CHAPSTATS.record) CHAPSTATS.record(sess); } catch (e) { warn(e); }
   }
 
-  function optHtml(text, i, state, locked) {
-    const color = state === 'right' ? 'var(--grn)' : state === 'wrong' ? 'var(--ros)' : 'var(--sep)';
-    const mark = state === 'right' ? ' ✓' : state === 'wrong' ? ' ✗' : '';
+  function optHtml(text, i) {
     const look = 'display:flex;gap:.5rem;width:100%;text-align:left;align-items:flex-start;'
-      + 'padding:.45rem .6rem;margin:.25rem 0;border:1px solid ' + color + ';border-radius:10px;'
-      + 'background:transparent;color:inherit;font:inherit;font-size:.8rem;line-height:1.45';
-    return '<button type="button"' + (locked ? ' disabled' : '') + ' data-on-click="QOTD_DAILY.answer(' + i + ')"'
-      + ' style="' + look + (locked ? ';opacity:.85;cursor:default' : ';cursor:pointer') + '">'
-      + '<b>' + String.fromCharCode(65 + i) + ')</b><span>' + esc(String(text)) + mark + '</span></button>';
+      + 'padding:.45rem .6rem;margin:.25rem 0;border:1px solid var(--sep);border-radius:10px;'
+      + 'background:transparent;color:inherit;font:inherit;font-size:.8rem;line-height:1.45;cursor:pointer';
+    return '<button type="button" data-on-click="QOTD_DAILY.answer(' + i + ')" style="' + look + '">'
+      + '<b>' + String.fromCharCode(65 + i) + ')</b><span>' + esc(String(text)) + '</span></button>';
   }
 
+  /* The page is already titled "Question of the day", so the card is headed by
+     the chapter it comes from: repeating the page title was the duplicate. */
   function cardHtml(got) {
-    const q = got.q, done = recordFor(got);
-    const correct = (typeof q.correct === 'number') ? q.correct : null;
-    const chosen = done && typeof done.chosen === 'number' ? done.chosen : null;
-    const opts = (q.options || []).map((o, i) => {
-      if (!done) return optHtml(o, i, '', false);
-      const state = correct === null ? (i === chosen ? 'right' : '')
-        : i === correct ? 'right' : i === chosen ? 'wrong' : '';
-      return optHtml(o, i, state, true);
-    }).join('');
-    const ctag = !done ? '<span class="ctag ta">One question</span>'
-      : done.ok === true ? '<span class="ctag tg"><i class="ph ph-check"></i> Correct</span>'
-      : done.ok === false ? '<span class="ctag tr"><i class="ph ph-x"></i> Not this time</span>'
-      : '<span class="ctag tg"><i class="ph ph-check"></i> Answered</span>';
-    const days = streak();
-    const foot = !done
-      ? '<p class="t-foot" style="margin:.5rem 0 0">Tap an answer. Same question all day, a new one tomorrow.</p>'
-      : '<p class="t-foot" style="margin:.6rem 0 0">' + (days > 1 ? days + '-day streak · ' : '')
-        + 'Another question tomorrow.</p>';
-    /* role=status: the verdict is the only thing that changes, so it is what a screen reader
-       announces after a tap. */
-    const why = done
-      ? '<p role="status" style="font-size:.76rem;line-height:1.5;color:var(--t2);margin:.5rem 0 0">'
-        + (done.ok === true ? 'That is the right answer.' : done.ok === false ? 'That is not the right answer.' : 'Answer saved.')
-        + (q.explanation ? ' ' + esc(q.explanation) : '') + '</p>'
-      : '';
+    const q = got.q;
     return '<section class="card" id="qotd-daily-card">'
-      + '<div class="card-hd"><h3><i class="ph ph-sun-horizon"></i> Question of the day</h3>' + ctag + '</div>'
-      + '<div class="t-foot" style="margin-bottom:.35rem">' + esc(chapterOf(got.ref)) + (q.topic ? ' · ' + esc(q.topic) : '') + '</div>'
+      + '<div class="card-hd"><h3><i class="ph ph-sun-horizon"></i> ' + esc(chapterOf(got.ref)) + '</h3>'
+      + '<span class="ctag ta">One question</span></div>'
+      + (q.topic ? '<div class="t-foot" style="margin-bottom:.35rem">' + esc(q.topic) + '</div>' : '')
       + '<p style="font-size:.85rem;line-height:1.55;margin:0 0 .5rem">' + esc(q.q) + '</p>'
-      + (opts ? '<div role="group" aria-label="Answer options">' + opts + '</div>' : '')
-      + why + foot
+      + ((q.options || []).length ? '<div role="group" aria-label="Answer options">' + q.options.map(optHtml).join('') + '</div>' : '')
+      + '<p class="t-foot" style="margin:.5rem 0 0">Tap an answer. Same question all day, a new one tomorrow.</p>'
+      + '</section>';
+  }
+
+  /* Answered: the card goes, but its reason stays. One short strip — what you picked, whether
+     it was right and why — instead of the explanation leaving with the card. */
+  function letter(i) { return (typeof i === 'number' && i >= 0) ? String.fromCharCode(65 + i) : ''; }
+  function doneHtml(got, rec) {
+    const q = got.q;
+    const correct = (typeof q.correct === 'number') ? q.correct : null;
+    const chosen = (typeof rec.chosen === 'number') ? rec.chosen : null;
+    const chip = rec.ok === true ? '<span class="ctag tg"><i class="ph ph-check"></i> Correct</span>'
+      : rec.ok === false ? '<span class="ctag tr"><i class="ph ph-x"></i> Not this time</span>'
+      : '<span class="ctag ta">Answer saved</span>';
+    const line = rec.ok === true ? 'You answered ' + letter(chosen) + '.'
+      : rec.ok === false
+        ? 'You answered ' + letter(chosen) + (correct === null ? '.' : '; the answer is ' + letter(correct) + '.')
+        : 'Your answer is saved.';
+    const why = q.explanation ? ' ' + String(q.explanation) : '';
+    return '<section class="card" id="qotd-daily-done">'
+      + '<div class="card-hd"><h3><i class="ph ph-sun-horizon"></i> ' + esc(chapterOf(got.ref)) + '</h3>' + chip + '</div>'
+      /* role=status: after the tap the verdict and its reason are the only thing that changed. */
+      + '<p role="status" style="font-size:.78rem;line-height:1.5;color:var(--ink-2);margin:.3rem 0 0">'
+      + esc(line + why) + '</p>'
       + '</section>';
   }
 
@@ -205,7 +206,10 @@ window.QOTD_DAILY = (function () {
         : '');
       return;
     }
-    paint(box, cardHtml(got));
+    /* Answered today: the card goes, so the written question and the papers move up, and
+       only its short result with the reason stays. */
+    const rec = recordFor(got);
+    paint(box, rec ? doneHtml(got, rec) : cardHtml(got));
   }
 
   /* One tap, one answer, for today's question only. */
@@ -223,6 +227,9 @@ window.QOTD_DAILY = (function () {
       }));
     } catch (e) { warn(e); }
     if (ok !== null) recordAnswer(got, ok);      // no answer key in the file: nothing to record as right or wrong
+    /* The card is replaced by the short result, which carries the reason; the toast only
+       says how it went. */
+    toast(ok === true ? 'Correct.' : ok === false ? 'Not this time.' : 'Answer saved.', ok === false ? 6000 : 4000);
     render().catch(warn);
   }
 

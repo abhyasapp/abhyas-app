@@ -1,5 +1,6 @@
 // Question of the day: the objective question comes from the question bank, technical levels
-// skip the "Original Questions" last subtopic, GK may use it, and the answer is given in place.
+// skip the "Original Questions" last subtopic, GK may use it, and one tap replaces the card
+// with a short result that keeps the reason for the answer.
 import { describe, it, expect, beforeAll, afterAll, beforeEach } from 'vitest';
 import fs from 'node:fs';
 import { bootPage } from '../tools/lib/boot-page.mjs';
@@ -21,10 +22,13 @@ const STUB_QUESTIONS = [
 
 describe('wiring', () => {
   const html = read('user.html');
-  it('the Question of the day screen has a slot for the bank question, above the written one', () => {
+  it('the day’s question is first, then the written question, then the two papers', () => {
     expect(html).toContain('id="qotd-daily-slot"');
     expect(html).toContain('js/features/qotd-daily.js');
-    expect(html.indexOf('id="qotd-daily-slot"')).toBeLessThan(html.indexOf('id="subj-qotd-body"'));
+    const at = (id) => html.indexOf('id="' + id + '"');
+    expect(at('qotd-daily-slot')).toBeLessThan(at('subj-qotd-body'));       // daily, on top
+    expect(at('subj-qotd-body')).toBeLessThan(at('syllabus-mock-slot'));   // subjective, then objective
+    expect(at('syllabus-mock-slot')).toBeLessThan(at('exam-day-slot'));
   });
   it('the service worker caches it with the rest of the shell', () => {
     expect(read('sw.js')).toContain("./js/features/qotd-daily.js");
@@ -108,38 +112,45 @@ describe('the day\'s question from the question bank', () => {
     expect(out.cards).toBe(1);
     expect(out.n).toBe(2);
     expect(out.enabled).toBe(true);
-    expect(out.txt).toContain('Question of the day');
+    expect(out.txt).toContain('One question');
+    /* the page is titled "Question of the day": the card must not repeat it */
+    expect(out.txt).not.toContain('Question of the day');
     expect(out.marks).toBe(0);                      // no ✓ or ✗ before answering
     expect(out.why).toBe(false);                    // and no explanation either
   });
 
-  it('one tap answers it in place: the right option and the wrong one are marked, the reason shows, the day ends', async () => {
+  it('one tap answers it, the card leaves, and the reason stays behind', async () => {
     const out = await p.ev(`(async () => {
       await QOTD_DAILY.render();
       const correct = QOTD_DAILY.current().q.correct;
       const wrong = correct === 0 ? 1 : 0;
       document.querySelector('[data-on-click="QOTD_DAILY.answer(' + wrong + ')"]').click();
       await new Promise(r => setTimeout(r, 50));
-      const card = document.getElementById('qotd-daily-card');
-      const txt = card.textContent;
-      const btns = [...card.querySelectorAll('button[data-on-click^="QOTD_DAILY.answer("]')];
+      const gone = !document.getElementById('qotd-daily-card');
+      const strip = document.getElementById('qotd-daily-done');
+      const kept = strip ? strip.textContent : '';
+      const taps = strip ? strip.querySelectorAll('button, [data-on-click]').length : -1;
       const saved = JSON.parse(localStorage.getItem('abhyas_qotd_daily_v1') || 'null');
       const before = localStorage.getItem('abhyas_qotd_daily_v1');
-      document.querySelector('[data-on-click="QOTD_DAILY.answer(' + correct + ')"]').click();
-      await new Promise(r => setTimeout(r, 50));
-      return { wrong, saved, locked: btns.every(b => b.disabled),
+      await QOTD_DAILY.render();                    // a later visit keeps the reason, not the card
+      const stillGone = !document.getElementById('qotd-daily-card');
+      const stillThere = !!document.getElementById('qotd-daily-done');
+      return { wrong, gone, kept, taps, stillGone, stillThere, saved,
                streak: QOTD_DAILY.streak(), done: QOTD_DAILY.doneToday(),
-               unchanged: localStorage.getItem('abhyas_qotd_daily_v1') === before,
-               marks: (txt.match(/[✓✗]/g) || []).length, why: txt.includes('Because the friction factor') };
+               unchanged: localStorage.getItem('abhyas_qotd_daily_v1') === before };
     })()`);
     expect(out.saved.chosen).toBe(out.wrong);
     expect(out.saved.ok).toBe(false);
-    expect(out.locked).toBe(true);                  // no second guess
-    expect(out.marks).toBe(2);                      // ✓ on the right option, ✗ on the wrong one
-    expect(out.why).toBe(true);
+    expect(out.gone).toBe(true);                    // no marked-up card left behind
+    expect(out.taps).toBe(0);                       // nor options to tap again
+    expect(out.kept).toContain('Not this time');    // the verdict...
+    expect(out.kept).toContain('the answer is');    // ...the right letter...
+    expect(out.kept).toContain('Because the friction factor');   // ...and the reason stay on the page
+    expect(out.stillGone).toBe(true);
+    expect(out.stillThere).toBe(true);
     expect(out.streak).toBe(1);
     expect(out.done).toBe(true);
-    expect(out.unchanged).toBe(true);               // tapping again after answering stores nothing new
+    expect(out.unchanged).toBe(true);
   });
 
   it('a right answer is recorded as right, and only that one small record is stored', async () => {
@@ -149,15 +160,19 @@ describe('the day\'s question from the question bank', () => {
       document.querySelector('[data-on-click="QOTD_DAILY.answer(' + correct + ')"]').click();
       await new Promise(r => setTimeout(r, 50));
       const saved = JSON.parse(localStorage.getItem('abhyas_qotd_daily_v1') || 'null');
-      const txt = document.getElementById('qotd-daily-card').textContent;
+      const strip = document.getElementById('qotd-daily-done');
       return { ok: saved && saved.ok, chosen: saved && saved.chosen, count: saved && saved.count,
-               keys: Object.keys(saved || {}).sort(), text: txt.includes('Correct') };
+               keys: Object.keys(saved || {}).sort(),
+               gone: !document.getElementById('qotd-daily-card'),
+               kept: strip ? strip.textContent : '' };
     })()`);
     expect(out.ok).toBe(true);
     expect(out.chosen).toBe(1);
     expect(out.count).toBe(1);
     expect(out.keys).toEqual(['chosen', 'count', 'date', 'ok', 'picked', 'user']);
-    expect(out.text).toBe(true);
+    expect(out.gone).toBe(true);
+    expect(out.kept).toContain('Correct');
+    expect(out.kept).toContain('You answered B');
   });
 
   it('a different question for the same day is not treated as already answered', async () => {

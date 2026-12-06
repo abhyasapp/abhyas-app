@@ -2245,6 +2245,11 @@ body{
 .row:first-child{border-top:0;padding-top:0}.row:last-child{padding-bottom:0}
 .row-text{flex:1;min-width:0}.row-label{font-weight:650;line-height:1.3}
 .row-hint{font-size:var(--fs-foot);color:var(--ink-3);line-height:1.4}
+/* Backup at a glance: icon, a two-line hint, an action button and a state chip cannot share one
+   phone line — flex:1 squeezed the hint to a few characters per line. Let the action and chip
+   wrap under the text instead. */
+.glance-row{flex-wrap:wrap;align-items:flex-start}
+.glance-row .row-text{flex:1 1 12rem}
 .row-ctl{flex:none;display:flex;align-items:center;justify-content:flex-end;gap:var(--sp-2);min-width:6.5rem}
 .tool-row .btn{min-width:6.75rem;justify-content:center;white-space:nowrap}
 

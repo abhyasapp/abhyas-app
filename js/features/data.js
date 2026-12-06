@@ -69,7 +69,7 @@ window.BACKUP_OVERVIEW = {
           '<span class="ctag ' + (bad ? 'ta' : 'tg') + '">' + (busy ? 'Working' : bad ? 'Partly here' : 'All safe') + '</span></div>' +
         groups.map((g, i) => {
           const c = chip(g.state);
-          return '<div class="row"' + (i ? '' : ' style="border-top:0"') + '><span class="tool-ic"><i class="ph ' + g.icon + '" aria-hidden="true"></i></span>' +
+          return '<div class="row glance-row"' + (i ? '' : ' style="border-top:0"') + '><span class="tool-ic"><i class="ph ' + g.icon + '" aria-hidden="true"></i></span>' +
             '<div class="row-text"><div class="row-label">' + esc(g.title) + '</div>' +
             '<div class="row-hint">' + esc(g.hint) + '</div></div>' +
             (g.act ? '<button class="btn btn-quiet btn-sm" type="button" data-on-click="' + g.act.go + '">' +
