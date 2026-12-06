@@ -386,7 +386,10 @@ window.STUDYDOCS = {
           this._purgeCache(d.id);
         }
         if (!this._online()) throw new Error('You are offline and this PDF was not saved on this device yet. Open it once while online.');
-        const res = await this._fetchStudyPdf(d);
+        /* A prefetch may already be downloading this exact PDF: wait for its
+           result rather than asking the network for a second copy. */
+        const pending = this._warming && this._warming[d.id];
+        const res = (pending && await pending) || await this._fetchStudyPdf(d);
         if (res.base64) {
           /* The API can answer success with an error page's bytes. Refuse
              anything that is not a PDF, so a broken file never reaches the
@@ -423,6 +426,44 @@ window.STUDYDOCS = {
         }
       }
     });
+  },
+
+  /* The one download in flight for a document. A prefetch and an open that
+     land at the same time share this promise instead of fetching the same
+     PDF twice; a failure resolves to null so each caller can decide. */
+  _warm(id, doc){
+    this._warming = this._warming || {};
+    if (!this._warming[id]) {
+      this._warming[id] = this._fetchStudyPdf(doc)
+        .catch(e => { window.warnCaught && window.warnCaught('js/features/study-docs.js', e); return null; })
+        .finally(() => { delete this._warming[id]; });
+    }
+    return this._warming[id];
+  },
+
+  /* Warm a PDF that is likely to be opened next — the reader's own "next
+     question". Best effort: never throws, never shows a spinner, and skips a
+     document that is already on the device or a device that is offline. */
+  async prefetch(id){
+    if (!id || typeof QDB === 'undefined') return false;
+    const d = (this.docs || []).find(x => x.id === id) || this._read(this.LIST_KEY, []).find(x => x.id === id);
+    if (!d) return false;
+    if (this._isCached(d)) return true;
+    if (!this._online()) return false;
+    /* One warm download at a time: stepping quickly through questions must not
+       stack several PDFs on a slow connection. A second request for the PDF
+       already downloading still joins it. */
+    const inFlight = this._warming && this._warming[id];
+    if (this._warmBusy && !inFlight) return false;
+    this._warmBusy = true;
+    try {
+      const res = await this._warm(id, d);
+      if (!res || !res.base64 || String(res.base64).slice(0, 6) !== 'JVBERi') return false;
+      if (!this._isCached(d)) this._cacheSet(d, res);
+      return true;
+    } finally {
+      this._warmBusy = false;
+    }
   },
 
   _purgeCache(id){

@@ -14,6 +14,8 @@
 
 window.QNA = {
   STALE_MS: 10 * 60 * 1000,
+  WARM_DELAY_MS: 2500,
+  _openId: '', _warmT: 0,
   docs: [], loaded: false, loading: false,
   q: '', group: '',
   _expanded: new Set(),
@@ -233,5 +235,26 @@ window.QNA = {
       next: at < entries.length - 1 ? () => this.open(entries[at + 1].id) : null
     } : null;
     store.open(id, nav ? { nav: nav } : undefined);
+    this._openId = id;
+    this._scheduleWarm(at >= 0 && entries[at + 1] ? entries[at + 1].id : '', id);
+  },
+
+  /* Warm the next question while this one is read: "Question 7 of 22" is a
+     one-at-a-time walk, and a cold fetch on a slow connection is the whole
+     delay. The timer is dropped as soon as another question opens, and the
+     callback refuses a download the reader has moved away from — closing the
+     reader used to leave a prefetch running behind it. */
+  _scheduleWarm(nextId, fromId){
+    clearTimeout(this._warmT);
+    this._warmT = 0;
+    if (!nextId) return;
+    this._warmT = setTimeout(() => {
+      this._warmT = 0;
+      if (this._openId !== fromId) return;
+      if (typeof PDFVIEW !== 'undefined' && typeof PDFVIEW.isOpen === 'function' && !PDFVIEW.isOpen()) return;
+      const store = this._store();
+      if (!store || typeof store.prefetch !== 'function') return;
+      try { store.prefetch(nextId); } catch (e) { /* best effort */ }
+    }, this.WARM_DELAY_MS);
   }
 };

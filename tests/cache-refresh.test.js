@@ -4,7 +4,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { loadGlobals } from './helpers/load-globals.js';
 
-function makeSandbox() {
+function makeSandbox(opts) {
+  const withPacks = !!(opts && opts.packs);
   const storage = new Map();
   const handlers = new Map();
   const toasts = [];
@@ -48,7 +49,7 @@ function makeSandbox() {
       clear: async () => { qdbEntries.clear(); },
     },
   };
-  const ctx = loadGlobals(['js/features/cache.js'], extra);
+  const ctx = loadGlobals(withPacks ? ['js/features/packs.js', 'js/features/cache.js'] : ['js/features/cache.js'], extra);
   return { ctx, storage, handlers, toasts, qdbEntries };
 }
 
@@ -139,6 +140,51 @@ describe('CACHE.refreshFromUpdate', () => {
 
     expect(s.qdbEntries.has('ORPHAN_removed')).toBe(true);
     expect(s.storage.has('abhyas_chapters_refresh_pending')).toBe(true);
+  });
+
+  it('reads the manifest and fetches only the saved sets whose hash moved', async () => {
+    const s = makeSandbox({ packs: true });
+    s.qdbEntries.set('L5_1_book_keep', { v: 1 });
+    s.qdbEntries.set('L5_2_book_changed', { v: 1 });
+    s.storage.set('abhyas_dl_groups', JSON.stringify([]));
+    s.storage.set('abhyas_autosync', JSON.stringify(false));
+    hydrate(s.ctx);
+    /* The hashes recorded when these two sets were downloaded; only f-changed
+       has moved in the manifest, so only it should be read. */
+    s.storage.set('abhyas_pack_hash', JSON.stringify({ L5_1_book_keep: 'h-keep', L5_2_book_changed: 'h-old' }));
+    s.ctx.PACKS._fetchManifest = async () => ({
+      'f-keep': { md5: 'h-keep', size: 10 },
+      'f-changed': { md5: 'h-new', size: 10 },
+      'f-new': { md5: 'h-new-file', size: 10 },
+    });
+    const spy = vi.spyOn(s.ctx.QUIZ, '_fetchFromCDN');
+
+    const listener = s.handlers.get('abhyas:chapters-updated')[0];
+    await listener({ detail: { reason: 'boot' } });
+
+    expect(spy.mock.calls.map(c => c[0])).toEqual(['f-changed']);
+    expect(s.qdbEntries.get('L5_2_book_changed')).toEqual({ v: 2 });
+    // The refreshed set is remembered under its new hash, the untouched one keeps its own.
+    const recorded = JSON.parse(s.storage.get('abhyas_pack_hash'));
+    expect(recorded.L5_2_book_changed).toBe('h-new');
+    expect(recorded.L5_1_book_keep).toBe('h-keep');
+  });
+
+  it('still reads every saved set when no manifest can be had', async () => {
+    const s = makeSandbox({ packs: true });
+    s.qdbEntries.set('L5_1_book_keep', { v: 1 });
+    s.qdbEntries.set('L5_2_book_changed', { v: 1 });
+    s.storage.set('abhyas_dl_groups', JSON.stringify([]));
+    s.storage.set('abhyas_autosync', JSON.stringify(false));
+    hydrate(s.ctx);
+    s.ctx.PACKS._fetchManifest = async () => null;
+    const spy = vi.spyOn(s.ctx.QUIZ, '_fetchFromCDN');
+
+    const listener = s.handlers.get('abhyas:chapters-updated')[0];
+    await listener({ detail: { reason: 'boot' } });
+
+    const asked = spy.mock.calls.map(c => c[0]).sort();
+    expect(asked).toEqual(['f-changed', 'f-keep']);
   });
 
   it('throttles a burst of events to one refresh pass', async () => {

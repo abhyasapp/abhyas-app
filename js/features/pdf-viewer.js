@@ -81,6 +81,7 @@ const COLORS = [
   { hex: '#111111', name: 'Black' },
   { hex: '#ffffff', name: 'White-out' }
 ];
+const ROTATIONS = [0, 90, 180, 270]; // per-page rotation states
 let libPromise = null;
 let root = null, els = {};
 let S = null; // the open document (null = closed)
@@ -333,6 +334,13 @@ function ensureUI() {
         '<button type="button" data-a="in" aria-label="Zoom in" title="Zoom in (+)">+</button>' +
       '</div>' +
       '<div class="pdfv-grp">' +
+        '<button type="button" data-a="rotleft" aria-label="Rotate left" title="Rotate left (&larr;)">&#8592;</button>' +
+        '<span class="pdfv-zoom" data-el="rotlabel" aria-live="polite">0&#176;</span>' +
+        '<button type="button" data-a="rotright" aria-label="Rotate right" title="Rotate right (&rarr;)">&#8594;</button>' +
+      '</div>' +
+      '<span class="pdfv-sep pdfv-hide-sm"></span>' +
+      '</div>' +
+      '<div class="pdfv-grp">' +
         '<button type="button" data-a="fitpage" aria-label="Fit the whole page" title="Fit the whole page (0)">Page</button>' +
         '<button type="button" data-a="fitwidth" aria-label="Fit the page width" title="Fit the page width">Width</button>' +
       '</div>' +
@@ -572,7 +580,8 @@ function newState(gen, bytes, filename, ann, resumeKey, nav) {
     blobUrl, filename, bytes,
     ann: ann, ink: {}, redo: {}, tool: 'hand', color: COLORS[0].hex, width: 3,
     dirty: false, saveState: '', saveTimer: null, saving: false,
-    find: null, text: {}, resumeKey: String(resumeKey || ''), nav: nav || null
+    find: null, text: {}, resumeKey: String(resumeKey || ''), nav: nav || null,
+    rot: 0
   };
 }
 
@@ -641,10 +650,13 @@ function close() {
 
 /* ── layout ────────────────────────────────────────────────────────── */
 function fitScale(p, mode, zoom, cw, ch) {
+  const rot = S ? S.rot : 0;
+  const isRot = rot === 90 || rot === 270;
+  const pw = isRot ? p.h : p.w, ph = isRot ? p.w : p.h;
   let sc;
-  if (mode === 'page') sc = Math.min(cw / p.w, ch / p.h);
-  else if (mode === 'width') sc = cw / p.w;
-  else return clamp((cw / p.w) * zoom, MIN_SCALE, MAX_SCALE);
+  if (mode === 'page') sc = Math.min(cw / pw, ch / ph);
+  else if (mode === 'width') sc = cw / pw;
+  else return clamp((cw / pw) * zoom, MIN_SCALE, MAX_SCALE);
   return clamp(sc, MIN_SCALE, MAX_FIT_SCALE);
 }
 
@@ -655,8 +667,9 @@ function layout(keepPosition) {
   const ch = Math.max(80, els.scroll.clientHeight - (TOP_PAD + GAP));
   for (const p of S.pages) {
     p.scale = fitScale(p, S.mode, S.zoom, cw, ch);
-    p.cssW = Math.round(p.w * p.scale);
-    p.cssH = Math.round(p.h * p.scale);
+    const _isRot = S.rot === 90 || S.rot === 270;
+    p.cssW = Math.round((_isRot ? p.h : p.w) * p.scale);
+    p.cssH = Math.round((_isRot ? p.w : p.h) * p.scale);
     p.el.style.width = p.cssW + 'px';
     p.el.style.height = p.cssH + 'px';
     p.failed = false;
@@ -720,6 +733,53 @@ function zoomBy(factor) {
   layout(true); update();
 }
 
+function setRotate(delta) {
+  if (!S || !S.pages.length) return;
+  const oldRot = S.rot;
+  const idx = ROTATIONS.indexOf(S.rot);
+  const newIdx = (idx + (delta > 0 ? 1 : -1) + ROTATIONS.length) % ROTATIONS.length;
+  const newRot = ROTATIONS[newIdx];
+
+  // Transform existing ink points so marks stay aligned after rotation
+  if (oldRot !== newRot) {
+    const diff = (newRot - oldRot + 360) % 360;
+    const p0 = S.pages[0];
+    const oldIsRot = oldRot === 90 || oldRot === 270;
+    const oldW = oldIsRot ? p0.h : p0.w;
+    const oldH = oldIsRot ? p0.w : p0.h;
+    const transformPt = (pt) => {
+      let nx, ny;
+      if (diff === 90) { nx = oldH - pt.y; ny = pt.x; }
+      else if (diff === 180) { nx = oldW - pt.x; ny = oldH - pt.y; }
+      else if (diff === 270) { nx = pt.y; ny = oldW - pt.x; }
+      else { nx = pt.x; ny = pt.y; }
+      return { x: nx, y: ny };
+    };
+    const transformMark = (mark) => {
+      if (mark.points) mark.points = mark.points.map(transformPt);
+      if (typeof mark.x === 'number' && typeof mark.y === 'number') {
+        const t = transformPt({ x: mark.x, y: mark.y });
+        mark.x = t.x; mark.y = t.y;
+      }
+    };
+    for (const pageNum of Object.keys(S.ink)) {
+      (S.ink[pageNum] || []).forEach(transformMark);
+    }
+    for (const pageNum of Object.keys(S.redo)) {
+      (S.redo[pageNum] || []).forEach(transformMark);
+    }
+  }
+
+  S.rot = newRot;
+  // Clear cached text since rotation changes coordinate system
+  S.text = {};
+  layout(true);
+  update();
+  // Update rotation label
+  if (els.rotlabel) els.rotlabel.textContent = S.rot + '°';
+}
+
+
 /* ── scrolling, visibility, rendering ──────────────────────────────── */
 let rafPending = false;
 function onScroll() {
@@ -738,6 +798,7 @@ function update() {
   if (S.resumeKey) positionSet(S.resumeKey, cur + 1, S.pages.length);
   if (document.activeElement !== els.pgin) els.pgin.value = String(cur + 1);
   updateZoomLabel();
+  if (els.rotlabel) els.rotlabel.textContent = (S.rot || 0) + '\u00B0';
   /* Render a margin of pages around the viewport; release the rest. */
   const margin = vh * 1.5, lo = top - margin, hi = top + vh + margin;
   for (const p of S.pages) {
@@ -773,7 +834,7 @@ async function renderPage(s, p) {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
   let rs = p.scale * dpr;
   while (p.w * rs * p.h * rs > MAX_CANVAS_PIXELS) rs *= 0.85;
-  const viewport = p.page.getViewport({ scale: rs });
+  const viewport = p.page.getViewport({ scale: rs, rotation: S.rot });
   const cvs = p.canvas;
   cvs.width = Math.max(1, Math.floor(viewport.width));
   cvs.height = Math.max(1, Math.floor(viewport.height));
@@ -1076,7 +1137,7 @@ async function textOf(p) {
   if (S.text[p.num]) return S.text[p.num];
   const lib = window.pdfjsLib;
   if (!lib) return [];
-  const vp = p.page.getViewport({ scale: 1 });
+  const vp = p.page.getViewport({ scale: 1, rotation: S.rot });
   const content = await p.page.getTextContent();
   const items = content.items.map(it => {
     const tx = lib.Util.transform(vp.transform, it.transform);
@@ -1160,6 +1221,8 @@ function onClick(e) {
   else if (a === 'in') zoomBy(1.25);
   else if (a === 'out') zoomBy(1 / 1.25);
   else if (a === 'fitpage') setMode('page');
+  else if (a === 'rotleft') setRotate(-1);
+  else if (a === 'rotright') setRotate(1);
   else if (a === 'fitwidth') setMode('width');
   else if (a === 'dl') download();
   else if (a === 'openraw') openRaw();

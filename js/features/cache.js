@@ -383,8 +383,9 @@ const CACHE = {
        • files deleted from the chapter data are purged from the cache,
        • files added to picked groups (or everywhere when autosync is
          on) are downloaded, and
-       • every already-downloaded set is rechecked against the CDN —
-         with refresh=1 bypassing the serviceworker's CDN mirror — so
+       • every already-downloaded set is rechecked against the content
+         manifest and only the sets whose hash moved are read from the CDN
+         (with refresh=1, bypassing the serviceworker's CDN mirror), so
          changed question content reaches the offline copies right away.
      The listener is wired at the bottom of this file. */
   PENDING_KEY: 'abhyas_chapters_refresh_pending',
@@ -452,23 +453,43 @@ const CACHE = {
       const picked = new Set(this._picked());
       const autosyncOn = !!_load('abhyas_autosync', false);
 
+      /* The content manifest publishes a hash for every question set, so a saved
+         set whose recorded hash still matches needs no request at all. Without a
+         manifest (or without PACKS) every saved set is re-read, as before. */
+      const MF = (typeof PACKS !== 'undefined' && PACKS && PACKS.manifest) ? PACKS : null;
+      let mf = null;
+      try { mf = MF ? await MF.manifest() : null; } catch (e) { mf = null; }
+
       /* 1. Files deleted from the chapter data — drop their downloads. Only chapter
             files, and never when the list looks damaged (see orphanKeys). */
       let orphans = 0, orphansKept = 0;
       const od = this.orphanKeys(have, byKey);
       if (od.suspicious) orphansKept = od.orphans.length;
-      else for (const k of od.orphans) { await QDB.del(k); orphans++; }
+      else {
+        for (const k of od.orphans) { await QDB.del(k); orphans++; }
+        if (MF && od.orphans.length) MF._forget(od.orphans);
+      }
 
       /* 2. Reset the 24 h per-file revalidation stamps so the next time
             a changed chapter is OPENED online it rechecks immediately */
       try { localStorage.removeItem('abhyas_qts'); } catch (e) { window.warnCaught && window.warnCaught('js/features/cache.js', e); }
 
-      /* 3. New files since the change + 4. recheck downloaded ones. */
+      /* 3. New files since the change + 4. recheck the saved ones the manifest says
+            are behind. A saved set whose recorded hash still matches the published
+            one is not read at all, so refreshing 80 unchanged sets costs one small
+            list instead of 80 question files; the rest are read as before. */
       const toAdd = refs.filter(r => !have.has(r.key) && (autosyncOn || picked.has(r.lv)));
       const toUpdate = refs.filter(r => have.has(r.key));
-      const targets = toAdd.concat(toUpdate);
+      const entryOf = r => (mf && mf[r.fid]) || null;
+      const hashes = MF ? MF._hashMap() : null;
+      const stale = mf
+        ? toUpdate.filter(r => { const e = entryOf(r); return !(e && hashes && hashes[r.key] === e.md5); })
+        : toUpdate;
+      const targets = toAdd.concat(stale);
       let added = 0, updated = 0, failed = 0, done = 0;
-      const total0 = targets.length;
+      /* Every set considered, read or trusted from the manifest: the report still
+         says how many saved sets were looked at, not just how many were fetched. */
+      const total0 = toAdd.length + toUpdate.length;
       if (targets.length) {
         const total = targets.length;
         this._badge('Refreshing downloads · 0/' + total);
@@ -488,21 +509,29 @@ const CACHE = {
               if (!data || (typeof data === 'object' && !Array.isArray(data) && data.success === false)) {
                 throw new Error('CDN miss');
               }
+              const entry = entryOf(ref);
+              const remember = () => { if (MF && entry) MF._remember(ref.key, entry.md5); };
               const prev = await QDB.get(ref.key);
               if (prev != null) {
                 if (!sameData(prev, data)) {
-                  if (await QDB.set(ref.key, data)) updated++; else failed++;
-                }
-              } else if (await QDB.set(ref.key, data)) added++; else failed++;
+                  if (await QDB.set(ref.key, data)) { updated++; remember(); } else failed++;
+                } else remember();
+              } else if (await QDB.set(ref.key, data)) { added++; remember(); } else failed++;
             } catch (cdnErr) {
               /* Offline downloads keep their copy unless nothing was saved yet. */
               if (!(await QDB.get(ref.key))) {
-                try { await QUIZ._fetch(ref.fid, ref.key, 1, 'bg'); added++; } catch (e) { failed++; }
+                try {
+                  await QUIZ._fetch(ref.fid, ref.key, 1, 'bg');
+                  added++;
+                  const entry = entryOf(ref);
+                  if (MF && entry) MF._remember(ref.key, entry.md5);
+                } catch (e) { failed++; }
               } else failed++;
             }
           }
         };
         await Promise.all(Array.from({ length: Math.min(3, targets.length) }, worker));
+        if (MF) MF._flushHashes();
         this._badge(null);
       }
       if (typeof UI !== 'undefined' && UI.cur === 'offline') this.render();

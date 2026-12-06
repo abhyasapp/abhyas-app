@@ -112,6 +112,57 @@ test('STUDYDOCS.open falls back to getFile when the document carries a storage p
   assert.equal(JSON.parse(calls[1].options.body).action, 'getFile');
 });
 
+test('an open that lands during a prefetch shares its download', async () => {
+  const calls = [];
+  let release;
+  const gate = new Promise(r => { release = r; });
+  const context = app(async (url, options) => {
+    calls.push({ url, options });
+    if (url === signedUrl) { await gate; return bytesResponse(pdfBytes); }
+    return jsonResponse({ success: true, url: signedUrl, title: 'Example answers' });
+  });
+  context.QDB = { get: async () => null, set: async () => true, del() {} };
+  let viewerOptions;
+  context.PDFVIEW = { open(options) { viewerOptions = options; } };
+  context.STUDYDOCS.docs = [listedDoc];
+
+  const warming = context.STUDYDOCS.prefetch(listedDoc.id);
+  /* the reader opens the very document that is still downloading */
+  context.STUDYDOCS.open(listedDoc.id);
+  const loading = viewerOptions.load();
+  release();
+  const [warm, loaded] = await Promise.all([warming, loading]);
+
+  assert.equal(warm, true);
+  assert.equal(atob(loaded.base64), '%PDF-1.7\n%%EOF\n');
+  /* one getStudyDocPdf and one download, not two of each */
+  assert.equal(calls.length, 2);
+});
+
+test('only one prefetch downloads at a time', async () => {
+  const calls = [];
+  let release;
+  const gate = new Promise(r => { release = r; });
+  const context = app(async (url, options) => {
+    calls.push({ url, options });
+    if (url === signedUrl) { await gate; return bytesResponse(pdfBytes); }
+    return jsonResponse({ success: true, url: signedUrl, title: 'Example answers' });
+  });
+  context.QDB = { get: async () => null, set: async () => true, del() {} };
+  context.STUDYDOCS.docs = [listedDoc, Object.assign({}, listedDoc, { id: 'second-doc' })];
+
+  const first = context.STUDYDOCS.prefetch(listedDoc.id);
+  /* the second question is stepped onto while the first is still downloading */
+  const second = await context.STUDYDOCS.prefetch('second-doc');
+  assert.equal(second, false);
+
+  release();
+  assert.equal(await first, true);
+  /* one getStudyDocPdf and one download: the second document was left alone */
+  assert.equal(calls.length, 2);
+  assert.equal(JSON.parse(calls[0].options.body).id, listedDoc.id);
+});
+
 test('STUDYDOCS.open unwraps base64 returned inside the getFile JSON envelope', async () => {
   const context = app(async (url, options) => {
     const body = JSON.parse(options.body);
