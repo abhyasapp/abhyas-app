@@ -1210,6 +1210,10 @@ body{
 .toolbar{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;margin-bottom:var(--sp-3)}
 .toolbar input,.toolbar select{min-height:40px;padding:.45rem var(--sp-3);background:var(--surface);border:var(--hairline-w) solid var(--sep-strong);border-radius:var(--r-input);color:var(--ink);font-size:var(--fs-callout);font-family:var(--font);outline:none}
 .toolbar input{flex:1;min-width:180px}
+/* A <select> is as wide as its longest option. The hosted question-bank picker
+   carries 143 chapter names, so a long option used to push the whole page
+   sideways at phone widths. Clamp it to the row instead. */
+.toolbar select{min-width:0;max-width:100%}
 .toolbar input:focus,.toolbar select:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
 
 .tabbar{display:flex;gap:var(--sp-5);border-bottom:var(--hairline-w) solid var(--sep);margin-bottom:var(--sp-5);overflow-x:auto;scrollbar-width:none}
