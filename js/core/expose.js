@@ -11,21 +11,28 @@
   try { if (typeof ADMINS !== 'undefined') window.ADMINS = ADMINS; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof ANNOUNCE !== 'undefined') window.ANNOUNCE = ANNOUNCE; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof APP !== 'undefined') window.APP = APP; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof APPLOCK !== 'undefined') window.APPLOCK = APPLOCK; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof APP_SWITCH !== 'undefined') window.APP_SWITCH = APP_SWITCH; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof AUTH !== 'undefined') window.AUTH = AUTH; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof BN !== 'undefined') window.BN = BN; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof CACHE !== 'undefined') window.CACHE = CACHE; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof CLOUD_UI !== 'undefined') window.CLOUD_UI = CLOUD_UI; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof COHORT_HM !== 'undefined') window.COHORT_HM = COHORT_HM; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof CONFIRM !== 'undefined') window.CONFIRM = CONFIRM; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof COOKIE_NOTICE !== 'undefined') window.COOKIE_NOTICE = COOKIE_NOTICE; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof ChapterDataStatus !== 'undefined') window.ChapterDataStatus = ChapterDataStatus; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof DATA !== 'undefined') window.DATA = DATA; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof EXPIRING !== 'undefined') window.EXPIRING = EXPIRING; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof EXPORTNOTES !== 'undefined') window.EXPORTNOTES = EXPORTNOTES; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof FALLBACK_BANNER !== 'undefined') window.FALLBACK_BANNER = FALLBACK_BANNER; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof FONT !== 'undefined') window.FONT = FONT; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof HEADERMENU !== 'undefined') window.HEADERMENU = HEADERMENU; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof HEALTH !== 'undefined') window.HEALTH = HEALTH; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof HOURLY !== 'undefined') window.HOURLY = HOURLY; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof I18N !== 'undefined') window.I18N = I18N; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof IMGZOOM !== 'undefined') window.IMGZOOM = IMGZOOM; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof IMPORT !== 'undefined') window.IMPORT = IMPORT; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof LIBRARY !== 'undefined') window.LIBRARY = LIBRARY; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof LKS_ADMIN !== 'undefined') window.LKS_ADMIN = LKS_ADMIN; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof LOC !== 'undefined') window.LOC = LOC; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof LOGS !== 'undefined') window.LOGS = LOGS; } catch (e) { /* not yet defined at this point */ }
@@ -42,13 +49,15 @@
   try { if (typeof PSY !== 'undefined') window.PSY = PSY; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof PUSH !== 'undefined') window.PUSH = PUSH; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof PWA !== 'undefined') window.PWA = PWA; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof QNA !== 'undefined') window.QNA = QNA; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof QNA_ADMIN !== 'undefined') window.QNA_ADMIN = QNA_ADMIN; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof QREPORTS !== 'undefined') window.QREPORTS = QREPORTS; } catch (e) { /* not yet defined at this point */ }
-  try { if (typeof QSEARCH !== 'undefined') window.QSEARCH = QSEARCH; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof QUICK !== 'undefined') window.QUICK = QUICK; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof QUIZ !== 'undefined') window.QUIZ = QUIZ; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof RECOVER !== 'undefined') window.RECOVER = RECOVER; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof REFRESH !== 'undefined') window.REFRESH = REFRESH; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof REV !== 'undefined') window.REV = REV; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof SERVER_PROG !== 'undefined') window.SERVER_PROG = SERVER_PROG; } catch (e) { /* not yet defined at this point */ }
-  try { if (typeof SESSION !== 'undefined') window.SESSION = SESSION; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof SETTINGS !== 'undefined') window.SETTINGS = SETTINGS; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof SHARECARD !== 'undefined') window.SHARECARD = SHARECARD; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof SPRINT !== 'undefined') window.SPRINT = SPRINT; } catch (e) { /* not yet defined at this point */ }
@@ -56,12 +65,13 @@
   try { if (typeof SUBJ !== 'undefined') window.SUBJ = SUBJ; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof SUBJADMIN !== 'undefined') window.SUBJADMIN = SUBJADMIN; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof SUBJ_BUILDER !== 'undefined') window.SUBJ_BUILDER = SUBJ_BUILDER; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof SUBJ_COVERAGE !== 'undefined') window.SUBJ_COVERAGE = SUBJ_COVERAGE; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof SUBJ_EXAM !== 'undefined') window.SUBJ_EXAM = SUBJ_EXAM; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof SUBJ_HOURLY !== 'undefined') window.SUBJ_HOURLY = SUBJ_HOURLY; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof SUBJ_QOTD !== 'undefined') window.SUBJ_QOTD = SUBJ_QOTD; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof SUBJ_TABS !== 'undefined') window.SUBJ_TABS = SUBJ_TABS; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof SUBJ_UPLOAD !== 'undefined') window.SUBJ_UPLOAD = SUBJ_UPLOAD; } catch (e) { /* not yet defined at this point */ }
-  try { if (typeof TODAY_PLAN !== 'undefined') window.TODAY_PLAN = TODAY_PLAN; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof TRENDS !== 'undefined') window.TRENDS = TRENDS; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof TRY_Q !== 'undefined') window.TRY_Q = TRY_Q; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof TT !== 'undefined') window.TT = TT; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof UI !== 'undefined') window.UI = UI; } catch (e) { /* not yet defined at this point */ }
@@ -70,5 +80,6 @@
   try { if (typeof WEEKLYSETS !== 'undefined') window.WEEKLYSETS = WEEKLYSETS; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof WRONGBY !== 'undefined') window.WRONGBY = WRONGBY; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof closeMod !== 'undefined') window.closeMod = closeMod; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof togglePw !== 'undefined') window.togglePw = togglePw; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof toggleTheme !== 'undefined') window.toggleTheme = toggleTheme; } catch (e) { /* not yet defined at this point */ }
 })();

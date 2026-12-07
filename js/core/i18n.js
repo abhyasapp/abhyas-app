@@ -785,7 +785,58 @@
     'Not enough questions at this level for a sprint.': 'यो तहमा स्प्रिन्टका लागि पर्याप्त प्रश्न छैनन्।',
     'Running a {n}-question sprint — the full 50 aren\'t available at this level.': '{n} प्रश्नको स्प्रिन्ट चल्दैछ — यो तहमा पूरा ५० प्रश्न उपलब्ध छैनन्।',
     'Could not start the sprint.': 'स्प्रिन्ट सुरु गर्न सकिएन।',
-    'This hour\'s hourly state has been cleared.': 'यो घण्टाको अवस्था खाली गरियो।'
+    'This hour\'s hourly state has been cleared.': 'यो घण्टाको अवस्था खाली गरियो।',
+
+    /* ── weak-topic heatmap & drills (features/chapter-nav.js) ──── */
+    'Drill 10': '१० प्रश्न अभ्यास',
+    'Weak-topic heatmap': 'कमजोर विषयको तापचित्र',
+    'weak': 'कमजोर',
+    'strong': 'बलियो',
+    'No chapters match this filter.': 'यो फिल्टरसँग मिल्ने अध्याय भेटिएन।',
+    'No questions found in this chapter.': 'यो अध्यायमा प्रश्न भेटिएनन्।',
+    'Building chapter drill…': 'अध्याय अभ्यास तयार हुँदैछ…',
+    'Download this chapter first to drill offline.': 'अफलाइन अभ्यास गर्न पहिले यो अध्याय डाउनलोड गर्नुहोस्।',
+
+    /* ── sectioned mock & quiz shortcuts (features/quiz-engine.js) ─ */
+    'Finish section': 'खण्ड समाप्त गर्नुहोस्',
+    'Lock this section and move on?': 'यो खण्ड लक गरी अगाडि बढ्ने हो?',
+    '{n} questions in {name} are still unanswered. Locked sections cannot be reopened.': '{name} का {n} प्रश्न अझै अनुत्तरित छन्। लक गरिएका खण्ड फेरि खोल्न मिल्दैन।',
+    'Move to the next section now? Locked sections cannot be reopened.': 'अर्को खण्डमा जाने हो? लक गरिएका खण्ड फेरि खोल्न मिल्दैन।',
+    'Next section': 'अर्को खण्ड',
+    'Section performance': 'खण्डगत प्रदर्शन',
+    'Quiz keyboard shortcuts': 'प्रश्नोत्तर किबोर्ड सर्टकट',
+    'Time up for {prev} — started {next}.': '{prev} को समय सकियो — {next} सुरु भयो।',
+    'Started {next}.': '{next} सुरु भयो।',
+
+    /* ── interactive landing question topics & sample 4 ─────────── */
+    'Concrete Technology · IS 456:2000': 'कंक्रीट प्रविधि · IS 456:2000',
+    'Hydraulics · Fluid Properties': 'हाइड्रोलिक्स · तरल पदार्थका गुण',
+    'Concrete Construction · Placement': 'कंक्रीट निर्माण · खन्याइ',
+    'Soil Mechanics · Compaction': 'माटो यान्त्रिकी · कम्पेक्सन',
+    'Standard Proctor compaction test drops a 2.5 kg hammer from a height of:': 'स्ट्यान्डर्ड प्रोक्टर कम्पेक्सन परीक्षणमा २.५ केजीको ह्यामर कति उचाइबाट खसालिन्छ?',
+    'Standard Proctor uses a 2.5 kg (5.5 lb) rammer falling 305 mm (12 inches) in 3 layers with 25 blows per layer.': 'स्ट्यान्डर्ड प्रोक्टर परीक्षणमा ३ तहमा प्रति तह २५ प्रहारसहित २.५ केजीको र‍्यामर ३०५ मिमी (१२ इन्च) उचाइबाट खसालिन्छ।',
+
+    /* ── dashboard weak-topic heatmap & readiness score ─────────── */
+    'Baseline needed': 'आधारभूत अभ्यास आवश्यक',
+    'Exam ready': 'परीक्षाका लागि तयार',
+    'Building readiness': 'तयारी बढ्दैछ',
+    'Needs focused practice': 'केन्द्रित अभ्यास आवश्यक',
+    'Quick 5 check': 'छिटो ५ प्रश्न जाँच',
+    'Accuracy': 'शुद्धता',
+    'Syllabus coverage': 'पाठ्यक्रम समेटाइ',
+    'Review health': 'पुनरावलोकन अवस्था',
+    '14-day pace': '१४-दिने गति',
+    'Provisional': 'प्रारम्भिक',
+    'Answer 5 questions in any chapter to see your readiness score.': 'आफ्नो तयारी अंक हेर्न कुनै पनि अध्यायका ५ प्रश्नको उत्तर दिनुहोस्।',
+    'Weak': 'कमजोर',
+    'Needs work': 'सुधार आवश्यक',
+    'Unstarted': 'सुरु नभएको',
+    'Show top 12': 'शीर्ष १२ देखाउनुहोस्',
+    'Show all': 'सबै देखाउनुहोस्',
+    'Full trends': 'पूर्ण प्रवृत्ति',
+    'Exam readiness': 'परीक्षा तयारी',
+    'Weakest first': 'सबैभन्दा कमजोर पहिले',
+    'Syllabus order': 'पाठ्यक्रम क्रम'
   };
 
   const DICTS = { en: null, ne: NE };

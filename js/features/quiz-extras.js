@@ -2,22 +2,51 @@
 // read-aloud, fast-guess, image zoom, copy-explanation, question notes + history.
 
 window.CONF = {
+  _hint(q, wasWrong, level){
+    if (wasWrong) return 'Today';
+    if (typeof REV === 'undefined' || typeof REV.intervalFor !== 'function') return '';
+    const item = (typeof QKEY !== 'undefined' && typeof S !== 'undefined' && Array.isArray(S.wr)) ? QKEY.find(S.wr, q) : null;
+    if (!item) return level === 'guess' ? '+1d' : '';
+    const last = item._lastTrack;
+    const before = (last && Date.now() - last.at < 15 * 60 * 1000)
+      ? last.before
+      : Math.max(0, (Number(item._streak) || 0) - 1);
+    if (level !== 'guess' && typeof WR_GRADUATE_AT !== 'undefined' && (before + 1) >= WR_GRADUATE_AT) return 'Mastered';
+    const d = REV.intervalFor(before, level);
+    return d <= 0 ? 'Today' : '+' + d + 'd';
+  },
   render(){
     const box = $('fc-conf');
     if (!box) return;
     if (!S.quiz || !S.quiz.qs) { box.innerHTML = ''; return; }
     const idx = S.quiz.idx;
-    const answered = S.quiz.ans[idx] !== null && S.quiz.ans[idx] !== undefined;
+    const q = S.quiz.qs[idx];
+    const ans = S.quiz.ans[idx];
+    const answered = ans !== null && ans !== undefined;
     if (!answered || S.quiz.reviewOnly) { box.innerHTML = ''; return; }
+    const wasWrong = q ? !isOk(ans, q.correct) : false;
     const chosen = (S.quiz.conf && S.quiz.conf[idx]) || null;
+    const opts = [
+      { id: 'sure', label: 'Sure' },
+      { id: 'unsure', label: 'Not sure' },
+      { id: 'guess', label: 'Guessed' }
+    ];
+    const btns = opts.map(o => {
+      const h = q ? this._hint(q, wasWrong, o.id) : '';
+      return '<button type="button" class="conf-btn' + (chosen === o.id ? ' on' : '') + '" data-level="' + o.id + '" data-on-click="QUIZ.setConf(\'' + o.id + '\')">' +
+        '<span>' + o.label + '</span>' +
+        (h ? '<span class="conf-d">' + esc(h) + '</span>' : '') +
+      '</button>';
+    }).join('');
+    const chosenHint = chosen && q ? this._hint(q, wasWrong, chosen) : '';
+    const note = chosen && chosenHint
+      ? '<div class="conf-note">' + (wasWrong ? 'Scheduled for review: ' : 'Next review: ') + '<b>' + esc(chosenHint) + '</b></div>'
+      : '';
     box.innerHTML =
       '<div class="conf-prompt">' +
         '<div class="conf-q">How sure were you?</div>' +
-        '<div class="conf-btns" role="group" aria-label="Confidence in this answer">' +
-          '<button type="button" class="conf-btn' + (chosen === 'sure' ? ' on' : '') + '" data-level="sure" data-on-click="QUIZ.setConf(\'sure\')">Sure</button>' +
-          '<button type="button" class="conf-btn' + (chosen === 'unsure' ? ' on' : '') + '" data-level="unsure" data-on-click="QUIZ.setConf(\'unsure\')">Not sure</button>' +
-          '<button type="button" class="conf-btn' + (chosen === 'guess' ? ' on' : '') + '" data-level="guess" data-on-click="QUIZ.setConf(\'guess\')">Guessed</button>' +
-        '</div>' +
+        '<div class="conf-btns" role="group" aria-label="Confidence in this answer">' + btns + '</div>' +
+        note +
       '</div>';
   }
 };
@@ -190,9 +219,14 @@ window.READALOUD = {
   render(){
     const box = $('fc-tools');
     if (!box) return;
-    /* Copy is always offered; Read only where the browser can speak. */
+    /* Copy, Formulas, and Focus timer (in practice mode) share the compact tool strip. */
     const supported = this.supported();
     const speaking = supported && window.speechSynthesis.speaking;
+    const isExam = typeof S !== 'undefined' && S.quiz && S.quiz.mode === 'exam';
+    const pomoRunning = typeof POMODORO !== 'undefined' && POMODORO._running;
+    const pomoText = (typeof POMODORO !== 'undefined' && (pomoRunning || POMODORO._secs !== POMODORO._durations()[POMODORO._phase]))
+      ? POMODORO._fmt(POMODORO._secs)
+      : 'Focus';
     box.innerHTML =
       '<button type="button" class="tts-btn" ' +
         'data-on-click="QNCOPY.copy()" aria-label="Copy this question and its options">' +
@@ -202,6 +236,16 @@ window.READALOUD = {
         ? '<button type="button" class="tts-btn' + (speaking ? ' speaking' : '') + '" ' +
             'data-on-click="READALOUD.toggle()" aria-label="Read this question aloud">' +
             '<i class="ph ph-speaker-high"></i> ' + (speaking ? 'Stop' : 'Read') +
+          '</button>'
+        : '') +
+      (!isExam
+        ? '<button type="button" class="tts-btn" ' +
+            'data-on-click="FORMULAS.open()" title="Engineering formulas (R)" aria-label="Open engineering formulas">' +
+            '<i class="ph ph-function"></i> Formulas' +
+          '</button>' +
+          '<button type="button" class="tts-btn' + (pomoRunning ? ' is-active' : '') + '" id="fc-pomo-btn" ' +
+            'data-on-click="POMODORO.togglePopover()" title="Focus timer (P)" aria-label="Toggle Pomodoro focus timer">' +
+            '<i class="ph ph-timer"></i> <span id="fc-pomo-lbl">' + esc(pomoText) + '</span>' +
           '</button>'
         : '');
   },

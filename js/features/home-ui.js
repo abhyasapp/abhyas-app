@@ -268,6 +268,7 @@ window.NEXTUP = {
 function _renderHomeExtras(){
   try { if (typeof RECOVERY !== 'undefined') RECOVERY.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof READINESS !== 'undefined') READINESS.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
+  try { if (typeof HEATMAP !== 'undefined' && HEATMAP.renderDashboard) HEATMAP.renderDashboard(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof BADGES_UI !== 'undefined') BADGES_UI.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof WEEKLY_BOARD !== 'undefined') WEEKLY_BOARD.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
 }

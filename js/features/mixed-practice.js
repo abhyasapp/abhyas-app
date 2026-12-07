@@ -52,6 +52,7 @@ const PSY = {
         <div class="ch-list" id="psy-lv-${lv}">${items || '<div class="empty"><div class="empty-i"><i class="ph ph-book-open"></i></div><p>No chapters yet</p></div>'}</div>`;
     }).join('');
     PSY._info();
+    if (typeof MOCK_BUILDER !== 'undefined') MOCK_BUILDER.render();
   },
   all(){ document.querySelectorAll('#psy-levels input:not(:disabled)').forEach(c=>c.checked=true); PSY._info(); },
   none(){ document.querySelectorAll('#psy-levels input').forEach(c=>c.checked=false); PSY._info(); },

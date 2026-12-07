@@ -451,7 +451,10 @@ const QUIZ = {
     QUIZ._palFilter = 'all';
     const isWeekly = !!(scope && scope.weeklyId);
     const reviewMode = !!(scope && scope.weeklyReviewMode);
-    const effectiveShuffle = isWeekly ? false : doShuffle;
+    const sections = (mode === 'exam' && !reviewMode && scope && Array.isArray(scope.sections) && scope.sections.length)
+      ? scope.sections.map(s => Object.assign({}, s, { completed: false, spentSec: 0 }))
+      : null;
+    const effectiveShuffle = (isWeekly || sections) ? false : doShuffle;
 
     const presetAnswers = reviewMode && scope.weeklyAttempt
       ? (scope.weeklyAttempt.answers || []).slice()
@@ -464,7 +467,12 @@ const QUIZ = {
       ? QUIZ_T('{mode} — {n} questions · {ch}', { mode: modeLabel, n: qsArr.length, ch: chapterName || 'Study' })
       : QUIZ_T('{mode} — 1 question · {ch}', { mode: modeLabel, ch: chapterName || 'Study' }), 2500);
 
-    const examSeconds = (mode==='exam' && !reviewMode) ? qsArr.length*90 : 0;
+    if (mode === 'exam' && !reviewMode && typeof POMODORO !== 'undefined') POMODORO.pauseIfExam();
+
+    const examSeconds = sections
+      ? Math.max(60, Math.round((sections[0].mins || 10) * 60))
+      : ((mode==='exam' && !reviewMode) ? qsArr.length*90 : 0);
+    if (sections && sections[0]) sections[0].startedAt = Date.now();
     S.quiz = {
       qs: effectiveShuffle ? shuf(qsArr) : [...qsArr],
       ans: (presetAnswers && presetAnswers.length === qsArr.length)
@@ -475,6 +483,7 @@ const QUIZ = {
       left: examSeconds,
       examEndAt: mode==='exam' ? Date.now() + examSeconds*1000 : 0,
       examTotal: mode==='exam' ? examSeconds : 0, warned: [],
+      sections, sectionIdx: 0,
       active:true, ch: chapterName||'Study', scope, skipped:new Set(), shown:new Set(),
       startedAt: Date.now(), conf: {},
       run: 0, bestRun: 0, bestRunBefore: (S.prog && Number(S.prog.bestRun)) || 0,
@@ -588,7 +597,18 @@ const QUIZ = {
       if(S.quiz.mode==='exam'){
         S.quiz.left = Math.max(0, Math.round((S.quiz.examEndAt - Date.now())/1000));
         const tEl=document.getElementById('ex-tmr'); if(tEl) tEl.textContent=fmt(S.quiz.left);
-        if(S.quiz.left<=0){ toast(QUIZ_T('⏰ Time\'s up!')); QUIZ.submitExam(); return; }
+        if(S.quiz.left<=0){
+          if(Array.isArray(S.quiz.sections) && S.quiz.sectionIdx < S.quiz.sections.length - 1){
+            QUIZ.nextSection(true);
+            return;
+          }
+          if(Array.isArray(S.quiz.sections) && S.quiz.sections[S.quiz.sectionIdx]){
+            const curSec = S.quiz.sections[S.quiz.sectionIdx];
+            curSec.spentSec = Math.round((curSec.mins || 10) * 60);
+            curSec.completed = true;
+          }
+          toast(QUIZ_T('⏰ Time\'s up!')); QUIZ.submitExam(); return;
+        }
         QUIZ._timerWarn(S.quiz.left);
         if(S.quiz.left % 15 === 0) QUIZ._snapshotExam();
       } else {
@@ -617,13 +637,20 @@ const QUIZ = {
     el.textContent = ''; setTimeout(()=>{ el.textContent = msg; }, 50);
   },
   _exCurrent(){
-    const cards = document.querySelectorAll('#ex-qs .eqc');
-    for(let i=0;i<cards.length;i++){ if(cards[i].getBoundingClientRect().bottom > 110) return i; }
-    return Math.max(0, cards.length - 1);
+    const cards = Array.from(document.querySelectorAll('#ex-qs .eqc')).filter(c => !c.hidden);
+    for(let i=0;i<cards.length;i++){
+      if(cards[i].getBoundingClientRect().bottom > 110){
+        const idNum = parseInt(String(cards[i].id || '').replace('eqc-', ''), 10);
+        return Number.isFinite(idNum) ? idNum : i;
+      }
+    }
+    const last = cards[cards.length - 1];
+    if(last){ const idNum = parseInt(String(last.id || '').replace('eqc-', ''), 10); return Number.isFinite(idNum) ? idNum : 0; }
+    return 0;
   },
   _exGo(qi){
     const c = document.getElementById('eqc-'+qi);
-    if(c){ c.scrollIntoView({block:'start', behavior:'smooth'}); const o = c.querySelector('.eo'); if(o) o.focus({preventScroll:true}); }
+    if(c && !c.hidden){ c.scrollIntoView({block:'start', behavior:'smooth'}); const o = c.querySelector('.eo'); if(o) o.focus({preventScroll:true}); }
   },
 
   toggleMark(qi){
@@ -655,10 +682,13 @@ const QUIZ = {
     const marked = S.quiz.marked || new Set();
     const filter = QUIZ._palFilter || 'all';
     const counts = QUIZ._palCounts();
+    const secs = Array.isArray(S.quiz.sections) ? S.quiz.sections : null;
+    const activeSec = secs ? secs[S.quiz.sectionIdx || 0] : null;
     const entries = S.quiz.qs.map((q, i) => {
+      const inSec = !activeSec || (i >= activeSec.start && i < activeSec.start + activeSec.count);
       const done = S.quiz.ans[i] !== null && S.quiz.ans[i] !== undefined;
-      return { q, i, done, marked: marked.has(i) };
-    });
+      return { q, i, done, marked: marked.has(i), inSec };
+    }).filter(x => x.inSec);
     const visible = entries.filter(x => filter === 'all' ||
       (filter === 'unanswered' && !x.done) ||
       (filter === 'answered' && x.done) ||
@@ -677,7 +707,10 @@ const QUIZ = {
       (filter === 'marked' ? 'No marked questions yet — flag a question on the paper to review it here.' :
        filter === 'unanswered' ? 'Everything is answered. Submit when you are ready.' :
        filter === 'answered' ? 'No answers yet. Tap an option on the paper to begin.' : 'No questions to show.') + '</p>';
-    const html =
+    const secHead = activeSec
+      ? `<p class="t-cap mb2"><b>${esc(activeSec.title)}</b> (Section ${(S.quiz.sectionIdx || 0) + 1} of ${secs.length})</p>`
+      : '';
+    const html = secHead +
       `<div class="chg-tabs" role="group" aria-label="Filter the question grid" style="margin-bottom:var(--sp-3)">` +
         tab('all', 'All') + tab('unanswered', 'Unanswered') + tab('marked', 'Marked') + tab('answered', 'Answered') +
       `</div>` +
@@ -709,6 +742,8 @@ const QUIZ = {
          student's place even though every answer is kept. */
       idx: Math.max(0, Number(S.quiz.idx) || 0),
       scope: S.quiz.scope || null,
+      sections: S.quiz.sections || null,
+      sectionIdx: Number(S.quiz.sectionIdx) || 0,
       startedAt: S.quiz.startedAt || now,
       savedAt: now
     };
@@ -801,19 +836,25 @@ const QUIZ = {
     };
   },
   _resumeSnapshot(snap, adjustedLeft){
-    const originalTotal = (snap.qs.length * 90);
+    const sections = Array.isArray(snap.sections) ? snap.sections : null;
+    const sectionIdx = Math.max(0, Math.min(Number(snap.sectionIdx) || 0, sections ? sections.length - 1 : 0));
+    const curSec = sections ? sections[sectionIdx] : null;
+    const originalTotal = curSec ? Math.round((curSec.mins || 10) * 60) : (snap.qs.length * 90);
     const spentBeforeSnap = Math.max(0, originalTotal - (snap.left||0));
     const startedAt = snap.startedAt || (snap.savedAt - spentBeforeSnap*1000) || Date.now();
+    if (curSec) curSec.startedAt = Date.now() - Math.max(0, originalTotal - adjustedLeft) * 1000;
     S.quiz = {
       qs: snap.qs, ans: snap.ans, mode:'exam',
       idx: Math.max(0, Math.min(Number(snap.idx) || 0, snap.qs.length - 1)), timer:null, elapsed:0,
       left: adjustedLeft,
       examEndAt: Date.now() + adjustedLeft*1000,
-      examTotal: (snap && snap.qs ? snap.qs.length : 0) * 90, warned: [],
+      examTotal: originalTotal, warned: [],
+      sections, sectionIdx,
       active:true, ch: snap.ch, skipped:new Set(), shown:new Set(),
       scope: snap.scope || null, startedAt,
       reviewOnly: false
     };
+    if (typeof POMODORO !== 'undefined') POMODORO.pauseIfExam();
     document.getElementById('quiz-wrap').style.display='';
     document.querySelectorAll('.view').forEach(e=>e.classList.remove('on'));
     document.getElementById('fc-wrap').style.display='none';
@@ -1340,6 +1381,7 @@ const QUIZ = {
   },
   fcFinish(){
     QUIZ._stopTimer();
+    if(typeof POMODORO !== 'undefined') POMODORO.pauseIfExam();
     S.quiz.active=false;
     if(S.quiz.reviewOnly){
       document.getElementById('quiz-wrap').style.display = 'none';
@@ -1350,11 +1392,95 @@ const QUIZ = {
     QUIZ._showResults();
   },
 
+  _renderSectionStrip(){
+    const slot = document.getElementById('ex-sec-slot');
+    if(!slot) return;
+    const secs = Array.isArray(S.quiz.sections) ? S.quiz.sections : null;
+    if(!secs || !secs.length){ slot.innerHTML = ''; return; }
+    const idx = S.quiz.sectionIdx || 0;
+    const cur = secs[idx];
+    const hasNext = idx < secs.length - 1;
+    slot.innerHTML =
+      '<div class="ex-sec-strip">' +
+        '<div class="ex-sec-steps">' +
+          secs.map((s, si) => {
+            const st = si < idx ? 'is-done' : si === idx ? 'is-active' : 'is-locked';
+            const icon = si < idx ? 'ph-check-circle' : si === idx ? 'ph-timer' : 'ph-lock-simple';
+            return '<div class="ex-sec-step ' + st + '">' +
+              '<i class="ph ' + icon + '" aria-hidden="true"></i>' +
+              '<span>' + esc(s.title) + ' (' + s.count + 'Q)</span>' +
+            '</div>';
+          }).join('') +
+        '</div>' +
+        (hasNext
+          ? '<button type="button" class="btn btn-sm btn-solid" data-on-click="QUIZ.nextSection(false)">' + esc(QUIZ_T('Finish section')) + ' <i class="ph ph-arrow-right"></i></button>'
+          : '') +
+      '</div>';
+    const chip = document.getElementById('ex-chip');
+    if(chip && cur) chip.textContent = cur.title + ' — ' + S.quiz.ch;
+  },
+
+  _applySectionVisibility(){
+    const secs = Array.isArray(S.quiz.sections) ? S.quiz.sections : null;
+    if(!secs || !secs.length) return;
+    const cur = secs[S.quiz.sectionIdx || 0];
+    if(!cur) return;
+    document.querySelectorAll('#ex-qs .eqc').forEach(card => {
+      const qi = parseInt(String(card.id || '').replace('eqc-', ''), 10);
+      card.hidden = !(qi >= cur.start && qi < cur.start + cur.count);
+    });
+  },
+
+  async nextSection(auto){
+    const secs = Array.isArray(S.quiz.sections) ? S.quiz.sections : null;
+    if(!secs) return;
+    const idx = S.quiz.sectionIdx || 0;
+    if(idx >= secs.length - 1) return;
+    const cur = secs[idx];
+
+    if(!auto){
+      let unanswered = 0;
+      for(let i = cur.start; i < cur.start + cur.count; i++){
+        if(S.quiz.ans[i] === null || S.quiz.ans[i] === undefined) unanswered++;
+      }
+      const ok = await ASK.confirm({
+        title: QUIZ_T('Lock this section and move on?'),
+        body: unanswered
+          ? QUIZ_T('{n} questions in {name} are still unanswered. Locked sections cannot be reopened.', { n: unanswered, name: cur.title })
+          : QUIZ_T('Move to the next section now? Locked sections cannot be reopened.'),
+        ok: QUIZ_T('Next section')
+      });
+      if(!ok) return;
+    }
+
+    const totalSec = Math.round((cur.mins || 10) * 60);
+    cur.spentSec = auto ? totalSec : Math.max(1, totalSec - (Number(S.quiz.left) || 0));
+    cur.completed = true;
+
+    S.quiz.sectionIdx = idx + 1;
+    const nextSec = secs[S.quiz.sectionIdx];
+    nextSec.startedAt = Date.now();
+    const nextSecTime = Math.max(60, Math.round((nextSec.mins || 10) * 60));
+    S.quiz.left = nextSecTime;
+    S.quiz.examTotal = nextSecTime;
+    S.quiz.examEndAt = Date.now() + nextSecTime * 1000;
+    S.quiz.warned = [];
+
+    QUIZ._renderSectionStrip();
+    QUIZ._applySectionVisibility();
+    QUIZ._updateSkippedNav();
+    QUIZ._snapshotExam(true);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    toast(QUIZ_T(auto ? 'Time up for {prev} — started {next}.' : 'Started {next}.', { prev: cur.title, next: nextSec.title }));
+    QUIZ._announce(nextSec.title);
+  },
+
   _renderExam(){
     document.getElementById('ex-chip').textContent = '📝 ' + S.quiz.ch;
     document.getElementById('ex-tmr').textContent = fmt(S.quiz.left);
+    QUIZ._renderSectionStrip();
     const el = document.getElementById('ex-qs');
-    
+
     requestAnimationFrame(() => {
       el.innerHTML = S.quiz.qs.map((q,qi)=>{
         const savedAns = S.quiz.ans[qi];
@@ -1366,7 +1492,6 @@ const QUIZ = {
           ${qImgHtml(q)}
           ${q.options.map((opt,oi)=>{
             const sel = savedAns===oi;
-            // Changed to <button> for better accessibility
             return `<button type="button" class="eo${sel?' sel':''}" aria-pressed="${sel}" aria-label="Option ${String.fromCharCode(65+oi)}: ${esc(opt)}" data-on-click="QUIZ.exAnswer(${qi},${oi})" data-on-keydown="ACT.enterOrSpace(event)&&QUIZ.exAnswer(${qi},${oi})" id="eo-${qi}-${oi}" style="width:100%;text-align:left;font-family:inherit;background:inherit;border:inherit;color:inherit;padding:inherit;margin:inherit;display:flex;align-items:center;">
               <div class="ok">${String.fromCharCode(65+oi)}</div><div>${esc(opt)}</div>
             </button>`;
@@ -1374,6 +1499,7 @@ const QUIZ = {
           <button type="button" class="ex-clear" id="ex-clear-${qi}" data-on-click="QUIZ.clearAnswer(${qi})" aria-label="Clear response for question ${qi+1}"${savedAns===null||savedAns===undefined?' hidden':''}><i class="ph ph-eraser"></i> Clear response</button>
         </div>
       `}).join('');
+      QUIZ._applySectionVisibility();
       renderMath(el);
       const answeredCount = S.quiz.ans.filter(a=>a!==null).length;
       document.getElementById('ex-ctr').textContent = `${answeredCount}/${S.quiz.qs.length}`;
@@ -1424,13 +1550,13 @@ const QUIZ = {
   },
   jumpToUnanswered(){
     if(!S.quiz || !S.quiz.qs) return;
-    const total = S.quiz.qs.length;
-    const cards = S.quiz.qs.map((_,i)=>document.getElementById('eqc-'+i)).filter(Boolean);
+    const cards = Array.from(document.querySelectorAll('#ex-qs .eqc')).filter(c => !c.hidden);
+    const idxs = cards.map(c => parseInt(String(c.id || '').replace('eqc-', ''), 10)).filter(Number.isFinite);
     const viewTop = window.scrollY + 80;
-    let startFrom = 0;
-    for(let i=0;i<cards.length;i++){ if(cards[i].offsetTop > viewTop){ startFrom = i; break; } }
-    for(let step=0; step<total; step++){
-      const idx = (startFrom + step) % total;
+    let startPos = 0;
+    for(let i=0;i<cards.length;i++){ if(cards[i].offsetTop > viewTop){ startPos = i; break; } }
+    for(let step=0; step<idxs.length; step++){
+      const idx = idxs[(startPos + step) % idxs.length];
       if(S.quiz.ans[idx]===null){
         document.getElementById('eqc-'+idx)?.scrollIntoView({behavior:'smooth', block:'center'});
         return;
@@ -1464,6 +1590,14 @@ const QUIZ = {
         if (!ok) return;
       }
 
+      if(Array.isArray(S.quiz.sections) && S.quiz.sections[S.quiz.sectionIdx || 0]){
+        const curSec = S.quiz.sections[S.quiz.sectionIdx || 0];
+        if (!curSec.completed) {
+          const totalSec = Math.round((curSec.mins || 10) * 60);
+          curSec.spentSec = Math.max(1, totalSec - (Number(S.quiz.left) || 0));
+          curSec.completed = true;
+        }
+      }
       QUIZ._stopTimer();
       QUIZ._clearExamSnapshot();
       S.quiz.active = false;
@@ -1707,6 +1841,42 @@ const QUIZ = {
     }
 
     try {
+      const oldSec = document.getElementById('res-sections');
+      if (oldSec) oldSec.remove();
+      if (Array.isArray(S.quiz.sections) && S.quiz.sections.length) {
+        const sRows = S.quiz.sections.map(sec => {
+          let scCor = 0, scWr = 0, scSk = 0;
+          for (let i = sec.start; i < sec.start + sec.count; i++) {
+            const q = S.quiz.qs[i], a = S.quiz.ans[i];
+            if (!q) continue;
+            if (a === null || a === undefined) scSk++;
+            else if (isOk(a, q.correct)) scCor++;
+            else scWr++;
+          }
+          const acc = sec.count ? Math.round((scCor / sec.count) * 100) : 0;
+          const timeUsed = sec.spentSec ? fmt(sec.spentSec) : '00:00';
+          return '<tr>' +
+            '<td>' + esc(sec.title) + '</td>' +
+            '<td class="num" style="text-align:center">' + sec.count + '</td>' +
+            '<td class="num" style="text-align:center;color:var(--success)">' + scCor + '</td>' +
+            '<td class="num" style="text-align:center;color:var(--danger)">' + scWr + '</td>' +
+            '<td class="num" style="text-align:center">' + scSk + '</td>' +
+            '<td class="num" style="text-align:center">' + timeUsed + '</td>' +
+            '<td class="num" style="text-align:right;font-weight:700">' + acc + '%</td>' +
+          '</tr>';
+        }).join('');
+        const secEl = document.createElement('div');
+        secEl.id = 'res-sections';
+        secEl.innerHTML =
+          '<h3 class="t-t3" style="margin:var(--sp-4) 0 var(--sp-2)"><i class="ph ph-exam"></i> ' + esc(QUIZ_T('Section performance')) + '</h3>' +
+          '<div class="table-wrap" style="margin-bottom:var(--sp-3)"><table>' +
+            '<thead><tr><th>Section</th><th style="text-align:center">Q</th><th style="text-align:center">Right</th><th style="text-align:center">Wrong</th><th style="text-align:center">Blank</th><th style="text-align:center">Time</th><th style="text-align:right">Accuracy</th></tr></thead>' +
+            '<tbody>' + sRows + '</tbody>' +
+          '</table></div>';
+        const stats = document.getElementById('res-stats');
+        if (stats && stats.parentNode) stats.parentNode.insertBefore(secEl, stats.nextSibling);
+      }
+
       const oldBlock = document.querySelector('#view-results .chapter-breakdown, .chapter-breakdown');
       if (oldBlock) oldBlock.remove();
       if (isLoksewa) {
@@ -2014,6 +2184,34 @@ const QUIZ = {
         }
       }
     }
+  },
+  shortcuts(){
+    const isExam = S.quiz && S.quiz.mode === 'exam';
+    const row = (keys, label) =>
+      '<div class="ks-row"><span class="ks-keys">' + keys.map(k => '<kbd>' + esc(k) + '</kbd>').join(' ') + '</span><span>' + esc(QUIZ_T(label)) + '</span></div>';
+    const body = isExam
+      ? '<div class="ks-list">' +
+          row(['1', '–', '5'], 'Choose option A–E on visible question') +
+          row(['C'], 'Clear selected response') +
+          row(['M'], 'Mark question for review') +
+          row(['N', '/', 'P'], 'Next / previous question') +
+          row(['G'], 'Open question grid') +
+          row(['?'], 'Open shortcut help') +
+          row(['Esc'], 'Exit exam') +
+        '</div>'
+      : '<div class="ks-list">' +
+          row(['1', '–', '5'], 'Choose option (or A–E)') +
+          row(['Enter'], 'Advance to next question') +
+          row(['←', '→'], 'Move to previous / next question') +
+          row(['N'], 'Jump to next unanswered question') +
+          row(['B'], 'Save / bookmark question') +
+          row(['F'], 'Flag / add to review') +
+          row(['R'], 'Open Engineering formula drawer') +
+          row(['P'], 'Toggle Pomodoro focus timer') +
+          row(['?'], 'Open shortcut help') +
+          row(['Esc'], 'Quit session') +
+        '</div>';
+    openMod(QUIZ_T('Quiz keyboard shortcuts'), body);
   }
 };
 
@@ -2025,16 +2223,20 @@ document.addEventListener('keydown', e=>{
   if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
   if(e.key==='Escape'){ if(S.quiz.active) QUIZ.quit(); return; }
   if(e.ctrlKey || e.metaKey || e.altKey) return;
+  if(e.key === '?'){ e.preventDefault(); QUIZ.shortcuts(); return; }
   if(S.quiz.reviewOnly) return;
   if(S.quiz.mode==='exam'){
     const cur = QUIZ._exCurrent(), n = S.quiz.qs.length, k = e.key.toLowerCase();
     if(['1','2','3','4','5'].includes(k)){ const i = Number(k)-1; if(S.quiz.qs[cur]?.options[i]!==undefined){ e.preventDefault(); QUIZ.exAnswer(cur, i); } }
     else if(k==='c'){ QUIZ.clearAnswer(cur); }
     else if(k==='m'){ QUIZ.toggleMark(cur); }
+    else if(k==='g'){ e.preventDefault(); QUIZ.showPalette(); }
     else if(k==='n'){ if(cur < n-1) QUIZ._exGo(cur+1); }
     else if(k==='p'){ if(cur > 0) QUIZ._exGo(cur-1); }
     return;
-  }    if(S.quiz.mode!=='exam'){
+  }
+  if(S.quiz.mode!=='exam'){
+    const k = e.key.toLowerCase();
     if(e.key==='ArrowRight') QUIZ.fcNav(1);
     if(e.key==='ArrowLeft') QUIZ.fcNav(-1);
     if(e.key==='Enter'){
@@ -2044,7 +2246,11 @@ document.addEventListener('keydown', e=>{
       if(answered){ e.preventDefault(); QUIZ.fcNav(1); }
       return;
     }
-    if(e.key === 'n' || e.key === 'N'){ e.preventDefault(); QUIZ.fcNextUnanswered(); return; }
+    if(k === 'n'){ e.preventDefault(); QUIZ.fcNextUnanswered(); return; }
+    if(k === 'b'){ e.preventDefault(); QUIZ._star(); return; }
+    if(k === 'f'){ e.preventDefault(); const q = S.quiz.qs[S.quiz.idx]; if(q && typeof REV !== 'undefined'){ REV.toggle('fl', q); QUIZ._renderFlashcard(); } return; }
+    if(k === 'r'){ e.preventDefault(); if(typeof FORMULAS !== 'undefined') FORMULAS.open(); return; }
+    if(k === 'p'){ e.preventDefault(); if(typeof POMODORO !== 'undefined') POMODORO.togglePopover(); return; }
     if(['1','2','3','4','5'].includes(e.key)){
       const i=Number(e.key)-1;
       if(S.quiz.qs[S.quiz.idx]?.options[i]!==undefined) QUIZ.fcAnswer(i);

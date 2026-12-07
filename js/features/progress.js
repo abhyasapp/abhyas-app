@@ -248,6 +248,7 @@ const PROG = {
   },
 
   render(){
+    if (typeof READINESS !== 'undefined') READINESS.render();
     PROG.renderPredict();
     PROG.renderCalibration();
 

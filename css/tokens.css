@@ -51,6 +51,12 @@
   /* focus */
   --focus:#1E7A4C;
   --selection:rgba(30,122,76,.18);
+  --field-bg:#FFFFFF;
+  --field-border:rgba(21,32,26,.16);
+  --field-border-hover:rgba(21,32,26,.28);
+  --focus-ring:0 0 0 3px rgba(30,122,76,.16);
+  --danger-ring:0 0 0 3px rgba(178,48,41,.16);
+  --card-hover-border:rgba(21,32,26,.15);
   /* fonts */
   --font:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;
   --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
@@ -152,6 +158,12 @@
   --violet:#9B7DF0;  --violet-ink:#B5A0F6;  --violet-soft:rgba(155,125,240,.14); --violet-line:rgba(155,125,240,.32);
   --focus:#46C46E;
   --selection:rgba(70,196,110,.24);
+  --field-bg:#0C111C;
+  --field-border:rgba(255,255,255,.14);
+  --field-border-hover:rgba(255,255,255,.26);
+  --focus-ring:0 0 0 3px rgba(70,196,110,.22);
+  --danger-ring:0 0 0 3px rgba(244,96,109,.22);
+  --card-hover-border:rgba(255,255,255,.16);
   --sh-1:0 1px 2px rgba(0,0,0,.45);
   --sh-2:0 4px 18px rgba(0,0,0,.50);
   --sh-3:0 12px 34px rgba(0,0,0,.60);

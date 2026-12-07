@@ -59,9 +59,10 @@ const LEVEL7_TOPIC_MARKS = [
   { name: 'Professional Practices',   marks: 3, rank: 9, match: /professional/ }
 ];
 
+const _loksewaIdent = v => /^[A-Za-z0-9_.-]{1,40}$/.test(String(v));
+
 function loksewaTopicScheme(chapters) {
-  const ident = v => /^[A-Za-z0-9_.-]{1,40}$/.test(String(v));
-  const list = (Array.isArray(chapters) ? chapters : []).filter(c => c && ident(c.id));
+  const list = (Array.isArray(chapters) ? chapters : []).filter(c => c && _loksewaIdent(c.id));
   if (!list.length) return null;
   const norm = t => ' ' + String(t == null ? '' : t).toLowerCase()
     .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
@@ -120,15 +121,14 @@ function normalizeLoksewaScheme(raw) {
   try {
     const o = (typeof raw === 'string') ? JSON.parse(raw || 'null') : raw;
     if (!o || !Array.isArray(o.groups)) return defaultLoksewaScheme();
-    const ident = v => /^[A-Za-z0-9_.-]{1,40}$/.test(String(v));
     const groups = [];
     o.groups.slice(0, 20).forEach(g => {
       if (!g) return;
       const name = String(g.name == null ? '' : g.name).replace(/\s+/g, ' ').trim().slice(0, 60);
       const marks = Math.round(Number(g.marks));
       const level = String(g.level == null ? '' : g.level).trim();
-      if (!name || !isFinite(marks) || marks < 1 || marks > 100 || !ident(level)) return;
-      const chapters = (Array.isArray(g.chapters) ? g.chapters : []).map(String).filter(ident).slice(0, 60);
+      if (!name || !isFinite(marks) || marks < 1 || marks > 100 || !_loksewaIdent(level)) return;
+      const chapters = (Array.isArray(g.chapters) ? g.chapters : []).map(String).filter(_loksewaIdent).slice(0, 60);
       groups.push({ key: 'g' + groups.length, name, marks, level, chapters });
     });
     const total = groups.reduce((n, g) => n + g.marks, 0);

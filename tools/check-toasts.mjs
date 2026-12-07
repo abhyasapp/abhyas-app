@@ -55,7 +55,7 @@ export function baseline() {
   try {
     const v = JSON.parse(fs.readFileSync(BASELINE, 'utf8'));
     return Number(v.unwrappedToasts);
-  } catch (e) {
+  } catch {
     return null;
   }
 }

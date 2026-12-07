@@ -565,70 +565,10 @@ window.HOURLY = {
     else this._refreshBadge();
   },
 
-  // ── PDF prep ─────────────────────────────────────────────────────────
-  _readAsDataUrl(file){
-    return new Promise((res, rej) => {
-      const r = new FileReader();
-      r.onload  = () => res(r.result);
-      r.onerror = () => rej(new Error('Could not read that file.'));
-      r.readAsDataURL(file);
-    });
-  },
-  _imageToJpeg(file, maxSide, quality){
-    return new Promise((resolve, reject) => {
-      const url = URL.createObjectURL(file);
-      const img = new Image();
-      img.onload = () => {
-        let w = img.naturalWidth, h = img.naturalHeight;
-        const sc = Math.min(1, maxSide / Math.max(w, h));
-        w = Math.round(w * sc); h = Math.round(h * sc);
-        const c = document.createElement('canvas');
-        c.width = w; c.height = h;
-        const cx = c.getContext('2d');
-        cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h);
-        cx.drawImage(img, 0, 0, w, h);
-        URL.revokeObjectURL(url);
-        c.toBlob(b => b
-          ? b.arrayBuffer().then(buf => resolve({ bytes: new Uint8Array(buf), w, h }))
-          : reject(new Error('Could not process a photo.')), 'image/jpeg', quality);
-      };
-      img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('One photo could not be opened.')); };
-      img.src = url;
-    });
-  },
-  _loadPdfLib(){
-    if (window.PDFLib) return Promise.resolve(window.PDFLib);
-    return new Promise((res, rej) => {
-      const s = document.createElement('script');
-      s.src = 'vendor/pdf-lib/pdf-lib.min.js';
-      s.onload  = () => window.PDFLib ? res(window.PDFLib) : rej(new Error('PDF tools did not load.'));
-      s.onerror = () => rej(new Error('Could not load the PDF tools.'));
-      document.head.appendChild(s);
-    });
-  },
+  // ── PDF prep (delegates to shared helper in js/features/subj-pdf.js) ──
   async _prepareUpload(files){
-    const isPdf = f => /pdf/i.test(f.type || '') || /\.pdf$/i.test(f.name);
-    const isImg = f => /^image\//i.test(f.type || '');
-    if (files.length === 1 && isPdf(files[0])){
-      const f = files[0];
-      if (f.size > 8 * 1024 * 1024) throw new Error('PDF too large (max 8 MB).');
-      return { dataUrl: await this._readAsDataUrl(f), filename: f.name, size: f.size };
-    }
-    if (!files.every(isImg)) throw new Error('Choose one PDF, or one or more photos.');
-    if (files.length > 20)   throw new Error('Up to 20 photos at a time.');
-    const lib = await this._loadPdfLib();
-    const doc = await lib.PDFDocument.create();
-    for (const f of files){
-      const j   = await this._imageToJpeg(f, 1800, 0.78);
-      const emb = await doc.embedJpg(j.bytes);
-      const p   = doc.addPage([j.w, j.h]);
-      p.drawImage(emb, { x: 0, y: 0, width: j.w, height: j.h });
-    }
-    const out = await doc.save();
-    if (out.length > 8 * 1024 * 1024) throw new Error('Those photos are too large together.');
-    let bin = '';
-    for (let i = 0; i < out.length; i += 0x8000) bin += String.fromCharCode.apply(null, out.subarray(i, i + 0x8000));
-    return { dataUrl: 'data:application/pdf;base64,' + btoa(bin), filename: 'hourly-' + Date.now() + '.pdf', size: out.length };
+    if (typeof _prepareUpload !== 'function') throw new Error('PDF upload helper is not ready.');
+    return _prepareUpload(files, 'hourly');
   },
 
   // ── diagnostics / escape hatches ────────────────────────────────────

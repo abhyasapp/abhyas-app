@@ -4,6 +4,24 @@
 // PDF_ANNOTATE.open, SUBJ_STORE at call time only — those buttons work
 // once batch 3 ships. Save/regrade work now.
 
+const RUBRIC_CHIPS = ['Clear steps', 'Missing units', 'Good diagram', 'Review formula'];
+
+function _appendRubric(ns, id, text){
+  const el = $(ns + '-fb-' + id);
+  if (!el) return;
+  const cur = (el.value || '').trim();
+  if (!cur) el.value = text;
+  else if (!cur.toLowerCase().includes(text.toLowerCase())) el.value = cur + ' · ' + text;
+  el.focus();
+}
+
+function _gradeKey(ev, ns, id, marks){
+  if ((ev.ctrlKey || ev.metaKey) && ev.key === 'Enter') {
+    ev.preventDefault();
+    if (window[ns] && typeof window[ns].save === 'function') window[ns].save(id, marks);
+  }
+}
+
 function gradeCard(s, ns, defaultMarks, showQuestion){
   const graded = s.status === 'graded';
   const marks = s.questionMarks || defaultMarks;
@@ -11,7 +29,14 @@ function gradeCard(s, ns, defaultMarks, showQuestion){
   const hasPdf = !!(s.pdfUrl && typeof driveFileId === 'function' && driveFileId(s.pdfUrl));
   const replaced = !!s.pdfReplacedAt;
   const canGrade = ADMIN.can('subjective_grade');
-  return '<div class="sub-card' + (graded ? ' graded' : '') + '">' +
+  const rubricRow = !graded && canGrade
+    ? '<div class="rubric-chips" aria-label="Quick feedback chips">' +
+        RUBRIC_CHIPS.map(c =>
+          '<button type="button" class="rubric-chip" data-on-click="_appendRubric(\'' + ns + '\',\'' + id + '\',\'' + escAttrJs(c) + '\')">+ ' + esc(c) + '</button>'
+        ).join('') +
+      '</div>'
+    : '';
+  return '<div class="sub-card' + (graded ? ' graded' : '') + '" tabindex="0">' +
     '<div class="sub-top">' +
       '<div><div class="sub-user"><span class="avatar">' + esc(initials(s.username)) + '</span>' + esc(s.username) + '</div>' +
       '<div class="sub-meta"><span title="' + esc(fullTime(s.submittedAt)) + '">' + relTime(s.submittedAt) + '</span>' +
@@ -37,11 +62,12 @@ function gradeCard(s, ns, defaultMarks, showQuestion){
           '<span class="t-cap">by ' + esc(s.gradedBy || 'admin') + '</span>' +
           '<button class="btn btn-quiet btn-sm" style="margin-left:auto" data-on-click="' + ns + '.regrade(\'' + id + '\')"><i class="ph ph-pencil-simple"></i> Change score</button>'
         : '<label class="sr-only" for="' + ns + '-score-' + id + '">Score out of ' + marks + '</label>' +
-          '<input class="input grade-input" type="number" inputmode="decimal" step="0.5" min="0" max="' + marks + '" placeholder="0–' + marks + '" id="' + ns + '-score-' + id + '">' +
+          '<input class="input grade-input" type="number" inputmode="decimal" step="0.5" min="0" max="' + marks + '" placeholder="0–' + marks + '" id="' + ns + '-score-' + id + '" data-on-keydown="_gradeKey(event,\'' + ns + '\',\'' + id + '\',' + marks + ')">' +
           '<label class="sr-only" for="' + ns + '-fb-' + id + '">Feedback</label>' +
-          '<input class="input feedback-input" type="text" placeholder="Feedback for the student (optional)" id="' + ns + '-fb-' + id + '">' +
+          '<input class="input feedback-input" type="text" placeholder="Feedback for the student (Ctrl+Enter saves)" id="' + ns + '-fb-' + id + '" data-on-keydown="_gradeKey(event,\'' + ns + '\',\'' + id + '\',' + marks + ')">' +
           '<button class="btn btn-primary btn-sm" data-on-click="' + ns + '.save(\'' + id + '\',' + marks + ')">Save score</button>') +
     '</div>' +
+    rubricRow +
     (graded && s.feedback ? '<div class="sub-feedback">' + esc(s.feedback) + '</div>' : '') +
   '</div>';
 }
@@ -96,3 +122,5 @@ async function _regradeCommit(id, marks){
 }
 
 window._regradeCommit = _regradeCommit;
+window._appendRubric = _appendRubric;
+window._gradeKey = _gradeKey;

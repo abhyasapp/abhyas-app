@@ -117,4 +117,3 @@ const SUBJ = {
 };
 
 window.SUBJ = SUBJ;
-window.SUBJ_QUEUE = SUBJ_QUEUE;

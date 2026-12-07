@@ -123,6 +123,8 @@ const UI = {
         row('<kbd>' + mod + '</kbd> <kbd>R</kbd>', 'Refresh the current data') +
         row('<kbd>' + mod + '</kbd> <kbd>1</kbd>\u2013<kbd>9</kbd>', 'Jump to a section') +
         row('<kbd>?</kbd>', 'Show this list') +
+        row('<kbd>J</kbd> / <kbd>K</kbd>', 'Next or previous grading card or payment row') +
+        row('<kbd>Ctrl</kbd>+<kbd>↵</kbd>', 'Save grade from score/feedback field') +
         row('<kbd>Esc</kbd>', 'Close a dialog or menu') +
       '</div>', { wide:false });
   }
@@ -224,7 +226,44 @@ document.addEventListener('keydown', e => {
     if (e.key === 'r') { e.preventDefault(); ADMIN.refresh(); return; }
     const order = ['today','dashboard','users','payments','admins','weeklysets','subjective','qreports','logs'];
     const n = parseInt(e.key, 10);
-    if (n >= 1 && n <= order.length) { e.preventDefault(); UI.nav(order[n - 1]); }
+    if (n >= 1 && n <= order.length) { e.preventDefault(); UI.nav(order[n - 1]); return; }
+  }
+  if (!typing && !e.ctrlKey && !e.metaKey && !e.altKey && $('app')?.classList.contains('on')) {
+    const kl = e.key.toLowerCase();
+    if (kl === 'j' || kl === 'k') {
+      const sel = UI.current === 'subjective'
+        ? '#view-subjective [role="tabpanel"]:not([hidden]) .sub-card'
+        : UI.current === 'payments'
+        ? '#payments-body tr'
+        : '';
+      if (sel) {
+        const items = $$(sel);
+        if (items.length) {
+          e.preventDefault();
+          const curIdx = items.findIndex(el => el.classList.contains('kbd-focus'));
+          const nextIdx = kl === 'j'
+            ? (curIdx < 0 ? 0 : Math.min(items.length - 1, curIdx + 1))
+            : (curIdx < 0 ? 0 : Math.max(0, curIdx - 1));
+          items.forEach(el => el.classList.remove('kbd-focus'));
+          const target = items[nextIdx];
+          target.classList.add('kbd-focus');
+          target.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+          const focusEl = target.querySelector('.grade-input, .row-actions button, button');
+          if (focusEl && UI.current !== 'subjective') focusEl.focus({ preventScroll: true });
+          else if (target.focus) target.focus({ preventScroll: true });
+        }
+      }
+      return;
+    }
+    if (e.key === 'Enter' && UI.current === 'payments') {
+      const focused = document.querySelector('#payments-body tr.kbd-focus .cell-user, #payments-body tr.kbd-focus .row-actions button');
+      if (focused) { e.preventDefault(); focused.click(); }
+      return;
+    }
+    if (UI.current === 'payments' && ['1', '2', '3'].includes(kl) && !document.querySelector('.overlay.show, #palette.show')) {
+      const statuses = { '1': 'pending', '2': 'verified', '3': 'all' };
+      if (typeof PAYMENTS !== 'undefined') { PAYMENTS.filterBy(statuses[kl]); }
+    }
   }
 });
 

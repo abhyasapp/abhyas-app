@@ -306,6 +306,7 @@ const MISSED = {
           '<span>' + accuracy + '% accuracy</span></div>' +
         '</div>';
       }).join('');
+      if (typeof COHORT_HM !== 'undefined') COHORT_HM.render();
     } catch(e){
       box.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>' + esc(e.message) + '</span></div>';
     }
@@ -325,7 +326,70 @@ const MISSED = {
   }
 };
 
+const COHORT_HM = {
+  _rows(){
+    const list = MISSED.lastResults || [];
+    const byChap = new Map();
+    list.forEach(r => {
+      const meta = r.fileId ? CHAPTERS.metaFor(r.fileId) : null;
+      const lv = r.level || (meta && meta.level) || 'Other';
+      const ch = r.chapter || (meta && meta.chapter) || CHAPTERS.labelFor(r.fileId);
+      const key = lv + '||' + ch;
+      const cur = byChap.get(key) || { level: lv, chapter: ch, wrong: 0, total: 0, questions: 0, students: 0 };
+      cur.wrong += Number(r.wrong) || 0;
+      cur.total += Number(r.total) || 0;
+      cur.questions += 1;
+      cur.students = Math.max(cur.students, Number(r.uniqueStudents) || 0);
+      byChap.set(key, cur);
+    });
+    return [...byChap.values()]
+      .map(x => ({ ...x, wrongRate: x.total ? Math.round((x.wrong / x.total) * 100) : 0 }))
+      .sort((a, b) => b.wrongRate - a.wrongRate || b.wrong - a.wrong);
+  },
+  render(){
+    const box = $('cohort-heatmap');
+    if (!box) return;
+    const lvSel = $('cohort-level');
+    const qInput = $('cohort-search');
+    const rowsAll = this._rows();
+    if (lvSel && lvSel.options.length <= 1) {
+      [...new Set(rowsAll.map(r => r.level))].sort().forEach(l => {
+        lvSel.insertAdjacentHTML('beforeend', '<option value="' + escAttrJs(l) + '">' + esc(l) + '</option>');
+      });
+    }
+    const lv = (lvSel && lvSel.value) || '';
+    const q = ((qInput && qInput.value) || '').trim().toLowerCase();
+    const rows = rowsAll.filter(r => (!lv || r.level === lv) && (!q || r.chapter.toLowerCase().includes(q) || r.level.toLowerCase().includes(q)));
+    if (!rows.length) {
+      box.innerHTML = '<div class="empty"><i class="ph ph-squares-four"></i><div class="t">No chapter data yet</div>' +
+        '<div class="d">Cohort chapter error rates appear automatically once missed-question figures load.</div></div>';
+      return;
+    }
+    box.innerHTML = rows.slice(0, 18).map(r => {
+      const tone = r.wrongRate >= 65 ? 'bad' : r.wrongRate >= 45 ? 'mid' : 'ok';
+      return '<div class="cohort-hm-row">' +
+        '<div class="cohort-hm-info">' +
+          '<div class="cohort-hm-name">' + esc(r.chapter) + '</div>' +
+          '<div class="cohort-hm-sub">' + esc(r.level) + ' · ' + plural(r.questions, 'flagged question') + ' · ' + r.wrong + '/' + r.total + ' wrong</div>' +
+        '</div>' +
+        '<div class="cohort-hm-bar"><div class="cohort-hm-fill ' + tone + '" style="width:' + Math.min(100, r.wrongRate) + '%"></div></div>' +
+        '<div class="cohort-hm-val mono">' + r.wrongRate + '%</div>' +
+      '</div>';
+    }).join('');
+  },
+  exportCSV(){
+    const rows = this._rows();
+    if (!rows.length) return TOAST.show('Load the missed-question list first', 'warning');
+    ADMIN.downloadCSV(ADMIN.toCSV(
+      ['Level', 'Chapter', 'Flagged Questions', 'Wrong', 'Total', 'Error Rate %', 'Max Students'],
+      rows.map(r => [r.level, r.chapter, r.questions, r.wrong, r.total, r.wrongRate, r.students])
+    ), 'cohort_weak_topics.csv');
+    TOAST.show('Cohort heatmap CSV downloaded', 'success');
+  }
+};
+
 window.MAINTENANCE = MAINTENANCE;
 window.CHAPTERS    = CHAPTERS;
 window.TRENDS      = TRENDS;
 window.MISSED      = MISSED;
+window.COHORT_HM   = COHORT_HM;

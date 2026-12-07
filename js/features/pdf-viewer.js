@@ -107,14 +107,14 @@ background:#1f2426;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
 background:rgba(255,255,255,.06);color:inherit;font:inherit;font-size:.72rem;font-weight:600;cursor:pointer;line-height:1;
 display:inline-flex;align-items:center;justify-content:center;gap:.25rem;touch-action:manipulation}
 .pdfv button:hover:not(:disabled){background:rgba(255,255,255,.16)}
-.pdfv button.on{background:#2E8B57;border-color:#2E8B57;color:#fff}
+.pdfv button.on{background:#2E8B57;border-color:#53c987;color:#fff;box-shadow:0 0 0 1px rgba(127,214,165,.45)}
 .pdfv button:disabled{opacity:.35;cursor:not-allowed}
 .pdfv button:focus-visible,.pdfv input:focus-visible,.pdfv-scroll:focus-visible{outline:2px solid #7fd6a5;outline-offset:2px}
 .pdfv input{height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);
 color:inherit;font-family:inherit;font-size:16px;padding:0 .45rem}
 .pdfv input.pdfv-pgin{width:3.2rem;text-align:center;padding:0 .2rem}
 .pdfv-pgs{display:flex;align-items:center;gap:.25rem;font-size:.74rem;opacity:.95;white-space:nowrap}
-.pdfv-sep{width:1px;height:20px;background:rgba(255,255,255,.16);margin:0 .1rem}
+.pdfv-sep{width:1px;height:20px;background:rgba(255,255,255,.16);margin:0 .1rem;flex-shrink:0}
 .pdfv-zoom{min-width:2.9rem;text-align:center;font-size:.72rem;opacity:.85}
 .pdfv-scroll{flex:1;min-height:0;overflow:auto;position:relative;-webkit-overflow-scrolling:touch;
 touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
@@ -133,7 +133,7 @@ gap:.8rem;text-align:center;padding:1.5rem;font-size:.86rem;line-height:1.5}
 animation:pdfv-spin .8s linear infinite}
 @keyframes pdfv-spin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.pdfv-spin{animation-duration:2.4s}}
-.pdfv-ann{display:none;align-items:center;gap:.3rem;flex-wrap:wrap;padding:.3rem .5rem;
+.pdfv-ann{display:none;align-items:center;gap:.3rem;flex-wrap:wrap;padding:.25rem .45rem;
 background:#262c2e;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
 .pdfv.annotate .pdfv-ann{display:flex}
 .pdfv-swatch{width:22px;height:22px;min-width:22px;border-radius:50%;border:2px solid rgba(255,255,255,.35);
@@ -159,9 +159,13 @@ background:rgba(0,0,0,.35);color:inherit;font-family:inherit;font-size:16px;resi
 .pdfv-note-row{display:flex;gap:.4rem;justify-content:flex-end}
 @media(max-width:620px){
 .pdfv-hide-sm{display:none}
-.pdfv-title{flex-basis:100%;order:-1;font-size:.74rem;padding:0 .15rem}
-.pdfv-bar{padding:.3rem .4rem;gap:.25rem}
-.pdfv button{min-width:34px;height:34px;padding:0 .4rem}
+.pdfv-title{flex:0 0 100%;order:-1;font-size:.72rem;padding:0 .1rem;line-height:1.2}
+.pdfv-bar{padding:.25rem .35rem;gap:.2rem;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.pdfv-bar::-webkit-scrollbar{display:none}
+.pdfv-grp{flex-shrink:0}
+.pdfv button{min-width:30px;height:30px;padding:0 .35rem;font-size:.68rem}
+.pdfv-ann{padding:.22rem .35rem;gap:.22rem;overflow-x:auto;scrollbar-width:none}
+.pdfv-ann::-webkit-scrollbar{display:none}
 .pdfv-ann.collapsed .pdfv-more{display:none}
 }
 `;
@@ -339,7 +343,6 @@ function ensureUI() {
         '<button type="button" data-a="rotright" aria-label="Rotate right" title="Rotate right (&rarr;)">&#8594;</button>' +
       '</div>' +
       '<span class="pdfv-sep pdfv-hide-sm"></span>' +
-      '</div>' +
       '<div class="pdfv-grp">' +
         '<button type="button" data-a="fitpage" aria-label="Fit the whole page" title="Fit the whole page (0)">Page</button>' +
         '<button type="button" data-a="fitwidth" aria-label="Fit the page width" title="Fit the page width">Width</button>' +

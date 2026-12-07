@@ -423,44 +423,335 @@ window.CHAP_VERDICTS = {
 };
 
 window.HEATMAP = {
+  _lv: 'all',
+  _state: 'all',
+  _homeLv: 'all',
+  _homeState: 'all',
+  _homeSort: 'priority', // 'priority' | 'syllabus'
+  _homeAll: false,
+
+  setLevel(lv){
+    this._lv = lv || 'all';
+    this.render();
+  },
+
+  setState(st){
+    this._state = st || 'all';
+    this.render();
+  },
+
+  setHomeLevel(lv){
+    this._homeLv = lv || 'all';
+    this._homeAll = false;
+    this.renderDashboard();
+  },
+
+  setHomeState(st){
+    this._homeState = st || 'all';
+    this._homeAll = false;
+    this.renderDashboard();
+  },
+
+  toggleHomeSort(){
+    this._homeSort = this._homeSort === 'priority' ? 'syllabus' : 'priority';
+    this.renderDashboard();
+  },
+
+  toggleHomeAll(){
+    this._homeAll = !this._homeAll;
+    this.renderDashboard();
+  },
+
+  _collect(){
+    const levels = [['level7','Level 7 — Civil','L7'], ['level5','Level 5 — Diploma','L5'], ['gk','General Knowledge','GK']];
+    const stats = {};
+    (typeof CHAPSTATS !== 'undefined' ? CHAPSTATS.entries() : []).forEach(e => { stats[e.chapter] = e; });
+
+    let weakN = 0, needsN = 0, strongN = 0, untouchedN = 0;
+    const rows = [];
+    levels.forEach(([lv, name, shortLv]) => {
+      let chs = {};
+      try { chs = ChapterData.chapters(lv) || {}; } catch (e) { window.warnCaught && window.warnCaught('js/features/chapter-nav.js', e); }
+      Object.keys(chs).forEach(ch => {
+        const refs = (() => { try { return ChapterData.chapterFileRefs(lv, ch); } catch(e){ return []; } })();
+        if (!refs.length) return;
+        const label = ChapterData.chapterName(lv, ch);
+        const s = stats[label];
+        const acc = s ? s.accuracy : null;
+        let seen = 0, totalQ = 0;
+        refs.forEach(r => {
+          const c = S.cov && S.cov[r.fid];
+          if (c && c.a) seen += c.a;
+          if (S.fcount && S.fcount[r.fid]) totalQ += S.fcount[r.fid];
+        });
+        const cls = acc === null ? 'untouched' : acc >= 80 ? 'strong' : acc >= 60 ? 'needs' : 'weak';
+        if (cls === 'weak') weakN++;
+        else if (cls === 'needs') needsN++;
+        else if (cls === 'strong') strongN++;
+        else untouchedN++;
+
+        const missed = (typeof WRONGBY !== 'undefined') ? WRONGBY.countForChapter(lv, ch) : 0;
+        const covPct = totalQ > 0 ? Math.min(100, Math.round((seen / totalQ) * 100)) : 0;
+        rows.push({ lv, lvName: name, shortLv, ch, title: chs[ch], label, acc, seen, totalQ, covPct, cls, missed });
+      });
+    });
+    return { rows, levels, weakN, needsN, strongN, untouchedN };
+  },
+
+  renderDashboard(){
+    const box = document.getElementById('home-weak-heatmap');
+    if (!box || typeof ChapterData === 'undefined') return;
+
+    const { rows, weakN, needsN, strongN, untouchedN } = this._collect();
+    const rd = (typeof READINESS !== 'undefined' && READINESS.compute) ? READINESS.compute() : null;
+
+    const score = rd ? rd.score : 0;
+    const circ = 2 * Math.PI * 26;
+    const offset = circ * (1 - score / 100);
+    const ringTone = !rd ? 'is-idle' : score >= 70 ? 'is-ready' : score >= 50 ? 'is-mid' : 'is-weak';
+    const verdict = !rd
+      ? T('Baseline needed')
+      : score >= 75 ? T('Exam ready')
+      : score >= 55 ? T('Building readiness')
+      : T('Needs focused practice');
+
+    const lvRows = this._homeLv === 'all' ? rows : rows.filter(r => r.lv === this._homeLv);
+    const filtered = lvRows.filter(r => this._homeState === 'all' || r.cls === this._homeState);
+
+    const priorityRank = { weak: 0, needs: 1, strong: 2, untouched: 3 };
+    const ordered = this._homeSort === 'priority'
+      ? filtered.slice().sort((a, b) => {
+          const pa = priorityRank[a.cls], pb = priorityRank[b.cls];
+          if (pa !== pb) return pa - pb;
+          if (a.acc !== null && b.acc !== null) {
+            if (a.acc !== b.acc) return a.acc - b.acc;
+            return b.missed - a.missed;
+          }
+          return (b.totalQ || 0) - (a.totalQ || 0);
+        })
+      : filtered;
+
+    const cap = (!this._homeAll && ordered.length > 12) ? 12 : ordered.length;
+    const shown = ordered.slice(0, cap);
+
+    const topWeak = rows
+      .filter(r => r.cls === 'weak' || r.cls === 'needs')
+      .sort((a, b) => (a.acc ?? 100) - (b.acc ?? 100) || b.missed - a.missed)[0];
+
+    const ctaHtml = topWeak
+      ? '<button type="button" class="btn btn-solid hhm-cta" data-on-click="HEATMAP.drillChapter(\'' + escAttrJs(topWeak.lv) + '\',\'' + escAttrJs(topWeak.ch) + '\')">' +
+          '<i class="ph ph-target" aria-hidden="true"></i> ' + esc(T('Drill')) + ': ' + esc(topWeak.title) +
+        '</button>'
+      : '<button type="button" class="btn btn-solid hhm-cta" data-on-click="TODAY_PLAN.quick5()">' +
+          '<i class="ph ph-lightning" aria-hidden="true"></i> ' + esc(T('Quick 5 check')) +
+        '</button>';
+
+    const factorText = rd
+      ? T('Accuracy') + ' ' + rd.acc + '% · ' +
+        T('Syllabus coverage') + ' ' + rd.covPct + '% · ' +
+        T('Review health') + ' ' + rd.srsPct + '% · ' +
+        T('14-day pace') + ' ' + rd.pacePct + '%' +
+        (rd.provisional ? ' · ' + T('Provisional') : '')
+      : T('Answer 5 questions in any chapter to see your readiness score.');
+
+    const lvTabs = [['all','All levels'], ['level7','Level 7'], ['level5','Level 5'], ['gk','GK']].map(([id, lbl]) =>
+      '<button type="button" class="' + (this._homeLv === id ? 'active' : '') + '" aria-pressed="' + (this._homeLv === id) + '" data-on-click="HEATMAP.setHomeLevel(\'' + id + '\')">' + esc(T(lbl)) + '</button>'
+    ).join('');
+
+    const stTabs = [
+      ['all', T('All') + ' (' + lvRows.length + ')'],
+      ['weak', T('Weak') + ' (' + lvRows.filter(r => r.cls === 'weak').length + ')'],
+      ['needs', T('Needs work') + ' (' + lvRows.filter(r => r.cls === 'needs').length + ')'],
+      ['strong', T('Strong') + ' (' + lvRows.filter(r => r.cls === 'strong').length + ')'],
+      ['untouched', T('Unstarted') + ' (' + lvRows.filter(r => r.cls === 'untouched').length + ')']
+    ].map(([id, lbl]) =>
+      '<button type="button" class="mtab' + (this._homeState === id ? ' active' : '') + '" aria-pressed="' + (this._homeState === id) + '" data-on-click="HEATMAP.setHomeState(\'' + id + '\')">' + esc(lbl) + '</button>'
+    ).join('');
+
+    const tilesHtml = shown.length
+      ? '<div class="hhm-grid">' + shown.map(r => {
+          const stateLbl = r.cls === 'strong' ? T('Strong') : r.cls === 'needs' ? T('Needs work') : r.cls === 'weak' ? T('Weak') : T('Not started');
+          const fillPct = r.acc !== null ? r.acc : r.covPct;
+          const canDrill = r.missed > 0 || (r.acc !== null && r.acc < 80);
+          return '<div class="hhm-tile hm-' + r.cls + '">' +
+            '<button type="button" class="hhm-tile-main" data-on-click="HEATMAP.go(\'' + escAttrJs(r.lv) + '\',\'' + escAttrJs(r.ch) + '\')">' +
+              '<div class="hhm-tile-top">' +
+                '<span class="hhm-state">' + esc(stateLbl) + '</span>' +
+                '<span class="hhm-acc mono">' + (r.acc !== null ? r.acc + '%' : '—') + '</span>' +
+              '</div>' +
+              '<span class="hhm-name">' + esc(r.title) + '</span>' +
+              '<span class="hhm-bar" aria-hidden="true"><i style="width:' + Math.max(r.acc === null ? 0 : 6, fillPct) + '%"></i></span>' +
+              '<div class="hhm-tile-meta">' +
+                '<span>' + esc(r.shortLv) + ' · ' + (r.acc === null ? esc(r.totalQ ? (r.totalQ + ' Q') : T('Not started')) : (r.seen + ' Q' + (r.missed ? ' · ' + r.missed + ' ' + esc(T('weak')) : ''))) + '</span>' +
+              '</div>' +
+            '</button>' +
+            (canDrill
+              ? '<button type="button" class="btn btn-sm btn-quiet hhm-drill" data-on-click="HEATMAP.drillChapter(\'' + escAttrJs(r.lv) + '\',\'' + escAttrJs(r.ch) + '\')"><i class="ph ph-target" aria-hidden="true"></i> ' + esc(T('Drill 10')) + '</button>'
+              : '') +
+          '</div>';
+        }).join('') + '</div>'
+      : '<div class="empty"><p>' + esc(T('No chapters match this filter.')) + '</p></div>';
+
+    const moreHtml = ordered.length > 12
+      ? '<div class="hhm-more"><button type="button" class="btn btn-sm btn-quiet" data-on-click="HEATMAP.toggleHomeAll()">' +
+          esc(this._homeAll ? T('Show top 12') : (T('Show all') + ' (' + ordered.length + ')')) +
+        '</button></div>'
+      : '';
+
+    box.innerHTML =
+      '<div class="card-hd hhm-hd">' +
+        '<div>' +
+          '<h2 id="home-hm-h"><i class="ph ph-squares-four" aria-hidden="true"></i> ' + esc(T('Weak-topic heatmap')) + '</h2>' +
+          '<p class="t-cap hhm-summary">' +
+            weakN + ' ' + esc(T('weak')) + ' · ' +
+            needsN + ' ' + esc(T('Needs work').toLowerCase()) + ' · ' +
+            strongN + ' ' + esc(T('strong')) + ' · ' +
+            untouchedN + ' ' + esc(T('Not started').toLowerCase()) +
+          '</p>' +
+        '</div>' +
+        '<a class="quiet-btn hhm-link" href="#progress/heatmap">' + esc(T('Full trends')) + ' <i class="ph ph-arrow-right" aria-hidden="true"></i></a>' +
+      '</div>' +
+
+      '<div class="hhm-ready">' +
+        '<div class="hhm-ring ' + ringTone + '" role="img" aria-label="' + esc(T('Exam readiness')) + ': ' + score + '%">' +
+          '<svg viewBox="0 0 64 64" width="64" height="64" aria-hidden="true">' +
+            '<circle class="hhm-ring-bg" cx="32" cy="32" r="26"></circle>' +
+            '<circle class="hhm-ring-fg" cx="32" cy="32" r="26" stroke-dasharray="' + circ.toFixed(2) + '" stroke-dashoffset="' + offset.toFixed(2) + '"></circle>' +
+          '</svg>' +
+          '<span class="hhm-ring-val mono">' + score + '%</span>' +
+        '</div>' +
+        '<div class="hhm-ready-info">' +
+          '<div class="hhm-ready-title">' + esc(T('Exam readiness')) + ': <b>' + esc(verdict) + '</b></div>' +
+          '<div class="hhm-ready-sub">' + esc(factorText) + '</div>' +
+        '</div>' +
+        '<div class="hhm-ready-act">' + ctaHtml + '</div>' +
+      '</div>' +
+
+      '<div class="hhm-controls">' +
+        '<div class="chg-tabs hhm-lv-tabs" role="group" aria-label="Filter dashboard heatmap by level">' + lvTabs + '</div>' +
+        '<div class="hhm-subbar">' +
+          '<div class="mtabs hhm-st-tabs" role="group" aria-label="Filter dashboard heatmap by status">' + stTabs + '</div>' +
+          '<button type="button" class="btn btn-sm btn-quiet hhm-sort" data-on-click="HEATMAP.toggleHomeSort()">' +
+            '<i class="ph ph-sort-descending" aria-hidden="true"></i> ' + esc(this._homeSort === 'priority' ? T('Weakest first') : T('Syllabus order')) +
+          '</button>' +
+        '</div>' +
+        '<div class="hhm-legend" aria-label="Heatmap color key">' +
+          '<span class="hhm-key"><i class="hhm-swatch hm-weak" aria-hidden="true"></i> ' + esc(T('Weak')) + ' &lt;60%</span>' +
+          '<span class="hhm-key"><i class="hhm-swatch hm-needs" aria-hidden="true"></i> ' + esc(T('Needs work')) + ' 60–79%</span>' +
+          '<span class="hhm-key"><i class="hhm-swatch hm-strong" aria-hidden="true"></i> ' + esc(T('Strong')) + ' 80%+</span>' +
+          '<span class="hhm-key"><i class="hhm-swatch hm-untouched" aria-hidden="true"></i> ' + esc(T('Not started')) + '</span>' +
+        '</div>' +
+      '</div>' +
+
+      tilesHtml +
+      moreHtml;
+  },
+
   render(){
     const box = document.getElementById('heatmap-body');
     if (!box || typeof ChapterData === 'undefined') return;
-    const levels = [['level7','Level 7 — Civil'], ['level5','Level 5 — Diploma'], ['gk','General Knowledge']];
-    const stats = {};
-    (typeof CHAPSTATS !== 'undefined' ? CHAPSTATS.entries() : []).forEach(e => { stats[e.chapter] = e; });
-    
-    requestAnimationFrame(() => {
-      box.innerHTML = levels.map(([lv, name]) => {
-        let chs = {};
-        try { chs = ChapterData.chapters(lv) || {}; } catch (e) { window.warnCaught && window.warnCaught('js/features/chapter-nav.js', e); }
-        const cards = Object.keys(chs).map(ch => {
-          const refs = (() => { try { return ChapterData.chapterFileRefs(lv, ch); } catch(e){ return []; } })();
-          if (!refs.length) return '';
-          const label = ChapterData.chapterName(lv, ch);
-          const s = stats[label];
-          const acc = s ? s.accuracy : null;
-          let seen = 0;
-          refs.forEach(r => { const c = S.cov && S.cov[r.fid]; if (c && c.a) seen += c.a; });
-          const cls = acc === null ? 'untouched' : acc >= 80 ? 'strong' : acc >= 60 ? 'workable' : 'weak';
-          const missed = (typeof WRONGBY !== 'undefined') ? WRONGBY.countForChapter(lv, ch) : 0;
-          const barColor = cls === 'strong' ? 'var(--success)'
-                         : cls === 'workable' ? 'var(--accent)'
-                         : cls === 'weak' ? 'var(--danger)'
-                         : 'var(--sep-strong)';
-          return '<button type="button" class="chg-card" style="border-left:4px solid ' + barColor + '" data-on-click="HEATMAP.go(\'' + lv + '\',\'' + ch + '\')">' +
-            '<span class="chg-name">' + esc(chs[ch]) + '</span>' +
-            '<span class="chg-meta">' +
-              (acc === null ? 'Not started' : acc + '% · ' + seen + ' answered') +
-              (missed ? ' · ' + missed + ' missed' : '') +
-            '</span></button>';
-        }).join('');
-        if (!cards) return '';
-        return '<div class="section-head"><h2>' + esc(name) + '</h2></div><div class="chg-grid">' + cards + '</div>';
+    const { rows, levels, weakN, needsN, strongN, untouchedN } = this._collect();
+
+    const filtered = rows.filter(r =>
+      (this._lv === 'all' || r.lv === this._lv) &&
+      (this._state === 'all' || r.cls === this._state)
+    );
+
+    const lvTabs = [['all','All levels'], ['level7','Level 7'], ['level5','Level 5'], ['gk','GK']].map(([id, lbl]) =>
+      '<button type="button" class="' + (this._lv === id ? 'active' : '') + '" aria-pressed="' + (this._lv === id) + '" data-on-click="HEATMAP.setLevel(\'' + id + '\')">' + esc(T(lbl)) + '</button>'
+    ).join('');
+
+    const stTabs = [
+      ['all', T('All') + ' (' + rows.length + ')'],
+      ['weak', T('Weak') + ' (' + weakN + ')'],
+      ['needs', T('Needs work') + ' (' + needsN + ')'],
+      ['strong', T('Strong') + ' (' + strongN + ')'],
+      ['untouched', T('Unstarted') + ' (' + untouchedN + ')']
+    ].map(([id, lbl]) =>
+      '<button type="button" class="mtab' + (this._state === id ? ' active' : '') + '" aria-pressed="' + (this._state === id) + '" data-on-click="HEATMAP.setState(\'' + id + '\')">' + esc(lbl) + '</button>'
+    ).join('');
+
+    const grouped = levels.map(([lv, name]) => {
+      const items = filtered.filter(r => r.lv === lv);
+      if (!items.length) return '';
+      const cards = items.map(r => {
+        const badgeLbl = r.cls === 'strong' ? 'Strong' : r.cls === 'needs' ? 'Needs work' : r.cls === 'weak' ? 'Weak' : 'Unstarted';
+        const showDrill = r.missed > 0 || (r.acc !== null && r.acc < 75);
+        return '<div class="hm-card hm-' + r.cls + '">' +
+          '<button type="button" class="hm-main" data-on-click="HEATMAP.go(\'' + escAttrJs(r.lv) + '\',\'' + escAttrJs(r.ch) + '\')">' +
+            '<div class="hm-top"><span class="hm-state">' + esc(T(badgeLbl)) + '</span>' +
+              (r.acc !== null ? '<span class="hm-acc mono">' + r.acc + '%</span>' : '') + '</div>' +
+            '<span class="hm-name">' + esc(r.title) + '</span>' +
+            '<span class="pb"><span class="pb-f" style="width:' + (r.acc === null ? 0 : r.acc) + '%"></span></span>' +
+            '<span class="hm-meta">' +
+              (r.acc === null ? esc(T('Not started')) : r.seen + ' answered') +
+              (r.missed ? ' · ' + r.missed + ' missed' : '') +
+            '</span>' +
+          '</button>' +
+          (showDrill
+            ? '<button type="button" class="btn btn-sm btn-quiet hm-drill" data-on-click="HEATMAP.drillChapter(\'' + escAttrJs(r.lv) + '\',\'' + escAttrJs(r.ch) + '\')"><i class="ph ph-target" aria-hidden="true"></i> ' + esc(T('Drill 10')) + '</button>'
+            : '') +
+        '</div>';
       }).join('');
+      return '<div class="section-head"><h2>' + esc(name) + '</h2></div><div class="chg-grid">' + cards + '</div>';
+    }).join('');
+
+    requestAnimationFrame(() => {
+      box.innerHTML =
+        '<div class="card hm-wrap">' +
+          '<div class="card-hd"><h3><i class="ph ph-squares-four"></i> ' + esc(T('Weak-topic heatmap')) + '</h3>' +
+            '<span class="t-cap mono">' + weakN + ' ' + esc(T('weak')) + ' · ' + strongN + ' ' + esc(T('strong')) + '</span></div>' +
+          '<div class="chg-tabs" role="group" aria-label="Filter heatmap by level">' + lvTabs + '</div>' +
+          '<div class="mtabs hm-st-tabs" role="group" aria-label="Filter heatmap by status">' + stTabs + '</div>' +
+          (grouped || '<div class="empty"><p>' + esc(T('No chapters match this filter.')) + '</p></div>') +
+        '</div>';
     });
   },
+
   go(lv, ch){
     if (typeof CH_GRID !== 'undefined') { CH_GRID.lv = lv; CH_GRID.open(lv, ch); }
+  },
+
+  async drillChapter(lv, ch){
+    if (typeof ChapterData === 'undefined' || typeof QUIZ === 'undefined') return;
+    const refs = ChapterData.chapterFileRefs(lv, ch);
+    if (!refs.length) { toast(T('No questions found in this chapter.')); return; }
+    const fids = refs.map(r => r.fid);
+    const name = ChapterData.chapterName(lv, ch);
+
+    // Prefer existing missed items in this chapter first
+    const missed = (S.wr || []).filter(q => q && !q._withdrawn && typeof fidFromUid === 'function' && fids.indexOf(fidFromUid(String(q.uid || ''))) !== -1);
+    if (missed.length && typeof WRONGBY !== 'undefined') {
+      const cap = missed.slice(0, 10);
+      await WRONGBY.start(fids, false, 'flashcard', { items: cap, label: name + ' — Remediation' });
+      return;
+    }
+
+    // Otherwise pull up to 10 questions (preferring unseen) from chapter sets
+    QUIZ._showLoader(T('Building chapter drill…'));
+    const all = [];
+    for (const ref of refs) {
+      try {
+        const qs = normQ(await QUIZ._fetch(ref.fid, ref.key), ref.fid);
+        const cov = S.cov && S.cov[ref.fid];
+        const p = (cov && cov.p) ? String(cov.p) : '';
+        qs.forEach((q, idx) => {
+          const seenBefore = idx < p.length && p[idx] !== '0';
+          all.push({ q, seenBefore });
+        });
+      } catch (e) { /* offline missing file skipped */ }
+    }
+    QUIZ._hideLoader();
+    if (!all.length) { toast(T('Download this chapter first to drill offline.')); return; }
+    const unseen = shuf(all.filter(x => !x.seenBefore).map(x => x.q));
+    const seen = shuf(all.filter(x => x.seenBefore).map(x => x.q));
+    const picked = unseen.concat(seen).slice(0, 10);
+    QUIZ.startWith(picked, 'flashcard', name + ' — Drill', { lv, ch, sessionKind: 'drill' });
   }
 };
+
+try {
+  if (typeof UI !== 'undefined' && UI.onEnter) UI.onEnter('home', () => HEATMAP.renderDashboard());
+  document.addEventListener('abhyas:lang', () => HEATMAP.renderDashboard());
+  document.addEventListener('abhyas:progress', () => HEATMAP.renderDashboard());
+} catch (e) { window.warnCaught && window.warnCaught('js/features/chapter-nav.js', e); }
