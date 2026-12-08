@@ -1047,6 +1047,11 @@ body{
 
 .fc-nav{display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-2) 0 var(--sp-4)}
 .fc-nav .btn{min-width:96px}
+/* On phones the nav carries Back, the "left" jump button, the counter and Next.
+   The 96px floor above outranks the narrow-screen rule written earlier, so with
+   all four showing the last button hung 4px off a 320px phone. Keep 96px as the
+   preferred width and let the row shrink instead of overflowing. */
+@media (max-width:960px){.fc-nav .btn{min-width:0;flex:0 1 96px}}
 .fc-hint{flex:1;text-align:center;font-size:var(--fs-foot);color:var(--ink-3);font-weight:550}
 .kbd-hint{text-align:center;font-size:var(--fs-cap);color:var(--ink-3);margin-top:var(--sp-3)}
 .kbd-hint kbd{background:var(--bg-sunken);border:var(--hairline-w) solid var(--sep);border-radius:5px;padding:1px 5px;font-size:.625rem;color:var(--ink-3)}

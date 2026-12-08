@@ -51,7 +51,6 @@ jobs:
           - sprint-accuracy
           - sprint-i18n
           - storage
-          - walk
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -79,3 +78,47 @@ jobs:
 
       - name: Run ${{ matrix.suite }}
         run: python tools/e2e/${{ matrix.suite }}.py
+
+  # walk used to run once, at light 390px, which is how the hosted-bank select
+  # overflowed unseen at 768px and how the flashcard nav clipped 4px at 320px.
+  # It runs per width and theme now; the suite also measures the quiz screens.
+  walk:
+    name: walk ${{ matrix.theme }} ${{ matrix.width }}px
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      max-parallel: 5
+      matrix:
+        include:
+          - { theme: light, width: 320 }
+          - { theme: light, width: 360 }
+          - { theme: light, width: 390 }
+          - { theme: dark, width: 390 }
+          - { theme: light, width: 768 }
+          - { theme: light, width: 1280 }
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Chromium
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Run walk
+        run: python tools/e2e/walk.py ${{ matrix.theme }} ${{ matrix.width }}
