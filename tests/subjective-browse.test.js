@@ -55,8 +55,8 @@ describe('subjective question filters', () => {
       return { attempted, unseen, all };
     })()`);
     expect(out.attempted).toBe(1);
-    expect(out.unseen).toBe(66);
-    expect(out.all).toBe(67);
+    expect(out.unseen).toBe(260);
+    expect(out.all).toBe(261);
   });
 
   it('prints the generated full paper rather than a chapter bank', async () => {
