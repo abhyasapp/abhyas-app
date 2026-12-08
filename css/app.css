@@ -1008,6 +1008,10 @@ body{
 .qt-skip .qt-num,.qt-skip .qt-lbl{color:var(--ink-3)}
 .qt-ans{background:var(--accent-soft);border-color:var(--accent-line);width:52px}
 .qt-ans .qt-num,.qt-ans .qt-lbl{color:var(--accent)}
+/* The tile captions are 8-10px on tinted backgrounds, where the tinted colour
+   lands under the 4.5:1 ratio. The number keeps the colour; the caption stays
+   neutral so it is readable. */
+.qt-ok .qt-lbl,.qt-bad .qt-lbl,.qt-skip .qt-lbl,.qt-ans .qt-lbl{color:var(--ink-2);opacity:1}
 .qb-l3{padding:0}
 .qprog{height:3px;background:var(--bg-sunken);overflow:hidden}
 .qpf{height:100%;background:var(--accent);transition:width var(--dur-slow) var(--ease)}

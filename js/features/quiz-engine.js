@@ -928,7 +928,7 @@ const QUIZ = {
         <button class="ib" data-on-click="USER_REPORT.current()" title="Report an issue with this question" aria-label="Report an issue with this question"><i class="ph ph-warning-circle"></i></button>
         <button class="ib" data-on-click="QNA.fromCurrent()" title="Open notes and Q&A for this chapter" aria-label="Open notes and Q&A for this chapter"><i class="ph ph-text-columns"></i></button>
         ${qSearchHtml(q)}
-        ${S.quiz.reviewOnly ? '' : `<select class="sel-c" style="font-size:.68rem;padding:.2rem .35rem;width:auto" data-on-change="QUIZ._tagCurrent(this.value)">
+        ${S.quiz.reviewOnly ? '' : `<select class="sel-c" aria-label="Tag this question" style="font-size:.68rem;padding:.2rem .35rem;width:auto" data-on-change="QUIZ._tagCurrent(this.value)">
           <option value="">🏷 Tag…</option>
           ${BK_TAGS.map(t=>`<option value="${t}" ${REV.getTag(q)===t?'selected':''}>${t}</option>`).join('')}
         </select>`}
@@ -961,8 +961,8 @@ const QUIZ = {
           }
           const blocked = answered || S.quiz.reviewOnly;
           // Changed to <button> for better accessibility
-          return `<button type="button" class="${cls}" aria-pressed="${isSelected}" aria-label="Option ${String.fromCharCode(65+i)}: ${esc(opt)}${isSelected?', selected':''}" data-on-click="${blocked?'':'QUIZ.fcAnswer('+i+')'}" data-on-keydown="!${blocked}&&ACT.enterOrSpace(event)&&QUIZ.fcAnswer(${i})" style="width:100%;text-align:left;font-family:inherit;background:inherit;border:inherit;color:inherit;padding:inherit;margin:inherit;display:flex;align-items:center;${blocked?'cursor:default;pointer-events:none':''}">
-            <div class="ok">${String.fromCharCode(65+i)}</div><div>${esc(opt)}</div>
+          return `<button type="button" class="${cls}" aria-pressed="${isSelected}" aria-label="${String.fromCharCode(65+i)} ${esc(opt)} (option ${String.fromCharCode(65+i)})${isSelected?', selected':''}" data-on-click="${blocked?'':'QUIZ.fcAnswer('+i+')'}" data-on-keydown="!${blocked}&&ACT.enterOrSpace(event)&&QUIZ.fcAnswer(${i})" style="width:100%;text-align:left;font-family:inherit;background:inherit;border:inherit;color:inherit;padding:inherit;margin:inherit;display:flex;align-items:center;${blocked?'cursor:default;pointer-events:none':''}">
+            <div class="ok">${String.fromCharCode(65+i)}</div> <div>${esc(opt)}</div>
           </button>`;
         }).join('');
       });
@@ -986,6 +986,9 @@ const QUIZ = {
         unansweredBtn.hidden = !!S.quiz.reviewOnly || otherBlanks === 0;
         const unansweredN = document.getElementById('fc-unanswered-n');
         if(unansweredN) unansweredN.textContent = String(otherBlanks);
+        /* The button reads "<n> left", so its accessible name must carry that
+           visible text too; it is set here because the count is dynamic. */
+        unansweredBtn.setAttribute('aria-label', otherBlanks + ' left — jump to the next unanswered question');
       }
 
       try {
@@ -1367,8 +1370,8 @@ const QUIZ = {
           ${q.options.map((opt,oi)=>{
             const sel = savedAns===oi;
             // Changed to <button> for better accessibility
-            return `<button type="button" class="eo${sel?' sel':''}" aria-pressed="${sel}" aria-label="Option ${String.fromCharCode(65+oi)}: ${esc(opt)}" data-on-click="QUIZ.exAnswer(${qi},${oi})" data-on-keydown="ACT.enterOrSpace(event)&&QUIZ.exAnswer(${qi},${oi})" id="eo-${qi}-${oi}" style="width:100%;text-align:left;font-family:inherit;background:inherit;border:inherit;color:inherit;padding:inherit;margin:inherit;display:flex;align-items:center;">
-              <div class="ok">${String.fromCharCode(65+oi)}</div><div>${esc(opt)}</div>
+            return `<button type="button" class="eo${sel?' sel':''}" aria-pressed="${sel}" aria-label="${String.fromCharCode(65+oi)} ${esc(opt)} (option ${String.fromCharCode(65+oi)})" data-on-click="QUIZ.exAnswer(${qi},${oi})" data-on-keydown="ACT.enterOrSpace(event)&&QUIZ.exAnswer(${qi},${oi})" id="eo-${qi}-${oi}" style="width:100%;text-align:left;font-family:inherit;background:inherit;border:inherit;color:inherit;padding:inherit;margin:inherit;display:flex;align-items:center;">
+              <div class="ok">${String.fromCharCode(65+oi)}</div> <div>${esc(opt)}</div>
             </button>`;
           }).join('')}
           <button type="button" class="ex-clear" id="ex-clear-${qi}" data-on-click="QUIZ.clearAnswer(${qi})" aria-label="Clear response for question ${qi+1}"${savedAns===null||savedAns===undefined?' hidden':''}><i class="ph ph-eraser"></i> Clear response</button>
