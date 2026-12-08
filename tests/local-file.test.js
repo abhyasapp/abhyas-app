@@ -160,4 +160,26 @@ describe('Open a file — hosted question bank', () => {
     })()`);
     expect(out.after).toBe(out.before);
   });
+
+  it('keeps the chosen chapter while the search changes, and says when nothing matches', async () => {
+    const out = await p.ev(`(async () => {
+      ${mock};
+      LOC._topics = null;
+      await LOC.loadIndex();
+      const sel = document.getElementById('loc-repo-file');
+      sel.value = '191';
+      LOC.fillFiles('concrete');
+      const kept = sel.value;
+      const title = sel.title;
+      LOC.fillFiles('zzz-nothing-matches');
+      const empty = [...sel.options].map(o => o.textContent);
+      const dropped = sel.value;
+      LOC.fillFiles('');
+      return { kept, title, empty, dropped, back: sel.value };
+    })()`);
+    expect(out.kept).toBe('191');
+    expect(out.title).toContain('Concrete');
+    expect(out.empty.join(' ')).toContain('No chapter matches');
+    expect(out.dropped).toBe('');
+  });
 });

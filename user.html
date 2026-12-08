@@ -567,7 +567,7 @@
           <div id="loc-repo-state" class="t-foot mb2" aria-live="polite"></div>
           <div class="toolbar">
             <input type="search" id="loc-repo-q" placeholder="Search a chapter or subject" autocomplete="off" data-on-input="LOC.fillFiles(this.value)" aria-label="Search the hosted question bank">
-            <select id="loc-repo-file" aria-label="Choose a hosted chapter file"><option value="">Loading…</option></select>
+            <select id="loc-repo-file" data-on-change="LOC.label(this)" aria-label="Choose a hosted chapter file"><option value="">Loading…</option></select>
           </div>
           <div class="bg">
             <button class="btn btn-solid" type="button" data-on-click="LOC.openRepo()"><i class="ph ph-folder-open"></i> Open the set</button>

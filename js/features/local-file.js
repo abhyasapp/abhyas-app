@@ -148,7 +148,11 @@ const LOC = {
   fillFiles(q) {
     const sel = document.getElementById('loc-repo-file');
     if (!sel) return;
-    const needle = String(q || '').trim().toLowerCase();
+    /* Remember the choice: typing in the search box must not silently forget
+       the chapter the student already picked. */
+    const keep = sel.value;
+    const typed = String(q || '').trim();
+    const needle = typed.toLowerCase();
     const topics = (this._topics || []).filter(t => !needle
       || (String(t.chapter) + ' ' + String(t.subject || '')).toLowerCase().indexOf(needle) !== -1);
 
@@ -169,7 +173,26 @@ const LOC = {
       });
       html += '</optgroup>';
     });
+    /* A search that matches nothing used to leave a one-item list that looked
+       like the bank was empty. Say what happened instead. */
+    if (!groups.length && typed) {
+      html += '<option value="" disabled>No chapter matches “' + esc(typed) + '”</option>';
+    }
+
     sel.innerHTML = html;
+    /* Keep the earlier pick when it survives the filter; otherwise fall back to
+       the placeholder, which is what a native select does anyway. */
+    if (keep && Array.prototype.some.call(sel.options, o => o.value === keep)) sel.value = keep;
+    this.label(sel);
+  },
+
+  /* The selected chapter is what the picker shows, and a long name is clipped
+     at phone widths, so keep the full text available as a tooltip. */
+  label(sel) {
+    sel = sel || document.getElementById('loc-repo-file');
+    if (!sel) return;
+    const o = sel.selectedOptions && sel.selectedOptions[0];
+    sel.title = o && o.value ? String(o.textContent) : '';
   },
 
   /* data-on-click: fetch the chosen chapter from the site and load it. */
