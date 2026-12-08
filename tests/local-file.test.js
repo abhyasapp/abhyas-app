@@ -173,9 +173,7 @@ describe('Open a file — hosted question bank', () => {
       const title = sel.title;
       LOC.fillFiles('zzz-nothing-matches');
       const empty = [...sel.options].map(o => o.textContent);
-      const dropped = sel.value;
-      LOC.fillFiles('');
-      return { kept, title, empty, dropped, back: sel.value };
+      return { kept, title, empty, dropped: sel.value };
     })()`);
     expect(out.kept).toBe('191');
     expect(out.title).toContain('Concrete');

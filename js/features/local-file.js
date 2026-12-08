@@ -180,9 +180,10 @@ const LOC = {
     }
 
     sel.innerHTML = html;
-    /* Keep the earlier pick when it survives the filter; otherwise fall back to
-       the placeholder, which is what a native select does anyway. */
-    if (keep && Array.prototype.some.call(sel.options, o => o.value === keep)) sel.value = keep;
+    /* Keep the earlier pick. A chapter the filter dropped lands on the
+       placeholder by itself, which is what a native select does with a value
+       it has no option for. */
+    if (keep) sel.value = keep;
     this.label(sel);
   },
 
