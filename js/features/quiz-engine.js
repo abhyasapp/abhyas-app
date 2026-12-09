@@ -19,7 +19,8 @@ const QUIZ = {
       if(cached && !_validCache(cached)) throw new Error('Cached data is invalid (a previous network error was stored). Go online to refresh it.');
       throw new Error('You are offline and this set is not cached yet. Go to the Offline Cache tab to download it while online.');
     }
-    if(attempt === 1 && kind !== 'bg' && kind !== 'fresh'){
+    const onlineOnly = _load('abhyas_online_only', true);
+    if(attempt === 1 && kind !== 'bg' && kind !== 'fresh' && !onlineOnly){
       const hit = await QDB.get(cacheKey);
       if(_validCache(hit)) return await QUIZ._currentOrSaved(fileId, cacheKey, hit);
     }
@@ -29,7 +30,7 @@ const QUIZ = {
            A healthy CDN answers far inside this; if it doesn't, Apps Script
            is tried sooner instead of leaving the loader up. */
         const cdnData = await QUIZ._fetchFromCDN(fileId, attempt === 1 ? 7000 : 6000);
-        if(_validCache(cdnData)) await QDB.set(cacheKey, cdnData);
+        if(_validCache(cdnData) && !_load('abhyas_online_only', true)) await QDB.set(cacheKey, cdnData);
         return cdnData;
       }catch(cdnErr){ /* 404 / timeout / offline / non-JSON — try Apps Script */ }
 
@@ -65,7 +66,7 @@ const QUIZ = {
       if(data && typeof data === 'object' && !Array.isArray(data) && data.success === false){
         throw new Error(data.error || 'Server returned an error for this file.');
       }
-      if(_validCache(data)){
+      if(_validCache(data) && !_load('abhyas_online_only', true)){
         const ok = await QDB.set(cacheKey, data);
         if(!ok && !QUIZ._cacheWarned){
           QUIZ._cacheWarned = true;

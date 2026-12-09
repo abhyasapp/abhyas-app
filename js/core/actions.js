@@ -198,6 +198,9 @@
     autosync(el) {
       try { _save('abhyas_autosync', !!(el && el.checked)); } catch (e) { window.warnCaught && window.warnCaught('js/core/actions.js', e); }
     },
+    onlineOnly(el) {
+      try { _save('abhyas_online_only', !!(el && el.checked)); } catch (e) { window.warnCaught && window.warnCaught('js/core/actions.js', e); }
+    },
     hideParent(el) {
       if (el && el.parentNode) el.parentNode.style.display = 'none';
     },

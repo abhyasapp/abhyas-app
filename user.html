@@ -739,6 +739,10 @@
             <span class="t-callout" style="color:var(--ink)">Save new chapters automatically on Wi-Fi<br><span class="t-foot">Off by default, so it never uses your mobile data.</span></span>
             <input type="checkbox" id="autosync-toggle" data-on-change="ACT.autosync(this)">
           </label>
+          <label class="flex center between" for="online-only-toggle" style="gap:var(--sp-3);padding:var(--sp-3) 0 0;cursor:pointer">
+            <span class="t-callout" style="color:var(--ink)">Online only (do not save question files)<br><span class="t-foot">On by default to keep the app light. Turn off to cache sets for offline use.</span></span>
+            <input type="checkbox" id="online-only-toggle" data-on-change="ACT.onlineOnly(this)">
+          </label>
           <div class="bg mt3">
             <button class="btn btn-solid btn-lg" data-on-click="CACHE.dl()"><i class="ph ph-download-simple"></i> Download everything</button>
             <button class="btn btn-quiet" data-on-click="CACHE.purgeStale()"><i class="ph ph-broom"></i> Fix failed downloads</button>

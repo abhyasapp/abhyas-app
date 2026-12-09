@@ -13,6 +13,8 @@ const CACHE = {
     const _isCached = key => cachedKeys.has(key);
     const _as = document.getElementById('autosync-toggle');
     if(_as) _as.checked = !!_load('abhyas_autosync', false);
+    const _oo = document.getElementById('online-only-toggle');
+    if(_oo) _oo.checked = _load('abhyas_online_only', true);
 
     const tag = document.getElementById('cache-tag');
     const txt = document.getElementById('cache-txt');
