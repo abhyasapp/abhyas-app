@@ -9,6 +9,7 @@ describe('question file fetch policy', () => {
   afterAll(() => p && p.close());
   beforeEach(async () => {
     await p.ev(`S.online = true; S.forcedOffline = false; QUIZ._inflight = {}; QUIZ.SAVED_AFTER_MS = 3500;
+                try { localStorage.setItem('abhyas_online_only', 'false'); } catch (e) {}
                 QUIZ.__calls = 0; QUIZ.__orig = QUIZ.__orig || QUIZ._fetchFromCDN;`);
   });
 

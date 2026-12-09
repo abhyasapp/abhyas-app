@@ -120,7 +120,14 @@ const QDB = (() => {
     });
     return dbPromise;
   }
+  const EXPIRY_KEY = 'abhyas_cache_expiry';
+  const TTL_MS = 6 * 60 * 60 * 1000;
+  function _readExpiry() { try { return JSON.parse(localStorage.getItem(EXPIRY_KEY) || '{}'); } catch (e) { return {}; } }
+  function _writeExpiry(o) { try { localStorage.setItem(EXPIRY_KEY, JSON.stringify(o)); } catch (e) { window.warnCaught && window.warnCaught('js/core/storage.js', e); } }
+  function _expired(key) { const o = _readExpiry(); return !!o[key] && (Date.now() - Number(o[key]) > TTL_MS); }
+
   async function get(key) {
+    if (_expired(key)) { await del(key); return null; }
     const hit = memGet(key);
     if(hit !== undefined) return hit;
     try {
@@ -144,11 +151,13 @@ const QDB = (() => {
         tx.onerror = () => reject(tx.error);
       });
       memSet(key, value);
+      const o = _readExpiry(); o[key] = Date.now(); _writeExpiry(o);
       return true;
     } catch (e) { return false; }
   }
   async function del(key) {
     mem.delete(key);
+    const o = _readExpiry(); delete o[key]; _writeExpiry(o);
     try {
       const db = await open();
       await new Promise((resolve, reject) => {
@@ -171,6 +180,7 @@ const QDB = (() => {
   }
   async function clear() {
     mem.clear();
+    try { localStorage.removeItem(EXPIRY_KEY); } catch (e) { window.warnCaught && window.warnCaught('js/core/storage.js', e); }
     try {
       const db = await open();
       await new Promise((resolve, reject) => {
