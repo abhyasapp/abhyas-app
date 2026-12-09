@@ -24,6 +24,7 @@ window.CLOUD_UI = {
         }
         this._accessToken = tokenResponse.access_token;
         this.render();
+        try { localStorage.setItem('abhyas_drive_autoconnected', '1'); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
         if (typeof toast === 'function') toast(DRIVE_T('Connected to Google Drive.'));
       },
     });
