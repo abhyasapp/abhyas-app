@@ -25,8 +25,8 @@ import { transform } from 'esbuild';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'dist'));
-const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'tests', 'tools', 'docs', 'dist', 'coverage', '.vscode']);
-const SKIP_FILES = /^(package(-lock)?\.json|eslint\.config\.mjs|vitest\.config\.mjs|\.editorconfig|\.gitattributes|\.gitignore|README\.md|SECURITY\.md)$/;
+const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'tests', 'tools', 'docs', 'dist', 'coverage', '.vscode', 'shots']);
+const SKIP_FILES = /^(package(-lock)?\.json|eslint\.config\.mjs|vitest\.config\.mjs|server\.js|\.env(\..+)?|\.editorconfig|\.gitattributes|\.gitignore|README\.md|SECURITY\.md)$/;
 
 function copyTree(src, dst) {
   fs.mkdirSync(dst, { recursive: true });
@@ -66,8 +66,9 @@ const bundle = parts.join('\n');
 
 /* The bundle is parsed on the critical path of every cold start, and this is
    a budget-Android audience. The gate makes growth a decision instead of a
-   surprise: raise it deliberately, with the numbers in the commit message. */
-const BUDGET_KB = 1200;
+   surprise: raise it deliberately, with the numbers in the commit message.
+   Raised from 1200 -> 1240 KB for dashboard Weak-Topic Heatmap & Readiness Ring + NE i18n. */
+const BUDGET_KB = 1240;
 const bundleKb = Buffer.byteLength(bundle) / 1024;
 if (bundleKb > BUDGET_KB) {
   throw new Error('build-dist: js/bundle.js is ' + bundleKb.toFixed(0) + ' KB, over the ' + BUDGET_KB +

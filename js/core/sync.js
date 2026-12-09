@@ -1,9 +1,11 @@
 // js/core/sync.js — the merge rule that never loses data, the reset markers
 // that survive it, and the gzip codec that lets a large copy fit.
 
+const _syncIsObj = v => v && typeof v === 'object' && !Array.isArray(v);
+const _syncArr = v => Array.isArray(v) ? v : [];
+
 function mergeResets(a, b) {
-  const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
-  const A = isObj(a) ? a : {}, B = isObj(b) ? b : {};
+  const A = _syncIsObj(a) ? a : {}, B = _syncIsObj(b) ? b : {};
   const out = {};
   ['all', 'wr', 'exams', 'sprint'].forEach(k => {
     const v = Math.max(Number(A[k]) || 0, Number(B[k]) || 0);
@@ -12,7 +14,7 @@ function mergeResets(a, b) {
   ['ch', 'rm'].forEach(k => {
     const m = {};
     [A[k], B[k]].forEach(src => {
-      if (!isObj(src)) return;
+      if (!_syncIsObj(src)) return;
       Object.keys(src).forEach(id => {
         const v = Number(src[id]) || 0;
         if (v > (m[id] || 0)) m[id] = v;
@@ -46,20 +48,18 @@ function mergeResets(a, b) {
 }
 
 function applyResets(d, rs) {
-  const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
-  const arr = v => Array.isArray(v) ? v : [];
-  if (!isObj(d) || !isObj(rs) || !Object.keys(rs).length) return d;
+  if (!_syncIsObj(d) || !_syncIsObj(rs) || !Object.keys(rs).length) return d;
   const allT = Number(rs.all) || 0;
   const wrT = Number(rs.wr) || 0;
   const exT = Number(rs.exams) || 0;
-  const ch = isObj(rs.ch) ? rs.ch : {};
-  const rm = isObj(rs.rm) ? rs.rm : {};
+  const ch = _syncIsObj(rs.ch) ? rs.ch : {};
+  const rm = _syncIsObj(rs.rm) ? rs.rm : {};
   const chT = k => (k ? (Number(ch[k]) || 0) : 0);
   const out = Object.assign({}, d);
 
-  if (isObj(d.prog)) {
+  if (_syncIsObj(d.prog)) {
     const prog = Object.assign({}, d.prog);
-    prog.sessions = arr(d.prog.sessions).filter(s => {
+    prog.sessions = _syncArr(d.prog.sessions).filter(s => {
       if (!s) return false;
       const at = Number(s.at) || 0;
       if (allT && at <= allT) return false;
@@ -72,7 +72,7 @@ function applyResets(d, rs) {
     if (allT) prog.gen = Math.max(gen, allT);
     out.prog = prog;
   }
-  if (isObj(d.chapStats)) {
+  if (_syncIsObj(d.chapStats)) {
     const cs = {};
     Object.keys(d.chapStats).forEach(k => {
       const rec = d.chapStats[k];
@@ -84,7 +84,7 @@ function applyResets(d, rs) {
     });
     out.chapStats = cs;
   }
-  if (isObj(d.cov)) {
+  if (_syncIsObj(d.cov)) {
     const cv = {};
     Object.keys(d.cov).forEach(fid => {
       const rec = d.cov[fid];
@@ -110,26 +110,24 @@ function applyResets(d, rs) {
       return !(t && at <= t);
     });
   }
-  if (allT && isObj(d.stk)) {
+  if (allT && _syncIsObj(d.stk)) {
     const cut = localISODate(new Date(allT));
-    const days = arr(d.stk.days).filter(x => String(x) >= cut);
+    const days = _syncArr(d.stk.days).filter(x => String(x) >= cut);
     out.stk = Object.assign({}, d.stk, { days, last: days.length ? days[days.length - 1] : '' });
   }
   return out;
 }
 
 function mergeSyncData(local, remote) {
-  const isObj = v => v && typeof v === 'object' && !Array.isArray(v);
-  const arr = v => Array.isArray(v) ? v : [];
-  const L0 = isObj(local) ? local : {};
-  const R0 = isObj(remote) ? remote : {};
+  const L0 = _syncIsObj(local) ? local : {};
+  const R0 = _syncIsObj(remote) ? remote : {};
   const resets = mergeResets(L0.resets, R0.resets);
   const L = applyResets(L0, resets);
   const R = applyResets(R0, resets);
 
   const unionBy = (a, b, keyOf) => {
     const seen = new Set(), out = [];
-    arr(a).concat(arr(b)).forEach(x => {
+    _syncArr(a).concat(_syncArr(b)).forEach(x => {
       if (x === null || x === undefined) return;
       const k = keyOf(x);
       if (seen.has(k)) return;
@@ -143,8 +141,8 @@ function mergeSyncData(local, remote) {
      merged into one. */
   const unionQuestions = (a, b) => QKEY.mergeLists(a, b);
 
-  const lp = isObj(L.prog) ? L.prog : {};
-  const rp = isObj(R.prog) ? R.prog : {};
+  const lp = _syncIsObj(L.prog) ? L.prog : {};
+  const rp = _syncIsObj(R.prog) ? R.prog : {};
   const sessKey = s => (s && s.at)
     ? 'a:' + s.at + ':' + (s.fid || s.chapter || '')
     : 'j:' + JSON.stringify(s);
@@ -153,8 +151,8 @@ function mergeSyncData(local, remote) {
 
   const sum = (list, f) => list.reduce((n, x) => n + (Number(x && x[f]) || 0), 0);
   const onlyIn = (a, b) => {
-    const k = new Set(arr(b).map(sessKey));
-    return arr(a).filter(x => !k.has(sessKey(x)));
+    const k = new Set(_syncArr(b).map(sessKey));
+    return _syncArr(a).filter(x => !k.has(sessKey(x)));
   };
   const total = Math.max(
     (Number(lp.total) || 0) + sum(onlyIn(rp.sessions, lp.sessions), 'total'),
@@ -165,25 +163,25 @@ function mergeSyncData(local, remote) {
     (Number(rp.correct) || 0) + sum(onlyIn(lp.sessions, rp.sessions), 'correct')
   );
   const badges = Object.assign({},
-    isObj(rp.badges) ? rp.badges : {},
-    isObj(lp.badges) ? lp.badges : {}
+    _syncIsObj(rp.badges) ? rp.badges : {},
+    _syncIsObj(lp.badges) ? lp.badges : {}
   );
   const prog = Object.assign({}, rp, lp, { sessions, total, correct, badges });
   const gen = Math.max(Number(lp.gen) || 0, Number(rp.gen) || 0);
   if (gen) prog.gen = gen;
 
-  const chapStats = Object.assign({}, isObj(R.chapStats) ? R.chapStats : {});
-  Object.keys(isObj(L.chapStats) ? L.chapStats : {}).forEach(k => {
+  const chapStats = Object.assign({}, _syncIsObj(R.chapStats) ? R.chapStats : {});
+  Object.keys(_syncIsObj(L.chapStats) ? L.chapStats : {}).forEach(k => {
     const l = L.chapStats[k], r = chapStats[k];
     if (!r || (Number(l && l.attempted) || 0) >= (Number(r && r.attempted) || 0)) chapStats[k] = l;
   });
 
   const cov = {};
-  const lc = isObj(L.cov) ? L.cov : {};
-  const rc = isObj(R.cov) ? R.cov : {};
+  const lc = _syncIsObj(L.cov) ? L.cov : {};
+  const rc = _syncIsObj(R.cov) ? R.cov : {};
   new Set(Object.keys(lc).concat(Object.keys(rc))).forEach(fid => {
-    const a = isObj(lc[fid]) ? lc[fid] : null;
-    const b = isObj(rc[fid]) ? rc[fid] : null;
+    const a = _syncIsObj(lc[fid]) ? lc[fid] : null;
+    const b = _syncIsObj(rc[fid]) ? rc[fid] : null;
     const tt = Math.max(Number(a && a.t) || 0, Number(b && b.t) || 0);
     /* m = coverage by question id (the truth; p is the position cache rebuilt from it
        for the file's current order). It must travel with the record, or every
@@ -191,7 +189,7 @@ function mergeSyncData(local, remote) {
     if (!a || !b) {
       const o = a || b;
       cov[fid] = { p: String(o.p || ''), a: Number(o.a) || 0, c: Number(o.c) || 0 };
-      if (isObj(o.m)) { cov[fid].m = Object.assign({}, o.m); cov[fid].sig = ''; }
+      if (_syncIsObj(o.m)) { cov[fid].m = Object.assign({}, o.m); cov[fid].sig = ''; }
       if (tt) cov[fid].t = tt;
       return;
     }
@@ -206,34 +204,34 @@ function mergeSyncData(local, remote) {
       a: Math.max(Number(a.a) || 0, Number(b.a) || 0),
       c: Math.max(Number(a.c) || 0, Number(b.c) || 0)
     };
-    if (isObj(a.m) || isObj(b.m)) {
+    if (_syncIsObj(a.m) || _syncIsObj(b.m)) {
       /* Union by question id; where both devices recorded the question, the more
          recently active device wins. sig '' makes the app rebuild p from these ids
          the next time the file is opened, so p never carries bits from another order. */
       const newer = (Number(b.t) || 0) > (Number(a.t) || 0) ? b : a;
       const older = newer === a ? b : a;
-      cov[fid].m = Object.assign({}, isObj(older.m) ? older.m : {}, isObj(newer.m) ? newer.m : {});
+      cov[fid].m = Object.assign({}, _syncIsObj(older.m) ? older.m : {}, _syncIsObj(newer.m) ? newer.m : {});
       cov[fid].sig = '';
     }
     if (tt) cov[fid].t = tt;
   });
 
-  const ls = isObj(L.stk) ? L.stk : {};
-  const rs = isObj(R.stk) ? R.stk : {};
-  const days = Array.from(new Set(arr(ls.days).concat(arr(rs.days)))).sort().slice(-400);
+  const ls = _syncIsObj(L.stk) ? L.stk : {};
+  const rs = _syncIsObj(R.stk) ? R.stk : {};
+  const days = Array.from(new Set(_syncArr(ls.days).concat(_syncArr(rs.days)))).sort().slice(-400);
   const stk = Object.assign({}, rs, ls, {
     days, last: days.length ? days[days.length - 1] : (ls.last || rs.last || '')
   });
 
   const qnotes = Object.assign({},
-    isObj(R.qnotes) ? R.qnotes : {},
-    isObj(L.qnotes) ? L.qnotes : {}
+    _syncIsObj(R.qnotes) ? R.qnotes : {},
+    _syncIsObj(L.qnotes) ? L.qnotes : {}
   );
   /* Daily sprint log: per day the larger counter wins (never lost, never double counted); a reset drops older days. */
   const cutT = Math.max(Number(resets.all) || 0, Number(resets.sprint) || 0);
   const sprintLog = (typeof SPRINT_LOG !== 'undefined' && SPRINT_LOG.mergeLogs)
-    ? SPRINT_LOG.mergeLogs(isObj(L.sprintLog) ? L.sprintLog : null, isObj(R.sprintLog) ? R.sprintLog : null, cutT)
-    : (isObj(L.sprintLog) ? L.sprintLog : (isObj(R.sprintLog) ? R.sprintLog : undefined));
+    ? SPRINT_LOG.mergeLogs(_syncIsObj(L.sprintLog) ? L.sprintLog : null, _syncIsObj(R.sprintLog) ? R.sprintLog : null, cutT)
+    : (_syncIsObj(L.sprintLog) ? L.sprintLog : (_syncIsObj(R.sprintLog) ? R.sprintLog : undefined));
   const okDate = v => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
   let sprint = okDate(L.sprint) ? L.sprint : (okDate(R.sprint) ? R.sprint : '');
   if (resets.sprint && okDate(L.sprint) && okDate(R.sprint)) {

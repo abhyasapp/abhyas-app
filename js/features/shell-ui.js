@@ -130,10 +130,10 @@ window.RESUME_UI = {
     catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
     if (!item) { slot.innerHTML = ''; return; }
     slot.innerHTML =
-      '<section class="card" style="border-color:var(--accent-line);background:var(--accent-soft)">' +
+      '<section class="card resume-card">' +
         '<div class="card-hd"><h3><i class="ph ' + item.icon + '"></i> ' + esc(item.title) + '</h3>' +
           '<span class="ctag tp">' + esc(item.tag) + '</span></div>' +
-        '<p class="t-foot" style="margin-bottom:var(--sp-3);line-height:1.55;color:var(--ink-2)">' + item.sub + '</p>' +
+        '<p class="t-foot resume-sub">' + item.sub + '</p>' +
         '<button class="btn btn-solid btn-blk" data-on-click="' + item.go + '">' +
           '<i class="ph ph-play"></i> ' + esc(item.cta) + '</button>' +
       '</section>';

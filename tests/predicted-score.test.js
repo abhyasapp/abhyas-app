@@ -10,7 +10,6 @@ import { describe, it, expect, beforeEach } from 'vitest';
 import { loadGlobals } from './helpers/load-globals.js';
 
 let g, S, PROG;
-const DAY = 24 * 60 * 60 * 1000;
 
 /** n sessions, oldest last, with the given modes cycling through the list. */
 const sessions = (n, modes, pct = 70) => Array.from({ length: n }, (_, i) => ({

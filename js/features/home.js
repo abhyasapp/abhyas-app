@@ -16,6 +16,7 @@ const HOME = {
       if(typeof SB_HINTS!=='undefined') SB_HINTS.refresh();
       HOME.renderTeaser();
       HOME._markSparse();
+      if(typeof HEATMAP!=='undefined' && HEATMAP.renderDashboard) HEATMAP.renderDashboard();
     } catch (e) {
       console.error('[HOME.render] Failed:', e);
     }

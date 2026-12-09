@@ -131,9 +131,12 @@ const PACKS = {
      fetching the set: a corrected set has a new md5 in the manifest. */
   _hashMap(){
     if (!this._hashes) {
-      let v = null;
-      try { v = (typeof _load === 'function') ? _load(this.HASH_KEY, null) : null; } catch (e) { v = null; }
-      this._hashes = (v && typeof v === 'object') ? v : {};
+      try {
+        const v = (typeof _load === 'function') ? _load(this.HASH_KEY, null) : null;
+        this._hashes = (v && typeof v === 'object') ? v : {};
+      } catch (e) {
+        this._hashes = {};
+      }
     }
     return this._hashes;
   },
@@ -236,13 +239,29 @@ const PACKS = {
       : esc(PACK_T('Sizes appear after the first download'));
 
     let lastLevel = '';
+    const levelStats = new Map();
+    s.rows.forEach(r => {
+      const cur = levelStats.get(r.lv) || { level: r.level, missing: 0, total: 0, cached: 0 };
+      cur.missing += r.missing; cur.total += r.total; cur.cached += r.cached;
+      levelStats.set(r.lv, cur);
+    });
     const rows = s.rows.map(r => {
-      const head = r.level !== lastLevel ? (lastLevel = r.level, '<div class="t-foot" style="margin:.7rem 0 .2rem"><b>' + esc(r.level) + '</b></div>') : '';
+      let head = '';
+      if (r.level !== lastLevel) {
+        lastLevel = r.level;
+        const ls = levelStats.get(r.lv);
+        const lvJs = escAttrJs(r.lv);
+        const lvBtn = ls && ls.missing > 0
+          ? '<button class="btn btn-sm btn-quiet" type="button" data-on-click="PACKS.syncLevel(\'' + lvJs + '\')"><i class="ph ph-download-simple"></i> ' + esc(PACK_T('Sync level ({n})', { n: ls.missing })) + '</button>'
+          : '';
+        head = '<div class="packs-lv-hd"><b>' + esc(r.level) + '</b>' + lvBtn + '</div>';
+      }
       const state = r.missing === 0
         ? '<span class="ctag tg">' + esc(PACK_T('Saved')) + '</span>'
         : r.cached
         ? '<span class="ctag ta">' + esc(PACK_T('{n} of {m} saved', { n: r.cached, m: r.total })) + '</span>'
         : '<span class="ctag">' + esc(PACK_T('Not saved')) + '</span>';
+      const pct = r.total ? Math.round((r.cached / r.total) * 100) : 0;
       const size = r.cached
         ? esc(PACK_T('{size} on device', { size: this.fmt(r.bytes) })) +
           (r.est != null && r.est > r.bytes ? ' · ' + esc(PACK_T('{size} when complete', { size: '≈ ' + this.fmt(r.est) })) : '')
@@ -259,13 +278,14 @@ const PACKS = {
         ? '<button class="btn btn-sm btn-r" type="button" data-on-click="PACKS.remove(\'' + idJs + '\')"><i class="ph ph-trash"></i> ' + esc(PACK_T('Remove')) + '</button>'
         : '';
       return head +
-        '<div class="packs-row" style="padding:.5rem 0;border-top:1px solid var(--bd)">' +
-          '<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.5rem">' +
-            '<div style="min-width:0"><div style="font-weight:600;font-size:.82rem">' + esc(r.name) + '</div>' +
-              '<div class="t-foot" style="font-size:.68rem">' + esc(PACK_T('{n} sets', { n: r.total })) + ' · ' + size + '</div></div>' +
+        '<div class="packs-row">' +
+          '<div class="packs-row-top">' +
+            '<div class="packs-row-info"><div class="packs-row-name">' + esc(r.name) + '</div>' +
+              '<div class="t-foot">' + esc(PACK_T('{n} sets', { n: r.total })) + ' · ' + size + '</div></div>' +
             state +
           '</div>' +
-          '<div class="bg" style="margin-top:.35rem">' + action + remove + '</div>' +
+          '<div class="pack-pb" role="progressbar" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + esc(r.name) + '"><div class="pack-pf" style="width:' + pct + '%"></div></div>' +
+          '<div class="bg u-mt-2">' + action + remove + '</div>' +
           '<div class="t-foot" id="pack-status-' + esc(r.id) + '" aria-live="polite"></div>' +
         '</div>';
     }).join('');
@@ -273,12 +293,22 @@ const PACKS = {
     box.innerHTML =
       '<div class="card">' +
         '<div class="card-hd"><h3><i class="ph ph-package"></i> ' + esc(PACK_T('Subject packs')) + '</h3>' + tag + '</div>' +
-        '<p class="t-foot" style="line-height:1.55;margin-bottom:var(--sp-2)">' +
+        '<p class="t-foot packs-lead">' +
           esc(PACK_T('Take a whole subject with you: download it once, and each later visit only fetches what is missing and replaces sets that changed.')) +
         '</p>' +
-        '<div class="t-foot" style="margin-bottom:.3rem">' + sizeLine + '</div>' +
+        '<div class="t-foot u-mb-2">' + sizeLine + '</div>' +
         '<div>' + rows + '</div>' +
       '</div>';
+  },
+
+  async syncLevel(lv){
+    if (this._running) { toast(PACK_T('A download is already running')); return null; }
+    if (typeof CACHE !== 'undefined' && typeof CACHE.dl === 'function') {
+      await CACHE.dl([lv]);
+      await this.render();
+      return true;
+    }
+    return null;
   },
 
   _note(id, text){

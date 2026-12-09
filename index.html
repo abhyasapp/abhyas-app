@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en-NP">
 <head>
 <meta charset="UTF-8">
@@ -216,42 +216,70 @@ html.boot-session #g-signin-wrap{display:none!important}
 html.boot-session #boot-wait{display:block}
 
 /* ── Page frame ───────────────────────────────────────────────── */
-.page{max-width:460px;margin:0 auto;padding:calc(var(--sp-5) + var(--safe-t)) var(--sp-4) var(--sp-10)}
-.wide{max-width:680px;margin:0 auto;padding:0 var(--sp-4)}
+.top-nav{
+  max-width:1100px;margin:0 auto;padding:calc(var(--sp-3) + var(--safe-t)) var(--sp-5) 0;
+  display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3)
+}
+.top-brand{
+  display:inline-flex;align-items:center;gap:var(--sp-2);
+  font-weight:750;font-size:var(--fs-t3);letter-spacing:-.02em;color:var(--ink);text-decoration:none
+}
+.top-brand:hover{text-decoration:none;color:var(--accent)}
+.top-brand img{width:28px;height:28px;border-radius:8px;box-shadow:var(--sh-1)}
+.top-links{display:flex;align-items:center;gap:var(--sp-5)}
+.top-links a{font-size:var(--fs-foot);font-weight:600;color:var(--ink-2);padding:.35rem .15rem}
+.top-links a:hover{color:var(--accent);text-decoration:none}
+.top-actions{display:flex;align-items:center;gap:var(--sp-2)}
+@media (max-width:780px){.top-links{display:none}}
+@media (max-width:520px){.top-nav{padding:calc(var(--sp-3) + var(--safe-t)) var(--sp-4) 0}}
+
+.page{max-width:460px;margin:0 auto;padding:var(--sp-5) var(--sp-4) var(--sp-10)}
+.wide{max-width:1060px;margin:0 auto;padding:0 var(--sp-5)}
+@media (max-width:520px){.wide{padding:0 var(--sp-4)}}
 /* The sample question is filled in by JS after load; reserve its height so the page below does not jump (CLS). */
 #try-card{min-height:340px}
 @media (min-width:381px){#try-card{min-height:320px}}
+@media (min-width:920px){
+  .page{
+    max-width:1100px;padding:var(--sp-8) var(--sp-5) var(--sp-12);
+    display:grid;grid-template-columns:minmax(0,1.08fr) minmax(380px,436px);
+    gap:var(--sp-10);align-items:start
+  }
+  .page .mast{text-align:left;padding-top:var(--sp-4);margin-bottom:0;position:sticky;top:var(--sp-6)}
+  .page .mast img{display:none}
+  .page .mast .net{margin:var(--sp-4) 0 0}
+  .page .mast .hero-proof{justify-content:flex-start}
+}
 
 .theme-toggle{
-  position:fixed;top:calc(var(--sp-3) + var(--safe-t));right:var(--sp-3);z-index:50;
-  width:40px;height:40px;display:flex;align-items:center;justify-content:center;
-  border-radius:var(--r-input);background:var(--surface);border:var(--hairline-w) solid var(--sep);
-  color:var(--ink-2);font-size:1rem;box-shadow:var(--sh-1);
-  transition:color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease)
+  width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;
+  border-radius:var(--r-input);background:var(--surface);border:1px solid var(--sep);
+  color:var(--ink-2);font-size:1.05rem;box-shadow:var(--sh-1);
+  transition:color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)
 }
-.theme-toggle:hover{color:var(--ink);background:var(--bg-sunken)}
+.theme-toggle:hover{color:var(--ink);background:var(--bg-sunken);border-color:var(--sep-strong)}
 .lang-toggle{
-  position:fixed;top:calc(var(--sp-3) + var(--safe-t));right:calc(var(--sp-3) + 48px);z-index:50;
-  height:40px;padding:0 var(--sp-3);display:flex;align-items:center;gap:.35rem;
-  border-radius:var(--r-input);background:var(--surface);border:var(--hairline-w) solid var(--sep);
+  height:44px;padding:0 var(--sp-3);display:inline-flex;align-items:center;gap:.35rem;
+  border-radius:var(--r-input);background:var(--surface);border:1px solid var(--sep);
   color:var(--ink-2);font-size:var(--fs-foot);font-weight:650;font-family:var(--font);
   box-shadow:var(--sh-1);cursor:pointer;
-  transition:color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease)
+  transition:color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)
 }
-.lang-toggle:hover{color:var(--ink);background:var(--bg-sunken)}
+.lang-toggle:hover{color:var(--ink);background:var(--bg-sunken);border-color:var(--sep-strong)}
 
 /* ── Masthead ─────────────────────────────────────────────────── */
 .mast{text-align:center;margin-bottom:var(--sp-5)}
 .mast img{width:56px;height:56px;margin:0 auto var(--sp-3);border-radius:14px;box-shadow:var(--sh-2)}
-.mast h1{font-size:var(--fs-display);font-weight:700;letter-spacing:-.022em}
+.mast h1{font-size:var(--fs-display);font-weight:750;letter-spacing:-.028em}
 .mast .tag{font-size:var(--fs-callout);color:var(--ink-2);margin-top:var(--sp-1)}
-.mast .what{font-size:var(--fs-foot);color:var(--ink-3);margin-top:var(--sp-1);line-height:1.5}
+.mast .what{font-size:var(--fs-foot);color:var(--ink-3);margin-top:var(--sp-2);line-height:1.6;max-width:46ch}
+@media (max-width:919px){.mast .what{margin-inline:auto}}
 
 .net{
   display:inline-flex;align-items:center;gap:var(--sp-2);
-  margin:var(--sp-3) auto 0;padding:.3rem var(--sp-3);
-  border-radius:var(--r-full);background:var(--bg-sunken);
-  font-size:var(--fs-cap);color:var(--ink-2);font-weight:550
+  margin:var(--sp-3) auto 0;padding:.32rem var(--sp-3);
+  border-radius:var(--r-control);background:var(--surface);border:1px solid var(--sep);
+  font-size:var(--fs-cap);color:var(--ink-2);font-weight:600;box-shadow:var(--sh-1)
 }
 .ndot{width:7px;height:7px;border-radius:50%;background:var(--success);flex-shrink:0;animation:npulse 2.4s ease-in-out infinite}
 .ndot.off{background:var(--danger);animation:none}
@@ -260,37 +288,44 @@ html.boot-session #boot-wait{display:block}
 
 /* ── Card ─────────────────────────────────────────────────────── */
 .card{
-  background:var(--surface);border:var(--hairline-w) solid var(--sep);
+  background:var(--surface);border:1px solid var(--sep);
   border-radius:var(--r-sheet);padding:var(--sp-5);box-shadow:var(--sh-2)
 }
 @media (max-width:420px){.card{padding:var(--sp-5) var(--sp-4);border-radius:var(--r-panel)}}
 
 /* ── Tabs ─────────────────────────────────────────────────────── */
 .tabs{
-  display:flex;gap:2px;padding:3px;margin-bottom:var(--sp-5);
+  display:flex;gap:3px;padding:3px;margin-bottom:var(--sp-5);
   background:var(--bg-sunken);border-radius:var(--r-input)
 }
 .tab{
   flex:1;min-height:44px;border-radius:calc(var(--r-input) - 3px);
-  font-size:var(--fs-callout);font-weight:600;color:var(--ink-2);
+  font-size:var(--fs-callout);font-weight:650;color:var(--ink-2);
   font-family:var(--font);
-  transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)
+  transition:background var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)
 }
 .tab:hover:not(.active){color:var(--ink)}
 .tab.active{background:var(--surface);color:var(--ink);box-shadow:var(--sh-1)}
 
 /* ── Form fields ──────────────────────────────────────────────── */
 .field{display:flex;flex-direction:column;gap:var(--sp-1);margin-bottom:var(--sp-4)}
-.field > label{font-size:var(--fs-foot);font-weight:600;color:var(--ink-2)}
+.field > label{font-size:var(--fs-foot);font-weight:650;color:var(--ink-2);letter-spacing:-.005em}
 .input{
   width:100%;min-height:46px;padding:var(--sp-2) var(--sp-3);
-  background:var(--surface-alt);border:var(--hairline-w) solid var(--sep-strong);
+  background:var(--field-bg);border:1px solid var(--field-border);
   border-radius:var(--r-input);color:var(--ink);font-size:var(--fs-body);outline:none;
-  transition:border-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)
+  box-shadow:inset 0 1px 2px color-mix(in srgb,var(--ink) 4%,transparent);
+  transition:border-color var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease)
 }
-.input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.input::placeholder{color:var(--ink-4)}
-.input.invalid{border-color:var(--danger)}
+.input:hover:not(:disabled):not(:focus){border-color:var(--field-border-hover)}
+.input:focus{border-color:var(--accent);background:var(--surface);box-shadow:var(--focus-ring)}
+.input:disabled{background:var(--bg-sunken);color:var(--ink-3);opacity:.72;cursor:not-allowed;box-shadow:none}
+.input::placeholder{color:var(--ink-3)}
+.input.invalid,.input[aria-invalid="true"]{
+  border-color:var(--danger);
+  background:color-mix(in srgb,var(--danger-soft) 35%,var(--surface));
+  box-shadow:var(--danger-ring)
+}
 .field-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3)}
 @media (max-width:420px){.field-row{grid-template-columns:1fr}}
 .field-hint{font-size:var(--fs-cap);color:var(--ink-3);line-height:1.45}
@@ -406,18 +441,23 @@ html.boot-session #boot-wait{display:block}
 
 .file-drop{
   position:relative;display:flex;align-items:center;gap:var(--sp-3);
-  background:var(--surface-alt);border:var(--hairline-w) solid var(--sep-strong);
-  border-radius:var(--r-input);padding:var(--sp-3);cursor:pointer;
-  transition:border-color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease)
+  background:var(--field-bg);border:1.5px dashed var(--field-border-hover);
+  border-radius:var(--r-input);padding:var(--sp-3) var(--sp-4);cursor:pointer;
+  transition:border-color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)
 }
-.file-drop:hover,.file-drop:focus-within{border-color:var(--accent);background:var(--accent-soft)}
+.file-drop:hover,.file-drop:focus-within,.file-drop.has-file{
+  border-color:var(--accent);border-style:solid;
+  background:color-mix(in srgb,var(--accent-soft) 65%,var(--surface))
+}
+.file-drop:focus-within{box-shadow:var(--focus-ring)}
 .file-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%}
 .file-drop .fd-btn{
   flex-shrink:0;display:inline-flex;align-items:center;gap:var(--sp-1);
-  background:var(--surface);border:var(--hairline-w) solid var(--sep-strong);border-radius:var(--r-control);
-  padding:.35rem .65rem;font-size:var(--fs-foot);font-weight:600;color:var(--ink-2)
+  background:var(--surface);border:1px solid var(--field-border);border-radius:var(--r-control);
+  padding:.35rem .65rem;font-size:var(--fs-foot);font-weight:650;color:var(--ink-2);box-shadow:var(--sh-1)
 }
 .file-drop .fd-name{font-size:var(--fs-foot);color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file-drop.has-file .fd-name{color:var(--ink);font-weight:600}
 
 /* ── Status + redirect ────────────────────────────────────────── */
 .status-card{text-align:center;padding:var(--sp-6) var(--sp-2)}
@@ -457,18 +497,41 @@ html.boot-session #boot-wait{display:block}
   margin-bottom:var(--sp-5);max-width:62ch
 }
 
-/* Coverage chips */
+/* Coverage items */
 .subject-list{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-bottom:var(--sp-5)}
 .subject-list li{
-  padding:.35rem var(--sp-3);border-radius:var(--r-full);
-  background:var(--surface);border:var(--hairline-w) solid var(--sep);
-  font-size:var(--fs-foot);color:var(--ink-2);list-style:none
+  padding:.38rem .75rem;border-radius:var(--r-control);
+  background:var(--surface);border:1px solid var(--sep);
+  font-size:var(--fs-foot);color:var(--ink-2);list-style:none;font-weight:500
 }
 
-/* Static first question (replaced by the interactive card once JS boots) */
+/* Static first question + live sample option buttons */
+.try-meta{font-size:var(--fs-cap);font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent);margin-bottom:var(--sp-2)}
 .try-opts-static{display:flex;flex-direction:column;gap:var(--sp-2);list-style:none;margin:0;padding:0}
-.try-opts-static li{padding:.6rem .8rem;border-radius:10px;border:var(--hairline-w) solid var(--sep-strong);background:var(--surface-alt);font-size:var(--fs-callout);color:var(--ink)}
-.try-opts-static b{font-weight:650;margin-right:.25rem}
+.try-opts-static li,.try-opt{
+  display:flex;align-items:center;gap:var(--sp-3);width:100%;text-align:left;
+  padding:.7rem .9rem;min-height:46px;border-radius:var(--r-input);
+  border:1.5px solid var(--sep);background:var(--surface-alt);
+  font-size:var(--fs-callout);color:var(--ink);line-height:1.45;
+  transition:border-color var(--dur-fast) var(--ease),background-color var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease)
+}
+.try-opt{cursor:pointer}
+.try-opt:hover:not(:disabled){border-color:var(--accent-line);background:var(--surface);transform:translateY(-1px)}
+.try-opt:disabled{cursor:default}
+.try-opts-static b,.try-opt-key{
+  width:26px;height:26px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;
+  background:var(--accent-soft);color:var(--accent);font-family:var(--mono);font-size:var(--fs-foot);font-weight:700;flex-shrink:0
+}
+.try-opt.is-correct{background:color-mix(in srgb,var(--success-soft) 85%,var(--surface));border-color:var(--success);color:var(--ink)}
+.try-opt.is-correct .try-opt-key{background:var(--success);color:var(--on-accent)}
+.try-opt.is-wrong{background:color-mix(in srgb,var(--danger-soft) 85%,var(--surface));border-color:var(--danger);color:var(--ink)}
+.try-opt.is-wrong .try-opt-key{background:var(--danger);color:#fff}
+.try-exp{
+  margin-top:var(--sp-3);padding:var(--sp-3);border-radius:var(--r-input);
+  border:1px solid var(--info-line);border-left:3px solid var(--info);
+  background:color-mix(in srgb,var(--info-soft) 72%,var(--surface));
+  color:var(--ink-2);font-size:var(--fs-callout);line-height:1.55
+}
 
 /* Exam coverage table */
 .marks{width:100%;border-collapse:collapse;margin-bottom:var(--sp-5);font-size:var(--fs-callout);color:var(--ink-2)}
@@ -563,12 +626,18 @@ body{
   text-transform:uppercase;color:var(--accent);margin-bottom:var(--sp-4)
 }
 .hero-eyebrow::before{content:'';width:18px;height:1px;background:currentColor;opacity:.55}
-.hero-proof{display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-4)}
-.hero-proof span{display:inline-flex;align-items:center;gap:.35rem;padding:.35rem .65rem;border-radius:var(--r-full);background:var(--surface);border:var(--hairline-w) solid var(--sep);color:var(--ink-2);font-size:var(--fs-cap);font-weight:600;box-shadow:var(--sh-1)}
-.hero-proof i{color:var(--accent);font-size:.95rem}
+.hero-proof{
+  display:flex;justify-content:center;flex-wrap:wrap;gap:var(--sp-2) var(--sp-4);
+  margin-top:var(--sp-5);padding-top:var(--sp-4);border-top:1px solid var(--sep)
+}
+.hero-proof span{
+  display:inline-flex;align-items:center;gap:.4rem;
+  color:var(--ink-2);font-size:var(--fs-foot);font-weight:600
+}
+.hero-proof i{color:var(--accent);font-size:1rem}
 .hero-proof b{font-weight:inherit}
-.mast h1{font-size:clamp(2.2rem,8vw,3rem);letter-spacing:-.045em}
-.mast .tag{font-size:var(--fs-body);font-weight:600;color:var(--ink-2);margin-top:var(--sp-2)}
+.mast h1{font-size:clamp(2.25rem,7vw,3.15rem);letter-spacing:-.04em;line-height:1.05}
+.mast .tag{font-size:var(--fs-t3);font-weight:600;color:var(--ink-2);margin-top:var(--sp-2)}
 .mast img{width:64px;height:64px;border-radius:18px;box-shadow:0 8px 24px rgba(var(--accent-rgb),.18),var(--sh-2)}
 #main-card{border-color:var(--accent-line);box-shadow:0 18px 50px rgba(18,28,22,.08),var(--sh-2)}
 .feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-3);margin:var(--sp-4) 0 var(--sp-5)}
@@ -636,6 +705,7 @@ details.faq p{padding-top:var(--sp-1)}
    value; only the page-specific tokens stay here. */
 :root:not(.dark){--ink-4:#7A857F;--accent-ink:#176B42}
 .field-hint a{text-decoration:underline;text-underline-offset:2px}
+.auth-col{min-width:0}
 </style>
 <script src="js/boot/async-css.js"></script>
 </head>
@@ -643,13 +713,23 @@ details.faq p{padding-top:var(--sp-1)}
 
 <a href="#main-card" class="skip-link" data-i18n>Skip to sign in</a>
 
-<button class="theme-toggle" data-on-click="toggleTheme()" aria-label="Switch theme" title="Switch theme" data-i18n-aria="Switch theme">
-  <i class="ph ph-circle-half" aria-hidden="true"></i>
-</button>
-
-<button class="lang-toggle" data-on-click="I18N.toggleLang()" title="Change language">
-  <i class="ph ph-translate" aria-hidden="true"></i><span data-lang-label lang="ne">नेपाली</span>
-</button>
+<header class="top-nav">
+  <a class="top-brand" href="#main-card"><img src="icon-192.png" width="28" height="28" alt=""><span>Abhyas</span></a>
+  <nav class="top-links" aria-label="Quick sections">
+    <a href="#try" data-i18n>Try a question</a>
+    <a href="#pricing" data-i18n>Simple pricing</a>
+    <a href="#how" data-i18n>How it works</a>
+    <a href="civil-engineering-loksewa.html">Civil Engineering Loksewa guide</a>
+  </nav>
+  <div class="top-actions">
+    <button class="lang-toggle" data-on-click="I18N.toggleLang()" title="Change language">
+      <i class="ph ph-translate" aria-hidden="true"></i><span data-lang-label lang="ne">नेपाली</span>
+    </button>
+    <button class="theme-toggle" data-on-click="toggleTheme()" aria-label="Switch theme" title="Switch theme" data-i18n-aria="Switch theme">
+      <i class="ph ph-circle-half" aria-hidden="true"></i>
+    </button>
+  </div>
+</header>
 
 <main class="page">
   <header class="mast">
@@ -666,6 +746,7 @@ details.faq p{padding-top:var(--sp-1)}
     </div>
   </header>
 
+  <div class="auth-col">
   <div class="cookie-banner" id="cookie-banner" hidden role="region" aria-label="Cookie notice" data-i18n-aria="Cookie notice">
     <p><span data-i18n>Abhyas keeps you signed in and saves your progress on this device. No ads, no tracking.</span> <a href="privacy.html" data-i18n>Privacy</a></p>
     <button class="btn" data-on-click="COOKIE_NOTICE.accept()" data-i18n>Got it</button>
@@ -881,14 +962,16 @@ details.faq p{padding-top:var(--sp-1)}
       </div>
     </div>
   </div>
+  </div>
 </main>
 
 <div class="wide">
   <section class="section" id="try" aria-labelledby="try-h" style="margin-top:var(--sp-8)">
     <div class="section-head"><h2 id="try-h" data-i18n>Try a question</h2></div>
     <p class="lede" data-i18n>No account needed. Here is the kind of practice you get.</p>
-    <div class="card" id="try-card">
-      <p id="try-q" style="font-weight:600;margin-bottom:var(--sp-3)" data-i18n>The minimum grade of concrete for reinforced cement concrete work as per IS 456:2000 is:</p>
+    <div class="card" id="try-card" tabindex="0">
+      <div id="try-meta" class="try-meta">Concrete Technology · IS 456:2000 · 1 / 4</div>
+      <p id="try-q" style="font-weight:650;margin-bottom:var(--sp-3)" data-i18n>The minimum grade of concrete for reinforced cement concrete work as per IS 456:2000 is:</p>
       <div id="try-opts" style="display:flex;flex-direction:column;gap:var(--sp-2)">
         <ul class="try-opts-static">
           <li><b>A.</b> M15</li>
@@ -897,7 +980,7 @@ details.faq p{padding-top:var(--sp-1)}
           <li><b>D.</b> M30</li>
         </ul>
       </div>
-      <p id="try-exp" class="t-callout" style="margin-top:var(--sp-3)" hidden></p>
+      <p id="try-exp" class="t-callout try-exp" hidden></p>
       <div style="display:flex;gap:var(--sp-2);margin-top:var(--sp-3);flex-wrap:wrap">
         <button class="btn btn-sec btn-sm" type="button" id="try-next" data-on-click="TRY_Q.next()" hidden style="margin-top:0" data-i18n>Another question</button>
         <button class="btn btn-sm" type="button" data-on-click="APP.setMode('signup');document.getElementById('main-card').scrollIntoView({behavior:'smooth'})" data-i18n>Create a free account</button>

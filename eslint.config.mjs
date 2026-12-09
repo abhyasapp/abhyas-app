@@ -43,5 +43,5 @@ export default [
     files: ['tools/sites-worker.mjs'],
     languageOptions: { globals: { ...globals.browser, ...globals.serviceworker } },
   },
-  { files: ['tools/audit-handlers.js'], languageOptions: { sourceType: 'commonjs' } },
+  { files: ['tools/audit-handlers.js', 'server.js'], languageOptions: { sourceType: 'commonjs', globals: { ...globals.node } } },
 ];

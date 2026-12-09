@@ -89,6 +89,24 @@ function _qotdPublicState(){
   return { phase: 'expired', marks: QOTD.marks };
 }
 
+function _qotdStepper(phase, queued){
+  const cur = phase === 'solving' ? 1 : phase === 'upload' ? 2 : 3;
+  const steps = [
+    { n: 1, label: 'Write answer' },
+    { n: 2, label: 'Scan / PDF' },
+    { n: 3, label: queued ? 'Saved offline' : 'Submitted' }
+  ];
+  return '<div class="subj-stepper" role="list" aria-label="Submission progress">' +
+    steps.map(s => {
+      const cls = s.n < cur ? 'done' : s.n === cur ? 'on' : '';
+      return '<div class="subj-step ' + cls + '" role="listitem">' +
+        '<span class="subj-step-n">' + (s.n < cur ? '<i class="ph ph-check"></i>' : s.n) + '</span>' +
+        '<span>' + s.label + '</span>' +
+      '</div>';
+    }).join('') +
+  '</div>';
+}
+
 function _renderQotd(){
   const body = document.getElementById('subj-qotd-body');
   if(!body) return;
@@ -148,6 +166,7 @@ function _renderQotd(){
       const failed = !!(qItem && qItem.failed);
       body.innerHTML = `
         <div class="card qotd-done">
+          ${_qotdStepper(phase, true)}
           <span class="big"><i class="ph ${failed ? 'ph-warning-circle' : 'ph-cloud-slash'}" style="color:var(--${failed ? 'ros' : 'amb'})"></i></span>
           <h3 style="color:var(--${failed ? 'ros' : 'amb'})">${failed ? 'Saved, but not sent' : 'Queued on this device'}</h3>
           <p>${failed
@@ -164,6 +183,7 @@ function _renderQotd(){
     }
     body.innerHTML = `
       <div class="card qotd-done">
+        ${_qotdStepper(phase, false)}
         <span class="big"><i class="ph ph-check-circle" style="color:var(--grn)"></i></span>
         <h3>Submitted for review</h3>
         <p>Your answer was sent to admin at ${fmtTime(QOTD.submittedAt)}.</p>
@@ -178,6 +198,7 @@ function _renderQotd(){
     const total = _solveSecFor(QOTD.marks);
     body.innerHTML = `
       <div class="card">
+        ${_qotdStepper(phase, false)}
         <div class="qotd-head">
           <div>
             <div class="qotd-meta">Now Solving</div>
@@ -204,6 +225,7 @@ function _renderQotd(){
     const total = TIMERS.uploadSeconds;
     body.innerHTML = `
       <div class="card">
+        ${_qotdStepper(phase, false)}
         <div class="qotd-head">
           <div>
             <div class="qotd-meta">Upload Window</div>

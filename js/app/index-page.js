@@ -32,14 +32,33 @@
   function _show(id) { var el = _get(id); if (el) el.style.display = ''; }
   function _hide(id) { var el = _get(id); if (el) el.style.display = 'none'; }
 
-  function _showErr(msg) {
+  function _clearInvalid() {
+    document.querySelectorAll('#main-card .invalid').forEach(function (el) {
+      el.classList.remove('invalid');
+      el.removeAttribute('aria-invalid');
+    });
+  }
+  function _markInvalid(ids) {
+    var first = null;
+    (ids || []).forEach(function (id) {
+      var el = _get(id);
+      if (!el) return;
+      el.classList.add('invalid');
+      el.setAttribute('aria-invalid', 'true');
+      if (!first) first = el;
+    });
+    if (first && first.focus) first.focus();
+  }
+  function _showErr(msg, ids) {
     var e = _get('err'), t = _get('err-text');
     if (t) t.textContent = msg || 'Something went wrong.';
     if (e) e.classList.add('show');
+    if (ids && ids.length) _markInvalid(ids);
   }
   function _clearErr() {
     var e = _get('err');
     if (e) e.classList.remove('show');
+    _clearInvalid();
   }
 
   function _setBusy(btn, busy) {
@@ -465,7 +484,13 @@
     var userEl = _get('in-user'), passEl = _get('in-pass'), btn = _get('btn-login');
     var username = (userEl && userEl.value || '').trim();
     var password = (passEl && passEl.value) || '';
-    if (!username || !password) { _showErr('Enter your username and password.'); return; }
+    if (!username || !password) {
+      var miss = [];
+      if (!username) miss.push('in-user');
+      if (!password) miss.push('in-pass');
+      _showErr('Enter your username and password.', miss);
+      return;
+    }
     _setBusy(btn, true);
     try {
       var res = await _post('login', { username: username, password: password });
@@ -497,12 +522,12 @@
     var uname  = (_get('su-user')   && _get('su-user').value   || '').trim();
     var pass   = (_get('su-pass')   && _get('su-pass').value   || '');
     var cpass  = (_get('su-cpass')  && _get('su-cpass').value  || '');
-    if (!name) return _showErr('Enter your full name.');
-    if (!mobile) return _showErr('Enter your mobile number.');
-    if (!email) return _showErr('Enter your email.');
-    if (!uname || uname.length < 3) return _showErr('Username must be at least 3 characters.');
-    if (pass.length < 8) return _showErr('Password must be at least 8 characters.');
-    if (pass !== cpass) return _showErr('The two passwords do not match.');
+    if (!name) return _showErr('Enter your full name.', ['su-name']);
+    if (!mobile) return _showErr('Enter your mobile number.', ['su-mobile']);
+    if (!email) return _showErr('Enter your email.', ['su-email']);
+    if (!uname || uname.length < 3) return _showErr('Username must be at least 3 characters.', ['su-user']);
+    if (pass.length < 8) return _showErr('Password must be at least 8 characters.', ['su-pass']);
+    if (pass !== cpass) return _showErr('The two passwords do not match.', ['su-pass', 'su-cpass']);
     _setBusy(btn, true);
     try {
       var res = await _post('signup', {
@@ -527,7 +552,7 @@
     _clearErr();
     var btn = _get('btn-forgot');
     var ident = ((_get('fg-id') && _get('fg-id').value) || '').trim();
-    if (!ident) return _showErr('Enter your username or email.');
+    if (!ident) return _showErr('Enter your username or email.', ['fg-id']);
     _setBusy(btn, true);
     try {
       var res = await _post('requestPasswordReset', { identifier: ident });
@@ -548,8 +573,8 @@
     var btn = _get('btn-reset');
     var code = ((_get('rs-code') && _get('rs-code').value) || '').trim();
     var pass = ((_get('rs-pass') && _get('rs-pass').value) || '');
-    if (!code) return _showErr('Paste the reset code from your email.');
-    if (pass.length < 8) return _showErr('Password must be at least 8 characters.');
+    if (!code) return _showErr('Paste the reset code from your email.', ['rs-code']);
+    if (pass.length < 8) return _showErr('Password must be at least 8 characters.', ['rs-pass']);
     _setBusy(btn, true);
     try {
       var res = await _post('resetPassword', { code: code, newPassword: pass });
@@ -569,17 +594,25 @@
   function _onFile() {
     var input = _get('pay-file');
     var nameEl = _get('pay-file-name');
+    var dropEl = input && input.closest ? input.closest('.file-drop') : null;
     var f = input && input.files && input.files[0];
-    if (!f) { if (nameEl) nameEl.textContent = 'No file chosen'; _pendingPaymentFile = null; return; }
+    if (!f) {
+      if (nameEl) nameEl.textContent = 'No file chosen';
+      if (dropEl) dropEl.classList.remove('has-file');
+      _pendingPaymentFile = null;
+      return;
+    }
     if (f.size > 5 * 1024 * 1024) {
       _showErr('That image is over 5 MB. Choose a smaller one.');
       input.value = '';
       if (nameEl) nameEl.textContent = 'No file chosen';
+      if (dropEl) dropEl.classList.remove('has-file');
       _pendingPaymentFile = null;
       return;
     }
     _pendingPaymentFile = f;
     if (nameEl) nameEl.textContent = f.name;
+    if (dropEl) dropEl.classList.add('has-file');
   }
 
   async function _submitPayment() {
@@ -587,8 +620,8 @@
     if (!_session) return _showErr('Please sign in first.');
     var txn = ((_get('pay-txn') && _get('pay-txn').value) || '').trim();
     var rem = ((_get('pay-rem') && _get('pay-rem').value) || '').trim();
-    if (!txn) return _showErr('Enter the transaction ID.');
-    if (txn.length < 4) return _showErr('That transaction ID looks too short.');
+    if (!txn) return _showErr('Enter the transaction ID.', ['pay-txn']);
+    if (txn.length < 4) return _showErr('That transaction ID looks too short.', ['pay-txn']);
     var btn = _get('btn-pay');
     _setBusy(btn, true);
     try {
@@ -689,8 +722,8 @@
     if (!_session) return;
     var el = _get(inputId);
     var val = ((el && el.value) || '').trim();
-    if (!val) return _showErr('Enter your mobile number.');
-    if (!/^[0-9]{7,15}$/.test(val.replace(/[^0-9]/g, ''))) return _showErr('That mobile number looks wrong.');
+    if (!val) return _showErr('Enter your mobile number.', [inputId]);
+    if (!/^[0-9]{7,15}$/.test(val.replace(/[^0-9]/g, ''))) return _showErr('That mobile number looks wrong.', [inputId]);
     try {
       var res = await _post('updateProfile', { username: _session.username, token: _session.token, mobile: val });
       if (!res || !res.success) throw new Error((res && res.error) || 'Could not save the mobile number.');
@@ -757,31 +790,44 @@
 
   var TRY_QUESTIONS = [
     {
+      topic: 'Concrete Technology · IS 456:2000',
       q: 'The minimum grade of concrete for reinforced cement concrete work as per IS 456:2000 is:',
       options: ['M15', 'M20', 'M25', 'M30'],
       correct: 1,
       exp: 'IS 456 mandates M20 as the minimum grade for RCC work in general, to ensure adequate durability and strength.'
     },
     {
+      topic: 'Hydraulics · Fluid Properties',
       q: 'Which of the following is the unit of dynamic viscosity?',
       options: ['N·s/m²', 'm²/s', 'kg/m³', 'N/m'],
       correct: 0,
       exp: 'Dynamic viscosity (μ) is measured in pascal-seconds (Pa·s), equivalent to N·s/m².'
     },
     {
+      topic: 'Concrete Construction · Placement',
       q: 'The maximum permissible free fall of concrete during placement is approximately:',
       options: ['0.5 m', '1.0 m', '1.5 m', '3.0 m'],
       correct: 2,
       exp: 'As per IS 456, concrete should not be dropped from a height exceeding 1.5 m to prevent segregation.'
+    },
+    {
+      topic: 'Soil Mechanics · Compaction',
+      q: 'Standard Proctor compaction test drops a 2.5 kg hammer from a height of:',
+      options: ['200 mm', '305 mm', '450 mm', '610 mm'],
+      correct: 1,
+      exp: 'Standard Proctor uses a 2.5 kg (5.5 lb) rammer falling 305 mm (12 inches) in 3 layers with 25 blows per layer.'
     }
   ];
   var _tryIdx = -1;
+  var _tryKeyBound = false;
 
   function _tryRender() {
     _tryIdx = (_tryIdx + 1) % TRY_QUESTIONS.length;
     var q = TRY_QUESTIONS[_tryIdx];
     var qEl = _get('try-q'), optsEl = _get('try-opts'), expEl = _get('try-exp'), nextBtn = _get('try-next');
+    var metaEl = _get('try-meta');
     if (!qEl || !optsEl) return;
+    if (metaEl) metaEl.textContent = _tr(q.topic) + ' · ' + (_tryIdx + 1) + ' / ' + TRY_QUESTIONS.length;
     qEl.textContent = _tr(q.q);
     expEl.hidden = true;
     expEl.textContent = '';
@@ -790,22 +836,19 @@
     q.options.forEach(function (opt, i) {
       var btn = document.createElement('button');
       btn.type = 'button';
-      btn.textContent = String.fromCharCode(65 + i) + '. ' + opt;
-      btn.style.cssText =
-        'text-align:left;padding:.6rem .8rem;min-height:44px;border-radius:10px;border:1px solid var(--sep-strong);' +
-        'background:var(--surface-alt);font-size:var(--fs-callout);cursor:pointer;color:var(--ink)';
+      btn.className = 'try-opt';
+      var key = document.createElement('span');
+      key.className = 'try-opt-key';
+      key.textContent = String.fromCharCode(65 + i);
+      var txt = document.createElement('span');
+      txt.textContent = opt;
+      btn.appendChild(key);
+      btn.appendChild(txt);
       btn.addEventListener('click', function () {
         optsEl.querySelectorAll('button').forEach(function (b, j) {
           b.disabled = true;
-          if (j === q.correct) {
-            b.style.background = 'var(--accent-soft)';
-            b.style.borderColor = 'var(--accent)';
-            b.style.color = 'var(--accent)';
-          } else if (j === i) {
-            b.style.background = 'var(--danger-soft)';
-            b.style.borderColor = 'var(--danger)';
-            b.style.color = 'var(--danger)';
-          }
+          if (j === q.correct) b.classList.add('is-correct');
+          else if (j === i) b.classList.add('is-wrong');
         });
         expEl.textContent = _tr(q.exp);
         expEl.hidden = false;
@@ -813,12 +856,25 @@
       });
       optsEl.appendChild(btn);
     });
+    var cardEl = _get('try-card');
+    if (cardEl && !_tryKeyBound) {
+      _tryKeyBound = true;
+      cardEl.addEventListener('keydown', function (ev) {
+        var k = String(ev.key || '').toUpperCase();
+        var map = { '1': 0, '2': 1, '3': 2, '4': 3, 'A': 0, 'B': 1, 'C': 2, 'D': 3 };
+        if (k in map) {
+          var btns = optsEl.querySelectorAll('button:not(:disabled)');
+          if (btns[map[k]]) { ev.preventDefault(); btns[map[k]].click(); }
+        }
+      });
+    }
   }
 
   document.addEventListener('abhyas:lang', function () {
     if (_tryIdx < 0) return;
     var q = TRY_QUESTIONS[_tryIdx];
-    var qEl = _get('try-q'), expEl = _get('try-exp');
+    var qEl = _get('try-q'), expEl = _get('try-exp'), metaEl = _get('try-meta');
+    if (metaEl) metaEl.textContent = _tr(q.topic) + ' · ' + (_tryIdx + 1) + ' / ' + TRY_QUESTIONS.length;
     if (qEl) qEl.textContent = _tr(q.q);
     if (expEl && !expEl.hidden) expEl.textContent = _tr(q.exp);
   });
@@ -838,6 +894,16 @@
       var el = _get(id);
       if (el) el.addEventListener('submit', forms[id]);
     });
+    var card = _get('main-card');
+    if (card) {
+      card.addEventListener('input', function (ev) {
+        var t = ev.target;
+        if (t && t.classList && t.classList.contains('invalid')) {
+          t.classList.remove('invalid');
+          t.removeAttribute('aria-invalid');
+        }
+      });
+    }
   }
 
   async function _boot() {

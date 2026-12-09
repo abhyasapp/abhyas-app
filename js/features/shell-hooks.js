@@ -1,4 +1,4 @@
-﻿// js/features/shell-hooks.js — the wiring at the bottom of user-page.js:
+// js/features/shell-hooks.js — the wiring at the bottom of user-page.js:
 // screen hooks, touch/keyboard/hash listeners, DOM observers, perf coalesce.
 
 (function shellHooks() {
@@ -101,7 +101,12 @@
       const modOpen = document.querySelector('.mbg.show');
       if (!typing && !modOpen && !e.ctrlKey && !e.metaKey && !e.altKey) {
         if (e.key === '/') { e.preventDefault(); if (typeof QSEARCH !== 'undefined') QSEARCH.open(); return; }
-        if (e.key === '?') { e.preventDefault(); if (typeof KEYSHEET !== 'undefined') KEYSHEET.open(); return; }
+        if (e.key === '?') {
+          e.preventDefault();
+          if (typeof S !== 'undefined' && S.quiz && S.quiz.active && typeof QUIZ !== 'undefined' && QUIZ.shortcuts) QUIZ.shortcuts();
+          else if (typeof KEYSHEET !== 'undefined') KEYSHEET.open();
+          return;
+        }
       }
     } catch (err) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', err); }
     if (e.key === 'Escape') {

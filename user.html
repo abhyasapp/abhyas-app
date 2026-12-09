@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en-NP">
 <head>
 <meta charset="UTF-8">
@@ -74,7 +74,7 @@
         <i class="ph ph-shield-check"></i><span class="tb-admin-label">Admin</span>
       </button>
       <button class="tb-btn" id="net-mode-btn" data-on-click="NET.toggle()" title="Online — tap to work offline" aria-label="Online — tap to work offline" aria-pressed="false"><i class="ph ph-wifi-high"></i></button>
-      <button class="tb-btn" id="tb-sync-btn" data-on-click="UI.go('data')" title="Sync and backup" aria-label="Sync and backup" style="position:relative"><i class="ph ph-cloud-check"></i><span id="tb-sync-dot"></span></button>
+      <button class="tb-btn u-rel" id="tb-sync-btn" data-on-click="UI.go('data')" title="Sync and backup" aria-label="Sync and backup"><i class="ph ph-cloud-check"></i><span id="tb-sync-dot"></span></button>
       <button class="tb-btn tb-search" data-on-click="QUICK.open()" title="Search screens, actions and questions (Ctrl+K)" aria-label="Search the app and the questions"><i class="ph ph-magnifying-glass"></i></button>
       <div class="tb-more">
         <button class="tb-btn" id="tb-more-btn" type="button" data-on-click="HEADERMENU.toggle()" aria-haspopup="menu" aria-expanded="false" aria-controls="tb-menu-pop" aria-label="More options" title="More"><i class="ph ph-dots-three-vertical"></i></button>
@@ -118,7 +118,7 @@
         <button type="button" class="sb-item" id="sb-lang" data-on-click="I18N.toggleLang()" title="Change language">
           <span class="sb-ic"><i class="ph ph-translate"></i></span><span data-lang-label lang="ne">नेपाली</span>
         </button>
-        <div id="sb-version"></div><div class="t-cap" style="text-align:center"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="mailto:abhyasbymku@gmail.com">Help</a></div>
+        <div id="sb-version"></div><div class="t-cap u-center"><a href="privacy.html" target="_blank" rel="noopener">Privacy</a> · <a href="terms.html" target="_blank" rel="noopener">Terms</a> · <a href="mailto:abhyasbymku@gmail.com">Help</a></div>
       </div>
     </nav>
 
@@ -134,7 +134,7 @@
           <p class="refresh-status-title" id="refresh-status-h"><i class="ph ph-arrows-clockwise" aria-hidden="true"></i> Refresh everything</p>
           <button class="ib" type="button" data-on-click="REFRESH.hide()" aria-label="Hide the refresh report"><i class="ph ph-x" aria-hidden="true"></i></button>
         </div>
-        <ul id="refresh-status-list" data-refresh-steps aria-live="polite" style="list-style:none;margin:0;padding:0"></ul>
+        <ul id="refresh-status-list" data-refresh-steps aria-live="polite" class="u-list-plain"></ul>
       </section>
 
       <!-- HOME -->
@@ -148,7 +148,7 @@
           </div>
           <div class="banner banner-warning" id="verify-banner" hidden>
             <i class="ph ph-envelope-simple" aria-hidden="true"></i>
-            <div style="flex:1">
+            <div class="u-flex-1">
               <div>Your email address isn't confirmed yet. Confirm it so you can reset your password if you ever lose it.</div>
               <button class="btn btn-sm btn-quiet u-mt-2" id="verify-resend" data-on-click="VERIFY.resend()">Send the link again</button>
             </div>
@@ -156,7 +156,7 @@
           </div>
           <div class="banner banner-accent" id="announce-bar" hidden role="status">
             <i class="ph ph-megaphone-simple" aria-hidden="true"></i>
-            <div style="flex:1" id="announce-text"></div>
+            <div class="u-flex-1" id="announce-text"></div>
             <button class="ib" type="button" data-on-click="ANNOUNCE.dismiss()" aria-label="Hide this message"><i class="ph ph-x"></i></button>
           </div>
           <div class="due-strip" id="due-strip" hidden></div>
@@ -238,6 +238,8 @@
             </section>
           </aside>
         </div>
+
+        <section class="card home-hm-card" id="home-weak-heatmap" aria-labelledby="home-hm-h"></section>
       </div>
 
       <!-- SPRINT -->
@@ -268,7 +270,7 @@
               <div class="target" data-target="drill"><div class="target-lbl" data-i18n>Drill</div><div class="target-val"><span class="v">0</span> <span class="of">/ 0</span></div><div class="bar thin"><i style="width:0%"></i></div></div>
               <div class="target" data-target="time"><div class="target-lbl" data-i18n>Time</div><div class="target-val"><span class="v">0m</span> <span class="of">/ 0</span></div><div class="bar thin"><i style="width:0%"></i></div></div>
             </div>
-            <div class="section-head list-head" style="margin-top:6px;margin-bottom:6px"><h2 data-i18n>Today's list</h2>
+            <div class="section-head list-head u-sect-tight"><h2 data-i18n>Today's list</h2>
               <button class="row-btn ghost" id="sprint-start-all" type="button" data-sprint="all-new" hidden><i class="ph ph-play"></i> <span data-i18n>Start all</span></button>
               <span class="hint">Tap Start to begin</span>
             </div>
@@ -335,7 +337,7 @@
           </section>
           <section class="card" id="sprint-settings-card" aria-labelledby="sprint-set-h">
             <div class="section-head"><h2 id="sprint-set-h">Plan settings</h2><span class="hint">Re-spreads your days</span></div>
-            <div class="set-row" style="padding-top:2px">
+            <div class="set-row u-pt-xs">
               <span class="grow t-foot">Use the plan in Google Calendar, Apple Calendar or Outlook.</span>
               <button class="row-btn ghost" type="button" data-sprint="export-calendar"><i class="ph ph-calendar-plus"></i> <span data-i18n>Add to calendar</span></button>
             </div>
@@ -460,7 +462,7 @@
           <div class="card-hd"><h3><i class="ph ph-sliders-horizontal"></i> Build your own paper</h3><span class="ctag tp">Custom</span></div>
           <p class="t-callout mb3">Choose the chapters and a marks target. Questions are drawn at random from the bank each time.</p>
           <div class="field-label">Chapters</div>
-          <div id="exam-builder-chapters" class="stack2" style="max-height:220px;overflow-y:auto;padding:var(--sp-2);background:var(--surface-alt);border:var(--hairline-w) solid var(--sep);border-radius:var(--r-input)"></div>
+          <div id="exam-builder-chapters" class="stack2 exam-chapters-box"></div>
           <div class="bg mb3">
             <button class="btn btn-sm btn-quiet" data-on-click="SUBJ_BUILDER.selectAll()">Select all</button>
             <button class="btn btn-sm btn-quiet" data-on-click="SUBJ_BUILDER.clear()">Clear</button>
@@ -501,7 +503,7 @@
         <div class="pg-head" data-head="online"></div>
         <div id="on-offline-warn" class="banner banner-danger" style="display:none">
           <i class="ph ph-wifi-slash"></i>
-          <span><strong>You're offline.</strong> Only subtopics already downloaded will open. <a data-on-click="UI.go('offline')" style="cursor:pointer;text-decoration:underline">See what's downloaded</a></span>
+          <span><strong>You're offline.</strong> Only subtopics already downloaded will open. <a class="u-link-inline" data-on-click="UI.go('offline')">See what's downloaded</a></span>
         </div>
         <div id="on-resume-slot"></div>
         <div id="chgrid"></div>
@@ -553,7 +555,7 @@
               <span class="file-up-name" id="loc-dir-name">the question bank folder</span>
             </label>
           </div>
-          <div id="loc-info" class="t-foot mt3" style="display:none;color:var(--success);font-weight:600"></div>
+          <div id="loc-info" class="t-foot mt3 u-status-ok" style="display:none"></div>
           <hr>
           <div class="bg">
             <button class="btn btn-solid btn-lg grow" id="loc-pr" disabled data-on-click="LOC.start('flashcard')"><i class="ph ph-cards"></i> Practise</button>
@@ -599,6 +601,7 @@
           </div>
           <button class="btn btn-solid btn-lg btn-blk" data-on-click="PSY.start('weak')"><i class="ph ph-target"></i> Only what I get wrong</button>
         </div>
+        <div id="mock-builder-slot" class="u-mt-4"></div>
       </div>
 
       <!-- MY LIBRARY -->
@@ -678,6 +681,7 @@
         </div>
         <div id="prog-tab-accuracy" role="tabpanel" aria-labelledby="prog-tab-btn-accuracy">
           <div class="g4 u-mb-4" id="prog-stats"></div>
+          <section class="card readiness-card u-mb-4" id="readiness-card" hidden aria-live="polite"></section>
           <div class="u-mb-4" id="predict-card-2"></div>
           <div class="u-mb-4" id="calibration-card" hidden></div>
           <div id="digest-slot-2"></div>
@@ -715,10 +719,10 @@
           <div class="toolbar">
             <select id="srv-filter-level" data-on-change="SERVER_PROG.render()" aria-label="Filter by level"><option value="">All levels</option></select>
             <input type="search" id="srv-search" placeholder="Search chapter, book or subtopic" data-on-input="SERVER_PROG.render()" aria-label="Search files">
-            <label class="t-foot" style="display:flex;align-items:center;gap:.4rem;white-space:nowrap;font-weight:600"><input type="checkbox" id="srv-only-started" data-on-change="SERVER_PROG.render()"> Started only</label>
+            <label class="t-foot u-chk-row"><input type="checkbox" id="srv-only-started" data-on-change="SERVER_PROG.render()"> Started only</label>
             <button class="btn btn-sm btn-quiet spacer" data-on-click="SERVER_PROG.toggleSort()"><i class="ph ph-sort-ascending"></i> <span id="srv-sort-label">Most done first</span></button>
           </div>
-          <div id="srv-summary" style="display:grid;grid-template-columns:repeat(3,1fr);gap:var(--sp-2)"></div>
+          <div id="srv-summary" class="srv-summary-grid"></div>
           <div id="srv-list" class="stack2"></div>
         </div>
       </div>
@@ -735,8 +739,8 @@
             <button class="btn btn-quiet btn-sm" id="dl-pause-btn" data-on-click="CACHE.togglePause()"><i class="ph ph-pause"></i> Pause</button>
             <button class="btn btn-r btn-sm" data-on-click="CACHE.stopDl()"><i class="ph ph-stop"></i> Stop</button>
           </div>
-          <label class="flex center between" for="autosync-toggle" style="gap:var(--sp-3);padding:var(--sp-3) 0 0;cursor:pointer">
-            <span class="t-callout" style="color:var(--ink)">Save new chapters automatically on Wi-Fi<br><span class="t-foot">Off by default, so it never uses your mobile data.</span></span>
+          <label class="u-toggle-row" for="autosync-toggle">
+            <span class="t-callout u-flex-1">Save new chapters automatically on Wi-Fi<br><span class="t-foot">Off by default, so it never uses your mobile data.</span></span>
             <input type="checkbox" id="autosync-toggle" data-on-change="ACT.autosync(this)">
           </label>
           <label class="flex center between" for="online-only-toggle" style="gap:var(--sp-3);padding:var(--sp-3) 0 0;cursor:pointer">
@@ -811,14 +815,14 @@
               <p class="t-callout mb3">On a phone that other people use, a PIN keeps casual snoopers out of your progress. It locks when you open the app and after a few minutes away. It does not protect against someone with technical tools. If you forget it, signing out is the only way back in.</p>
               <div id="lock-setup">
                 <div class="bg">
-                  <input class="input" id="lock-pin-new" type="text" inputmode="numeric" maxlength="6" placeholder="New PIN (4 to 6 digits)" aria-label="New PIN" style="-webkit-text-security:disc">
-                  <input class="input" id="lock-pin-again" type="text" inputmode="numeric" maxlength="6" placeholder="Repeat the PIN" aria-label="Repeat the PIN" style="-webkit-text-security:disc">
+                  <input class="input field-pin" id="lock-pin-new" type="text" inputmode="numeric" maxlength="6" placeholder="New PIN (4 to 6 digits)" aria-label="New PIN">
+                  <input class="input field-pin" id="lock-pin-again" type="text" inputmode="numeric" maxlength="6" placeholder="Repeat the PIN" aria-label="Repeat the PIN">
                   <button class="btn btn-a" type="button" data-on-click="APPLOCK.enable()"><i class="ph ph-lock-key"></i> Turn on PIN lock</button>
                 </div>
               </div>
               <div id="lock-off" hidden>
                 <div class="bg">
-                  <input class="input" id="lock-pin-current" type="text" inputmode="numeric" maxlength="6" placeholder="Current PIN" aria-label="Current PIN" style="-webkit-text-security:disc">
+                  <input class="input field-pin" id="lock-pin-current" type="text" inputmode="numeric" maxlength="6" placeholder="Current PIN" aria-label="Current PIN">
                   <button class="btn btn-quiet" type="button" data-on-click="APPLOCK.disable()"><i class="ph ph-lock-key-open"></i> Turn off PIN lock</button>
                 </div>
               </div>
@@ -897,10 +901,14 @@
             <p class="t-callout mb4">"Reset this device" only clears this browser — while you are logged in, your cloud backup is restored on the next visit. To really start over, reset it here.</p>
             <div class="bg"><button class="btn btn-r" data-on-click="DATA.resetCloud()"><i class="ph ph-arrow-counter-clockwise"></i> Reset my progress everywhere</button></div>
             <p class="t-callout mb3 u-mt-5"><b>Delete my account.</b> Removes your login, progress, payment record, weekly-set attempts and written answers, including uploaded files. It cannot be undone. Signed up with Google and never set a password? Use "Forgot password" on the login page first. A backup in your own Google Drive is not touched. <a href="privacy.html" target="_blank" rel="noopener">What we store</a>.</p>
-            <label class="t-foot" for="del-pw">Password</label>
-            <input class="input" type="password" id="del-pw" autocomplete="current-password" style="margin:var(--sp-1) 0 var(--sp-3)">
-            <label class="t-foot" for="del-typed">Type DELETE to confirm</label>
-            <input class="input" type="text" id="del-typed" autocomplete="off" style="margin:var(--sp-1) 0 var(--sp-3)">
+            <div class="sf">
+              <label for="del-pw">Password</label>
+              <input class="input" type="password" id="del-pw" autocomplete="current-password">
+            </div>
+            <div class="sf">
+              <label for="del-typed">Type DELETE to confirm</label>
+              <input class="input" type="text" id="del-typed" autocomplete="off">
+            </div>
             <div class="bg"><button class="btn btn-r" data-on-click="DATA.deleteAccount()"><i class="ph ph-trash"></i> Delete my account</button></div>
           </div>
         </div>
@@ -909,7 +917,7 @@
       <!-- TIMETABLE -->
       <div class="view" id="view-timetable">
         <div class="pg-head" data-head="timetable"></div>
-        <div class="g2-grid" style="align-items:start">
+        <div class="g2-grid u-align-start">
           <div>
             <div class="card">
               <div class="tt-clock" id="tt-clock">00:00:00</div>
@@ -947,13 +955,13 @@
             </div>
             <div class="card">
               <div class="card-hd"><h3><i class="ph ph-bell"></i> Reminders</h3></div>
-              <label class="flex center between" for="tt-remind-toggle" style="gap:var(--sp-3);padding:var(--sp-1) 0;cursor:pointer">
-                <span class="t-callout" style="color:var(--ink)">Nudge me before each session</span>
+              <label class="u-toggle-row-sm" for="tt-remind-toggle">
+                <span class="t-callout u-flex-1">Nudge me before each session</span>
                 <input type="checkbox" id="tt-remind-toggle" data-on-change="TT.toggleReminders(this.checked)">
               </label>
-              <div class="flex center g2" style="padding:var(--sp-2) 0">
-                <label for="tt-remind-lead" class="t-foot" style="white-space:nowrap">Minutes before</label>
-                <input type="number" id="tt-remind-lead" min="0" max="60" class="input" style="width:5rem;min-height:34px" data-on-change="TT.setLeadMinutes(this.value)">
+              <div class="u-inline-field">
+                <label for="tt-remind-lead" class="t-foot u-lbl-nowrap">Minutes before</label>
+                <input type="number" id="tt-remind-lead" min="0" max="60" class="input input-lead-num" data-on-change="TT.setLeadMinutes(this.value)">
               </div>
               <p class="t-cap u-mt-2">These nudges only fire while Abhyas is open. For reminders that always work, use the calendar button in Today.</p>
             </div>
@@ -985,11 +993,12 @@
             </div>
             <div class="qb-l3"><div class="qprog"><div class="qpf" id="fc-pf"></div></div></div>
           </div>
+          <div id="fc-pomo-slot" hidden></div>
           <div class="qcard">
             <div class="qm"><span class="qn" id="fc-qn">Q1</span><span class="fc-run-chip" id="fc-run" role="status" aria-live="polite" hidden></span><div class="fc-acts" id="fc-acts"></div></div>
             <div class="qt" id="fc-q">Loading…</div>
             <div id="fc-img-wrap" style="display:none">
-              <img id="fc-img" alt="Question figure" loading="lazy" style="border-radius:var(--r-input);border:var(--hairline-w) solid var(--sep)" data-on-error="ACT.hideParent(this)" data-on-load="ACT.showParent(this)">
+              <img id="fc-img" class="u-img-fig" alt="Question figure" loading="lazy" data-on-error="ACT.hideParent(this)" data-on-load="ACT.showParent(this)">
             </div>
             <div class="fc-tools" id="fc-tools"></div>
             <div id="fc-opts"></div>
@@ -999,7 +1008,7 @@
             <div id="fc-hist"></div>
             <div id="fc-note"></div>
             <div id="fc-similar"></div>
-            <div class="kbd-hint"><kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>5</kbd> to answer · <kbd>Enter</kbd> for next · <kbd>N</kbd> next unanswered · <kbd>←</kbd><kbd>→</kbd> to move · <kbd>Esc</kbd> to quit</div>
+            <div class="kbd-hint"><kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>Enter</kbd> next · <kbd>N</kbd> unanswered · <kbd>B</kbd> save · <kbd>R</kbd> formulas · <kbd>P</kbd> focus · <kbd>?</kbd> keys · <kbd>Esc</kbd> quit</div>
           </div>
           <div class="fc-nav" id="fc-nav">
             <button class="btn btn-quiet" id="fc-prev" data-on-click="QUIZ.fcNav(-1)" aria-label="Back to the previous question"><i class="ph ph-arrow-left"></i> <span class="fc-nav-lbl">Back</span></button>
@@ -1030,6 +1039,7 @@
             </div>
             <div class="qb-l3"><div class="qprog"><div class="qpf" id="ex-pf"></div></div></div>
           </div>
+          <div id="ex-sec-slot"></div>
           <div id="ex-qs"></div>
           <div class="ex-bottom" id="ex-bottom">
             <button class="btn btn-quiet" id="ex-bottom-skip" data-on-click="QUIZ.jumpToUnanswered()" hidden><i class="ph ph-arrow-down"></i> <span id="ex-bottom-left">0</span> left</button>
@@ -1046,7 +1056,7 @@
               <div class="rg" id="res-grade"></div>
             </div>
             <div class="g4 u-my-4" id="res-stats"></div>
-            <div class="bg" style="justify-content:center">
+            <div class="bg u-just-center">
               <button class="btn btn-p btn-lg" data-on-click="QUIZ.retryWrong()"><i class="ph ph-repeat"></i> Retry what I missed</button>
               <button class="btn btn-quiet btn-lg" id="res-skipped" data-on-click="QUIZ.retrySkipped()" hidden><i class="ph ph-arrow-down"></i> Practice skipped (<span id="res-skipped-n">0</span>)</button>
               <button class="btn btn-quiet btn-lg" id="res-missed" data-on-click="QUIZ.practiceWeeklyMissed()" hidden><i class="ph ph-target"></i> Practice missed (<span id="res-missed-n">0</span>)</button>
@@ -1056,8 +1066,8 @@
             </div>
             <h3 class="t-t3 mb3">Every question</h3>
             <div id="res-chapter-row" class="toolbar" hidden>
-              <label class="t-foot" for="res-chapter-filter" style="font-weight:600;white-space:nowrap">Review by chapter</label>
-              <select id="res-chapter-filter" data-on-change="QUIZ.filterReviewChapter(this.value)" aria-label="Choose a chapter to review" style="max-width:18rem"></select>
+              <label class="t-foot u-lbl-nowrap" for="res-chapter-filter">Review by chapter</label>
+              <select id="res-chapter-filter" class="sel-chapter" data-on-change="QUIZ.filterReviewChapter(this.value)" aria-label="Choose a chapter to review"></select>
               <span id="res-chapter-note" class="t-foot" role="status" aria-live="polite"></span>
             </div>
             <div id="res-filters" class="chg-tabs" role="group" aria-label="Filter reviewed questions" hidden></div>
@@ -1178,7 +1188,10 @@
 <script defer src="js/features/online-study.js"></script>
 <script defer src="js/features/local-file.js"></script>
 <script defer src="js/features/mixed-practice.js"></script>
+<script defer src="js/features/mock-builder.js"></script>
 <script defer src="js/features/session.js"></script>
+<script defer src="js/features/formula-drawer.js"></script>
+<script defer src="js/features/pomodoro.js"></script>
 <script defer src="js/features/quiz-extras.js"></script>
 <script defer src="js/features/quiz-wrappers.js"></script>
 <script defer src="js/features/quiz-search.js"></script>

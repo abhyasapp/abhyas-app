@@ -10,73 +10,14 @@
 //   6. THIS FILE              ($ / $$ / ADMIN / MODAL / …)
 //   7. js/admin/features/*       (loaded directly by admin.html)
 
-/* ── shared helpers (guarded — js/core/* wins if it loaded first) ─────── */
-if (typeof esc !== 'function') {
-  window.esc = function (s) {
-    return String(s == null ? '' : s).replace(/[&<>"']/g, m => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[m]));
-  };
-}
-if (typeof escAttrJs !== 'function') {
-  window.escAttrJs = function (s) {
-    const js = String(s == null ? '' : s).replace(/[\\'"]/g, c => '\\' + c);
-    return js.replace(/[&<>"']/g, c => ({
-      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-    }[c]));
-  };
-}
-if (typeof formatBytes !== 'function') {
-  window.formatBytes = function (n) {
-    n = Number(n) || 0;
-    if (n < 1024) return n + ' B';
-    if (n < 1048576) return Math.round(n / 1024) + ' KB';
-    return (n / 1048576).toFixed(1) + ' MB';
-  };
-}
-if (typeof localISODate !== 'function') {
-  window.localISODate = function (d) {
-    const p = n => String(n).padStart(2, '0');
-    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
-  };
-}
-if (typeof normalizeLoksewaScheme !== 'function') {
-  window.normalizeLoksewaScheme = raw => {
-    try {
-      const o = (typeof raw === 'string') ? JSON.parse(raw || 'null') : raw;
-      if (o && Array.isArray(o.groups)) return o;
-    } catch (e) { window.warnCaught && window.warnCaught('js/admin/core.js', e); }
-    return { version: 1, isDefault: true, total: 75, groups: [] };
-  };
-}
-if (typeof loksewaSchemeConflict !== 'function') {
-  window.loksewaSchemeConflict = rows =>
-    (Array.isArray(rows) && rows.length ? '' : 'Add at least one group.');
-}
-if (typeof STUDYDOC_LABELS === 'undefined') {
-  window.STUDYDOC_LABELS = {
-    'model-answer': 'Model answers', notes: 'Notes', 'past-paper': 'Past papers',
-    syllabus: 'Syllabus', other: 'Other'
-  };
-}
-if (typeof subjChapterName !== 'function') {
-  window.subjChapterName = function (chapterId) {
-    try {
-      const c = (window.SUBJECTIVE_CHAPTERS || []).find(x => x.id === chapterId);
-      return c ? c.name : '';
-    } catch (e) { return ''; }
-  };
-}
+/* Core helpers (esc, escAttrJs, formatBytes, localISODate, $, $$,
+   normalizeLoksewaScheme, loksewaSchemeConflict, STUDYDOC_LABELS,
+   subjChapterName) are loaded by admin.html from js/core/* before this file. */
 
 /* ── helpers unique to the console ────────────────────────────────────── */
 const THEME_COLORS = { light: '#F6F7F6', dark: '#0F1213' };
 function _paintThemeColor(colour) {
   document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', colour));
-}
-
-if (typeof $ === 'undefined') {
-  window.$  = id => document.getElementById(id);
-  window.$$ = sel => Array.from(document.querySelectorAll(sel));
 }
 
 function relTime(ts) {

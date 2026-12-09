@@ -1,7 +1,7 @@
 // js/features/subj-pdf.js — turn phone photos (and/or a PDF) into ONE PDF
 // the backend will accept. Used by both the QOTD upload and the exam upload.
 
-const PDFLIB_URL = 'vendor/pdf-lib/pdf-lib.min.js';
+const PDFLIB_URL = 'tools/vendor/pdf-lib/pdf-lib.min.js';
 let _pdfLibPromise = null;
 
 function _loadPdfLib() {
@@ -52,7 +52,7 @@ function _imageToJpeg(file, maxSide, quality) {
   });
 }
 
-async function _prepareUpload(files) {
+async function _prepareUpload(files, prefix = 'answer') {
   const isPdf = f => /pdf/i.test(f.type || '') || /\.pdf$/i.test(f.name);
   const isImg = f => /^image\//i.test(f.type || '');
   if (files.length === 1 && isPdf(files[0])) {
@@ -76,5 +76,5 @@ async function _prepareUpload(files) {
   if (out.length > MAX_PDF_BYTES) throw new Error('Those photos are too large together. Take fewer, or lower-resolution photos.');
   let bin = '';
   for (let i = 0; i < out.length; i += 0x8000) bin += String.fromCharCode.apply(null, out.subarray(i, i + 0x8000));
-  return { dataUrl: 'data:application/pdf;base64,' + btoa(bin), filename: 'answer-' + Date.now() + '.pdf', size: out.length };
+  return { dataUrl: 'data:application/pdf;base64,' + btoa(bin), filename: prefix + '-' + Date.now() + '.pdf', size: out.length };
 }

@@ -1,7 +1,10 @@
 // js/features/insights.js — charts, pace, readiness, badges, leaderboard, per-file coverage.
 
+const INSIGHTS_T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
+
 window.INSIGHTS = {
   GOAL: 40,
+  _metric: 'q',
 
   _safeMax(arr, fallback) {
     let m = fallback;
@@ -9,25 +12,41 @@ window.INSIGHTS = {
     return m;
   },
 
-  _bars(days){
-    const W = 320, H = 120, padL = 4, padB = 18, padT = 8, n = days.length;
-    const qvals = days.map(d => Number(d.q) || 0);
-    const max = this._safeMax(qvals, this.GOAL);
+  setMetric(m){
+    this._metric = (m === 'acc' || m === 'mins') ? m : 'q';
+    this.render();
+  },
+
+  _bars(days, metric){
+    const W = 320, H = 124, padL = 4, padB = 18, padT = 10, n = days.length;
+    const m = metric || this._metric || 'q';
+    const target = m === 'acc' ? 70 : m === 'mins' ? 30 : this.GOAL;
+    const vals = days.map(d => {
+      if (m === 'acc') return d.q ? Math.round((Number(d.correct) || 0) / Number(d.q) * 100) : 0;
+      if (m === 'mins') return Number(d.mins) || 0;
+      return Number(d.q) || 0;
+    });
+    const max = m === 'acc' ? 100 : this._safeMax(vals, target);
     const bw = (W - padL * 2) / Math.max(n, 1), plotH = H - padB - padT;
     const y = v => padT + plotH - (v / max) * plotH;
-    
+
     const bars = days.map((d, i) => {
-      const q = Number(d.q) || 0;
-      const h = Math.max(q ? 2 : 0, (q / max) * plotH), x = padL + i * bw + 2;
-      const col = q >= this.GOAL ? 'var(--grn)' : q > 0 ? 'var(--accent)' : 'transparent';
-      return `<rect x="${x.toFixed(1)}" y="${(padT + plotH - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${col}" style="transition:height 0.5s ease-out, y 0.5s ease-out"${d.isToday ? ' opacity="1"' : ' opacity=".85"'}></rect>` +
+      const v = vals[i];
+      const hasData = m === 'acc' ? (Number(d.q) || 0) > 0 : v > 0;
+      const h = hasData ? Math.max(3, (v / max) * plotH) : 0;
+      const x = padL + i * bw + 2;
+      const col = v >= target ? 'var(--grn)' : hasData ? 'var(--accent)' : 'transparent';
+      const unit = m === 'acc' ? '%' : m === 'mins' ? 'm' : ' Q';
+      const tip = d.date + ': ' + (hasData ? v + unit : '0');
+      return `<rect x="${x.toFixed(1)}" y="${(padT + plotH - h).toFixed(1)}" width="${(bw - 4).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="${col}"${d.isToday ? ' opacity="1"' : ' opacity=".85"'}><title>${esc(tip)}</title></rect>` +
         `<text x="${(x + (bw - 4) / 2).toFixed(1)}" y="${H - 5}" text-anchor="middle" font-size="8" fill="var(--t3)"${d.isToday ? ' font-weight="700"' : ''}>${String(d.label || '').charAt(0)}</text>`;
     }).join('');
-    
-    const gy = y(this.GOAL).toFixed(1);
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Questions answered per day over the last 14 days" style="overflow:visible">` +
+
+    const gy = y(target).toFixed(1);
+    const targetLbl = m === 'acc' ? '70% target' : m === 'mins' ? '30m goal' : 'goal ' + this.GOAL;
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="14-day study trend" style="overflow:visible">` +
       `<line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="var(--t3)" stroke-width=".8" stroke-dasharray="3 3" opacity=".6"></line>` +
-      `<text x="${W - 2}" y="${Number(gy) - 3}" text-anchor="end" font-size="8" fill="var(--t3)">goal ${this.GOAL}</text>` +
+      `<text x="${W - 2}" y="${Number(gy) - 3}" text-anchor="end" font-size="8" fill="var(--t3)">${targetLbl}</text>` +
       bars + `</svg>`;
   },
 
@@ -56,33 +75,46 @@ window.INSIGHTS = {
   },
 
   _delta(label, cur, prev, unit){
-    if (prev === null || cur === null) return `<div class="t-cap">${label}: <b>${cur === null ? '\u2014' : cur + unit}</b></div>`;
+    if (prev === null || cur === null) return `<div class="ins-stat"><span class="t-cap">${label}</span><b>${cur === null ? '\u2014' : cur + unit}</b></div>`;
     const d = cur - prev, cls = d > 0 ? 'ok' : d < 0 ? 'low' : 'mid', arrow = d > 0 ? '\u25B2' : d < 0 ? '\u25BC' : '\u25AC';
-    return `<div class="t-cap">${label}: <b>${cur}${unit}</b> <span class="pct ${cls}">${arrow} ${Math.abs(d)}${unit} vs last week</span></div>`;
+    return `<div class="ins-stat"><span class="t-cap">${label}</span><b>${cur}${unit} <span class="pct ${cls}">${arrow} ${Math.abs(d)}${unit}</span></b></div>`;
   },
 
   render(){
     const box = $('insights-card');
     if (!box) return;
     const d = insightsData((S.prog && S.prog.sessions) || [], (S.stk && S.stk.days) || [], new Date());
-    
+
     if (!d.recent.length && !d.activeDays12w) {
       box.innerHTML = `<div class="card-hd"><h3><i class="ph ph-chart-line-up"></i> Insights</h3></div>` +
         `<div class="empty"><p>Finish a quiz and your daily activity, score trend and study streak will appear here.</p></div>`;
       return;
     }
-    
+
+    const m = this._metric || 'q';
+    const subTitle = m === 'acc' ? 'Accuracy per day' : m === 'mins' ? 'Study minutes per day' : 'Questions per day';
+    const tabs = [
+      ['q', 'Questions'],
+      ['acc', 'Accuracy'],
+      ['mins', 'Minutes']
+    ].map(([id, lbl]) =>
+      `<button type="button" class="mtab${m === id ? ' active' : ''}" aria-pressed="${m === id}" data-on-click="INSIGHTS.setMetric('${id}')">${esc(INSIGHTS_T(lbl))}</button>`
+    ).join('');
+
+    const timeFmt = d.weekMinutes >= 60 ? Math.floor(d.weekMinutes / 60) + ' h ' + (d.weekMinutes % 60) + 'm' : d.weekMinutes + 'm';
+
     requestAnimationFrame(() => {
       box.innerHTML =
-        `<div class="card-hd"><h3><i class="ph ph-chart-line-up"></i> Insights</h3></div>` +
-        `<div class="t-cap" style="margin-bottom:6px"><b>Questions per day</b> \u00b7 last 14 days</div>` + this._bars(d.last14) +
-        `<div style="margin:10px 0 14px">` +
-          this._delta('Questions this week', d.weekQuestions, d.prevWeekQuestions, '') +
-          this._delta('Accuracy this week', d.accWeek, d.accPrev, '%') +
-          `<div class="t-cap">Study time this week: <b>${d.weekMinutes >= 60 ? Math.floor(d.weekMinutes / 60) + ' h ' + (d.weekMinutes % 60) + ' min' : d.weekMinutes + ' min'}</b></div>` +
+        `<div class="card-hd"><h3><i class="ph ph-chart-line-up"></i> Insights</h3>` +
+          `<div class="mtabs" role="group" aria-label="14-day chart metric">${tabs}</div></div>` +
+        `<div class="t-cap ins-sub"><b>${esc(INSIGHTS_T(subTitle))}</b> · ${esc(INSIGHTS_T('last 14 days'))}</div>` + this._bars(d.last14, m) +
+        `<div class="ins-week-row">` +
+          this._delta('This week Qs', d.weekQuestions, d.prevWeekQuestions, '') +
+          this._delta('Accuracy', d.accWeek, d.accPrev, '%') +
+          `<div class="ins-stat"><span class="t-cap">Study time</span><b>${timeFmt}</b></div>` +
         `</div>` +
-        (d.recent.length > 1 ? `<div class="t-cap" style="margin-bottom:6px"><b>Score trend</b> \u00b7 last ${d.recent.length} sessions</div>` + this._line(d.recent) : '') +
-        `<div class="t-cap" style="margin:14px 0 6px"><b>Consistency</b> \u00b7 ${d.activeDays12w} study days in 12 weeks${d.streak ? ' \u00b7 \ud83d\udd25 ' + d.streak + '-day streak' : ''}</div>` + this._strip(d.cells);
+        (d.recent.length > 1 ? `<div class="t-cap ins-sub"><b>Score trend</b> · last ${d.recent.length} sessions</div>` + this._line(d.recent) : '') +
+        `<div class="t-cap ins-sub"><b>Consistency</b> · ${d.activeDays12w} study days in 12 weeks${d.streak ? ' · ' + d.streak + '-day streak' : ''}</div>` + this._strip(d.cells);
     });
   }
 };
@@ -215,46 +247,104 @@ window.PACE = {
 };
 
 window.READINESS = {
+  compute(){
+    let p = null;
+    try { p = (typeof PROG !== 'undefined' && PROG.predict) ? PROG.predict() : null; } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
+    const total = Number(S.prog && S.prog.total) || 0;
+    if (!p && total < 5) return null;
+
+    const acc = p && typeof p.predicted === 'number' && !isNaN(p.predicted)
+      ? Math.max(0, Math.min(100, p.predicted))
+      : Math.round(((Number(S.prog && S.prog.correct) || 0) / Math.max(1, total)) * 100);
+    const provisional = !p || !!p.provisional || (p.examSessions || 0) < 2;
+
+    // Coverage across known question files
+    let covPct = 0;
+    try {
+      const refs = typeof ChapterData !== 'undefined' ? ChapterData.allFileRefs() : [];
+      const cov = S.cov || {};
+      const started = refs.filter(r => cov[r.fid] && Number(cov[r.fid].a) > 0).length;
+      covPct = refs.length ? Math.round((started / refs.length) * 100) : 0;
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
+
+    // SRS & review health
+    const wrLen = (S.wr || []).filter(q => q && !q._withdrawn).length;
+    const due = (typeof REV !== 'undefined' && REV.dueCount) ? REV.dueCount() : 0;
+    const srsPct = wrLen === 0 ? (total >= 20 ? 90 : 60) : Math.max(10, Math.round((1 - Math.min(1, due / Math.max(8, wrLen))) * 100));
+
+    // Recent 14-day study consistency
+    let pacePct = 0;
+    try {
+      const ins = typeof insightsData === 'function' ? insightsData((S.prog && S.prog.sessions) || [], (S.stk && S.stk.days) || [], new Date()) : null;
+      const active14 = ins ? ins.last14.filter(d => d.q > 0).length : 0;
+      pacePct = Math.min(100, Math.round((active14 / 10) * 100));
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
+
+    const score = Math.max(0, Math.min(100, Math.round(acc * 0.45 + covPct * 0.25 + srsPct * 0.15 + pacePct * 0.15)));
+    return {
+      score, acc, covPct, srsPct, pacePct, provisional,
+      confidence: p ? (p.confidence || 'Low') : 'Low',
+      margin: p ? (p.margin || 12) : 15
+    };
+  },
   render(){
     const card = $('readiness-card');
     if (!card) return;
-    let p = null;
-    try { p = (typeof PROG !== 'undefined' && PROG.predict) ? PROG.predict() : null; } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
-    if (!p || typeof p.predicted !== 'number' || isNaN(p.predicted)) { card.hidden = true; return; }
+    const r = this.compute();
+    if (!r) { card.hidden = true; return; }
     card.hidden = false;
-    const v = Math.max(0, Math.min(100, p.predicted));
+    const v = r.score;
     const cls = v >= 70 ? '' : v >= 50 ? 'warn' : 'low';
-    const el = $('readiness-val');
-    if (el) { el.textContent = v + '%'; el.className = 'readiness-val ' + cls; }
-    const conf = $('readiness-conf');
-    if (conf) conf.textContent = (p.confidence || 'Low') + ' confidence \u00b7 \u00b1 ' + (p.margin || 0) + '%';
-    const fill = $('readiness-fill');
-    if (fill) {
-      fill.style.width = v + '%';
-      fill.style.background = v >= 70 ? 'var(--success)' : v >= 50 ? 'var(--warning)' : 'var(--danger)';
-    }
-    const det = $('readiness-detail');
-    if (det) {
-      const weakest = (typeof TODAY_PLAN !== 'undefined' && TODAY_PLAN._weakest) ? TODAY_PLAN._weakest(2) : [];
-      if (weakest.length) {
-        det.innerHTML = 'Focus on: ' +
-          weakest.map(w => '<b>' + esc(w.chapter) + '</b> (' + w.accuracy + '%)').join(' \u00b7 ');
-      } else {
-        det.textContent = 'Complete a few more sessions for a sharper estimate.';
-      }
-    }
+    const weakest = (typeof TODAY_PLAN !== 'undefined' && TODAY_PLAN._weakest) ? TODAY_PLAN._weakest(2) : [];
+    const weakBtn = weakest.length && typeof HEATMAP !== 'undefined' && typeof ChapterData !== 'undefined'
+      ? (() => {
+          const allRefs = ChapterData.allFileRefs();
+          const match = allRefs.find(ref => ChapterData.chapterName(ref.lv, ref.ch) === weakest[0].chapter);
+          return match
+            ? `<button type="button" class="btn btn-sm btn-solid" data-on-click="HEATMAP.drillChapter('${escAttrJs(match.lv)}','${escAttrJs(match.ch)}')"><i class="ph ph-target"></i> Drill ${esc(weakest[0].chapter)}</button>`
+            : '';
+        })()
+      : '';
+
+    const factor = (label, val) =>
+      `<div class="rd-factor">` +
+        `<div class="rd-f-top"><span>${esc(INSIGHTS_T(label))}</span><span class="mono">${val}%</span></div>` +
+        `<div class="pb"><div class="pb-f" style="width:${val}%;background:${val >= 70 ? 'var(--success)' : val >= 45 ? 'var(--accent)' : 'var(--warning)'}"></div></div>` +
+      `</div>`;
+
+    card.innerHTML =
+      `<div class="card-hd"><h3><i class="ph ph-gauge"></i> ${esc(INSIGHTS_T('Exam readiness'))}</h3>` +
+        `<span class="ctag ${r.provisional ? 'ta' : 'tg'}" id="readiness-conf">${esc(r.provisional ? INSIGHTS_T('Provisional · take 2 timed tests') : (r.confidence + ' confidence · ± ' + r.margin + '%'))}</span>` +
+      `</div>` +
+      `<div class="rd-hero">` +
+        `<div class="readiness-val ${cls}" id="readiness-val">${v}%</div>` +
+        `<div class="rd-hero-bar"><div class="pb"><div class="pb-f" id="readiness-fill" style="width:${v}%;background:${v >= 70 ? 'var(--success)' : v >= 50 ? 'var(--warning)' : 'var(--danger)'}"></div></div>` +
+        `<p class="t-foot rd-detail" id="readiness-detail">${weakest.length ? 'Focus next on: ' + weakest.map(w => '<b>' + esc(w.chapter) + '</b> (' + w.accuracy + '%)').join(' · ') : esc(INSIGHTS_T('Balanced across chapters so far. Keep timed tests weekly.'))}</p></div>` +
+      `</div>` +
+      `<div class="rd-factors">` +
+        factor('Accuracy', r.acc) +
+        factor('Syllabus coverage', r.covPct) +
+        factor('Review health', r.srsPct) +
+        factor('14-day pace', r.pacePct) +
+      `</div>` +
+      (weakBtn || r.provisional
+        ? `<div class="bg rd-actions">${weakBtn}${r.provisional ? '<button type="button" class="btn btn-sm btn-quiet" data-on-click="ON.start(\'exam\')"><i class="ph ph-timer"></i> ' + esc(INSIGHTS_T('Take a timed test')) + '</button>' : ''}</div>`
+        : '');
   }
 };
 
 window.BADGES_UI = {
+  _booted: false,
   DEFS: [
-    { id:'first_100',   icon:'ph-plant',     name:'First 100',  need:s => (s.prog.total||0) >= 100 },
-    { id:'half_500',    icon:'ph-books',     name:'500 answered', need:s => (s.prog.total||0) >= 500 },
-    { id:'streak_7',    icon:'ph-fire',      name:'7-day streak', need:() => STREAK.currentStreak() >= 7 },
-    { id:'streak_30',   icon:'ph-mountains', name:'30-day streak', need:() => STREAK.currentStreak() >= 30 },
-    { id:'perfect_exam',icon:'ph-medal',     name:'Perfect paper', need:s => (s.prog.sessions||[]).some(x => x && x.mode==='exam' && x.pct===100) },
-    { id:'bookmark_50', icon:'ph-star',      name:'50 saved',     need:s => (s.bk||[]).length >= 50 },
-    { id:'due_clear',   icon:'ph-target',    name:'Caught up',    need:() => S.wr && S.wr.length > 20 && REV.dueCount() === 0 }
+    { id:'first_100',   icon:'ph-plant',         name:'First 100',     need:s => (s.prog.total||0) >= 100,   prog:s => [Math.min(100, s.prog.total||0), 100, 'Q'] },
+    { id:'half_500',    icon:'ph-books',         name:'500 answered',  need:s => (s.prog.total||0) >= 500,   prog:s => [Math.min(500, s.prog.total||0), 500, 'Q'] },
+    { id:'master_1k',   icon:'ph-crown',         name:'1,000 Club',    need:s => (s.prog.total||0) >= 1000,  prog:s => [Math.min(1000, s.prog.total||0), 1000, 'Q'] },
+    { id:'streak_7',    icon:'ph-fire',          name:'7-day streak',  need:() => STREAK.currentStreak() >= 7,  prog:() => [Math.min(7, STREAK.currentStreak()), 7, 'd'] },
+    { id:'streak_30',   icon:'ph-mountains',     name:'30-day streak', need:() => STREAK.currentStreak() >= 30, prog:() => [Math.min(30, STREAK.currentStreak()), 30, 'd'] },
+    { id:'timed_80',    icon:'ph-timer',         name:'Mock Pro',      need:s => (s.prog.sessions||[]).some(x => x && x.mode==='exam' && (x.pct||0)>=80) },
+    { id:'perfect_exam',icon:'ph-medal',         name:'Perfect paper', need:s => (s.prog.sessions||[]).some(x => x && x.mode==='exam' && x.pct===100) },
+    { id:'bookmark_50', icon:'ph-star',          name:'50 saved',      need:s => (s.bk||[]).length >= 50,      prog:s => [Math.min(50, (s.bk||[]).length), 50, ''] },
+    { id:'due_clear',   icon:'ph-target',        name:'Caught up',     need:() => S.wr && S.wr.length > 20 && REV.dueCount() === 0 }
   ],
   render(){
     /* Home's rail no longer carries the badges; Progress paints its own copy. */
@@ -262,33 +352,59 @@ window.BADGES_UI = {
     if (!slot) return;
     if (!S.prog.badges) S.prog.badges = {};
     let changed = false;
+    const newlyUnlocked = [];
     this.DEFS.forEach(d => {
       try {
         if (!S.prog.badges[d.id] && d.need(S)) {
           S.prog.badges[d.id] = new Date().toISOString().slice(0,10);
           changed = true;
+          newlyUnlocked.push(d.name);
         }
       } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
     });
-    if (changed) _save(LS.PROG, S.prog);
+    if (changed) {
+      _save(LS.PROG, S.prog);
+      if (this._booted && typeof toast === 'function' && newlyUnlocked.length) {
+        toast(INSIGHTS_T('Milestone unlocked: {name}', { name: newlyUnlocked[0] }));
+      }
+    }
+    this._booted = true;
+
     const earned = this.DEFS.filter(d => S.prog.badges[d.id]).length;
     if (!earned && this.DEFS.length === 0) { slot.innerHTML = ''; return; }
-    
+
+    // Next quantitative milestone closest to completion
+    let nextHTML = '';
+    const pending = this.DEFS
+      .filter(d => !S.prog.badges[d.id] && typeof d.prog === 'function')
+      .map(d => {
+        const [cur, tgt, unit] = d.prog(S);
+        return { d, cur, tgt, unit, pct: Math.min(99, Math.round((cur / Math.max(1, tgt)) * 100)) };
+      })
+      .sort((a, b) => b.pct - a.pct);
+    if (pending.length) {
+      const n = pending[0];
+      nextHTML =
+        `<div class="badge-next">` +
+          `<div class="badge-next-hd"><span class="t-cap"><b>${esc(INSIGHTS_T('Next milestone'))}:</b> ${esc(n.d.name)}</span>` +
+          `<span class="t-cap mono">${n.cur}/${n.tgt}${n.unit}</span></div>` +
+          `<div class="pb"><div class="pb-f" style="width:${Math.max(4, n.pct)}%;background:var(--accent)"></div></div>` +
+        `</div>`;
+    }
+
     requestAnimationFrame(() => {
       slot.innerHTML =
         '<div class="card"><div class="card-hd"><h3><i class="ph ph-medal"></i> Achievements</h3>' +
-          '<span class="t-cap">' + earned + ' / ' + this.DEFS.length + '</span></div>' +
-          /* A wrapping grid, not a sideways scroller: in the Home rail the
-             seven badges would otherwise hide behind a horizontal scroll. */
+          '<span class="t-cap mono">' + earned + ' / ' + this.DEFS.length + '</span></div>' +
           '<div class="badge-grid" role="group" aria-label="Achievements">' +
             this.DEFS.map(d => {
               const got = !!S.prog.badges[d.id];
-              return '<div class="badge-cell' + (got ? ' is-got' : '') + '" title="' + esc(d.name) + (got ? ' (earned)' : ' (locked)') + '">' +
+              return '<div class="badge-cell' + (got ? ' is-got' : '') + '" title="' + esc(d.name) + (got ? ' (' + S.prog.badges[d.id] + ')' : ' (locked)') + '">' +
                 '<i class="ph ' + d.icon + '" aria-hidden="true"></i>' +
                 '<span class="t-cap">' + esc(d.name) + '</span>' +
               '</div>';
             }).join('') +
-          '</div></div>';
+          '</div>' + nextHTML + '</div>';
     });
   }
 };

@@ -84,6 +84,23 @@ function _generateExam(){
   };
 }
 
+function _examStepper(step, queued){
+  const steps = [
+    { n: 1, label: 'Write paper' },
+    { n: 2, label: 'Scan / PDF' },
+    { n: 3, label: queued ? 'Saved offline' : 'Submitted' }
+  ];
+  return '<div class="subj-stepper" role="list" aria-label="Paper progress">' +
+    steps.map(s => {
+      const cls = s.n < step ? 'done' : s.n === step ? 'on' : '';
+      return '<div class="subj-step ' + cls + '" role="listitem">' +
+        '<span class="subj-step-n">' + (s.n < step ? '<i class="ph ph-check"></i>' : s.n) + '</span>' +
+        '<span>' + s.label + '</span>' +
+      '</div>';
+    }).join('') +
+  '</div>';
+}
+
 function _renderExam(){
   const body = document.getElementById('subj-exam-body');
   if(!body) return;
@@ -116,6 +133,7 @@ function _renderExam(){
     const failed = !!(qItem && qItem.failed);
     body.innerHTML = `
       <div class="card">
+        ${_examStepper(3, !!EXAM.queued)}
         <div class="qotd-head">
           <div>
             <div class="qotd-meta">${EXAM.queued ? (failed ? 'Saved, not sent' : 'Queued on this device') : 'Exam Submitted'}</div>
@@ -182,6 +200,7 @@ function _renderExam(){
   const parts = [];
   parts.push(`
     <div class="card">
+      ${_examStepper(_writing ? 1 : 2, false)}
       <div class="qotd-head">
         <div>
           <div class="qotd-meta">Proper Exam — ${_writing ? 'In Progress' : _uploading ? 'Upload Phase' : 'Time is Up'}</div>
