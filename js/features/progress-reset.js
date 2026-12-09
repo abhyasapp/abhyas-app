@@ -556,4 +556,77 @@ const RESET_SNAPSHOT = {
     toast('Snapshot discarded.');
   }
 };
+const AUTO_SNAPSHOT = {
+  KEY: 'abhyas_auto_snapshot',
+  save(){
+    try {
+      let sprint = ''; try { sprint = localStorage.getItem('abhyas_sprint_start') || ''; } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); }
+      const snap = {
+        at: Date.now(),
+        sprint,
+        sprintOff: (function(){ try { return localStorage.getItem('abhyas_sprint_off') || ''; } catch(e){ return ''; } })(),
+        sprintLog: (function(){ try { return localStorage.getItem('abhyas_sprint_log') || ''; } catch(e){ return ''; } })(),
+        fcount: S.fcount, prog: S.prog, bk: S.bk, fl: S.fl, wr: S.wr,
+        stk: S.stk, chapStats: S.chapStats, cov: S.cov, tt: S.tt
+      };
+      localStorage.setItem(this.KEY, JSON.stringify(snap));
+      return true;
+    } catch(e){ console.warn('[auto-snapshot] save failed:', e); return false; }
+  },
+  read(){
+    try {
+      const raw = localStorage.getItem(this.KEY);
+      if(!raw) return null;
+      const snap = JSON.parse(raw);
+      if(!snap || !snap.at) return null;
+      return snap;
+    } catch(e){ return null; }
+  },
+  clear(){ try { localStorage.removeItem(this.KEY); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } },
+  restore(){
+    const snap = this.read();
+    if(!snap) return false;
+    if(snap.prog) S.prog = snap.prog;
+    if(snap.bk) S.bk = snap.bk;
+    if(snap.fl) S.fl = snap.fl;
+    if(snap.wr) S.wr = snap.wr;
+    if(snap.stk) S.stk = snap.stk;
+    if(snap.chapStats) S.chapStats = snap.chapStats;
+    if(snap.cov) S.cov = snap.cov;
+    if(snap.tt) S.tt = snap.tt;
+    if(snap.fcount) { S.fcount = snap.fcount; _save(LS.FCOUNT, S.fcount); }
+    if(snap.sprint) { try { localStorage.setItem('abhyas_sprint_start', snap.sprint); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } }
+    if(snap.sprintOff) { try { localStorage.setItem('abhyas_sprint_off', snap.sprintOff); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } }
+    if(snap.sprintLog) { try { localStorage.setItem('abhyas_sprint_log', snap.sprintLog); if(typeof SPRINT_LOG !== 'undefined') SPRINT_LOG._resetMemory(); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } }
+    _save(LS.PROG, S.prog); _save(LS.BK, S.bk); _save(LS.FL, S.fl); _save(LS.WR, S.wr);
+    _save(LS.STK, S.stk); _save(LS.CHAPSTATS, S.chapStats); _save(LS.COV, S.cov); _save(LS.TT, S.tt);
+    if(typeof PSYNC !== 'undefined') PSYNC.scheduleSync();
+    return true;
+  },
+  renderCard(){
+    const slot = document.getElementById('auto-backup-slot');
+    if(!slot) return;
+    const snap = this.read();
+    if(!snap){ slot.innerHTML = ''; return; }
+    const mins = Math.max(1, Math.round((Date.now() - snap.at) / 60000));
+    const ago = mins < 60 ? mins + ' min ago' : Math.round(mins/60) + ' h ago';
+    slot.innerHTML =
+      '<section class="card" style="border-color:var(--info-line, var(--line));margin-bottom:var(--sp-3)">' +
+        '<div class="card-hd"><h3><i class="ph ph-cloud-arrow-up"></i> Automatic safety copy</h3></div>' +
+        '<p class="t-callout" style="color:var(--ink);margin-bottom:var(--sp-3)">A copy was saved ' + esc(ago) + '. Restore it if your progress looks wrong.</p>' +
+        '<div class="bg">' +
+          '<button class="btn btn-solid" data-on-click="AUTO_SNAPSHOT._doRestore()"><i class="ph ph-arrow-counter-clockwise"></i> Restore</button>' +
+          '<button class="btn btn-quiet" data-on-click="AUTO_SNAPSHOT._dismiss()">Discard</button>' +
+        '</div>' +
+      '</section>';
+  },
+  _doRestore(){
+    if(this.restore()){ toast('✅ Your data has been restored.'); try { HOME.render(); PROG.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } this.renderCard(); }
+    else { toast('Could not restore the safety copy.'); this.renderCard(); }
+  },
+  _dismiss(){ this.clear(); this.renderCard(); toast('Safety copy discarded.'); }
+};
+window.AUTO_SNAPSHOT = AUTO_SNAPSHOT;
+try { setTimeout(()=>{ try { AUTO_SNAPSHOT.save(); AUTO_SNAPSHOT.renderCard(); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } }, 10000); setInterval(()=>{ try { AUTO_SNAPSHOT.save(); AUTO_SNAPSHOT.renderCard(); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } }, 300000); window.addEventListener('beforeunload', ()=>{ try { AUTO_SNAPSHOT.save(); } catch (e) {} }); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); }
+
 window.RESET_SNAPSHOT = RESET_SNAPSHOT;

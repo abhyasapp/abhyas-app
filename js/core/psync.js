@@ -113,6 +113,14 @@ const PSYNC = {
     clearTimeout(this._timer);
     this._timer = setTimeout(()=>this.pushNow(), 8000);
   },
+  _retryTimer: null,
+  _scheduleRetry(){
+    if(this._retryTimer) return;
+    this._retryTimer = setTimeout(()=>{
+      this._retryTimer = null;
+      if(S.online && !S.forcedOffline && S.user && S.user.token) this.pushNow();
+    }, 30000);
+  },
   _beaconSync(){
     if(!S.online || S.forcedOffline || !S.user || !S.user.token) return;
     try{
@@ -128,7 +136,8 @@ const PSYNC = {
     }catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
   },
   flushOnHide(){
-    if(!this._timer) return;
+    if(this._retryTimer){ clearTimeout(this._retryTimer); this._retryTimer = null; }
+    if(!this._timer) { this._beaconSync(); return; }
     clearTimeout(this._timer);
     this._timer = null;
     this._beaconSync();
@@ -371,10 +380,12 @@ const PSYNC = {
       } else { 
         this._setStatus('Backup failed \u2014 will retry automatically.'); 
         this._setState('error'); 
+        this._scheduleRetry();
       }
     }catch(e){ 
       this._setStatus('Backup failed (offline?) \u2014 will retry automatically.'); 
       this._setState('error'); 
+      this._scheduleRetry();
     }
   },
   async pullIfEmpty(){

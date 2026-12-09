@@ -137,6 +137,15 @@ function shapeOk() {
   return !!c && typeof c.allFileRefs === 'function' && typeof c.chapterName === 'function'
     && typeof c.levels === 'function';
 }
+function checkLevels() {
+  try {
+    if (!shapeOk()) return;
+    var cdLevels = window.ChapterData.levels();
+    if (!Array.isArray(cdLevels)) return;
+    var missing = cdLevels.filter(function (lv) { return (typeof LEVELS !== 'undefined' ? LEVELS : []).indexOf(lv) === -1; });
+    if (missing.length) console.warn('ChapterData has levels not listed in LEVELS:', missing);
+  } catch (e) { window.warnCaught && window.warnCaught('js/data/chapters-loader.js', e); }
+}
 function looksLikeChapters(src) {
   return typeof src === 'string' && !/^\s*</.test(src) && src.indexOf('ChapterData') !== -1;
 }
@@ -358,6 +367,7 @@ function finishOk(source, via) {
   /* BAD_KEY is deliberately kept: it stops the same broken file being fetched
      and stored again. A repaired file has a different fingerprint, so it is
      accepted as soon as it appears. */
+  checkLevels();
   removeScreen();
   _ready(true);
   startBackgroundRefresh();
@@ -509,7 +519,7 @@ function startBackgroundRefresh() {
 }
 
 /* ── go ────────────────────────────────────────────────────────────── */
-if (shapeOk()) { removeScreen(); _ready(true); startBackgroundRefresh(); return; }   /* defined by an earlier script */
+if (shapeOk()) { checkLevels(); removeScreen(); _ready(true); startBackgroundRefresh(); return; }   /* defined by an earlier script */
 
 window.addEventListener('online', function () { if (!shapeOk()) coldLoad(); });
 bootFromStore().then(function (ok) { if (!ok) coldLoad(); });
