@@ -621,10 +621,10 @@ const AUTO_SNAPSHOT = {
       '</section>';
   },
   _doRestore(){
-    if(this.restore()){ toast('✅ Your data has been restored.'); try { HOME.render(); PROG.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } this.renderCard(); }
-    else { toast('Could not restore the safety copy.'); this.renderCard(); }
+    if(this.restore()){ toast(T('✅ Your data has been restored.')); try { HOME.render(); PROG.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } this.renderCard(); }
+    else { toast(T('Could not restore the safety copy.')); this.renderCard(); }
   },
-  _dismiss(){ this.clear(); this.renderCard(); toast('Safety copy discarded.'); }
+  _dismiss(){ this.clear(); this.renderCard(); toast(T('Safety copy discarded.')); }
 };
 window.AUTO_SNAPSHOT = AUTO_SNAPSHOT;
 try { setTimeout(()=>{ try { AUTO_SNAPSHOT.save(); AUTO_SNAPSHOT.renderCard(); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } }, 10000); setInterval(()=>{ try { AUTO_SNAPSHOT.save(); AUTO_SNAPSHOT.renderCard(); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } }, 300000); window.addEventListener('beforeunload', ()=>{ try { AUTO_SNAPSHOT.save(); } catch (e) {} }); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); }
