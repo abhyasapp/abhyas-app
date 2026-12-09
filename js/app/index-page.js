@@ -367,6 +367,7 @@
       var session = _buildSession(res, (res.user && res.user.username) || '');
       _writeSession(session);
       try { localStorage.setItem('abhyas_last_user', session.username); } catch (e) { window.warnCaught && window.warnCaught('js/app/index-page.js', e); }
+      try { localStorage.setItem('abhyas_drive_autoconnect_pending', '1'); } catch (e) { window.warnCaught && window.warnCaught('js/app/index-page.js', e); }
       await _loadPublicInfo();
       _routeByAccess();
     } catch (err) {

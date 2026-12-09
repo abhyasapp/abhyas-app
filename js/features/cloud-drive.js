@@ -28,6 +28,12 @@ window.CLOUD_UI = {
       },
     });
     this.render();
+    try {
+      if (localStorage.getItem('abhyas_drive_autoconnect_pending') === '1') {
+        localStorage.removeItem('abhyas_drive_autoconnect_pending');
+        setTimeout(() => { try { this.signIn(); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); } }, 1200);
+      }
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
   },
 
   signIn() {
