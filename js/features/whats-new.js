@@ -13,6 +13,11 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '2.99', date: '2026-12-09', title: 'Safety copies, Drive backup and a version bump', items: [
+      { icon: 'ph-shield-check', title: 'Automatic safety copy', text: 'Your progress is saved to a local safety copy every few minutes and before the page closes. You can restore it from the Recover tab if something looks wrong.' },
+      { icon: 'ph-cloud-arrow-up', title: 'Drive connects after Google sign-in', text: 'Signing in with Google now offers to connect Google Drive for backup on the next app load.' },
+      { icon: 'ph-arrows-clockwise', title: 'Version bump', text: 'The app version and service worker build were bumped together so clients pick up the latest shell.' }
+    ] },
     { version: '2.98', date: '2026-12-02', title: 'A subject update check is one small request instead of re-reading every set', items: [
       { icon: 'ph-list-checks', title: 'One request, not one per set', text: 'The content list now carries a fingerprint and a size for every question set, so checking a downloaded subject asks for that single small list and compares it with what is on your phone. Before this, the check re-read all nine, or all forty, sets just to discover they had not changed.' },
       { icon: 'ph-database', title: 'No data spent learning nothing changed', text: 'A subject with 40 sets used to cost about a megabyte of downloads before it could say \u201calready up to date\u201d. It now costs about a tenth of that, and the sets that did change are still fetched one by one \u2014 only those.' },
