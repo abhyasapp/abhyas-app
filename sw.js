@@ -151,7 +151,8 @@ const SHELL = [
   './js/features/refresh.js',
   './js/features/qotd-daily.js',
   './js/features/exam-day.js',
-  './js/features/packs.js'
+  './js/features/packs.js',
+  './js/core/levels.js'
 ];
 
 function offlinePage() {

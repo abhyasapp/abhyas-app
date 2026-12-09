@@ -36,7 +36,7 @@ window.CH_GRID = {
   lv: '',
   mf: 'all',            // mastery filter: all | not-started | practising | strong
   q: '',                // chapter-name search
-  LEVELS: [['level7', 'Level 7'], ['level5', 'Level 5'], ['gk', 'General Knowledge'], ['iq', 'IQ']],
+  LEVELS: (typeof LEVELS !== 'undefined' ? LEVELS : ['level7','level5','gk','iq']).map(lv => [lv, (typeof LEVEL_LABELS !== 'undefined' && LEVEL_LABELS[lv]) ? LEVEL_LABELS[lv] : lv]),
   MFILTERS: ['all', 'not-started', 'practising', 'strong'],
   STATE_TAG: { 'not-started': '', practising: 'tw', strong: 'tg' },
   /* What a student does next differs by state, so the copy teaches rather than
@@ -426,7 +426,8 @@ window.HEATMAP = {
   render(){
     const box = document.getElementById('heatmap-body');
     if (!box || typeof ChapterData === 'undefined') return;
-    const levels = [['level7','Level 7 — Civil'], ['level5','Level 5 — Diploma'], ['gk','General Knowledge'], ['iq','IQ']];
+    const _hmLabels = { level7:'Level 7 — Civil', level5:'Level 5 — Diploma', gk:'General Knowledge', iq:'IQ' };
+    const levels = (typeof LEVELS !== 'undefined' ? LEVELS : ['level7','level5','gk','iq']).map(lv => [lv, _hmLabels[lv] || ((typeof LEVEL_LABELS !== 'undefined' && LEVEL_LABELS[lv]) ? LEVEL_LABELS[lv] : lv)]);
     const stats = {};
     (typeof CHAPSTATS !== 'undefined' ? CHAPSTATS.entries() : []).forEach(e => { stats[e.chapter] = e; });
     

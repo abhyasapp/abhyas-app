@@ -21,10 +21,7 @@
   const KEY_REST  = 'abhyas_sprint_rest';
   const KEY_OFF   = 'abhyas_sprint_off';
   const KEY_FOCUS = 'abhyas_sprint_focus';
-  const FOCUS_DEFAULT_LEVELS = ['level7', 'gk'];
-  const FOCUS_LEVELS = ['level7', 'level5', 'gk'];
-  const FOCUS_LABELS = { level7: 'Level 7', level5: 'Level 5', gk: 'General Knowledge' };
-  const PLAN_LEVEL_LABELS = { l7: 'Level 7', level5: 'Level 5', gk: 'General Knowledge' };
+  // FOCUS_DEFAULT_LEVELS, FOCUS_LEVELS, FOCUS_LABELS, PLAN_LEVEL_LABELS come from js/core/levels.js
 
   const PERMIN = 0.9;                    // minutes per practice question (unchanged from v1)
   let _inited = false;
@@ -279,7 +276,7 @@
   function _pill(text, tone) { return '<span class="sp-pill ' + (tone || '') + '">' + _esc(text) + '</span>'; }
   function _lvLabel(lv) {
     const v = _lvKey(lv);
-    return v === 'gk' ? 'GK' : v === 'level5' ? 'Level 5' : 'Level 7';
+    return v === 'gk' ? 'GK' : v === 'level5' ? 'Level 5' : v === 'iq' ? 'IQ' : 'Level 7';
   }
 
   /* "Complete" means two things: every question has been seen AND accuracy on the syllabus is at least

@@ -58,7 +58,7 @@ window.QOTD_DAILY = (function () {
   function eligible(refs) {
     return (refs || []).filter((r) => {
       if (!r || !r.fid || !r.key) return false;
-      if (levelOf(r) === 'gk' || levelOf(r) === 'iq') return true;   // GK and IQ keep their original-question files
+      if ((typeof ORIGINAL_KEEP_LEVELS !== 'undefined' ? ORIGINAL_KEEP_LEVELS : ['gk','iq']).indexOf(levelOf(r)) !== -1) return true;   // GK and IQ keep their original-question files
       return !isOriginal(r);                  // technical levels: real subtopics only
     });
   }

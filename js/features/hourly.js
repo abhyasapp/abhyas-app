@@ -18,7 +18,8 @@ window.HOURLY = {
   LEVEL_NAME: {
     level7: 'L7 Civil Engineering',
     level5: 'L5 Diploma',
-    gk:     'General Knowledge'
+    gk:     'General Knowledge',
+    iq:     'IQ'
   },
 
   _bank: null, _bankLoading: false,
@@ -29,11 +30,11 @@ window.HOURLY = {
   get level(){
     try {
       const v = localStorage.getItem(this.LS_LV);
-      return (v === 'level5' || v === 'gk' || v === 'iq') ? v : 'level7';
+      return (typeof LEVELS !== 'undefined' && LEVELS.indexOf(v) !== -1) ? v : 'level7';
     } catch(e){ return 'level7'; }
   },
   setLevel(lv){
-    if (lv !== 'level7' && lv !== 'level5' && lv !== 'gk' && lv !== 'iq') return;
+    if (typeof LEVELS !== 'undefined' && LEVELS.indexOf(lv) === -1) return;
     try { localStorage.setItem(this.LS_LV, lv); } catch (e) { window.warnCaught && window.warnCaught('js/features/hourly.js', e); }
     this._pick = null;
     this.render();
@@ -170,7 +171,7 @@ window.HOURLY = {
   },
 
   async render(){
-    ['level7','level5','gk','iq'].forEach(lv => {
+    (typeof LEVELS !== 'undefined' ? LEVELS : ['level7','level5','gk','iq']).forEach(lv => {
       const b = document.getElementById('hourly-lv-' + lv);
       if (b) b.classList.toggle('active', lv === this.level);
     });

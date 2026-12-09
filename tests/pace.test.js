@@ -20,7 +20,7 @@ const sess = (o) => Object.assign({
 
 beforeEach(() => {
   S = { prog: { total: 0, correct: 0, sessions: [] } };
-  g = loadGlobals(['js/features/insights.js'], {
+  g = loadGlobals(['js/core/levels.js', 'js/features/insights.js'], {
     S,
     esc: (s) => String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;'),
     document: { getElementById: () => null },

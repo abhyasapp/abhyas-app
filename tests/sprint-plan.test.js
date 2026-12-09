@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { loadGlobals } from './helpers/load-globals.js';
 
-const { SPRINT_PLAN: P } = loadGlobals(['js/features/sprint-plan.js']);
+const { SPRINT_PLAN: P } = loadGlobals(['js/core/levels.js', 'js/features/sprint-plan.js']);
 
 // Small deterministic PRNG so failures are reproducible.
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
