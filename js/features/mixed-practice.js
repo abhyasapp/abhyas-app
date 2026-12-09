@@ -28,7 +28,7 @@ function isWeakQuestion(q, keys){
 }
 
 const PSY = {
-  LEVELS:(function(){ const order = ['level5','level7','gk','iq']; const all = (typeof LEVELS !== 'undefined' ? LEVELS : order); all.forEach(lv => { if (order.indexOf(lv) === -1) order.push(lv); }); const m = { level5:'Level 5 — Diploma', level7:'Level 7 — Civil Engineering', gk:'General Knowledge', iq:'IQ' }; return order.map(lv => [lv, m[lv] || ((typeof LEVEL_LABELS !== 'undefined' && LEVEL_LABELS[lv]) ? LEVEL_LABELS[lv] : lv)]); })(),
+  LEVELS:(function(){ const order = ['level5','level7','gk','iq']; const m = { level5:'Level 5 — Diploma', level7:'Level 7 — Civil Engineering', gk:'General Knowledge', iq:'IQ' }; return LEVELS.slice().sort((a,b)=>{const ia=order.indexOf(a),ib=order.indexOf(b);return (ia<0?999:ia)-(ib<0?999:ib);}).map(lv => [lv, m[lv] || LEVEL_LABELS[lv] || lv]); })(),
   init(){
     const box = document.getElementById('psy-levels');
     box.innerHTML = PSY.LEVELS.map(([lv,label])=>{

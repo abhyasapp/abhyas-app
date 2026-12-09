@@ -276,7 +276,7 @@
   function _pill(text, tone) { return '<span class="sp-pill ' + (tone || '') + '">' + _esc(text) + '</span>'; }
   function _lvLabel(lv) {
     const v = _lvKey(lv);
-    return v === 'gk' ? 'GK' : v === 'level5' ? 'Level 5' : v === 'iq' ? 'IQ' : 'Level 7';
+    return ({ gk:'GK', level5:'Level 5', iq:'IQ', level7:'Level 7' })[v] || v;
   }
 
   /* "Complete" means two things: every question has been seen AND accuracy on the syllabus is at least

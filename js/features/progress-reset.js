@@ -388,7 +388,7 @@ const PROGRESS_RESET = {
       <div id="pr-chapter-row" style="display:none;margin:var(--sp-2) 0"><label class="t-foot" for="pr-chapter">Chapter</label>
         <select class="input" id="pr-chapter">${chs || '<option value="">No chapters yet</option>'}</select></div>
       <div id="pr-level-row" style="display:none;margin:var(--sp-2) 0"><label class="t-foot" for="pr-level">Level</label>
-        <select class="input" id="pr-level">${(typeof LEVELS !== 'undefined' ? LEVELS : ['level7','level5','gk','iq']).map(lv => `<option value="${esc(lv)}">${esc((typeof LEVEL_LABELS !== 'undefined' && LEVEL_LABELS[lv]) || lv)}</option>`).join('')}</select></div>
+        <select class="input" id="pr-level">${LEVELS.map(lv => `<option value="${esc(lv)}">${esc(LEVEL_LABELS[lv] || lv)}</option>`).join('')}</select></div>
       <div class="t-foot" style="margin:var(--sp-3) 0 var(--sp-1)"><b>Back up first</b> (recommended)</div>
       <div class="bg" style="margin-bottom:var(--sp-1)">
         <button type="button" class="btn btn-quiet btn-sm" data-on-click="PROGRESS_RESET._backupFile()"><i class="ph ph-download-simple"></i> Download backup (JSON)</button>

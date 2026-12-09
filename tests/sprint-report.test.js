@@ -3,7 +3,7 @@ import { loadGlobals } from './helpers/load-globals.js';
 
 const store = {};
 const localStorage = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
-const g = loadGlobals(['js/features/sprint-plan.js', 'js/features/sprint-log.js', 'js/features/sprint-report.js'], { localStorage });
+const g = loadGlobals(['js/core/levels.js', 'js/features/sprint-plan.js', 'js/features/sprint-log.js', 'js/features/sprint-report.js'], { localStorage });
 const { SPRINT_LOG: LOG, SPRINT_REPORT: R, SPRINT_PLAN: P } = g;
 
 const sess = (o = {}) => Object.assign({ mode: 'flashcard', correct: 8, wrong: 2, skipped: 0, durationSec: 600, chapter: 'Hydrology — Core', chapterKey: 'Hydrology' }, o);

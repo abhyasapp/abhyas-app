@@ -54,8 +54,8 @@
     return out;
   }
 
-  const groupOf = (u) => (typeof levelGroupOf === 'function') ? levelGroupOf(u && u.lv) : (() => { const lv = String((u && u.lv) || '').toLowerCase(); return lv === 'gk' ? 'gk' : lv === 'level5' ? 'level5' : lv === 'iq' ? 'iq' : 'l7'; })();
-  const groupOrder = (units) => (typeof LEVEL_GROUPS !== 'undefined' ? LEVEL_GROUPS : ['l7', 'level5', 'gk', 'iq']).filter((g) => units.some((u) => groupOf(u) === g));
+  const groupOf = (u) => levelGroupOf(u && u.lv);
+  const groupOrder = (units) => LEVEL_GROUPS.filter((g) => units.some((u) => groupOf(u) === g));
 
   /**
    * @param {Object} o

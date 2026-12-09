@@ -50,7 +50,8 @@ window.SYLLABUS_PROGRESS = {
     /* Then the levels, which is the only breakdown that exists before a scheme
        is known (a first visit, offline, or a paper without groups). */
     const levels = [];
-    (function(){ const o=['level7','level5','gk','iq']; const all=(typeof LEVELS!=='undefined'?LEVELS:o); all.forEach(lv=>{if(o.indexOf(lv)===-1)o.push(lv);}); return o.map(lv=>[lv, ({level7:'Level 7',level5:'Level 5',gk:'GK',iq:'IQ'})[lv] || ((typeof LEVEL_LABELS!=='undefined'&&LEVEL_LABELS[lv])?LEVEL_LABELS[lv]:lv)]); })().forEach(entry => {
+    const _syLabels = { level7:'Level 7', level5:'Level 5', gk:'GK', iq:'IQ' };
+    LEVELS.map(lv => [lv, _syLabels[lv] || LEVEL_LABELS[lv] || lv]).forEach(entry => {
       const refs = allRefs.filter(r => r.lv === entry[0]);
       if (refs.length) levels.push({ label: entry[1], s: this._span(refs, cov, fcount) });
     });

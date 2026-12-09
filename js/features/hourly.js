@@ -30,11 +30,11 @@ window.HOURLY = {
   get level(){
     try {
       const v = localStorage.getItem(this.LS_LV);
-      return (typeof LEVELS !== 'undefined' && LEVELS.indexOf(v) !== -1) ? v : 'level7';
+      return LEVELS.indexOf(v) !== -1 ? v : 'level7';
     } catch(e){ return 'level7'; }
   },
   setLevel(lv){
-    if (typeof LEVELS !== 'undefined' && LEVELS.indexOf(lv) === -1) return;
+    if (LEVELS.indexOf(lv) === -1) return;
     try { localStorage.setItem(this.LS_LV, lv); } catch (e) { window.warnCaught && window.warnCaught('js/features/hourly.js', e); }
     this._pick = null;
     this.render();
@@ -171,7 +171,7 @@ window.HOURLY = {
   },
 
   async render(){
-    (typeof LEVELS !== 'undefined' ? LEVELS : ['level7','level5','gk','iq']).forEach(lv => {
+    LEVELS.forEach(lv => {
       const b = document.getElementById('hourly-lv-' + lv);
       if (b) b.classList.toggle('active', lv === this.level);
     });

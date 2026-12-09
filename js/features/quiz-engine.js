@@ -291,16 +291,11 @@ const QUIZ = {
         setTimeout(()=>{ try{ CACHE.prefetchNext(fileId); }catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); } }, 2000);
         return;
       }
-      if(!S.online || S.forcedOffline){
-        toast(QUIZ_T('❌ No valid questions found in this file. Check the file format.'));
-        return;
-      }
-      /* A cached copy we cannot parse must not be handed straight back to us
-         by _fetch; drop it and let the network replace it. */
-      await QDB.del(cacheKey);
+      toast(QUIZ_T('❌ No valid questions found in this file. Check the file format.'));
+      return;
     }
 
-    if(!S.online || S.forcedOffline){
+    if(!online){
       QUIZ._showError('You are offline and this set is not cached yet. Go to the Offline Cache tab while online to download it.', null);
       return;
     }

@@ -609,7 +609,7 @@ window.FORECAST = {
     const allRefs = (typeof ChapterData !== 'undefined') ? ChapterData.allFileRefs() : [];
     const cov = S.cov || {}, fcount = S.fcount || {};
     const _fcLabels = { level7:'Level 7', level5:'Level 5', gk:'GK', iq:'IQ' };
-    const levels = (typeof LEVELS !== 'undefined' ? LEVELS : ['level7','level5','gk','iq']).map(lv => [lv, _fcLabels[lv] || ((typeof LEVEL_LABELS !== 'undefined' && LEVEL_LABELS[lv]) ? LEVEL_LABELS[lv] : lv)]);
+    const levels = LEVELS.map(lv => [lv, _fcLabels[lv] || LEVEL_LABELS[lv] || lv]);
     const lines = [];
     for (const entry of levels){
       const lv = entry[0], label = entry[1];
