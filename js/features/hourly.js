@@ -29,11 +29,11 @@ window.HOURLY = {
   get level(){
     try {
       const v = localStorage.getItem(this.LS_LV);
-      return (v === 'level5' || v === 'gk') ? v : 'level7';
+      return (v === 'level5' || v === 'gk' || v === 'iq') ? v : 'level7';
     } catch(e){ return 'level7'; }
   },
   setLevel(lv){
-    if (lv !== 'level7' && lv !== 'level5' && lv !== 'gk') return;
+    if (lv !== 'level7' && lv !== 'level5' && lv !== 'gk' && lv !== 'iq') return;
     try { localStorage.setItem(this.LS_LV, lv); } catch (e) { window.warnCaught && window.warnCaught('js/features/hourly.js', e); }
     this._pick = null;
     this.render();
@@ -170,7 +170,7 @@ window.HOURLY = {
   },
 
   async render(){
-    ['level7','level5','gk'].forEach(lv => {
+    ['level7','level5','gk','iq'].forEach(lv => {
       const b = document.getElementById('hourly-lv-' + lv);
       if (b) b.classList.toggle('active', lv === this.level);
     });

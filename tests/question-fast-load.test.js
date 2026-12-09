@@ -52,7 +52,7 @@ describe('opening a question set', () => {
       await QUIZ.load('slow_file', 'slow_key', 'practice', 'Slow chapter');
       return { loader, started };
     })()`);
-    expect(out.loader).toBeGreaterThanOrEqual(1);
+    expect(out.loader).toBe(0);
     expect(out.started).toEqual(['Slow but current?']);
   });
 

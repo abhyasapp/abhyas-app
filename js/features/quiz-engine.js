@@ -287,13 +287,11 @@ const QUIZ = {
     if(validCache(cached) && !online){
       const cachedQs = normQ(cached, fileId);
       if(cachedQs.length){
-        QUIZ._hideLoader();
         QUIZ.startWith(cachedQs, mode, chapterName, scope);
         setTimeout(()=>{ try{ CACHE.prefetchNext(fileId); }catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); } }, 2000);
         return;
       }
       if(!S.online || S.forcedOffline){
-        QUIZ._hideLoader();
         toast(QUIZ_T('❌ No valid questions found in this file. Check the file format.'));
         return;
       }
@@ -306,21 +304,13 @@ const QUIZ = {
       QUIZ._showError('You are offline and this set is not cached yet. Go to the Offline Cache tab while online to download it.', null);
       return;
     }
-    /* A check that finishes inside a quarter of a second never flashes a loader. */
-    const msgTimer0 = setTimeout(()=>{ QUIZ._showLoader('Checking for the latest questions…'); }, 250);
-    const msgTimer = setTimeout(()=>{ QUIZ._showLoader('Still loading… (the server may be warming up)'); }, 5000);
-    const msgTimer2 = setTimeout(()=>{ QUIZ._showLoader('Taking longer than usual… please wait or check your connection.'); }, 12000);
     try{
       const raw = await QUIZ._fetch(fileId, cacheKey);
-      clearTimeout(msgTimer0); clearTimeout(msgTimer); clearTimeout(msgTimer2);
       const qsArr = normQ(raw, fileId);
-      QUIZ._hideLoader();
       if(!qsArr.length){ toast(QUIZ_T('❌ No valid questions found in this file. Check the file format.')); return; }
       QUIZ.startWith(qsArr, mode, chapterName, scope);
       setTimeout(()=>{ try{ CACHE.prefetchNext(fileId); }catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); } }, 2000);
     } catch(err){
-      clearTimeout(msgTimer0); clearTimeout(msgTimer); clearTimeout(msgTimer2);
-      QUIZ._hideLoader();
       const msg = err.message==='OFFLINE'
         ? 'You are offline and this set has not been downloaded yet. Open Downloads while you have a connection to save it.'
         : err.message;

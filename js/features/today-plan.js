@@ -61,7 +61,7 @@ Object.assign(window.SPRINT = window.SPRINT || {}, {
         const m = MASTERY.chapter(c.lv, c.ch);
         out.push({ 
           lv: c.lv, ch: c.ch, 
-          label: ChapterData.chapterName(c.lv, c.ch) + (c.lv === 'gk' ? ' (GK)' : ''),
+          label: ChapterData.chapterName(c.lv, c.ch) + (c.lv === 'gk' ? ' (GK)' : (c.lv === 'iq' ? ' (IQ)' : '')),
           total: m.total || 0, attempted: m.attempted || 0, 
           wrong: m.wrong || 0, accuracy: m.accuracy, 
           state: m.state 

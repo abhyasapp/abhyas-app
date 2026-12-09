@@ -222,7 +222,7 @@ describe('resetting one chapter', () => {
     const row = p.w.document.getElementById('pr-level-row');
     expect(row.style.display).not.toBe('none');
     const levels = [...p.w.document.querySelectorAll('#pr-level option')].map((o) => o.value);
-    expect(levels).toEqual(['level7', 'level5', 'gk']);
+    expect(levels).toEqual(['level7', 'level5', 'gk', 'iq']);
     p.ev('closeMod()');
   });
 

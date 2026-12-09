@@ -56,9 +56,9 @@
 
   const groupOf = (u) => {
     const lv = String(u.lv || '').toLowerCase();
-    return lv === 'gk' ? 'gk' : lv === 'level5' ? 'level5' : 'l7';
+    return lv === 'gk' ? 'gk' : lv === 'level5' ? 'level5' : lv === 'iq' ? 'iq' : 'l7';
   };
-  const groupOrder = (units) => ['l7', 'level5', 'gk'].filter((g) => units.some((u) => groupOf(u) === g));
+  const groupOrder = (units) => ['l7', 'level5', 'gk', 'iq'].filter((g) => units.some((u) => groupOf(u) === g));
 
   /**
    * @param {Object} o
@@ -188,6 +188,7 @@
     const emptyLevel = { total: 0, seen: 0, pct: 100 };
     const levels = { l7: level('l7'), gk: level('gk') };
     if (groups.indexOf('level5') !== -1) levels.level5 = level('level5');
+    if (groups.indexOf('iq') !== -1) levels.iq = level('iq');
     if (!levelList.length) { levels.l7 = emptyLevel; levels.gk = emptyLevel; }
 
     // Honest pace: where should the student be at the START of today, and where are they?

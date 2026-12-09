@@ -608,7 +608,7 @@ window.FORECAST = {
     if (perDay < 1){ box.innerHTML = ''; return; }
     const allRefs = (typeof ChapterData !== 'undefined') ? ChapterData.allFileRefs() : [];
     const cov = S.cov || {}, fcount = S.fcount || {};
-    const levels = [['level7','Level 7'], ['level5','Level 5'], ['gk','GK']];
+    const levels = [['level7','Level 7'], ['level5','Level 5'], ['gk','GK'], ['iq','IQ']];
     const lines = [];
     for (const entry of levels){
       const lv = entry[0], label = entry[1];

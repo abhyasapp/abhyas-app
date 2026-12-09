@@ -299,7 +299,7 @@ function examWarning(left, total, warned) {
 }
 
 const MASTERY_THRESHOLD = 0.85;
-const SPRINT_LEVELS = ['level7', 'gk'];
+const SPRINT_LEVELS = ['level7', 'gk', 'iq'];
 
 function sprintRefs(refs) {
   return (Array.isArray(refs) ? refs : []).filter(r => r && SPRINT_LEVELS.indexOf(r.lv) !== -1);

@@ -50,7 +50,7 @@ window.SYLLABUS_PROGRESS = {
     /* Then the levels, which is the only breakdown that exists before a scheme
        is known (a first visit, offline, or a paper without groups). */
     const levels = [];
-    [['level7','Level 7'], ['level5','Level 5'], ['gk','GK']].forEach(entry => {
+    [['level7','Level 7'], ['level5','Level 5'], ['gk','GK'], ['iq','IQ']].forEach(entry => {
       const refs = allRefs.filter(r => r.lv === entry[0]);
       if (refs.length) levels.push({ label: entry[1], s: this._span(refs, cov, fcount) });
     });

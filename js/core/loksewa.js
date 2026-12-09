@@ -138,9 +138,11 @@ function normalizeLoksewaScheme(raw) {
 }
 
 function loksewaGroupFor(scheme, lv, ch) {
+  /* IQ is a general-ability level, so it shares the General Knowledge group. */
+  const level = (String(lv || '').toLowerCase() === 'iq') ? 'gk' : lv;
   const gs = (scheme && scheme.groups) || [];
-  return gs.find(g => g.level === lv && g.chapters.length && g.chapters.indexOf(ch) !== -1)
-      || gs.find(g => g.level === lv && !g.chapters.length)
+  return gs.find(g => g.level === level && g.chapters.length && g.chapters.indexOf(ch) !== -1)
+      || gs.find(g => g.level === level && !g.chapters.length)
       || null;
 }
 

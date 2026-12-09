@@ -28,7 +28,7 @@ function isWeakQuestion(q, keys){
 }
 
 const PSY = {
-  LEVELS:[['level5','Level 5 — Diploma'],['level7','Level 7 — Civil Engineering'],['gk','General Knowledge']],
+  LEVELS:[['level5','Level 5 — Diploma'],['level7','Level 7 — Civil Engineering'],['gk','General Knowledge'],['iq','IQ']],
   init(){
     const box = document.getElementById('psy-levels');
     box.innerHTML = PSY.LEVELS.map(([lv,label])=>{

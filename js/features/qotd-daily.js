@@ -47,7 +47,10 @@ window.QOTD_DAILY = (function () {
   function me() { try { return String((S.user && S.user.username) || '').toLowerCase(); } catch (e) { return ''; } }
 
   function levelOf(ref) { return String(ref && ref.lv || '').toLowerCase(); }
+  /* Source books (kind 'book') are unclassified copies of the chapter's questions; the label
+     regex is only a fallback for chapter data generated before chapters-data carried `kind`. */
   function isOriginal(ref) {
+    if (ref && ref.kind === 'book') return true;
     const label = [ref.book, ref.subtopic, ref.name, ref.title].filter(Boolean).join(' ');
     return /\boriginal\b/i.test(label) || /\bold\s+questions?\b/i.test(label);
   }
@@ -55,7 +58,7 @@ window.QOTD_DAILY = (function () {
   function eligible(refs) {
     return (refs || []).filter((r) => {
       if (!r || !r.fid || !r.key) return false;
-      if (levelOf(r) === 'gk') return true;   // GK keeps its original-question files
+      if (levelOf(r) === 'gk' || levelOf(r) === 'iq') return true;   // GK and IQ keep their original-question files
       return !isOriginal(r);                  // technical levels: real subtopics only
     });
   }

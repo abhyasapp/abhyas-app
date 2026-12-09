@@ -67,11 +67,14 @@
     return v === 'gk' ? 'gk' : v === 'level5' ? 'level5' : v === 'level7' ? 'level7' : v;
   }
   function _focusKey(lv, ch) { return _lvKey(lv) + '|' + String(ch == null ? '' : ch); }
-  /* The last subchapter of every chapter is the "Original Questions" bank: source copies of the
-     same questions already classified under the chapter's real subtopics. Counting it would
-     schedule duplicates in different arrangements, so it is never eligible for the plan. */
+  /* Source books shipped straight from Drive ("D Prasad", "ABHYAS", …) hold copies of the
+     same questions already classified under the chapter's real subtopics. Counting them would
+     schedule duplicates in different arrangements, so they are never eligible for the plan.
+     chapters-data tags every entry with `kind`; the label regex stays as a fallback for old
+     cached chapter data that predates it. */
   function _isOldQuestionBank(meta) {
     if (!meta) return false;
+    if (meta.kind === 'book') return true;
     const label = [meta.book, meta.subchapter, meta.subtopic, meta.name, meta.title]
       .filter(Boolean).join(' ');
     return /\boriginal\b/i.test(label) || /\bold\s+questions?\b/i.test(label);
@@ -85,7 +88,7 @@
     try {
       if (typeof ChapterData === 'undefined' || !ChapterData.allFileRefs) return [];
       return ChapterData.allFileRefs().filter((r) => isEligible({
-        level: r.lv, book: r.book, subtopic: r.subtopic, name: r.name
+        level: r.lv, book: r.book, subtopic: r.subtopic, name: r.name, kind: r.kind
       }));
     } catch (e) { return []; }
   }
