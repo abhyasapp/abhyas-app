@@ -36,7 +36,7 @@ window.CH_GRID = {
   lv: '',
   mf: 'all',            // mastery filter: all | not-started | practising | strong
   q: '',                // chapter-name search
-  LEVELS: LEVELS.map(lv => [lv, LEVEL_LABELS[lv] || lv]),
+  LEVELS: (typeof LEVELS !== 'undefined' ? LEVELS : ['level7', 'level5', 'gk', 'iq']).map(lv => [lv, (typeof LEVEL_LABELS !== 'undefined' ? LEVEL_LABELS[lv] : null) || lv]),
   MFILTERS: ['all', 'not-started', 'practising', 'strong'],
   STATE_TAG: { 'not-started': '', practising: 'tw', strong: 'tg' },
   /* What a student does next differs by state, so the copy teaches rather than
