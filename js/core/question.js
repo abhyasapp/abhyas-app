@@ -46,7 +46,7 @@ function _resolveQImg(raw) {
 function qImgHtml(q) {
   if (!q.img) return '';
   const alt = q.imgCaption || 'Question figure';
-  return `<div style="margin:.4rem 0"><img src="${esc(q.img)}" alt="${esc(alt)}" style="max-width:100%;border-radius:8px;border:1px solid var(--b1);display:block" loading="lazy" data-on-error="ACT.hideParent(this)"></div>`;
+  return `<div style="margin:.4rem 0"><img src="${esc(q.img)}" alt="${esc(alt)}" style="max-width:100%;border-radius:8px;border:1px solid var(--b1);display:block" loading="eager" data-on-error="ACT.hideParent(this)"></div>`;
 }
 
 // ── QUERY BUILDER ──

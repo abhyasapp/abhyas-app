@@ -949,6 +949,11 @@ const QUIZ = {
         fcImg.onload = () => { if (fcImgWrap) fcImgWrap.style.display = ''; };
         fcImg.onerror = () => { if (fcImgWrap) fcImgWrap.style.display = 'none'; };
         fcImg.src = q.img;
+        // Cached images may already be complete and never fire 'load'.
+        if (fcImg.complete) {
+          if (fcImg.naturalWidth > 0) fcImgWrap.style.display = '';
+          else fcImgWrap.style.display = 'none';
+        }
       }
       else if(fcImgWrap){ fcImgWrap.style.display = 'none'; }
 
