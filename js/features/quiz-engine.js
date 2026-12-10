@@ -946,16 +946,49 @@ const QUIZ = {
       if(q.img && fcImgWrap && fcImg){
         fcImgWrap.style.display = 'none';
         fcImg.alt = q.imgCaption || 'Question figure';
-        fcImg.onload = () => { if (fcImgWrap) fcImgWrap.style.display = ''; };
-        fcImg.onerror = () => { if (fcImgWrap) fcImgWrap.style.display = 'none'; };
+        fcImg.loading = 'eager';
+        /* A learner on a slow or blocked network can re-fetch the figure
+           without leaving the question. The cache-buster makes the retry a
+           real request even after a failed or cached attempt. */
+        let retry = document.getElementById('fc-img-retry');
+        if(!retry){
+          retry = document.createElement('button');
+          retry.id = 'fc-img-retry';
+          retry.type = 'button';
+          retry.className = 'btn btn-quiet btn-sm';
+          retry.style.cssText = 'margin:.35rem 0;display:none';
+          retry.innerHTML = '<i class="ph ph-arrows-clockwise"></i> Load figure';
+          if(fcImgWrap.parentNode) fcImgWrap.parentNode.insertBefore(retry, fcImgWrap.nextSibling);
+        }
+        retry.style.display = 'none';
+        const stopTimer = () => { if(fcImg._retryTimer){ clearTimeout(fcImg._retryTimer); fcImg._retryTimer = null; } };
+        const showRetry = () => {
+          if(fcImgWrap) fcImgWrap.style.display = 'none';
+          if(retry) retry.style.display = 'inline-flex';
+          stopTimer();
+        };
+        retry.onclick = () => {
+          if(retry) retry.style.display = 'none';
+          if(fcImgWrap) fcImgWrap.style.display = 'none';
+          fcImg.src = q.img + (q.img.indexOf('?') === -1 ? '?' : '&') + '_retry=' + Date.now();
+        };
+        fcImg.onload = () => { if(fcImgWrap) fcImgWrap.style.display = ''; if(retry) retry.style.display = 'none'; stopTimer(); };
+        fcImg.onerror = showRetry;
+        stopTimer();
         fcImg.src = q.img;
-        // Cached images may already be complete and never fire 'load'.
-        if (fcImg.complete) {
-          if (fcImg.naturalWidth > 0) fcImgWrap.style.display = '';
-          else fcImgWrap.style.display = 'none';
+        if(fcImg.complete){
+          if(fcImg.naturalWidth > 0){ fcImgWrap.style.display = ''; if(retry) retry.style.display = 'none'; }
+          else showRetry();
+        }
+        if(!fcImg.complete || fcImg.naturalWidth === 0){
+          fcImg._retryTimer = setTimeout(() => { if(!fcImg.complete || fcImg.naturalWidth === 0) showRetry(); }, 8000);
         }
       }
-      else if(fcImgWrap){ fcImgWrap.style.display = 'none'; }
+      else if(fcImgWrap){
+        fcImgWrap.style.display = 'none';
+        const staleRetry = document.getElementById('fc-img-retry');
+        if(staleRetry) staleRetry.style.display = 'none';
+      }
 
       const isStarred = REV.has('bk', q);
       const reviewControls = S.quiz.reviewOnly ? '' : `
