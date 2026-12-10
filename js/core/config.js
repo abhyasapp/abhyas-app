@@ -4,7 +4,7 @@
    MUST load EXACTLY ONCE (do not reference from any shim or app.js).
    ═══════════════════════════════════════════════════════════════════════ */
 
-const APP_VERSION = '2.99';
+const APP_VERSION = '3.00';
 window.APP_VERSION = APP_VERSION;
 
 /* The page (HTML) and its scripts must come from the same deploy. On a slow
@@ -41,7 +41,23 @@ const ABHYAS_CONFIG = Object.freeze({
   SUPABASE_URL: 'https://kdysjiiefvxnkrykgykz.supabase.co/functions/v1/api',
   GAS_URL: 'https://script.google.com/macros/s/AKfycbyZLZxf6VKNiMfhY6memPTKj-dGW7jxyX1c-9GI0OPG8TqazSZi_P-7Y-8DlpT0ZlrjHg/exec',
   GOOGLE_CLIENT_ID: '242226857075-hpkbjoqhlem95fu6vkf712e8ijs33sng.apps.googleusercontent.com',
-  CONTENT_CDN_BASE: 'https://cdn.jsdelivr.net/gh/abhyasapp/content@main',
+  /* Private origin for the content repo, behind Cloudflare. It serves the repo
+     files at the root (no /gh/<owner>/<repo>@<ref> path). Update it in one place
+     only; the loader derives its mirrors and the raw-GitHub path from here. */
+  CONTENT_CDN_BASE: 'https://content.mku.name.np',
+
+  /* Read-only backups, tried in order if the origin above fails. They serve the
+     same repo, so a fix published to the origin is also reachable here. */
+  CONTENT_CDN_FALLBACKS: [
+    'https://cdn.jsdelivr.net/gh/abhyasapp/content@main',
+    'https://raw.githubusercontent.com/abhyasapp/content/main'
+  ],
+
+  /* The content origin refuses /manifest.json (403, so that nobody can download
+     the whole file index and its checksums in one request). The app therefore
+     does not ask for it. Turn this on only if a host starts serving it again;
+     every caller already works without it. */
+  CONTENT_MANIFEST: false,
 
   SUPABASE_BUCKET_PREFIXES: [
     'weekly-sets/',

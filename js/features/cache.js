@@ -429,10 +429,10 @@ const CACHE = {
        • files deleted from the chapter data are purged from the cache,
        • files added to picked groups (or everywhere when autosync is
          on) are downloaded, and
-       • every already-downloaded set is rechecked against the content
-         manifest and only the sets whose hash moved are read from the CDN
-         (with refresh=1, bypassing the serviceworker's CDN mirror), so
-         changed question content reaches the offline copies right away.
+       • every already-downloaded set is rechecked against the CDN and only
+         the sets whose bytes changed are rewritten (with refresh=1,
+         bypassing the serviceworker's CDN mirror), so changed question
+         content reaches the offline copies right away.
      The listener is wired at the bottom of this file. */
   PENDING_KEY: 'abhyas_chapters_refresh_pending',
   _refreshLastAt: 0, _refreshing: false, _onlineHookBound: false,
@@ -499,9 +499,9 @@ const CACHE = {
       const picked = new Set(this._picked());
       const autosyncOn = !!_load('abhyas_autosync', false);
 
-      /* The content manifest publishes a hash for every question set, so a saved
-         set whose recorded hash still matches needs no request at all. Without a
-         manifest (or without PACKS) every saved set is re-read, as before. */
+      /* The content origin refuses /manifest.json, so PACKS.manifest() answers
+         null (CONTENT_MANIFEST is off) and every saved set is re-read. The code
+         below still uses hashes when a host serves the manifest again. */
       const MF = (typeof PACKS !== 'undefined' && PACKS && PACKS.manifest) ? PACKS : null;
       let mf = null;
       try { mf = MF ? await MF.manifest() : null; } catch (e) { mf = null; }

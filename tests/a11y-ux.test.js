@@ -75,7 +75,7 @@ describe('accessible names and semantics', () => {
 });
 
 describe('content CDN has one source of truth', () => {
-  it('only config.js hard-codes the jsDelivr content URL', () => {
+  it('only config.js hard-codes the content URLs', () => {
     const hits = [];
     const walk = (d) => {
       for (const e of fs.readdirSync(path.join(ROOT, d), { withFileTypes: true })) {
@@ -86,8 +86,8 @@ describe('content CDN has one source of truth', () => {
       }
     };
     walk('js');
-    // chapters-loader keeps the literal only as a last-resort fallback behind ABHYAS_CONFIG.
-    expect(hits.sort()).toEqual(['js/core/config.js', 'js/data/chapters-loader.js']);
+    // The loader reads ABHYAS_CONFIG only; the mirrors live in config.js alone.
+    expect(hits.sort()).toEqual(['js/core/config.js']);
     expect(read('js/data/chapters-loader.js')).toContain('ABHYAS_CONFIG.CONTENT_CDN_BASE');
   });
 });

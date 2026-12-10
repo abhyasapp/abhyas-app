@@ -92,9 +92,10 @@ const QUIZ = {
      earlier, unchanged files would look identical, and changed question
      content could never reach the offline downloads. */
   /* Raw GitHub serves the repo's current file within minutes; jsDelivr caches a
-     branch URL at its edge for hours. A freshness check therefore asks raw GitHub
-     first and falls back to the CDN. Derived from CDN_BASE, so a pin (tag or
-     commit) applies to both. */
+     branch URL at its edge for hours. A jsDelivr base therefore asks raw GitHub
+     first. Derived from CDN_BASE, so a pin (tag or commit) applies to both.
+     A private origin (content.mku.name.np) is fresh itself, and the content repo
+     is private, so a raw GitHub request could only 404: it gets no twin base. */
   _rawBase(){
     const m = /^https:\/\/cdn\.jsdelivr\.net\/gh\/([^/@]+\/[^/@]+)@(.+)$/.exec(this.CDN_BASE || '');
     return m ? 'https://raw.githubusercontent.com/' + m[1] + '/' + m[2] : '';
@@ -108,7 +109,11 @@ const QUIZ = {
     const fresh = !(opts && opts.fresh === false);
     const urls = [];
     if(fresh && this._rawBase()) urls.push({ url: `${this._rawBase()}/content/${fileId}.json`, conditional: true });
-    urls.push({ url: `${this.CDN_BASE}/content/${fileId}.json` + (fresh ? '?refresh=1&_=' + Date.now() : ''), conditional: false });
+    /* refresh=1 keeps an old service worker from answering the recheck from its
+       CDN mirror. The private origin is never cached by the worker and needs no
+       cache-buster: a plain GET lets its own Cache-Control save the data. */
+    const jsdelivr = /^https:\/\/cdn\.jsdelivr\.net\//.test(this.CDN_BASE || '');
+    urls.push({ url: `${this.CDN_BASE}/content/${fileId}.json` + (fresh && jsdelivr ? '?refresh=1&_=' + Date.now() : ''), conditional: false });
     /* Sources are raced, not queued: if the first one is slow or blocked on this
        network, the next starts after ~1.5 s (at once if the first failed), and the
        first good answer wins. A dead host therefore costs 1.5 s, not its timeout. */

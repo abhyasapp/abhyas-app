@@ -18,7 +18,7 @@ function el(tag) {
 }
 let ctx, body, listeners, store;
 
-function boot({ cache, cacheRaw, goodRaw, base, fetchFn, onLine = true }) {
+function boot({ cache, cacheRaw, goodRaw, base, fallbacks, fetchFn, onLine = true }) {
   store = {};
   if (goodRaw) store.abhyas_chapters_good_v1 = goodRaw;
   if (cache) store.abhyas_chapters_cache_v2 = JSON.stringify({ source: cache, savedAt: Date.now(), fails: 0 });
@@ -39,7 +39,9 @@ function boot({ cache, cacheRaw, goodRaw, base, fetchFn, onLine = true }) {
     fetch: fetchFn || (() => Promise.reject(new Error('offline'))),
     CustomEvent: function () {},
   };
-  if (base) sb.ABHYAS_CONFIG = { CONTENT_CDN_BASE: base };
+  if (base) sb.ABHYAS_CONFIG = fallbacks
+    ? { CONTENT_CDN_BASE: base, CONTENT_CDN_FALLBACKS: fallbacks }
+    : { CONTENT_CDN_BASE: base };
   sb.window = sb; sb.addEventListener = (n, f) => { listeners[n] = f; };
   ctx = vm.createContext(sb);
   vm.runInContext(SRC, ctx);
@@ -116,11 +118,15 @@ describe('chapters loader', () => {
 
   it('tries the other mirrors when the first one is down', async () => {
     const seen = [];
-    const sb = boot({ fetchFn: (u) => { seen.push(u); return /cdn\.jsdelivr\.net/.test(u) ? Promise.reject(new Error('down')) : Promise.resolve({ ok: true, text: async () => DEFINE }); } });
+    const sb = boot({
+      base: 'https://content.mku.name.np',
+      fallbacks: ['https://cdn.jsdelivr.net/gh/abhyasapp/content@main'],
+      fetchFn: (u) => { seen.push(u); return /content\.mku\.name\.np/.test(u) ? Promise.reject(new Error('down')) : Promise.resolve({ ok: true, text: async () => DEFINE }); }
+    });
     expect(await sb.ChapterDataReady).toBe(true);
     expect(seen.length).toBeGreaterThan(1);
-    expect(seen[0]).toContain('cdn.jsdelivr.net');
-    expect(seen.some(u => /fastly|gcore|raw\.githubusercontent/.test(u))).toBe(true);
+    expect(seen[0]).toContain('content.mku.name.np');
+    expect(seen.some(u => /fastly|gcore|raw\.githubusercontent|cdn\.jsdelivr\.net/.test(u))).toBe(true);
   });
 
   it('a bad newest copy falls back to the last good copy and is remembered as bad', async () => {

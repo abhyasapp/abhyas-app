@@ -5,9 +5,9 @@
    content repo's chapters-data.js. So this file treats that one file as the
    single point of failure it is:
 
-     • several MIRRORS of the same file are tried in turn (jsDelivr, its
-       fastly / gcore hosts, raw GitHub), derived from CONTENT_CDN_BASE so a
-       pin to a tag or commit applies to all of them;
+     • several MIRRORS of the same file are tried in turn (the private origin
+       first, then the CONTENT_CDN_FALLBACKS: jsDelivr, its fastly / gcore hosts,
+       raw GitHub), so one dead host cannot stop the app;
      • a response is only trusted after it LOOKS like the chapters file, and
        only kept as \"good\" after it RUNS and defines the expected API;
      • the last good copy is kept apart from the newest download, so a bad
@@ -28,7 +28,7 @@
 /* One source of truth: ABHYAS_CONFIG.CONTENT_CDN_BASE (js/core/config.js). To pin content to a
    commit or tag instead of the moving `main` branch, change it there and nowhere else. */
 var CDN_BASE   = (window.ABHYAS_CONFIG && window.ABHYAS_CONFIG.CONTENT_CDN_BASE)
-               || 'https://cdn.jsdelivr.net/gh/abhyasapp/content@main';
+               || 'https://content.mku.name.np';
 var CACHE_KEY  = 'abhyas_chapters_cache_v2';   /* newest download (a candidate)   */
 var GOOD_KEY   = 'abhyas_chapters_good_v1';    /* last copy that really ran OK     */
 var BAD_KEY    = 'abhyas_chapters_bad_v1';     /* fingerprint of a copy that failed */
@@ -37,15 +37,18 @@ var MAX_FAILS  = 3;
 
 /* ── mirrors ───────────────────────────────────────────────────────── */
 function mirrorsOf(base) {
-  var list = [base];
-  var m = /^https:\/\/cdn\.jsdelivr\.net\/gh\/([^/@]+\/[^/@]+)@(.+)$/.exec(base);
-  if (m) {
+  var extra = (window.ABHYAS_CONFIG && window.ABHYAS_CONFIG.CONTENT_CDN_FALLBACKS) || [];
+  var seeds = [base].concat(extra);
+  var list = [];
+  seeds.forEach(function (seed) {
+    list.push(seed);
+    /* A jsDelivr entry also has its fastly and gcore hosts and a raw GitHub twin. */
+    var m = /^https:\/\/cdn\.jsdelivr\.net\/gh\/([^/@]+\/[^/@]+)@(.+)$/.exec(seed);
+    if (!m) return;
     list.push('https://fastly.jsdelivr.net/gh/' + m[1] + '@' + m[2]);
     list.push('https://gcore.jsdelivr.net/gh/' + m[1] + '@' + m[2]);
     list.push('https://raw.githubusercontent.com/' + m[1] + '/' + m[2]);
-  }
-  var extra = window.ABHYAS_CONFIG && window.ABHYAS_CONFIG.CONTENT_CDN_FALLBACKS;
-  if (extra && extra.length) list = list.concat(extra);
+  });
   return list.filter(function (u, i) { return u && list.indexOf(u) === i; });
 }
 var MIRRORS = mirrorsOf(CDN_BASE);
@@ -63,8 +66,11 @@ function urlFor(base, bust) {
   return bust ? u + (u.indexOf('?') === -1 ? '?' : '&') + '_=' + Date.now() : u;
 }
 /* For freshness checks, raw GitHub first: jsDelivr caches a branch URL at its
-   edge for hours, raw GitHub for about five minutes. The CDN mirrors still back it up. */
+   edge for hours, raw GitHub for about five minutes. The CDN mirrors still back it up.
+   A private origin is fresh itself, so it keeps the first place it already has;
+   its raw GitHub twin does not exist (the repo is private) and would only 404. */
 function freshOrder(list) {
+  if (!/^https:\/\/cdn\.jsdelivr\.net\//.test(CDN_BASE || '')) return list.slice();
   return list.slice().sort(function (a, b) {
     var ra = /raw\.githubusercontent\.com/.test(a) ? 0 : 1, rb = /raw\.githubusercontent\.com/.test(b) ? 0 : 1;
     return ra - rb;

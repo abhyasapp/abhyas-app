@@ -46,7 +46,11 @@ There is no build step: the app is static files (plain browser scripts, no bundl
 
 - **Supabase Edge Function** (`SUPABASE_URL`): primary API for everything not in `DRIVE_ACTIONS`.
 - **Google Apps Script** (`GAS_URL`): Drive-only actions (files, content keys, e-mail verification, hard questions).
-- **jsDelivr CDN** (`CONTENT_CDN_BASE`): question content from the `abhyasapp/content` repo.
+- **Content origin** (`CONTENT_CDN_BASE`): question content from the `abhyasapp/content` repo, served from
+  `content.mku.name.np` (private origin, CORS limited to the app). jsDelivr and raw GitHub are read-only
+  backups in `CONTENT_CDN_FALLBACKS`. The origin serves only `chapters-data.js` and
+  `content/<hash>.json`; it refuses `/manifest.json`, so `CONTENT_MANIFEST` is `false` and the app
+  never asks for it.
 
 `abhyasEndpointFor(action)` in `js/core/config.js` decides which tier an action goes to.
 The server code lives in [`../backend`](../backend).
@@ -55,9 +59,9 @@ The server code lives in [`../backend`](../backend).
 
 The app cannot run without `chapters-data.js` from the content repo. `js/data/chapters-loader.js`:
 
-- tries several **mirrors** of the same file (jsDelivr, its fastly and gcore hosts, raw GitHub), all derived
-  from `CONTENT_CDN_BASE`. To pin content to a tag or commit, change `@main` to `@<tag-or-sha>` there once
-  and every mirror follows;
+- tries several **mirrors** of the same file (`CONTENT_CDN_BASE` first, then `CONTENT_CDN_FALLBACKS`:
+  jsDelivr, its fastly and gcore hosts, raw GitHub). To pin the backups to a tag or commit, change `@main`
+  to `@<tag-or-sha>` in `CONTENT_CDN_FALLBACKS` and every jsDelivr mirror follows;
 - trusts a download only if it **looks like** the chapters file, and keeps it as the "last good" copy only after it
   has **run and passed the contract** (`ChapterData.levels / chapterName / allFileRefs`). A bad commit to the
   content repo therefore falls back to the last good copy instead of breaking learners, and the bad file is

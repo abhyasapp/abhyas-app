@@ -13,6 +13,10 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '3.00', date: '2026-12-10', title: 'A lighter first download', items: [
+      { icon: 'ph-feather', title: 'About half the install size', text: 'Installing Abhyas used to save about 5 MB of files on your phone. The PDF reader and the maths libraries are now fetched only when a screen needs them, so a fresh install saves about 2.6 MB instead, and every later update is smaller too.' },
+      { icon: 'ph-cloud-arrow-down', title: 'The same features, on first use', text: 'Opening a PDF or a formula the first time downloads only that library. It is then kept on your phone and works offline like before.' }
+    ] },
     { version: '2.99', date: '2026-12-09', title: 'Safety copies, Drive backup and a version bump', items: [
       { icon: 'ph-shield-check', title: 'Automatic safety copy', text: 'Your progress is saved to a local safety copy every few minutes and before the page closes. You can restore it from the Recover tab if something looks wrong.' },
       { icon: 'ph-cloud-arrow-up', title: 'Drive connects after Google sign-in', text: 'Signing in with Google now offers to connect Google Drive for backup on the next app load.' },

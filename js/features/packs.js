@@ -8,10 +8,13 @@
 // replaces only the sets whose content actually changed — a delta, not a
 // re-download.
 //
-// Since 2.98 a check costs one small request: content/manifest.json lists every
-// set with the md5 and byte size of the file the CDN serves (scripts/sync.py
-// verifies both before it commits), so a set whose recorded hash still matches
-// the manifest is never re-read.
+// Until 3.00 a check could cost one small request: content/manifest.json listed
+// every set with the md5 and byte size of the file the CDN serves. The private
+// content origin now refuses that file (403 "Direct access disabled"), so that
+// nobody can download the whole index and its checksums in one request. The app
+// does not ask for it: CONTENT_MANIFEST (js/core/config.js) is off, and a check
+// reads the saved sets themselves instead. Every caller already handles "no
+// manifest", so turning the flag on again needs no other change.
 //
 // MUST load AFTER: core/storage.js (QDB), features/cache.js (CACHE), and
 // features/quiz-engine.js (QUIZ._fetch / _fetchFromCDN). ChapterData, S, ASK at
@@ -80,9 +83,10 @@ const PACKS = {
   _bytes(v){ try { return JSON.stringify(v == null ? null : v).length; } catch (e) { return 0; } },
 
   /* ── the content manifest ────────────────────────────────────────────
-     One 98 KB manifest replaces 563 conditional re-reads of ~25 KB each
-     (about 14 MB) just to learn that nothing changed. Raw GitHub is asked
-     first because jsDelivr keeps a branch URL at its edge for hours. */
+     Off by default: the content origin answers 403 for /manifest.json, so a
+     request would only be refused and logged. With no manifest a saved set is
+     checked by reading it (conditional request), which is what the app did
+     before 2.98. The code below stays for a host that serves the file again. */
   _bases(){
     const out = [];
     const raw = (typeof QUIZ !== 'undefined' && QUIZ._rawBase) ? QUIZ._rawBase() : '';
@@ -92,6 +96,7 @@ const PACKS = {
     return out;
   },
   async _fetchManifest(){
+    if (!(window.ABHYAS_CONFIG && window.ABHYAS_CONFIG.CONTENT_MANIFEST)) return null;
     if (typeof fetch !== 'function') return null;
     for (const base of this._bases()) {
       let ctl = null;

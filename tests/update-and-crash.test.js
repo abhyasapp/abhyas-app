@@ -45,6 +45,7 @@ describe('the service worker never caches content-repo files', () => {
   });
   it('drops content-repo files an older worker cached with no expiry', () => {
     expect(sw).toMatch(/cdn\\\.jsdelivr\\\.net\\\/gh\\\//);
+    expect(sw).toContain("url.hostname === 'content.mku.name.np'") ;
     expect(sw).toContain('cdn.delete(r)');
   });
   it('the loader still asks old workers for a fresh copy (refresh=1) during the changeover', () => {

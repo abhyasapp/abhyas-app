@@ -56,6 +56,27 @@ const PWA = {
       document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') ask(); });
       setInterval(ask, 60 * 60 * 1000);
     }
+    PWA._warmDeferredVendor();
+  },
+  /* The PDF and KaTeX libraries are no longer precached (see sw.js): each one
+     is fetched the first time a screen needs it. A downloaded chapter must
+     still show formulas with no connection, so fetch the KaTeX scripts once
+     the app is idle and online. The service worker caches everything it
+     answers under /tools/vendor/, so a plain fetch is enough. Skips itself on
+     Save-Data and on a slow link; a failure here is silent and the on-demand
+     loader in js/core/format.js still works. */
+  _warmDeferredVendor() {
+    const files = ['tools/vendor/katex/katex.min.js', 'tools/vendor/katex/auto-render.min.js'];
+    const warm = () => {
+      try {
+        const c = navigator.connection;
+        if (c && (c.saveData || /(^|-)2g$/.test(c.effectiveType || ''))) return;
+        if (!navigator.onLine) return;
+        files.forEach(f => fetch(f, { credentials: 'same-origin' }).catch(() => {}));
+      } catch (e) { window.warnCaught && window.warnCaught('js/features/pwa.js', e); }
+    };
+    if (typeof requestIdleCallback === 'function') requestIdleCallback(warm, { timeout: 15000 });
+    else setTimeout(warm, 10000);
   },
   /* A new build is waiting. A toast that vanishes after 8 s (and is skipped
      during a quiz) is easy to miss, so this stays as a bar until the student

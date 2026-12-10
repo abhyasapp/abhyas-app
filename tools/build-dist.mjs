@@ -56,7 +56,10 @@ for (const f of files) {
   rawBytes += Buffer.byteLength(src);
   let code;
   try {
-    code = (await transform(src, { loader: 'js', minifyWhitespace: true, minifySyntax: false, minifyIdentifiers: false, legalComments: 'none' })).code;
+    /* minifySyntax folds constants and removes dead branches. Identifiers are
+       still never renamed: inline handlers and other scripts reach for globals
+       by name (tests/build-dist.test.js checks this). */
+    code = (await transform(src, { loader: 'js', minifyWhitespace: true, minifySyntax: true, minifyIdentifiers: false, legalComments: 'none' })).code;
   } catch (e) {
     throw new Error('build-dist: ' + f + ' does not parse: ' + (e.errors ? e.errors[0].text : e.message), { cause: e });
   }
@@ -79,6 +82,25 @@ if (bundleKb > BUDGET_KB) {
 }
 
 fs.writeFileSync(path.join(OUT, 'js', 'bundle.js'), bundle);
+
+/* The stylesheet is parsed on every cold start too, and it shipped unminified:
+   218 KB -> 190 KB, with the same gzip. Only first-party css/ is touched, so the
+   vendored icon and KaTeX sheets stay byte-for-byte as published. */
+let cssBefore = 0;
+let cssAfter = 0;
+for (const f of fs.readdirSync(path.join(OUT, 'css'))) {
+  if (!f.endsWith('.css')) continue;
+  const p = path.join(OUT, 'css', f);
+  const src = fs.readFileSync(p, 'utf8');
+  cssBefore += Buffer.byteLength(src);
+  try {
+    const out = (await transform(src, { loader: 'css', minify: true })).code;
+    fs.writeFileSync(p, out);
+    cssAfter += Buffer.byteLength(out);
+  } catch (e) {
+    throw new Error('build-dist: css/' + f + ' does not parse: ' + e.message, { cause: e });
+  }
+}
 
 // user.html: one tag where the first script was, the others removed.
 let first = true;
@@ -105,5 +127,6 @@ fs.writeFileSync(swPath, sw);
 const gz = zlib.gzipSync(bundle).length;
 console.log('build-dist: ' + files.length + ' scripts -> js/bundle.js');
 console.log('  source ' + (rawBytes / 1024).toFixed(0) + ' KB -> ' + (bundle.length / 1024).toFixed(0) + ' KB minified -> ' + (gz / 1024).toFixed(0) + ' KB gzip');
+console.log('  css ' + (cssBefore / 1024).toFixed(0) + ' KB -> ' + (cssAfter / 1024).toFixed(0) + ' KB minified');
 console.log('  budget ' + bundleKb.toFixed(0) + '/' + BUDGET_KB + ' KB used');
 console.log('  output: ' + path.relative(process.cwd(), OUT));

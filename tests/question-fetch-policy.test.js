@@ -65,10 +65,13 @@ describe('question file fetch policy', () => {
     expect(out).toEqual({ a: 'current', b: 'current', calls: 1 });
   });
 
-  it('the CDN fetch always asks for the current file (raw GitHub first, conditional)', async () => {
+  it('the CDN fetch always asks for the current file', async () => {
     const src = await p.ev(`QUIZ.__orig.toString()`);
     expect(src).toContain("fresh === false");
     expect(src).toContain("'no-cache'");
-    expect(await p.ev(`QUIZ._rawBase()`)).toContain('raw.githubusercontent.com/abhyasapp/content/');
+    /* The private origin has no raw GitHub twin (the repo is private), so it is
+       asked directly, with a plain GET and no cache-buster. */
+    expect(await p.ev(`QUIZ._rawBase()`)).toBe('');
+    expect(src).toContain("?refresh=1&_=");
   });
 });

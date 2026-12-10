@@ -13,35 +13,33 @@ const CACHE_NAME = 'abhyas-v' + APP_VERSION;
    importScripts below) does not trigger an update, so an already-installed
    app keeps its old shell cache and never sees a deployed fix. Bump SW_BUILD
    together with APP_VERSION in config.js, version.js and package.json. */
-const SW_BUILD = '2.99';
+const SW_BUILD = '3.00';
 const CDN_CACHE  = 'abhyas-cdn-v1';
 const NETWORK_TIMEOUT_MS = 2500;
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
 
+/* './' is not listed: it resolves to the same file as './index.html', so caching
+   both downloaded index.html twice at install (72 KB). A navigation to './' with
+   no connection falls back to the saved copy in networkFirst(). */
 const SHELL = [
-  './', './index.html', './user.html', './privacy.html', './terms.html', './manifest.json',
+  './index.html', './user.html', './privacy.html', './terms.html', './manifest.json',
   './js/core/config.js', './js/core/version.js', './js/core/nav.js', './js/app.js',
   './js/data/chapters-loader.js', './js/data/content-index.js', './js/data/subjective_chapters.js', './js/data/subjective-data.js',
   './icon-192.png', './icon-512.png', './favicon.png',
   './tools/vendor/phosphor/phosphor-regular.css', './tools/vendor/phosphor/Phosphor.woff2',
-  './tools/vendor/pdfjs/pdf.min.js', './tools/vendor/pdfjs/pdf.worker.min.js', './tools/vendor/pdf-lib/pdf-lib.min.js',
-  './tools/vendor/katex/katex.min.js', './tools/vendor/katex/katex.min.css', './tools/vendor/katex/auto-render.min.js',
+  /* katex.min.css is a page stylesheet (user.html), so it stays. The PDF
+     libraries, the KaTeX scripts and the KaTeX fonts are NOT precached: the
+     fetch handler rule for /tools/vendor/ is cache-first, and it stores each
+     file the first time a screen asks for it. That takes the install from
+     ~5.0 MB to ~2.6 MB. Maths is a core study tool, so PWA._warmDeferredVendor()
+     fetches the KaTeX scripts once the app is idle and online. */
+  './tools/vendor/katex/katex.min.css',
   './tools/vendor/confetti/confetti.browser.js',
   './tools/vendor/fonts/fonts.css',
   './tools/vendor/fonts/inter-latin-400-normal.woff2', './tools/vendor/fonts/inter-latin-500-normal.woff2',
   './tools/vendor/fonts/inter-latin-600-normal.woff2', './tools/vendor/fonts/inter-latin-700-normal.woff2',
   './tools/vendor/fonts/inter-latin-800-normal.woff2',
   './tools/vendor/fonts/jetbrains-mono-latin-400-normal.woff2', './tools/vendor/fonts/jetbrains-mono-latin-500-normal.woff2', './tools/vendor/fonts/jetbrains-mono-latin-700-normal.woff2',
-  './tools/vendor/katex/fonts/KaTeX_AMS-Regular.woff2', './tools/vendor/katex/fonts/KaTeX_Caligraphic-Bold.woff2',
-  './tools/vendor/katex/fonts/KaTeX_Caligraphic-Regular.woff2', './tools/vendor/katex/fonts/KaTeX_Fraktur-Bold.woff2',
-  './tools/vendor/katex/fonts/KaTeX_Fraktur-Regular.woff2', './tools/vendor/katex/fonts/KaTeX_Main-Bold.woff2',
-  './tools/vendor/katex/fonts/KaTeX_Main-BoldItalic.woff2', './tools/vendor/katex/fonts/KaTeX_Main-Italic.woff2',
-  './tools/vendor/katex/fonts/KaTeX_Main-Regular.woff2', './tools/vendor/katex/fonts/KaTeX_Math-BoldItalic.woff2',
-  './tools/vendor/katex/fonts/KaTeX_Math-Italic.woff2', './tools/vendor/katex/fonts/KaTeX_SansSerif-Bold.woff2',
-  './tools/vendor/katex/fonts/KaTeX_SansSerif-Italic.woff2', './tools/vendor/katex/fonts/KaTeX_SansSerif-Regular.woff2',
-  './tools/vendor/katex/fonts/KaTeX_Script-Regular.woff2', './tools/vendor/katex/fonts/KaTeX_Size1-Regular.woff2',
-  './tools/vendor/katex/fonts/KaTeX_Size2-Regular.woff2', './tools/vendor/katex/fonts/KaTeX_Size3-Regular.woff2',
-  './tools/vendor/katex/fonts/KaTeX_Size4-Regular.woff2', './tools/vendor/katex/fonts/KaTeX_Typewriter-Regular.woff2',
   './js/app/index-page.js',
   './js/core/access.js',
   './js/core/actions.js',
@@ -356,6 +354,8 @@ self.addEventListener('fetch', e => {
      do when offline (it keeps its own saved copies). Everything else on the CDN hosts
      (fonts, icon and library files) is versioned and stays cache-first. */
   if (url.hostname === 'cdn.jsdelivr.net' && url.pathname.indexOf('/gh/') === 0) return;
+  /* The private content origin (chapters, question files): same rule, never cached. */
+  if (url.hostname === 'content.mku.name.np') return;
   if (CDN_HOSTS.indexOf(url.hostname) !== -1) { e.respondWith(cdnCacheFirst(req)); return; }
   if (url.origin !== self.location.origin) return;
   if (url.pathname.endsWith('/admin.html')) return;

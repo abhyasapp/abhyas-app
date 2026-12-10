@@ -42,7 +42,7 @@ describe('CSP matches what the chapters loader needs', () => {
     });
     it(page + ': connect-src reaches every content mirror', () => {
       const c = directive(csp, 'connect-src');
-      for (const host of ['cdn.jsdelivr.net', 'fastly.jsdelivr.net', 'gcore.jsdelivr.net', 'raw.githubusercontent.com']) {
+      for (const host of ['content.mku.name.np', 'cdn.jsdelivr.net', 'fastly.jsdelivr.net', 'gcore.jsdelivr.net', 'raw.githubusercontent.com']) {
         expect(c, host).toContain(host);
       }
     });
