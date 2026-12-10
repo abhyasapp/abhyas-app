@@ -3,7 +3,7 @@
 
 const UI = {
   cur: 'home',
-  ALIAS: { 'subjective': 'subj-qotd', 'heatmap': 'progress', 'server-progress': 'progress' },
+  ALIAS: { 'subjective': 'subj-qotd', 'hourly': 'subj-qotd', 'daily': 'subj-qotd', 'heatmap': 'progress', 'server-progress': 'progress' },
   /* The tab a deep link such as #progress/coverage asked for. */
   hashTab: '',
   _enter: {},
@@ -39,8 +39,9 @@ const UI = {
     const canon = UI.ALIAS[v] || v;
     const view = document.getElementById('view-' + canon) ? canon : '';
     /* A view with a tab strip can be opened on one tab: #progress/heatmap,
-       #backup/storage. Every other view ignores the tail. */
-    UI.hashTab = ((view === 'progress' || view === 'data') && parts[1]) ? parts[1] : '';
+       #backup/storage, #daily/hourly, or legacy #hourly. */
+    UI.hashTab = ((view === 'progress' || view === 'data' || view === 'offline' || view === 'subj-qotd') && parts[1]) ? parts[1] : '';
+    if (view === 'subj-qotd' && !UI.hashTab && (k === 'hourly' || v === 'hourly')) UI.hashTab = 'hourly';
     return view;
   },
 
@@ -72,6 +73,12 @@ const UI = {
       }
       else if (v === 'data' && UI.hashTab && typeof BACKUP_TABS !== 'undefined') {
         try { BACKUP_TABS.show(UI.hashTab); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
+      }
+      else if (v === 'offline' && UI.hashTab && typeof OFFLINE_TABS !== 'undefined') {
+        try { OFFLINE_TABS.show(UI.hashTab); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
+      }
+      else if (v === 'subj-qotd' && UI.hashTab && typeof DAILY_TABS !== 'undefined') {
+        try { DAILY_TABS.show(UI.hashTab); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
       }
     });
 
@@ -187,14 +194,15 @@ const UI = {
      old hash router used. */
   HASH_ALIAS: {
     chapters: 'online', downloads: 'offline', written: 'subjective',
-    subjective: 'subj-qotd', weak: 'wrong', favourites: 'library', saved: 'library',
+    subjective: 'subj-qotd', hourly: 'subj-qotd', daily: 'subj-qotd',
+    weak: 'wrong', favourites: 'library', saved: 'library',
     /* The page is called Backup everywhere a student sees it; #backup/storage
        is what a link should say. */
     backup: 'data'
   },
 
   _VIEW_TITLES: {
-    home: 'Home', sprint: '60-day sprint', weekly: 'Weekly test', hourly: 'Hourly challenge', 'subj-qotd': 'Question of the day',
+    home: 'Home', sprint: '60-day sprint', weekly: 'Weekly test', hourly: 'Daily & hourly', 'subj-qotd': 'Daily & hourly',
     'subj-mine': 'My submissions', studydocs: 'Model answers and notes', qna: 'Questions and answers', 'subj-exam': 'Full paper', 'subj-list': 'Browse questions',
     online: 'Chapters', local: 'Local files', psycho: 'Mixed practice', bookmarks: 'Saved questions', wrong: 'Wrong bank',
     library: 'My library',
@@ -215,10 +223,13 @@ const UI = {
       if (mainEl && UI.cur) UI._scroll[UI.cur] = mainEl.scrollTop || 0;
     } catch (e) { window.warnCaught && window.warnCaught('js/core/router.js', e); }
     /* Saved questions live in My library now. Old links, shortcuts and #bookmarks
-       still work: they open the Saved tab. */
+       still work: they open the Saved tab. Legacy UI.go('hourly') opens the Hourly tab. */
     if (v === 'bookmarks') {
       v = 'library';
       if (typeof LIBRARY !== 'undefined') LIBRARY.TAB = 'saved';
+    } else if (v === 'hourly') {
+      UI.hashTab = 'hourly';
+      v = 'subj-qotd';
     }
     const qw = document.getElementById('quiz-wrap');
     if (S.quiz.active && qw && qw.style.display !== 'none') {
@@ -259,6 +270,19 @@ const UI = {
     }
   },
   
+  sidebarCollapse(force) {
+    const next = typeof force === 'boolean' ? force : !document.body.classList.contains('sb-compact');
+    document.body.classList.toggle('sb-compact', next);
+    try { localStorage.setItem('abhyas_sb_compact', next ? '1' : '0'); } catch (e) { window.warnCaught && window.warnCaught('js/core/router.js', e); }
+    const btn = document.getElementById('sb-collapse-btn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      btn.setAttribute('aria-label', next ? 'Expand sidebar' : 'Collapse sidebar');
+      btn.title = next ? 'Expand sidebar' : 'Collapse sidebar';
+    }
+    return next;
+  },
+
   theme() {
     document.body.classList.toggle('dark');
     _save('abhyas_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
@@ -266,6 +290,12 @@ const UI = {
 };
 
 window.UI = UI;
+
+(function _restoreCompactSidebar() {
+  try {
+    if (localStorage.getItem('abhyas_sb_compact') === '1') UI.sidebarCollapse(true);
+  } catch (e) { /* storage blocked */ }
+})();
 
 /* Deep links and the Back button are wired before the first navigation, so a
    URL like user.html#offline opens straight onto Downloads. */

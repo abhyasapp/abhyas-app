@@ -92,6 +92,35 @@ function abhyasTimeoutFor(kind) {
 }
 window.abhyasTimeoutFor = abhyasTimeoutFor;
 
+/* When the page is served behind the Express preview server (server.js), it
+   carries <meta name="abhyas-proxy" content="1"> so backend calls route via
+   same-origin /api/proxy and avoid cross-origin blocks on preview origins.
+   Static hosts (GitHub Pages, local Python test servers) have no such meta
+   tag and keep calling Supabase / GAS directly. */
+function abhyasHasProxy() {
+  try {
+    return !!(typeof document !== 'undefined' &&
+      document.querySelector &&
+      document.querySelector('meta[name="abhyas-proxy"][content="1"]'));
+  } catch (e) { return false; }
+}
+window.abhyasHasProxy = abhyasHasProxy;
+
+function abhyasProxyUrl(url) {
+  const raw = String(url || '');
+  if (!raw || !abhyasHasProxy()) return raw;
+  const isSupabase = raw.indexOf(ABHYAS_CONFIG.SUPABASE_URL) === 0;
+  const isGas = raw.indexOf(ABHYAS_CONFIG.GAS_URL) === 0;
+  if (!isSupabase && !isGas) return raw;
+  const qIdx = raw.indexOf('?');
+  const qs = qIdx === -1 ? '' : raw.slice(qIdx + 1);
+  const parts = [];
+  if (qs) parts.push(qs);
+  if (isGas) parts.push('__target=gas');
+  return '/api/proxy' + (parts.length ? '?' + parts.join('&') : '');
+}
+window.abhyasProxyUrl = abhyasProxyUrl;
+
 /* Every catch block that has nothing useful to do reports here instead of
    vanishing. Silent on screen (a blocked localStorage read or an offline CDN
    request is normal); set localStorage.abhyas_debug = '1' to also see them in

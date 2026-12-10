@@ -65,4 +65,22 @@ describe('admin console UX hardening', () => {
     const toasts = p.ev("[...document.querySelectorAll('#toasts .toast')].map(t => t.textContent)");
     expect(toasts.some(t => /Payment verified, but one-year access could not be granted/.test(t))).toBe(true);
   });
+
+  it('switches dashboard tabs and persists collapsible rail state', () => {
+    const out = p.ev(`(() => {
+      DASH_TABS.show('heatmap');
+      const hmHidden = document.getElementById('dash-tab-heatmap').hidden;
+      const trHidden = document.getElementById('dash-tab-trends').hidden;
+      const railOn = UI.railCollapse(true);
+      const clsOn = document.body.classList.contains('rail-compact');
+      const stored = localStorage.getItem('abhyas_admin_rail_compact');
+      UI.railCollapse(false);
+      return { hmHidden, trHidden, railOn, clsOn, stored };
+    })()`);
+    expect(out.hmHidden).toBe(false);
+    expect(out.trHidden).toBe(true);
+    expect(out.railOn).toBe(true);
+    expect(out.clsOn).toBe(true);
+    expect(out.stored).toBe('1');
+  });
 });

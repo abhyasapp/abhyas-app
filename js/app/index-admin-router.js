@@ -46,7 +46,8 @@
   }
 
   async function postTo(url, action, params) {
-    var resp = await fetch(url, {
+    var targetUrl = (typeof window.abhyasProxyUrl === 'function') ? window.abhyasProxyUrl(url) : url;
+    var resp = await fetch(targetUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify(Object.assign({ action: action }, params || {}))

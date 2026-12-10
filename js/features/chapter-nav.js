@@ -463,7 +463,7 @@ window.HEATMAP = {
   },
 
   _collect(){
-    const levels = [['level7','Level 7 — Civil','L7'], ['level5','Level 5 — Diploma','L5'], ['gk','General Knowledge','GK']];
+    const levels = [['level7','Level 7 — Civil','L7'], ['level5','Level 5 — Diploma','L5'], ['gk','General Knowledge','GK'], ['iq','IQ','IQ']];
     const stats = {};
     (typeof CHAPSTATS !== 'undefined' ? CHAPSTATS.entries() : []).forEach(e => { stats[e.chapter] = e; });
 
@@ -554,7 +554,7 @@ window.HEATMAP = {
         (rd.provisional ? ' · ' + T('Provisional') : '')
       : T('Answer 5 questions in any chapter to see your readiness score.');
 
-    const lvTabs = [['all','All levels'], ['level7','Level 7'], ['level5','Level 5'], ['gk','GK']].map(([id, lbl]) =>
+    const lvTabs = [['all','All levels'], ['level7','Level 7'], ['level5','Level 5'], ['gk','GK'], ['iq','IQ']].map(([id, lbl]) =>
       '<button type="button" class="' + (this._homeLv === id ? 'active' : '') + '" aria-pressed="' + (this._homeLv === id) + '" data-on-click="HEATMAP.setHomeLevel(\'' + id + '\')">' + esc(T(lbl)) + '</button>'
     ).join('');
 

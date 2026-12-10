@@ -74,9 +74,9 @@ window.SYLLABUS_PROGRESS = {
 };
 
 window.LKS = {
-  /* The admin's mark scheme (kept from the last time the app was online), or the built-in default (25 GK + the 50 Level 7 marks by topic). */
+  /* The admin's mark scheme (kept from the last time the app was online), or the Gandaki Civil First Paper I default (25 GK + 25 IQ + 50 Level 7 marks). */
   scheme(){ let raw = ''; try { raw = localStorage.getItem('abhyas_lscheme') || ''; } catch (e) { window.warnCaught && window.warnCaught('js/features/syllabus.js', e); } return normalizeLoksewaScheme(raw); },
-  minutes(){ return Math.max(10, Math.round(this.scheme().total * 0.8)); }     /* 75 marks = 60 minutes */
+  minutes(){ return Math.max(10, Math.round(this.scheme().total * 0.9)); }     /* 100 marks = 90 minutes (Gandaki Civil First Paper I) */
 };
 
 window.SYLLABUS_MOCK = {
@@ -112,7 +112,7 @@ window.SYLLABUS_MOCK = {
   },
   async start(){
     QUIZ._showLoader('Building today\u2019s ' + LKS.scheme().total + '-mark paper\u2026');
-    let built = { papers: [], shortfalls: [], total: 75 };
+    let built = { papers: [], shortfalls: [], total: 100 };
     try { built = await this.build(); } catch (e) { window.warnCaught && window.warnCaught('js/features/syllabus.js', e); }
     QUIZ._hideLoader();
     if (built.papers.length < 10){ toast('Not enough chapters cached yet. Open a few chapters in Chapters first.', 6000); return; }
@@ -131,14 +131,14 @@ window.SYLLABUS_MOCK = {
     const scheme = LKS.scheme();
     const refs = this._allRefs();
     if (!refs.some(r => loksewaGroupFor(scheme, r.lv, r.ch))){ box.innerHTML = ''; return; }
+    const partOf = g => (g.level === 'gk' || g.level === 'iq') ? 'Part I' : 'Part II';
     box.innerHTML =
       '<section class="card" style="border-color:var(--accent-line)">' +
         '<div class="card-hd"><h3><i class="ph ph-note-pencil"></i> Today\u2019s ' + scheme.total + '-mark Loksewa paper</h3>' +
           '<span class="ctag ta">' + scheme.total + ' marks \u00b7 ' + LKS.minutes() + ' min</span></div>' +
         '<p class="t-foot" style="margin-bottom:var(--sp-3);line-height:1.55">' +
-          'Built to the syllabus mark scheme. Same paper all day; new one tomorrow. ' +
-          'Loksewa scoring: <b>+1</b> correct, <b>\u22120.2</b> wrong, <b>0</b> skipped.</p>' +
-        scheme.groups.map(g => '<div class="syl-row"><span class="syl-label">' + esc(g.name) + '</span><span class="syl-marks">' + g.marks + '</span></div>').join('') +
+          'Gandaki PPSC Civil First Paper I format (Pass: <b>40</b>, <b>\u22120.2</b> wrong, <b>0</b> blank, no calculator). Same paper all day; new one tomorrow.</p>' +
+        scheme.groups.map(g => '<div class="syl-row"><span class="syl-label">' + esc(g.name) + ' <span class="t-cap">(' + partOf(g) + ')</span></span><span class="syl-marks">' + g.marks + '</span></div>').join('') +
         '<button class="btn btn-solid btn-blk" style="margin-top:var(--sp-3)" data-on-click="SYLLABUS_MOCK.start()">' +
           '<i class="ph ph-play-circle"></i> Start today\u2019s paper</button>' +
       '</section>';

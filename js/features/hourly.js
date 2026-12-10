@@ -18,11 +18,11 @@ window.HOURLY = {
   LEVEL_NAME: {
     level7: 'L7 Civil Engineering',
     level5: 'L5 Diploma',
-    gk:     'General Knowledge',
-    iq:     'IQ'
+    gk:     'General Awareness (GK)',
+    iq:     'General Ability (IQ)'
   },
 
-  _bank: null, _bankLoading: false,
+  _bank: null, _bankLoading: false, _mounted: false,
   _clockTick: null, _subjTick: null,
   _pendingFile: null, _pick: null,
 
@@ -150,15 +150,20 @@ window.HOURLY = {
   },
 
   // ── mount / unmount ──────────────────────────────────────────────────
-  mount(){ this.render(); this._startTicks(); },
-  unmount(){ this._stopTicks(); },
+  mount(){ this._mounted = true; this.render(); this._startTicks(); },
+  unmount(){ this._mounted = false; this._stopTicks(); },
   _startTicks(){
     this._stopTicks();
+    if (!this._mounted) return;
     this._clockTick = setInterval(() => {
+      if (!this._mounted || document.hidden) return;
       this._paintClock();
       this._refreshBadge();
     }, 1000);
-    this._subjTick = setInterval(() => this._tickSubj(), 1000);
+    this._subjTick = setInterval(() => {
+      if (!this._mounted || document.hidden) return;
+      this._tickSubj();
+    }, 1000);
   },
   _stopTicks(){
     if (this._clockTick){ clearInterval(this._clockTick); this._clockTick = null; }
@@ -562,7 +567,7 @@ window.HOURLY = {
     st.total       = total;
     st.pct         = pct;
     this._setObj(st);
-    if (typeof UI !== 'undefined' && UI.cur === 'hourly') this.render();
+    if (typeof UI !== 'undefined' && (UI.cur === 'hourly' || UI.cur === 'subj-qotd')) this.render();
     else this._refreshBadge();
   },
 
@@ -630,19 +635,22 @@ window.HOURLY = {
     this._pendingFile = null;
     this._pick = null;
     try { toast(HOURLY_T('This hour\'s hourly state has been cleared.')); } catch (e) { window.warnCaught && window.warnCaught('js/features/hourly.js', e); }
-    try { if (typeof UI !== 'undefined' && UI.cur === 'hourly') this.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/hourly.js', e); }
+    try { if (typeof UI !== 'undefined' && (UI.cur === 'hourly' || UI.cur === 'subj-qotd')) this.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/hourly.js', e); }
   },
 
   // ── badge + hint ─────────────────────────────────────────────────────
   _refreshBadge(){
     const b = document.getElementById('hourly-badge');
+    const tb = document.getElementById('daily-hourly-badge');
     const h = document.getElementById('hourly-hint');
     const lv = this.level;
     const objSt   = this._getObj();
     const subSt   = this._getSubj();
     const objDone = !!(objSt && objSt.key === (this._hourKey() + '|' + lv) && objSt.submitted);
     const subjDone = !!(subSt && subSt.submitted);
-    if (b) b.hidden = objDone && subjDone;
+    const showBadge = !(objDone && subjDone);
+    if (b) b.hidden = !showBadge;
+    if (tb) tb.hidden = !showBadge;
     if (h){
       if (subSt && !subSt.submitted)        h.textContent = 'Written in progress';
       else if (!subjDone && !objDone)       h.textContent = 'New this hour';
@@ -654,4 +662,7 @@ window.HOURLY = {
 };
 
 setTimeout(() => { try { HOURLY._refreshBadge(); } catch (e) { window.warnCaught && window.warnCaught('js/features/hourly.js', e); } }, 1500);
-setInterval(() => { try { HOURLY._refreshBadge(); } catch (e) { window.warnCaught && window.warnCaught('js/features/hourly.js', e); } }, 5000);
+setInterval(() => {
+  if (document.hidden) return;
+  try { HOURLY._refreshBadge(); } catch (e) { window.warnCaught && window.warnCaught('js/features/hourly.js', e); }
+}, 15000);

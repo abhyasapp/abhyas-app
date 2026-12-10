@@ -67,7 +67,7 @@
     if (view === 'subj-list') setTimeout(_populateChapterFilter, 80);
   }));
   
-  UI.onEnter('progress', () => { if (typeof CLOUD_UI !== 'undefined' && CLOUD_UI.render) setTimeout(CLOUD_UI.render, 0); });
+  UI.onEnter('progress', () => { if (typeof CLOUD_UI !== 'undefined' && CLOUD_UI.render) setTimeout(() => CLOUD_UI.render(), 0); });
   
   ['home', 'progress'].forEach(view => UI.onEnter(view, () => { if (typeof APP_SWITCH !== 'undefined') APP_SWITCH.refresh(); }));
   
@@ -75,9 +75,7 @@
   UI.onEnterAny(v => { if (v !== 'studydocs' && typeof STUDYDOCS !== 'undefined') STUDYDOCS.chapter = ''; });
   UI.onEnter('data', () => { if (typeof RECOVER !== 'undefined') RECOVER.render(); });
   
-  // Hourly hooks
-  UI.onEnter('hourly', () => setTimeout(() => { try { HOURLY.mount(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); } }, 30));
-  UI.onLeave('hourly', () => { try { HOURLY.unmount(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); } });
+  UI.onLeave('subj-qotd', () => { try { if (typeof HOURLY !== 'undefined') HOURLY.unmount(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); } });
 
   /* ── Touch swipe to open the sidebar ── */
   let _tx = 0, _ty = 0;
@@ -246,7 +244,10 @@
       const btn = [...bar.querySelectorAll('button')].find(b => b.dataset.tab === next);
       if (btn) btn.focus();
     });
-    if (typeof UI !== 'undefined' && UI.onEnter) UI.onEnter(cfg.view, () => { setTimeout(() => show(wanted()), 80); });
+    if (typeof UI !== 'undefined' && UI.onEnter) UI.onEnter(cfg.view, () => {
+      if (UI.hashTab && TABS.indexOf(UI.hashTab) !== -1) show(wanted());
+      else setTimeout(() => show(wanted()), 80);
+    });
     return { show, current, wanted };
   }
 
@@ -303,7 +304,7 @@
          accordions nobody could compare) ── */
   (function backupTabs() {
     const P = tabStrip({
-      bar: 'data-tabs', panel: 'data-tab-', tabs: ['backup', 'display', 'storage', 'recover'],
+      bar: 'data-tabs', panel: 'data-tab-', tabs: ['backup', 'display', 'storage', 'recover', 'security'],
       key: 'abhyas_data_tab', view: 'data', hash: 'backup',
       onShow(name) {
         if (name === 'backup') {
@@ -313,10 +314,60 @@
         if (name === 'display' && typeof SETTINGS !== 'undefined' && SETTINGS.renderDisplay) SETTINGS.renderDisplay();
         if (name === 'storage' && typeof SETTINGS !== 'undefined' && SETTINGS.renderStorage) SETTINGS.renderStorage();
         if (name === 'recover' && typeof RECOVER !== 'undefined' && RECOVER.render) RECOVER.render();
+        if (name === 'security') {
+          if (typeof WHATS_NEW !== 'undefined' && WHATS_NEW.render) WHATS_NEW.render();
+          if (typeof APPLOCK !== 'undefined' && APPLOCK.renderSettings) APPLOCK.renderSettings();
+          if (typeof PUSH !== 'undefined' && PUSH.refreshButtonUI) PUSH.refreshButtonUI();
+          if (typeof ChapterDataStatus !== 'undefined' && ChapterDataStatus.render) ChapterDataStatus.render();
+        }
       }
     });
     if (!P) return;
     window.BACKUP_TABS = {
+      show: (name) => P.show(name, { write: true }),
+      current: P.current
+    };
+    P.show(P.wanted());
+  })();
+
+  /* ── Offline tabs (Chapters | By level | Saved on device) ── */
+  (function offlineTabs() {
+    const P = tabStrip({
+      bar: 'offline-tabs', panel: 'offline-tab-', tabs: ['chapters', 'levels', 'saved'],
+      key: 'abhyas_offline_tab', view: 'offline', hash: 'offline',
+      onShow(name) {
+        if (name === 'chapters' && typeof PACKS !== 'undefined' && PACKS.render) PACKS.render();
+        if (name === 'levels' && typeof CACHE !== 'undefined' && CACHE.renderLevelGrid) CACHE.renderLevelGrid();
+        if (name === 'saved' && typeof CACHE !== 'undefined' && CACHE.renderSavedList) CACHE.renderSavedList();
+      }
+    });
+    if (!P) return;
+    window.OFFLINE_TABS = {
+      show: (name) => P.show(name, { write: true }),
+      current: P.current
+    };
+    P.show(P.wanted());
+  })();
+
+  /* ── Daily & Hourly tabs (Today's daily | Hourly sprint & written) ── */
+  (function dailyTabs() {
+    const P = tabStrip({
+      bar: 'daily-tabs', panel: 'daily-tab-', tabs: ['daily', 'hourly'],
+      key: 'abhyas_daily_tab', view: 'subj-qotd', hash: 'daily',
+      onShow(name) {
+        if (name === 'hourly') {
+          if (typeof HOURLY !== 'undefined' && HOURLY.mount) HOURLY.mount();
+        } else {
+          if (typeof HOURLY !== 'undefined' && HOURLY.unmount) HOURLY.unmount();
+          if (typeof QOTD_DAILY !== 'undefined' && QOTD_DAILY.render) QOTD_DAILY.render();
+          if (typeof SUBJ !== 'undefined' && SUBJ._renderQotd) SUBJ._renderQotd();
+          if (typeof SYLLABUS_MOCK !== 'undefined' && SYLLABUS_MOCK.render) SYLLABUS_MOCK.render();
+          if (typeof EXAM_DAY !== 'undefined' && EXAM_DAY.render) EXAM_DAY.render();
+        }
+      }
+    });
+    if (!P) return;
+    window.DAILY_TABS = {
       show: (name) => P.show(name, { write: true }),
       current: P.current
     };

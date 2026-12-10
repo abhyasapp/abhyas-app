@@ -704,6 +704,20 @@ details.faq p{padding-top:var(--sp-1)}
 /* --ink-3 now comes from css/tokens.css so both student pages share one
    value; only the page-specific tokens stay here. */
 :root:not(.dark){--ink-4:#7A857F;--accent-ink:#176B42}
+.try-head-row{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);margin-bottom:var(--sp-2);flex-wrap:wrap}
+.try-head-row .try-meta{margin-bottom:0}
+.try-score{
+  display:inline-flex;align-items:center;padding:2px 9px;border-radius:var(--r-full);
+  background:var(--accent-soft);color:var(--accent);font-size:var(--fs-cap);font-weight:700
+}
+.try-kbd-hint{margin-left:auto;align-self:center;font-size:var(--fs-cap);color:var(--ink-3)}
+.preview-note{
+  display:flex;align-items:flex-start;gap:var(--sp-2);padding:var(--sp-3);
+  margin:0 0 var(--sp-4);border-radius:var(--r-input);
+  background:color-mix(in srgb,var(--info-soft) 72%,var(--surface));
+  border:var(--hairline-w) solid var(--info-line);font-size:var(--fs-foot);color:var(--ink-2);line-height:1.45
+}
+.preview-note i{color:var(--info);font-size:1.05rem;flex-shrink:0;margin-top:1px}
 .field-hint a{text-decoration:underline;text-underline-offset:2px}
 .auth-col{min-width:0}
 </style>
@@ -779,6 +793,11 @@ details.faq p{padding-top:var(--sp-1)}
     <div id="g-signin-wrap" class="g-hidden">
       <div id="g-signin-btn"></div>
       <div class="g-or">or</div>
+    </div>
+
+    <div class="preview-note" id="g-preview-note" hidden role="note">
+      <i class="ph ph-info" aria-hidden="true"></i>
+      <span data-i18n>Preview mode: sign in with your username, email or mobile below (Google Sign-In works on app.mku.name.np).</span>
     </div>
 
     <!-- Sign in -->
@@ -970,7 +989,10 @@ details.faq p{padding-top:var(--sp-1)}
     <div class="section-head"><h2 id="try-h" data-i18n>Try a question</h2></div>
     <p class="lede" data-i18n>No account needed. Here is the kind of practice you get.</p>
     <div class="card" id="try-card" tabindex="0">
-      <div id="try-meta" class="try-meta">Concrete Technology · IS 456:2000 · 1 / 4</div>
+      <div class="try-head-row">
+        <div id="try-meta" class="try-meta">Concrete Technology · IS 456:2000 · 1 / 4</div>
+        <span id="try-score" class="try-score mono" hidden></span>
+      </div>
       <p id="try-q" style="font-weight:650;margin-bottom:var(--sp-3)" data-i18n>The minimum grade of concrete for reinforced cement concrete work as per IS 456:2000 is:</p>
       <div id="try-opts" style="display:flex;flex-direction:column;gap:var(--sp-2)">
         <ul class="try-opts-static">
@@ -981,9 +1003,10 @@ details.faq p{padding-top:var(--sp-1)}
         </ul>
       </div>
       <p id="try-exp" class="t-callout try-exp" hidden></p>
-      <div style="display:flex;gap:var(--sp-2);margin-top:var(--sp-3);flex-wrap:wrap">
+      <div style="display:flex;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3);flex-wrap:wrap">
         <button class="btn btn-sec btn-sm" type="button" id="try-next" data-on-click="TRY_Q.next()" hidden style="margin-top:0" data-i18n>Another question</button>
         <button class="btn btn-sm" type="button" data-on-click="APP.setMode('signup');document.getElementById('main-card').scrollIntoView({behavior:'smooth'})" data-i18n>Create a free account</button>
+        <span class="try-kbd-hint t-cap" data-i18n>Keys 1–4</span>
       </div>
     </div>
   </section>

@@ -339,7 +339,8 @@ window.VERIFY = {
     const btn = $('verify-resend');
     if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
     try {
-      const r = await fetch(url, {
+      const targetUrl = (typeof abhyasProxyUrl === 'function') ? abhyasProxyUrl(url) : url;
+      const r = await fetch(targetUrl, {
         method:'POST', headers:{ 'Content-Type':'text/plain' },
         body: JSON.stringify({ action:'resendVerification', username:user.username, token:user.token })
       });

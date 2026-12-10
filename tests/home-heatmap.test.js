@@ -10,7 +10,8 @@ function setup({ entries = [], readiness = null, fcount = {}, cov = {} } = {}) {
   const chapters = {
     level7: { ch1: 'Concrete Technology', ch2: 'Soil Mechanics', ch3: 'Structural Analysis' },
     level5: { ch4: 'Surveying' },
-    gk: { ch5: 'Nepal Geography' }
+    gk: { ch5: 'Nepal Geography' },
+    iq: { ch6: 'Verbal Reasoning' }
   };
   const refs = {
     level7: {
@@ -19,7 +20,8 @@ function setup({ entries = [], readiness = null, fcount = {}, cov = {} } = {}) {
       ch3: [{ fid: 'f3', lv: 'level7', ch: 'ch3' }]
     },
     level5: { ch4: [{ fid: 'f4', lv: 'level5', ch: 'ch4' }] },
-    gk: { ch5: [{ fid: 'f5', lv: 'gk', ch: 'ch5' }] }
+    gk: { ch5: [{ fid: 'f5', lv: 'gk', ch: 'ch5' }] },
+    iq: { ch6: [{ fid: 'f6', lv: 'iq', ch: 'ch6' }] }
   };
 
   const g = loadGlobals(['js/features/chapter-nav.js'], {
@@ -46,14 +48,14 @@ function setup({ entries = [], readiness = null, fcount = {}, cov = {} } = {}) {
 describe('dashboard weak-topic heatmap', () => {
   it('shows baseline readiness ring and untouched tiles before 5 questions answered', () => {
     const { HEATMAP, doc } = setup({
-      fcount: { f1: 20, f2: 15, f3: 10, f4: 10, f5: 10 }
+      fcount: { f1: 20, f2: 15, f3: 10, f4: 10, f5: 10, f6: 10 }
     });
     HEATMAP.renderDashboard();
     const root = doc.getElementById('home-weak-heatmap');
     expect(root.querySelector('.hhm-ring').classList.contains('is-idle')).toBe(true);
     expect(root.querySelector('.hhm-ring-val').textContent).toBe('0%');
     expect(root.querySelector('.hhm-ready-title').textContent).toContain('Baseline needed');
-    expect(root.querySelectorAll('.hhm-tile.hm-untouched').length).toBe(5);
+    expect(root.querySelectorAll('.hhm-tile.hm-untouched').length).toBe(6);
   });
 
   it('highlights weak, needs-work, and strong topics in priority order with readiness score', () => {
@@ -93,5 +95,9 @@ describe('dashboard weak-topic heatmap', () => {
     HEATMAP.setHomeLevel('gk');
     expect(root.querySelectorAll('.hhm-tile').length).toBe(1);
     expect(root.querySelector('.hhm-tile').textContent).toContain('Nepal Geography');
+
+    HEATMAP.setHomeLevel('iq');
+    expect(root.querySelectorAll('.hhm-tile').length).toBe(1);
+    expect(root.querySelector('.hhm-tile').textContent).toContain('Verbal Reasoning');
   });
 });

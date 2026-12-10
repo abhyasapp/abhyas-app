@@ -194,8 +194,9 @@ const SUBJ_QUEUE = {
   async _send(item, user) {
     /* submitSubjectiveAnswer is Supabase per handover §3. Route explicitly
        rather than going through GAS_URL, which would 404. */
-    const url = (typeof ABHYAS_CONFIG !== 'undefined' && ABHYAS_CONFIG && ABHYAS_CONFIG.SUPABASE_URL) || '';
-    if (!url) return { success: false, error: 'Backend URL not configured.' };
+    const rawUrl = (typeof ABHYAS_CONFIG !== 'undefined' && ABHYAS_CONFIG && ABHYAS_CONFIG.SUPABASE_URL) || '';
+    if (!rawUrl) return { success: false, error: 'Backend URL not configured.' };
+    const url = (typeof abhyasProxyUrl === 'function') ? abhyasProxyUrl(rawUrl) : rawUrl;
     const body = JSON.stringify({
       action: 'submitSubjectiveAnswer',
       username: user.username, token: user.token,

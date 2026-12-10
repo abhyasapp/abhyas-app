@@ -24,7 +24,7 @@ const REPORT_REASON_LABELS = {
 };
 const REPORT_SECTION_LABELS = {
   practice: 'Chapter practice', exam: 'Timed exam',
-  'daily-paper': 'Daily 75-mark paper', weekly: 'Weekly test',
+  'daily-paper': 'Daily 100-mark paper', weekly: 'Weekly test',
   hourly: 'Hourly 50', results: 'Results review',
   'review-missed': 'Missed list', 'review-saved': 'Saved list',
   'review-flagged': 'Flagged list', other: 'Other'

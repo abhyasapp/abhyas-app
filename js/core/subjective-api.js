@@ -38,12 +38,16 @@ function _authParams() {
 async function _api(action, params, method) {
   const base = _authParams();
   const body = { action, ...base, ...(params || {}) };
-  const url = _backendUrlFor(action, body);
-  if (!url) return { success: false, error: 'Backend URL not configured.' };
+  const rawUrl = _backendUrlFor(action, body);
+  if (!rawUrl) return { success: false, error: 'Backend URL not configured.' };
+  const url = (typeof abhyasProxyUrl === 'function') ? abhyasProxyUrl(rawUrl) : rawUrl;
   try {
     if (method === 'GET') {
       const queryString = new URLSearchParams(body).toString();
-      const r = await fetch(url + '?' + queryString, { redirect: 'follow' });
+      const targetUrl = (typeof abhyasProxyUrl === 'function')
+        ? abhyasProxyUrl(rawUrl + '?' + queryString)
+        : rawUrl + '?' + queryString;
+      const r = await fetch(targetUrl, { redirect: 'follow' });
       return await r.json();
     }
     const r = await fetch(url, {

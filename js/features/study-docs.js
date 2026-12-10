@@ -32,9 +32,10 @@ window.STUDYDOCS = {
     const request = { method:'POST', headers:{ 'Content-Type':'text/plain' },
       body: JSON.stringify(Object.assign({ username:u.username, token:u.token }, body)) };
     const isGetFile = String(body && body.action || '').toLowerCase() === 'getfile';
+    const targetUrl = (typeof abhyasProxyUrl === 'function') ? abhyasProxyUrl(url) : url;
     const r = isGetFile && typeof netFetch === 'function'
       ? await netFetch(url, request, 45000)
-      : await fetch(url, request);
+      : await fetch(targetUrl, request);
     if (!r.ok) throw new Error('The server replied with an error (' + r.status + ').');
     const contentType = String(r.headers && r.headers.get('content-type') || '').toLowerCase();
     if (isGetFile && /application\/(?:pdf|octet-stream)/.test(contentType)) return await r.blob();

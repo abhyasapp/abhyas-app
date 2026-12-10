@@ -475,7 +475,8 @@ const ADMIN = {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), timeoutMs);
       try {
-        const r = await fetch(url, {
+        const fetchUrl = (typeof abhyasProxyUrl === 'function') ? abhyasProxyUrl(url) : url;
+        const r = await fetch(fetchUrl, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain' },
           body,

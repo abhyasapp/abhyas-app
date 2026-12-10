@@ -227,11 +227,15 @@ const WHATS_NEW = {
 
   open() {
     this._markSeen();
-    try { if (typeof UI !== 'undefined' && UI.go) UI.go('data'); } catch (e) { window.warnCaught && window.warnCaught('js/features/whats-new.js', e); }
+    try {
+      if (typeof UI !== 'undefined' && UI.go) UI.go('data');
+      if (typeof BACKUP_TABS !== 'undefined' && BACKUP_TABS.show) BACKUP_TABS.show('security');
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/whats-new.js', e); }
     setTimeout(() => {
+      try { if (typeof BACKUP_TABS !== 'undefined' && BACKUP_TABS.show) BACKUP_TABS.show('security'); } catch (e) { /* already shown */ }
       const c = document.getElementById('whats-new-card');
       if (c && c.scrollIntoView) c.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 350);
+    }, 180);
   },
 
   init() {

@@ -7,71 +7,115 @@ const CACHE_T = (s, v) => (typeof I18N !== 'undefined'
   : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? String(v[k]) : m)));
 
 const CACHE = {
+  _listQuery: '',
+  _listLimit: 40,
+
   async render(){
+    if (typeof ChapterData === 'undefined' || !ChapterData.allFileRefs) return;
     const refs = ChapterData.allFileRefs();
-    const cachedKeys = new Set(await QDB.keys());
-    const _isCached = key => cachedKeys.has(key);
+    const keys = await QDB.keys();
+    const cachedKeys = new Set(keys);
     const _as = document.getElementById('autosync-toggle');
     if(_as) _as.checked = !!_load('abhyas_autosync', false);
     const _oo = document.getElementById('online-only-toggle');
     if(_oo) _oo.checked = _load('abhyas_online_only', true);
 
+    this._paintSummary(refs, cachedKeys);
+
+    const activeTab = (typeof OFFLINE_TABS !== 'undefined' && OFFLINE_TABS.current) ? OFFLINE_TABS.current() : '';
+    if (!activeTab || activeTab === 'chapters') {
+      try { if (typeof PACKS !== 'undefined' && PACKS.render) PACKS.render(); }
+      catch (e) { window.warnCaught && window.warnCaught('js/features/cache.js', e); }
+    }
+    if (!activeTab || activeTab === 'levels') {
+      this.renderLevelGrid(refs, cachedKeys);
+    }
+    if (!activeTab || activeTab === 'saved') {
+      this.renderSavedList(keys);
+    }
+  },
+
+  _paintSummary(refs, cachedKeys){
     const tag = document.getElementById('cache-tag');
     const txt = document.getElementById('cache-txt');
+    if(!tag || !txt) return;
+    let cachedCount = 0;
+    refs.forEach(r => { if (cachedKeys.has(r.key)) cachedCount++; });
+    tag.textContent = cachedCount === refs.length && refs.length ? 'Fully cached'
+                    : cachedCount > 0 ? 'Partially cached'
+                    : 'Not cached';
+    tag.className = 'ctag ' + (cachedCount === refs.length && refs.length ? 'tg' : cachedCount > 0 ? 'ta' : 'tr');
+    txt.textContent = `${cachedCount} of ${refs.length} question ${refs.length === 1 ? 'set' : 'sets'} cached on this device for offline use.`;
+  },
+
+  async renderLevelGrid(refsIn, keysIn){
     const grid = document.getElementById('cache-grid');
-    
-    if(tag && txt && grid){
-      let cachedCount = 0;
-      refs.forEach(r=>{ if(_isCached(r.key)) cachedCount++; });
-      tag.textContent = cachedCount===refs.length && refs.length ? 'Fully cached'
-                      : cachedCount>0 ? 'Partially cached'
-                      : 'Not cached';
-      tag.className = 'ctag ' + (cachedCount===refs.length && refs.length ? 'tg' : cachedCount>0 ? 'ta' : 'tr');
-      txt.textContent = `${cachedCount} of ${refs.length} question ${refs.length===1?'set':'sets'} cached on this device for offline use.`;
-      
-      const levels = ChapterData.levels();
-      const picked = new Set(CACHE._picked(levels));
-      
-      requestAnimationFrame(() => {
-        grid.innerHTML = levels.map(lv=>{
-          const lvRefs = refs.filter(r=>r.lv===lv);
-          const lvCached = lvRefs.filter(r=>_isCached(r.key)).length;
-          return `<label class="ci" style="cursor:pointer;display:block">
-            <div class="flex center between" style="gap:var(--sp-2)">
-              <div class="ci-n" style="margin:0">${esc(ChapterData.levelLabel(lv))}</div>
-              <input type="checkbox" class="dl-group" value="${esc(lv)}" ${picked.has(lv)?'checked':''} aria-label="Select ${esc(ChapterData.levelLabel(lv))} for download" data-on-change="CACHE.pick()">
-            </div>
-            <div class="ci-s"><div class="cd ${lvCached===lvRefs.length&&lvRefs.length?'y':'n'}"></div>${lvCached}/${lvRefs.length} cached</div></label>`;
-        }).join('');
-        CACHE._syncPickBtn(refs, cachedKeys);
-      });
-    }
+    if(!grid || typeof ChapterData === 'undefined' || !ChapterData.allFileRefs) return;
+    const refs = refsIn || ChapterData.allFileRefs();
+    const cachedKeys = keysIn || new Set(await QDB.keys());
+    const levels = ChapterData.levels();
+    const picked = new Set(CACHE._picked(levels));
+    requestAnimationFrame(() => {
+      grid.innerHTML = levels.map(lv => {
+        const lvRefs = refs.filter(r => r.lv === lv);
+        const lvCached = lvRefs.filter(r => cachedKeys.has(r.key)).length;
+        return `<label class="ci">
+          <div class="flex center between g2">
+            <div class="ci-n">${esc(ChapterData.levelLabel(lv))}</div>
+            <input type="checkbox" class="dl-group" value="${esc(lv)}" ${picked.has(lv) ? 'checked' : ''} aria-label="Select ${esc(ChapterData.levelLabel(lv))} for download" data-on-change="CACHE.pick()">
+          </div>
+          <div class="ci-s"><div class="cd ${lvCached === lvRefs.length && lvRefs.length ? 'y' : 'n'}"></div>${lvCached}/${lvRefs.length} cached</div></label>`;
+      }).join('');
+      CACHE._syncPickBtn(refs, cachedKeys);
+    });
+  },
 
+  setListQuery(q){
+    this._listQuery = String(q || '').trim().toLowerCase();
+    this._listLimit = 40;
+    this.renderSavedList();
+  },
+
+  showMoreSaved(){
+    this._listLimit += 40;
+    this.renderSavedList();
+  },
+
+  async renderSavedList(allKeys){
     const el = document.getElementById('cache-list');
-    if(el){
-      const keys = await QDB.keys();
-      if(!keys.length){
-        el.innerHTML = `<div class="empty"><div class="empty-i"><i class="ph ph-cloud-slash"></i></div><p>Nothing cached yet</p><p style="font-size:.72rem;color:var(--t3);margin-top:.15rem">Open any chapter while online to cache it automatically, or use "Cache All" below.</p></div>`;
-      } else {
-        requestAnimationFrame(() => {
-          el.innerHTML = keys.map(k=>{
-            const parts = k.split('_');
-            const label = parts.length>=4 ? `${parts[0]} · Ch${parts[1]} · ${parts[2]} · ${parts[3]}` : k;
-            return `<div style="display:flex;justify-content:space-between;align-items:center;padding:.5rem .6rem;background:var(--b0);border-radius:8px;margin-bottom:.3rem;font-size:.78rem">
-              <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1"><i class="ph ph-package"></i> ${esc(label)}</div>
-              <button class="ib cache-rm-btn" data-key="${escAttrJs(k)}" title="Remove from cache" aria-label="Remove from cache"><i class="ph ph-trash"></i></button>
-            </div>`;
-          }).join('');
-          el.querySelectorAll('.cache-rm-btn').forEach(btn=>{
-            btn.onclick = ()=> CACHE.remove(btn.dataset.key);
-          });
-        });
-      }
+    if(!el) return;
+    const keys = allKeys || await QDB.keys();
+    if(!keys.length){
+      el.innerHTML = `<div class="empty"><div class="empty-i"><i class="ph ph-cloud-slash"></i></div><p>Nothing cached yet</p><p class="t-cap u-mt-2">Open any chapter while online to cache it automatically, or download sets above.</p></div>`;
+      return;
+    }
+    const q = this._listQuery;
+    const labeled = keys.map(k => {
+      const parts = String(k).split('_');
+      const label = parts.length >= 4 ? `${parts[0]} · Ch${parts[1]} · ${parts[2]} · ${parts[3]}` : String(k);
+      return { key: k, label };
+    }).filter(row => !q || row.label.toLowerCase().includes(q) || String(row.key).toLowerCase().includes(q));
+
+    if (!labeled.length) {
+      el.innerHTML = `<div class="empty"><div class="empty-i"><i class="ph ph-magnifying-glass"></i></div><p>No saved sets match that filter</p></div>`;
+      return;
     }
 
-    /* Subject packs read the same store, so they repaint with it. */
-    try { if (typeof PACKS !== 'undefined' && PACKS.render) PACKS.render(); }
-    catch (e) { window.warnCaught && window.warnCaught('js/features/cache.js', e); }
+    const slice = labeled.slice(0, this._listLimit);
+    const more = labeled.length - slice.length;
+    requestAnimationFrame(() => {
+      el.innerHTML = slice.map(row =>
+        `<div class="cache-saved-row">
+          <div class="cache-saved-lbl"><i class="ph ph-package"></i> ${esc(row.label)}</div>
+          <button type="button" class="ib cache-rm-btn" data-key="${escAttrJs(row.key)}" title="Remove from cache" aria-label="Remove from cache"><i class="ph ph-trash"></i></button>
+        </div>`
+      ).join('') + (more > 0
+        ? `<div class="u-mt-2 u-center"><button type="button" class="btn btn-quiet btn-sm" data-on-click="CACHE.showMoreSaved()">Show more (${more} remaining)</button></div>`
+        : '');
+      el.querySelectorAll('.cache-rm-btn').forEach(btn => {
+        btn.onclick = () => CACHE.remove(btn.dataset.key);
+      });
+    });
   },
 
   async remove(key){

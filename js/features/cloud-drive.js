@@ -1,3 +1,6 @@
+// js/features/cloud-drive.js — daily automatic Google Drive backup (progress,
+// notes, wrong bank, bookmarks + cached QDB question sets) and manual restore.
+
 /* One place for this screen's messages, so they follow the app's language.
    I18N falls back to the English key, so an untranslated string still reads. */
 const DRIVE_T = (s, v) => (typeof I18N !== 'undefined'
@@ -7,18 +10,72 @@ const DRIVE_T = (s, v) => (typeof I18N !== 'undefined'
 window.CLOUD_UI = {
   _tokenClient: null,
   _accessToken: null,
+  _backingUp: false,
+  _initTries: 0,
+
+  META_KEY: 'abhyas_drive_last_backup_v1',
+  AUTO_KEY: 'abhyas_drive_auto_daily',
+  CACHE_KEY: 'abhyas_drive_include_cache',
   FILE_NAME: 'abhyas_backup.json',
+  CACHE_FILE_NAME: 'abhyas_cache_backup.json',
+
+  localDayKey(d) {
+    const dt = d instanceof Date ? d : new Date(d || Date.now());
+    const y = dt.getFullYear();
+    const m = String(dt.getMonth() + 1).padStart(2, '0');
+    const day = String(dt.getDate()).padStart(2, '0');
+    return `${y}-${m}-${day}`;
+  },
+
+  autoEnabled() {
+    try { return localStorage.getItem(this.AUTO_KEY) !== '0'; }
+    catch (e) { return true; }
+  },
+  setAutoEnabled(on) {
+    try { localStorage.setItem(this.AUTO_KEY, on ? '1' : '0'); }
+    catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    this.render();
+  },
+
+  includeCache() {
+    try { return localStorage.getItem(this.CACHE_KEY) !== '0'; }
+    catch (e) { return true; }
+  },
+  setIncludeCache(on) {
+    try { localStorage.setItem(this.CACHE_KEY, on ? '1' : '0'); }
+    catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    this.render();
+  },
+
+  lastBackupMeta() {
+    try {
+      const raw = localStorage.getItem(this.META_KEY);
+      if (!raw) return null;
+      const obj = JSON.parse(raw);
+      return (obj && typeof obj === 'object') ? obj : null;
+    } catch (e) { return null; }
+  },
+
+  shouldAutoBackup(now) {
+    if (!this.autoEnabled() || !this._accessToken || this._backingUp) return false;
+    if (typeof S === 'undefined' || !S || !S.user || !S.user.username) return false;
+    if (S.online === false || S.forcedOffline) return false;
+    const today = this.localDayKey(now || new Date());
+    const meta = this.lastBackupMeta();
+    if (meta && meta.day === today && (!meta.user || meta.user === S.user.username)) return false;
+    return true;
+  },
 
   init() {
-    if (typeof google === 'undefined' || !google.accounts) {
-      setTimeout(() => this.init(), 1000);
+    if (typeof google === 'undefined' || !google.accounts || !google.accounts.oauth2) {
+      if (this._initTries++ < 15) setTimeout(() => this.init(), 1000);
       return;
     }
     this._tokenClient = google.accounts.oauth2.initTokenClient({
-      client_id: ABHYAS_CONFIG.GOOGLE_CLIENT_ID,
+      client_id: (typeof ABHYAS_CONFIG !== 'undefined' && ABHYAS_CONFIG.GOOGLE_CLIENT_ID) || '',
       scope: 'https://www.googleapis.com/auth/drive.appdata',
       callback: (tokenResponse) => {
-        if (tokenResponse.error !== undefined) {
+        if (!tokenResponse || tokenResponse.error !== undefined) {
           if (typeof toast === 'function') toast(DRIVE_T('Google Drive connection failed.'), 4000);
           return;
         }
@@ -26,7 +83,8 @@ window.CLOUD_UI = {
         this.render();
         try { localStorage.setItem('abhyas_drive_autoconnected', '1'); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
         if (typeof toast === 'function') toast(DRIVE_T('Connected to Google Drive.'));
-      },
+        setTimeout(() => { this.maybeAutoBackup().catch(() => {}); }, 800);
+      }
     });
     this.render();
     try {
@@ -38,7 +96,10 @@ window.CLOUD_UI = {
   },
 
   signIn() {
-    if (!this._tokenClient) return;
+    if (!this._tokenClient) {
+      if (typeof toast === 'function') toast(DRIVE_T('Google sign-in is still loading — try again in a moment.'), 3500);
+      return;
+    }
     this._tokenClient.requestAccessToken();
   },
 
@@ -48,112 +109,251 @@ window.CLOUD_UI = {
     if (typeof toast === 'function') toast(DRIVE_T('Disconnected from Google Drive.'));
   },
 
-  async backup() {
-    if (!this._accessToken) return this.signIn();
-    if (!S.user) return;
-
+  _readQNotes() {
     try {
-      if (typeof toast === 'function') toast(DRIVE_T('Backing up to Drive…'), 3000);
+      const raw = localStorage.getItem('abhyas_qnotes');
+      const obj = raw ? JSON.parse(raw) : {};
+      return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+    } catch (e) { return {}; }
+  },
+
+  _mergeQNotes(remote) {
+    if (!remote || typeof remote !== 'object' || Array.isArray(remote)) return 0;
+    const local = this._readQNotes();
+    let added = 0;
+    Object.keys(remote).forEach((k) => {
+      const val = remote[k];
+      if (!val || typeof val !== 'string') return;
+      if (!local[k] || !String(local[k]).trim()) {
+        local[k] = val;
+        added++;
+      }
+    });
+    try { localStorage.setItem('abhyas_qnotes', JSON.stringify(local)); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    return added;
+  },
+
+  async _collectCacheEntries() {
+    const entries = {};
+    if (typeof QDB === 'undefined' || !QDB.keys || !QDB.get) return { entries, count: 0 };
+    const keys = await QDB.keys();
+    for (const k of keys) {
+      if (typeof k !== 'string' || /^studydoc:/i.test(k)) continue;
+      try {
+        const val = await QDB.get(k);
+        if (val != null) entries[k] = val;
+      } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    }
+    return { entries, count: Object.keys(entries).length };
+  },
+
+  async _uploadFile(fileName, payload) {
+    const metadata = { name: fileName, parents: ['appDataFolder'] };
+    const form = new FormData();
+    form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+    form.append('file', new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+
+    const searchUrl = `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent("name='" + fileName + "'")}`;
+    const searchRes = await fetch(searchUrl, {
+      headers: { Authorization: `Bearer ${this._accessToken}` }
+    });
+    if (!searchRes.ok) throw new Error('Drive search failed');
+    const searchData = await searchRes.json();
+
+    let url = 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
+    let method = 'POST';
+    if (searchData && searchData.files && searchData.files.length > 0) {
+      url = `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(searchData.files[0].id)}?uploadType=multipart`;
+      method = 'PATCH';
+    }
+
+    const res = await fetch(url, {
+      method,
+      headers: { Authorization: `Bearer ${this._accessToken}` },
+      body: form
+    });
+    if (!res.ok) throw new Error('Upload failed');
+    return res.json();
+  },
+
+  async _downloadFile(fileName) {
+    const searchUrl = `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent("name='" + fileName + "'")}`;
+    const searchRes = await fetch(searchUrl, {
+      headers: { Authorization: `Bearer ${this._accessToken}` }
+    });
+    if (!searchRes.ok) return null;
+    const searchData = await searchRes.json();
+    if (!searchData || !searchData.files || !searchData.files.length) return null;
+    const fileId = searchData.files[0].id;
+    const dlRes = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`, {
+      headers: { Authorization: `Bearer ${this._accessToken}` }
+    });
+    if (!dlRes.ok) return null;
+    return dlRes.json();
+  },
+
+  async backup(opts) {
+    const silent = !!(opts && opts.silent);
+    if (!this._accessToken) {
+      if (!silent) this.signIn();
+      return { ok: false, skipped: true };
+    }
+    if (typeof S === 'undefined' || !S || !S.user) return { ok: false, skipped: true };
+    if (this._backingUp) return { ok: false, busy: true };
+
+    this._backingUp = true;
+    try {
+      if (!silent && typeof toast === 'function') toast(DRIVE_T('Backing up to Drive…'), 3000);
+      const qnotes = this._readQNotes();
       const payload = {
         exportedAt: new Date().toISOString(),
         version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.0'),
-        prog: S.prog, chapStats: S.chapStats, cov: S.cov,
-        bk: S.bk, fl: S.fl, wr: S.wr, stk: S.stk, tt: S.tt
+        prog: S.prog,
+        chapStats: S.chapStats,
+        cov: S.cov,
+        bk: S.bk,
+        fl: S.fl,
+        wr: S.wr,
+        stk: S.stk,
+        tt: S.tt,
+        qnotes
       };
-      
-      const metadata = { name: this.FILE_NAME, parents: ['appDataFolder'] };
-      const form = new FormData();
-      form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
-      form.append('file', new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+      await this._uploadFile(this.FILE_NAME, payload);
 
-      const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name='${this.FILE_NAME}'`, {
-        headers: { Authorization: `Bearer ${this._accessToken}` }
-      });
-      const searchData = await searchRes.json();
-      
-      let url = 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
-      let method = 'POST';
-      
-      if (searchData.files && searchData.files.length > 0) {
-        const fileId = searchData.files[0].id;
-        url = `https://www.googleapis.com/upload/drive/v3/files/${fileId}?uploadType=multipart`;
-        method = 'PATCH';
+      let cachedSets = 0;
+      if (this.includeCache() && typeof QDB !== 'undefined') {
+        const collected = await this._collectCacheEntries();
+        cachedSets = collected.count;
+        if (cachedSets > 0) {
+          await this._uploadFile(this.CACHE_FILE_NAME, {
+            exportedAt: payload.exportedAt,
+            entries: collected.entries
+          });
+        }
       }
 
-      const res = await fetch(url, {
-        method: method,
-        headers: { Authorization: `Bearer ${this._accessToken}` },
-        body: form
-      });
-
-      if (!res.ok) throw new Error('Upload failed');
-      
-      if (typeof toast === 'function') toast(DRIVE_T('✅ Backup saved to Google Drive.'));
+      const meta = {
+        user: S.user.username || '',
+        day: this.localDayKey(new Date()),
+        at: Date.now(),
+        notes: Object.keys(qnotes).length,
+        cachedSets
+      };
+      try { localStorage.setItem(this.META_KEY, JSON.stringify(meta)); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+      this.render();
+      if (!silent && typeof toast === 'function') toast(DRIVE_T('✅ Backup saved to Google Drive.'));
+      return { ok: true, notes: meta.notes, cachedSets };
     } catch (e) {
       console.error(e);
-      if (typeof toast === 'function') toast(DRIVE_T('❌ Drive backup failed.'), 5000);
+      if (!silent && typeof toast === 'function') toast(DRIVE_T('❌ Drive backup failed.'), 5000);
+      return { ok: false, error: e && e.message };
+    } finally {
+      this._backingUp = false;
     }
   },
 
+  async maybeAutoBackup(now) {
+    if (!this.shouldAutoBackup(now)) return { skipped: true };
+    return this.backup({ silent: true });
+  },
+
   async restore() {
-    if (!this._accessToken) return this.signIn();
-    if (!S.user) return;
+    if (!this._accessToken) {
+      this.signIn();
+      return { ok: false, skipped: true };
+    }
+    if (typeof S === 'undefined' || !S || !S.user) return { ok: false };
 
     try {
       if (typeof toast === 'function') toast(DRIVE_T('Searching Drive…'), 3000);
-      const searchRes = await fetch(`https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=name='${this.FILE_NAME}'`, {
-        headers: { Authorization: `Bearer ${this._accessToken}` }
-      });
-      const searchData = await searchRes.json();
-      if (!searchData.files || searchData.files.length === 0) {
+      const data = await this._downloadFile(this.FILE_NAME);
+      if (!data) {
         if (typeof toast === 'function') toast(DRIVE_T('No backup found in Drive.'));
-        return;
+        return { ok: false, notFound: true };
       }
 
-      const fileId = searchData.files[0].id;
-      const dlRes = await fetch(`https://www.googleapis.com/drive/v3/files/${fileId}?alt=media`, {
-        headers: { Authorization: `Bearer ${this._accessToken}` }
-      });
-      
-      const data = await dlRes.json();
-      
-      // Use PSYNC to merge data safely
+      if (data.qnotes) this._mergeQNotes(data.qnotes);
+
+      let mergedOk = true;
+      let mergeErr = '';
       if (typeof PSYNC !== 'undefined' && PSYNC.mergeIn) {
         const out = await PSYNC.mergeIn(data, 'before-restore');
-        if (out.ok) {
-          if (typeof toast === 'function') toast(DRIVE_T('✅ Restored from Drive.'));
-          if (typeof HOME !== 'undefined') HOME.render();
-          if (typeof PROG !== 'undefined') PROG.render();
-        } else {
-          if (typeof toast === 'function') toast(DRIVE_T('Restore failed: {why}', { why: out.error }));
-        }
+        mergedOk = !!(out && out.ok);
+        mergeErr = (out && out.error) || '';
       }
+      if (!mergedOk) {
+        if (typeof toast === 'function') toast(DRIVE_T('Restore failed: {why}', { why: mergeErr }));
+        return { ok: false, error: mergeErr };
+      }
+
+      let cacheRestored = 0;
+      if (typeof QDB !== 'undefined' && QDB.get && QDB.set) {
+        try {
+          const cacheData = await this._downloadFile(this.CACHE_FILE_NAME);
+          const entries = (cacheData && cacheData.entries && typeof cacheData.entries === 'object') ? cacheData.entries : null;
+          if (entries) {
+            for (const k of Object.keys(entries)) {
+              if (typeof k !== 'string' || /^studydoc:/i.test(k)) continue;
+              const existing = await QDB.get(k);
+              if (existing == null) {
+                const saved = await QDB.set(k, entries[k]);
+                if (saved !== false) cacheRestored++;
+              }
+            }
+          }
+        } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+      }
+
+      if (typeof HOME !== 'undefined' && HOME.render) HOME.render();
+      if (typeof PROG !== 'undefined' && PROG.render) PROG.render();
+      if (typeof CACHE !== 'undefined' && CACHE.render) CACHE.render();
+      if (typeof toast === 'function') toast(DRIVE_T('✅ Restored from Drive.'));
+      return { ok: true, cacheRestored };
     } catch (e) {
       console.error(e);
       if (typeof toast === 'function') toast(DRIVE_T('❌ Could not restore from Drive.'), 5000);
+      return { ok: false, error: e && e.message };
     }
   },
 
   render() {
     const status = document.getElementById('cloud-status');
     const row = document.getElementById('cloud-btn-row');
-    if (!status || !row) return;
+    if (status && row) {
+      if (this._accessToken) {
+        status.innerHTML = 'Connected to Google Drive as <b>your account</b>.';
+        const si = document.getElementById('cloud-signin-btn'); if (si) si.style.display = 'none';
+        const bk = document.getElementById('cloud-backup-btn'); if (bk) bk.style.display = '';
+        const rs = document.getElementById('cloud-restore-btn'); if (rs) rs.style.display = '';
+        const so = document.getElementById('cloud-signout-btn'); if (so) so.style.display = '';
+      } else {
+        status.textContent = 'Sign in with Google to turn this on.';
+        const si = document.getElementById('cloud-signin-btn'); if (si) si.style.display = '';
+        const bk = document.getElementById('cloud-backup-btn'); if (bk) bk.style.display = 'none';
+        const rs = document.getElementById('cloud-restore-btn'); if (rs) rs.style.display = 'none';
+        const so = document.getElementById('cloud-signout-btn'); if (so) so.style.display = 'none';
+      }
+    }
 
-    if (this._accessToken) {
-      status.innerHTML = 'Connected to Google Drive as <b>your account</b>.';
-      document.getElementById('cloud-signin-btn').style.display = 'none';
-      document.getElementById('cloud-backup-btn').style.display = '';
-      document.getElementById('cloud-restore-btn').style.display = '';
-      document.getElementById('cloud-signout-btn').style.display = '';
-    } else {
-      status.textContent = 'Sign in with Google to turn this on.';
-      document.getElementById('cloud-signin-btn').style.display = '';
-      document.getElementById('cloud-backup-btn').style.display = 'none';
-      document.getElementById('cloud-restore-btn').style.display = 'none';
-      document.getElementById('cloud-signout-btn').style.display = 'none';
+    const autoEl = document.getElementById('cloud-auto-toggle');
+    if (autoEl) autoEl.checked = this.autoEnabled();
+    const cacheEl = document.getElementById('cloud-cache-toggle');
+    if (cacheEl) cacheEl.checked = this.includeCache();
+    const metaEl = document.getElementById('cloud-last-meta');
+    if (metaEl) {
+      const m = this.lastBackupMeta();
+      if (m && m.day) {
+        const when = (typeof fmtTime === 'function' && m.at) ? `${m.day} · ${fmtTime(m.at)}` : m.day;
+        const bits = [];
+        if (m.notes != null) bits.push(`${m.notes} notes`);
+        if (m.cachedSets != null) bits.push(`${m.cachedSets} cached sets`);
+        metaEl.textContent = DRIVE_T('Last Drive sync: {when}', { when }) + (bits.length ? ' (' + bits.join(', ') + ')' : '');
+      } else {
+        metaEl.textContent = DRIVE_T('No daily Drive backup recorded yet.');
+      }
     }
   }
 };
 
-// Auto-initialize
+// Auto-initialize once Google Identity Services loads
 setTimeout(() => window.CLOUD_UI.init(), 2000);

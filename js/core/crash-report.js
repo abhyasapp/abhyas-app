@@ -19,9 +19,10 @@
 
   function send(payload) {
     try {
-      const url = (typeof ABHYAS_CONFIG !== 'undefined' && ABHYAS_CONFIG.SUPABASE_URL) || '';
-      if (!url) return false;
+      const rawUrl = (typeof ABHYAS_CONFIG !== 'undefined' && ABHYAS_CONFIG.SUPABASE_URL) || '';
+      if (!rawUrl) return false;
       if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+      const url = (typeof abhyasProxyUrl === 'function') ? abhyasProxyUrl(rawUrl) : rawUrl;
       fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },

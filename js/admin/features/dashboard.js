@@ -388,8 +388,67 @@ const COHORT_HM = {
   }
 };
 
+const DASH_TABS = {
+  KEY: 'abhyas_admin_dash_tab',
+  TABS: ['trends', 'heatmap', 'missed'],
+  _bound: false,
+  current(){
+    try {
+      const v = localStorage.getItem(this.KEY);
+      return this.TABS.indexOf(v) !== -1 ? v : this.TABS[0];
+    } catch (e) { return this.TABS[0]; }
+  },
+  _bind(){
+    if (this._bound) return;
+    const bar = $('dash-tabs');
+    if (!bar) return;
+    this._bound = true;
+    bar.addEventListener('keydown', (e) => {
+      const at = Math.max(0, this.TABS.indexOf(this.current()));
+      let next = '';
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = this.TABS[(at + 1) % this.TABS.length];
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = this.TABS[(at - 1 + this.TABS.length) % this.TABS.length];
+      else if (e.key === 'Home') next = this.TABS[0];
+      else if (e.key === 'End') next = this.TABS[this.TABS.length - 1];
+      if (!next) return;
+      e.preventDefault();
+      this.show(next);
+      const btn = [...bar.querySelectorAll('button')].find(b => b.dataset.tab === next);
+      if (btn) btn.focus();
+    });
+  },
+  show(name){
+    this._bind();
+    if (this.TABS.indexOf(name) === -1) name = this.TABS[0];
+    try { localStorage.setItem(this.KEY, name); } catch (e) { /* ignore */ }
+    const bar = $('dash-tabs');
+    if (bar) {
+      bar.querySelectorAll('button[role="tab"]').forEach(b => {
+        const on = b.dataset.tab === name;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+        b.tabIndex = on ? 0 : -1;
+      });
+    }
+    this.TABS.forEach(t => {
+      const p = $('dash-tab-' + t);
+      if (p) p.hidden = (t !== name);
+    });
+    if (name === 'trends') TRENDS.load();
+    if (name === 'heatmap') {
+      if (!MISSED.lastResults.length) MISSED.load();
+      else COHORT_HM.render();
+    }
+    if (name === 'missed' && !MISSED.lastResults.length) MISSED.load();
+  },
+  init(){
+    this.show(this.current());
+  }
+};
+
 window.MAINTENANCE = MAINTENANCE;
 window.CHAPTERS    = CHAPTERS;
 window.TRENDS      = TRENDS;
 window.MISSED      = MISSED;
 window.COHORT_HM   = COHORT_HM;
+window.DASH_TABS   = DASH_TABS;

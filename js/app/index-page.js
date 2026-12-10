@@ -19,10 +19,10 @@
   var GOOGLE_CLIENT_ID =
     (typeof ABHYAS_CONFIG !== 'undefined' && ABHYAS_CONFIG.GOOGLE_CLIENT_ID) || '';
   var _googleReady = false;
-  /* Only hosts the OAuth client is expected to authorize get a button. Any
-     other host (including the temporary Sites preview URL) gets no button,
-     instead of a button that fails with a 403 when clicked. */
-  var GOOGLE_ALLOWED_HOSTS = ['app.mku.name.np', 'abhyasapp.github.io', 'localhost', '127.0.0.1'];
+  /* Only production hosts authorized on the Google OAuth client get GSI.
+     Preview origins (localhost / Cloud Run) use password sign-in instead of
+     showing a button that returns 403 origin_mismatch. */
+  var GOOGLE_ALLOWED_HOSTS = ['app.mku.name.np', 'abhyasapp.github.io'];
   var _googleScriptState = 0;                     // 0 idle, 1 loading, 2 loaded, -1 failed
 
   function _get(id) { return document.getElementById(id); }
@@ -123,7 +123,8 @@
       });
     }
 
-    return fetch(primaryUrl, {
+    var fallbackUrl = (typeof abhyasProxyUrl === 'function') ? abhyasProxyUrl(primaryUrl) : primaryUrl;
+    return fetch(fallbackUrl, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain' },
       body: JSON.stringify(fullParams)
@@ -365,9 +366,14 @@
 
   function _applyGoogleVisibility() {
     var wrap = _get('g-signin-wrap');
-    if (!wrap) return;
     var show = _googleReady && (_mode === 'login' || _mode === 'signup');
-    wrap.classList.toggle('g-hidden', !show);
+    if (wrap) wrap.classList.toggle('g-hidden', !show);
+    var note = _get('g-preview-note');
+    if (note) {
+      var isAuthMode = _mode === 'login' || _mode === 'signup';
+      var isUnauthorizedHost = GOOGLE_ALLOWED_HOSTS.indexOf(window.location.hostname) === -1;
+      note.hidden = !(isAuthMode && isUnauthorizedHost);
+    }
   }
 
   async function _onGoogleCredential(response) {
@@ -820,6 +826,20 @@
   ];
   var _tryIdx = -1;
   var _tryKeyBound = false;
+  var _tryCorrect = 0;
+  var _tryAnswered = 0;
+
+  function _paintTryScore() {
+    var scoreEl = _get('try-score');
+    if (!scoreEl) return;
+    if (_tryAnswered <= 0) {
+      scoreEl.hidden = true;
+      scoreEl.textContent = '';
+      return;
+    }
+    scoreEl.hidden = false;
+    scoreEl.textContent = _tr('Score') + ' ' + _tryCorrect + '/' + _tryAnswered;
+  }
 
   function _tryRender() {
     _tryIdx = (_tryIdx + 1) % TRY_QUESTIONS.length;
@@ -832,6 +852,7 @@
     expEl.hidden = true;
     expEl.textContent = '';
     if (nextBtn) nextBtn.hidden = true;
+    optsEl.dataset.answered = '';
     optsEl.innerHTML = '';
     q.options.forEach(function (opt, i) {
       var btn = document.createElement('button');
@@ -845,6 +866,11 @@
       btn.appendChild(key);
       btn.appendChild(txt);
       btn.addEventListener('click', function () {
+        if (optsEl.dataset.answered === '1') return;
+        optsEl.dataset.answered = '1';
+        _tryAnswered += 1;
+        if (i === q.correct) _tryCorrect += 1;
+        _paintTryScore();
         optsEl.querySelectorAll('button').forEach(function (b, j) {
           b.disabled = true;
           if (j === q.correct) b.classList.add('is-correct');
@@ -856,6 +882,7 @@
       });
       optsEl.appendChild(btn);
     });
+    _paintTryScore();
     var cardEl = _get('try-card');
     if (cardEl && !_tryKeyBound) {
       _tryKeyBound = true;
@@ -865,6 +892,11 @@
         if (k in map) {
           var btns = optsEl.querySelectorAll('button:not(:disabled)');
           if (btns[map[k]]) { ev.preventDefault(); btns[map[k]].click(); }
+          return;
+        }
+        if ((k === 'N' || ev.key === 'ArrowRight') && nextBtn && !nextBtn.hidden) {
+          ev.preventDefault();
+          _tryRender();
         }
       });
     }
@@ -877,6 +909,7 @@
     if (metaEl) metaEl.textContent = _tr(q.topic) + ' · ' + (_tryIdx + 1) + ' / ' + TRY_QUESTIONS.length;
     if (qEl) qEl.textContent = _tr(q.q);
     if (expEl && !expEl.hidden) expEl.textContent = _tr(q.exp);
+    _paintTryScore();
   });
 
   /* ================================================================ */

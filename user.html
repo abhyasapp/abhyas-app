@@ -104,6 +104,7 @@
           <div id="sb-uname">Student</div>
           <div id="sb-ustatus">—</div>
         </div>
+        <button type="button" class="sb-collapse-btn" id="sb-collapse-btn" data-on-click="UI.sidebarCollapse()" aria-label="Collapse sidebar" aria-pressed="false" title="Collapse sidebar"><i class="ph ph-sidebar-simple"></i></button>
       </div>
 
       <div class="sb-admin-card" id="sb-admin-promo" hidden>
@@ -378,40 +379,44 @@
         </div>
       </div>
 
-      <!-- HOURLY -->
-      <div class="view" id="view-hourly">
-        <div class="pg-head" data-head="hourly"></div>
-        <div class="card">
-          <div class="card-hd"><h3><i class="ph ph-stack"></i> Level</h3><span class="t-foot mono" id="hourly-clock">—</span></div>
-          <div class="chg-tabs">
-            <button type="button" id="hourly-lv-level7" data-on-click="HOURLY.setLevel('level7')">L7 Civil</button>
-            <button type="button" id="hourly-lv-level5" data-on-click="HOURLY.setLevel('level5')">L5 Diploma</button>
-            <button type="button" id="hourly-lv-gk"     data-on-click="HOURLY.setLevel('gk')">GK</button>
-          </div>
-        </div>
-        <div class="card" id="hourly-subj-card">
-          <div class="card-hd"><h3><i class="ph ph-pen-nib"></i> This hour's written question</h3><span class="ctag ta" id="hourly-subj-marks">—</span></div>
-          <div id="hourly-subj-body"><div class="card u-p-4"><div class="skel w40"></div><div class="skel w100"></div><div class="skel w80"></div></div></div>
-        </div>
-        <div class="card" id="hourly-obj-card">
-          <div class="card-hd"><h3><i class="ph ph-lightning"></i> This hour's 50-question sprint</h3><span class="ctag tp">50 Q · 60 min</span></div>
-          <div id="hourly-obj-body"><div class="card u-p-4"><div class="skel w60"></div><div class="skel w100"></div><div class="skel w100"></div><div class="skel w40"></div></div></div>
-        </div>
-      </div>
-
-      <!-- SUBJ-QOTD -->
+      <!-- SUBJ-QOTD (Daily & Hourly merged) -->
       <div class="view" id="view-subj-qotd">
         <div class="pg-head" data-head="subj-qotd"></div>
-        <!-- 1. the day's question from the question bank (js/features/qotd-daily.js): first,
-                and gone once it is answered -->
-        <div id="qotd-daily-slot"></div>
-        <!-- 2. subjective: the written question admin grades -->
-        <div id="subj-qotd-body">
-          <div class="card u-p-4"><div class="skel w40"></div><div class="skel w100"></div><div class="skel w100"></div><div class="skel w60"></div></div>
+        <div class="tabbar mb3" id="daily-tabs" role="tablist" aria-label="Daily and hourly practice">
+          <button type="button" class="active" id="daily-tab-btn-daily" data-tab="daily" role="tab" aria-controls="daily-tab-daily" aria-selected="true">Today's daily</button>
+          <button type="button" id="daily-tab-btn-hourly" data-tab="hourly" role="tab" aria-controls="daily-tab-hourly" aria-selected="false" tabindex="-1">Hourly challenge <span class="tab-badge" id="daily-hourly-badge" hidden>1h</span></button>
         </div>
-        <!-- 3. objective: the day's paper, then the exam-day rehearsal -->
-        <div id="syllabus-mock-slot"></div>
-        <div id="exam-day-slot"></div>
+        <div id="daily-tab-daily" role="tabpanel" aria-labelledby="daily-tab-btn-daily">
+          <!-- 1. the day's question from the question bank (js/features/qotd-daily.js): first,
+                  and gone once it is answered -->
+          <div id="qotd-daily-slot"></div>
+          <!-- 2. subjective: the written question admin grades -->
+          <div id="subj-qotd-body">
+            <div class="card u-p-4"><div class="skel w40"></div><div class="skel w100"></div><div class="skel w100"></div><div class="skel w60"></div></div>
+          </div>
+          <!-- 3. objective: the day's paper, then the exam-day rehearsal -->
+          <div id="syllabus-mock-slot"></div>
+          <div id="exam-day-slot"></div>
+        </div>
+        <div id="daily-tab-hourly" role="tabpanel" aria-labelledby="daily-tab-btn-hourly" hidden>
+          <div class="card">
+            <div class="card-hd"><h3><i class="ph ph-stack"></i> Level</h3><span class="t-foot mono" id="hourly-clock">—</span></div>
+            <div class="chg-tabs">
+              <button type="button" id="hourly-lv-level7" data-on-click="HOURLY.setLevel('level7')">L7 Civil</button>
+              <button type="button" id="hourly-lv-level5" data-on-click="HOURLY.setLevel('level5')">L5 Diploma</button>
+              <button type="button" id="hourly-lv-gk"     data-on-click="HOURLY.setLevel('gk')">GK</button>
+              <button type="button" id="hourly-lv-iq"     data-on-click="HOURLY.setLevel('iq')">IQ</button>
+            </div>
+          </div>
+          <div class="card" id="hourly-subj-card">
+            <div class="card-hd"><h3><i class="ph ph-pen-nib"></i> This hour's written question</h3><span class="ctag ta" id="hourly-subj-marks">—</span></div>
+            <div id="hourly-subj-body"><div class="card u-p-4"><div class="skel w40"></div><div class="skel w100"></div><div class="skel w80"></div></div></div>
+          </div>
+          <div class="card" id="hourly-obj-card">
+            <div class="card-hd"><h3><i class="ph ph-lightning"></i> This hour's 50-question sprint</h3><span class="ctag tp">50 Q · 60 min</span></div>
+            <div id="hourly-obj-body"><div class="card u-p-4"><div class="skel w60"></div><div class="skel w100"></div><div class="skel w100"></div><div class="skel w40"></div></div></div>
+          </div>
+        </div>
       </div>
 
       <!-- SUBJ-MINE -->
@@ -510,10 +515,11 @@
         <div class="on-card-banner"><span><i class="ph ph-cloud-arrow-down"></i></span> Questions stream from Drive and save themselves for offline use as you go.</div>
         <div class="card">
           <div class="card-hd"><h3>Or choose step by step</h3></div>
-          <select class="sel-c" id="on-lv" data-on-change="ON.onLv()" aria-label="Level"><option value="">Select a level…</option><option value="level5">Level 5 — Diploma</option><option value="level7">Level 7 — Civil Engineering</option><option value="gk">General Knowledge</option></select>
+          <select class="sel-c" id="on-lv" data-on-change="ON.onLv()" aria-label="Level"><option value="">Select a level…</option><option value="level5">Level 5 — Diploma</option><option value="level7">Level 7 — Civil Engineering</option><option value="gk">General Knowledge</option><option value="iq">IQ &amp; General Ability</option></select>
           <select class="sel-c" id="on-ch" disabled data-on-change="ON.onCh()" aria-label="Chapter"><option value="">Select a chapter…</option></select>
           <select class="sel-c" id="on-bk" disabled data-on-change="ON.onBook()" aria-label="Book"><option value="">Select a book…</option></select>
           <select class="sel-c" id="on-to" disabled data-on-change="ONPROG.render()" aria-label="Subtopic"><option value="">Select a subtopic…</option></select>
+          <div id="on-chapter-offline" hidden></div>
           <hr>
           <div class="bg">
             <button class="btn btn-solid btn-lg grow" data-on-click="ON.start('flashcard')"><i class="ph ph-cards"></i> Practise</button>
@@ -743,8 +749,8 @@
             <span class="t-callout u-flex-1">Save new chapters automatically on Wi-Fi<br><span class="t-foot">Off by default, so it never uses your mobile data.</span></span>
             <input type="checkbox" id="autosync-toggle" data-on-change="ACT.autosync(this)">
           </label>
-          <label class="flex center between" for="online-only-toggle" style="gap:var(--sp-3);padding:var(--sp-3) 0 0;cursor:pointer">
-            <span class="t-callout" style="color:var(--ink)">Online only (do not save question files)<br><span class="t-foot">On by default to keep the app light. Turn off to cache sets for offline use.</span></span>
+          <label class="u-toggle-row" for="online-only-toggle">
+            <span class="t-callout u-flex-1">Online only (do not save question files)<br><span class="t-foot">On by default to keep the app light. Turn off to cache sets for offline use.</span></span>
             <input type="checkbox" id="online-only-toggle" data-on-change="ACT.onlineOnly(this)">
           </label>
           <div class="bg mt3">
@@ -753,16 +759,37 @@
             <button class="btn btn-r" data-on-click="CACHE.clr()"><i class="ph ph-trash"></i> Remove all</button>
           </div>
         </div>
-        <div id="packs-slot"></div>
-        <div class="card"><div class="card-hd"><h3>By level</h3></div>
-          <p class="t-foot mb2">Tick the groups you want, then download only those. Sets already on this device are skipped.</p>
-          <div class="cg" id="cache-grid"></div>
-          <div class="bg mt3">
-            <button class="btn btn-solid" id="dl-selected-btn" data-on-click="CACHE.dlSelected()" disabled><i class="ph ph-download-simple"></i> Pick a group to download</button>
-            <button class="btn btn-quiet" data-on-click="CACHE.removeSelected()"><i class="ph ph-trash"></i> Remove selected</button>
+
+        <div class="tabbar" id="offline-tabs" role="tablist" aria-label="Offline download views">
+          <button type="button" class="active" id="offline-tab-btn-chapters" data-tab="chapters" role="tab" aria-controls="offline-tab-chapters" aria-selected="true">Chapters</button>
+          <button type="button" id="offline-tab-btn-levels" data-tab="levels" role="tab" aria-controls="offline-tab-levels" aria-selected="false" tabindex="-1">By level</button>
+          <button type="button" id="offline-tab-btn-saved" data-tab="saved" role="tab" aria-controls="offline-tab-saved" aria-selected="false" tabindex="-1">Saved on device</button>
+        </div>
+
+        <div id="offline-tab-chapters" role="tabpanel" aria-labelledby="offline-tab-btn-chapters">
+          <div id="packs-slot"></div>
+        </div>
+
+        <div id="offline-tab-levels" role="tabpanel" aria-labelledby="offline-tab-btn-levels" hidden>
+          <div class="card"><div class="card-hd"><h3>By level</h3></div>
+            <p class="t-foot mb2">Tick the groups you want, then download only those. Sets already on this device are skipped.</p>
+            <div class="cg" id="cache-grid"></div>
+            <div class="bg mt3">
+              <button class="btn btn-solid" id="dl-selected-btn" data-on-click="CACHE.dlSelected()" disabled><i class="ph ph-download-simple"></i> Pick a group to download</button>
+              <button class="btn btn-quiet" data-on-click="CACHE.removeSelected()"><i class="ph ph-trash"></i> Remove selected</button>
+            </div>
           </div>
         </div>
-        <div class="card"><div class="card-hd"><h3>Saved sets</h3></div><div id="cache-list"></div></div>
+
+        <div id="offline-tab-saved" role="tabpanel" aria-labelledby="offline-tab-btn-saved" hidden>
+          <div class="card">
+            <div class="card-hd"><h3>Saved sets</h3></div>
+            <div class="toolbar">
+              <input type="search" id="cache-list-q" placeholder="Filter saved sets on this device" data-on-input="CACHE.setListQuery(this.value)" aria-label="Filter saved sets">
+            </div>
+            <div id="cache-list"></div>
+          </div>
+        </div>
       </div>
 
       <!-- DATA -->
@@ -776,13 +803,14 @@
           <button id="data-tab-btn-display" data-tab="display" role="tab" aria-controls="data-tab-display" aria-selected="false">Display</button>
           <button id="data-tab-btn-storage" data-tab="storage" role="tab" aria-controls="data-tab-storage" aria-selected="false">Storage</button>
           <button id="data-tab-btn-recover" data-tab="recover" role="tab" aria-controls="data-tab-recover" aria-selected="false">Recover</button>
+          <button id="data-tab-btn-security" data-tab="security" role="tab" aria-controls="data-tab-security" aria-selected="false">Security &amp; app</button>
         </div>
         <div id="data-tab-backup" role="tabpanel" aria-labelledby="data-tab-btn-backup">
           <div id="backup-overview" class="u-mb-4"></div>
-          <div id="sync-backup-group">
+          <div id="sync-backup-group" class="data-two-col">
             <div class="card">
               <div class="card-hd"><h3>Backup to your account</h3><span class="ctag tg">Automatic</span></div>
-              <p class="t-callout mb3">Your totals, chapter stats and coverage save to your Abhyas account automatically. Your <b>wrong bank, saved questions and notes</b> stay on this device and travel through your own Google Drive backup below. Connect Drive once so a lost phone doesn't cost you your review list.</p>
+              <p class="t-callout mb3">Your totals, chapter stats and coverage save to your Abhyas account automatically. Your <b>wrong bank, saved questions and notes</b> stay on this device and travel through your own Google Drive backup.</p>
               <div id="psync-status" class="t-foot mb3">Not backed up yet this session.</div>
               <div class="bg">
                 <button class="btn btn-a" data-on-click="DATA.syncNow()"><i class="ph ph-cloud-arrow-up"></i> Back up now</button>
@@ -791,60 +819,24 @@
             </div>
 
             <div class="card">
-              <div class="card-hd"><h3>Backup to your own Drive</h3><span class="ctag tp">Optional</span></div>
-              <p class="t-callout mb3">Keep a second copy in your own Google Drive, separate from the Abhyas server. Each backup is saved as its own version and the newest 5 are kept. Restoring <b>adds</b> a copy's data to this device; nothing on this device is removed.</p>
-              <div id="cloud-status" class="t-foot mb3">Sign in with Google to turn this on.</div>
-              <div class="bg" id="cloud-btn-row">
+              <div class="card-hd"><h3>Backup to your own Drive</h3><span class="ctag tp">Daily sync</span></div>
+              <p class="t-callout mb3">Back up progress, wrong bank, bookmarks, notes and cached question sets into your own Google Drive once a day.</p>
+              <div id="cloud-status" class="t-foot mb2">Sign in with Google to turn this on.</div>
+              <div id="cloud-last-meta" class="t-cap mb2"></div>
+              <label class="u-toggle-row" for="cloud-auto-toggle">
+                <span class="t-callout u-flex-1">Auto-backup to Drive once a day</span>
+                <input type="checkbox" id="cloud-auto-toggle" checked data-on-change="CLOUD_UI.setAutoEnabled(this.checked)">
+              </label>
+              <label class="u-toggle-row" for="cloud-cache-toggle">
+                <span class="t-callout u-flex-1">Include cached question sets in Drive backup</span>
+                <input type="checkbox" id="cloud-cache-toggle" checked data-on-change="CLOUD_UI.setIncludeCache(this.checked)">
+              </label>
+              <div class="bg u-mt-2" id="cloud-btn-row">
                 <button class="btn btn-p" id="cloud-signin-btn" data-on-click="CLOUD_UI.signIn()"><i class="ph ph-google-logo"></i> Sign in with Google</button>
                 <button class="btn btn-a" id="cloud-backup-btn" style="display:none" data-on-click="CLOUD_UI.backup()"><i class="ph ph-cloud-arrow-up"></i> Back up to Drive</button>
-                <button class="btn btn-quiet" id="cloud-restore-btn" style="display:none" data-on-click="CLOUD_UI.restore()"><i class="ph ph-cloud-arrow-down"></i> Restore a version…</button>
+                <button class="btn btn-quiet" id="cloud-restore-btn" style="display:none" data-on-click="CLOUD_UI.restore()"><i class="ph ph-cloud-arrow-down"></i> Restore from Drive…</button>
                 <button class="btn btn-r btn-sm" id="cloud-signout-btn" style="display:none" data-on-click="CLOUD_UI.signOut()">Sign out</button>
               </div>
-            </div>
-
-            <div class="card">
-              <div class="card-hd"><h3>Security</h3><span class="ctag tr">Careful</span></div>
-              <p class="t-callout mb3">If you've signed in on another device or a shared computer, you can sign out of all other sessions. Your current session will remain active.</p>
-              <div class="bg">
-                <button class="btn btn-r" data-on-click="AUTH.logoutOtherDevices()"><i class="ph ph-devices"></i> Log out of all other devices</button>
-              </div>
-            </div>
-
-            <div class="card">
-              <div class="card-hd"><h3>App lock</h3><span class="ctag tp" id="lock-state">Off</span></div>
-              <p class="t-callout mb3">On a phone that other people use, a PIN keeps casual snoopers out of your progress. It locks when you open the app and after a few minutes away. It does not protect against someone with technical tools. If you forget it, signing out is the only way back in.</p>
-              <div id="lock-setup">
-                <div class="bg">
-                  <input class="input field-pin" id="lock-pin-new" type="text" inputmode="numeric" maxlength="6" placeholder="New PIN (4 to 6 digits)" aria-label="New PIN">
-                  <input class="input field-pin" id="lock-pin-again" type="text" inputmode="numeric" maxlength="6" placeholder="Repeat the PIN" aria-label="Repeat the PIN">
-                  <button class="btn btn-a" type="button" data-on-click="APPLOCK.enable()"><i class="ph ph-lock-key"></i> Turn on PIN lock</button>
-                </div>
-              </div>
-              <div id="lock-off" hidden>
-                <div class="bg">
-                  <input class="input field-pin" id="lock-pin-current" type="text" inputmode="numeric" maxlength="6" placeholder="Current PIN" aria-label="Current PIN">
-                  <button class="btn btn-quiet" type="button" data-on-click="APPLOCK.disable()"><i class="ph ph-lock-key-open"></i> Turn off PIN lock</button>
-                </div>
-              </div>
-              <p class="t-foot u-mt-2" id="lock-msg" role="status"></p>
-            </div>
-
-            <div class="card">
-              <div class="card-hd"><h3>Notifications</h3></div>
-              <p class="t-callout mb3" id="push-status-desc">Get told when your trial is about to end, when a payment is verified, and when a written answer is graded.</p>
-              <div class="bg"><button class="btn btn-a" id="push-enable-btn" data-on-click="PUSH.enable()"><i class="ph ph-bell"></i> Turn on notifications</button></div>
-            </div>
-
-            <div class="card" id="whats-new-card">
-              <div class="card-hd"><h3><i class="ph ph-sparkle"></i> What's new</h3><span class="ctag ta" id="whats-new-version"></span></div>
-              <div id="whats-new-list"></div>
-            </div>
-
-            <div class="card">
-              <div class="card-hd"><h3>About this app</h3></div>
-              <p class="t-callout">Version <b id="set-app-version"></b>. If something looks wrong, tell support this number.</p>
-              <p class="t-foot" id="set-content-status" role="status">Chapters: checking…</p>
-              <button class="btn btn-quiet btn-sm" type="button" data-on-click="ChapterDataStatus.checkNow()"><i class="ph ph-arrows-clockwise"></i> Check for new chapters now</button>
             </div>
           </div>
           <div class="card">
@@ -910,6 +902,53 @@
               <input class="input" type="text" id="del-typed" autocomplete="off">
             </div>
             <div class="bg"><button class="btn btn-r" data-on-click="DATA.deleteAccount()"><i class="ph ph-trash"></i> Delete my account</button></div>
+          </div>
+        </div>
+
+        <div id="data-tab-security" role="tabpanel" aria-labelledby="data-tab-btn-security" hidden>
+          <div class="card">
+            <div class="card-hd"><h3>Security</h3><span class="ctag tr">Careful</span></div>
+            <p class="t-callout mb3">If you've signed in on another device or a shared computer, you can sign out of all other sessions. Your current session will remain active.</p>
+            <div class="bg">
+              <button class="btn btn-r" data-on-click="AUTH.logoutOtherDevices()"><i class="ph ph-devices"></i> Log out of all other devices</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><h3>App lock</h3><span class="ctag tp" id="lock-state">Off</span></div>
+            <p class="t-callout mb3">On a phone that other people use, a PIN keeps casual snoopers out of your progress. It locks when you open the app and after a few minutes away. It does not protect against someone with technical tools. If you forget it, signing out is the only way back in.</p>
+            <div id="lock-setup">
+              <div class="bg">
+                <input class="input field-pin" id="lock-pin-new" type="text" inputmode="numeric" maxlength="6" placeholder="New PIN (4 to 6 digits)" aria-label="New PIN">
+                <input class="input field-pin" id="lock-pin-again" type="text" inputmode="numeric" maxlength="6" placeholder="Repeat the PIN" aria-label="Repeat the PIN">
+                <button class="btn btn-a" type="button" data-on-click="APPLOCK.enable()"><i class="ph ph-lock-key"></i> Turn on PIN lock</button>
+              </div>
+            </div>
+            <div id="lock-off" hidden>
+              <div class="bg">
+                <input class="input field-pin" id="lock-pin-current" type="text" inputmode="numeric" maxlength="6" placeholder="Current PIN" aria-label="Current PIN">
+                <button class="btn btn-quiet" type="button" data-on-click="APPLOCK.disable()"><i class="ph ph-lock-key-open"></i> Turn off PIN lock</button>
+              </div>
+            </div>
+            <p class="t-foot u-mt-2" id="lock-msg" role="status"></p>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><h3>Notifications</h3></div>
+            <p class="t-callout mb3" id="push-status-desc">Get told when your trial is about to end, when a payment is verified, and when a written answer is graded.</p>
+            <div class="bg"><button class="btn btn-a" id="push-enable-btn" data-on-click="PUSH.enable()"><i class="ph ph-bell"></i> Turn on notifications</button></div>
+          </div>
+
+          <div class="card" id="whats-new-card">
+            <div class="card-hd"><h3><i class="ph ph-sparkle"></i> What's new</h3><span class="ctag ta" id="whats-new-version"></span></div>
+            <div id="whats-new-list"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-hd"><h3>About this app</h3></div>
+            <p class="t-callout">Version <b id="set-app-version"></b>. If something looks wrong, tell support this number.</p>
+            <p class="t-foot" id="set-content-status" role="status">Chapters: checking…</p>
+            <button class="btn btn-quiet btn-sm" type="button" data-on-click="ChapterDataStatus.checkNow()"><i class="ph ph-arrows-clockwise"></i> Check for new chapters now</button>
           </div>
         </div>
       </div>

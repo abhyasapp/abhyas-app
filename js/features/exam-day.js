@@ -14,7 +14,7 @@ const EXAM_T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
 
 const EXAM_DAY = {
   SLOT: 'exam-day-slot',
-  MIN_PER_MARK: 0.8,          /* 75 marks = 60 minutes, the paper's own ratio */
+  MIN_PER_MARK: 0.9,          /* 100 marks = 90 minutes (Gandaki Civil First Paper I ratio) */
 
   minutes(total){
     const n = Number(total);
@@ -88,12 +88,13 @@ const EXAM_DAY = {
     const scheme = LKS.scheme();
     const total = Number(scheme.total) || 0;
     const minutes = this.minutes(total);
+    const pass = Math.round(total * 0.4);
     box.innerHTML =
       '<section class="card" style="border-color:var(--accent-line)">' +
         '<div class="card-hd"><h3><i class="ph ph-note-pencil"></i> ' + esc(EXAM_T('Exam-day rehearsal')) + '</h3>' +
-          '<span class="ctag">' + total + ' ' + esc(EXAM_T('marks')) + ' · ' + minutes + ' ' + esc(EXAM_T('min')) + '</span></div>' +
+          '<span class="ctag">' + total + ' ' + esc(EXAM_T('marks')) + ' · ' + minutes + ' ' + esc(EXAM_T('min')) + ' · Pass ' + pass + '</span></div>' +
         '<p class="t-foot" style="margin-bottom:var(--sp-3);line-height:1.55">' +
-          esc(EXAM_T('The full paper at the real length and clock, on demand and from every group. A reload or a closed tab resumes where you left off.')) + ' ' +
+          esc(EXAM_T('Full Gandaki PPSC Paper I rehearsal across General Awareness, IQ & Civil Technical groups. A reload or a closed tab resumes where you left off.')) + ' ' +
           esc(EXAM_T('Loksewa scoring:')) + ' <b>+1</b> ' + esc(EXAM_T('correct')) + ', <b>−0.2</b> ' + esc(EXAM_T('wrong')) + ', <b>0</b> ' + esc(EXAM_T('skipped')) + '.</p>' +
         '<button class="btn btn-solid btn-blk" type="button" data-on-click="EXAM_DAY.start()">' +
           '<i class="ph ph-hourglass-medium"></i> ' + esc(EXAM_T('Sit a full paper')) + '</button>' +

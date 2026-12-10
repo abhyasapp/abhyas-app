@@ -72,6 +72,34 @@ const LKS_ADMIN = {
 
   problem(){ this._sync(); return loksewaSchemeConflict(this.rows); },
 
+  applyGandakiPreset(){
+    const cat = this._catalog();
+    const l7 = cat.get('level7');
+    const l7List = l7 ? [...l7.chapters.entries()].map(([id, name]) => ({ id, name })) : [];
+    const buckets = (typeof LEVEL7_TOPIC_MARKS !== 'undefined' && Array.isArray(LEVEL7_TOPIC_MARKS))
+      ? LEVEL7_TOPIC_MARKS.map(() => []) : [];
+    if (typeof loksewaTopicMatch === 'function' && buckets.length) {
+      l7List.forEach(c => {
+        const hit = loksewaTopicMatch(c.name || c.id);
+        if (hit && buckets[hit.index]) buckets[hit.index].push(c.id);
+      });
+    }
+    const rows = [
+      { name: 'General Awareness & Contemporary Issues', marks: 25, level: 'gk', chapters: [] },
+      { name: 'General Ability Test (IQ)', marks: 25, level: 'iq', chapters: [] }
+    ];
+    if (typeof LEVEL7_TOPIC_MARKS !== 'undefined' && Array.isArray(LEVEL7_TOPIC_MARKS)) {
+      LEVEL7_TOPIC_MARKS.forEach((t, i) => {
+        rows.push({ name: t.name, marks: t.marks, level: 'level7', chapters: buckets[i] || [] });
+      });
+    } else {
+      rows.push({ name: 'General Technical Subject (Civil)', marks: 50, level: 'level7', chapters: [] });
+    }
+    this.rows = rows;
+    this.render();
+    TOAST.show('Gandaki Civil First (100 marks) loaded — review chapters and click Save.', 'info', 4500);
+  },
+
   async save(){
     const bad = this.problem();
     if (bad) return TOAST.show(bad, 'warning', 5000);
@@ -79,7 +107,7 @@ const LKS_ADMIN = {
     await this._store(JSON.stringify(scheme), 'Mark scheme saved. Students get it the next time they open the app online.');
   },
   async useDefault(){
-    const ok = await CONFIRM.ask({ title: 'Go back to the default?', body: 'The daily paper returns to the built-in split: 25 General Knowledge + the 50 Level 7 marks by topic (Engineering Survey 7, Construction Materials 6, Geotechnical 6, Construction Management 6, Structural Analysis 5, Concrete Technology 5, Estimating and Costing 5, Engineering Drawing 4, Engineering Economics 3, Professional Practices 3).', confirmText: 'Use the default' });
+    const ok = await CONFIRM.ask({ title: 'Go back to the default?', body: 'The daily paper returns to the Gandaki PPSC Paper I split: 25 General Awareness + 25 General Ability (IQ) + 50 Level 7 Civil Engineering (topic-wise across all 10 subjects).', confirmText: 'Use the default' });
     if (!ok) return;
     await this._store('', 'Back to the default scheme.');
     this.load('');

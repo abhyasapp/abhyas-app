@@ -28,8 +28,8 @@
     studydocs:  { icon: 'ph-file-pdf',        label: 'Model answers & notes',   text: 'PDFs your teacher added: model answers for written questions, notes and past papers. Opened ones work offline.' },
     qna:        { icon: 'ph-text-columns',     label: 'Questions & answers',     text: 'One PDF per question: the question, its worked solution and the mistake to avoid. Pick a chapter or topic, or search the question.' },
     weekly:     { icon: 'ph-calendar-check',  label: 'Weekly test',             text: 'A new set unlocks on schedule and stays open for a limited window. You get one attempt; after that you can review your answers.' },
-    hourly:     { icon: 'ph-clock-countdown', label: 'Hourly challenge',        text: 'A fresh written question and a 50-question sprint, reset at the top of every hour. Pick your level to begin.' },
-    'subj-qotd':{ icon: 'ph-sun-horizon',     label: 'Question of the day',     text: 'Everyone gets the same question. Write it on paper against the clock, then photograph your answer and upload it as one PDF.' },
+    hourly:     { icon: 'ph-sun-horizon',     label: 'Daily & hourly',          text: 'One daily MCQ, daily written question, Gandaki Paper I rehearsal, plus hourly written & 50-question challenges.' },
+    'subj-qotd':{ icon: 'ph-sun-horizon',     label: 'Daily & hourly',          text: 'One daily MCQ, daily written question, Gandaki Paper I rehearsal, plus hourly written & 50-question challenges.' },
     'subj-mine':{ icon: 'ph-file-text',       label: 'My submissions',           text: "Everything you've sent for marking — with the PDF you uploaded, the score once it's marked, and any note from the marker." },
     'subj-exam':{ icon: 'ph-note-pencil',     label: 'Full paper',               text: "A complete 100-mark paper, three hours, uploaded as a single PDF when you're done." },
     'subj-list':{ icon: 'ph-list-dashes',     label: 'Browse questions',         text: 'Every written question in the bank, grouped by chapter and topic.' },
@@ -53,22 +53,19 @@
       { view: 'online', sub: 'Work through a subtopic' },
       { view: 'sprint', sub: 'Daily targets to exam day' },
       { view: 'psycho', sub: 'Several chapters at once' },
-      { view: 'hourly', sub: "This hour's set",    hint: { id: 'hourly-hint', text: "This hour's set" }, badge: { id: 'hourly-badge', cls: 'amb', text: 'New',  hidden: true } },
+      { view: 'subj-qotd', sub: 'Daily MCQ, paper & hourly', hint: { id: 'subj-qotd-hint', text: 'Tap to begin' }, badge: { id: 'subj-qotd-badge', cls: 'amb', text: 'New', hidden: true } },
       { view: 'weekly', sub: 'One graded attempt', hint: { id: 'weekly-hint', text: 'No sets yet' },      badge: { id: 'weekly-badge', cls: 'amb', text: 'Live', hidden: true } }
     ]},
     { key: 'written', label: 'Written answers', tab: 'subjective', items: [
-      { view: 'subj-qotd', sub: 'Timed write, then upload',       hint:  { id: 'subj-qotd-hint', text: 'Tap to begin' },           badge: { id: 'subj-qotd-badge', cls: 'amb', text: 'New', hidden: true } },
       { view: 'subj-exam', sub: '100 marks, three hours' },
       { view: 'subj-list', sub: 'The whole written bank' },
       { view: 'studydocs', sub: 'PDFs from your teacher',           count: { id: 'sdc', cls: 'ok', hidden: true } },
       { view: 'qna', sub: 'One PDF per question' },
       { view: 'subj-mine', sub: 'What you sent, and your score',    hint:  { id: 'subj-mine-hint', text: 'Nothing submitted yet' }, badge: { id: 'subj-mine-badge', cls: '', text: '0', hidden: true } }
     ]},
-    { key: 'review', label: 'Review', tab: 'progress', items: [
+    { key: 'review', label: 'Review & progress', tab: 'progress', items: [
       { view: 'library',   sub: 'Notes and saved questions',      count: { id: 'bkc', cls: 'ok' } },
-      { view: 'wrong',     label: 'Weak spots', icon: 'ph-target', sub: 'What to work on next', count: { id: 'wrc', cls: '' } }
-    ]},
-    { key: 'progress', label: 'Progress & plan', tab: 'progress', items: [
+      { view: 'wrong',     label: 'Weak spots', icon: 'ph-target', sub: 'What to work on next', count: { id: 'wrc', cls: '' } },
       { view: 'progress',  sub: 'Accuracy, heatmap, coverage' },
       { view: 'timetable', sub: 'When you plan to study' }
     ]},
@@ -126,8 +123,9 @@
     const go = it.special === 'tutorial'
       ? 'TUTORIAL.open()'
       : 'UI.go(\'' + escAttrJs(it.view) + '\')';
+    const lbl = T(it.label);
     const ic = '<span class="sb-ic"><i class="ph ' + esc(it.icon) + '"></i></span>';
-    const open = '<button type="button" class="sb-item" id="nav-' + esc(it.view) + '" data-on-click="' + go + '">';
+    const open = '<button type="button" class="sb-item" id="nav-' + esc(it.view) + '" title="' + esc(lbl) + '" data-on-click="' + go + '">';
 
     const live = (_busy && it.view === _busy)
       ? '<span class="sb-badge busy" id="sb-progress-badge">' + esc(T('In progress')) + '</span>'
@@ -137,14 +135,14 @@
       const b = it.badge
         ? '<span class="sb-badge ' + esc(it.badge.cls) + '" id="' + esc(it.badge.id) + '"' + (it.badge.hidden ? ' hidden' : '') + '>' + esc(it.badge.text) + '</span>'
         : '';
-      return open + ic + '<span class="grow"><span style="display:flex;align-items:center;gap:.35rem">' + esc(T(it.label)) + b + live +
+      return open + ic + '<span class="grow"><span class="sb-title-row"><span class="sb-txt">' + esc(lbl) + '</span>' + b + live +
         '</span><span class="sb-sub" id="' + esc(it.hint.id) + '">' + esc(it.hint.text) + '</span></span></button>';
     }
 
     const c = it.count
       ? '<span class="sb-badge ' + esc(it.count.cls) + '" id="' + esc(it.count.id) + '"' + (it.count.hidden ? ' hidden' : '') + '>0</span>'
       : '';
-    return open + ic + esc(T(it.label)) + live + c + '</button>';
+    return open + ic + '<span class="sb-txt">' + esc(lbl) + '</span>' + live + c + '</button>';
   }
 
   /* ─────────────────── Collapsed groups (per device) ───────────────── */
@@ -165,9 +163,10 @@
     const box = document.getElementById('sb-nav');
     if (!box) return;
     const collapsed = loadCollapsed();
+    const homeLbl = T(HOME.label);
     const homeBtn =
-      '<div class="sb-sec"><button type="button" class="sb-item active" id="nav-home" aria-current="page" data-on-click="UI.go(\'home\')">' +
-        '<span class="sb-ic"><i class="ph ' + HOME.icon + '"></i></span>' + esc(T(HOME.label)) +
+      '<div class="sb-sec"><button type="button" class="sb-item active" id="nav-home" aria-current="page" title="' + esc(homeLbl) + '" data-on-click="UI.go(\'home\')">' +
+        '<span class="sb-ic"><i class="ph ' + HOME.icon + '"></i></span><span class="sb-txt">' + esc(homeLbl) + '</span>' +
       '</button></div>';
 
     _busy = busyView();

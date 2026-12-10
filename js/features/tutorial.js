@@ -41,8 +41,10 @@ const TUTORIAL = {
 
   maybeAutoOpen(user){
     if(!user || !user.username) return;
+    if (typeof S !== 'undefined' && S.prog && Number(S.prog.total) > 0) return;
     const seen = _load(TUTORIAL._seenKey, {});
-    if(seen[user.username]) return;
+    const legacy = _load('abhyas_tutorial_seen', {});
+    if(seen[user.username] || legacy[user.username]) return;
     setTimeout(()=>TUTORIAL.open(), 600);
   },
 

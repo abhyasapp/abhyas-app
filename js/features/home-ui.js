@@ -188,7 +188,9 @@ window.HARDQ = {
       token: user.token
     }).toString();
 
-    fetch(url + '?' + queryString, { cache: 'no-store' })
+    const rawHardUrl = url + '?' + queryString;
+    const hardUrl = (typeof abhyasProxyUrl === 'function') ? abhyasProxyUrl(rawHardUrl) : rawHardUrl;
+    fetch(hardUrl, { cache: 'no-store' })
       .then(r => r.json())
       .then(d => {
         if (d && d.success && d.map) {

@@ -31,6 +31,7 @@ const ON = {
         } catch(e) { console.warn('[ON.onLv] failed to load chapters', e); }
       });
     }
+    this._renderChapterOffline();
     if (typeof ONPROG !== 'undefined') ONPROG.render();
   },
   
@@ -65,6 +66,7 @@ const ON = {
         }
       } catch(e) { console.warn('[ON.onCh] failed', e); }
     }
+    this._renderChapterOffline();
     if (typeof ONPROG !== 'undefined') ONPROG.render();
   },
   
@@ -119,7 +121,56 @@ const ON = {
         }
       } catch(e) { console.warn('[ON.onBook] failed', e); }
     }
+    this._renderChapterOffline();
     if (typeof ONPROG !== 'undefined') ONPROG.render();
+  },
+
+  async _renderChapterOffline(){
+    const slot = document.getElementById('on-chapter-offline');
+    if (!slot) return;
+    const lv = document.getElementById('on-lv')?.value || '';
+    const ch = document.getElementById('on-ch')?.value || '';
+    if (!lv || !ch || typeof ChapterData === 'undefined' || !ChapterData.allFileRefs) {
+      slot.hidden = true;
+      slot.innerHTML = '';
+      return;
+    }
+    const refs = ChapterData.allFileRefs().filter(r => String(r.lv) === String(lv) && String(r.ch) === String(ch));
+    if (!refs.length) { slot.hidden = true; slot.innerHTML = ''; return; }
+    let have = new Set();
+    try { have = new Set(await QDB.keys()); } catch (e) { have = new Set(); }
+    const cached = refs.filter(r => have.has(r.key)).length;
+    const missing = refs.length - cached;
+    slot.hidden = false;
+    slot.innerHTML =
+      `<div class="on-ch-off-bar">` +
+        `<div class="on-ch-off-txt"><i class="ph ${missing ? 'ph-download-simple' : 'ph-check-circle'}"></i> ` +
+          `<span>${missing ? esc(I18N.t('Offline chapter: {c} of {t} sets saved', { c: cached, t: refs.length })) : esc(I18N.t('Chapter saved offline ({t} sets)', { t: refs.length }))}</span></div>` +
+        `<div class="bg">` +
+          `<button type="button" class="btn btn-sm ${missing ? 'btn-solid' : 'btn-quiet'}" data-on-click="ON.downloadChapter()">` +
+            `<i class="ph ${missing ? 'ph-download-simple' : 'ph-arrows-clockwise'}"></i> ${esc(missing ? I18N.t('Download chapter ({n})', { n: missing }) : I18N.t('Update chapter'))}</button>` +
+          (cached ? `<button type="button" class="btn btn-sm btn-r" data-on-click="ON.removeChapterOffline()"><i class="ph ph-trash"></i></button>` : '') +
+        `</div>` +
+      `</div>`;
+  },
+
+  async downloadChapter(){
+    const lv = document.getElementById('on-lv')?.value || '';
+    const ch = document.getElementById('on-ch')?.value || '';
+    if (!lv || !ch) return;
+    if (typeof PACKS === 'undefined' || !PACKS.sync) return;
+    await PACKS.sync(PACKS.id(lv, ch));
+    await this.onBook();
+    await this._renderChapterOffline();
+  },
+
+  async removeChapterOffline(){
+    const lv = document.getElementById('on-lv')?.value || '';
+    const ch = document.getElementById('on-ch')?.value || '';
+    if (!lv || !ch || typeof PACKS === 'undefined' || !PACKS.remove) return;
+    await PACKS.remove(PACKS.id(lv, ch));
+    await this.onBook();
+    await this._renderChapterOffline();
   },
   
   start(mode){

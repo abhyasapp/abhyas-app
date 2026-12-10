@@ -499,7 +499,14 @@ window.SERVER_PROG = {
     }
 
     let backendUrl = '';
-    try { backendUrl = (typeof ABHYAS_CONFIG !== 'undefined' && ABHYAS_CONFIG.GAS_URL) || (typeof APPS !== 'undefined' ? APPS : ''); } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
+    try {
+      if (typeof ABHYAS_CONFIG !== 'undefined') {
+        backendUrl = (typeof abhyasEndpointFor === 'function' && abhyasEndpointFor('getProgress') === 'supabase')
+          ? (ABHYAS_CONFIG.SUPABASE_URL || '')
+          : (ABHYAS_CONFIG.GAS_URL || '');
+      }
+      if (!backendUrl && typeof APPS !== 'undefined') backendUrl = APPS;
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
     if (!backendUrl) {
       listEl.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>The backend address is not configured.</span></div>';
       this._loading = false;
@@ -507,7 +514,8 @@ window.SERVER_PROG = {
     }
 
     try {
-      const r = await fetch(backendUrl, {
+      const targetUrl = (typeof abhyasProxyUrl === 'function') ? abhyasProxyUrl(backendUrl) : backendUrl;
+      const r = await fetch(targetUrl, {
         method:'POST', headers:{ 'Content-Type':'text/plain' },
         body: JSON.stringify({ action:'getProgress', username:S.user.username, token:S.user.token })
       });

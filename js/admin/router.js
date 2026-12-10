@@ -50,8 +50,10 @@ const UI = {
       if (id === 'logs') LOGS.render();
       if (id === 'weeklysets') WEEKLYSETS.render(ADMIN.data.weeklysets);
       if (id === 'settings') SETTINGS.load();
-      if (id === 'dashboard') TRENDS.load();
-      if (id === 'dashboard' && !MISSED.lastResults.length) MISSED.load();
+      if (id === 'dashboard') {
+        if (typeof DASH_TABS !== 'undefined') DASH_TABS.init();
+        else { TRENDS.load(); if (!MISSED.lastResults.length) MISSED.load(); }
+      }
       if (id === 'content-health' && typeof HEALTH !== 'undefined') HEALTH.load();
       if (id === 'subjective') {
         /* SUBJ_TABS lives in subjective-store.js. If that module failed to
@@ -98,6 +100,18 @@ const UI = {
       setTimeout(() => prev.focus(), 0);
     }
     this._railPrevFocus = null;
+  },
+  railCollapse(force){
+    const next = typeof force === 'boolean' ? force : !document.body.classList.contains('rail-compact');
+    document.body.classList.toggle('rail-compact', next);
+    try { localStorage.setItem('abhyas_admin_rail_compact', next ? '1' : '0'); } catch (e) { window.warnCaught && window.warnCaught('js/admin/router.js', e); }
+    const btn = $('rail-collapse-btn');
+    if (btn) {
+      btn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      btn.setAttribute('aria-label', next ? 'Expand sidebar' : 'Collapse sidebar');
+      btn.title = next ? 'Expand sidebar' : 'Collapse sidebar';
+    }
+    return next;
   },
 
   toggleMenu(e){
@@ -301,6 +315,12 @@ setInterval(async () => {
 
 setInterval(() => ADMIN.paintSync(), 30000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) ADMIN.paintSync(); });
+
+(function restoreCompactRail(){
+  try {
+    if (localStorage.getItem('abhyas_admin_rail_compact') === '1') UI.railCollapse(true);
+  } catch (e) { /* storage blocked */ }
+})();
 
 /* ═══════════════ Static boot-time tweaks ═════════════════════════════════ */
 (function updateRailLabel(){

@@ -21,6 +21,7 @@
   try { if (typeof CONFIRM !== 'undefined') window.CONFIRM = CONFIRM; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof COOKIE_NOTICE !== 'undefined') window.COOKIE_NOTICE = COOKIE_NOTICE; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof ChapterDataStatus !== 'undefined') window.ChapterDataStatus = ChapterDataStatus; } catch (e) { /* not yet defined at this point */ }
+  try { if (typeof DASH_TABS !== 'undefined') window.DASH_TABS = DASH_TABS; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof DATA !== 'undefined') window.DATA = DATA; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof EXPIRING !== 'undefined') window.EXPIRING = EXPIRING; } catch (e) { /* not yet defined at this point */ }
   try { if (typeof EXPORTNOTES !== 'undefined') window.EXPORTNOTES = EXPORTNOTES; } catch (e) { /* not yet defined at this point */ }

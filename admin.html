@@ -913,6 +913,18 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 .rubric-chip{padding:3px 9px;border-radius:var(--r-control);border:var(--hairline-w) solid var(--sep-strong);background:var(--bg-grouped);color:var(--ink-2);font-size:var(--fs-cap);font-weight:600;cursor:pointer;transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease)}
 .rubric-chip:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
 .sub-card.kbd-focus,tr.kbd-focus td{box-shadow:inset 0 0 0 2px var(--accent)}
+#rail-collapse-btn{margin-left:auto;flex-shrink:0}
+@media (max-width:1100px){#rail-collapse-btn{display:none}}
+@media (min-width:1101px){
+  body.rail-compact #rail{width:var(--rail-compact);align-items:center}
+  body.rail-compact #rail-brand span,body.rail-compact .rail-group,body.rail-compact .rail-item span,body.rail-compact .rail-foot span,body.rail-compact .rail-version{display:none}
+  body.rail-compact #rail-brand{flex-direction:column;gap:var(--sp-2);padding-left:0;padding-right:0}
+  body.rail-compact #rail-collapse-btn{margin-left:0}
+  body.rail-compact .rail-item{justify-content:center;padding:var(--sp-2)}
+  body.rail-compact .rail-badge{position:absolute;top:2px;right:2px;margin:0;min-width:14px;height:14px;font-size:.55rem;padding:0 3px}
+}
+.data-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);align-items:start}
+@media (max-width:980px){.data-grid{grid-template-columns:1fr}}
 </style>
 <script src="js/boot/async-css.js"></script>
 </head>
@@ -980,6 +992,7 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
     <div id="rail-brand">
       <img src="icon-192.png" alt="">
       <span>Abhyas<small class="sub">Admin console</small></span>
+      <button type="button" class="icon-btn sm" id="rail-collapse-btn" data-on-click="UI.railCollapse()" aria-label="Collapse sidebar" aria-pressed="false" title="Collapse sidebar"><i class="ph ph-sidebar-simple"></i></button>
     </div>
 
     <div id="rail-nav"></div>
@@ -1103,35 +1116,47 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
           <button class="metric" data-on-click="PAYMENTS.filterBy('rejected')"><div class="v" id="st-rejected">0</div><div class="l">Rejected</div></button>
         </div>
 
-        <div class="section-head"><h2>Growth</h2><span class="hint">Last 30 days, Nepal time</span></div>
-        <div class="panel" id="trend-panel"><div class="skeleton sk-80"></div><div class="skeleton sk-60"></div></div>
-
-        <div class="section-head"><h2>Cohort weak-topic heatmap</h2><span class="hint">Chapters ranked by student error rate</span></div>
-        <div class="panel">
-          <div class="toolbar">
-            <select class="select" id="cohort-level" data-on-change="COHORT_HM.render()" aria-label="Filter cohort level"><option value="">All levels</option></select>
-            <input class="input search" type="search" id="cohort-search" placeholder="Filter chapters" data-on-input="COHORT_HM.render()" aria-label="Search cohort chapters">
-            <button class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="COHORT_HM.exportCSV()"><i class="ph ph-download-simple"></i> CSV</button>
-          </div>
-          <div id="cohort-heatmap" class="cohort-hm"><div class="skeleton sk-80"></div><div class="skeleton sk-60"></div></div>
+        <div class="tabbar mb4" id="dash-tabs" role="tablist">
+          <button type="button" class="active" data-tab="trends" role="tab" aria-selected="true" aria-controls="dash-tab-trends" data-on-click="DASH_TABS.show('trends')">Growth &amp; revenue</button>
+          <button type="button" data-tab="heatmap" role="tab" aria-selected="false" aria-controls="dash-tab-heatmap" tabindex="-1" data-on-click="DASH_TABS.show('heatmap')">Cohort heatmap</button>
+          <button type="button" data-tab="missed" role="tab" aria-selected="false" aria-controls="dash-tab-missed" tabindex="-1" data-on-click="DASH_TABS.show('missed')">Most-missed</button>
         </div>
 
-        <div class="section-head"><h2>Most-missed questions</h2><span class="hint">Across every student's recent attempts</span></div>
-        <div class="panel">
-          <div class="toolbar">
-            <select class="select" id="miss-level" aria-label="Level"><option value="">All levels</option></select>
-            <select class="select" id="miss-chapter" aria-label="Chapter"><option value="">All chapters</option></select>
-            <label class="inline">From <input class="input" type="date" id="miss-from"></label>
-            <label class="inline">To <input class="input" type="date" id="miss-to"></label>
-            <label class="inline">Min attempts <input class="input" type="number" id="miss-min" value="3" min="1" style="width:4.5rem"></label>
-            <select class="select" id="miss-limit" aria-label="How many">
-              <option value="20">Top 20</option><option value="50">Top 50</option><option value="100">Top 100</option>
-            </select>
-            <button class="btn btn-primary btn-sm" data-on-click="MISSED.load()"><i class="ph ph-funnel"></i> Apply</button>
-            <button class="btn btn-quiet btn-sm" data-on-click="MISSED.clearFilters()">Reset</button>
-            <button class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="MISSED.exportCSV()"><i class="ph ph-download-simple"></i> CSV</button>
+        <div id="dash-tab-trends" role="tabpanel">
+          <div class="section-head"><h2>Growth</h2><span class="hint">Last 30 days, Nepal time</span></div>
+          <div class="panel" id="trend-panel"><div class="skeleton sk-80"></div><div class="skeleton sk-60"></div></div>
+        </div>
+
+        <div id="dash-tab-heatmap" role="tabpanel" hidden>
+          <div class="section-head"><h2>Cohort weak-topic heatmap</h2><span class="hint">Chapters ranked by student error rate</span></div>
+          <div class="panel">
+            <div class="toolbar">
+              <select class="select" id="cohort-level" data-on-change="COHORT_HM.render()" aria-label="Filter cohort level"><option value="">All levels</option></select>
+              <input class="input search" type="search" id="cohort-search" placeholder="Filter chapters" data-on-input="COHORT_HM.render()" aria-label="Search cohort chapters">
+              <button class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="COHORT_HM.exportCSV()"><i class="ph ph-download-simple"></i> CSV</button>
+            </div>
+            <div id="cohort-heatmap" class="cohort-hm"><div class="skeleton sk-80"></div><div class="skeleton sk-60"></div></div>
           </div>
-          <div id="missed-list" class="stack2"></div>
+        </div>
+
+        <div id="dash-tab-missed" role="tabpanel" hidden>
+          <div class="section-head"><h2>Most-missed questions</h2><span class="hint">Across every student's recent attempts</span></div>
+          <div class="panel">
+            <div class="toolbar">
+              <select class="select" id="miss-level" aria-label="Level"><option value="">All levels</option></select>
+              <select class="select" id="miss-chapter" aria-label="Chapter"><option value="">All chapters</option></select>
+              <label class="inline">From <input class="input" type="date" id="miss-from"></label>
+              <label class="inline">To <input class="input" type="date" id="miss-to"></label>
+              <label class="inline">Min attempts <input class="input" type="number" id="miss-min" value="3" min="1" style="width:4.5rem"></label>
+              <select class="select" id="miss-limit" aria-label="How many">
+                <option value="20">Top 20</option><option value="50">Top 50</option><option value="100">Top 100</option>
+              </select>
+              <button class="btn btn-primary btn-sm" data-on-click="MISSED.load()"><i class="ph ph-funnel"></i> Apply</button>
+              <button class="btn btn-quiet btn-sm" data-on-click="MISSED.clearFilters()">Reset</button>
+              <button class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="MISSED.exportCSV()"><i class="ph ph-download-simple"></i> CSV</button>
+            </div>
+            <div id="missed-list" class="stack2"></div>
+          </div>
         </div>
       </section>
 
@@ -1478,54 +1503,56 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
       <section class="view" id="view-data" aria-label="Data and upkeep">
         <div class="page-head"><div><h2>Data &amp; upkeep</h2><p>Import student progress, prune backups, trim logs and lock down old screenshots.</p></div></div>
 
-        <div class="panel">
-          <div class="panel-hd"><div><h2>Import student progress</h2><div class="sub">Preview first — it reports exactly what would change without touching anything.</div></div></div>
-          <label class="file-drop" for="imp-file">
-            <input type="file" id="imp-file" accept="application/json,.json" data-on-change="IMPORT.onFilePicked()">
-            <i class="ph ph-file-arrow-up fd-icon"></i>
-            <span class="fd-main" id="imp-file-name">Drop a .json export here, or choose a file</span>
-            <span class="fd-sub">Exported from a student's device</span>
-          </label>
-          <div class="field mt4">
-            <label for="imp-json">Or paste the JSON</label>
-            <textarea class="textarea mono" id="imp-json" style="min-height:96px;font-size:var(--fs-foot)" placeholder='{"records":[{"username":"alice","data":{}}]}'></textarea>
+        <div class="data-grid">
+          <div class="panel">
+            <div class="panel-hd"><div><h2>Import student progress</h2><div class="sub">Preview first — it reports exactly what would change without touching anything.</div></div></div>
+            <label class="file-drop" for="imp-file">
+              <input type="file" id="imp-file" accept="application/json,.json" data-on-change="IMPORT.onFilePicked()">
+              <i class="ph ph-file-arrow-up fd-icon"></i>
+              <span class="fd-main" id="imp-file-name">Drop a .json export here, or choose a file</span>
+              <span class="fd-sub">Exported from a student's device</span>
+            </label>
+            <div class="field mt4">
+              <label for="imp-json">Or paste the JSON</label>
+              <textarea class="textarea mono" id="imp-json" style="min-height:96px;font-size:var(--fs-foot)" placeholder='{"records":[{"username":"alice","data":{}}]}'></textarea>
+            </div>
+            <div class="field">
+              <label for="imp-mode">What to do</label>
+              <select class="select" id="imp-mode">
+                <option value="preview">Preview only — change nothing</option>
+                <option value="merge">Merge into existing progress</option>
+                <option value="replace">Replace existing progress (backed up first)</option>
+              </select>
+            </div>
+            <div class="flex g2">
+              <button class="btn btn-primary" data-on-click="IMPORT.run()"><i class="ph ph-play"></i> Run</button>
+              <button class="btn btn-quiet" data-on-click="IMPORT.clear()">Clear</button>
+            </div>
+            <div id="imp-result" class="mt3"></div>
           </div>
-          <div class="field">
-            <label for="imp-mode">What to do</label>
-            <select class="select" id="imp-mode">
-              <option value="preview">Preview only — change nothing</option>
-              <option value="merge">Merge into existing progress</option>
-              <option value="replace">Replace existing progress (backed up first)</option>
-            </select>
-          </div>
-          <div class="flex g2">
-            <button class="btn btn-primary" data-on-click="IMPORT.run()"><i class="ph ph-play"></i> Run</button>
-            <button class="btn btn-quiet" data-on-click="IMPORT.clear()">Clear</button>
-          </div>
-          <div id="imp-result" class="mt3"></div>
-        </div>
 
-        <div class="panel">
-          <div class="panel-hd">
-            <div><h2>Upkeep</h2><div class="sub">These delete data. Each one asks before it runs.</div></div>
-          </div>
-          <div class="maint">
-            <div class="info"><div class="t">Prune old progress backups</div><div class="d">Deletes backup rows older than the cutoff. Newer ones stay.</div></div>
-            <div class="field num"><label for="maint-backup-days">Keep days</label><input class="input" type="number" id="maint-backup-days" value="30" min="1" max="3650"></div>
-            <button class="btn btn-secondary" data-on-click="MAINTENANCE.pruneOldBackups()">Prune</button>
-          </div>
-          <div class="maint">
-            <div class="info"><div class="t">Delete all progress backups</div><div class="d">Removes every pre-replace snapshot. This cannot be undone.</div></div>
-            <button class="btn btn-danger" data-on-click="MAINTENANCE.clearAllBackups()">Delete all</button>
-          </div>
-          <div class="maint">
-            <div class="info"><div class="t">Trim activity log</div><div class="d">Keeps the most recent rows and deletes the rest.</div></div>
-            <div class="field num"><label for="maint-logs-keep">Keep rows</label><input class="input" type="number" id="maint-logs-keep" value="5000" min="100" max="100000"></div>
-            <button class="btn btn-secondary" data-on-click="MAINTENANCE.trimLogs()">Trim</button>
-          </div>
-          <div class="maint">
-            <div class="info"><div class="t">Make old payment screenshots private</div><div class="d">Screenshots before v1.02 were shared with anyone holding the link. This pulls each one back to private; this console can still open them.</div></div>
-            <button class="btn btn-secondary" data-on-click="MAINTENANCE.revokeScreenshotSharing()">Make private</button>
+          <div class="panel">
+            <div class="panel-hd">
+              <div><h2>Upkeep</h2><div class="sub">These delete data. Each one asks before it runs.</div></div>
+            </div>
+            <div class="maint">
+              <div class="info"><div class="t">Prune old progress backups</div><div class="d">Deletes backup rows older than the cutoff. Newer ones stay.</div></div>
+              <div class="field num"><label for="maint-backup-days">Keep days</label><input class="input" type="number" id="maint-backup-days" value="30" min="1" max="3650"></div>
+              <button class="btn btn-secondary" data-on-click="MAINTENANCE.pruneOldBackups()">Prune</button>
+            </div>
+            <div class="maint">
+              <div class="info"><div class="t">Delete all progress backups</div><div class="d">Removes every pre-replace snapshot. This cannot be undone.</div></div>
+              <button class="btn btn-danger" data-on-click="MAINTENANCE.clearAllBackups()">Delete all</button>
+            </div>
+            <div class="maint">
+              <div class="info"><div class="t">Trim activity log</div><div class="d">Keeps the most recent rows and deletes the rest.</div></div>
+              <div class="field num"><label for="maint-logs-keep">Keep rows</label><input class="input" type="number" id="maint-logs-keep" value="5000" min="100" max="100000"></div>
+              <button class="btn btn-secondary" data-on-click="MAINTENANCE.trimLogs()">Trim</button>
+            </div>
+            <div class="maint">
+              <div class="info"><div class="t">Make old payment screenshots private</div><div class="d">Screenshots before v1.02 were shared with anyone holding the link. This pulls each one back to private; this console can still open them.</div></div>
+              <button class="btn btn-secondary" data-on-click="MAINTENANCE.revokeScreenshotSharing()">Make private</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1585,8 +1612,11 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
         </div>
 
         <div class="panel" id="lks-panel">
-          <div class="panel-hd"><div><h2>Loksewa mark scheme</h2></div></div>
-          <p class="t-foot mb3">How the <b>daily paper</b> is built and how <b>marks by group</b> are shown on the results of the weekly test, the daily paper and the hourly 50. Enter the groups and their marks from the PSC syllabus. Each group draws its questions from the chapters you tick, taking turns between chapters. If nothing is saved, the daily paper is 25 General Knowledge + 50 Level 7 Civil Engineering.</p>
+          <div class="panel-hd">
+            <div><h2>Loksewa mark scheme</h2></div>
+            <div class="acts"><button type="button" class="btn btn-secondary btn-sm" id="lks-gandaki-btn" data-perm="settings_manage" data-on-click="LKS_ADMIN.applyGandakiPreset()"><i class="ph ph-scales"></i> Gandaki Civil First (100m)</button></div>
+          </div>
+          <p class="t-foot mb3">How the <b>daily paper</b> is built and how <b>marks by group</b> are shown on the results of the weekly test, the daily paper and the hourly 50. Enter the groups and their marks from the PSC syllabus. If nothing is saved, the daily paper defaults to Gandaki PPSC Paper I: 25 General Awareness + 25 IQ + 50 Level 7 Civil Engineering (90 min, −20%).</p>
           <div id="lks-rows"></div>
           <div class="flex between center wrap g2 mt2">
             <button class="btn btn-quiet btn-sm" data-on-click="LKS_ADMIN.addRow()"><i class="ph ph-plus"></i> Add a group</button>

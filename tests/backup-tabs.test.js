@@ -17,9 +17,9 @@ describe('Backup as tabs', () => {
   beforeAll(async () => { p = await bootPage(ROOT, 'user.html', { fetchReply: () => '[]' }); }, 120000);
   afterAll(() => p && p.close());
 
-  it('shows four tabs and exactly one panel', async () => {
+  it('shows five tabs and exactly one panel', async () => {
     await p.ev(`localStorage.removeItem('abhyas_data_tab'); UI.go('home'); UI.go('data'); BACKUP_TABS.show('backup');`);
-    expect(await p.ev(`document.querySelectorAll('#data-tabs button[role=tab]').length`)).toBe(4);
+    expect(await p.ev(`document.querySelectorAll('#data-tabs button[role=tab]').length`)).toBe(5);
     expect(await p.ev(visiblePanels)).toEqual(['data-tab-backup']);
     expect(await p.ev(`document.querySelector('#data-tabs button.active').dataset.tab`)).toBe('backup');
   });
@@ -48,6 +48,9 @@ describe('Backup as tabs', () => {
     await wait(300);
     expect(await p.ev(`document.querySelector('#data-tabs button.active').dataset.tab`)).toBe('recover');
     expect(await p.ev(visiblePanels)).toEqual(['data-tab-recover']);
+
+    await p.ev(`BACKUP_TABS.show('security')`);
+    expect(await p.ev(visiblePanels)).toEqual(['data-tab-security']);
   });
 
   it('keeps the real cards reachable on every tab', async () => {
@@ -55,6 +58,8 @@ describe('Backup as tabs', () => {
     expect(await p.ev(`!!document.getElementById('storage-card-body')`)).toBe(true);
     expect(await p.ev(`!!document.getElementById('recover-cloud')`)).toBe(true);
     expect(await p.ev(`!!document.getElementById('cloud-btn-row')`)).toBe(true);
+    expect(await p.ev(`!!document.getElementById('whats-new-card')`)).toBe(true);
+    expect(await p.ev(`!!document.getElementById('cloud-auto-toggle')`)).toBe(true);
   });
 });
 
@@ -138,7 +143,66 @@ describe('the sidebar leads with the run you left open', () => {
       const sec = document.querySelector('#sb-nav .sb-sec[data-group="practice"]');
       return { ids: [...sec.querySelectorAll('.sb-item')].map(b => b.id), chip: sec.querySelector('.sb-badge.busy') };
     })()`);
-    expect(out.ids).toEqual(['nav-online', 'nav-sprint', 'nav-psycho', 'nav-hourly', 'nav-weekly']);
+    expect(out.ids).toEqual(['nav-online', 'nav-sprint', 'nav-psycho', 'nav-subj-qotd', 'nav-weekly']);
     expect(out.chip).toBeFalsy();
+  });
+
+  it('consolidates the sidebar into 4 groups and persists desktop collapse', async () => {
+    const out = await p.ev(`(() => {
+      localStorage.removeItem('abhyas_sb_compact');
+      const groups = NAV.GROUPS.map(g => g.key);
+      const on = UI.sidebarCollapse(true);
+      const clsOn = document.body.classList.contains('sb-compact');
+      const storedOn = localStorage.getItem('abhyas_sb_compact');
+      const off = UI.sidebarCollapse(false);
+      const clsOff = document.body.classList.contains('sb-compact');
+      return { groups, on, clsOn, storedOn, off, clsOff };
+    })()`);
+    expect(out.groups).toEqual(['practice', 'written', 'review', 'tools']);
+    expect(out.on).toBe(true);
+    expect(out.clsOn).toBe(true);
+    expect(out.storedOn).toBe('1');
+    expect(out.off).toBe(false);
+    expect(out.clsOff).toBe(false);
+  });
+});
+
+describe('Daily & hourly merge and PDF viewer controls', () => {
+  let p;
+  beforeAll(async () => { p = await bootPage(ROOT, 'user.html', { fetchReply: () => '[]' }); }, 120000);
+  afterAll(() => p && p.close());
+
+  it('switches between daily and hourly tabs and supports UI.go("hourly") alias', async () => {
+    await p.ev(`UI.go('subj-qotd'); DAILY_TABS.show('daily');`);
+    expect(await p.ev(`document.getElementById('daily-tab-daily').hidden`)).toBe(false);
+    expect(await p.ev(`document.getElementById('daily-tab-hourly').hidden`)).toBe(true);
+
+    await p.ev(`UI.go('hourly')`);
+    expect(await p.ev(`UI.cur`)).toBe('subj-qotd');
+    expect(await p.ev(`document.querySelector('#daily-tabs button.active').dataset.tab`)).toBe('hourly');
+    expect(await p.ev(`document.getElementById('daily-tab-hourly').hidden`)).toBe(false);
+    expect(await p.ev(`!!document.getElementById('hourly-lv-iq')`)).toBe(true);
+  });
+
+  it('mounts upgraded PDF viewer controls (thumbnails, zoom presets, reading theme, shortcuts)', async () => {
+    await p.ev(`PDFVIEW.open({ title: 'Test PDF', base64: '' })`);
+    const out = await p.ev(`(() => {
+      const root = document.querySelector('.pdfv');
+      const has = {
+        thumbs: !!root.querySelector('[data-a="thumbs"]'),
+        theme: !!root.querySelector('[data-a="theme"]'),
+        zoomsel: !!root.querySelector('[data-el="zoomsel"]'),
+        help: !!root.querySelector('[data-a="help"]')
+      };
+      root.querySelector('[data-a="theme"]').click();
+      const themeAfter = root.classList.contains('theme-sepia');
+      root.querySelector('[data-a="help"]').click();
+      const helpOpen = !root.querySelector('[data-el="help"]').hidden;
+      PDFVIEW.close();
+      return { has, themeAfter, helpOpen };
+    })()`);
+    expect(out.has).toEqual({ thumbs: true, theme: true, zoomsel: true, help: true });
+    expect(out.themeAfter).toBe(true);
+    expect(out.helpOpen).toBe(true);
   });
 });

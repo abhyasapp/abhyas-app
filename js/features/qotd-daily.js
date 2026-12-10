@@ -117,6 +117,16 @@ window.QOTD_DAILY = (function () {
   function chapterOf(ref) {
     try { return ChapterData.chapterName(ref.lv, ref.ch); } catch (e) { return 'Chapter ' + ref.ch; }
   }
+  function syllabusTag(ref) {
+    const lv = levelOf(ref);
+    if (lv === 'gk') return 'Gandaki Paper I \u00b7 Part I (General Awareness \u00b7 25m)';
+    if (lv === 'iq') return 'Gandaki Paper I \u00b7 Part I (General Ability / IQ \u00b7 25m)';
+    if (lv === 'level7' && typeof window.loksewaTopicMatch === 'function') {
+      const m = window.loksewaTopicMatch(chapterOf(ref) + ' ' + String(ref.ch || ''));
+      if (m) return 'Gandaki Paper I \u00b7 Part II (' + m.name + ' \u00b7 ' + m.marks + 'm)';
+    }
+    return lv === 'level7' ? 'Gandaki Paper I \u00b7 Part II (Technical)' : '';
+  }
 
   /* The daily answer is an answer like any other: it moves the totals, the per-question stats,
      the coverage bits, the practice history and the miss list, through the same functions the
@@ -154,14 +164,16 @@ window.QOTD_DAILY = (function () {
       + '<b>' + String.fromCharCode(65 + i) + ')</b><span>' + esc(String(text)) + '</span></button>';
   }
 
-  /* The page is already titled "Question of the day", so the card is headed by
+  /* The page is already titled "Daily & hourly", so the card is headed by
      the chapter it comes from: repeating the page title was the duplicate. */
   function cardHtml(got) {
     const q = got.q;
+    const syl = syllabusTag(got.ref);
+    const meta = [syl, q.topic].filter(Boolean).join(' \u00b7 ');
     return '<section class="card" id="qotd-daily-card">'
       + '<div class="card-hd"><h3><i class="ph ph-sun-horizon"></i> ' + esc(chapterOf(got.ref)) + '</h3>'
       + '<span class="ctag ta">One question</span></div>'
-      + (q.topic ? '<div class="t-foot" style="margin-bottom:.35rem">' + esc(q.topic) + '</div>' : '')
+      + (meta ? '<div class="t-foot" style="margin-bottom:.35rem">' + esc(meta) + '</div>' : '')
       + '<p style="font-size:.85rem;line-height:1.55;margin:0 0 .5rem">' + esc(q.q) + '</p>'
       + ((q.options || []).length ? '<div role="group" aria-label="Answer options">' + q.options.map(optHtml).join('') + '</div>' : '')
       + '<p class="t-foot" style="margin:.5rem 0 0">Tap an answer. Same question all day, a new one tomorrow.</p>'
@@ -173,6 +185,7 @@ window.QOTD_DAILY = (function () {
   function letter(i) { return (typeof i === 'number' && i >= 0) ? String.fromCharCode(65 + i) : ''; }
   function doneHtml(got, rec) {
     const q = got.q;
+    const syl = syllabusTag(got.ref);
     const correct = (typeof q.correct === 'number') ? q.correct : null;
     const chosen = (typeof rec.chosen === 'number') ? rec.chosen : null;
     const chip = rec.ok === true ? '<span class="ctag tg"><i class="ph ph-check"></i> Correct</span>'
@@ -185,6 +198,7 @@ window.QOTD_DAILY = (function () {
     const why = q.explanation ? ' ' + String(q.explanation) : '';
     return '<section class="card" id="qotd-daily-done">'
       + '<div class="card-hd"><h3><i class="ph ph-sun-horizon"></i> ' + esc(chapterOf(got.ref)) + '</h3>' + chip + '</div>'
+      + (syl ? '<div class="t-cap" style="margin-bottom:.25rem">' + esc(syl) + '</div>' : '')
       /* role=status: after the tap the verdict and its reason are the only thing that changed. */
       + '<p role="status" style="font-size:.78rem;line-height:1.5;color:var(--ink-2);margin:.3rem 0 0">'
       + esc(line + why) + '</p>'

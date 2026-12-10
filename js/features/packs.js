@@ -156,19 +156,66 @@ const PACKS = {
     try { if (typeof _save === 'function') _save(this.HASH_KEY, this._hashes); } catch (e) { /* cosmetic */ }
   },
 
-  /* Measure only what is on the device, so a pack's size never invents data for
-     sets that were never downloaded. Results are cached for the session. */
+  _q: '',
+  _lv: '',
+  _st: '',
+
+  setQuery(q) {
+    this._q = String(q || '').trim();
+    this._renderListOnly();
+  },
+  setLevel(lv) {
+    this._lv = String(lv || '');
+    this._renderListOnly();
+  },
+  setStatus(st) {
+    this._st = String(st || '');
+    this._renderListOnly();
+  },
+  clearFilters() {
+    this._q = ''; this._lv = ''; this._st = '';
+    const qEl = document.getElementById('packs-search'); if (qEl) qEl.value = '';
+    const lvEl = document.getElementById('packs-lv-filter'); if (lvEl) lvEl.value = '';
+    const stEl = document.getElementById('packs-st-filter'); if (stEl) stEl.value = '';
+    this._renderListOnly();
+  },
+  filterRows(rows, q, lv, st) {
+    const query = String(q || '').trim().toLowerCase();
+    return (Array.isArray(rows) ? rows : []).filter(r => {
+      if (lv && r.lv !== lv) return false;
+      if (st === 'saved' && !r.cached) return false;
+      if (st === 'missing' && r.missing === 0) return false;
+      if (query) {
+        const hay = (r.name + ' ' + r.level + ' ' + r.ch + ' ' + r.id).toLowerCase();
+        if (hay.indexOf(query) === -1) return false;
+      }
+      return true;
+    });
+  },
+
+  /* Measure only what is on the device in bounded parallel chunks (~10x faster on large caches). */
   async measure(keys){
     const out = new Map();
-    for (const k of keys) {
+    const list = Array.isArray(keys) ? keys : [];
+    const miss = [];
+    for (const k of list) {
       const hit = this._sizes.get(k);
-      if (hit != null) { out.set(k, hit); continue; }
-      let v;
-      try { v = await QDB.get(k); } catch (e) { v = null; }
-      if (v == null) continue;
-      const n = this._bytes(v);
-      this._sizes.set(k, n);
-      out.set(k, n);
+      if (hit != null) out.set(k, hit);
+      else miss.push(k);
+    }
+    const STEP = 12;
+    for (let i = 0; i < miss.length; i += STEP) {
+      const chunk = miss.slice(i, i + STEP);
+      const vals = await Promise.all(chunk.map(k => {
+        try { return QDB.get(k).catch(() => null); } catch (e) { return Promise.resolve(null); }
+      }));
+      chunk.forEach((k, idx) => {
+        const v = vals[idx];
+        if (v == null) return;
+        const n = this._bytes(v);
+        this._sizes.set(k, n);
+        out.set(k, n);
+      });
     }
     return out;
   },
@@ -198,7 +245,7 @@ const PACKS = {
         : (dlKnown === missing ? bytes + dl
         : (avg > 0 ? Math.round(bytes + missing * avg) : null));
       return {
-        id: p.id, name: p.name, lv: p.lv, level: p.level, total: p.refs.length,
+        id: p.id, ch: p.ch, name: p.name, lv: p.lv, level: p.level, total: p.refs.length,
         cached, missing, bytes,
         dl: (missing && dlKnown === missing) ? dl : null,
         est
@@ -217,26 +264,23 @@ const PACKS = {
     return { rows, measured, avg, totalBytes, totalSets, cachedSets, missingSets, dlAll, estAll };
   },
 
-  async render(){
-    const box = document.getElementById(this.SLOT);
-    if (!box) return;
-    let s;
-    try { s = await this.stats(); }
-    catch (e) { window.warnCaught && window.warnCaught('js/features/packs.js', e); return; }
-    if (!s.rows.length) { box.innerHTML = ''; return; }
+  _lastStats: null,
 
-    const tag = s.cachedSets === s.totalSets
-      ? '<span class="ctag tg">' + esc(PACK_T('All saved')) + '</span>'
-      : s.cachedSets
-      ? '<span class="ctag ta">' + esc(PACK_T('{n} of {m} sets saved', { n: s.cachedSets, m: s.totalSets })) + '</span>'
-      : '<span class="ctag tr">' + esc(PACK_T('Nothing saved yet')) + '</span>';
+  _renderListOnly(){
+    const listBox = document.getElementById('packs-list-body');
+    const s = this._lastStats;
+    if (!listBox || !s) return;
 
-    const sizeLine = s.measured
-      ? esc(PACK_T('{size} on this device', { size: this.fmt(s.totalBytes) })) +
-        (s.estAll > s.totalBytes ? ' · ' + esc(PACK_T('{size} for everything', { size: '≈ ' + this.fmt(s.estAll) })) : '')
-      : s.dlAll != null
-      ? esc(PACK_T('{size} to download everything', { size: '≈ ' + this.fmt(s.dlAll) }))
-      : esc(PACK_T('Sizes appear after the first download'));
+    const filtered = this.filterRows(s.rows, this._q, this._lv, this._st);
+    if (!filtered.length) {
+      listBox.innerHTML =
+        '<div class="empty">' +
+          '<div class="empty-i"><i class="ph ph-funnel-x"></i></div>' +
+          '<p>' + esc(PACK_T('No chapters match these filters.')) + '</p>' +
+          '<button class="btn btn-sm btn-quiet u-mt-2" type="button" data-on-click="PACKS.clearFilters()">' + esc(PACK_T('Show all chapters')) + '</button>' +
+        '</div>';
+      return;
+    }
 
     let lastLevel = '';
     const levelStats = new Map();
@@ -245,7 +289,8 @@ const PACKS = {
       cur.missing += r.missing; cur.total += r.total; cur.cached += r.cached;
       levelStats.set(r.lv, cur);
     });
-    const rows = s.rows.map(r => {
+
+    listBox.innerHTML = filtered.map(r => {
       let head = '';
       if (r.level !== lastLevel) {
         lastLevel = r.level;
@@ -289,16 +334,70 @@ const PACKS = {
           '<div class="t-foot" id="pack-status-' + esc(r.id) + '" aria-live="polite"></div>' +
         '</div>';
     }).join('');
+  },
 
-    box.innerHTML =
-      '<div class="card">' +
-        '<div class="card-hd"><h3><i class="ph ph-package"></i> ' + esc(PACK_T('Subject packs')) + '</h3>' + tag + '</div>' +
-        '<p class="t-foot packs-lead">' +
-          esc(PACK_T('Take a whole subject with you: download it once, and each later visit only fetches what is missing and replaces sets that changed.')) +
-        '</p>' +
-        '<div class="t-foot u-mb-2">' + sizeLine + '</div>' +
-        '<div>' + rows + '</div>' +
-      '</div>';
+  async render(){
+    const box = document.getElementById(this.SLOT);
+    if (!box) return;
+    let s;
+    try { s = await this.stats(); }
+    catch (e) { window.warnCaught && window.warnCaught('js/features/packs.js', e); return; }
+    if (!s.rows.length) { box.innerHTML = ''; return; }
+    this._lastStats = s;
+
+    const tagText = s.cachedSets === s.totalSets
+      ? PACK_T('All saved')
+      : s.cachedSets
+      ? PACK_T('{n} of {m} sets saved', { n: s.cachedSets, m: s.totalSets })
+      : PACK_T('Nothing saved yet');
+    const tagCls = s.cachedSets === s.totalSets ? 'ctag tg' : s.cachedSets ? 'ctag ta' : 'ctag tr';
+
+    const sizeLine = s.measured
+      ? esc(PACK_T('{size} on this device', { size: this.fmt(s.totalBytes) })) +
+        (s.estAll > s.totalBytes ? ' · ' + esc(PACK_T('{size} for everything', { size: '≈ ' + this.fmt(s.estAll) })) : '')
+      : s.dlAll != null
+      ? esc(PACK_T('{size} to download everything', { size: '≈ ' + this.fmt(s.dlAll) }))
+      : esc(PACK_T('Sizes appear after the first download'));
+
+    const lvOptions = [];
+    const seenLv = new Set();
+    s.rows.forEach(r => {
+      if (seenLv.has(r.lv)) return;
+      seenLv.add(r.lv);
+      lvOptions.push({ lv: r.lv, label: r.level });
+    });
+
+    const hasShell = !!document.getElementById('packs-list-body');
+    if (!hasShell) {
+      box.innerHTML =
+        '<div class="card">' +
+          '<div class="card-hd"><h3><i class="ph ph-package"></i> ' + esc(PACK_T('Subject packs')) + '</h3><span id="packs-summary-tag" class="' + tagCls + '">' + esc(tagText) + '</span></div>' +
+          '<p class="t-foot packs-lead">' +
+            esc(PACK_T('Download specific chapters you need right now, or check a saved chapter for updates (only changed sets are fetched).')) +
+          '</p>' +
+          '<div class="t-foot u-mb-2" id="packs-size-line">' + sizeLine + '</div>' +
+          '<div class="toolbar packs-toolbar">' +
+            '<input type="search" id="packs-search" placeholder="' + esc(PACK_T('Search chapter…')) + '" aria-label="' + esc(PACK_T('Search chapter')) + '" value="' + esc(this._q) + '" data-on-input="PACKS.setQuery(this.value)">' +
+            '<select id="packs-lv-filter" aria-label="' + esc(PACK_T('Filter by level')) + '" data-on-change="PACKS.setLevel(this.value)">' +
+              '<option value="">' + esc(PACK_T('All levels')) + '</option>' +
+              lvOptions.map(o => '<option value="' + esc(o.lv) + '"' + (this._lv === o.lv ? ' selected' : '') + '>' + esc(o.label) + '</option>').join('') +
+            '</select>' +
+            '<select id="packs-st-filter" aria-label="' + esc(PACK_T('Filter by download status')) + '" data-on-change="PACKS.setStatus(this.value)">' +
+              '<option value=""' + (this._st === '' ? ' selected' : '') + '>' + esc(PACK_T('All chapters')) + '</option>' +
+              '<option value="saved"' + (this._st === 'saved' ? ' selected' : '') + '>' + esc(PACK_T('Saved on device')) + '</option>' +
+              '<option value="missing"' + (this._st === 'missing' ? ' selected' : '') + '>' + esc(PACK_T('Needs download')) + '</option>' +
+            '</select>' +
+          '</div>' +
+          '<div id="packs-list-body"></div>' +
+        '</div>';
+    } else {
+      const tEl = document.getElementById('packs-summary-tag');
+      if (tEl) { tEl.className = tagCls; tEl.textContent = tagText; }
+      const sEl = document.getElementById('packs-size-line');
+      if (sEl) sEl.innerHTML = sizeLine;
+    }
+
+    this._renderListOnly();
   },
 
   async syncLevel(lv){
@@ -404,6 +503,7 @@ const PACKS = {
     this._note(scope, msg);
     toast(PACK_T('📦 {msg}', { msg }), failed ? 7000 : 4000);
     await this.render();
+    try { if (typeof CACHE !== 'undefined' && CACHE._paintSummary) CACHE._paintSummary(); } catch (e) { /* optional */ }
     return { added, updated, unchanged, failed, total };
   },
 
@@ -432,6 +532,7 @@ const PACKS = {
     this._forget(have);
     toast(PACK_T('🗑 Removed {n} sets from {name}', { n: have.length, name: pack.name }));
     await this.render();
+    try { if (typeof CACHE !== 'undefined' && CACHE._paintSummary) CACHE._paintSummary(); } catch (e) { /* optional */ }
   }
 };
 

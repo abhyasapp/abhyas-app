@@ -127,9 +127,10 @@ const PSYNC = {
       const json = JSON.stringify(this._syncPayloadForServer({ noLog: true }));      // keep the last-chance send small
       if(json.length > this._SYNC_PAYLOAD_CEILING) return;
       const body = JSON.stringify({ action:'saveProgress', username: S.user.username, token: S.user.token, data: json, baseUpdatedAt: this._rev() });
-      const url = (typeof ABHYAS_CONFIG !== 'undefined' && ABHYAS_CONFIG && ABHYAS_CONFIG.SUPABASE_URL)
+      const rawUrl = (typeof ABHYAS_CONFIG !== 'undefined' && ABHYAS_CONFIG && ABHYAS_CONFIG.SUPABASE_URL)
         ? ABHYAS_CONFIG.SUPABASE_URL
         : APPS;
+      const url = (typeof abhyasProxyUrl === 'function') ? abhyasProxyUrl(rawUrl) : rawUrl;
       if(navigator.sendBeacon) {
         navigator.sendBeacon(url, new Blob([body], {type:'text/plain'}));
       }

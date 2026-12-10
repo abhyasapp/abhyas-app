@@ -1,3 +1,4 @@
+import { JSDOM } from 'jsdom';
 import { describe, it, expect } from 'vitest';
 import { loadGlobals } from './helpers/load-globals.js';
 
@@ -32,5 +33,24 @@ describe('backend routing', () => {
     expect(Object.isFrozen(g.ABHYAS_CONFIG)).toBe(true);
     expect(g.ABHYAS_CONFIG.SUPABASE_URL).toMatch(/^https:\/\//);
     expect(g.ABHYAS_CONFIG.GAS_URL).toMatch(/^https:\/\/script\.google\.com\//);
+  });
+  it('passes backend URLs through unchanged without the proxy meta tag', () => {
+    expect(g.abhyasHasProxy()).toBe(false);
+    expect(g.abhyasProxyUrl(g.ABHYAS_CONFIG.SUPABASE_URL)).toBe(g.ABHYAS_CONFIG.SUPABASE_URL);
+    expect(g.abhyasProxyUrl(g.ABHYAS_CONFIG.GAS_URL + '?action=getPublicInfo')).toBe(
+      g.ABHYAS_CONFIG.GAS_URL + '?action=getPublicInfo'
+    );
+  });
+  it('rewrites Supabase and GAS URLs to /api/proxy when proxy meta tag is present', () => {
+    const dom = new JSDOM('<!doctype html><html><head><meta name="abhyas-proxy" content="1"></head><body></body></html>');
+    const pg = loadGlobals(['js/core/config.js'], { document: dom.window.document, window: dom.window });
+    expect(pg.abhyasHasProxy()).toBe(true);
+    expect(pg.abhyasProxyUrl(pg.ABHYAS_CONFIG.SUPABASE_URL)).toBe('/api/proxy');
+    expect(pg.abhyasProxyUrl(pg.ABHYAS_CONFIG.SUPABASE_URL + '?action=getFile&id=1')).toBe('/api/proxy?action=getFile&id=1');
+    expect(pg.abhyasProxyUrl(pg.ABHYAS_CONFIG.GAS_URL)).toBe('/api/proxy?__target=gas');
+    expect(pg.abhyasProxyUrl(pg.ABHYAS_CONFIG.GAS_URL + '?action=verifyEmail')).toBe('/api/proxy?action=verifyEmail&__target=gas');
+    expect(pg.abhyasProxyUrl('https://cdn.jsdelivr.net/gh/abhyasapp/content@main/chapters-data.js')).toBe(
+      'https://cdn.jsdelivr.net/gh/abhyasapp/content@main/chapters-data.js'
+    );
   });
 });

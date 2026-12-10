@@ -26,7 +26,10 @@ async function pingSupabase(timeoutMs = 5000) {
   try {
     const ctrl = new AbortController();
     const to = setTimeout(() => ctrl.abort(), timeoutMs);
-    await fetch(ABHYAS_CONFIG.SUPABASE_URL, {
+    const pingSupaUrl = (typeof abhyasProxyUrl === 'function')
+      ? abhyasProxyUrl(ABHYAS_CONFIG.SUPABASE_URL)
+      : ABHYAS_CONFIG.SUPABASE_URL;
+    await fetch(pingSupaUrl, {
       method: 'GET',
       signal: ctrl.signal,
       cache: 'no-store'
@@ -43,7 +46,9 @@ async function pingBackend(gasUrl, timeoutMs = 12000) {
   try {
     const ctrl = new AbortController();
     const to = setTimeout(() => ctrl.abort(), timeoutMs);
-    const r = await fetch(`${gasUrl}?action=ping&_=${Date.now()}`, {
+    const rawUrl = `${gasUrl}?action=ping&_=${Date.now()}`;
+    const pingUrl = (typeof abhyasProxyUrl === 'function') ? abhyasProxyUrl(rawUrl) : rawUrl;
+    const r = await fetch(pingUrl, {
       signal: ctrl.signal, cache: 'no-store'
     });
     clearTimeout(to);
@@ -56,20 +61,32 @@ async function pingBackend(gasUrl, timeoutMs = 12000) {
 const GSI = {
   SRC: 'https://accounts.google.com/gsi/client',
   _p: null,
-  _inject() {
-    if (window.google && window.google.accounts) return;
-    if (document.querySelector('script[src="' + GSI.SRC + '"]')) return;
-    const s = document.createElement('script');
-    s.src = GSI.SRC; s.async = true; s.defer = true;
-    document.head.appendChild(s);
+  _inject(resolve) {
+    if (window.google && window.google.accounts) {
+      if (resolve) resolve(true);
+      return;
+    }
+    let s = document.querySelector('script[src="' + GSI.SRC + '"]');
+    if (!s) {
+      s = document.createElement('script');
+      s.src = GSI.SRC; s.async = true; s.defer = true;
+      document.head.appendChild(s);
+    }
+    if (!resolve) return;
+    let done = false;
+    const fin = (ok) => { if (!done) { done = true; resolve(!!ok); } };
+    s.addEventListener('load', () => fin(window.google && window.google.accounts), { once: true });
+    s.addEventListener('error', () => fin(false), { once: true });
+    setTimeout(() => fin(window.google && window.google.accounts), 8000);
   },
   whenNeeded() {
+    if (window.google && window.google.accounts) return Promise.resolve(true);
     if (GSI._p) return GSI._p;
     GSI._p = new Promise(resolve => {
-      const go = () => GSI._inject();
-      if (document.readyState === 'complete') { setTimeout(go, 0); return; }
-      window.addEventListener('load', () => setTimeout(go, 0), { once: true });
-      setTimeout(go, 2500);
+      GSI._inject(resolve);
+    }).then(ok => {
+      if (!ok) GSI._p = null;
+      return ok;
     });
     return GSI._p;
   }
@@ -204,7 +221,8 @@ async function _attemptFetch(url, opts, timeoutMs) {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(url, { ...(opts || {}), signal: controller.signal });
+    const fetchUrl = (typeof abhyasProxyUrl === 'function') ? abhyasProxyUrl(url) : url;
+    const res = await fetch(fetchUrl, { ...(opts || {}), signal: controller.signal });
     clearTimeout(timer);
     return res;
   } catch (err) {

@@ -46,37 +46,63 @@ function scorePaper(answers, questions, scope) {
   };
 }
 
+const GANDAKI_SYLLABUS = Object.freeze({
+  authority: 'Gandaki Province PSC',
+  service: 'Local Engineering Service, Civil Group, Officer Level 7',
+  paper1: {
+    marks: 100, minutes: 90, passMarks: 40, negativeRatio: LOKSEWA_NEGATIVE,
+    part1: {
+      title: 'General Awareness & General Ability Test',
+      marks: 50,
+      groups: [
+        { name: 'General Awareness & Contemporary Issues', marks: 25, level: 'gk' },
+        { name: 'General Ability Test (IQ)', marks: 25, level: 'iq' }
+      ]
+    },
+    part2: { title: 'General Technical Subject (Civil)', marks: 50, level: 'level7' }
+  },
+  paper2: { marks: 100, minutes: 180, passMarks: 40, shortCount: 4, shortMarks: 5, longCount: 8, longMarks: 10 }
+});
+
 const LEVEL7_TOPIC_MARKS = [
-  { name: 'Engineering Survey',       marks: 7, rank: 6, match: /survey/ },
-  { name: 'Construction Materials',   marks: 6, rank: 3, match: /construction material|building material/ },
-  { name: 'Geotechnical Engineering', marks: 6, rank: 5, match: /geotech|soil/ },
-  { name: 'Construction Management',  marks: 6, rank: 4, match: /construction manag|project manag/ },
-  { name: 'Structural Analysis',      marks: 5, rank: 10, match: /structur/ },
-  { name: 'Concrete Technology',      marks: 5, rank: 1, match: /concrete/ },
-  { name: 'Estimating and Costing',   marks: 5, rank: 2, match: /estimat|costing/ },
-  { name: 'Engineering Drawing',      marks: 4, rank: 7, match: /drawing|drafting/ },
-  { name: 'Engineering Economics',    marks: 3, rank: 8, match: /economic/ },
-  { name: 'Professional Practices',   marks: 3, rank: 9, match: /professional/ }
+  { name: 'Engineering Survey',                             marks: 7, rank: 6,  match: /survey/ },
+  { name: 'Construction Materials',                         marks: 6, rank: 3,  match: /construction material|building material/ },
+  { name: 'Geotechnical Engineering',                       marks: 6, rank: 5,  match: /geotech|soil/ },
+  { name: 'Construction Management',                        marks: 6, rank: 4,  match: /construction manag|project manag/ },
+  { name: 'Structural Engineering',                         marks: 5, rank: 10, match: /structur/ },
+  { name: 'Concrete Technology',                            marks: 5, rank: 1,  match: /concrete/ },
+  { name: 'Estimating, Costing, Specification & Valuation', marks: 5, rank: 2,  match: /estimat|costing/ },
+  { name: 'Engineering Drawing',                            marks: 4, rank: 7,  match: /drawing|drafting/ },
+  { name: 'Engineering Economics',                          marks: 3, rank: 8,  match: /economic/ },
+  { name: 'Professional Practices',                         marks: 3, rank: 9,  match: /professional/ }
 ];
 
 const _loksewaIdent = v => /^[A-Za-z0-9_.-]{1,40}$/.test(String(v));
 
+function loksewaTopicMatch(nameOrId) {
+  const n = ' ' + String(nameOrId == null ? '' : nameOrId).toLowerCase()
+    .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
+  const order = LEVEL7_TOPIC_MARKS.map((t, i) => i).sort((a, b) => LEVEL7_TOPIC_MARKS[a].rank - LEVEL7_TOPIC_MARKS[b].rank);
+  for (const i of order) {
+    if (LEVEL7_TOPIC_MARKS[i].match.test(n)) return Object.assign({ index: i }, LEVEL7_TOPIC_MARKS[i]);
+  }
+  return null;
+}
+
 function loksewaTopicScheme(chapters) {
   const list = (Array.isArray(chapters) ? chapters : []).filter(c => c && _loksewaIdent(c.id));
   if (!list.length) return null;
-  const norm = t => ' ' + String(t == null ? '' : t).toLowerCase()
-    .replace(/&/g, ' and ').replace(/[^a-z0-9]+/g, ' ').trim() + ' ';
-  const order = LEVEL7_TOPIC_MARKS.map((t, i) => i).sort((a, b) => LEVEL7_TOPIC_MARKS[a].rank - LEVEL7_TOPIC_MARKS[b].rank);
   const owner = {};
   list.forEach(c => {
-    const n = norm(c.name || c.id);
-    for (const i of order) {
-      if (LEVEL7_TOPIC_MARKS[i].match.test(n)) { owner[c.id] = i; break; }
-    }
+    const hitTopic = loksewaTopicMatch(c.name || c.id);
+    if (hitTopic) owner[c.id] = hitTopic.index;
   });
   const hit = new Set(Object.keys(owner).map(k => owner[k]));
   if (!hit.size) return null;
-  const groups = [{ key: 'g0', name: 'General Knowledge', marks: 25, level: 'gk', chapters: [] }];
+  const groups = [
+    { key: 'g0', name: 'General Awareness & Contemporary Issues', marks: 25, level: 'gk', chapters: [] },
+    { key: 'g1', name: 'General Ability Test (IQ)', marks: 25, level: 'iq', chapters: [] }
+  ];
   let spare = 0;
   LEVEL7_TOPIC_MARKS.forEach((t, i) => {
     if (!hit.has(i)) { spare += t.marks; return; }
@@ -110,9 +136,10 @@ function defaultLoksewaScheme() {
     }
   } catch (e) { window.warnCaught && window.warnCaught('js/core/loksewa.js', e); }
   return {
-    version: 1, isDefault: true, total: 75, groups: [
-      { key: 'g0', name: 'General Knowledge', marks: 25, level: 'gk', chapters: [] },
-      { key: 'g1', name: 'Level 7 Civil Engineering', marks: 50, level: 'level7', chapters: [] }
+    version: 1, isDefault: true, total: 100, groups: [
+      { key: 'g0', name: 'General Awareness & Contemporary Issues', marks: 25, level: 'gk', chapters: [] },
+      { key: 'g1', name: 'General Ability Test (IQ)', marks: 25, level: 'iq', chapters: [] },
+      { key: 'g2', name: 'Level 7 Civil Engineering', marks: 50, level: 'level7', chapters: [] }
     ]
   };
 }
@@ -138,12 +165,17 @@ function normalizeLoksewaScheme(raw) {
 }
 
 function loksewaGroupFor(scheme, lv, ch) {
-  /* IQ is a general-ability level, so it shares the General Knowledge group. */
-  const level = (String(lv || '').toLowerCase() === 'iq') ? 'gk' : lv;
   const gs = (scheme && scheme.groups) || [];
-  return gs.find(g => g.level === level && g.chapters.length && g.chapters.indexOf(ch) !== -1)
-      || gs.find(g => g.level === level && !g.chapters.length)
+  const direct = gs.find(g => g.level === lv && g.chapters.length && g.chapters.indexOf(ch) !== -1)
+    || gs.find(g => g.level === lv && !g.chapters.length);
+  if (direct) return direct;
+  /* Legacy custom schemes without an explicit IQ group fold IQ under General Awareness. */
+  if (String(lv || '').toLowerCase() === 'iq') {
+    return gs.find(g => g.level === 'gk' && g.chapters.length && g.chapters.indexOf(ch) !== -1)
+      || gs.find(g => g.level === 'gk' && !g.chapters.length)
       || null;
+  }
+  return null;
 }
 
 function _shuffled(arr, rng) {
@@ -237,6 +269,9 @@ function loksewaSchemeConflict(rows) {
   }
   return '';
 }
+window.GANDAKI_SYLLABUS       = GANDAKI_SYLLABUS;
+window.LEVEL7_TOPIC_MARKS     = LEVEL7_TOPIC_MARKS;
+window.loksewaTopicMatch      = loksewaTopicMatch;
 window.normalizeLoksewaScheme = normalizeLoksewaScheme;
 window.loksewaSchemeConflict  = loksewaSchemeConflict;
 window.defaultLoksewaScheme   = defaultLoksewaScheme;

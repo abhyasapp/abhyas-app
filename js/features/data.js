@@ -36,6 +36,8 @@ window.BACKUP_OVERVIEW = {
     const ps = (typeof PSYNC !== 'undefined' && PSYNC.describe)
       ? PSYNC.describe() : { state: 'local', text: 'Saved on this device.' };
     const drive = !!(typeof CLOUD_UI !== 'undefined' && CLOUD_UI._accessToken);
+    const driveMeta = (typeof CLOUD_UI !== 'undefined' && CLOUD_UI.lastBackupMeta) ? CLOUD_UI.lastBackupMeta() : null;
+    const driveToday = !!(driveMeta && typeof CLOUD_UI.localDayKey === 'function' && driveMeta.day === CLOUD_UI.localDayKey());
     /* Each row carries the one thing that would change it. A board that says
        "Failed" and puts the retry button two rows below it is a report, not a
        fix — the student has to work out which control belongs to which line. */
@@ -44,8 +46,11 @@ window.BACKUP_OVERVIEW = {
         hint: ps.text, state: ps.state,
         act: ps.state === 'error' ? { label: 'Retry backup', go: 'DATA.syncNow()' } : null },
       { icon: 'ph-note', title: 'Notes, saved questions and the miss list',
-        hint: drive ? 'On this device, and in the Drive copy below.'
-                    : 'Only on this device until you connect Drive.',
+        hint: drive
+          ? (driveToday
+              ? 'Backed up to your Google Drive today (includes notes & cache).'
+              : 'On this device, and in the Drive copy below (daily auto on).')
+          : 'Only on this device until you connect Drive.',
         state: drive ? 'synced' : 'local',
         act: drive ? null : { label: 'Connect Drive', go: 'CLOUD_UI.signIn()' } },
       { icon: 'ph-download-simple', title: 'Downloaded question files',

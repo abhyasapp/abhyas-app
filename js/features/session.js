@@ -175,7 +175,7 @@ window.SESSION = {
     const phase = this._phase();
     const phaseName = phase === 'learn' ? 'Learn' : phase === 'drill' ? 'Drill' : 'Mock';
     const phaseIcon = phase === 'learn' ? 'ph-books' : phase === 'drill' ? 'ph-target' : 'ph-note-pencil';
-    const mins = Math.max(5, Math.round(qs.length * 0.8));
+    const mins = Math.max(5, Math.round(qs.length * 0.9));
     const row = (icon, label, count, tone) => count > 0
       ? '<div class="sprint-row" style="padding:var(--sp-2) var(--sp-3)">' +
           '<i class="ph ' + icon + '" style="color:var(--' + (tone || 'ink-3') + ')"></i>' +

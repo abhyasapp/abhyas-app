@@ -139,9 +139,9 @@ function _renderQotd(){
       <div class="card">
         <div class="qotd-head">
           <div>
-            <div class="qotd-meta">Today's Question</div>
+            <div class="qotd-meta">Gandaki Paper II \u00b7 Written Practice</div>
             <div style="font-size:.9rem;font-weight:700;color:var(--t1);margin-top:.15rem">${esc(_chapterNameOf(q.chapterId))}</div>
-            <div style="font-size:.66rem;color:var(--t3);margin-top:.1rem">${esc(q.topic || '')}${q.source ? ' · ' + esc(q.source) : ''}</div>
+            <div style="font-size:.66rem;color:var(--t3);margin-top:.1rem">${esc(q.topic || '')}${q.source ? ' \u00b7 ' + esc(q.source) : ''}</div>
           </div>
           <div class="qotd-marks ${_markClass(q.marks)}">${q.marks} marks</div>
         </div>

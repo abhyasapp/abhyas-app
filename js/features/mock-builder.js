@@ -78,14 +78,15 @@
       if (name === 'loksewa100') {
         const l7 = chaptersByLevel('level7');
         const gk = chaptersByLevel('gk');
-        const q = Math.max(1, Math.ceil(l7.length / 3));
-        this._title = 'Loksewa 100-Mark Mock';
+        const iq = chaptersByLevel('iq');
+        const half = Math.max(1, Math.ceil(l7.length / 2));
+        this._title = 'Gandaki Civil First (Paper I · 100m)';
         this._negMark = true;
         this._sections = [
-          { id: nextId(), title: 'Part I — Structural & Materials', chapters: l7.slice(0, q).map(x => x.lv + ':' + x.ch), count: 25, mins: 22 },
-          { id: nextId(), title: 'Part II — Geotech & Surveying', chapters: l7.slice(q, q * 2).map(x => x.lv + ':' + x.ch), count: 25, mins: 22 },
-          { id: nextId(), title: 'Part III — Hydraulics & Estimating', chapters: l7.slice(q * 2).map(x => x.lv + ':' + x.ch), count: 25, mins: 23 },
-          { id: nextId(), title: 'Part IV — General Knowledge', chapters: gk.map(x => x.lv + ':' + x.ch), count: 25, mins: 23 }
+          { id: nextId(), title: 'Part I-A — General Awareness (25m)', chapters: gk.map(x => x.lv + ':' + x.ch), count: 25, mins: 22 },
+          { id: nextId(), title: 'Part I-B — General Ability / IQ (25m)', chapters: iq.map(x => x.lv + ':' + x.ch), count: 25, mins: 23 },
+          { id: nextId(), title: 'Part II-A — Civil Technical Group A (25m)', chapters: l7.slice(0, half).map(x => x.lv + ':' + x.ch), count: 25, mins: 22 },
+          { id: nextId(), title: 'Part II-B — Civil Technical Group B (25m)', chapters: l7.slice(half).map(x => x.lv + ':' + x.ch), count: 25, mins: 23 }
         ];
         this._expanded = null;
         this.render();
@@ -223,7 +224,7 @@
       if (!host) return;
       this._ensureInit();
       const presets = this._loadPresets();
-      const allLvs = [['level7', 'Level 7 — Civil'], ['level5', 'Level 5 — Diploma'], ['gk', 'General Knowledge']];
+      const allLvs = [['level7', 'Level 7 — Civil'], ['level5', 'Level 5 — Diploma'], ['gk', 'General Knowledge'], ['iq', 'IQ']];
       const totalQ = this._sections.reduce((n, s) => n + (Number(s.count) || 0), 0);
       const totalM = this._sections.reduce((n, s) => n + (Number(s.mins) || 0), 0);
 

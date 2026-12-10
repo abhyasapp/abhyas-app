@@ -67,6 +67,8 @@ const SOURCES = [
   { lib: CDN + 'pdf.min.js', worker: CDN + 'pdf.worker.min.js' }
 ];
 const FIT_KEY = 'abhyas_pdf_fit'; // 'page' | 'width'
+const THEME_KEY = 'abhyas_pdf_theme'; // 'normal' | 'sepia' | 'night'
+const THUMBS_KEY = 'abhyas_pdf_thumbs'; // '1' | '0'
 const POS_KEY = 'abhyas_pdf_positions'; // per-document last page
 const POS_KEEP = 120;
 const MIN_SCALE = 0.2, MAX_SCALE = 6, MAX_FIT_SCALE = 3.5;
@@ -109,14 +111,31 @@ display:inline-flex;align-items:center;justify-content:center;gap:.25rem;touch-a
 .pdfv button:hover:not(:disabled){background:rgba(255,255,255,.16)}
 .pdfv button.on{background:#2E8B57;border-color:#53c987;color:#fff;box-shadow:0 0 0 1px rgba(127,214,165,.45)}
 .pdfv button:disabled{opacity:.35;cursor:not-allowed}
-.pdfv button:focus-visible,.pdfv input:focus-visible,.pdfv-scroll:focus-visible{outline:2px solid #7fd6a5;outline-offset:2px}
-.pdfv input{height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);
-color:inherit;font-family:inherit;font-size:16px;padding:0 .45rem}
+.pdfv button:focus-visible,.pdfv input:focus-visible,.pdfv select:focus-visible,.pdfv-scroll:focus-visible{outline:2px solid #7fd6a5;outline-offset:2px}
+.pdfv input,.pdfv select{height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);
+color:inherit;font-family:inherit;font-size:.74rem;padding:0 .45rem}
+.pdfv input{font-size:16px}
+.pdfv select.pdfv-zoomsel{height:32px;padding:0 .35rem;font-weight:600;cursor:pointer;max-width:6.4rem}
+.pdfv select.pdfv-zoomsel option{background:#1f2426;color:#eef1ef}
 .pdfv input.pdfv-pgin{width:3.2rem;text-align:center;padding:0 .2rem}
 .pdfv-pgs{display:flex;align-items:center;gap:.25rem;font-size:.74rem;opacity:.95;white-space:nowrap}
 .pdfv-sep{width:1px;height:20px;background:rgba(255,255,255,.16);margin:0 .1rem;flex-shrink:0}
 .pdfv-zoom{min-width:2.9rem;text-align:center;font-size:.72rem;opacity:.85}
-.pdfv-scroll{flex:1;min-height:0;overflow:auto;position:relative;-webkit-overflow-scrolling:touch;
+.pdfv-body{position:relative;flex:1;min-height:0;display:flex;overflow:hidden}
+.pdfv-thumbs{display:none;width:136px;flex-shrink:0;overflow-y:auto;padding:.5rem .45rem;gap:.5rem;flex-direction:column;
+background:#23282a;border-right:1px solid rgba(255,255,255,.1);overscroll-behavior:contain;scrollbar-width:thin}
+.pdfv.with-thumbs .pdfv-thumbs{display:flex}
+.pdfv-thumb{display:flex;flex-direction:column;align-items:center;gap:.25rem;width:100%;height:auto!important;
+padding:.3rem!important;border-radius:8px!important;background:rgba(255,255,255,.04)!important;border:1px solid transparent!important;flex-shrink:0}
+.pdfv-thumb:hover{background:rgba(255,255,255,.1)!important}
+.pdfv-thumb.on{background:rgba(46,139,87,.24)!important;border-color:#53c987!important}
+.pdfv-thumb-box{position:relative;width:96px;min-height:70px;background:#fff;border-radius:4px;overflow:hidden;
+display:flex;align-items:center;justify-content:center;box-shadow:0 1px 5px rgba(0,0,0,.4)}
+.pdfv-thumb-cv{display:block;width:100%;height:auto}
+.pdfv-thumb-num{font-size:.66rem;font-weight:600;opacity:.82}
+.pdfv-thumb.has-ink .pdfv-thumb-num::after{content:'';display:inline-block;width:6px;height:6px;margin-left:4px;
+border-radius:50%;background:#ffd479;vertical-align:middle}
+.pdfv-scroll{flex:1;min-width:0;min-height:0;overflow:auto;position:relative;-webkit-overflow-scrolling:touch;
 touch-action:pan-x pan-y pinch-zoom;overscroll-behavior:contain}
 .pdfv-pages{position:relative;display:flex;flex-direction:column;gap:${GAP}px;
 padding:${TOP_PAD}px ${SIDE_PAD}px ${BOTTOM_PAD}px;min-width:100%;width:max-content;box-sizing:border-box}
@@ -126,6 +145,20 @@ color:#c2c7c4;font-size:1.1rem;font-weight:600}
 .pdfv-page canvas{display:block;position:absolute;left:0;top:0}
 .pdfv-page canvas.pdfv-ink{touch-action:auto}
 .pdfv.drawing .pdfv-page canvas.pdfv-ink{touch-action:none}
+.pdfv.theme-sepia .pdfv-page canvas:not(.pdfv-ink):not(.pdfv-hl),
+.pdfv.theme-sepia .pdfv-thumb-cv{filter:sepia(.24) brightness(.97) contrast(.96)}
+.pdfv.theme-night .pdfv-scroll{background:#181b1c}
+.pdfv.theme-night .pdfv-page{background:#141617}
+.pdfv.theme-night .pdfv-page canvas:not(.pdfv-ink):not(.pdfv-hl),
+.pdfv.theme-night .pdfv-thumb-cv{filter:invert(.9) hue-rotate(180deg)}
+.pdfv-help{position:fixed;top:calc(env(safe-area-inset-top,0px) + 52px);right:.75rem;z-index:20;
+width:min(310px,calc(100vw - 1.5rem));padding:.75rem .85rem;border-radius:12px;
+background:#1f2426;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 32px rgba(0,0,0,.55);font-size:.75rem;line-height:1.45}
+.pdfv-help[hidden]{display:none}
+.pdfv-help-hd{display:flex;align-items:center;justify-content:space-between;font-weight:700;margin-bottom:.45rem}
+.pdfv-help-list{display:grid;grid-template-columns:auto 1fr;gap:.3rem .65rem;align-items:center}
+.pdfv-help-list kbd{display:inline-block;padding:.1rem .35rem;border-radius:5px;background:rgba(255,255,255,.1);
+border:1px solid rgba(255,255,255,.18);font-family:ui-monospace,SFMono-Regular,monospace;font-size:.68rem;text-align:center}
 .pdfv-msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
 gap:.8rem;text-align:center;padding:1.5rem;font-size:.86rem;line-height:1.5}
 .pdfv-msg-actions{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
@@ -164,6 +197,8 @@ background:rgba(0,0,0,.35);color:inherit;font-family:inherit;font-size:16px;resi
 .pdfv-bar::-webkit-scrollbar{display:none}
 .pdfv-grp{flex-shrink:0}
 .pdfv button{min-width:30px;height:30px;padding:0 .35rem;font-size:.68rem}
+.pdfv select.pdfv-zoomsel{height:30px;max-width:5.3rem;font-size:.68rem}
+.pdfv.with-thumbs .pdfv-thumbs{position:absolute;left:0;top:0;bottom:0;z-index:12;width:124px;box-shadow:6px 0 22px rgba(0,0,0,.5)}
 .pdfv-ann{padding:.22rem .35rem;gap:.22rem;overflow-x:auto;scrollbar-width:none}
 .pdfv-ann::-webkit-scrollbar{display:none}
 .pdfv-ann.collapsed .pdfv-more{display:none}
@@ -320,6 +355,9 @@ function ensureUI() {
   root.setAttribute('aria-label', 'PDF viewer');
   root.innerHTML =
     '<div class="pdfv-bar">' +
+      '<div class="pdfv-grp">' +
+        '<button type="button" data-a="thumbs" data-el="thumbsbtn" aria-label="Toggle thumbnails" aria-pressed="false" title="Thumbnails (T)">&#9783;</button>' +
+      '</div>' +
       '<div class="pdfv-title" data-el="title">Document</div>' +
       '<div class="pdfv-grp pdfv-qnav" data-el="qnav" hidden>' +
         '<button type="button" data-a="qprev" aria-label="Previous question" title="Previous question">&#8249;</button>' +
@@ -334,24 +372,35 @@ function ensureUI() {
       '<span class="pdfv-sep pdfv-hide-sm"></span>' +
       '<div class="pdfv-grp">' +
         '<button type="button" data-a="out" aria-label="Zoom out" title="Zoom out (&minus;)">&minus;</button>' +
-        '<span class="pdfv-zoom" data-el="zoom" aria-live="polite">&ndash;</span>' +
+        '<select class="pdfv-zoomsel" data-el="zoomsel" aria-label="Zoom level">' +
+          '<option value="page">Fit page</option>' +
+          '<option value="width">Fit width</option>' +
+          '<option value="0.75">75%</option>' +
+          '<option value="1">100%</option>' +
+          '<option value="1.25">125%</option>' +
+          '<option value="1.5">150%</option>' +
+          '<option value="2">200%</option>' +
+        '</select>' +
+        '<span class="pdfv-zoom" data-el="zoom" hidden aria-live="polite">&ndash;</span>' +
         '<button type="button" data-a="in" aria-label="Zoom in" title="Zoom in (+)">+</button>' +
       '</div>' +
       '<div class="pdfv-grp">' +
-        '<button type="button" data-a="rotleft" aria-label="Rotate left" title="Rotate left (&larr;)">&#8592;</button>' +
-        '<span class="pdfv-zoom" data-el="rotlabel" aria-live="polite">0&#176;</span>' +
-        '<button type="button" data-a="rotright" aria-label="Rotate right" title="Rotate right (&rarr;)">&#8594;</button>' +
+        '<button type="button" data-a="rotleft" aria-label="Rotate left" title="Rotate left">&#8634;</button>' +
+        '<span class="pdfv-zoom pdfv-hide-sm" data-el="rotlabel" aria-live="polite">0&#176;</span>' +
+        '<button type="button" data-a="rotright" aria-label="Rotate right" title="Rotate right">&#8635;</button>' +
       '</div>' +
       '<span class="pdfv-sep pdfv-hide-sm"></span>' +
       '<div class="pdfv-grp">' +
         '<button type="button" data-a="fitpage" aria-label="Fit the whole page" title="Fit the whole page (0)">Page</button>' +
         '<button type="button" data-a="fitwidth" aria-label="Fit the page width" title="Fit the page width">Width</button>' +
+        '<button type="button" data-a="theme" data-el="themebtn" aria-label="Reading theme" title="Reading theme (D)">Normal</button>' +
       '</div>' +
       '<span class="pdfv-sep pdfv-hide-sm"></span>' +
       '<div class="pdfv-grp">' +
         '<button type="button" data-a="find" aria-label="Find in this document" title="Find (Ctrl F)">&#9906;</button>' +
         '<button type="button" data-a="full" aria-label="Full screen" title="Full screen (F)">&#9974;</button>' +
         '<button type="button" data-a="dl" aria-label="Download this PDF" title="Download">&#8595;</button>' +
+        '<button type="button" data-a="help" data-el="helpbtn" aria-label="Keyboard shortcuts" aria-expanded="false" title="Keyboard shortcuts (?)">?</button>' +
         '<button type="button" data-a="close" aria-label="Close the viewer" title="Close (Esc)">&#10005;</button>' +
       '</div>' +
     '</div>' +
@@ -363,11 +412,43 @@ function ensureUI() {
       '<span class="pdfv-findcount" data-el="findcount" aria-live="polite"></span>' +
       '<button type="button" data-a="findclose" aria-label="Close find">&#10005;</button>' +
     '</div>' +
-    '<div class="pdfv-scroll" data-el="scroll" tabindex="0" aria-label="PDF pages"><div class="pdfv-pages" data-el="pages"></div></div>';
+    '<div class="pdfv-body">' +
+      '<aside class="pdfv-thumbs" data-el="thumbs" aria-label="Page thumbnails"></aside>' +
+      '<div class="pdfv-scroll" data-el="scroll" tabindex="0" aria-label="PDF pages"><div class="pdfv-pages" data-el="pages"></div></div>' +
+    '</div>' +
+    '<div class="pdfv-help" data-el="help" role="dialog" aria-label="Keyboard shortcuts" hidden>' +
+      '<div class="pdfv-help-hd"><span>Keyboard shortcuts</span><button type="button" data-a="helpclose" aria-label="Close shortcuts">&#10005;</button></div>' +
+      '<div class="pdfv-help-list">' +
+        '<kbd>J / K</kbd><span>Next / previous page</span>' +
+        '<kbd>Home / End</kbd><span>First / last page</span>' +
+        '<kbd>+ / &minus;</kbd><span>Zoom in / out (or Ctrl+Wheel)</span>' +
+        '<kbd>0</kbd><span>Fit whole page</span>' +
+        '<kbd>T</kbd><span>Toggle thumbnails</span>' +
+        '<kbd>D</kbd><span>Cycle reading theme</span>' +
+        '<kbd>Ctrl + F</kbd><span>Find text in document</span>' +
+        '<kbd>F</kbd><span>Full screen</span>' +
+        '<kbd>Esc</kbd><span>Close find, help or viewer</span>' +
+      '</div>' +
+    '</div>';
   document.body.appendChild(root);
   root.querySelectorAll('[data-el]').forEach(n => { els[n.dataset.el] = n; });
   root.addEventListener('click', onClick);
   els.scroll.addEventListener('scroll', onScroll, { passive: true });
+  els.scroll.addEventListener('wheel', e => {
+    if (!(e.ctrlKey || e.metaKey) || !S || !S.pages.length) return;
+    e.preventDefault();
+    zoomBy(e.deltaY < 0 ? 1.12 : 1 / 1.12);
+  }, { passive: false });
+  els.thumbs.addEventListener('scroll', onThumbsScroll, { passive: true });
+  els.zoomsel.addEventListener('change', () => {
+    const val = els.zoomsel.value;
+    if (val === 'page' || val === 'width') setMode(val);
+    else {
+      const n = parseFloat(val);
+      if (isFinite(n) && n > 0) setAbsoluteZoom(n);
+    }
+    els.scroll.focus({ preventScroll: true });
+  });
   els.pgin.addEventListener('keydown', e => {
     if (e.key === 'Enter') { e.preventDefault(); gotoPage(parseInt(els.pgin.value, 10)); els.scroll.focus(); }
     else if (e.key === 'Escape') els.pgin.blur();
@@ -386,6 +467,7 @@ function ensureUI() {
   if (window.ResizeObserver) new ResizeObserver(onResize).observe(els.scroll);
   else window.addEventListener('resize', onResize);
   document.addEventListener('keydown', onKey, true);
+  applyTheme(readTheme(), false);
 }
 
 function buildAnnToolbar() {
@@ -465,6 +547,11 @@ async function open(opts) {
   if (ann && !els.ann.innerHTML) buildAnnToolbar();
   root.classList.toggle('annotate', !!ann);
   root.classList.remove('finding', 'drawing');
+  toggleHelp(false);
+  let wantThumbs = false;
+  try { wantThumbs = window.innerWidth >= 760 && localStorage.getItem(THUMBS_KEY) === '1'; } catch (_) {}
+  toggleThumbs(wantThumbs, false);
+  applyTheme(readTheme(), false);
   root.classList.add('on');
   document.body.style.overflow = 'hidden';
   setTitle(opts.title);
@@ -559,6 +646,7 @@ async function open(opts) {
     ? Math.max(0, S.pages[resume.page - 1].top - TOP_PAD)
     : 0;
   update();
+  if (root.classList.contains('with-thumbs')) pumpThumbs();
   els.scroll.focus({ preventScroll: true });
 }
 
@@ -584,7 +672,7 @@ function newState(gen, bytes, filename, ann, resumeKey, nav) {
     ann: ann, ink: {}, redo: {}, tool: 'hand', color: COLORS[0].hex, width: 3,
     dirty: false, saveState: '', saveTimer: null, saving: false,
     find: null, text: {}, resumeKey: String(resumeKey || ''), nav: nav || null,
-    rot: 0
+    rot: 0, thumbPumping: false
   };
 }
 
@@ -611,22 +699,64 @@ function buildPages(pageObjs) {
     return {
       num: i + 1, page, w: vp.width, h: vp.height, el, canvas, hl, ink,
       cssW: 0, cssH: 0, top: 0, scale: 1,
-      want: false, rendered: false, rendering: false, failed: false, task: null, stamp: 0
+      want: false, rendered: false, rendering: false, failed: false, task: null, stamp: 0,
+      thumbBtn: null, thumbCv: null, thumbRendered: false, thumbRendering: false, thumbFailed: false, thumbTask: null
     };
   });
   els.pgn.textContent = String(S.pages.length);
+  buildThumbs();
+}
+
+function buildThumbs() {
+  if (!els.thumbs || !S) return;
+  els.thumbs.innerHTML = '';
+  const frag = document.createDocumentFragment();
+  for (const p of S.pages) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'pdfv-thumb' + ((S.ink[p.num] || []).length ? ' has-ink' : '');
+    btn.dataset.a = 'thumb';
+    btn.dataset.page = String(p.num);
+    btn.setAttribute('aria-label', 'Page ' + p.num);
+    const box = document.createElement('div');
+    box.className = 'pdfv-thumb-box';
+    const cv = document.createElement('canvas');
+    cv.className = 'pdfv-thumb-cv';
+    box.appendChild(cv);
+    const num = document.createElement('span');
+    num.className = 'pdfv-thumb-num';
+    num.textContent = String(p.num);
+    btn.appendChild(box);
+    btn.appendChild(num);
+    frag.appendChild(btn);
+    p.thumbBtn = btn;
+    p.thumbCv = cv;
+    p.thumbRendered = false;
+    p.thumbRendering = false;
+    p.thumbFailed = false;
+    p.thumbTask = null;
+  }
+  els.thumbs.appendChild(frag);
+}
+
+function releaseThumb(p) {
+  if (p.thumbTask) { try { p.thumbTask.cancel(); } catch (_) {} p.thumbTask = null; }
+  p.thumbRendering = false;
+  p.thumbRendered = false;
+  if (p.thumbCv) { p.thumbCv.width = 0; p.thumbCv.height = 0; }
 }
 
 function teardown() {
   GEN++;
   if (S) {
     if (S.saveTimer) clearTimeout(S.saveTimer);
-    S.pages.forEach(releasePage);
+    S.pages.forEach(p => { releasePage(p); releaseThumb(p); });
     try { S.doc && S.doc.destroy(); } catch (e) { window.warnCaught && window.warnCaught('js/features/pdf-viewer.js', e); }
     if (S.blobUrl) { try { URL.revokeObjectURL(S.blobUrl); } catch (e) { window.warnCaught && window.warnCaught('js/features/pdf-viewer.js', e); } }
   }
   S = null;
   if (els.pages) els.pages.innerHTML = '';
+  if (els.thumbs) els.thumbs.innerHTML = '';
   if (els.scroll) {
     clearMsg();
     els.scroll.querySelectorAll('.pdfv-note').forEach(n => n.remove());
@@ -643,7 +773,8 @@ function close() {
   if (!confirmDiscard()) return;
   if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) { window.warnCaught && window.warnCaught('js/features/pdf-viewer.js', e); } }
   teardown();
-  root.classList.remove('on', 'annotate', 'finding', 'drawing');
+  toggleHelp(false);
+  root.classList.remove('on', 'annotate', 'finding', 'drawing', 'with-thumbs');
   /* The admin console's overlays also run full-screen; only hand the
      scroll lock back when none of them are showing. */
   if (!document.querySelector('.overlay.show')) document.body.style.overflow = '';
@@ -714,9 +845,34 @@ function paintModeButtons() {
 }
 
 function updateZoomLabel() {
-  if (!S || !S.pages.length) { els.zoom.textContent = '\u2013'; return; }
+  if (!S || !S.pages.length) {
+    if (els.zoom) els.zoom.textContent = '\u2013';
+    if (els.zoomsel) els.zoomsel.value = 'page';
+    return;
+  }
   const p = S.pages[clamp(S.current, 0, S.pages.length - 1)];
-  els.zoom.textContent = Math.round(p.scale * 100) + '%';
+  const pct = Math.round(p.scale * 100);
+  if (els.zoom) els.zoom.textContent = pct + '%';
+  if (els.zoomsel) {
+    const prevCustom = els.zoomsel.querySelector('option[data-custom-zoom]');
+    if (prevCustom) prevCustom.remove();
+    if (S.mode === 'page' || S.mode === 'width') {
+      els.zoomsel.value = S.mode;
+    } else {
+      const target = String(Math.round(p.scale * 100) / 100);
+      const exact = Array.from(els.zoomsel.options).find(o => Math.abs(parseFloat(o.value) - p.scale) < 0.03);
+      if (exact) {
+        els.zoomsel.value = exact.value;
+      } else {
+        const opt = document.createElement('option');
+        opt.value = target;
+        opt.dataset.customZoom = '1';
+        opt.textContent = pct + '%';
+        els.zoomsel.appendChild(opt);
+        els.zoomsel.value = target;
+      }
+    }
+  }
 }
 
 function setMode(mode) {
@@ -726,14 +882,82 @@ function setMode(mode) {
   layout(true); update();
 }
 
+function setAbsoluteZoom(scale) {
+  if (!S || !S.pages.length) return;
+  const cw = Math.max(80, els.scroll.clientWidth - SIDE_PAD * 2);
+  const cur = S.pages[clamp(S.current, 0, S.pages.length - 1)];
+  const pw = (S.rot === 90 || S.rot === 270) ? cur.h : cur.w;
+  S.zoom = clamp(scale / (cw / pw), MIN_SCALE / (cw / pw), MAX_SCALE / (cw / pw));
+  S.mode = 'zoom';
+  layout(true); update();
+}
+
 function zoomBy(factor) {
   if (!S || !S.pages.length) return;
   const cw = Math.max(80, els.scroll.clientWidth - SIDE_PAD * 2);
   const cur = S.pages[clamp(S.current, 0, S.pages.length - 1)];
-  const currentZoom = cur.scale / (cw / cur.w);
-  S.zoom = clamp(currentZoom * factor, MIN_SCALE / (cw / cur.w), MAX_SCALE / (cw / cur.w));
+  const pw = (S.rot === 90 || S.rot === 270) ? cur.h : cur.w;
+  const currentZoom = cur.scale / (cw / pw);
+  S.zoom = clamp(currentZoom * factor, MIN_SCALE / (cw / pw), MAX_SCALE / (cw / pw));
   S.mode = 'zoom';
   layout(true); update();
+}
+
+function readTheme() {
+  try {
+    const t = localStorage.getItem(THEME_KEY);
+    return t === 'sepia' || t === 'night' ? t : 'normal';
+  } catch (_) { return 'normal'; }
+}
+
+function applyTheme(t, persist) {
+  if (!root) return;
+  const next = t === 'sepia' || t === 'night' ? t : 'normal';
+  root.classList.remove('theme-sepia', 'theme-night');
+  if (next !== 'normal') root.classList.add('theme-' + next);
+  if (els.themebtn) {
+    const labels = { normal: 'Normal', sepia: 'Sepia', night: 'Night' };
+    els.themebtn.textContent = labels[next];
+    els.themebtn.classList.toggle('on', next !== 'normal');
+    els.themebtn.setAttribute('aria-label', 'Reading theme: ' + labels[next]);
+  }
+  if (persist !== false) {
+    try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+  }
+}
+
+function cycleTheme() {
+  const order = ['normal', 'sepia', 'night'];
+  const cur = readTheme();
+  applyTheme(order[(order.indexOf(cur) + 1) % order.length], true);
+}
+
+function toggleThumbs(on, persist) {
+  if (!root) return;
+  const next = on === undefined ? !root.classList.contains('with-thumbs') : !!on;
+  root.classList.toggle('with-thumbs', next);
+  if (els.thumbsbtn) {
+    els.thumbsbtn.classList.toggle('on', next);
+    els.thumbsbtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+  }
+  if (persist !== false) {
+    try { localStorage.setItem(THUMBS_KEY, next ? '1' : '0'); } catch (_) {}
+  }
+  if (S && S.pages.length) {
+    layout(true);
+    update();
+    if (next) pumpThumbs();
+  }
+}
+
+function toggleHelp(on) {
+  if (!els.help) return;
+  const wantShow = on === undefined ? !!els.help.hidden : !!on;
+  els.help.hidden = !wantShow;
+  if (els.helpbtn) {
+    els.helpbtn.classList.toggle('on', wantShow);
+    els.helpbtn.setAttribute('aria-expanded', wantShow ? 'true' : 'false');
+  }
 }
 
 function setRotate(delta) {
@@ -776,8 +1000,10 @@ function setRotate(delta) {
   S.rot = newRot;
   // Clear cached text since rotation changes coordinate system
   S.text = {};
+  S.pages.forEach(releaseThumb);
   layout(true);
   update();
+  if (root.classList.contains('with-thumbs')) pumpThumbs();
   // Update rotation label
   if (els.rotlabel) els.rotlabel.textContent = S.rot + '°';
 }
@@ -791,6 +1017,75 @@ function onScroll() {
   requestAnimationFrame(() => { rafPending = false; update(); });
 }
 
+let thumbRaf = false;
+function onThumbsScroll() {
+  if (thumbRaf || !root || !root.classList.contains('with-thumbs')) return;
+  thumbRaf = true;
+  requestAnimationFrame(() => { thumbRaf = false; pumpThumbs(); });
+}
+
+async function pumpThumbs() {
+  const s = S;
+  if (!s || s.thumbPumping || !root || !root.classList.contains('with-thumbs') || !els.thumbs) return;
+  s.thumbPumping = true;
+  try {
+    while (S === s && root.classList.contains('with-thumbs')) {
+      const top = els.thumbs.scrollTop;
+      const vh = els.thumbs.clientHeight || 420;
+      const lo = top - vh * 0.75, hi = top + vh * 1.75;
+      let next = null;
+      for (const p of s.pages) {
+        if (!p.thumbBtn || p.thumbRendered || p.thumbRendering || p.thumbFailed) continue;
+        const bt = p.thumbBtn.offsetTop, bh = p.thumbBtn.offsetHeight || 110;
+        if (bt + bh >= lo && bt <= hi) { next = p; break; }
+      }
+      if (!next) break;
+      await renderThumb(s, next);
+    }
+  } finally { if (S === s) s.thumbPumping = false; }
+}
+
+async function renderThumb(s, p) {
+  if (!p.thumbCv) return;
+  p.thumbRendering = true;
+  const isRot = (s.rot || 0) === 90 || (s.rot || 0) === 270;
+  const pw = isRot ? p.h : p.w;
+  const scale = clamp(96 / Math.max(1, pw), 0.08, 0.6);
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const vp = p.page.getViewport({ scale: scale * dpr, rotation: s.rot || 0 });
+  p.thumbCv.width = Math.max(1, Math.round(vp.width));
+  p.thumbCv.height = Math.max(1, Math.round(vp.height));
+  const task = p.page.render({ canvasContext: p.thumbCv.getContext('2d'), viewport: vp });
+  p.thumbTask = task;
+  try {
+    await task.promise;
+    if (S === s) p.thumbRendered = true;
+  } catch (err) {
+    if (!(err && err.name === 'RenderingCancelledException')) p.thumbFailed = true;
+  } finally {
+    if (p.thumbTask === task) p.thumbTask = null;
+    p.thumbRendering = false;
+  }
+}
+
+function syncThumbSelection(curIdx) {
+  if (!S || !els.thumbs) return;
+  for (let i = 0; i < S.pages.length; i++) {
+    const p = S.pages[i];
+    if (!p.thumbBtn) continue;
+    const on = i === curIdx;
+    if (p.thumbBtn.classList.contains('on') !== on) p.thumbBtn.classList.toggle('on', on);
+  }
+  const active = S.pages[curIdx] && S.pages[curIdx].thumbBtn;
+  if (active && root.classList.contains('with-thumbs')) {
+    const top = els.thumbs.scrollTop, h = els.thumbs.clientHeight;
+    const bt = active.offsetTop, bh = active.offsetHeight;
+    if (bt < top) els.thumbs.scrollTop = bt - 6;
+    else if (bt + bh > top + h) els.thumbs.scrollTop = bt + bh - h + 6;
+    pumpThumbs();
+  }
+}
+
 function update() {
   if (!S || !S.pages.length) return;
   const top = els.scroll.scrollTop, vh = els.scroll.clientHeight;
@@ -802,6 +1097,7 @@ function update() {
   if (document.activeElement !== els.pgin) els.pgin.value = String(cur + 1);
   updateZoomLabel();
   if (els.rotlabel) els.rotlabel.textContent = (S.rot || 0) + '\u00B0';
+  syncThumbSelection(cur);
   /* Render a margin of pages around the viewport; release the rest. */
   const margin = vh * 1.5, lo = top - margin, hi = top + vh + margin;
   for (const p of S.pages) {
@@ -926,7 +1222,7 @@ function bindInk(canvas, pageNum) {
     current = { tool: S.tool, color: S.color, width: S.width, points: [pos(e, canvas)] };
     (S.ink[pageNum] || (S.ink[pageNum] = [])).push(current);
     S.redo[pageNum] = [];
-    markDirty();
+    markDirty(pageNum);
   });
   canvas.addEventListener('pointermove', e => {
     if (!drawing || !current) return;
@@ -984,7 +1280,7 @@ function placeText(e, canvas, pageNum) {
       tool: 'text', color: S.color, x: p.x, y: p.y, text: text, size: 9 + S.width * 2
     });
     S.redo[pageNum] = [];
-    markDirty();
+    markDirty(pageNum);
     repaintInk(pageOf(pageNum));
   }).catch(() => {});
 }
@@ -1029,12 +1325,19 @@ function repaintInk(p) {
   paintInto(ctx, S.ink[p.num], p.ink._unit || 1);
 }
 
+function syncThumbInk(n) {
+  if (!S) return;
+  const p = pageOf(n);
+  if (p && p.thumbBtn) p.thumbBtn.classList.toggle('has-ink', !!(S.ink[n] && S.ink[n].length));
+}
+
 function undo() {
   if (!S || !S.ann) return;
   const n = S.current + 1, list = S.ink[n];
   if (!list || !list.length) return;
   (S.redo[n] || (S.redo[n] = [])).push(list.pop());
   repaintInk(pageOf(n));
+  syncThumbInk(n);
   markDirty();
 }
 
@@ -1044,6 +1347,7 @@ function redo() {
   if (!stack || !stack.length) return;
   (S.ink[n] || (S.ink[n] = [])).push(stack.pop());
   repaintInk(pageOf(n));
+  syncThumbInk(n);
   markDirty();
 }
 
@@ -1054,6 +1358,7 @@ function clearPage() {
   S.redo[n] = (S.ink[n] || []).slice().reverse().concat(S.redo[n] || []);
   S.ink[n] = [];
   repaintInk(pageOf(n));
+  syncThumbInk(n);
   markDirty();
 }
 
@@ -1061,8 +1366,9 @@ function markedPages() {
   return Object.keys(S.ink).map(Number).filter(n => (S.ink[n] || []).length).sort((a, b) => a - b);
 }
 
-function markDirty() {
+function markDirty(pageNum) {
   S.dirty = true;
+  if (typeof pageNum === 'number') syncThumbInk(pageNum);
   setSaveState('dirty');
   if (S.ann && S.ann.autosave !== false) {
     clearTimeout(S.saveTimer);
@@ -1205,6 +1511,9 @@ function clearHighlights() {
 
 /* ═══════════════════════ ACTIONS ════════════════════════════════════ */
 function onClick(e) {
+  if (els.help && !els.help.hidden && !e.target.closest('.pdfv-help') && !e.target.closest('[data-a="help"]')) {
+    toggleHelp(false);
+  }
   const swatch = e.target.closest('.pdfv-swatch');
   if (swatch) { setColor(swatch.dataset.color); return; }
   const toolBtn = e.target.closest('[data-tool]');
@@ -1219,6 +1528,15 @@ function onClick(e) {
     const fn = nav && (a === 'qprev' ? nav.prev : nav.next);
     if (typeof fn === 'function') { close(); fn(); }
   }
+  else if (a === 'thumbs') toggleThumbs();
+  else if (a === 'thumb') {
+    const pg = parseInt(btn.dataset.page, 10);
+    if (pg >= 1) gotoPage(pg);
+    if (window.innerWidth <= 620) toggleThumbs(false, false);
+  }
+  else if (a === 'theme') cycleTheme();
+  else if (a === 'help') toggleHelp();
+  else if (a === 'helpclose') toggleHelp(false);
   else if (a === 'prev') gotoPage(0, -1);
   else if (a === 'next') gotoPage(0, 1);
   else if (a === 'in') zoomBy(1.25);
@@ -1249,10 +1567,12 @@ function onKey(e) {
   /* While the note editor is open, Escape belongs to it (handled on the
      textarea) — not to the viewer. */
   if (root.classList.contains('note-open') && e.target.closest && e.target.closest('.pdfv-note')) return;
-  const inInput = e.target === els.pgin || e.target === els.findq;
+  const inInput = e.target === els.pgin || e.target === els.findq || e.target === els.zoomsel;
   if (e.key === 'Escape') {
     e.preventDefault(); e.stopPropagation();
-    if (root.classList.contains('finding')) toggleFind(false); else close();
+    if (els.help && !els.help.hidden) toggleHelp(false);
+    else if (root.classList.contains('finding')) toggleFind(false);
+    else close();
     return;
   }
   if (e.key === 'Tab') { trapTab(e); return; }
@@ -1266,6 +1586,9 @@ function onKey(e) {
   if (e.key === '+' || e.key === '=') { e.preventDefault(); zoomBy(1.25); }
   else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomBy(1 / 1.25); }
   else if (e.key === '0') { e.preventDefault(); setMode('page'); }
+  else if (e.key.toLowerCase() === 't') { e.preventDefault(); toggleThumbs(); }
+  else if (e.key.toLowerCase() === 'd') { e.preventDefault(); cycleTheme(); }
+  else if (e.key === '?') { e.preventDefault(); toggleHelp(); }
   else if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggleFull(); }
   else if (e.key === 'PageUp' || e.key === 'k') { e.preventDefault(); gotoPage(0, -1); }
   else if (e.key === 'PageDown' || e.key === 'j') { e.preventDefault(); gotoPage(0, 1); }
@@ -1274,7 +1597,7 @@ function onKey(e) {
 }
 
 function trapTab(e) {
-  const focusables = Array.from(root.querySelectorAll('button:not(:disabled),input:not(:disabled),[tabindex="0"]'))
+  const focusables = Array.from(root.querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled),[tabindex="0"]'))
     .filter(n => n.offsetParent !== null);
   if (!focusables.length) return;
   const first = focusables[0], last = focusables[focusables.length - 1];
