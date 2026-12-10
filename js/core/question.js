@@ -60,7 +60,35 @@ function _resolveQImg(raw) {
 function qImgHtml(q) {
   if (!q.img) return '';
   const alt = q.imgCaption || 'Question figure';
-  return `<div style="margin:.4rem 0"><img src="${esc(q.img)}" alt="${esc(alt)}" style="max-width:100%;border-radius:8px;border:1px solid var(--b1);display:block" loading="eager" data-on-error="ACT.hideParent(this)"></div>`;
+  return `<div class="q-img-block" style="margin:.4rem 0"><img class="q-img" src="${esc(q.img)}" alt="${esc(alt)}" style="max-width:100%;border-radius:8px;border:1px solid var(--b1);display:block" loading="eager"><button type="button" class="btn btn-quiet btn-sm q-img-retry" style="display:none;margin:.35rem 0"><i class="ph ph-arrows-clockwise"></i> Load figure</button></div>`;
+}
+
+/* Wire the retry button on every figure rendered by qImgHtml (timed test and
+   results review). The button appears only when the image fails or stalls, and
+   re-requests the same URL with a cache-buster so the retry is a fresh fetch. */
+function wireQImgRetries(root) {
+  if (!root || !root.querySelectorAll) return;
+  root.querySelectorAll('.q-img-block').forEach(block => {
+    const img = block.querySelector('img.q-img');
+    const btn = block.querySelector('.q-img-retry');
+    if (!img || !btn || img.__retryWired) return;
+    img.__retryWired = true;
+    const src = img.getAttribute('src') || '';
+    const stopT = () => { if (img.__retryT) { clearTimeout(img.__retryT); img.__retryT = null; } };
+    const show = () => { img.style.display = 'none'; btn.style.display = 'inline-flex'; stopT(); };
+    const ok = () => { img.style.display = 'block'; btn.style.display = 'none'; stopT(); };
+    img.addEventListener('load', ok);
+    img.addEventListener('error', show);
+    btn.addEventListener('click', () => {
+      btn.style.display = 'none';
+      img.style.display = 'block';
+      img.src = src + (src.indexOf('?') === -1 ? '?' : '&') + '_retry=' + Date.now();
+    });
+    if (img.complete) { if (img.naturalWidth > 0) ok(); else show(); }
+    if (!img.complete || img.naturalWidth === 0) {
+      img.__retryT = setTimeout(() => { if (!img.complete || img.naturalWidth === 0) show(); }, 8000);
+    }
+  });
 }
 
 // ── QUERY BUILDER ──

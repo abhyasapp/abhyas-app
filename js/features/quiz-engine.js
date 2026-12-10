@@ -1534,6 +1534,7 @@ const QUIZ = {
       `}).join('');
       QUIZ._applySectionVisibility();
       renderMath(el);
+      wireQImgRetries(el);
       const answeredCount = S.quiz.ans.filter(a=>a!==null).length;
       document.getElementById('ex-ctr').textContent = `${answeredCount}/${S.quiz.qs.length}`;
       document.getElementById('ex-ans').textContent = answeredCount;
@@ -2096,6 +2097,7 @@ const QUIZ = {
         S.quiz.qs.forEach((q, i) => { try { QNOTE.render('res-note-' + i, q); } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); } });
       }
       renderMath(document.getElementById('res-review'));
+      wireQImgRetries(document.getElementById('res-review'));
       QUIZ._renderReviewChapters();
       QUIZ._renderReviewFilters();
       QUIZ.filterReview('all');
