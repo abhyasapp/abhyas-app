@@ -166,7 +166,7 @@
     }
   }
 
-  const TYPES = ['click', 'keydown', 'change', 'input', 'focus', 'mousedown', 'error'];
+  const TYPES = ['click', 'keydown', 'change', 'input', 'focus', 'mousedown', 'error', 'load'];
 
   TYPES.forEach(type => {
     document.addEventListener(type, e => {

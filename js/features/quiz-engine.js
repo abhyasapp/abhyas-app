@@ -943,7 +943,13 @@ const QUIZ = {
       document.getElementById('fc-q').textContent = q.q;
       const fcImgWrap = document.getElementById('fc-img-wrap');
       const fcImg = document.getElementById('fc-img');
-      if(q.img && fcImgWrap && fcImg){ fcImg.src = q.img; fcImg.alt = q.imgCaption || 'Question figure'; fcImgWrap.style.display = ''; }
+      if(q.img && fcImgWrap && fcImg){
+        fcImgWrap.style.display = 'none';
+        fcImg.alt = q.imgCaption || 'Question figure';
+        fcImg.onload = () => { if (fcImgWrap) fcImgWrap.style.display = ''; };
+        fcImg.onerror = () => { if (fcImgWrap) fcImgWrap.style.display = 'none'; };
+        fcImg.src = q.img;
+      }
       else if(fcImgWrap){ fcImgWrap.style.display = 'none'; }
 
       const isStarred = REV.has('bk', q);
