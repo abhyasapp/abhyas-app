@@ -31,6 +31,20 @@ window.addEventListener('message', (e) => {
 try { window.postMessage({ type: 'DUAL_SEARCH_PING' }, window.location.origin); } catch (_) { /* ignore */ }
 
 // ── IMAGE HELPERS ──
+/* The content pipeline exports figures as an `images` array; older sets use a
+   single `question_image`, `img` or similar string. Return the first usable
+   value so any shape reaches _resolveQImg. */
+function _firstImage(q) {
+  if (!q) return '';
+  const pick = v => Array.isArray(v) ? v.find(x => x && String(x).trim()) : v;
+  const list = [q.img, q.image, q.Image, q.images, q.question_image, q.questionImage, q.question_images, q.image_url, q.img_url, q.figure, q.diagram];
+  for (const v of list) {
+    const hit = pick(v);
+    if (hit && String(hit).trim()) return hit;
+  }
+  return '';
+}
+
 function _resolveQImg(raw) {
   const v = String(raw || '').trim();
   if (!v) return null;
@@ -258,7 +272,7 @@ function normQ(raw, fid) {
       options: options.map(o => _plainText(o)),
       correct,
       explanation: _plainText(q.explanation || q.explain || q.exp || q.solution || q.hint || ''),
-      img: _resolveQImg(q.img || q.image || q.Image || q.question_image || q.questionImage || q.image_url || q.img_url || q.figure || q.diagram || ''),
+      img: _resolveQImg(_firstImage(q)),
       imgCaption: String(q.imgCaption || q.imgAlt || q.figureCaption || q.caption || '').trim(),
       fileId: fid || 'local',
       uid: `${fid || 'local'}_${i}`,
