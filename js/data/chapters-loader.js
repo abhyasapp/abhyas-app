@@ -270,8 +270,11 @@ function failScreen(kind) {
     showScreen('You are offline, and this device has not downloaded your chapters yet.',
       { retry: true, hint: 'Connect to the internet once. Your chapters will download and then work offline.' });
   } else {
-    var tried = DIAG.filter(function (d) { return !d.ok; }).slice(-4)
-      .map(function (d) { return d.host + ': ' + d.why; }).join(' \u00b7 ');
+    /* The primary source comes first and the last few follow: with seven mirrors a
+       plain "last four" would hide the one that matters most (the content origin). */
+    var fails = DIAG.filter(function (d) { return !d.ok; });
+    var shown = fails.length > 4 ? [fails[0]].concat(fails.slice(-3)) : fails;
+    var tried = shown.map(function (d) { return d.host + ': ' + d.why; }).join(' \u00b7 ');
     showScreen('Could not load your chapters.',
       { retry: true, hint: 'Check your connection and try again. It will also retry on its own when you are back online.'
         + (tried ? '  (' + tried + ')' : '') });

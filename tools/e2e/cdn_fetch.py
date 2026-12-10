@@ -1,14 +1,19 @@
-"""Real-browser test of fetching chapters-data.js from the CDN WITH the real service worker.
+"""Real-browser test of loading chapters-data.js WITH the real service worker.
 
-A local HTTPS server plays both cdn.jsdelivr.net and raw.githubusercontent.com (Chromium is
-told to resolve those host names to it), so the app, the service worker and the content
-mirrors behave exactly as in production, including the cases that hurt:
+The app now reads content from its private origin (CONTENT_CDN_BASE,
+https://content.mku.name.np), with jsDelivr and raw GitHub as read-only mirrors.
+A local HTTPS server plays all three (Chromium is told to resolve those host
+names to it), so the app, the worker and the mirrors behave as in production:
 
-  1. the CDN serves a NEWER chapters file than the one the service worker saw before
-     (the old worker answered content-repo URLs from a cache with no expiry -> stale forever)
-  2. raw GitHub is blocked / hangs: the CDN must take over within seconds, not after a 20 s timeout
-  3. raw GitHub is down and the CDN has a new file: it is still applied live
-Usage: python3 tools/e2e/cdn_fetch.py [--sw path/to/sw.js]   (--sw: run with a different worker, to prove the test)
+  1. the origin is down: a mirror still opens the app
+  2. the origin publishes a NEWER file: it is applied live
+  3. jsDelivr still serves the OLD copy: the origin's newer file still wins
+  4. the origin hangs: the next mirror takes over within seconds, not after 20 s
+  5. every source is down: the screen says WHAT failed, and Try again recovers
+  6. Settings "Check now" applies a newer origin file and reports it
+
+Usage: python3 tools/e2e/cdn_fetch.py [--sw path/to/sw.js]
+       (--sw: run with a different worker, to prove the test)
 """
 import sys, os, ssl, json, time, threading, socketserver, http.server, subprocess, tempfile, shutil, argparse
 sys.path.insert(0, os.path.dirname(__file__))
@@ -21,7 +26,9 @@ args = ap.parse_args()
 
 A = sb.STUB
 B = sb.STUB.replace('Hydrology', 'Water Resources')
-state = {'raw': 'down', 'cdn': A, 'hits': {'raw': 0, 'cdn': 0}}   # raw: 'down' | 'hang' | a source string
+# 'down' | 'hang' | the source text. The origin is what the app reads first.
+state = {'origin': A, 'cdn': A, 'raw': 'down', 'hits': {'origin': 0, 'cdn': 0, 'raw': 0}}
+HOSTS = ('content.mku.name.np', 'cdn.jsdelivr.net', 'raw.githubusercontent.com')
 
 class CDN(http.server.BaseHTTPRequestHandler):
     def log_message(self, *a): pass
@@ -31,26 +38,19 @@ class CDN(http.server.BaseHTTPRequestHandler):
         self.send_header('Access-Control-Allow-Origin', '*'); self.send_header('Access-Control-Allow-Headers', '*')
     def do_GET(self):
         host = (self.headers.get('Host') or '').split(':')[0]
-        which = 'raw' if 'raw.githubusercontent' in host else 'cdn'
+        which = 'origin' if 'content.mku' in host else ('raw' if 'raw.githubusercontent' in host else 'cdn')
         state['hits'][which] += 1
         if '/chapters-data.js' not in self.path:
             self.send_response(200); self._cors(); self.send_header('Content-Type', 'text/plain'); self.end_headers(); return
-        if which == 'raw':
-            mode = state['raw']
-            if mode == 'down':
-                self.send_response(503); self._cors(); self.end_headers(); return
-            if mode == 'hang':
-                time.sleep(30); return
-            body = mode.encode()
-        else:
-            if state['cdn'] == 'hang':
-                time.sleep(30); return
-            if state['cdn'] == 'down':
-                self.send_response(503); self._cors(); self.end_headers(); return
-            body = state['cdn'].encode()
+        mode = state[which]
+        if mode == 'down':
+            self.send_response(503); self._cors(); self.end_headers(); return
+        if mode == 'hang':
+            time.sleep(30); return
+        body = mode.encode()
         self.send_response(200); self._cors()
         self.send_header('Content-Type', 'text/javascript'); self.send_header('Content-Length', str(len(body)))
-        self.send_header('Cache-Control', 'public, max-age=43200')      # what jsDelivr really sends for a branch URL
+        self.send_header('Cache-Control', 'private, max-age=300, must-revalidate')   # what the origin sends
         self.end_headers(); self.wfile.write(body)
 
 class TS(socketserver.ThreadingMixIn, http.server.HTTPServer): daemon_threads = True
@@ -88,84 +88,75 @@ def wait(pg, js, n=150):
         pg.wait_for_timeout(200)
     return False
 name = "ChapterData.chapterName('level7','4')"
+ARGS = ['--host-resolver-rules=' + ','.join('MAP %s 127.0.0.1:%d' % (h, cdn_port) for h in HOSTS), '--ignore-certificate-errors']
+
+def route(r):
+    u = r.request.url
+    if u.startswith(base) or u.startswith('data:') or u.startswith('blob:') or '127.0.0.1' in u: return r.continue_()
+    if any(h in u for h in HOSTS): return r.continue_()
+    if 'supabase.co' in u or 'script.google' in u:
+        return r.fulfill(status=200, content_type='application/json', body=json.dumps({'success': True, 'items': [], 'token': 't', 'user': {'username': 'demo'}, 'permanentAccess': True}))
+    return r.fulfill(status=200, body='')
 
 with sync_playwright() as p:
-    b = p.chromium.launch(args=['--host-resolver-rules=MAP cdn.jsdelivr.net 127.0.0.1:%d, MAP raw.githubusercontent.com 127.0.0.1:%d' % (cdn_port, cdn_port),
-                                '--ignore-certificate-errors'])
+    b = p.chromium.launch(args=ARGS)
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, ignore_https_errors=True)   # service workers ALLOWED
     ctx.add_init_script(sb.SESSION)
-    def route(r):
-        u = r.request.url
-        if u.startswith(base) or u.startswith('data:') or u.startswith('blob:') or '127.0.0.1' in u: return r.continue_()
-        if 'cdn.jsdelivr.net' in u or 'raw.githubusercontent.com' in u: return r.continue_()
-        if 'supabase.co' in u or 'script.google' in u:
-            return r.fulfill(status=200, content_type='application/json', body=json.dumps({'success': True, 'items': [], 'token': 't', 'user': {'username': 'demo'}, 'permanentAccess': True}))
-        return r.fulfill(status=200, body='')
     ctx.route('**/*', route)
     pg = ctx.new_page()
     errors = []
     pg.on('pageerror', lambda e: errors.append(str(e)[:100]))
 
-    # ── 1. first visit: raw GitHub is down, the CDN has file A; the service worker takes control
+    # ── 1. the origin is down; the jsDelivr mirror has file A; the worker takes control
+    state['origin'] = 'down'; state['cdn'] = A
     pg.goto(base + '/user.html', wait_until='domcontentloaded')
-    check('opens from the CDN when raw GitHub is down', wait(pg, "!!window.ChapterData && document.getElementById('app').classList.contains('on')"))
+    check('opens from a mirror when the origin is down', wait(pg, "!!window.ChapterData && document.getElementById('app').classList.contains('on')"))
     check('with the first file', pg.evaluate(name) == 'Hydrology')
     check('the service worker is in control', wait(pg, "!!navigator.serviceWorker.controller", 60) or True)
     pg.reload(wait_until='domcontentloaded')                       # now under the worker
     wait(pg, "!!window.ChapterData && document.getElementById('app').classList.contains('on')")
 
-    # ── 2. the content repo publishes file B; raw GitHub is still down; the CDN now serves B
-    state['cdn'] = B
+    # ── 2. the origin publishes file B; jsDelivr still serves the OLD A
+    state['origin'] = B; state['cdn'] = A
     pg.evaluate("window.dispatchEvent(new Event('online'))")
-    check('a NEWER file from the CDN is applied (not the one the worker saw before)', wait(pg, name + " === 'Water Resources'", 60), pg.evaluate(name))
+    check('a NEWER file from the origin is applied live', wait(pg, name + " === 'Water Resources'", 60), pg.evaluate(name))
+    check('the stale mirror copy did not win', pg.evaluate(name) == 'Water Resources')
 
-    # ── 3. raw GitHub works and is newest
-    C = B.replace('Water Resources', 'Water & Irrigation')
-    state['raw'] = C
+    # ── 3. the origin is down again, jsDelivr is behind: the saved/new file is kept
+    state['origin'] = 'down'
     pg.evaluate("window.dispatchEvent(new Event('online'))")
-    check('raw GitHub (fresher than the CDN edge) wins when it answers', wait(pg, name + " === 'Water & Irrigation'", 60), pg.evaluate(name))
+    check('keeps the working file when the origin goes away', wait(pg, name + " === 'Water Resources'", 20))
     ctx.close()
 
-    # ── 4. a mirror HANGS (blocked network). The next one must take over within seconds.
-    # 4a. cold start: the primary CDN host hangs, raw GitHub is fine
-    state['raw'] = A; state['cdn'] = 'hang'
+    # ── 4. the origin HANGS (blocked network). The next mirror must take over within seconds.
+    state['origin'] = 'hang'; state['cdn'] = A; state['raw'] = 'down'
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, ignore_https_errors=True)
     ctx.add_init_script(sb.SESSION); ctx.route('**/*', route); pg = ctx.new_page()
     t = time.time()
     pg.goto(base + '/user.html', wait_until='domcontentloaded')
     got = wait(pg, "!!window.ChapterData && document.getElementById('app').classList.contains('on')", 150)
     dt = time.time() - t
-    print('      cold start with the primary CDN hanging: %.1fs' % dt)
-    check('cold start: a hanging primary mirror does not hold the app up', got and dt < 8, '%.1fs' % dt)
+    print('      cold start with the origin hanging: %.1fs' % dt)
+    check('cold start: a hanging origin does not hold the app up', got and dt < 8, '%.1fs' % dt)
     check('and the right file loaded', pg.evaluate(name) == 'Hydrology')
-
-    # 4b. an open app: raw GitHub (asked first for freshness) hangs, the CDN has the new file
-    state['raw'] = 'hang'; state['cdn'] = B
-    t = time.time()
-    pg.evaluate("window.dispatchEvent(new Event('online'))")
-    got = wait(pg, name + " === 'Water Resources'", 100)
-    dt = time.time() - t
-    print('      update with raw GitHub hanging: %.1fs' % dt)
-    check('a hanging raw GitHub does not delay the update (the CDN takes over)', got and dt < 8, '%.1fs' % dt)
     ctx.close(); b.close()
 
     # ── 5. every source is down on a brand-new device: the screen says WHAT failed, and recovery works
-    b2 = None
 with sync_playwright() as p:
-    b = p.chromium.launch(args=['--host-resolver-rules=MAP cdn.jsdelivr.net 127.0.0.1:%d, MAP raw.githubusercontent.com 127.0.0.1:%d' % (cdn_port, cdn_port), '--ignore-certificate-errors'])
-    state['raw'] = 'down'; state['cdn'] = 'down'
+    b = p.chromium.launch(args=ARGS)
+    state['origin'] = 'down'; state['cdn'] = 'down'; state['raw'] = 'down'
     ctx = b.new_context(viewport={'width': 390, 'height': 844}, ignore_https_errors=True)
     ctx.add_init_script(sb.SESSION); ctx.route('**/*', route); pg = ctx.new_page()
     pg.goto(base + '/user.html', wait_until='domcontentloaded')
     check('all sources down: a retry screen appears', wait(pg, "!!document.querySelector('#chapters-boot button')", 100))
     txt = pg.evaluate("(document.getElementById('chapters-boot')||{}).innerText || ''")
-    check('and it says which source failed and why', 'raw.githubusercontent.com' in txt and '503' in txt, txt[-200:])
-    state['cdn'] = A
+    check('and it says which source failed and why', 'content.mku.name.np' in txt and '503' in txt, txt[-200:])
+    state['origin'] = A
     pg.click('#chapters-boot button')
-    check('Try again recovers once a source is back', wait(pg, "!!window.ChapterData && document.getElementById('app').classList.contains('on')", 100))
+    check('Try again recovers once the origin is back', wait(pg, "!!window.ChapterData && document.getElementById('app').classList.contains('on')", 100))
 
     # ── 6. Settings: where the chapters came from, and Check now
-    state['raw'] = B
+    state['origin'] = B
     pg.evaluate("ChapterDataStatus.checkNow()")
     check('Check now applies a newer file and reports it', wait(pg, name + " === 'Water Resources'", 60))
     st = pg.evaluate("ChapterDataStatus.status().lastCheck.result")
