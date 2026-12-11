@@ -147,14 +147,16 @@ const PSYNC = {
   _SNAP_KEY: 'abhyas_presync_backup',
 
   _fullLocal(){
-    let qnotes;
+    let qnotes, qnoteMeta;
     try { const raw = localStorage.getItem('abhyas_qnotes'); qnotes = raw ? JSON.parse(raw) : {}; } catch(e){ qnotes = {}; }
     if (!qnotes || typeof qnotes !== 'object' || Array.isArray(qnotes)) qnotes = {};
+    try { const raw = localStorage.getItem('abhyas_qnote_meta'); qnoteMeta = raw ? JSON.parse(raw) : {}; } catch(e){ qnoteMeta = {}; }
+    if (!qnoteMeta || typeof qnoteMeta !== 'object' || Array.isArray(qnoteMeta)) qnoteMeta = {};
     let sprint = '';
     try { sprint = localStorage.getItem('abhyas_sprint_start') || ''; } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
     return {
       prog: S.prog || {total:0,correct:0,sessions:[]}, chapStats: S.chapStats || {}, cov: S.cov || {},
-      bk: S.bk || [], fl: S.fl || [], wr: S.wr || [], stk: S.stk || {days:[],last:''}, qnotes, sprint,
+      bk: S.bk || [], fl: S.fl || [], wr: S.wr || [], stk: S.stk || {days:[],last:''}, qnotes, qnoteMeta, sprint,
       sprintLog: (typeof SPRINT_LOG !== 'undefined') ? SPRINT_LOG.exportForSync() : undefined,
       resets: (typeof PROGRESS_RESET !== 'undefined') ? PROGRESS_RESET.load() : {}
     };
@@ -203,9 +205,14 @@ const PSYNC = {
     S.stk = m.stk; _save(LS.STK, S.stk);
     try {
       localStorage.setItem('abhyas_qnotes', JSON.stringify(m.qnotes));
-      if(typeof QNOTE !== 'undefined') QNOTE._cache = m.qnotes;
+      if(typeof QNOTE !== 'undefined') { QNOTE._cache = m.qnotes; QNOTE._metaCache = null; }
+      if (m.qnoteMeta && typeof m.qnoteMeta === 'object') localStorage.setItem('abhyas_qnote_meta', JSON.stringify(m.qnoteMeta));
       if(m.sprint) localStorage.setItem('abhyas_sprint_start', m.sprint);
       if(m.sprintLog && typeof SPRINT_LOG !== 'undefined') SPRINT_LOG.mergeIn(m.sprintLog);
+    } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
+    /* The library and the miss cards hold copies built before the merge. */
+    try {
+      if (typeof LIBRARY !== 'undefined') { LIBRARY._entries = null; LIBRARY._pool = null; }
     } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
     if(typeof PROGRESS_RESET !== 'undefined') PROGRESS_RESET.save(m.resets || {});
     try { if(typeof WRONGBY !== 'undefined') WRONGBY._missCache = null; if(typeof QHIST !== 'undefined') QHIST._cache = null; } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }

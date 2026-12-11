@@ -100,7 +100,21 @@ window.LIBRARY = {
     /* Missed questions have their own home (Weak spots). Here they only get a
        chip when the question is in the library for another reason. */
     map.forEach(e => { if (QKEY.has((S.wr || []).filter(q => q && !q._withdrawn), e)) e.source.missed = true; });
-    map.forEach(e => { e.note = (typeof QNOTE !== 'undefined') ? QNOTE.get(e) : (notes[e.key] || notes[e.uid] || ''); e.chapter = this._chapter(e); });
+    map.forEach(e => {
+      /* A note saved with its question keeps the full text, options and answer,
+         so it reads here even when the chapter file is not on this device. */
+      const saved = (typeof QNOTE !== 'undefined' && QNOTE.meta) ? QNOTE.meta(e.key) : null;
+      if (saved) {
+        if (!e.q) e.q = String(saved.q || '');
+        if (!(e.options || []).length && Array.isArray(saved.options)) e.options = saved.options.slice();
+        if (e.correct == null) e.correct = saved.correct;
+        if (!e.explanation) e.explanation = String(saved.explanation || '');
+        if (!e.pqn) e.pqn = saved.pqn || '';
+        if (e.nid == null || e.nid === '') e.nid = saved.nid;
+      }
+      e.note = (typeof QNOTE !== 'undefined') ? QNOTE.get(e) : (notes[e.key] || notes[e.uid] || '');
+      e.chapter = this._chapter(e);
+    });
     return [...map.values()];
   },
 

@@ -169,25 +169,63 @@ const DATA = {
     inp.click();
   },
 
+  /* A file from the backup picker says what it holds in `parts`. Only those
+     parts are merged. A missing part is ignored, never read as "delete". */
+  _filterParts(data, keep){
+    const d = Object.assign({}, data);
+    const has = id => keep.has(id);
+    if (!has('progress')) {
+      delete d.chapStats; delete d.cov; delete d.stk; delete d.sprint; delete d.sprintLog; delete d.resets;
+      if (!has('exams')) delete d.prog;
+    }
+    if (!has('saved')) delete d.bk;
+    if (!has('flags')) delete d.fl;
+    if (!has('notes')) { delete d.qnotes; delete d.qnoteMeta; }
+    if (!has('missed')) delete d.wr;
+    if (!has('plan')) delete d.tt;
+    if (!has('exams')) delete d.weeklyAttempts;
+    if (!has('settings')) delete d.settings;
+    if (!has('downloads')) delete d.cache;
+    return d;
+  },
+
   /* Loading a backup file ADDS it to what is on this device. It never replaces or removes anything:
      an older file loaded by mistake can no longer wipe newer progress. */
   async _applyImport(data){
+    const keep = (data && Array.isArray(data.parts)) ? new Set(data.parts) : null;
+    const incoming = keep ? this._filterParts(data, keep) : data;
     /* a backup loaded on purpose must not be thrown away by an earlier reset */
     const lifted = (typeof PROGRESS_RESET !== 'undefined') ? PROGRESS_RESET.liftAll() : false;
-    const out = await PSYNC.mergeIn(data, 'before-import');
+    const out = await PSYNC.mergeIn(incoming, 'before-import');
     if(!out.ok){ toast(out.error, 6000); return; }
-    /* the study plan is not part of cloud sync, so a file only fills it in when this device has none */
-    if(data.tt && (!S.tt || !(S.tt.sessions || []).length)){
-      S.tt = data.tt; if(!S.tt.reminders) S.tt.reminders = {enabled:false,leadMinutes:5}; _save(LS.TT, S.tt);
-    }
-    if(data.weeklyAttempts && typeof data.weeklyAttempts === 'object'){
-      Object.entries(data.weeklyAttempts).forEach(([wid, a])=>{
+    if(incoming.weeklyAttempts && typeof incoming.weeklyAttempts === 'object'){
+      Object.entries(incoming.weeklyAttempts).forEach(([wid, a])=>{
         if(!S.weeklyAttempts[wid]) S.weeklyAttempts[wid] = a;
       });
       if(typeof WEEKLY !== 'undefined') WEEKLY.attempts = S.weeklyAttempts;
       _save(LS.WK_ATTEMPTS, S.weeklyAttempts);
     }
-    const a = out.added, n = a.wr + a.bk + a.fl + a.sessions + a.notes;
+    if(incoming.tt && (!S.tt || !(S.tt.sessions || []).length)){
+      S.tt = incoming.tt; if(!S.tt.reminders) S.tt.reminders = {enabled:false,leadMinutes:5}; _save(LS.TT, S.tt);
+    }
+    if(incoming.settings && typeof incoming.settings === 'object'){
+      Object.keys(incoming.settings).forEach(k => {
+        if (k.indexOf('abhyas_') !== 0) return;
+        try { localStorage.setItem(k, String(incoming.settings[k])); } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
+      });
+    }
+    /* Downloaded sets in the file are added only when this device lacks them. */
+    let cacheRestored = 0;
+    if(incoming.cache && incoming.cache.entries && typeof QDB !== 'undefined'){
+      for(const k of Object.keys(incoming.cache.entries)){
+        if(typeof k !== 'string' || /^(subj_|studydoc:)/.test(k)) continue;
+        try { if((await QDB.get(k)) == null){ if(await QDB.set(k, incoming.cache.entries[k])) cacheRestored++; } }
+        catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
+      }
+      if (typeof CACHE !== 'undefined' && CACHE.render) CACHE.render();
+    }
+    if (typeof CLOUD_UI !== 'undefined' && CLOUD_UI._refreshLocal) CLOUD_UI._refreshLocal();
+    const a = out.added, n = a.wr + a.bk + a.fl + a.sessions + a.notes + cacheRestored;
     toast(n > 0 ? DATA_T('✅ Backup added to this device. Nothing was removed.')
                 : DATA_T('✅ That backup had nothing new. Nothing was removed.'), 5000);
     PSYNC.scheduleSync();
@@ -292,22 +330,93 @@ const DATA = {
     return true;
   },
 
+  /* A complete wipe of this device: every part, including notes, downloads,
+     settings and the Drive link. One recovery copy is kept until the next reset. */
   async reset(){
-    if(!(await ASK.confirm({title:'Reset this device?', body:'This deletes ALL progress, bookmarks, flags, wrong answers and study plan on this device. Your cloud backup is not touched.', ok:'Continue', danger:true}))) return;
-    if(!(await ASK.confirm({title:'Are you absolutely sure?', body:'This cannot be undone.', ok:'Yes, reset', danger:true}))) return;
+    if(!(await ASK.confirm({title:'Reset this device?', body:'This removes all app data on this device: progress, notes, missed questions, saved questions, flags, downloads, settings and the Google Drive link. A recovery copy is kept until your next reset. Your account and your Drive files are not touched.', ok:'Continue', danger:true}))) return;
+    if(!(await ASK.confirm({title:'Are you absolutely sure?', body:'This cannot be undone, except with the recovery copy on this device.', ok:'Yes, reset', danger:true}))) return;
+    await this.resetDevice(['progress','notes','saved','exams','settings','downloads']);
+    toast(DATA_T('All data reset'));
+    setTimeout(()=>location.reload(), 600);
+  },
+
+  /* Clear only the chosen parts from this device. The pre-reset recovery copy
+     is written first and kept, so the reset can still be undone. */
+  async resetDevice(what){
+    const parts = Array.isArray(what) ? what : ['progress','notes','saved','exams','settings','downloads'];
     RESET_SNAPSHOT.save('reset');
-    /* Keep the just-made recovery copy, but clear every user-scoped key —
-       notes, sprint history, weekly attempts, queued reports and sync state
-       were previously left behind even though this dialog promises all data. */
     let recovery = null;
     try { recovery = localStorage.getItem('abhyas_pre_reset_snapshot'); } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
-    if (typeof AUTH !== 'undefined' && AUTH._clearUserScopedData) AUTH._clearUserScopedData();
-    else [LS.PROG,LS.BK,LS.FL,LS.WR,LS.TT,LS.STK,LS.CHAPSTATS,LS.EXAM_SNAP,LS.TT_NOTIFIED,LS.FCOUNT,LS.COV,'abhyas_practice_snap'].forEach(k=>localStorage.removeItem(k));
+    (RESET_CENTER.deviceKeys(parts) || []).forEach(k => { try { localStorage.removeItem(k); } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); } });
+    try {
+      for (let i = sessionStorage.length - 1; i >= 0; i--) {
+        const k = sessionStorage.key(i);
+        if (k && k.indexOf('abhyas') === 0) sessionStorage.removeItem(k);
+      }
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
+    if (parts.indexOf('downloads') !== -1) { try { await QDB.clear(); } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); } }
     if (recovery) { try { localStorage.setItem('abhyas_pre_reset_snapshot', recovery); } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); } }
-    S.fcount = {};
-    try { localStorage.removeItem(LS.FCOUNT); } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
-    toast(DATA_T('All data reset'));
-    location.reload();
+    const inMemory = () => {
+      if (parts.indexOf('progress') !== -1) { S.prog = { total: 0, correct: 0, sessions: [], bestRun: 0 }; S.chapStats = {}; S.cov = {}; S.stk = { days: [], last: '' }; S.fcount = {}; }
+      if (parts.indexOf('notes') !== -1) { S.wr = []; }
+      if (parts.indexOf('saved') !== -1) { S.bk = []; S.fl = []; }
+      if (parts.indexOf('exams') !== -1) S.weeklyAttempts = {};
+    };
+    try { inMemory(); } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
+    try { if (typeof QNOTE !== 'undefined') { QNOTE._cache = null; QNOTE._metaCache = null; } } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
+    try {
+      if (typeof CLOUD_UI !== 'undefined') {
+        clearTimeout(CLOUD_UI._autoTimer);
+        if (parts.indexOf('settings') !== -1) CLOUD_UI._accessToken = null;
+      }
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
+    try { if (typeof WRONGBY !== 'undefined') WRONGBY._missCache = null; if (typeof QHIST !== 'undefined') QHIST._cache = null; } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
+    try { if (typeof LIBRARY !== 'undefined') { LIBRARY._entries = null; LIBRARY._pool = null; } } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
+    try { if (typeof RESET_SNAPSHOT !== 'undefined') RESET_SNAPSHOT.renderCard(); } catch (e) { window.warnCaught && window.warnCaught('js/features/data.js', e); }
+    return parts;
+  },
+
+  /* Remove every backup this app made in the student's own Google Drive. The
+     account is not a Drive account and other files are never touched. */
+  async resetDrive(opts){
+    if (typeof CLOUD_UI === 'undefined' || !CLOUD_UI._accessToken) {
+      toast(DATA_T('Connect Google Drive first.'));
+      return { ok: false, error: 'drive-not-connected' };
+    }
+    if (!(opts && opts.skipConfirm)) {
+      const yes = await ASK.confirm({
+        title: 'Delete your Drive backups?',
+        body: 'This removes every Abhyas backup file in your Google Drive: the daily copies, the cached question sets and the notes file. Your account and other Drive files are not touched.',
+        ok: 'Delete Drive backups', danger: true, requireText: 'DRIVE'
+      });
+      if (!yes) { toast(DATA_T('Cancelled. Nothing was changed.')); return { ok: false, cancelled: true }; }
+    }
+    const res = await CLOUD_UI.deleteAllBackups();
+    if (res && res.ok) toast(DATA_T('✅ Removed {n} Drive backup files.', { n: res.deleted }), 5000);
+    else toast(DATA_T('❌ Could not remove the Drive backups.'), 5000);
+    return res;
+  },
+
+  /* Reset progress on the account. Kept separate from the server action so the
+     reset center can call it without a second dialog. */
+  async resetServer(){
+    if (!S.user || !S.user.token) return { ok: false, error: 'log-in' };
+    if (!S.online || S.forcedOffline) return { ok: false, error: 'offline' };
+    RESET_SNAPSHOT.save('resetCloud');
+    let res;
+    try {
+      const r = await netFetch(APPS, {
+        method: 'POST', headers: { 'Content-Type': 'text/plain' },
+        body: JSON.stringify({ action: 'resetMyProgress', username: S.user.username, token: S.user.token, confirm: 'RESET' })
+      }, 30000);
+      res = await r.json();
+    } catch (e) { return { ok: false, error: 'network' }; }
+    if (!res || !res.success) return { ok: false, error: (res && res.error) || 'failed' };
+    clearTimeout(PSYNC._timer); PSYNC._timer = null;
+    S.prog = { total: 0, correct: 0, sessions: [], bestRun: 0 };
+    S.stk = { days: [], last: '' }; S.chapStats = {}; S.fcount = {}; S.cov = {};
+    [LS.PROG, LS.STK, LS.CHAPSTATS, LS.FCOUNT, LS.EXAM_SNAP, LS.COV, 'abhyas_practice_snap'].forEach(k => localStorage.removeItem(k));
+    return { ok: true };
   },
 
   async resetCloud(){
@@ -361,3 +470,146 @@ const DATA = {
 };
 
 window.DATA = DATA;
+
+/* ── Reset center ──────────────────────────────────────────────────────────
+   One dialog for WHAT to remove and WHERE it lives. This device is the only
+   place that holds notes, downloads and saved questions; the account and the
+   student's own Drive hold their own copies. Nothing happens until the typed
+   word matches, and a recovery copy is kept for this device. */
+window.RESET_CENTER = {
+  WHAT: [
+    { id: 'progress',  label: 'Progress and practice stats', hint: 'Accuracy, chapters covered, streak, sprint and study days' },
+    { id: 'notes',     label: 'Notes and missed questions',   hint: 'Your notes (with their questions) and the miss list' },
+    { id: 'saved',     label: 'Saved questions and flags',    hint: 'Starred and flagged questions' },
+    { id: 'downloads', label: 'Downloaded question files',    hint: 'Offline copies on this device; they can be downloaded again' },
+    { id: 'exams',     label: 'Weekly-test and exam history', hint: 'Past timed exams and weekly-set attempts' },
+    { id: 'settings',  label: 'Settings, app lock and Drive link', hint: 'Theme, language, PIN and the Google Drive connection' }
+  ],
+  WHERE: [
+    { id: 'device', label: 'This device', hint: 'The copy the app reads here' },
+    { id: 'server', label: 'My account (server)', hint: 'The progress backup on your Abhyas account' },
+    { id: 'drive',  label: 'My Google Drive', hint: 'The backup files this app made in your own Drive' }
+  ],
+
+  _what: null,
+  _where: null,
+
+  /* Every localStorage key a chosen part owns. Shared with DATA.resetDevice(),
+     so the two can never disagree about what a part means. */
+  deviceKeys(parts){
+    const set = new Set(parts || []);
+    const out = [];
+    const add = (...ks) => ks.forEach(k => out.push(k));
+    if (set.has('progress')) {
+      add(LS.PROG, LS.CHAPSTATS, LS.COV, LS.STK, LS.FCOUNT, LS.EXAM_SNAP, LS.TT_NOTIFIED,
+        'abhyas_practice_snap', 'abhyas_resets', 'abhyas_sprint_start', 'abhyas_sprint_log',
+        'abhyas_sprint_rest', 'abhyas_sprint_off', 'abhyas_sprint_focus', 'abhyas_sprint_exam',
+        'abhyas_exam_date', 'abhyas_qts', 'abhyas_wr_mastered', 'abhyas_hardq', 'abhyas_daily',
+        'abhyas_daily10_done', 'abhyas_daily10_streak', 'abhyas_corr_seen', 'abhyas_corr_checked',
+        'abhyas_tut_seen', 'abhyas_studydocs_seen', 'abhyas_presync_backup', 'abhyas_progress_rev',
+        'abhyas_last_sync', 'abhyas_unsynced_n', 'abhyas_auto_snapshot');
+    }
+    if (set.has('notes')) add('abhyas_qnotes', 'abhyas_qnote_meta', 'abhyas_notes_missed_pull', LS.WR);
+    if (set.has('saved')) add(LS.BK, LS.FL);
+    if (set.has('exams')) add(LS.WK_ATTEMPTS, 'abhyas_weekly_last_retake', 'abhyas_weekly_papers');
+    if (set.has('settings')) add(
+      'abhyas_theme', 'abhyas_lang', 'abhyas_qmeta', 'abhyas_autosync', 'abhyas_online_only',
+      'abhyas_dl_groups', 'abhyas_applock', 'abhyas_forced_off',
+      'abhyas_drive_auto_daily', 'abhyas_drive_include_cache', 'abhyas_drive_autoconnected',
+      'abhyas_drive_autoconnect_pending', 'abhyas_drive_last_backup_v1');
+    return out;
+  },
+
+  open(){
+    this._what = new Set(['progress']);
+    this._where = new Set(['device']);
+    this._paint();
+  },
+
+  _paint(){
+    const what = this.WHAT.map(p =>
+      '<label class="u-toggle-row" for="rc-w-' + p.id + '">' +
+        '<span class="t-callout u-flex-1"><b>' + esc(p.label) + '</b>' +
+          '<span class="t-cap" style="display:block">' + esc(p.hint) + '</span></span>' +
+        '<input type="checkbox" id="rc-w-' + p.id + '"' + (this._what.has(p.id) ? ' checked' : '') +
+          ' data-on-change="RESET_CENTER.toggle(\'what\',\'' + p.id + '\', this.checked)">' +
+      '</label>').join('');
+    const where = this.WHERE.map(p =>
+      '<label class="u-toggle-row" for="rc-p-' + p.id + '">' +
+        '<span class="t-callout u-flex-1"><b>' + esc(p.label) + '</b>' +
+          '<span class="t-cap" style="display:block">' + esc(p.hint) + '</span></span>' +
+        '<input type="checkbox" id="rc-p-' + p.id + '"' + (this._where.has(p.id) ? ' checked' : '') +
+          ' data-on-change="RESET_CENTER.toggle(\'where\',\'' + p.id + '\', this.checked)">' +
+      '</label>').join('');
+    openMod('Reset center',
+      '<p class="t-callout mb3">Pick what to remove and where. Nothing is removed until the word below matches. A recovery copy is kept on this device for the device part.</p>' +
+      '<div class="t-foot mb1"><b>1. What to remove</b></div>' +
+      '<div class="pr-list" role="group" aria-label="What to remove">' + what + '</div>' +
+      '<div class="t-foot mb1" style="margin-top:var(--sp-3)"><b>2. Where</b></div>' +
+      '<div class="pr-list" role="group" aria-label="Where to remove it">' + where + '</div>' +
+      '<div id="rc-summary" class="t-foot" aria-live="polite" style="margin-top:var(--sp-3)"></div>' +
+      '<div class="bg" style="margin-top:var(--sp-2)">' +
+        '<button class="btn btn-quiet btn-sm" type="button" data-on-click="BACKUP_PICK.open(\'all\')"><i class="ph ph-download-simple"></i> Back up first</button>' +
+      '</div>' +
+      '<label class="t-foot" for="rc-typed" style="display:block;margin-top:var(--sp-3)">Type RESET to confirm</label>' +
+      '<input class="input" id="rc-typed" autocomplete="off" autocapitalize="characters" data-on-input="RESET_CENTER._check()" style="margin:var(--sp-1) 0 var(--sp-3)">' +
+      '<div class="bg"><button class="btn btn-r" id="rc-go" type="button" disabled data-on-click="RESET_CENTER._run()"><i class="ph ph-warning"></i> Reset chosen data</button>' +
+      '<button class="btn btn-quiet" type="button" data-on-click="closeMod()">Cancel</button></div>');
+    this._summary();
+  },
+
+  toggle(kind, id, on){
+    const set = kind === 'where' ? this._where : this._what;
+    if (on) set.add(id); else set.delete(id);
+    this._summary();
+    this._check();
+  },
+
+  _summary(){
+    const el = document.getElementById('rc-summary');
+    if (!el) return;
+    const names = (list, ids) => list.filter(x => ids.has(x.id)).map(x => x.label).join(', ');
+    const w = names(this.WHAT, this._what), p = names(this.WHERE, this._where);
+    el.textContent = (!w || !p)
+      ? 'Choose at least one thing to remove and at least one place.'
+      : 'Will remove: ' + w + ' — from: ' + p + '.';
+  },
+
+  _check(){
+    const t = document.getElementById('rc-typed'), go = document.getElementById('rc-go');
+    if (!t || !go) return;
+    go.disabled = !(this._what.size && this._where.size && t.value.trim().toUpperCase() === 'RESET');
+  },
+
+  async _run(){
+    if (!this._what.size || !this._where.size) { toast(DATA_T('Choose what to remove and where.')); return; }
+    const typed = (document.getElementById('rc-typed') || {}).value || '';
+    if (typed.trim().toUpperCase() !== 'RESET') { toast(DATA_T('Type RESET to confirm.')); return; }
+    const what = [...this._what], where = new Set(this._where);
+    if (typeof closeMod === 'function') closeMod();
+    let ok = 0, failed = '';
+
+    if (where.has('device')) {
+      await DATA.resetDevice(what);
+      ok++;
+    }
+    if (where.has('server')) {
+      const r = await DATA.resetServer();
+      if (r && r.ok) ok++;
+      else failed = (r && r.error === 'offline') ? 'The server could not be reached. Go online and try again.' : 'The account reset did not complete.';
+    }
+    if (where.has('drive')) {
+      if (typeof CLOUD_UI === 'undefined' || !CLOUD_UI._accessToken) failed = failed || 'Google Drive is not connected on this device.';
+      else {
+        const r = await DATA.resetDrive({ skipConfirm: true });
+        if (r && r.ok) ok++;
+        else failed = failed || 'The Drive files could not be removed.';
+      }
+    }
+
+    if (failed) toast(failed, 7000);
+    else toast(ok ? DATA_T('Reset done.') : DATA_T('Nothing was chosen.'), 5000);
+    if (where.has('device')) setTimeout(() => location.reload(), 900);
+    else if (typeof CLOUD_UI !== 'undefined') CLOUD_UI.render();
+  }
+};

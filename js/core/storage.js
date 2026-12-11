@@ -67,6 +67,8 @@ function _save(k, v) {
   try {
     localStorage.setItem(k, JSON.stringify(v));
     if (typeof PSYNC_KEYS !== 'undefined' && PSYNC_KEYS.has(k)) PSYNC.scheduleSync();
+    /* The miss list lives on Drive too: refresh the day's copy soon after it changes. */
+    if (k === 'abhyas_wr' && typeof CLOUD_UI !== 'undefined' && CLOUD_UI.scheduleBackup) CLOUD_UI.scheduleBackup();
     STORE_GUARD.maybeCheck();
     return true;
   } catch (e) {

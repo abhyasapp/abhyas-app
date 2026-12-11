@@ -227,6 +227,13 @@ function mergeSyncData(local, remote) {
     _syncIsObj(R.qnotes) ? R.qnotes : {},
     _syncIsObj(L.qnotes) ? L.qnotes : {}
   );
+  /* The question copy behind each note: the newer save wins, so a note edited on
+     another device brings its updated question text with it. */
+  const qnoteMeta = Object.assign({}, _syncIsObj(R.qnoteMeta) ? R.qnoteMeta : {});
+  Object.keys(_syncIsObj(L.qnoteMeta) ? L.qnoteMeta : {}).forEach(k => {
+    const l = L.qnoteMeta[k], r = qnoteMeta[k];
+    if (!r || (Number(l && l.at) || 0) >= (Number(r && r.at) || 0)) qnoteMeta[k] = l;
+  });
   /* Daily sprint log: per day the larger counter wins (never lost, never double counted); a reset drops older days. */
   const cutT = Math.max(Number(resets.all) || 0, Number(resets.sprint) || 0);
   const sprintLog = (typeof SPRINT_LOG !== 'undefined' && SPRINT_LOG.mergeLogs)
@@ -239,7 +246,7 @@ function mergeSyncData(local, remote) {
   }
 
   return {
-    prog, chapStats, cov, stk, qnotes, sprint, sprintLog, resets,
+    prog, chapStats, cov, stk, qnotes, qnoteMeta, sprint, sprintLog, resets,
     bk: unionQuestions(L.bk, R.bk),
     fl: unionQuestions(L.fl, R.fl),
     wr: unionQuestions(L.wr, R.wr)

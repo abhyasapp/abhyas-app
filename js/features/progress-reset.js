@@ -342,6 +342,12 @@ const PROGRESS_RESET = {
       try { localStorage.setItem('abhyas_sprint_start', this._day()); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); }
       try { localStorage.removeItem('abhyas_sprint_off'); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); }
       try { if(typeof SPRINT_LOG !== 'undefined') SPRINT_LOG.clear(); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); }
+      /* Derived progress that used to outlive "reset all": freshness stamps,
+         mastered misses, hard-question flags and the daily-10 stamps. */
+      ['abhyas_qts', 'abhyas_wr_mastered', 'abhyas_hardq', 'abhyas_daily10_done',
+        'abhyas_daily10_streak', 'abhyas_daily', 'abhyas_corr_seen', 'abhyas_corr_checked',
+        'abhyas_auto_snapshot'].forEach(k => { try { localStorage.removeItem(k); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } });
+      try { if(typeof QHIST !== 'undefined') QHIST._cache = null; if(typeof WRONGBY !== 'undefined') WRONGBY._missCache = null; } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); }
       r.all = T; r.sprint = T;
     } else if(scope === 'wr'){
       S.wr = []; r.wr = T;
@@ -383,7 +389,8 @@ const PROGRESS_RESET = {
       return `<option value="${esc(c.label)}">${esc(c.label)}${n ? ' \u2014 ' + n + ' answered' : ''}</option>`;
     }).join('');
     openMod('Reset progress', `
-      <p class="t-callout mb3">Bookmarks, flags, notes, downloaded PDFs and your reports are <b>never</b> removed.</p>
+      <p class="t-callout mb3">This resets progress only. Notes, flags, downloads and your Drive copy stay. To clear any of those, use the <b>Reset center</b> below.</p>
+      <div class="bg" style="margin-bottom:var(--sp-2)"><button type="button" class="btn btn-quiet btn-sm" data-on-click="closeMod();RESET_CENTER.open()"><i class="ph ph-sliders-horizontal"></i> Open reset center</button></div>
       <div class="pr-list" role="radiogroup" aria-label="What to reset">${opts}</div>
       <div id="pr-chapter-row" style="display:none;margin:var(--sp-2) 0"><label class="t-foot" for="pr-chapter">Chapter</label>
         <select class="input" id="pr-chapter">${chs || '<option value="">No chapters yet</option>'}</select></div>

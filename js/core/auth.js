@@ -146,7 +146,10 @@ const AUTH = {
     const keys = [
       LS.PROG, LS.BK, LS.FL, LS.WR, LS.STK, LS.CHAPSTATS, LS.TT, LS.COV,
       LS.WK_ATTEMPTS, LS.EXAM_SNAP, LS.TT_NOTIFIED, LS.PROFILE, LS.CLOUD,
-      'abhyas_last_active', 'abhyas_practice_snap', 'abhyas_qnotes', 'abhyas_applock',
+      'abhyas_last_active', 'abhyas_practice_snap', 'abhyas_qnotes', 'abhyas_qnote_meta', 'abhyas_applock',
+      'abhyas_auto_snapshot', 'abhyas_cache_expiry', 'abhyas_notes_missed_pull',
+      'abhyas_drive_auto_daily', 'abhyas_drive_include_cache', 'abhyas_drive_autoconnected',
+      'abhyas_drive_autoconnect_pending', 'abhyas_drive_last_backup_v1',
       'abhyas_sprint_start', 'abhyas_sprint_log', 'abhyas_sprint_rest',
       'abhyas_sprint_off', 'abhyas_sprint_focus', 'abhyas_sprint_exam',
       'abhyas_exam_date', 'abhyas_resets', 'abhyas_pre_reset_snapshot',
@@ -186,7 +189,9 @@ const AUTH = {
     S.profile = { ver: 1, id: '' };
     S.quiz = { qs: [], ans: [], mode: '', idx: 0, timer: null, elapsed: 0, left: 0, active: false, ch: '', scope: null };
 
-    try { if (typeof QNOTE !== 'undefined') QNOTE._cache = null; } catch (e) { window.warnCaught && window.warnCaught('js/core/auth.js', e); }
+    try { if (typeof QNOTE !== 'undefined') { QNOTE._cache = null; QNOTE._metaCache = null; } } catch (e) { window.warnCaught && window.warnCaught('js/core/auth.js', e); }
+    try { if (typeof LIBRARY !== 'undefined') { LIBRARY._entries = null; LIBRARY._pool = null; } } catch (e) { window.warnCaught && window.warnCaught('js/core/auth.js', e); }
+    try { if (typeof CLOUD_UI !== 'undefined') clearTimeout(CLOUD_UI._autoTimer); } catch (e) { window.warnCaught && window.warnCaught('js/core/auth.js', e); }
     try { if (typeof SPRINT_LOG !== 'undefined') SPRINT_LOG.clear(); } catch (e) { window.warnCaught && window.warnCaught('js/core/auth.js', e); }
     try { if (typeof MY_SUBJ !== 'undefined') { MY_SUBJ._loaded = false; MY_SUBJ._items = []; } } catch (e) { window.warnCaught && window.warnCaught('js/core/auth.js', e); }
     try { if (typeof WEEKLY !== 'undefined') WEEKLY.attempts = S.weeklyAttempts; } catch (e) { window.warnCaught && window.warnCaught('js/core/auth.js', e); }

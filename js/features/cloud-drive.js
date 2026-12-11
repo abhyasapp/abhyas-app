@@ -24,6 +24,10 @@ window.CLOUD_UI = {
   KEEP: 7,
   FILE_NAME: 'abhyas_backup.json',        /* copies made before 3.04, read as a fallback */
   CACHE_FILE_NAME: 'abhyas_cache_backup.json',
+  /* A small file with only notes (and their questions) and the miss list. It
+     makes "Get notes + missed only" a short read: no chapter set is downloaded. */
+  SMALL_FILE_NAME: 'abhyas_notes_missed.json',
+  PULL_FILE_NAME: 'abhyas_notes_missed_pull',  /* last small pull, kept on this device */
 
   localDayKey(d) {
     const dt = d instanceof Date ? d : new Date(d || Date.now());
@@ -115,7 +119,7 @@ window.CLOUD_UI = {
     if (typeof toast === 'function') toast(DRIVE_T('Disconnected from Google Drive.'));
   },
 
-  _readQNotes() {
+  _readQNotes(){
     try {
       const raw = localStorage.getItem('abhyas_qnotes');
       const obj = raw ? JSON.parse(raw) : {};
@@ -123,20 +127,50 @@ window.CLOUD_UI = {
     } catch (e) { return {}; }
   },
 
-  _mergeQNotes(remote) {
+  _readQMeta(){
+    try {
+      const raw = localStorage.getItem('abhyas_qnote_meta');
+      const obj = raw ? JSON.parse(raw) : {};
+      return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+    } catch (e) { return {}; }
+  },
+
+  /* The question copy of a note. The newer save wins; with no time on either
+     side the local copy is kept, so a pull can never shrink a note. */
+  _mergeQMeta(remote){
     if (!remote || typeof remote !== 'object' || Array.isArray(remote)) return 0;
-    const local = this._readQNotes();
+    const local = this._readQMeta();
     let added = 0;
     Object.keys(remote).forEach((k) => {
       const val = remote[k];
+      if (!val || typeof val !== 'object') return;
+      const prev = local[k] && typeof local[k] === 'object' ? local[k] : null;
+      if (!prev || (Number(val.at) || 0) > (Number(prev.at) || 0)) { local[k] = val; added++; }
+    });
+    try { localStorage.setItem('abhyas_qnote_meta', JSON.stringify(local)); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    return added;
+  },
+
+  /* Merge notes. A remote note lands when this device has none, or when the
+     remote save is newer. Without a time on both sides the old safe rule still
+     holds: a note already written here is never overwritten. */
+  _mergeQNotes(remote, remoteMeta){
+    if (!remote || typeof remote !== 'object' || Array.isArray(remote)) return 0;
+    const local = this._readQNotes();
+    const lmeta = this._readQMeta();
+    const rmeta = (remoteMeta && typeof remoteMeta === 'object' && !Array.isArray(remoteMeta)) ? remoteMeta : {};
+    let added = 0, changed = 0;
+    Object.keys(remote).forEach((k) => {
+      const val = remote[k];
       if (!val || typeof val !== 'string') return;
-      if (!local[k] || !String(local[k]).trim()) {
-        local[k] = val;
-        added++;
-      }
+      const has = !!String(local[k] || '').trim();
+      if (!has) { local[k] = val; added++; return; }
+      const lt = Number((lmeta[k] && lmeta[k].at) || 0);
+      const rt = Number((rmeta[k] && rmeta[k].at) || 0);
+      if (rt && lt && rt > lt && String(local[k]) !== val) { local[k] = val; changed++; }
     });
     try { localStorage.setItem('abhyas_qnotes', JSON.stringify(local)); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
-    return added;
+    return added + changed;
   },
 
   async _collectCacheEntries() {
@@ -153,7 +187,24 @@ window.CLOUD_UI = {
     return { entries, count: Object.keys(entries).length };
   },
 
-  async _uploadFile(fileName, payload) {
+    /* The part of a miss row that makes it readable and reviewable elsewhere:
+     the question, its options, the answer and the misses. Pictures are left out
+     to keep the small file small. */
+  _trimWr(rows){
+    if (!Array.isArray(rows)) return [];
+    return rows.filter(q => q && typeof q === 'object').map(q => ({
+      uid: q.uid, qid: q.qid, nid: q.nid, pqn: q.pqn,
+      q: String(q.q || q.question || ''),
+      options: Array.isArray(q.options) ? q.options.map(String) : [],
+      correct: q.correct,
+      explanation: String(q.explanation || ''),
+      fileId: q.fileId, misses: q.misses, wrongCount: q.wrongCount,
+      _addedAt: q._addedAt, _nextDue: q._nextDue, _withdrawn: q._withdrawn || false,
+      _note: q._note, _reason: q._reason
+    }));
+  },
+
+  async _uploadFile(fileName, payload){
     const metadata = { name: fileName, parents: ['appDataFolder'] };
     const form = new FormData();
     form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
@@ -168,7 +219,7 @@ window.CLOUD_UI = {
 
     let url = 'https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart';
     let method = 'POST';
-    if (searchData && searchData.files && searchData.files.length > 0) {
+        if (searchData && searchData.files && searchData.files.length > 0) {
       url = `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(searchData.files[0].id)}?uploadType=multipart`;
       method = 'PATCH';
     }
@@ -196,8 +247,8 @@ window.CLOUD_UI = {
       const files = (data && Array.isArray(data.files)) ? data.files : [];
       return files
         .map(f => {
-          const m = /^abhyas_backup_(\d{4}-\d{2}-\d{2})\.json$/.exec(String(f.name || ''));
-          return m ? { id: f.id, name: f.name, day: m[1], size: Number(f.size) || 0, modifiedTime: f.modifiedTime || '' } : null;
+          const m = /^abhyas_backup_(\d{4}-\d{2}-\d{2})(-parts)?\.json$/.exec(String(f.name || ''));
+          return m ? { id: f.id, name: f.name, day: m[1], parts: !!m[2], size: Number(f.size) || 0, modifiedTime: f.modifiedTime || '' } : null;
         })
         .filter(Boolean)
         .sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
@@ -262,6 +313,7 @@ window.CLOUD_UI = {
     try {
       if (!silent && typeof toast === 'function') toast(DRIVE_T('Backing up to Drive…'), 3000);
       const qnotes = this._readQNotes();
+      const qnoteMeta = this._readQMeta();
       const payload = {
         exportedAt: new Date().toISOString(),
         version: (typeof APP_VERSION !== 'undefined' ? APP_VERSION : '1.0'),
@@ -273,12 +325,25 @@ window.CLOUD_UI = {
         wr: S.wr,
         stk: S.stk,
         tt: S.tt,
-        qnotes
+        qnotes,
+        qnoteMeta
       };
       const copyName = this.PREFIX + this.localDayKey(new Date()) + '.json';
       await this._uploadFile(copyName, payload);
       let pruned = 0;
       try { pruned = await this._pruneCopies(); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+
+      /* The small notes + miss file. Written every backup, so the button that
+         pulls only these has a short file to read. */
+      try {
+        await this._uploadFile(this.SMALL_FILE_NAME, {
+          exportedAt: payload.exportedAt,
+          version: payload.version,
+          notes: qnotes,
+          qnoteMeta,
+          wr: this._trimWr(S.wr)
+        });
+      } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
 
       let cachedSets = 0;
       if (this.includeCache() && typeof QDB !== 'undefined') {
@@ -297,10 +362,13 @@ window.CLOUD_UI = {
         day: this.localDayKey(new Date()),
         at: Date.now(),
         notes: Object.keys(qnotes).length,
+        missed: Array.isArray(S.wr) ? S.wr.length : 0,
         cachedSets,
         copy: copyName,
         pruned
       };
+      this._lastPushedAt = meta.at;
+      clearTimeout(this._autoTimer); this._autoTimer = null;
       try { localStorage.setItem(this.META_KEY, JSON.stringify(meta)); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
       this.render();
       if (!silent && typeof toast === 'function') toast(DRIVE_T('✅ Backup saved to Google Drive.'));
@@ -395,14 +463,145 @@ window.CLOUD_UI = {
         } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
       }
 
-      if (typeof HOME !== 'undefined' && HOME.render) HOME.render();
-      if (typeof PROG !== 'undefined' && PROG.render) PROG.render();
+      this._refreshLocal();
       if (typeof CACHE !== 'undefined' && CACHE.render) CACHE.render();
       if (typeof toast === 'function') toast(DRIVE_T(usedDay ? '✅ Restored the copy from {day}.' : '✅ Restored from Drive.', { day: usedDay }));
       return { ok: true, cacheRestored };
     } catch (e) {
       console.error(e);
       if (typeof toast === 'function') toast(DRIVE_T('❌ Could not restore from Drive.'), 5000);
+      return { ok: false, error: e && e.message };
+    }
+  },
+
+  /* Pull ONLY notes (with their question) and missed questions. One small file,
+     no chapter sets are fetched or written, so this is quick on a phone.
+     Falls back to the newest daily copy when the small file does not exist yet. */
+  async pullNotesOnly(){
+    if (!this._accessToken) { this.signIn(); return { ok: false, skipped: true }; }
+    if (typeof S === 'undefined' || !S || !S.user) return { ok: false };
+    try {
+      if (typeof toast === 'function') toast(DRIVE_T('Reading your notes from Drive…'), 3000);
+      let small = await this._downloadFile(this.SMALL_FILE_NAME);
+      if (small && small.notes) {
+        /* keep the pulled copy on this device so it opens instantly next time */
+        try { localStorage.setItem(this.PULL_FILE_NAME, JSON.stringify(small)); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+      }
+      let source = small;
+      if (!source || !source.notes) {
+        const copies = await this.listCopies();
+        const newest = copies.length ? copies[0] : null;
+        const data = newest ? await this._downloadById(newest.id) : await this._downloadFile(this.FILE_NAME);
+        if (!data) {
+          if (typeof toast === 'function') toast(DRIVE_T('No backup found in Drive.'));
+          return { ok: false, notFound: true };
+        }
+        source = { notes: data.qnotes || {}, qnoteMeta: data.qnoteMeta || {}, wr: data.wr || [] };
+      }
+
+      const addedNotes = this._mergeQNotes(source.notes, source.qnoteMeta);
+      this._mergeQMeta(source.qnoteMeta);
+      const addedMissed = this._mergeWr(source.wr);
+      this._refreshLocal();
+      if (typeof toast === 'function') {
+        toast(DRIVE_T('✅ Got {n} notes and {m} missed questions. Nothing was removed.',
+          { n: addedNotes, m: addedMissed }), 5000);
+      }
+      return { ok: true, notes: addedNotes, missed: addedMissed };
+    } catch (e) {
+      console.error(e);
+      if (typeof toast === 'function') toast(DRIVE_T('❌ Could not read the notes from Drive.'), 5000);
+      return { ok: false, error: e && e.message };
+    }
+  },
+
+  /* The miss list is a union: a question missed on either device is kept once. */
+  _mergeWr(remote){
+    const rows = Array.isArray(remote) ? remote : [];
+    if (!rows.length) return 0;
+    if (typeof S === 'undefined' || !S) return 0;
+    const before = (Array.isArray(S.wr) ? S.wr : []).length;
+    try {
+      if (typeof QKEY !== 'undefined' && QKEY.mergeLists) S.wr = QKEY.mergeLists(S.wr || [], rows);
+      else {
+        const seen = new Set((S.wr || []).map(q => String((q && (q.qid || q.uid)) || '')));
+        (S.wr || []).slice();
+        rows.forEach(q => {
+          const id = String((q && (q.qid || q.uid)) || '');
+          if (id && !seen.has(id)) { S.wr.push(q); seen.add(id); }
+        });
+      }
+      if (typeof _save === 'function') _save((typeof LS !== 'undefined' ? LS.WR : 'abhyas_wr'), S.wr);
+      if (typeof PSYNC !== 'undefined' && PSYNC.scheduleSync) PSYNC.scheduleSync();
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    return Math.max(0, (Array.isArray(S.wr) ? S.wr.length : 0) - before);
+  },
+
+  /* After a pull or restore, drop stale in-memory copies and repaint what is
+     open. Without this a restored note shows only after a reload. */
+  _refreshLocal(){
+    try { if (typeof QNOTE !== 'undefined') { QNOTE._cache = null; QNOTE._metaCache = null; } } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    try { if (typeof WRONGBY !== 'undefined') WRONGBY._missCache = null; } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    try { if (typeof QHIST !== 'undefined') QHIST._cache = null; } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    try { if (typeof LIBRARY !== 'undefined') { LIBRARY._entries = null; LIBRARY._pool = null; } } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    try { if (typeof HOME !== 'undefined' && HOME.render) HOME.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    try { if (typeof PROG !== 'undefined' && PROG.render) PROG.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    try { if (typeof REV !== 'undefined' && REV.renderList) REV.renderList('wr'); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    try {
+      if (typeof UI !== 'undefined' && UI.cur === 'library' && typeof LIBRARY !== 'undefined' && LIBRARY.render) LIBRARY.render();
+      if (typeof UI !== 'undefined' && UI.cur === 'wrong' && typeof WRONGBY !== 'undefined' && WRONGBY.render) WRONGBY.render();
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    this.render();
+  },
+
+  /* A note or miss was written: update the day's Drive copy soon, not at the
+     next launch. Quiet, and skipped when not connected or auto is off. */
+  scheduleBackup(){
+    if (!this._accessToken || !this.autoEnabled() || this._backingUp) return;
+    if (typeof S === 'undefined' || !S || !S.user || S.online === false || S.forcedOffline) return;
+    clearTimeout(this._autoTimer);
+    this._autoTimer = setTimeout(() => {
+      this._autoTimer = null;
+      this.backup({ silent: true }).catch(() => {});
+    }, 20000);
+  },
+
+  /* Send a chosen set of parts to Drive, as its own copy (name ends -parts).
+     Used by the backup picker, so a student can keep, say, only their notes. */
+  async uploadSelected(payload){
+    if (!this._accessToken) { this.signIn(); return { ok: false, skipped: true }; }
+    try {
+      const name = this.PREFIX + this.localDayKey(new Date()) + '-parts.json';
+      await this._uploadFile(name, payload);
+      this.loadCopies();
+      return { ok: true, name };
+    } catch (e) {
+      console.error(e);
+      return { ok: false, error: e && e.message };
+    }
+  },
+
+  /* Delete every backup this app made, including the small files. Other Drive
+     files are never touched. */
+  async deleteAllBackups(){
+    if (!this._accessToken) { this.signIn(); return { ok: false, skipped: true }; }
+    const q = encodeURIComponent("name contains 'abhyas_' and trashed = false");
+    const url = `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}&pageSize=200&fields=files(id,name)`;
+    try {
+      const res = await fetch(url, { headers: { Authorization: `Bearer ${this._accessToken}` } });
+      if (!res.ok) throw new Error('Drive list failed');
+      const data = await res.json();
+      const files = (data && Array.isArray(data.files)) ? data.files : [];
+      let deleted = 0;
+      for (const f of files) {
+        if (!/^abhyas_(backup|cache_backup|notes_missed)/.test(String(f.name || ''))) continue;
+        try { if (await this._deleteFile(f.id)) deleted++; } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+      }
+      try { localStorage.removeItem(this.META_KEY); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+      this.render();
+      return { ok: true, deleted };
+    } catch (e) {
+      console.error(e);
       return { ok: false, error: e && e.message };
     }
   },
@@ -425,6 +624,7 @@ window.CLOUD_UI = {
       copies.map((c, i) =>
         '<div class="u-toggle-row" style="justify-content:space-between;gap:.5rem">' +
           '<span class="mono">' + esc(c.day) + (i === 0 ? ' <span class="ctag ta">' + esc(DRIVE_T('Newest')) + '</span>' : '') +
+            (c.parts ? ' <span class="ctag tp">' + esc(DRIVE_T('Chosen parts')) + '</span>' : '') +
             ' <span class="t-cap">' + esc(kb(c.size)) + '</span></span>' +
           '<button class="btn btn-sm btn-quiet" type="button" data-on-click="CLOUD_UI.restore({ id: \'' + escAttrJs(c.id) + '\', day: \'' + escAttrJs(c.day) + '\' })">' +
             '<i class="ph ph-cloud-arrow-down"></i> ' + esc(DRIVE_T('Restore')) + '</button>' +
@@ -441,12 +641,14 @@ window.CLOUD_UI = {
         const si = document.getElementById('cloud-signin-btn'); if (si) si.style.display = 'none';
         const bk = document.getElementById('cloud-backup-btn'); if (bk) bk.style.display = '';
         const rs = document.getElementById('cloud-restore-btn'); if (rs) rs.style.display = '';
+        const pn = document.getElementById('cloud-pull-notes-btn'); if (pn) pn.style.display = '';
         const so = document.getElementById('cloud-signout-btn'); if (so) so.style.display = '';
       } else {
         status.textContent = 'Sign in with Google to turn this on.';
         const si = document.getElementById('cloud-signin-btn'); if (si) si.style.display = '';
         const bk = document.getElementById('cloud-backup-btn'); if (bk) bk.style.display = 'none';
         const rs = document.getElementById('cloud-restore-btn'); if (rs) rs.style.display = 'none';
+        const pn = document.getElementById('cloud-pull-notes-btn'); if (pn) pn.style.display = 'none';
         const so = document.getElementById('cloud-signout-btn'); if (so) so.style.display = 'none';
       }
     }
@@ -464,6 +666,7 @@ window.CLOUD_UI = {
         const when = (typeof fmtTime === 'function' && m.at) ? `${m.day} · ${fmtTime(m.at)}` : m.day;
         const bits = [];
         if (m.notes != null) bits.push(`${m.notes} notes`);
+        if (m.missed != null) bits.push(`${m.missed} missed`);
         if (m.cachedSets != null) bits.push(`${m.cachedSets} cached sets`);
         metaEl.textContent = DRIVE_T('Last Drive sync: {when}', { when }) + (bits.length ? ' (' + bits.join(', ') + ')' : '');
       } else {

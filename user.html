@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="abhyas-version" content="3.05">
+<meta name="abhyas-version" content="3.06">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://accounts.google.com https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.supabase.co https://script.googleusercontent.com https://accounts.google.com https://*.googleapis.com https://www.gstatic.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://fcm.googleapis.com https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://raw.githubusercontent.com https://content.mku.name.np; frame-src https://accounts.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080B14" media="(prefers-color-scheme: dark)">
@@ -836,6 +836,7 @@
                 <button class="btn btn-p" id="cloud-signin-btn" data-on-click="CLOUD_UI.signIn()"><i class="ph ph-google-logo"></i> Sign in with Google</button>
                 <button class="btn btn-a" id="cloud-backup-btn" style="display:none" data-on-click="CLOUD_UI.backup()"><i class="ph ph-cloud-arrow-up"></i> Back up to Drive</button>
                 <button class="btn btn-quiet" id="cloud-restore-btn" style="display:none" data-on-click="CLOUD_UI.restore()"><i class="ph ph-cloud-arrow-down"></i> Restore from Drive…</button>
+                <button class="btn btn-quiet" id="cloud-pull-notes-btn" style="display:none" data-on-click="CLOUD_UI.pullNotesOnly()"><i class="ph ph-note"></i> Get notes + missed only</button>
                 <button class="btn btn-r btn-sm" id="cloud-signout-btn" style="display:none" data-on-click="CLOUD_UI.signOut()">Sign out</button>
               </div>
               <!-- the last seven daily copies, each restorable -->
@@ -846,7 +847,7 @@
             <div class="card-hd"><h3>Backup file</h3></div>
             <p class="t-callout mb4">Progress, saved questions, flags, your miss list and your study plan all live on this device. Export keeps a copy you control.</p>
             <div class="bg">
-              <button class="btn btn-a" data-on-click="DATA.exportAll()"><i class="ph ph-download-simple"></i> Export a backup</button>
+              <button class="btn btn-a" data-on-click="BACKUP_PICK.open('all')"><i class="ph ph-download-simple"></i> Choose what to export</button>
               <button class="btn btn-quiet" data-on-click="DATA.imp()"><i class="ph ph-upload-simple"></i> Load a backup</button>
               <button class="btn btn-quiet" data-on-click="EXPORTNOTES.run()"><i class="ph ph-note"></i> Export my notes</button>
               <button class="btn btn-quiet" data-on-click="EXPORTNOTES.runText()"><i class="ph ph-file-text"></i> Notes as text</button>
@@ -887,9 +888,12 @@
             <div class="bg"><button class="btn btn-r" data-on-click="PROGRESS_RESET.open()"><i class="ph ph-arrow-counter-clockwise"></i> Reset progress…</button></div>
           </div>
           <div class="card">
-            <div class="card-hd"><h3>Clear data</h3><span class="ctag tr">Careful</span></div>
-            <p class="t-callout mb4">Removes everything saved on this device. To remove only the downloaded question files, use Storage above.</p>
-            <div class="bg"><button class="btn btn-r" data-on-click="DATA.reset()"><i class="ph ph-warning"></i> Reset this device</button></div>
+            <div class="card-hd"><h3>Reset center</h3><span class="ctag tr">Careful</span></div>
+            <p class="t-callout mb4">Choose what to remove and where: this device, your account, your own Google Drive — or a mix. Notes, downloads, progress and settings can be cleared separately.</p>
+            <div class="bg">
+              <button class="btn btn-r" data-on-click="RESET_CENTER.open()"><i class="ph ph-sliders-horizontal"></i> Open reset center</button>
+              <button class="btn btn-quiet" data-on-click="DATA.reset()"><i class="ph ph-warning"></i> Clear everything on this device</button>
+            </div>
           </div>
           <div class="card">
             <div class="card-hd"><h3>Your data on the server</h3><span class="ctag tr">Permanent</span></div>
@@ -1255,6 +1259,7 @@
 <script defer src="js/features/home-ui.js"></script>
 <script defer src="js/features/home-hero.js"></script>
 <script defer src="js/features/export-notes.js"></script>
+<script defer src="js/features/backup-select.js"></script>
 <script defer src="js/features/sprint-plan.js"></script>
 <script defer src="js/features/sprint-log.js"></script>
 <script defer src="js/features/sprint-report.js"></script>

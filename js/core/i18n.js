@@ -742,6 +742,22 @@
     '✅ Restored from Drive.': '✅ ड्राइभबाट पुनर्स्थापित भयो।',
     'Restore failed: {why}': 'पुनर्स्थापना असफल भयो: {why}',
     '❌ Could not restore from Drive.': '❌ ड्राइभबाट पुनर्स्थापित गर्न सकिएन।',
+    '✅ Got {n} notes and {m} missed questions. Nothing was removed.': '✅ {n} नोट र {m} छुटेका प्रश्न प्राप्त भए। केही हटाइएन।',
+    '❌ Could not read the notes from Drive.': '❌ ड्राइभबाट नोटहरू पढ्न सकिएन।',
+    'Reading your notes from Drive…': 'ड्राइभबाट तपाईंका नोटहरू पढिँदैछ…',
+
+    /* ── Backup picker and reset center ─────────────────────────── */
+    'Tick at least one item first.': 'पहिले कम्तीमा एउटा वस्तु छान्नुहोस्।',
+    '📥 Backup saved': '📥 ब्याकअप सुरक्षित भयो',
+    'Could not make the backup file.': 'ब्याकअप फाइल बनाउन सकिएन।',
+    'Connect Google Drive in Backup first.': 'पहिले ब्याकअपमा गुगल ड्राइभ जोड्नुहोस्।',
+    '✅ Chosen parts sent to Google Drive.': '✅ छानिएका भागहरू गुगल ड्राइभमा पठाइयो।',
+    '❌ Could not send the copy to Drive.': '❌ प्रतिलिपि ड्राइभमा पठाउन सकिएन।',
+    'Choose what to remove and where.': 'के हटाउने र कहाँबाट हटाउने छान्नुहोस्।',
+    'Type RESET to confirm.': 'पुष्टि गर्न RESET लेख्नुहोस्।',
+    'Reset done.': 'रिसेट भयो।',
+    'Nothing was chosen.': 'केही छानिएन।',
+    'Connect Google Drive first.': 'पहिले गुगल ड्राइभ जोड्नुहोस्।',
 
     /* ── study timetable (features/timetable.js) ────────────────── */
     'Fill in all fields': 'सबै फाँट भर्नुहोस्',

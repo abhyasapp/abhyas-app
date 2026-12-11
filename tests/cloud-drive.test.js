@@ -93,9 +93,10 @@ describe('daily automatic Google Drive backup & cache sync', () => {
       return {
         firstOk: first && first.ok,
         secondSkipped: !!(secondSameDay && secondSameDay.skipped),
-        coreNotes: window.__driveUploads[CLOUD_UI.FILE_NAME]?.qnotes,
-        coreWr: window.__driveUploads[CLOUD_UI.FILE_NAME]?.wr,
-        coreBk: window.__driveUploads[CLOUD_UI.FILE_NAME]?.bk,
+        /* the backup is the dated copy this build writes */
+        coreNotes: window.__driveUploads[CLOUD_UI.PREFIX + CLOUD_UI.localDayKey() + '.json']?.qnotes,
+        coreWr: window.__driveUploads[CLOUD_UI.PREFIX + CLOUD_UI.localDayKey() + '.json']?.wr,
+        coreBk: window.__driveUploads[CLOUD_UI.PREFIX + CLOUD_UI.localDayKey() + '.json']?.bk,
         cacheKeys: Object.keys(window.__driveUploads[CLOUD_UI.CACHE_FILE_NAME]?.entries || {}),
         meta: CLOUD_UI.lastBackupMeta()
       };
@@ -211,5 +212,78 @@ describe('offline tabs and chapter search filtering', () => {
     expect(out.byLevel).toEqual(['gk:1']);
     expect(out.savedOnly).toEqual(['level7:5', 'gk:1']);
     expect(out.missingOnly).toEqual(['level7:1', 'gk:1']);
+  });
+});
+
+describe('Drive pull of notes + missed only, and the small file', () => {
+  let p;
+  beforeAll(async () => { p = await bootPage(ROOT, 'user.html', { fetchReply: () => '[]' }); }, 120000);
+  afterAll(() => p && p.close());
+
+  it('the daily backup also writes the small notes + missed file', async () => {
+    const out = await p.ev(`(async () => {
+      S.user = { username: 'sita', token: 'tok' };
+      S.online = true; S.forcedOffline = false;
+      S.wr = [{ uid: 'w1', qid: 13, q: 'Missed Q', options: ['A','B'], correct: 1, explanation: 'why', misses: 2, img: 'drop-me' }];
+      localStorage.setItem('abhyas_qnotes', JSON.stringify({ 'q:13': 'my note' }));
+      localStorage.setItem('abhyas_qnote_meta', JSON.stringify({ 'q:13': { q: 'Missed Q', options: ['A','B'], correct: 1, at: 9 } }));
+      QNOTE._cache = null; QNOTE._metaCache = null;
+      QDB.keys = async () => [];
+      const readBlob = (b) => b.text ? b.text() : new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result || '')); r.onerror = () => rej(r.error); r.readAsText(b); });
+      const okRes = (o) => ({ ok: true, status: 200, json: async () => o, text: async () => JSON.stringify(o), clone() { return this; } });
+      window.__driveUploads = {};
+      window.fetch = async (url, init) => {
+        if (String(url).includes('/drive/v3/files?spaces=appDataFolder')) return okRes({ files: [] });
+        if (String(url).includes('/upload/drive/v3/files')) {
+          const meta = JSON.parse(await readBlob(init.body.get('metadata')));
+          window.__driveUploads[meta.name] = JSON.parse(await readBlob(init.body.get('file')));
+          return okRes({ id: 'id_' + meta.name });
+        }
+        return okRes({});
+      };
+      CLOUD_UI._accessToken = 'tok';
+      CLOUD_UI._backingUp = false;
+      await CLOUD_UI.backup({ silent: true });
+      const small = window.__driveUploads[CLOUD_UI.SMALL_FILE_NAME];
+      return { notes: small && small.notes, meta: small && small.qnoteMeta, wr: small && small.wr };
+    })()`);
+    expect(out.notes).toEqual({ 'q:13': 'my note' });
+    expect(out.meta['q:13'].q).toBe('Missed Q');
+    expect(out.wr[0]).toMatchObject({ uid: 'w1', q: 'Missed Q', correct: 1 });
+    expect(out.wr[0].img).toBeUndefined();
+  });
+
+  it('pullNotesOnly merges notes and misses without downloading a single set', async () => {
+    const out = await p.ev(`(async () => {
+      S.user = { username: 'sita', token: 'tok' };
+      S.online = true; S.forcedOffline = false;
+      S.wr = [];
+      localStorage.setItem('abhyas_qnotes', JSON.stringify({ 'q:13': 'old local' }));
+      localStorage.setItem('abhyas_qnote_meta', JSON.stringify({ 'q:13': { q: 'old Q', at: 1 } }));
+      QNOTE._cache = null; QNOTE._metaCache = null;
+      window.__qdbSets = 0;
+      QDB.set = async () => { window.__qdbSets++; return true; };
+      const okRes = (o) => ({ ok: true, status: 200, json: async () => o, text: async () => JSON.stringify(o), clone() { return this; } });
+      const small = {
+        notes: { 'q:13': 'new from drive', 'q:14': 'brand new' },
+        qnoteMeta: { 'q:13': { q: 'New Q', options: ['A','B'], correct: 0, at: 9 }, 'q:14': { q: 'Another Q', at: 9 } },
+        wr: [{ uid: 'w9', qid: 14, q: 'Another Q', options: ['A','B'], correct: 1 }]
+      };
+      window.fetch = async (url) => {
+        const u = String(url);
+        if (u.includes('abhyas_notes_missed.json')) return okRes({ files: [{ id: 'f_small' }] });
+        if (u.includes('/files/f_small?alt=media')) return okRes(small);
+        return okRes({});
+      };
+      CLOUD_UI._accessToken = 'tok';
+      const res = await CLOUD_UI.pullNotesOnly();
+      return { res, notes: QNOTE._load(), meta: QNOTE.meta('q:13'), wr: S.wr.map(x => x.qid), qdbSets: window.__qdbSets };
+    })()`);
+    expect(out.res.ok).toBe(true);
+    expect(out.notes['q:13']).toBe('new from drive');   // the newer save wins
+    expect(out.notes['q:14']).toBe('brand new');
+    expect(out.meta.q).toBe('New Q');
+    expect(out.wr).toContain(14);
+    expect(out.qdbSets).toBe(0);
   });
 });

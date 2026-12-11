@@ -22,11 +22,17 @@
       let row = null;
       if (typeof QKEY !== 'undefined') row = known.find(x => x && x.q && QKEY.same(x, key.indexOf('q:') === 0 ? key : 'u:' + key)) || null;
       const r = row ? QKEY.ids(row) : k;
+      /* The note carried its question when it was saved: use that copy when the
+         chapter file is not on this device. */
+      const saved = (typeof QNOTE !== 'undefined' && QNOTE.meta) ? QNOTE.meta(key) : null;
       return {
-        qn: (r.pqn || r.nid || (row && row.qid) || '') + '',
-        nid: r.nid || '', pqn: r.pqn || '',
+        qn: (r.pqn || r.nid || (row && row.qid) || (saved && (saved.pqn || saved.nid)) || '') + '',
+        nid: r.nid || (saved && saved.nid) || '', pqn: r.pqn || (saved && saved.pqn) || '',
         key: key,
-        question: row ? String(row.q || '') : '',
+        question: row ? String(row.q || '') : (saved ? String(saved.q || '') : ''),
+        options: (row && Array.isArray(row.options)) ? row.options.slice()
+          : (saved && Array.isArray(saved.options)) ? saved.options.slice() : [],
+        correct: row && row.correct != null ? row.correct : (saved ? saved.correct : undefined),
         note: String(notes[key] || '')
       };
     }).filter(x => x.note);
@@ -52,7 +58,10 @@
           exportedAt: new Date().toISOString(),
           count: rows.length,
           /* readable list: which question each note is about */
-          notes: rows.map(r => ({ qn: r.qn, nid: r.nid || undefined, pqn: r.pqn || undefined, question: r.question || undefined, note: r.note })),
+          notes: rows.map(r => ({ qn: r.qn, nid: r.nid || undefined, pqn: r.pqn || undefined, question: r.question || undefined,
+            options: (r.options && r.options.length) ? r.options : undefined,
+            correct: r.correct === undefined ? undefined : r.correct,
+            note: r.note })),
           /* the stored form, so a restore is exact */
           raw: raw
         };

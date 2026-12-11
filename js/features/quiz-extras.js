@@ -335,8 +335,15 @@ window.COPY_EXPL = {
 
 window.QNOTE = {
   KEY: 'abhyas_qnotes',
+  /* The question each note belongs to. Saved beside the note, under the SAME
+     key, so a note pulled from Drive or exported on its own still shows the
+     full question, its options and the answer. Text keeps the LaTeX the
+     content published; renderMath() turns it into formulas on screen. */
+  META_KEY: 'abhyas_qnote_meta',
   MAX: 500,
+  META_MAX_BYTES: 600 * 1024,
   _cache: null,
+  _metaCache: null,
 
   _load(){
     if (this._cache) return this._cache;
@@ -349,6 +356,118 @@ window.QNOTE = {
   },
   _save(){
     try { localStorage.setItem(this.KEY, JSON.stringify(this._cache || {})); } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-extras.js', e); }
+    this.noteChanged();
+  },
+
+  /* A note changed: let the Drive backup know, so the day's copy follows the
+     edit instead of waiting for the next launch. */
+  noteChanged(){
+    try { if (typeof CLOUD_UI !== 'undefined' && CLOUD_UI.scheduleBackup) CLOUD_UI.scheduleBackup(); } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-extras.js', e); }
+  },
+
+  _loadMeta(){
+    if (this._metaCache) return this._metaCache;
+    try {
+      const raw = localStorage.getItem(this.META_KEY);
+      const o = raw ? JSON.parse(raw) : {};
+      this._metaCache = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+    } catch(e){ this._metaCache = {}; }
+    return this._metaCache;
+  },
+  /* Keep the newest notes first and stay inside the size guard, so the meta
+     store can never fill localStorage and take the notes down with it. */
+  _pruneMeta(meta, maxBytes){
+    const m = (meta && typeof meta === 'object') ? meta : {};
+    const limit = Number(maxBytes) || this.META_MAX_BYTES;
+    let json;
+    try { json = JSON.stringify(m); } catch (e) { return {}; }
+    if (json.length <= limit) return m;
+    const keys = Object.keys(m).sort((a, b) => (Number(m[b] && m[b].at) || 0) - (Number(m[a] && m[a].at) || 0));
+    const out = {};
+    for (const k of keys) {
+      out[k] = m[k];
+      try { if (JSON.stringify(out).length > limit) { delete out[k]; break; } } catch (e) { /* skip */ }
+    }
+    return out;
+  },
+  _saveMeta(meta){
+    const out = this._pruneMeta(meta, this.META_MAX_BYTES);
+    this._metaCache = out;
+    try { localStorage.setItem(this.META_KEY, JSON.stringify(out)); } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-extras.js', e); }
+  },
+
+  /* The question object behind a note: the question itself when it was passed,
+     otherwise the saved copy in the miss bank, saved list or flags. */
+  _enrich(who){
+    if (who && typeof who === 'object' && (who.q || who.question)) return who;
+    try {
+      if (typeof QKEY !== 'undefined' && typeof S !== 'undefined') {
+        const pools = [S.wr, S.bk, S.fl];
+        for (const list of pools) {
+          const hit = QKEY.find(list || [], who);
+          if (hit) return hit;
+        }
+      }
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-extras.js', e); }
+    return null;
+  },
+
+  meta(who){
+    const k = this._keys(who);
+    if (!k.primary) return null;
+    const m = this._loadMeta();
+    const v = m[k.primary];
+    return (v && typeof v === 'object') ? v : null;
+  },
+  question(who){ const m = this.meta(who); return m ? String(m.q || '') : ''; },
+  options(who){ const m = this.meta(who); return (m && Array.isArray(m.options)) ? m.options : []; },
+
+  /* Record the question behind the note. Called on every save, so editing a
+     note also refreshes its question copy and its time. */
+  remember(who){
+    const k = this._keys(who);
+    if (!k.primary) return;
+    const q = this._enrich(who);
+    if (!q) return;
+    const text = String(q.q || q.question || '').trim();
+    if (!text) return;
+    const m = this._loadMeta();
+    const prev = (m[k.primary] && typeof m[k.primary] === 'object') ? m[k.primary] : {};
+    const ids = (typeof QKEY !== 'undefined') ? QKEY.ids(q) : {};
+    m[k.primary] = {
+      q: text,
+      options: Array.isArray(q.options) ? q.options.map(String) : (Array.isArray(prev.options) ? prev.options : []),
+      correct: (q.correct !== undefined && q.correct !== null) ? q.correct : prev.correct,
+      explanation: String(q.explanation || prev.explanation || ''),
+      pqn: ids.pqn || q.pqn || prev.pqn || '',
+      nid: (ids.nid !== undefined && ids.nid !== '') ? ids.nid : (q.nid !== undefined && q.nid !== null ? q.nid : prev.nid),
+      at: Date.now()
+    };
+    this._saveMeta(m);
+  },
+  forget(who){
+    const k = this._keys(who);
+    if (!k.primary) return;
+    const m = this._loadMeta();
+    let hit = false;
+    [k.primary].concat(k.legacy || []).forEach(key => { if (key && m[key] !== undefined) { delete m[key]; hit = true; } });
+    if (hit) this._saveMeta(m);
+  },
+
+  /* One card for a note that carries its question: used where the chapter file
+     is not on this device. The caller runs renderMath() on the box. */
+  cardHtml(who){
+    const m = this.meta(who);
+    if (!m) return '';
+    const opts = (Array.isArray(m.options) ? m.options : []).slice(0, 6).map((o, i) =>
+      '<div class="eo' + (Number(m.correct) === i ? ' shc' : '') + '">' +
+        String.fromCharCode(65 + i) + ') ' + esc(String(o)) +
+      '</div>').join('');
+    return '<div class="lib-qnote-q">' +
+      (m.pqn ? '<div class="t-cap mono">QN ' + esc(String(m.pqn)) + '</div>' : '') +
+      '<div class="qt">' + esc(String(m.q || '')) + '</div>' +
+      (opts ? '<div style="margin-top:.4rem">' + opts + '</div>' : '') +
+    '</div>';
   },
 
   /* Notes live under the question's permanent id ('q:<qid>'). Content that has
@@ -395,6 +514,7 @@ window.QNOTE = {
     if (t) m[k.primary] = t; else delete m[k.primary];
     (k.legacy || []).forEach(l => { delete m[l]; });   // the older copies are superseded
     this._save();
+    if (t) this.remember(who); else this.forget(who);
   },
   remove(who, containerId){
     this.set(who, '');
@@ -415,6 +535,9 @@ window.QNOTE = {
     }
     delete m[from];
     this._save();
+    /* the question copy moves with the note */
+    const mm = this._loadMeta();
+    if (mm[from]) { if (!mm[to]) mm[to] = mm[from]; delete mm[from]; this._saveMeta(mm); }
     return true;
   },
 
