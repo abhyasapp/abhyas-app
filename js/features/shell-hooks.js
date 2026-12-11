@@ -362,7 +362,6 @@
           if (typeof QOTD_DAILY !== 'undefined' && QOTD_DAILY.render) QOTD_DAILY.render();
           if (typeof SUBJ !== 'undefined' && SUBJ._renderQotd) SUBJ._renderQotd();
           if (typeof SYLLABUS_MOCK !== 'undefined' && SYLLABUS_MOCK.render) SYLLABUS_MOCK.render();
-          if (typeof EXAM_DAY !== 'undefined' && EXAM_DAY.render) EXAM_DAY.render();
         }
       }
     });

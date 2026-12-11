@@ -13,6 +13,10 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '3.01', date: '2026-12-11', title: 'The day\u2019s paper opens at once', items: [
+      { icon: 'ph-file-text', title: 'One file for the paper of the day', text: 'The 100-mark Loksewa paper is now built once a day and saved as a single file, so it opens straight away. Before this the app had to read hundreds of chapter files to put 100 questions together, which could take a long time on a phone. The paper is kept on your phone after the first download, so it works offline too.' },
+      { icon: 'ph-squares-four', title: 'One paper card instead of two', text: 'The exam-day card and the daily-paper card did the same thing. There is now one card: Today\u2019s 100-mark Loksewa paper.' }
+    ] },
     { version: '3.00', date: '2026-12-10', title: 'A lighter first download', items: [
       { icon: 'ph-feather', title: 'About half the install size', text: 'Installing Abhyas used to save about 5 MB of files on your phone. The PDF reader and the maths libraries are now fetched only when a screen needs them, so a fresh install saves about 2.6 MB instead, and every later update is smaller too.' },
       { icon: 'ph-cloud-arrow-down', title: 'The same features, on first use', text: 'Opening a PDF or a formula the first time downloads only that library. It is then kept on your phone and works offline like before.' }

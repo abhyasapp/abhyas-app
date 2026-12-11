@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="abhyas-version" content="3.00">
+<meta name="abhyas-version" content="3.01">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://accounts.google.com https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.supabase.co https://script.googleusercontent.com https://accounts.google.com https://*.googleapis.com https://www.gstatic.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://fcm.googleapis.com https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://raw.githubusercontent.com https://content.mku.name.np; frame-src https://accounts.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080B14" media="(prefers-color-scheme: dark)">
@@ -394,9 +394,8 @@
           <div id="subj-qotd-body">
             <div class="card u-p-4"><div class="skel w40"></div><div class="skel w100"></div><div class="skel w100"></div><div class="skel w60"></div></div>
           </div>
-          <!-- 3. objective: the day's paper, then the exam-day rehearsal -->
+          <!-- 3. objective: the day's 100-mark paper, one file from the content origin -->
           <div id="syllabus-mock-slot"></div>
-          <div id="exam-day-slot"></div>
         </div>
         <div id="daily-tab-hourly" role="tabpanel" aria-labelledby="daily-tab-btn-hourly" hidden>
           <div class="card">
@@ -1246,7 +1245,6 @@
 <script defer src="js/features/submissions.js"></script>
 <script defer src="js/features/hourly.js"></script>
 <script defer src="js/features/syllabus.js"></script>
-<script defer src="js/features/exam-day.js"></script>
 <script defer src="js/features/marks-map.js"></script>
 <script defer src="js/features/exam-mode.js"></script>
 <script defer src="js/features/home-ui.js"></script>

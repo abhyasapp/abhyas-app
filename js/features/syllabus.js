@@ -80,9 +80,47 @@ window.LKS = {
 };
 
 window.SYLLABUS_MOCK = {
-  _dateKey(){
-    const d = new Date(), p = n => String(n).padStart(2, '0');
-    return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+  /* The paper is cut at 12:00 am Nepal time, and Nepal is UTC+5:45 all year, so
+     the date must not come from the phone's own time zone. */
+  _nepalNow(){ return new Date(Date.now() + 345 * 60000); },
+  _dateKey(d){
+    /* A Date passed in is an instant in UTC; the offset is added here so the key
+       is the Nepal calendar date either way. */
+    const t = d && typeof d.getTime === 'function' ? d.getTime() : Date.now();
+    const x = new Date(t + 345 * 60000), p = n => String(n).padStart(2, '0');
+    return x.getUTCFullYear() + '-' + p(x.getUTCMonth()+1) + '-' + p(x.getUTCDate());
+  },
+  /* content/d<YYYYMMDD>0000000.json — 16 hex characters, so the content origin
+     serves it through the same /content/<id>.json route as every other set. */
+  _dailyId(dateKey){ return 'd' + String(dateKey || this._dateKey()).replace(/-/g, '') + '0000000'; },
+  _dailyKey(id){ return 'daily-paper:' + id; },
+
+  /* The 100-mark paper is built once a day in the content repo and served as ONE
+     file. Until 3.00 the app built it here from every set in the scheme — up to
+     495 files, about 24 MB — to keep 100 questions. Today's file is tried
+     first, then yesterday's (the build runs a little before midnight), then the
+     old local composer, so the button never dies. */
+  async _loadDaily(){
+    const tryId = async (id) => {
+      let saved;
+      try { saved = await QDB.get(this._dailyKey(id)); } catch (e) { saved = null; }
+      if (Array.isArray(saved) && saved.length) return { id, raw: saved };
+      if (typeof S !== 'undefined' && (!S.online || S.forcedOffline)) return null;
+      try {
+        const raw = await QUIZ._fetchFromCDN(id, 12000);
+        if (Array.isArray(raw) && raw.length) {
+          try { await QDB.set(this._dailyKey(id), raw); } catch (e) { /* still playable */ }
+          return { id, raw };
+        }
+      } catch (e) { /* not published yet, or no connection */ }
+      return null;
+    };
+    const today = await tryId(this._dailyId());
+    if (today) return today;
+    const y = new Date(this._nepalNow().getTime() - 86400000);
+    const prev = await tryId(this._dailyId(this._dateKey(y)));
+    if (prev) { prev.previous = true; return prev; }
+    return null;
   },
   _seed(){ return parseInt(this._dateKey().replace(/-/g, ''), 10) || 20250101; },
   _rng(seed){
@@ -111,19 +149,48 @@ window.SYLLABUS_MOCK = {
     return { papers: r.questions, shortfalls: r.shortfalls, scheme, total: r.total };
   },
   async start(){
-    QUIZ._showLoader('Building today\u2019s ' + LKS.scheme().total + '-mark paper\u2026');
-    let built = { papers: [], shortfalls: [], total: 100 };
-    try { built = await this.build(); } catch (e) { window.warnCaught && window.warnCaught('js/features/syllabus.js', e); }
-    QUIZ._hideLoader();
-    if (built.papers.length < 10){ toast('Not enough chapters cached yet. Open a few chapters in Chapters first.', 6000); return; }
-    if (built.shortfalls.length){
-      toast('Short of questions for ' + built.shortfalls.map(s => s.name + ' (' + s.got + ' of ' + s.wanted + ')').join(', ') + '. Running a ' + built.papers.length + '-question paper.', 7000);
+    const scheme = LKS.scheme();
+    QUIZ._showLoader('Opening today\u2019s ' + scheme.total + '-mark paper\u2026');
+    let qs = [], perFile = null, previous = false, shortfalls = [], title = '';
+    try {
+      perFile = await this._loadDaily();
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/syllabus.js', e); }
+
+    if (perFile) {
+      const id = perFile.id;
+      const raw = perFile.raw;
+      /* normQ drops unknown fields, so the level and chapter each question came
+         from are put back from the file: the results screen groups by them. */
+      qs = normQ(raw, id).map(q => {
+        const i = Number(String(q.uid).slice(String(id).length + 1));
+        const src = Array.isArray(raw) ? raw[i] : null;
+        if (src && typeof src === 'object') {
+          if (src.lv) q.lv = src.lv;
+          if (src.ch) q.ch = src.ch;
+        }
+        return q;
+      });
+      previous = !!perFile.previous;
+      const day = id.slice(1, 9).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3');
+      title = '\ud83d\udcdd ' + (previous ? 'Yesterday\u2019s' : 'Daily') + ' ' + scheme.total + '-mark Loksewa paper \u2014 ' + day;
+      if (qs.length < 50) qs = [];        /* half a paper is worse than none */
     }
-    QUIZ.startWith(
-      built.papers, 'exam',
-      '\ud83d\udcdd Daily ' + built.total + '-mark Loksewa paper \u2014 ' + this._dateKey(),
-      { loksewaMock: true, timeLimitSec: LKS.minutes() * 60 }
-    );
+
+    if (!qs.length) {
+      let built = { papers: [], shortfalls: [], total: scheme.total };
+      try { built = await this.build(); } catch (e) { window.warnCaught && window.warnCaught('js/features/syllabus.js', e); }
+      qs = built.papers;
+      shortfalls = built.shortfalls;
+      title = '\ud83d\udcdd Daily ' + scheme.total + '-mark Loksewa paper \u2014 ' + this._dateKey();
+    }
+
+    QUIZ._hideLoader();
+    if (qs.length < 10){ toast('Not enough chapters cached yet. Open a few chapters in Chapters first.', 6000); return; }
+    if (previous) toast(typeof I18N !== 'undefined' ? I18N.t('Today\u2019s paper is not out yet. This is yesterday\u2019s.') : 'This is yesterday\u2019s paper.', 5000);
+    if (shortfalls.length){
+      toast('Short of questions for ' + shortfalls.map(s => s.name + ' (' + s.got + ' of ' + s.wanted + ')').join(', ') + '. Running a ' + qs.length + '-question paper.', 7000);
+    }
+    QUIZ.startWith(qs, 'exam', title, { loksewaMock: true, timeLimitSec: LKS.minutes() * 60 });
   },
   render(){
     const box = document.getElementById('syllabus-mock-slot');

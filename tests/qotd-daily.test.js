@@ -28,7 +28,7 @@ describe('wiring', () => {
     const at = (id) => html.indexOf('id="' + id + '"');
     expect(at('qotd-daily-slot')).toBeLessThan(at('subj-qotd-body'));       // daily, on top
     expect(at('subj-qotd-body')).toBeLessThan(at('syllabus-mock-slot'));   // subjective, then objective
-    expect(at('syllabus-mock-slot')).toBeLessThan(at('exam-day-slot'));
+    expect(at('syllabus-mock-slot')).toBeGreaterThan(0);            // the day's paper
   });
   it('the service worker caches it with the rest of the shell', () => {
     expect(read('sw.js')).toContain("./js/features/qotd-daily.js");
