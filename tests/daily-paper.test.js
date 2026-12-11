@@ -22,7 +22,8 @@ const SETUP = `
   QDB.set = async () => true;
   QUIZ._showLoader = () => {};
   QUIZ._hideLoader = () => {};
-  QUIZ.startWith = (qs, mode, title, scope) => { window.__started = { n: qs.length, mode, title, scope, firstLv: qs[0] && qs[0].lv }; };
+  QUIZ.startWith = (qs, mode, title, scope) => { window.__started = { n: qs.length, mode, title, scope, firstLv: qs[0] && qs[0].lv, via: 'startWith' }; };
+  QUIZ._doStart = (qs, mode, title, fresh, scope) => { window.__started = { n: qs.length, mode, title, scope, firstLv: qs[0] && qs[0].lv, via: '_doStart' }; };
 `;
 
 describe('the day’s 100-mark paper is one file (3.01)', () => {
@@ -55,6 +56,8 @@ describe('the day’s 100-mark paper is one file (3.01)', () => {
     expect(started.scope.loksewaMock).toBe(true);
     expect(started.scope.timeLimitSec).toBe(5400);
     expect(started.title).toContain('Daily 100-mark Loksewa paper');
+    // The whole paper starts: no "how many questions" picker above 20.
+    expect(started.via).toBe('_doStart');
     // The level each question came from survives, so the results can group by it.
     expect(started.firstLv).toBe('level7');
   });

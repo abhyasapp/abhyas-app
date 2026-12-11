@@ -190,7 +190,12 @@ window.SYLLABUS_MOCK = {
     if (shortfalls.length){
       toast('Short of questions for ' + shortfalls.map(s => s.name + ' (' + s.got + ' of ' + s.wanted + ')').join(', ') + '. Running a ' + qs.length + '-question paper.', 7000);
     }
-    QUIZ.startWith(qs, 'exam', title, { loksewaMock: true, timeLimitSec: LKS.minutes() * 60 });
+    /* The paper is sat in full: the "how many questions" picker that startWith
+       shows above 20 would cut a 100-mark paper to 20 and make the clock and the
+       cut-off look easier than the exam. */
+    const scope = { loksewaMock: true, timeLimitSec: LKS.minutes() * 60 };
+    if (typeof QUIZ._doStart === 'function') QUIZ._doStart(qs, 'exam', title, true, scope);
+    else QUIZ.startWith(qs, 'exam', title, scope);
   },
   render(){
     const box = document.getElementById('syllabus-mock-slot');
