@@ -86,9 +86,12 @@ window.DAILY_REPORT = (function () {
   function subjectRows(rows) {
     return rows.map(r => {
       const pct = Math.max(0, Math.min(100, r.pct));
+      /* A subject slice can go below zero (wrong answers cost 0.2). A paper's
+         score never does, so neither does this one on screen. */
+      const score = Math.max(0, Math.round(r.score * 10) / 10);
       return '<div class="sp-item">' +
         '<div class="sp-l"><span>' + esc(r.name) + '</span>' +
-          '<span class="t-cap mono">' + (Math.round(r.score * 10) / 10) + ' / ' + r.outOf + ' · ' + pct + '%</span></div>' +
+          '<span class="t-cap mono">' + score + ' / ' + r.outOf + ' · ' + pct + '%</span></div>' +
         '<div class="pb"><div class="pb-f" style="width:' + pct + '%;background:' + tone(pct) + '"></div></div>' +
         '<div class="bg u-mt-2">' +
           '<button class="btn btn-sm btn-quiet" type="button" data-on-click="DAILY_REPORT.practise(\'' + escAttrJs(r.key) + '\')">' +
