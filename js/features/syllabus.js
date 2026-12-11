@@ -186,7 +186,7 @@ window.SYLLABUS_MOCK = {
 
     QUIZ._hideLoader();
     if (qs.length < 10){ toast('Not enough chapters cached yet. Open a few chapters in Chapters first.', 6000); return; }
-    if (previous) toast(typeof I18N !== 'undefined' ? I18N.t('Today\u2019s paper is not out yet. This is yesterday\u2019s.') : 'This is yesterday\u2019s paper.', 5000);
+    if (previous) toast(typeof I18N !== 'undefined' ? I18N.t('Today’s paper is not out yet. This is yesterday’s.') : 'This is yesterday’s paper.', 5000);
     if (shortfalls.length){
       toast('Short of questions for ' + shortfalls.map(s => s.name + ' (' + s.got + ' of ' + s.wanted + ')').join(', ') + '. Running a ' + qs.length + '-question paper.', 7000);
     }
