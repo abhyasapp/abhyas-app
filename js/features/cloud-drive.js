@@ -16,7 +16,13 @@ window.CLOUD_UI = {
   META_KEY: 'abhyas_drive_last_backup_v1',
   AUTO_KEY: 'abhyas_drive_auto_daily',
   CACHE_KEY: 'abhyas_drive_include_cache',
-  FILE_NAME: 'abhyas_backup.json',
+  /* One small dated file per day, seven kept, instead of one file that is
+     overwritten. A bad state saved today no longer replaces yesterday's good
+     copy: the copies list lets a student go back to an older one. The saved
+     question sets stay in one file (they are large and change far less often). */
+  PREFIX: 'abhyas_backup_',
+  KEEP: 7,
+  FILE_NAME: 'abhyas_backup.json',        /* copies made before 3.04, read as a fallback */
   CACHE_FILE_NAME: 'abhyas_cache_backup.json',
 
   localDayKey(d) {
@@ -176,6 +182,57 @@ window.CLOUD_UI = {
     return res.json();
   },
 
+  /* Every dated copy on Drive, newest first. The daily name sorts by date, so
+     the list needs no timestamp sort. */
+  async listCopies() {
+    if (!this._accessToken) return [];
+    const q = encodeURIComponent("name contains '" + this.PREFIX + "' and trashed = false");
+    const url = `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${q}` +
+      '&orderBy=name desc&pageSize=50&fields=files(id,name,size,modifiedTime)';
+    try {
+      const res = await fetch(url, { headers: { Authorization: `Bearer ${this._accessToken}` } });
+      if (!res.ok) return [];
+      const data = await res.json();
+      const files = (data && Array.isArray(data.files)) ? data.files : [];
+      return files
+        .map(f => {
+          const m = /^abhyas_backup_(\d{4}-\d{2}-\d{2})\.json$/.exec(String(f.name || ''));
+          return m ? { id: f.id, name: f.name, day: m[1], size: Number(f.size) || 0, modifiedTime: f.modifiedTime || '' } : null;
+        })
+        .filter(Boolean)
+        .sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
+    } catch (e) {
+      window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e);
+      return [];
+    }
+  },
+
+  async _deleteFile(id) {
+    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
+      headers: { Authorization: `Bearer ${this._accessToken}` }
+    });
+    return res.ok || res.status === 404;
+  },
+
+  /* Keep the newest KEEP dated copies and remove the rest. */
+  async _pruneCopies(copies) {
+    const list = Array.isArray(copies) ? copies : await this.listCopies();
+    const extra = list.slice(this.KEEP);
+    for (const f of extra) {
+      try { await this._deleteFile(f.id); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    }
+    return extra.length;
+  },
+
+  async _downloadById(id) {
+    const res = await fetch(`https://www.googleapis.com/drive/v3/files/${encodeURIComponent(id)}?alt=media`, {
+      headers: { Authorization: `Bearer ${this._accessToken}` }
+    });
+    if (!res.ok) return null;
+    return res.json();
+  },
+
   async _downloadFile(fileName) {
     const searchUrl = `https://www.googleapis.com/drive/v3/files?spaces=appDataFolder&q=${encodeURIComponent("name='" + fileName + "'")}`;
     const searchRes = await fetch(searchUrl, {
@@ -218,7 +275,10 @@ window.CLOUD_UI = {
         tt: S.tt,
         qnotes
       };
-      await this._uploadFile(this.FILE_NAME, payload);
+      const copyName = this.PREFIX + this.localDayKey(new Date()) + '.json';
+      await this._uploadFile(copyName, payload);
+      let pruned = 0;
+      try { pruned = await this._pruneCopies(); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
 
       let cachedSets = 0;
       if (this.includeCache() && typeof QDB !== 'undefined') {
@@ -237,12 +297,15 @@ window.CLOUD_UI = {
         day: this.localDayKey(new Date()),
         at: Date.now(),
         notes: Object.keys(qnotes).length,
-        cachedSets
+        cachedSets,
+        copy: copyName,
+        pruned
       };
       try { localStorage.setItem(this.META_KEY, JSON.stringify(meta)); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
       this.render();
       if (!silent && typeof toast === 'function') toast(DRIVE_T('✅ Backup saved to Google Drive.'));
-      return { ok: true, notes: meta.notes, cachedSets };
+      this.loadCopies();
+      return { ok: true, notes: meta.notes, cachedSets, copy: copyName, pruned };
     } catch (e) {
       console.error(e);
       if (!silent && typeof toast === 'function') toast(DRIVE_T('❌ Drive backup failed.'), 5000);
@@ -257,7 +320,9 @@ window.CLOUD_UI = {
     return this.backup({ silent: true });
   },
 
-  async restore() {
+  /* which: a copy id from listCopies(), or nothing for the newest. An older copy
+     can be restored, which is the point of keeping seven of them. */
+  async restore(which) {
     if (!this._accessToken) {
       this.signIn();
       return { ok: false, skipped: true };
@@ -266,7 +331,14 @@ window.CLOUD_UI = {
 
     try {
       if (typeof toast === 'function') toast(DRIVE_T('Searching Drive…'), 3000);
-      const data = await this._downloadFile(this.FILE_NAME);
+      let useId = (which && typeof which === 'object') ? which.id : (typeof which === 'string' ? which : '');
+      let usedDay = (which && typeof which === 'object' && which.day) ? which.day : '';
+      if (!useId) {
+        const copies = await this.listCopies();
+        if (copies.length) { useId = copies[0].id; usedDay = copies[0].day; }
+      }
+      /* No dated copy yet (a backup from before 3.04): read the old file. */
+      const data = useId ? await this._downloadById(useId) : await this._downloadFile(this.FILE_NAME);
       if (!data) {
         if (typeof toast === 'function') toast(DRIVE_T('No backup found in Drive.'));
         return { ok: false, notFound: true };
@@ -307,13 +379,38 @@ window.CLOUD_UI = {
       if (typeof HOME !== 'undefined' && HOME.render) HOME.render();
       if (typeof PROG !== 'undefined' && PROG.render) PROG.render();
       if (typeof CACHE !== 'undefined' && CACHE.render) CACHE.render();
-      if (typeof toast === 'function') toast(DRIVE_T('✅ Restored from Drive.'));
+      if (typeof toast === 'function') toast(DRIVE_T(usedDay ? '✅ Restored the copy from {day}.' : '✅ Restored from Drive.', { day: usedDay }));
       return { ok: true, cacheRestored };
     } catch (e) {
       console.error(e);
       if (typeof toast === 'function') toast(DRIVE_T('❌ Could not restore from Drive.'), 5000);
       return { ok: false, error: e && e.message };
     }
+  },
+
+  /* The copies list under the buttons: the last seven days, newest first, each
+     with a Restore button. It is read from Drive when the panel paints. */
+  async loadCopies() {
+    const box = document.getElementById('cloud-copies');
+    if (!box) return [];
+    if (!this._accessToken) { box.innerHTML = ''; return []; }
+    box.innerHTML = '<div class="t-foot">' + esc(DRIVE_T('Reading the copies on Drive…')) + '</div>';
+    const copies = await this.listCopies();
+    if (!copies.length) {
+      box.innerHTML = '<div class="t-foot">' + esc(DRIVE_T('No dated copies yet. The next backup makes one.')) + '</div>';
+      return [];
+    }
+    const kb = n => (n >= 1024 * 1024 ? (n / (1024 * 1024)).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
+    box.innerHTML =
+      '<div class="t-foot" style="margin-bottom:.25rem"><b>' + esc(DRIVE_T('Daily copies on Drive')) + '</b> · ' + copies.length + ' / ' + this.KEEP + '</div>' +
+      copies.map((c, i) =>
+        '<div class="u-toggle-row" style="justify-content:space-between;gap:.5rem">' +
+          '<span class="mono">' + esc(c.day) + (i === 0 ? ' <span class="ctag ta">' + esc(DRIVE_T('Newest')) + '</span>' : '') +
+            ' <span class="t-cap">' + esc(kb(c.size)) + '</span></span>' +
+          '<button class="btn btn-sm btn-quiet" type="button" data-on-click="CLOUD_UI.restore({ id: \'' + escAttrJs(c.id) + '\', day: \'' + escAttrJs(c.day) + '\' })">' +
+            '<i class="ph ph-cloud-arrow-down"></i> ' + esc(DRIVE_T('Restore')) + '</button>' +
+        '</div>').join('');
+    return copies;
   },
 
   render() {
@@ -339,6 +436,8 @@ window.CLOUD_UI = {
     if (autoEl) autoEl.checked = this.autoEnabled();
     const cacheEl = document.getElementById('cloud-cache-toggle');
     if (cacheEl) cacheEl.checked = this.includeCache();
+    if (this._accessToken) this.loadCopies();
+
     const metaEl = document.getElementById('cloud-last-meta');
     if (metaEl) {
       const m = this.lastBackupMeta();

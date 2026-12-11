@@ -49,6 +49,13 @@
     'Take a practice set': 'अभ्यास सेट गर्नुहोस्',
     'Last {n} sessions': 'पछिल्ला {n} सत्र',
     'Last {n} session': 'पछिल्लो {n} सत्र',
+    /* ── seven dated Drive copies (3.04) ─────────────────── */
+    'Reading the copies on Drive…': 'ड्राइभका प्रतिलिपिहरू पढ्दै…',
+    'No dated copies yet. The next backup makes one.': 'अझै मिति भएका प्रतिलिपि छैनन्। अर्को ब्याकअपले एउटा बनाउँछ।',
+    'Daily copies on Drive': 'ड्राइभमा दैनिक प्रतिलिपिहरू',
+    'Newest': 'नयाँ',
+    'Restore': 'पुनःस्थापित गर्नुहोस्',
+    '✅ Restored the copy from {day}.': '✅ {day} को प्रतिलिपि पुनःस्थापित भयो।',
     /* ── the day's paper record (3.02) ───────────────────── */
     'No chapters are open for this subject yet.': 'यो विषयका लागि अझै कुनै अध्याय खुलेको छैन।',
     'Could not load questions for this subject.': 'यो विषयका प्रश्नहरू लोड गर्न सकिएन।',

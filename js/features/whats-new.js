@@ -13,6 +13,10 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '3.04', date: '2026-12-11', title: 'Seven days of Drive copies, and a way back', items: [
+      { icon: 'ph-cloud-arrow-up', title: 'A copy for each day', text: 'A Drive backup now saves a file named with the date, and keeps the last seven. A mistake saved today does not replace a good copy from yesterday any more.' },
+      { icon: 'ph-clock-counter-clockwise', title: 'Restore an older day', text: 'The Drive panel lists the copies on your Drive, newest first. Tap Restore on any of them to put that day\u2019s progress back on this device.' }
+    ] },
     { version: '3.02', date: '2026-12-11', title: 'Your daily paper, marked and broken down', items: [
       { icon: 'ph-chart-line', title: 'Every day\u2019s mark is kept', text: 'After you submit the 100-mark paper, its mark is saved. The Progress screen lists your last ten papers with right, wrong and blank counts, your average and your best, and marks each one against the pass mark of 40.' },
       { icon: 'ph-stack', title: 'See which subject cost you marks', text: 'The same screen adds up your marks by subject across all your papers and puts the weakest first. Tap Practise 20 on a subject to get a short drill from its chapters, so you can work on the part that is pulling the total down.' }

@@ -1,6 +1,6 @@
 {
   "name": "abhyas",
-  "version": "3.03",
+  "version": "3.04",
   "private": true,
   "description": "Abhyas: Loksewa Civil Engineering exam prep (static PWA; backend in ../backend)",
   "scripts": {
