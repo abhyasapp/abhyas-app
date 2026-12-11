@@ -49,6 +49,9 @@
     'Take a practice set': 'अभ्यास सेट गर्नुहोस्',
     'Last {n} sessions': 'पछिल्ला {n} सत्र',
     'Last {n} session': 'पछिल्लो {n} सत्र',
+    /* ── the day's paper record (3.02) ───────────────────── */
+    'No chapters are open for this subject yet.': 'यो विषयका लागि अझै कुनै अध्याय खुलेको छैन।',
+    'Could not load questions for this subject.': 'यो विषयका प्रश्नहरू लोड गर्न सकिएन।',
     /* ── the day's 100-mark paper (3.01) ─────────────────── */
     'Today’s paper is not out yet. This is yesterday’s.': 'आजको पेपर अझै आएको छैन। यो हिजोको हो।',
     /* ── exam-day rehearsal (2.94) ───────────────────────── */

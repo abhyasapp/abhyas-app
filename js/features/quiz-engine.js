@@ -1712,6 +1712,25 @@ const QUIZ = {
     QUIZ.startWith(list, 'flashcard', (S.quiz.ch || 'Practice') + ' (' + label + ')');
   },
 
+  /* Which group each question belongs to, for the marks-by-group table and for
+     the session record. A question that carries its own lv/ch (the day's paper
+     does, because its file is not in the chapter tree) uses them first; older
+     sets are looked up from the uid. */
+  _groupItems(){
+    return (S.quiz && Array.isArray(S.quiz.qs) ? S.quiz.qs : []).map((q, i) => {
+      let lv = (q && q.lv) || null, ch = (q && q.ch) || null;
+      if (!lv) {
+        try {
+          const fid = (typeof fidFromUid === 'function') ? fidFromUid(String(q.uid || '')) : '';
+          const ref = (typeof chapterRef === 'function') ? chapterRef(fid) : null;
+          if (ref) { lv = ref.lv; ch = ref.ch; }
+        } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
+      }
+      const a = S.quiz.ans[i];
+      return { lv, ch, state: (a === null || a === undefined) ? 'skipped' : (isOk(a, q.correct) ? 'correct' : 'wrong') };
+    });
+  },
+
   _showResults(){
     document.getElementById('fc-wrap').style.display='none';
     document.getElementById('ex-wrap').style.display='none';
@@ -1962,16 +1981,7 @@ const QUIZ = {
         const weak = rows.filter(r => r.pct < 40 && r.total >= 2);
 
         const scheme = (window.LKS && LKS.scheme()) || defaultLoksewaScheme();
-        const items = (S.quiz.qs || []).map((q, i) => {
-          let lv = null, ch = null;
-          try {
-            const fid = (typeof fidFromUid === 'function') ? fidFromUid(String(q.uid || '')) : '';
-            const ref = (typeof chapterRef === 'function') ? chapterRef(fid) : null;
-            if (ref) { lv = ref.lv; ch = ref.ch; }
-          } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
-          const a = S.quiz.ans[i];
-          return { lv, ch, state: (a === null || a === undefined) ? 'skipped' : (isOk(a, q.correct) ? 'correct' : 'wrong') };
-        });
+        const items = QUIZ._groupItems();
         const gRows = loksewaGroupRows(scheme, items, !!(S.quiz.scope && S.quiz.scope.loksewaMock));
         const showGroups = gRows.some(r => r.key !== 'other');
         const groupRows = gRows.map(g => {
@@ -2191,6 +2201,22 @@ const QUIZ = {
         confidentMisses: confidentMisses
       } : null
     };
+    /* Marks by subject, saved with the session: the Progress screen reads them
+       to show the daily mark and the subject that needs work. */
+    if (scope.loksewaMock) {
+      try {
+        const scheme = (window.LKS && LKS.scheme()) || defaultLoksewaScheme();
+        sessionObj.groups = loksewaGroupRows(scheme, QUIZ._groupItems(), true).map(r => ({
+          key: r.key, name: r.name, outOf: r.outOf, total: r.total,
+          correct: r.correct, wrong: r.wrong, skipped: r.skipped, score: r.score
+        }));
+      } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
+      if (scope.dailyPaper) {
+        sessionObj.dailyPaper = true;
+        sessionObj.paperId = scope.paperId || '';
+        sessionObj.paperDate = scope.paperDate || '';
+      }
+    }
     if(typeof COV !== 'undefined') COV.record(qres);
     PROG.recordSession(sessionObj);
     CHAPSTATS.record(sessionObj);

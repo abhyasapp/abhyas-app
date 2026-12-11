@@ -13,6 +13,10 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '3.02', date: '2026-12-11', title: 'Your daily paper, marked and broken down', items: [
+      { icon: 'ph-chart-line', title: 'Every day\u2019s mark is kept', text: 'After you submit the 100-mark paper, its mark is saved. The Progress screen lists your last ten papers with right, wrong and blank counts, your average and your best, and marks each one against the pass mark of 40.' },
+      { icon: 'ph-stack', title: 'See which subject cost you marks', text: 'The same screen adds up your marks by subject across all your papers and puts the weakest first. Tap Practise 20 on a subject to get a short drill from its chapters, so you can work on the part that is pulling the total down.' }
+    ] },
     { version: '3.01', date: '2026-12-11', title: 'The day\u2019s paper opens at once', items: [
       { icon: 'ph-file-text', title: 'One file for the paper of the day', text: 'The 100-mark Loksewa paper is now built once a day and saved as a single file, so it opens straight away. Before this the app had to read hundreds of chapter files to put 100 questions together, which could take a long time on a phone. The paper is kept on your phone after the first download, so it works offline too.' },
       { icon: 'ph-squares-four', title: 'One paper card instead of two', text: 'The exam-day card and the daily-paper card did the same thing. There is now one card: Today\u2019s 100-mark Loksewa paper.' }

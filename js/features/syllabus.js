@@ -193,7 +193,17 @@ window.SYLLABUS_MOCK = {
     /* The paper is sat in full: the "how many questions" picker that startWith
        shows above 20 would cut a 100-mark paper to 20 and make the clock and the
        cut-off look easier than the exam. */
-    const scope = { loksewaMock: true, timeLimitSec: LKS.minutes() * 60 };
+    const scope = {
+      loksewaMock: true,
+      timeLimitSec: LKS.minutes() * 60,
+      /* Marks the session as the day's paper, so Progress can show the mark it
+         earned and which subject pulled it down. */
+      dailyPaper: true,
+      paperId: perFile ? perFile.id : '',
+      paperDate: perFile
+        ? perFile.id.slice(1, 9).replace(/(\d{4})(\d{2})(\d{2})/, '$1-$2-$3')
+        : this._dateKey()
+    };
     if (typeof QUIZ._doStart === 'function') QUIZ._doStart(qs, 'exam', title, true, scope);
     else QUIZ.startWith(qs, 'exam', title, scope);
   },

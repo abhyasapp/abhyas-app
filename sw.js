@@ -13,7 +13,7 @@ const CACHE_NAME = 'abhyas-v' + APP_VERSION;
    importScripts below) does not trigger an update, so an already-installed
    app keeps its old shell cache and never sees a deployed fix. Bump SW_BUILD
    together with APP_VERSION in config.js, version.js and package.json. */
-const SW_BUILD = '3.01';
+const SW_BUILD = '3.02';
 const CDN_CACHE  = 'abhyas-cdn-v1';
 const NETWORK_TIMEOUT_MS = 2500;
 const CDN_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com', 'cdnjs.cloudflare.com', 'cdn.jsdelivr.net'];
@@ -118,6 +118,7 @@ const SHELL = [
   './js/features/subj-queue.js',
   './js/features/submissions.js',
   './js/features/syllabus.js',
+  './js/features/daily-report.js',
   './js/features/timetable.js',
   './js/features/today-plan.js',
   './js/features/tutorial.js',

@@ -66,6 +66,8 @@ const PROG = {
     try { if (typeof QHIST !== 'undefined') QHIST._cache = null; } catch (e) { window.warnCaught && window.warnCaught('js/features/progress.js', e); }
 
     if (typeof HOME !== 'undefined') HOME.render();
+    /* The day's paper card reads these sessions, so it repaints when one lands. */
+    try { document.dispatchEvent(new CustomEvent('abhyas:progress-updated')); } catch (e) { /* old browser */ }
   },
 
   /* A prediction is a claim about an exam, so it is only made from exam-mode
