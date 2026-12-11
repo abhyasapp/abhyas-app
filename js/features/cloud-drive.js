@@ -101,6 +101,18 @@ window.CLOUD_UI = {
       if (localStorage.getItem('abhyas_drive_autoconnect_pending') === '1') {
         localStorage.removeItem('abhyas_drive_autoconnect_pending');
         setTimeout(() => { try { this.signIn(); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); } }, 1200);
+      } else if (localStorage.getItem('abhyas_drive_autoconnected') === '1' && this.autoEnabled() && !this._accessToken && !this._silentTried) {
+        const meta = this.lastBackupMeta();
+        const today = this.localDayKey(new Date());
+        const sameDay = meta && meta.day === today;
+        const online = typeof S === 'undefined' || !S || (S.online !== false && !S.forcedOffline);
+        if (!sameDay && online) {
+          this._silentTried = true;
+          setTimeout(() => {
+            try { if (this._tokenClient && !this._accessToken) this._tokenClient.requestAccessToken({ prompt: '' }); }
+            catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+          }, 1800);
+        }
       }
     } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
   },
@@ -333,17 +345,20 @@ window.CLOUD_UI = {
       let pruned = 0;
       try { pruned = await this._pruneCopies(); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
 
-      /* The small notes + miss file. Written every backup, so the button that
-         pulls only these has a short file to read. */
-      try {
-        await this._uploadFile(this.SMALL_FILE_NAME, {
-          exportedAt: payload.exportedAt,
-          version: payload.version,
-          notes: qnotes,
-          qnoteMeta,
-          wr: this._trimWr(S.wr)
-        });
-      } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+      /* The small notes + miss file. Written when notes or missed items exist, so
+         "Get notes + missed only" has a short file to read without creating an empty
+         extra file in Drive. */
+      if (Object.keys(qnotes).length > 0 || (Array.isArray(S.wr) && S.wr.length > 0)) {
+        try {
+          await this._uploadFile(this.SMALL_FILE_NAME, {
+            exportedAt: payload.exportedAt,
+            version: payload.version,
+            notes: qnotes,
+            qnoteMeta,
+            wr: this._trimWr(S.wr)
+          });
+        } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+      }
 
       let cachedSets = 0;
       if (this.includeCache() && typeof QDB !== 'undefined') {

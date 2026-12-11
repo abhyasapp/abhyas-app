@@ -358,44 +358,104 @@ window.VERIFY = {
 window.SUBJ_BUILDER = {
   _populated: false,
   _populate(){
-    if (this._populated) return;
+    if (this._populated) { this.updateSummary(); return; }
     const box = $('exam-builder-chapters');
     if (!box) return;
     const refs = (window.SUBJECTIVE_FILE_REFS || []).filter(r => r.fileId && !/^REPLACE_WITH/.test(r.fileId));
     if (!refs.length) {
       box.innerHTML = '<p class="t-foot" style="padding:.4rem .5rem">No chapters are set up yet.</p>';
       this._populated = true;
+      this.updateSummary();
       return;
     }
-    
-    requestAnimationFrame(() => {
+
+    const paint = () => {
       const byGroup = {};
       refs.forEach(r => { const g = r.group || 'A'; (byGroup[g] = byGroup[g] || []).push(r); });
       box.innerHTML = Object.keys(byGroup).sort().map(gk =>
         '<div class="t-cap" style="font-weight:700;padding:.35rem .5rem .1rem">Group ' + esc(gk) + '</div>' +
         byGroup[gk].map(r =>
           '<label class="ch-item" style="cursor:pointer">' +
-            '<input type="checkbox" class="eb-ch" value="' + window.escAttrJs(r.chapterId) + '" checked>' +
+            '<input type="checkbox" class="eb-ch" value="' + window.escAttrJs(r.chapterId) + '" checked data-on-change="SUBJ_BUILDER.updateSummary()">' +
             '<span class="ch-name" style="color:var(--ink)">' + esc(r.name) + '</span>' +
           '</label>'
         ).join('')
       ).join('');
       this._populated = true;
-    });
+      this.updateSummary();
+    };
+    if (typeof requestAnimationFrame === 'function') requestAnimationFrame(paint);
+    else paint();
   },
   _updateCooldownUI(){
     const btn = $('exam-builder-go');
     const note = $('exam-builder-note');
-    if (!btn || typeof SUBJ === 'undefined' || typeof SUBJ.customExamIsLocked !== 'function') return;
-    const locked = SUBJ.customExamIsLocked();
-    btn.disabled = locked;
-    btn.innerHTML = locked
-      ? '<i class="ph ph-clock"></i> Available again in ' + SUBJ.customExamCooldownLabel()
-      : '<i class="ph ph-shuffle"></i> Build the paper';
-    if (note) note.textContent = locked ? 'You can build one custom paper every six hours.' : '';
+    if (btn && typeof SUBJ !== 'undefined' && typeof SUBJ.customExamIsLocked === 'function') {
+      const locked = SUBJ.customExamIsLocked();
+      btn.disabled = locked;
+      btn.innerHTML = locked
+        ? '<i class="ph ph-clock"></i> Available again in ' + SUBJ.customExamCooldownLabel()
+        : '<i class="ph ph-shuffle"></i> Build the paper';
+      if (note) note.textContent = locked ? 'You can build one custom paper every six hours.' : '';
+    }
+    this.updateSummary();
   },
-  selectAll(){ document.querySelectorAll('#exam-builder-chapters input.eb-ch').forEach(c => c.checked = true); },
-  clear(){ document.querySelectorAll('#exam-builder-chapters input.eb-ch').forEach(c => c.checked = false); },
+  updateSummary(){
+    const el = $('exam-builder-summary');
+    if (!el) return;
+    const checked = [...document.querySelectorAll('#exam-builder-chapters input.eb-ch:checked')].map(c => c.value);
+    const marksEl = $('exam-builder-marks');
+    const modeEl = $('exam-builder-mode');
+    const targetMarks = parseInt(marksEl ? marksEl.value : '100', 10) || 100;
+    const mode = modeEl ? modeEl.value : 'both';
+
+    if (!checked.length) {
+      el.innerHTML = '<div class="eb-warn"><i class="ph ph-warning"></i><span>Select at least one chapter to see available questions and marks.</span></div>';
+      return;
+    }
+
+    const refs = (window.SUBJECTIVE_FILE_REFS || []);
+    const groupCounts = {};
+    checked.forEach(id => {
+      const ref = refs.find(r => r.chapterId === id);
+      const gk = (ref && ref.group) || 'A';
+      groupCounts[gk] = (groupCounts[gk] || 0) + 1;
+    });
+    const groupLine = Object.keys(groupCounts).sort().map(g => 'Group ' + esc(g) + ': ' + groupCounts[g] + ' ch').join(' · ');
+
+    const all = (typeof _allQuestions === 'function') ? _allQuestions() : [];
+    if (!all || !all.length) {
+      el.innerHTML = '<div class="eb-row"><b>' + checked.length + ' chapters selected</b><span>' + groupLine + '</span></div>' +
+        '<div class="eb-meta">Target: ' + targetMarks + ' marks · Question counts update once the bank loads.</div>';
+      return;
+    }
+
+    const chosenSet = new Set(checked);
+    let pool = all.filter(q => chosenSet.has(q.chapterId));
+    if (mode === '2.5') pool = pool.filter(q => q.marks === 2.5);
+    else if (mode === '5') pool = pool.filter(q => q.marks === 5);
+    else if (mode === '10') pool = pool.filter(q => q.marks === 10);
+
+    let m25 = 0, m5 = 0, m10 = 0, poolMarks = 0;
+    pool.forEach(q => {
+      const m = Number(q.marks) || 0;
+      poolMarks += m;
+      if (m === 2.5) m25++;
+      else if (m === 5) m5++;
+      else if (m === 10) m10++;
+    });
+
+    const warn = poolMarks < targetMarks
+      ? '<div class="eb-warn"><i class="ph ph-warning"></i><span>Matching pool has ' + poolMarks + ' marks across ' + pool.length + ' questions (target is ' + targetMarks + '). Add chapters, allow Any size, or lower Total marks.</span></div>'
+      : '';
+
+    el.innerHTML =
+      '<div class="eb-row"><b>' + checked.length + ' chapters · ' + pool.length + ' Qs (' + poolMarks + ' marks)</b><span>' + groupLine + '</span></div>' +
+      '<div class="eb-meta">Pool split: 2.5m: ' + m25 + ' · 5m: ' + m5 + ' · 10m: ' + m10 + ' · Target: ' + targetMarks + ' marks</div>' +
+      warn;
+  },
+  selectAll(){ document.querySelectorAll('#exam-builder-chapters input.eb-ch').forEach(c => c.checked = true); this.updateSummary(); },
+  clear(){ document.querySelectorAll('#exam-builder-chapters input.eb-ch').forEach(c => c.checked = false); this.updateSummary(); },
   generate(){
     const ids = [...document.querySelectorAll('#exam-builder-chapters input.eb-ch:checked')].map(c => c.value);
     if (!ids.length) return toast('Choose at least one chapter.');

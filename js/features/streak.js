@@ -85,6 +85,16 @@ const STREAK = {
   renderBar(){
     STREAK._paint('sk-bar', 'stk-tag');
     STREAK._paint('sk-bar-2', 'stk-tag-2');
+    const pill = document.getElementById('tb-streak');
+    const txt = document.getElementById('tb-streak-txt');
+    if (pill && txt) {
+      const n = STREAK.currentStreak();
+      const focus = document.documentElement.classList.contains('focus-mode');
+      pill.hidden = !(n > 0) || focus;
+      txt.textContent = n + 'd';
+      pill.title = n + ' day streak';
+      pill.setAttribute('aria-label', n + ' day streak — open progress');
+    }
   }
 };
 

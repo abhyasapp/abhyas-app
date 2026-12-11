@@ -3,7 +3,7 @@
 
 const UI = {
   cur: 'home',
-  ALIAS: { 'subjective': 'subj-qotd', 'hourly': 'subj-qotd', 'daily': 'subj-qotd', 'heatmap': 'progress', 'server-progress': 'progress' },
+  ALIAS: { 'subjective': 'subj-qotd', 'hourly': 'subj-qotd', 'daily': 'subj-qotd', 'heatmap': 'progress', 'server-progress': 'progress', 'local': 'offline', 'timetable': 'sprint' },
   /* The tab a deep link such as #progress/coverage asked for. */
   hashTab: '',
   _enter: {},
@@ -40,8 +40,10 @@ const UI = {
     const view = document.getElementById('view-' + canon) ? canon : '';
     /* A view with a tab strip can be opened on one tab: #progress/heatmap,
        #backup/storage, #daily/hourly, or legacy #hourly. */
-    UI.hashTab = ((view === 'progress' || view === 'data' || view === 'offline' || view === 'subj-qotd') && parts[1]) ? parts[1] : '';
+    UI.hashTab = ((view === 'progress' || view === 'data' || view === 'offline' || view === 'subj-qotd' || view === 'sprint') && parts[1]) ? parts[1] : '';
     if (view === 'subj-qotd' && !UI.hashTab && (k === 'hourly' || v === 'hourly')) UI.hashTab = 'hourly';
+    if (view === 'offline' && !UI.hashTab && (k === 'local' || v === 'local')) UI.hashTab = 'local';
+    if (view === 'sprint' && !UI.hashTab && (k === 'timetable' || v === 'timetable')) UI.hashTab = 'timetable';
     return view;
   },
 
@@ -79,6 +81,9 @@ const UI = {
       }
       else if (v === 'subj-qotd' && UI.hashTab && typeof DAILY_TABS !== 'undefined') {
         try { DAILY_TABS.show(UI.hashTab); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
+      }
+      else if (v === 'sprint' && UI.hashTab && typeof SPRINT_TABS !== 'undefined') {
+        try { SPRINT_TABS.show(UI.hashTab); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
       }
     });
 
@@ -126,7 +131,7 @@ const UI = {
     if (UI.cur === 'home' && v !== 'home' && typeof HOME !== 'undefined' && HOME._clockTimer) { 
       clearInterval(HOME._clockTimer); HOME._clockTimer = null; 
     }
-    if (UI.cur === 'timetable' && v !== 'timetable' && typeof TT !== 'undefined' && TT._clockTimer) { 
+    if (UI.cur === 'sprint' && v !== 'sprint' && typeof TT !== 'undefined' && TT._clockTimer) { 
       clearInterval(TT._clockTimer); TT._clockTimer = null; 
     }
 
@@ -230,6 +235,12 @@ const UI = {
     } else if (v === 'hourly') {
       UI.hashTab = 'hourly';
       v = 'subj-qotd';
+    } else if (v === 'local') {
+      UI.hashTab = 'local';
+      v = 'offline';
+    } else if (v === 'timetable') {
+      UI.hashTab = 'timetable';
+      v = 'sprint';
     }
     const qw = document.getElementById('quiz-wrap');
     if (S.quiz.active && qw && qw.style.display !== 'none') {

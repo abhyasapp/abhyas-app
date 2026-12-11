@@ -51,28 +51,26 @@
   const GROUPS = [
     { key: 'practice', label: 'Practice', tab: 'study', items: [
       { view: 'online', sub: 'Work through a subtopic' },
-      { view: 'sprint', sub: 'Daily targets to exam day' },
+      { view: 'sprint', sub: 'Daily targets & timetable' },
       { view: 'psycho', sub: 'Several chapters at once' },
       { view: 'subj-qotd', sub: 'Daily MCQ, paper & hourly', hint: { id: 'subj-qotd-hint', text: 'Tap to begin' }, badge: { id: 'subj-qotd-badge', cls: 'amb', text: 'New', hidden: true } },
-      { view: 'weekly', sub: 'One graded attempt', hint: { id: 'weekly-hint', text: 'No sets yet' },      badge: { id: 'weekly-badge', cls: 'amb', text: 'Live', hidden: true } }
+      { view: 'weekly', sub: 'One graded attempt', hint: { id: 'weekly-hint', text: 'No sets yet' }, badge: { id: 'weekly-badge', cls: 'amb', text: 'Live', hidden: true } }
     ]},
     { key: 'written', label: 'Written answers', tab: 'subjective', items: [
       { view: 'subj-exam', sub: '100 marks, three hours' },
       { view: 'subj-list', sub: 'The whole written bank' },
-      { view: 'studydocs', sub: 'PDFs from your teacher',           count: { id: 'sdc', cls: 'ok', hidden: true } },
+      { view: 'studydocs', sub: 'PDFs from your teacher', count: { id: 'sdc', cls: 'ok', hidden: true } },
       { view: 'qna', sub: 'One PDF per question' },
-      { view: 'subj-mine', sub: 'What you sent, and your score',    hint:  { id: 'subj-mine-hint', text: 'Nothing submitted yet' }, badge: { id: 'subj-mine-badge', cls: '', text: '0', hidden: true } }
+      { view: 'subj-mine', sub: 'What you sent, and your score', hint: { id: 'subj-mine-hint', text: 'Nothing submitted yet' }, badge: { id: 'subj-mine-badge', cls: '', text: '0', hidden: true } }
     ]},
     { key: 'review', label: 'Review & progress', tab: 'progress', items: [
-      { view: 'library',   sub: 'Notes and saved questions',      count: { id: 'bkc', cls: 'ok' } },
-      { view: 'wrong',     label: 'Weak spots', icon: 'ph-target', sub: 'What to work on next', count: { id: 'wrc', cls: '' } },
-      { view: 'progress',  sub: 'Accuracy, heatmap, coverage' },
-      { view: 'timetable', sub: 'When you plan to study' }
+      { view: 'wrong', label: 'Weak spots', icon: 'ph-target', sub: 'What to work on next', count: { id: 'wrc', cls: '' } },
+      { view: 'library', sub: 'Notes and saved questions', count: { id: 'bkc', cls: 'ok' } },
+      { view: 'progress', sub: 'Accuracy, heatmap, coverage' }
     ]},
     { key: 'tools', label: 'Tools', tab: 'more', items: [
-      { view: 'offline',  sub: 'Save sets for offline' },
-      { view: 'local',    sub: 'A question bank on your computer' },
-      { view: 'data',     sub: 'Export or restore a file' },
+      { view: 'offline', label: 'Downloads', sub: 'Offline sets & local files' },
+      { view: 'data', sub: 'Export, Drive & settings' },
       { view: 'tutorial', label: 'How this works', icon: 'ph-question', sub: 'A short tour', special: 'tutorial' }
     ]}
   ];
@@ -242,7 +240,13 @@
   }
 
   /* ─────────────────── View → bottom-nav tab mapping ───────────────── */
-  const VIEW_TAB = { home: 'bn-home' };
+  const VIEW_TAB = {
+    home: 'bn-home',
+    local: 'bn-more',
+    timetable: 'bn-progress',
+    bookmarks: 'bn-progress',
+    hourly: 'bn-study'
+  };
   ALL.forEach(it => {
     if (it.view !== 'tutorial') VIEW_TAB[it.view] = 'bn-' + (it.tab === 'study' ? 'study' : it.tab);
   });

@@ -256,10 +256,38 @@ window.CH_GRID = {
             '<button class="btn btn-quiet" type="button"' + (offline ? ' disabled' : '') + ' data-on-click="CH_GRID.startChapter(\'' + lv + '\',\'' + ch + '\',\'exam\')">Timed test</button></div>'
           : '';
           
+        const cachedCount = refs.filter(r => keys.has(r.key)).length;
+        const missingCount = refs.length - cachedCount;
+        const packBar = (typeof PACKS !== 'undefined')
+          ? '<div class="ch-off-bundle">' +
+              '<span class="t-foot"><i class="ph ' + (missingCount ? 'ph-cloud-arrow-down' : 'ph-check-circle') + '"></i> ' +
+                esc(cachedCount + ' of ' + refs.length + ' sets saved on this device') + '</span>' +
+              '<button class="btn btn-sm ' + (missingCount ? 'btn-solid' : 'btn-quiet') + '" type="button"' + (offline ? ' disabled' : '') +
+                ' data-on-click="CH_GRID.saveOffline(\'' + escAttrJs(lv) + '\',\'' + escAttrJs(ch) + '\')">' +
+                '<i class="ph ' + (missingCount ? 'ph-download-simple' : 'ph-arrows-clockwise') + '"></i> ' +
+                esc(missingCount ? 'Save chapter offline (' + missingCount + ')' : 'Check for updates') +
+              '</button>' +
+            '</div>'
+          : '';
+
+        const docMatches = (typeof STUDYDOCS !== 'undefined' && Array.isArray(STUDYDOCS.docs))
+          ? STUDYDOCS.docs.filter(d => {
+              const hay = String((d.chapter || '') + ' ' + (d.title || '')).toLowerCase();
+              const needle = String(name || '').toLowerCase().replace(/^ch\d+:\s*/, '').trim();
+              return needle && hay.includes(needle);
+            }).slice(0, 3)
+          : [];
+        const pdfBox = (docMatches.length || typeof QNA !== 'undefined')
+          ? '<div class="ch-pdf-links"><div class="t-cap mb2"><b>Chapter PDFs &amp; Q&amp;A</b></div><div class="bg">' +
+              docMatches.map(d => '<button class="btn btn-sm btn-quiet" type="button" data-on-click="CH_GRID.openPdf(\'' + escAttrJs(d.id) + '\')"><i class="ph ph-file-pdf"></i> ' + esc(d.title) + '</button>').join('') +
+              (typeof QNA !== 'undefined' ? '<button class="btn btn-sm btn-quiet" type="button" data-on-click="CH_GRID.openQna(\'' + escAttrJs(name) + '\')"><i class="ph ph-text-columns"></i> Chapter Q&amp;A PDFs</button>' : '') +
+            '</div></div>'
+          : '';
+
         const reset = '<div class="bg" style="margin-top:var(--sp-3)">' +
           '<button class="btn btn-quiet" type="button" data-on-click="CH_GRID.resetChapter(\'' + lv + '\',\'' + ch + '\')">' +
           '<i class="ph ph-trash"></i> ' + esc(T('Reset chapter progress')) + '</button></div>';
-        openMod(name, head + '<div class="rows ch-parts">' + rows + '</div>' + reset, { wide: true });
+        openMod(name, head + packBar + '<div class="rows ch-parts">' + rows + '</div>' + pdfBox + reset, { wide: true });
         // Cached files answer instantly, but a content update can leave their
         // counts behind the published files. Refresh only rows we actually hold
         // and patch the visible count when the network answers.
@@ -338,6 +366,24 @@ window.CH_GRID = {
     }, 12000);
   },
 
+  async saveOffline(lv, ch){
+    if (typeof PACKS === 'undefined' || !PACKS.sync) { toast(T('Offline packs are not ready yet.')); return; }
+    await PACKS.sync(PACKS.id ? PACKS.id(lv, ch) : (lv + ':' + ch));
+    this.open(lv, ch);
+  },
+
+  openPdf(id){
+    closeMod();
+    UI.go('studydocs');
+    setTimeout(() => { if (typeof STUDYDOCS !== 'undefined' && STUDYDOCS.open) STUDYDOCS.open(id); }, 80);
+  },
+
+  openQna(name){
+    closeMod();
+    if (typeof QNA !== 'undefined' && QNA.openQuery) QNA.openQuery(String(name || '').replace(/^ch\d+:\s*/i, '').trim());
+    else UI.go('qna');
+  },
+
   go(fid, mode){ closeMod(); this.startFid(fid, mode); },
 
   startFid(fid, mode){
@@ -410,14 +456,11 @@ window.CHAP_VERDICTS = {
         const refs = ChapterData.allFileRefs();
         const ref = refs.find(r => ChapterData.chapterName(r.lv, r.ch) === chapter);
         if (!ref) return;
-        const lvSel = $('on-lv');
-        if (lvSel && ref.lv) {
-          lvSel.value = ref.lv;
-          if (typeof ON !== 'undefined' && ON.onLv) ON.onLv();
-          const chSel = $('on-ch');
-          if (chSel) { chSel.value = ref.ch; if (ON.onCh) ON.onCh(); }
+        if (typeof CH_GRID !== 'undefined' && CH_GRID.open) {
+          CH_GRID.lv = ref.lv;
+          CH_GRID.open(ref.lv, ref.ch);
         }
-      }, 200);
+      }, 150);
     } catch(e){ UI.go('progress'); }
   }
 };
@@ -465,7 +508,10 @@ window.HEATMAP = {
   _collect(){
     const levels = [['level7','Level 7 — Civil','L7'], ['level5','Level 5 — Diploma','L5'], ['gk','General Knowledge','GK'], ['iq','IQ','IQ']];
     const stats = {};
-    (typeof CHAPSTATS !== 'undefined' ? CHAPSTATS.entries() : []).forEach(e => { stats[e.chapter] = e; });
+    (typeof CHAPSTATS !== 'undefined' ? CHAPSTATS.entries() : []).forEach(e => {
+      stats[e.chapter] = e;
+      if (e.lv) stats[e.lv + '|' + e.chapter] = e;
+    });
 
     let weakN = 0, needsN = 0, strongN = 0, untouchedN = 0;
     const rows = [];
@@ -476,13 +522,23 @@ window.HEATMAP = {
         const refs = (() => { try { return ChapterData.chapterFileRefs(lv, ch); } catch(e){ return []; } })();
         if (!refs.length) return;
         const label = ChapterData.chapterName(lv, ch);
-        const s = stats[label];
+        const s = stats[lv + '|' + label] || stats[label];
         const acc = s ? s.accuracy : null;
         let seen = 0, totalQ = 0;
         refs.forEach(r => {
           const c = S.cov && S.cov[r.fid];
-          if (c && c.a) seen += c.a;
-          if (S.fcount && S.fcount[r.fid]) totalQ += S.fcount[r.fid];
+          const fq = (S.fcount && S.fcount[r.fid]) ? Number(S.fcount[r.fid]) : 0;
+          if (fq) totalQ += fq;
+          if (c) {
+            let fSeen = 0;
+            if (c.p && c.p.length) {
+              for (let i = 0; i < c.p.length; i++) if (c.p[i] !== '0') fSeen++;
+            } else if (c.a) {
+              fSeen = Number(c.a) || 0;
+            }
+            if (fq > 0) fSeen = Math.min(fSeen, fq);
+            seen += fSeen;
+          }
         });
         const cls = acc === null ? 'untouched' : acc >= 80 ? 'strong' : acc >= 60 ? 'needs' : 'weak';
         if (cls === 'weak') weakN++;

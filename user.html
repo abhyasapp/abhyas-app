@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="abhyas-version" content="3.06">
+<meta name="abhyas-version" content="3.07">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' blob: https://accounts.google.com https://www.gstatic.com https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: blob: https:; connect-src 'self' https://script.google.com https://*.supabase.co https://script.googleusercontent.com https://accounts.google.com https://*.googleapis.com https://www.gstatic.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com https://cdn.jsdelivr.net https://fcm.googleapis.com https://fastly.jsdelivr.net https://gcore.jsdelivr.net https://raw.githubusercontent.com https://content.mku.name.np; frame-src https://accounts.google.com; worker-src 'self' blob: https://cdnjs.cloudflare.com; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="theme-color" content="#F2F4F3" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#080B14" media="(prefers-color-scheme: dark)">
@@ -63,12 +63,12 @@
       <span class="bd-mark"><img src="icon-192.png" alt=""></span>
       <span class="tb-name">
         <span class="tb-name-main">Abhyas</span>
-        <span class="tb-name-sub">Your path to mastery</span>
       </span>
     </button>
 
     <div class="tb-r">
       <div class="uchip" id="uchip">—</div>
+      <button class="tb-btn tb-streak" id="tb-streak" type="button" data-on-click="UI.go('progress')" title="Current study streak" aria-label="Current study streak" hidden><i class="ph ph-flame"></i><span id="tb-streak-txt">0d</span></button>
       <button class="tb-btn tb-trial" id="tb-trial" type="button" data-on-click="ACT.go('index.html?pay=1')" data-i18n-title="Your free trial. Tap to pay and keep your access." data-i18n-aria="Free trial time left. Tap to pay." title="Your free trial. Tap to pay and keep your access." aria-label="Free trial time left. Tap to pay." hidden><i class="ph ph-hourglass-medium"></i><span id="tb-trial-txt"></span></button>
       <button class="tb-btn tb-admin" id="tb-admin-btn" data-on-click="APP_SWITCH.toAdmin()" title="Open the admin console" aria-label="Open the admin console" hidden>
         <i class="ph ph-shield-check"></i><span class="tb-admin-label">Admin</span>
@@ -162,6 +162,9 @@
           </div>
           <div class="due-strip" id="due-strip" hidden></div>
           <div id="recovery-slot"></div>
+          <div class="home-alerts-more" id="home-alerts-more" hidden>
+            <button type="button" class="btn btn-sm btn-quiet" id="home-alerts-toggle" data-on-click="ALERTS_BAR.toggle()">Show all notices</button>
+          </div>
         </div>
 
         <!-- Dashboard: the work you came to do on the left, where you stand on
@@ -178,6 +181,8 @@
                 <button class="btn btn-quiet" type="button" data-on-click="UI.go('online')"><i class="ph ph-books" aria-hidden="true"></i> <span data-i18n>Open your first chapter</span></button>
               </div>
             </section>
+
+            <div id="daily-loop-slot"></div>
 
             <div class="home-duo">
               <div id="daily10-slot"></div>
@@ -229,14 +234,6 @@
                 <span data-i18n>See all progress</span> <i class="ph ph-arrow-right" aria-hidden="true"></i>
               </a>
             </section>
-
-            <section class="card">
-              <div class="card-hd"><h3><i class="ph ph-squares-four"></i> <span data-i18n>Tools</span></h3></div>
-              <div class="bg">
-                <button class="btn btn-quiet" type="button" data-on-click="SHARECARD.run()"><i class="ph ph-share-network" aria-hidden="true"></i> <span data-i18n>Share my progress</span></button>
-                <button class="btn btn-quiet" type="button" data-on-click="EXPORTNOTES.run()"><i class="ph ph-download-simple" aria-hidden="true"></i> <span data-i18n>Export my notes</span></button>
-              </div>
-            </section>
           </aside>
         </div>
 
@@ -248,118 +245,182 @@
         <div class="sprint-page">
           <div class="pg-head" data-head="sprint"></div>
           <button class="sprint-back" type="button" data-on-click="UI.go('home')"><i class="ph ph-arrow-left"></i> <span data-i18n>Home</span></button>
-          <div class="phase-row">
-            <span class="phase-chip"><span class="dot"></span><span id="sprint-phase-label">Learn phase</span></span>
-            <span class="phase-meta" id="sprint-day-meta">Day 1 of 60</span>
+          <div class="tabbar" id="sprint-tabs" role="tablist" aria-label="60-day sprint sections">
+            <button type="button" class="active" id="sprint-tab-btn-today" data-tab="today" role="tab" aria-controls="sprint-tab-today" aria-selected="true">Today</button>
+            <button type="button" id="sprint-tab-btn-coverage" data-tab="coverage" role="tab" aria-controls="sprint-tab-coverage" aria-selected="false" tabindex="-1">Coverage &amp; pace</button>
+            <button type="button" id="sprint-tab-btn-timetable" data-tab="timetable" role="tab" aria-controls="sprint-tab-timetable" aria-selected="false" tabindex="-1">Timetable</button>
+            <button type="button" id="sprint-tab-btn-reports" data-tab="reports" role="tab" aria-controls="sprint-tab-reports" aria-selected="false" tabindex="-1">Reports &amp; setup</button>
           </div>
-          <section class="today-card" aria-labelledby="sprint-today-h">
-            <div class="section-head"><h2 id="sprint-today-h" data-i18n>Today</h2><span class="hint" id="sprint-today-date">—</span></div>
-            <div class="today-top">
-              <div class="today-num" id="sprint-today-pct">0<span class="pct">%</span></div>
-              <div class="today-cap" id="sprint-today-cap">
-                <strong>0 of 4</strong> targets done<br>
-                <span class="streak"><i class="ph ph-flame"></i> <span id="sprint-streak">0</span>-day streak</span>
+          <div id="sprint-tab-today" role="tabpanel" aria-labelledby="sprint-tab-btn-today">
+            <div class="phase-row">
+              <span class="phase-chip"><span class="dot"></span><span id="sprint-phase-label">Learn phase</span></span>
+              <span class="phase-meta" id="sprint-day-meta">Day 1 of 60</span>
+            </div>
+            <section class="today-card" aria-labelledby="sprint-today-h">
+              <div class="section-head"><h2 id="sprint-today-h" data-i18n>Today</h2><span class="hint" id="sprint-today-date">—</span></div>
+              <div class="today-top">
+                <div class="today-num" id="sprint-today-pct">0<span class="pct">%</span></div>
+                <div class="today-cap" id="sprint-today-cap">
+                  <strong>0 of 4</strong> targets done<br>
+                  <span class="streak"><i class="ph ph-flame"></i> <span id="sprint-streak">0</span>-day streak</span>
+                </div>
+              </div>
+              <div class="bar" id="sprint-today-bar" role="progressbar" aria-label="Today's targets done" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div>
+            </section>
+            <section class="card">
+              <div class="section-head"><h2 data-i18n>Today's targets</h2><span class="hint" id="sprint-targets-hint">Resets at midnight</span></div>
+              <div class="targets">
+                <div class="target" data-target="new"><div class="target-lbl" data-i18n>New</div><div class="target-val"><span class="v">0</span> <span class="of">/ 0</span></div><div class="bar thin"><i style="width:0%"></i></div></div>
+                <div class="target" data-target="reviews"><div class="target-lbl" data-i18n>Reviews</div><div class="target-val"><span class="v">0</span> <span class="of">/ 0</span></div><div class="bar thin"><i style="width:0%"></i></div></div>
+                <div class="target" data-target="drill"><div class="target-lbl" data-i18n>Drill</div><div class="target-val"><span class="v">0</span> <span class="of">/ 0</span></div><div class="bar thin"><i style="width:0%"></i></div></div>
+                <div class="target" data-target="time"><div class="target-lbl" data-i18n>Time</div><div class="target-val"><span class="v">0m</span> <span class="of">/ 0</span></div><div class="bar thin"><i style="width:0%"></i></div></div>
+              </div>
+              <div class="section-head list-head u-sect-tight"><h2 data-i18n>Today's list</h2>
+                <button class="row-btn ghost" id="sprint-start-all" type="button" data-sprint="all-new" hidden><i class="ph ph-play"></i> <span data-i18n>Start all</span></button>
+                <span class="hint">Tap Start to begin</span>
+              </div>
+              <div class="list" id="sprint-today-list"></div>
+            </section>
+            <section class="card">
+              <div class="section-head"><h2 data-i18n>This week</h2><span class="hint" id="sprint-week-hint">—</span></div>
+              <div class="week" id="sprint-week" role="group" aria-label="Weekly activity"></div>
+              <button class="quiet-btn" type="button" data-on-click="SPRINT.takeTodayOff()">
+                <i class="ph ph-user"></i> <span data-i18n>Take today off</span>
+              </button>
+            </section>
+          </div>
+          <div id="sprint-tab-coverage" role="tabpanel" aria-labelledby="sprint-tab-btn-coverage" hidden>
+            <section class="card" id="sprint-cov-card" aria-labelledby="sprint-cov-h">
+              <div class="section-head"><h2 id="sprint-cov-h">Syllabus coverage</h2><span class="hint" id="sprint-cov-hint">—</span></div>
+              <div class="cov-hero">
+                <div class="cov-num" id="sprint-cov-pct">0<span class="pct">%</span></div>
+                <div class="cov-cap" id="sprint-cov-cap">—</div>
+              </div>
+              <div class="bar" id="sprint-cov-bar" role="progressbar" aria-label="Syllabus covered" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div>
+              <div class="cov-levels" id="sprint-cov-levels"></div>
+              <div class="cov-banner" id="sprint-count-banner" hidden></div>
+              <details class="cov-chapters">
+                <summary>All chapters, day by day</summary>
+                <div id="sprint-chapters"></div>
+              </details>
+            </section>
+            <section class="card" aria-labelledby="sprint-up-h">
+              <div class="section-head"><h2 id="sprint-up-h">Coming up</h2><span class="hint">Next study days</span></div>
+              <div id="sprint-upcoming"></div>
+            </section>
+            <section class="card journey-card">
+              <div class="journey-title">
+                <h2 data-i18n>60-day journey</h2>
+                <span class="day-count" id="sprint-day-count">Day 1 / 60</span>
+              </div>
+              <div class="journey-sub" id="sprint-journey-sub">—</div>
+              <div class="phase active" id="sprint-phase-learn">
+                <div class="phase-hd"><span class="phase-name" data-i18n>Learn</span><span class="phase-range">Day 1–35</span><span class="phase-state">In progress</span></div>
+                <div class="bar" role="progressbar" aria-label="Learn phase progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div>
+              </div>
+              <div class="phase future" id="sprint-phase-drill">
+                <div class="phase-hd"><span class="phase-name" data-i18n>Drill</span><span class="phase-range">Day 36–52</span><span class="phase-state">Upcoming</span></div>
+                <div class="bar" role="progressbar" aria-label="Drill phase progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div>
+              </div>
+              <div class="phase future" id="sprint-phase-mock">
+                <div class="phase-hd"><span class="phase-name" data-i18n>Mock</span><span class="phase-range">Day 53–60</span><span class="phase-state">Upcoming</span></div>
+                <div class="bar" role="progressbar" aria-label="Mock phase progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div>
+              </div>
+              <div class="pace-stats" id="sprint-pace-stats"></div>
+              <div class="pace">
+                <span class="pace-item ok" id="sprint-pace-verdict"><i class="ph ph-check-circle"></i> <strong>On track</strong> for exam day</span>
+                <span class="pace-item" id="sprint-exam-date"><i class="ph ph-calendar"></i> Exam <strong>—</strong></span>
+              </div>
+            </section>
+          </div>
+          <div id="sprint-tab-timetable" role="tabpanel" aria-labelledby="sprint-tab-btn-timetable" hidden>
+            <div class="g2-grid u-align-start">
+              <div>
+                <div class="card">
+                  <div class="tt-clock" id="tt-clock">00:00:00</div>
+                  <div class="tt-date" id="tt-date"></div>
+                  <div id="tt-now"></div>
+                </div>
+                <div class="card">
+                  <div class="card-hd">
+                    <h3>Today</h3>
+                    <div class="bg">
+                      <button class="btn btn-sm btn-quiet" data-on-click="TT.exportICS()" aria-label="Add study plan to your calendar" title="Add to your calendar for reminders that always work"><i class="ph ph-calendar-plus"></i></button>
+                      <button class="btn btn-sm btn-quiet" data-on-click="TT.exportJ()" aria-label="Export study plan"><i class="ph ph-download-simple"></i></button>
+                      <button class="btn btn-sm btn-quiet" data-on-click="TT.importJ()" aria-label="Import study plan"><i class="ph ph-upload-simple"></i></button>
+                    </div>
+                  </div>
+                  <div id="tt-today"></div>
+                </div>
+              </div>
+              <div>
+                <div class="card"><div class="card-hd"><h3>Your week</h3></div><div id="tt-week"></div></div>
+                <div class="card">
+                  <div class="card-hd"><h3>Add a session</h3></div>
+                  <div class="tt-form">
+                    <select id="tt-day" aria-label="Day of week">
+                      <option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option>
+                      <option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option>
+                    </select>
+                    <input type="text" id="tt-name" placeholder="What you'll study" aria-label="Session name">
+                    <div class="fld-row">
+                      <input type="time" id="tt-s" aria-label="Start time">
+                      <input type="time" id="tt-e" aria-label="End time">
+                    </div>
+                    <button class="btn btn-a btn-blk mt2" data-on-click="TT.add()"><i class="ph ph-plus"></i> Add session</button>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-hd"><h3><i class="ph ph-bell"></i> Reminders</h3></div>
+                  <label class="u-toggle-row-sm" for="tt-remind-toggle">
+                    <span class="t-callout u-flex-1">Nudge me before each session</span>
+                    <input type="checkbox" id="tt-remind-toggle" data-on-change="TT.toggleReminders(this.checked)">
+                  </label>
+                  <div class="u-inline-field">
+                    <label for="tt-remind-lead" class="t-foot u-lbl-nowrap">Minutes before</label>
+                    <input type="number" id="tt-remind-lead" min="0" max="60" class="input input-lead-num" data-on-change="TT.setLeadMinutes(this.value)">
+                  </div>
+                  <p class="t-cap u-mt-2">These nudges only fire while Abhyas is open. For reminders that always work, use the calendar button in Today.</p>
+                </div>
               </div>
             </div>
-            <div class="bar" id="sprint-today-bar" role="progressbar" aria-label="Today's targets done" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div>
-          </section>
-          <section class="card">
-            <div class="section-head"><h2 data-i18n>Today's targets</h2><span class="hint" id="sprint-targets-hint">Resets at midnight</span></div>
-            <div class="targets">
-              <div class="target" data-target="new"><div class="target-lbl" data-i18n>New</div><div class="target-val"><span class="v">0</span> <span class="of">/ 0</span></div><div class="bar thin"><i style="width:0%"></i></div></div>
-              <div class="target" data-target="reviews"><div class="target-lbl" data-i18n>Reviews</div><div class="target-val"><span class="v">0</span> <span class="of">/ 0</span></div><div class="bar thin"><i style="width:0%"></i></div></div>
-              <div class="target" data-target="drill"><div class="target-lbl" data-i18n>Drill</div><div class="target-val"><span class="v">0</span> <span class="of">/ 0</span></div><div class="bar thin"><i style="width:0%"></i></div></div>
-              <div class="target" data-target="time"><div class="target-lbl" data-i18n>Time</div><div class="target-val"><span class="v">0m</span> <span class="of">/ 0</span></div><div class="bar thin"><i style="width:0%"></i></div></div>
-            </div>
-            <div class="section-head list-head u-sect-tight"><h2 data-i18n>Today's list</h2>
-              <button class="row-btn ghost" id="sprint-start-all" type="button" data-sprint="all-new" hidden><i class="ph ph-play"></i> <span data-i18n>Start all</span></button>
-              <span class="hint">Tap Start to begin</span>
-            </div>
-            <div class="list" id="sprint-today-list"></div>
-          </section>
-          <section class="card" id="sprint-cov-card" aria-labelledby="sprint-cov-h">
-            <div class="section-head"><h2 id="sprint-cov-h">Syllabus coverage</h2><span class="hint" id="sprint-cov-hint">—</span></div>
-            <div class="cov-hero">
-              <div class="cov-num" id="sprint-cov-pct">0<span class="pct">%</span></div>
-              <div class="cov-cap" id="sprint-cov-cap">—</div>
-            </div>
-            <div class="bar" id="sprint-cov-bar" role="progressbar" aria-label="Syllabus covered" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div>
-            <div class="cov-levels" id="sprint-cov-levels"></div>
-            <div class="cov-banner" id="sprint-count-banner" hidden></div>
-            <details class="cov-chapters">
-              <summary>All chapters, day by day</summary>
-              <div id="sprint-chapters"></div>
-            </details>
-          </section>
-          <section class="card" aria-labelledby="sprint-up-h">
-            <div class="section-head"><h2 id="sprint-up-h">Coming up</h2><span class="hint">Next study days</span></div>
-            <div id="sprint-upcoming"></div>
-          </section>
-          <section class="card">
-            <div class="section-head"><h2 data-i18n>This week</h2><span class="hint" id="sprint-week-hint">—</span></div>
-            <div class="week" id="sprint-week" role="group" aria-label="Weekly activity"></div>
-            <button class="quiet-btn" type="button" data-on-click="SPRINT.takeTodayOff()">
-              <i class="ph ph-user"></i> <span data-i18n>Take today off</span>
-            </button>
-          </section>
-          <section class="card journey-card">
-            <div class="journey-title">
-              <h2 data-i18n>60-day journey</h2>
-              <span class="day-count" id="sprint-day-count">Day 1 / 60</span>
-            </div>
-            <div class="journey-sub" id="sprint-journey-sub">—</div>
-            <div class="phase active" id="sprint-phase-learn">
-              <div class="phase-hd"><span class="phase-name" data-i18n>Learn</span><span class="phase-range">Day 1–35</span><span class="phase-state">In progress</span></div>
-              <div class="bar" role="progressbar" aria-label="Learn phase progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div>
-            </div>
-            <div class="phase future" id="sprint-phase-drill">
-              <div class="phase-hd"><span class="phase-name" data-i18n>Drill</span><span class="phase-range">Day 36–52</span><span class="phase-state">Upcoming</span></div>
-              <div class="bar" role="progressbar" aria-label="Drill phase progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div>
-            </div>
-            <div class="phase future" id="sprint-phase-mock">
-              <div class="phase-hd"><span class="phase-name" data-i18n>Mock</span><span class="phase-range">Day 53–60</span><span class="phase-state">Upcoming</span></div>
-              <div class="bar" role="progressbar" aria-label="Mock phase progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"><i style="width:0%"></i></div>
-            </div>
-            <div class="pace-stats" id="sprint-pace-stats"></div>
-            <div class="pace">
-              <span class="pace-item ok" id="sprint-pace-verdict"><i class="ph ph-check-circle"></i> <strong>On track</strong> for exam day</span>
-              <span class="pace-item" id="sprint-exam-date"><i class="ph ph-calendar"></i> Exam <strong>—</strong></span>
-            </div>
-          </section>
-          <section class="card" id="sprint-report-card" aria-labelledby="sprint-rep-h">
-            <div class="section-head"><h2 id="sprint-rep-h">Daily report</h2><span class="hint">Your last 14 days</span></div>
-            <div id="sprint-report-today"></div>
-            <div class="rep-days" id="sprint-report-days"></div>
-          </section>
-          <section class="card" id="sprint-summary-card" aria-labelledby="sprint-sum-h">
-            <div class="section-head"><h2 id="sprint-sum-h">Sprint report</h2><span class="hint">Whole sprint so far</span></div>
-            <div id="sprint-summary"></div>
-            <button class="row-btn ghost rep-copy" type="button" data-sprint="copy-report"><i class="ph ph-copy"></i> Copy report</button>
-          </section>
-          <section class="card" id="sprint-settings-card" aria-labelledby="sprint-set-h">
-            <div class="section-head"><h2 id="sprint-set-h">Plan settings</h2><span class="hint">Re-spreads your days</span></div>
-            <div class="set-row u-pt-xs">
-              <span class="grow t-foot">Use the plan in Google Calendar, Apple Calendar or Outlook.</span>
-              <button class="row-btn ghost" type="button" data-sprint="export-calendar"><i class="ph ph-calendar-plus"></i> <span data-i18n>Add to calendar</span></button>
-            </div>
-            <label class="set-lbl" data-i18n>Focus topics</label>
-            <div class="set-row">
-              <span class="grow t-foot" id="sprint-focus-summary">All Level 7 + GK topics</span>
-              <button class="row-btn ghost" type="button" data-sprint="focus"><i class="ph ph-funnel"></i> <span data-i18n>Choose topics</span></button>
-            </div>
-            <div class="rest-list" id="sprint-focus-chips"></div>
-            <label class="set-lbl" for="sprint-exam-input">Exam date</label>
-            <div class="set-row">
-              <input class="input" type="date" id="sprint-exam-input">
-              <button class="row-btn" type="button" data-sprint="save-exam">Save</button>
-            </div>
-            <label class="set-lbl" for="sprint-rest-input">Plan a rest day</label>
-            <div class="set-row">
-              <input class="input" type="date" id="sprint-rest-input">
-              <button class="row-btn ghost" type="button" data-sprint="add-rest">Add</button>
-            </div>
-            <div class="rest-list" id="sprint-rest-list"></div>
-          </section>
+          </div>
+          <div id="sprint-tab-reports" role="tabpanel" aria-labelledby="sprint-tab-btn-reports" hidden>
+            <section class="card" id="sprint-report-card" aria-labelledby="sprint-rep-h">
+              <div class="section-head"><h2 id="sprint-rep-h">Daily report</h2><span class="hint">Your last 14 days</span></div>
+              <div id="sprint-report-today"></div>
+              <div class="rep-days" id="sprint-report-days"></div>
+            </section>
+            <section class="card" id="sprint-summary-card" aria-labelledby="sprint-sum-h">
+              <div class="section-head"><h2 id="sprint-sum-h">Sprint report</h2><span class="hint">Whole sprint so far</span></div>
+              <div id="sprint-summary"></div>
+              <button class="row-btn ghost rep-copy" type="button" data-sprint="copy-report"><i class="ph ph-copy"></i> Copy report</button>
+            </section>
+            <section class="card" id="sprint-settings-card" aria-labelledby="sprint-set-h">
+              <div class="section-head"><h2 id="sprint-set-h">Plan settings</h2><span class="hint">Re-spreads your days</span></div>
+              <div class="set-row u-pt-xs">
+                <span class="grow t-foot">Use the plan in Google Calendar, Apple Calendar or Outlook.</span>
+                <button class="row-btn ghost" type="button" data-sprint="export-calendar"><i class="ph ph-calendar-plus"></i> <span data-i18n>Add to calendar</span></button>
+              </div>
+              <label class="set-lbl" data-i18n>Focus topics</label>
+              <div class="set-row">
+                <span class="grow t-foot" id="sprint-focus-summary">All Level 7 + GK topics</span>
+                <button class="row-btn ghost" type="button" data-sprint="focus"><i class="ph ph-funnel"></i> <span data-i18n>Choose topics</span></button>
+              </div>
+              <div class="rest-list" id="sprint-focus-chips"></div>
+              <label class="set-lbl" for="sprint-exam-input">Exam date</label>
+              <div class="set-row">
+                <input class="input" type="date" id="sprint-exam-input">
+                <button class="row-btn" type="button" data-sprint="save-exam">Save</button>
+              </div>
+              <label class="set-lbl" for="sprint-rest-input">Plan a rest day</label>
+              <div class="set-row">
+                <input class="input" type="date" id="sprint-rest-input">
+                <button class="row-btn ghost" type="button" data-sprint="add-rest">Add</button>
+              </div>
+              <div class="rest-list" id="sprint-rest-list"></div>
+            </section>
+          </div>
         </div>
       </div>
 
@@ -472,9 +533,10 @@
             <button class="btn btn-sm btn-quiet" data-on-click="SUBJ_BUILDER.clear()">Clear</button>
           </div>
           <div class="fld-row mb3">
-            <div class="sf u-mb-0"><label for="exam-builder-marks">Total marks</label><input type="number" id="exam-builder-marks" value="100" min="20" max="150" step="5" inputmode="numeric"></div>
-            <div class="sf u-mb-0"><label for="exam-builder-mode">Question size</label><select id="exam-builder-mode"><option value="both">Any size (2.5, 5 and 10)</option><option value="2.5">2.5 mark only</option><option value="5">5 mark only</option><option value="10">10 mark only</option></select></div>
+            <div class="sf u-mb-0"><label for="exam-builder-marks">Total marks</label><input type="number" id="exam-builder-marks" value="100" min="20" max="150" step="5" inputmode="numeric" data-on-input="SUBJ_BUILDER.updateSummary()"></div>
+            <div class="sf u-mb-0"><label for="exam-builder-mode">Question size</label><select id="exam-builder-mode" data-on-change="SUBJ_BUILDER.updateSummary()"><option value="both">Any size (2.5, 5 and 10)</option><option value="2.5">2.5 mark only</option><option value="5">5 mark only</option><option value="10">10 mark only</option></select></div>
           </div>
+          <div id="exam-builder-summary" class="eb-summary" aria-live="polite"></div>
           <button class="btn btn-solid btn-lg btn-blk" id="exam-builder-go" data-on-click="SUBJ_BUILDER.generate()"><i class="ph ph-shuffle"></i> Build the paper</button>
           <p class="t-cap text-center u-mt-2" id="exam-builder-note"></p>
         </div>
@@ -512,8 +574,8 @@
         <div id="on-resume-slot"></div>
         <div id="chgrid"></div>
         <div class="on-card-banner"><span><i class="ph ph-cloud-arrow-down"></i></span> Questions stream from Drive and save themselves for offline use as you go.</div>
-        <div class="card">
-          <div class="card-hd"><h3>Or choose step by step</h3></div>
+        <details class="card quick-jump-card">
+          <summary><i class="ph ph-funnel"></i> <span>Quick jump (step by step)</span></summary>
           <select class="sel-c" id="on-lv" data-on-change="ON.onLv()" aria-label="Level"><option value="">Select a level…</option><option value="level5">Level 5 — Diploma</option><option value="level7">Level 7 — Civil Engineering</option><option value="gk">General Knowledge</option><option value="iq">IQ &amp; General Ability</option></select>
           <select class="sel-c" id="on-ch" disabled data-on-change="ON.onCh()" aria-label="Chapter"><option value="">Select a chapter…</option></select>
           <select class="sel-c" id="on-bk" disabled data-on-change="ON.onBook()" aria-label="Book"><option value="">Select a book…</option></select>
@@ -525,7 +587,7 @@
             <button class="btn btn-a btn-lg grow" data-on-click="ON.start('exam')"><i class="ph ph-note-pencil"></i> Timed test</button>
           </div>
           <div id="on-progress-preview"></div>
-        </div>
+        </details>
         <div class="card" id="on-progress-card">
           <div class="card-hd">
             <h3 id="on-prog-title">Overall progress</h3>
@@ -538,47 +600,6 @@
             </div>
           </div>
           <div id="on-prog-body"></div>
-          <button class="btn btn-quiet btn-blk mt3" data-on-click="DATA.syncNow()"><i class="ph ph-cloud-arrow-up"></i> Back up progress now</button>
-        </div>
-      </div>
-
-      <!-- LOCAL -->
-      <div class="view" id="view-local">
-        <div class="pg-head" data-head="local"></div>
-        <div class="card">
-          <div class="card-hd"><h3>Open from this computer</h3><span class="ctag tp">JSON</span></div>
-          <p class="t-foot mb3">Open one or more chapter files — or the whole <span class="mono">question bank</span> folder — from this computer. Each question needs <span class="mono">q</span>, <span class="mono">options</span> and <span class="mono">correct</span>; an <span class="mono">explanation</span> is optional. Nothing is uploaded.</p>
-          <div class="bg">
-            <label class="file-up grow" for="loc-file">
-              <input type="file" id="loc-file" accept=".json,application/json" multiple data-on-change="LOC.onFile(this)" aria-label="Choose one or more question files">
-              <span class="file-up-btn"><i class="ph ph-upload-simple"></i> Choose file(s)</span>
-              <span class="file-up-name" id="loc-file-name">No file chosen</span>
-            </label>
-            <label class="file-up grow" for="loc-dir">
-              <input type="file" id="loc-dir" webkitdirectory directory multiple data-on-change="LOC.onFile(this)" aria-label="Choose the question bank folder">
-              <span class="file-up-btn"><i class="ph ph-folder-open"></i> Choose folder</span>
-              <span class="file-up-name" id="loc-dir-name">the question bank folder</span>
-            </label>
-          </div>
-          <div id="loc-info" class="t-foot mt3 u-status-ok" style="display:none"></div>
-          <hr>
-          <div class="bg">
-            <button class="btn btn-solid btn-lg grow" id="loc-pr" disabled data-on-click="LOC.start('flashcard')"><i class="ph ph-cards"></i> Practise</button>
-            <button class="btn btn-a btn-lg grow" id="loc-ex" disabled data-on-click="LOC.start('exam')"><i class="ph ph-note-pencil"></i> Timed test</button>
-          </div>
-        </div>
-
-        <div class="card" id="loc-repo-card">
-          <div class="card-hd"><h3><i class="ph ph-database"></i> From the app's question bank</h3><span class="ctag tp">Hosted</span></div>
-          <p class="t-foot mb3">Every chapter file is hosted with the app, so you can open one without a file on this computer. It is fetched and loaded exactly like a local file — your chapters and downloads are not touched.</p>
-          <div id="loc-repo-state" class="t-foot mb2" aria-live="polite"></div>
-          <div class="toolbar">
-            <input type="search" id="loc-repo-q" placeholder="Search a chapter or subject" autocomplete="off" data-on-input="LOC.fillFiles(this.value)" aria-label="Search the hosted question bank">
-            <select id="loc-repo-file" data-on-change="LOC.label(this)" aria-label="Choose a hosted chapter file"><option value="">Loading…</option></select>
-          </div>
-          <div class="bg">
-            <button class="btn btn-solid" type="button" data-on-click="LOC.openRepo()"><i class="ph ph-folder-open"></i> Open the set</button>
-          </div>
         </div>
       </div>
 
@@ -596,6 +617,9 @@
               <button class="btn btn-sm btn-quiet" data-on-click="PSY.all()">All</button>
               <button class="btn btn-sm btn-quiet" data-on-click="PSY.none()">Clear</button>
             </div>
+          </div>
+          <div class="toolbar">
+            <input type="search" id="psy-search" placeholder="Filter chapters across L7, L5, GK &amp; IQ" autocomplete="off" data-on-input="PSY.filter(this.value)" aria-label="Filter chapters across all levels">
           </div>
           <div id="psy-levels"></div>
           <div id="psy-info" class="t-foot text-center u-my-2"></div>
@@ -751,7 +775,7 @@
             <input type="checkbox" id="autosync-toggle" data-on-change="ACT.autosync(this)">
           </label>
           <label class="u-toggle-row" for="online-only-toggle">
-            <span class="t-callout u-flex-1">Online only (do not save question files)<br><span class="t-foot">On by default to keep the app light. Turn off to cache sets for offline use.</span></span>
+            <span class="t-callout u-flex-1">Online only (always wait for live fetch)<br><span class="t-foot">Off by default so opened chapters launch instantly and update quietly.</span></span>
             <input type="checkbox" id="online-only-toggle" data-on-change="ACT.onlineOnly(this)">
           </label>
           <div class="bg mt3">
@@ -765,6 +789,7 @@
           <button type="button" class="active" id="offline-tab-btn-chapters" data-tab="chapters" role="tab" aria-controls="offline-tab-chapters" aria-selected="true">Chapters</button>
           <button type="button" id="offline-tab-btn-levels" data-tab="levels" role="tab" aria-controls="offline-tab-levels" aria-selected="false" tabindex="-1">By level</button>
           <button type="button" id="offline-tab-btn-saved" data-tab="saved" role="tab" aria-controls="offline-tab-saved" aria-selected="false" tabindex="-1">Saved on device</button>
+          <button type="button" id="offline-tab-btn-local" data-tab="local" role="tab" aria-controls="offline-tab-local" aria-selected="false" tabindex="-1">Local &amp; repo</button>
         </div>
 
         <div id="offline-tab-chapters" role="tabpanel" aria-labelledby="offline-tab-btn-chapters">
@@ -789,6 +814,44 @@
               <input type="search" id="cache-list-q" placeholder="Filter saved sets on this device" data-on-input="CACHE.setListQuery(this.value)" aria-label="Filter saved sets">
             </div>
             <div id="cache-list"></div>
+          </div>
+        </div>
+
+        <div id="offline-tab-local" role="tabpanel" aria-labelledby="offline-tab-btn-local" hidden>
+          <div class="card">
+            <div class="card-hd"><h3>Open from this computer</h3><span class="ctag tp">JSON</span></div>
+            <p class="t-foot mb3">Open one or more chapter files — or the whole <span class="mono">question bank</span> folder — from this computer. Each question needs <span class="mono">q</span>, <span class="mono">options</span> and <span class="mono">correct</span>; an <span class="mono">explanation</span> is optional. Nothing is uploaded.</p>
+            <div class="bg">
+              <label class="file-up grow" for="loc-file">
+                <input type="file" id="loc-file" accept=".json,application/json" multiple data-on-change="LOC.onFile(this)" aria-label="Choose one or more question files">
+                <span class="file-up-btn"><i class="ph ph-upload-simple"></i> Choose file(s)</span>
+                <span class="file-up-name" id="loc-file-name">No file chosen</span>
+              </label>
+              <label class="file-up grow" for="loc-dir">
+                <input type="file" id="loc-dir" webkitdirectory directory multiple data-on-change="LOC.onFile(this)" aria-label="Choose the question bank folder">
+                <span class="file-up-btn"><i class="ph ph-folder-open"></i> Choose folder</span>
+                <span class="file-up-name" id="loc-dir-name">the question bank folder</span>
+              </label>
+            </div>
+            <div id="loc-info" class="t-foot mt3 u-status-ok" style="display:none"></div>
+            <hr>
+            <div class="bg">
+              <button class="btn btn-solid btn-lg grow" id="loc-pr" disabled data-on-click="LOC.start('flashcard')"><i class="ph ph-cards"></i> Practise</button>
+              <button class="btn btn-a btn-lg grow" id="loc-ex" disabled data-on-click="LOC.start('exam')"><i class="ph ph-note-pencil"></i> Timed test</button>
+            </div>
+          </div>
+
+          <div class="card" id="loc-repo-card">
+            <div class="card-hd"><h3><i class="ph ph-database"></i> From the app's question bank</h3><span class="ctag tp">Hosted</span></div>
+            <p class="t-foot mb3">Every chapter file is hosted with the app, so you can open one without a file on this computer. It is fetched and loaded exactly like a local file — your chapters and downloads are not touched.</p>
+            <div id="loc-repo-state" class="t-foot mb2" aria-live="polite"></div>
+            <div class="toolbar">
+              <input type="search" id="loc-repo-q" placeholder="Search a chapter or subject" autocomplete="off" data-on-input="LOC.fillFiles(this.value)" aria-label="Search the hosted question bank">
+              <select id="loc-repo-file" data-on-change="LOC.label(this)" aria-label="Choose a hosted chapter file"><option value="">Loading…</option></select>
+            </div>
+            <div class="bg">
+              <button class="btn btn-solid" type="button" data-on-click="LOC.openRepo()"><i class="ph ph-folder-open"></i> Open the set</button>
+            </div>
           </div>
         </div>
       </div>
@@ -895,8 +958,9 @@
               <button class="btn btn-quiet" data-on-click="DATA.reset()"><i class="ph ph-warning"></i> Clear everything on this device</button>
             </div>
           </div>
-          <div class="card">
-            <div class="card-hd"><h3>Your data on the server</h3><span class="ctag tr">Permanent</span></div>
+          <details class="card danger-fold">
+            <summary>Server reset &amp; delete account</summary>
+            <div class="card-hd u-mt-2"><h3>Your data on the server</h3><span class="ctag tr">Permanent</span></div>
             <p class="t-callout mb4">"Reset this device" only clears this browser — while you are logged in, your cloud backup is restored on the next visit. To really start over, reset it here.</p>
             <div class="bg"><button class="btn btn-r" data-on-click="DATA.resetCloud()"><i class="ph ph-arrow-counter-clockwise"></i> Reset my progress everywhere</button></div>
             <p class="t-callout mb3 u-mt-5"><b>Delete my account.</b> Removes your login, progress, payment record, weekly-set attempts and written answers, including uploaded files. It cannot be undone. Signed up with Google and never set a password? Use "Forgot password" on the login page first. A backup in your own Google Drive is not touched. <a href="privacy.html" target="_blank" rel="noopener">What we store</a>.</p>
@@ -909,7 +973,7 @@
               <input class="input" type="text" id="del-typed" autocomplete="off">
             </div>
             <div class="bg"><button class="btn btn-r" data-on-click="DATA.deleteAccount()"><i class="ph ph-trash"></i> Delete my account</button></div>
-          </div>
+          </details>
         </div>
 
         <div id="data-tab-security" role="tabpanel" aria-labelledby="data-tab-btn-security" hidden>
@@ -960,61 +1024,6 @@
         </div>
       </div>
 
-      <!-- TIMETABLE -->
-      <div class="view" id="view-timetable">
-        <div class="pg-head" data-head="timetable"></div>
-        <div class="g2-grid u-align-start">
-          <div>
-            <div class="card">
-              <div class="tt-clock" id="tt-clock">00:00:00</div>
-              <div class="tt-date" id="tt-date"></div>
-              <div id="tt-now"></div>
-            </div>
-            <div class="card">
-              <div class="card-hd">
-                <h3>Today</h3>
-                <div class="bg">
-                  <button class="btn btn-sm btn-quiet" data-on-click="TT.exportICS()" aria-label="Add study plan to your calendar" title="Add to your calendar for reminders that always work"><i class="ph ph-calendar-plus"></i></button>
-                  <button class="btn btn-sm btn-quiet" data-on-click="TT.exportJ()" aria-label="Export study plan"><i class="ph ph-download-simple"></i></button>
-                  <button class="btn btn-sm btn-quiet" data-on-click="TT.importJ()" aria-label="Import study plan"><i class="ph ph-upload-simple"></i></button>
-                </div>
-              </div>
-              <div id="tt-today"></div>
-            </div>
-          </div>
-          <div>
-            <div class="card"><div class="card-hd"><h3>Your week</h3></div><div id="tt-week"></div></div>
-            <div class="card">
-              <div class="card-hd"><h3>Add a session</h3></div>
-              <div class="tt-form">
-                <select id="tt-day" aria-label="Day of week">
-                  <option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option>
-                  <option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option>
-                </select>
-                <input type="text" id="tt-name" placeholder="What you'll study" aria-label="Session name">
-                <div class="fld-row">
-                  <input type="time" id="tt-s" aria-label="Start time">
-                  <input type="time" id="tt-e" aria-label="End time">
-                </div>
-                <button class="btn btn-a btn-blk mt2" data-on-click="TT.add()"><i class="ph ph-plus"></i> Add session</button>
-              </div>
-            </div>
-            <div class="card">
-              <div class="card-hd"><h3><i class="ph ph-bell"></i> Reminders</h3></div>
-              <label class="u-toggle-row-sm" for="tt-remind-toggle">
-                <span class="t-callout u-flex-1">Nudge me before each session</span>
-                <input type="checkbox" id="tt-remind-toggle" data-on-change="TT.toggleReminders(this.checked)">
-              </label>
-              <div class="u-inline-field">
-                <label for="tt-remind-lead" class="t-foot u-lbl-nowrap">Minutes before</label>
-                <input type="number" id="tt-remind-lead" min="0" max="60" class="input input-lead-num" data-on-change="TT.setLeadMinutes(this.value)">
-              </div>
-              <p class="t-cap u-mt-2">These nudges only fire while Abhyas is open. For reminders that always work, use the calendar button in Today.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <!-- QUIZ -->
       <div id="quiz-wrap" style="display:none">
         <div id="fc-wrap">
@@ -1054,7 +1063,7 @@
             <div id="fc-hist"></div>
             <div id="fc-note"></div>
             <div id="fc-similar"></div>
-            <div class="kbd-hint"><kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>Enter</kbd> next · <kbd>N</kbd> unanswered · <kbd>B</kbd> save · <kbd>R</kbd> formulas · <kbd>P</kbd> focus · <kbd>?</kbd> keys · <kbd>Esc</kbd> quit</div>
+            <div class="kbd-hint"><kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>Enter</kbd> next · <kbd>N</kbd> unanswered · <kbd>B</kbd> save · <kbd>R</kbd> reference · <kbd>P</kbd> focus · <kbd>?</kbd> keys · <kbd>Esc</kbd> quit</div>
           </div>
           <div class="fc-nav" id="fc-nav">
             <button class="btn btn-quiet" id="fc-prev" data-on-click="QUIZ.fcNav(-1)" aria-label="Back to the previous question"><i class="ph ph-arrow-left"></i> <span class="fc-nav-lbl">Back</span></button>

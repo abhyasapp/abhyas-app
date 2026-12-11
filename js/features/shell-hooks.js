@@ -76,6 +76,7 @@
   UI.onEnter('data', () => { if (typeof RECOVER !== 'undefined') RECOVER.render(); });
   
   UI.onLeave('subj-qotd', () => { try { if (typeof HOURLY !== 'undefined') HOURLY.unmount(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); } });
+  UI.onLeave('sprint', () => { try { if (typeof TT !== 'undefined' && TT._clockTimer) { clearInterval(TT._clockTimer); TT._clockTimer = null; } } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); } });
 
   /* ── Touch swipe to open the sidebar ── */
   let _tx = 0, _ty = 0;
@@ -330,15 +331,38 @@
     P.show(P.wanted());
   })();
 
-  /* ── Offline tabs (Chapters | By level | Saved on device) ── */
+  /* ── Sprint tabs (Today | Coverage & pace | Timetable | Reports & setup) ── */
+  (function sprintTabs() {
+    const P = tabStrip({
+      bar: 'sprint-tabs', panel: 'sprint-tab-', tabs: ['today', 'coverage', 'timetable', 'reports'],
+      key: 'abhyas_sprint_tab', view: 'sprint', hash: 'sprint',
+      onShow(name) {
+        if (name === 'timetable') {
+          if (typeof TT !== 'undefined' && TT.render) TT.render();
+        } else {
+          if (typeof TT !== 'undefined' && TT._clockTimer) { clearInterval(TT._clockTimer); TT._clockTimer = null; }
+          if (typeof SPRINT_PAGE !== 'undefined' && SPRINT_PAGE.renderPage) SPRINT_PAGE.renderPage();
+        }
+      }
+    });
+    if (!P) return;
+    window.SPRINT_TABS = {
+      show: (name) => P.show(name, { write: true }),
+      current: P.current
+    };
+    P.show(P.wanted());
+  })();
+
+  /* ── Offline tabs (Chapters | By level | Saved on device | Local & repo) ── */
   (function offlineTabs() {
     const P = tabStrip({
-      bar: 'offline-tabs', panel: 'offline-tab-', tabs: ['chapters', 'levels', 'saved'],
+      bar: 'offline-tabs', panel: 'offline-tab-', tabs: ['chapters', 'levels', 'saved', 'local'],
       key: 'abhyas_offline_tab', view: 'offline', hash: 'offline',
       onShow(name) {
         if (name === 'chapters' && typeof PACKS !== 'undefined' && PACKS.render) PACKS.render();
         if (name === 'levels' && typeof CACHE !== 'undefined' && CACHE.renderLevelGrid) CACHE.renderLevelGrid();
         if (name === 'saved' && typeof CACHE !== 'undefined' && CACHE.renderSavedList) CACHE.renderSavedList();
+        if (name === 'local' && typeof LOC !== 'undefined' && LOC.loadIndex) LOC.loadIndex();
       }
     });
     if (!P) return;

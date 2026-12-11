@@ -59,10 +59,11 @@ const SUBJ_QOTD = {
         '<div><strong>' + avg + '</strong><span>Average</span></div>' +
       '</div></div>';
 
-    list.innerHTML = items.length
-      ? items.map(s => gradeCard(s, 'SUBJ_QOTD', 10, false)).join('')
-      : '<div class="empty"><i class="ph ph-sun-horizon"></i><div class="t">No submissions for ' + esc(dateStr) + '</div>' +
-        '<div class="d">Change the date above to look at another day.</div></div>';
+    const emptyHtml = '<div class="empty"><i class="ph ph-sun-horizon"></i><div class="t">No submissions for ' + esc(dateStr) + '</div>' +
+      '<div class="d">Change the date above to look at another day.</div></div>';
+    list.innerHTML = (typeof SPEED_GRADE !== 'undefined' && SPEED_GRADE.renderList)
+      ? SPEED_GRADE.renderList('SUBJ_QOTD', items, 10, false, emptyHtml)
+      : (items.length ? items.map(s => gradeCard(s, 'SUBJ_QOTD', 10, false)).join('') : emptyHtml);
   },
   /* Pulls one specific day straight from the server and folds it into the
      store, for when the day sits behind the 500-row window. */

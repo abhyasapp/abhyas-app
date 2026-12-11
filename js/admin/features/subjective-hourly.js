@@ -20,9 +20,10 @@ const SUBJ_HOURLY = {
       if (term && !(s.username || '').toLowerCase().includes(term)) return false;
       return true;
     });
-    list.innerHTML = items.length
-      ? items.map(s => gradeCard(s, 'SUBJ_HOURLY', 10, true)).join('')
-      : '<div class="empty"><i class="ph ph-clock-countdown"></i><div class="t">No hourly submissions</div><div class="d">They arrive as students take each hour\'s question.</div></div>';
+    const emptyHtml = '<div class="empty"><i class="ph ph-clock-countdown"></i><div class="t">No hourly submissions</div><div class="d">They arrive as students take each hour\'s question.</div></div>';
+    list.innerHTML = (typeof SPEED_GRADE !== 'undefined' && SPEED_GRADE.renderList)
+      ? SPEED_GRADE.renderList('SUBJ_HOURLY', items, 10, true, emptyHtml)
+      : (items.length ? items.map(s => gradeCard(s, 'SUBJ_HOURLY', 10, true)).join('') : emptyHtml);
   },
   save(id, marks){ saveGrade('SUBJ_HOURLY', id, marks, () => this.render()); },
   regrade(id){ regradeSheet('SUBJ_HOURLY', id, 10, () => this.render()); }

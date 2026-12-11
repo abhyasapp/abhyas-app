@@ -21,10 +21,11 @@ const SUBJ_EXAM = {
       if (term && !(s.username || '').toLowerCase().includes(term)) return false;
       return true;
     });
-    list.innerHTML = items.length
-      ? items.map(s => gradeCard(s, 'SUBJ_EXAM', 100, true)).join('')
-      : '<div class="empty"><i class="ph ph-note-pencil"></i><div class="t">No exam papers here</div>' +
-        '<div class="d">' + (term || statusFilter !== 'all' ? 'Clear the search or status filter to see everything.' : 'Papers appear once a student uploads one.') + '</div></div>';
+    const emptyHtml = '<div class="empty"><i class="ph ph-note-pencil"></i><div class="t">No exam papers here</div>' +
+      '<div class="d">' + (term || statusFilter !== 'all' ? 'Clear the search or status filter to see everything.' : 'Papers appear once a student uploads one.') + '</div></div>';
+    list.innerHTML = (typeof SPEED_GRADE !== 'undefined' && SPEED_GRADE.renderList)
+      ? SPEED_GRADE.renderList('SUBJ_EXAM', items, 100, true, emptyHtml)
+      : (items.length ? items.map(s => gradeCard(s, 'SUBJ_EXAM', 100, true)).join('') : emptyHtml);
   },
   save(id, marks){ saveGrade('SUBJ_EXAM', id, marks, () => this.render()); },
   regrade(id){ regradeSheet('SUBJ_EXAM', id, 100, () => this.render()); }

@@ -758,6 +758,10 @@
     'Reset done.': 'रिसेट भयो।',
     'Nothing was chosen.': 'केही छानिएन।',
     'Connect Google Drive first.': 'पहिले गुगल ड्राइभ जोड्नुहोस्।',
+    '✅ Removed {n} Drive backup files.': '✅ {n} वटा ड्राइभ ब्याकअप फाइल हटाइयो।',
+    '❌ Could not remove the Drive backups.': '❌ ड्राइभ ब्याकअप फाइल हटाउन सकिएन।',
+    'Chosen parts': 'छानिएका भागहरू',
+    'Offline packs are not ready yet.': 'अफलाइन प्याकहरू अझै तयार छैनन्।',
 
     /* ── study timetable (features/timetable.js) ────────────────── */
     'Fill in all fields': 'सबै फाँट भर्नुहोस्',
@@ -931,7 +935,26 @@
     '{n} notes': '{n} नोट',
     '{n} wrong bank': '{n} गलत बैंक',
     '{n} bookmarks': '{n} बुकमार्क',
-    '{n} cached sets': '{n} क्यास सेट'
+    '{n} cached sets': '{n} क्यास सेट',
+
+    /* ── v3.07 cache-first + study reference drawer ────────────── */
+    'Updated questions arrived in the background.': 'पृष्ठभूमिमा अद्यावधिक प्रश्नहरू प्राप्त भए।',
+    'Refresh set': 'सेट ताजा गर्नुहोस्',
+    'Formula drawer is closed during a timed test.': 'समयबद्ध परीक्षा चलिरहेका बेला सूत्र दराज बन्द रहन्छ।',
+    'Formula copied': 'सूत्र प्रतिलिपि गरियो',
+    'The PDF reader is not available. Reload the page.': 'PDF पाठक उपलब्ध छैन। पृष्ठ पुन: लोड गर्नुहोस्।',
+    'No formulas match this filter.': 'यो फिल्टरसँग मिल्ने सूत्र भेटिएन।',
+    'Unpin formula': 'सूत्र अनपिन गर्नुहोस्',
+    'Pin formula': 'सूत्र पिन गर्नुहोस्',
+    'Unpin': 'अनपिन',
+    'Pin': 'पिन',
+    'Copy formula note': 'सूत्र नोट प्रतिलिपि गर्नुहोस्',
+    'Pinned': 'पिन गरिएको',
+    'Structures': 'स्ट्रक्चर',
+    'RCC': 'RCC',
+    'Geotech': 'जियोटेक',
+    'Surveying & Hwy': 'सर्वेक्षण र राजमार्ग',
+    'Estimating & Units': 'इस्टिमेटिङ र एकाइहरू'
   };
 
   const DICTS = { en: null, ne: NE };

@@ -19,7 +19,7 @@ const QUIZ = {
       if(cached && !_validCache(cached)) throw new Error('Cached data is invalid (a previous network error was stored). Go online to refresh it.');
       throw new Error('You are offline and this set is not cached yet. Go to the Offline Cache tab to download it while online.');
     }
-    const onlineOnly = _load('abhyas_online_only', true);
+    const onlineOnly = _load('abhyas_online_only', false);
     if(attempt === 1 && kind !== 'bg' && kind !== 'fresh' && !onlineOnly){
       const hit = await QDB.get(cacheKey);
       if(_validCache(hit)) return await QUIZ._currentOrSaved(fileId, cacheKey, hit);
@@ -279,26 +279,87 @@ const QUIZ = {
   },
   _cacheWarned: false,
 
+  _qSignature(arr){
+    if(!Array.isArray(arr)) return '';
+    return arr.length + ':' + arr.map(q => [q.q || '', q.correct, Array.isArray(q.options) ? q.options.join('|') : '', q.explanation || ''].join('~')).join('¦');
+  },
+  _hideLiveBanner(){
+    QUIZ._pendingLiveUpdate = null;
+    const b = document.getElementById('quiz-live-update-banner');
+    if(b) b.hidden = true;
+  },
+  _showLiveBanner(){
+    const wrap = document.getElementById('quiz-wrap');
+    if(!wrap || !S.quiz || !S.quiz.active) return;
+    let b = document.getElementById('quiz-live-update-banner');
+    if(!b){
+      b = document.createElement('div');
+      b.id = 'quiz-live-update-banner';
+      b.className = 'banner banner-accent quiz-live-banner';
+      b.innerHTML = '<i class="ph ph-arrows-clockwise" aria-hidden="true"></i>' +
+        '<span class="u-flex-1">' + esc(QUIZ_T('Updated questions arrived in the background.')) + '</span>' +
+        '<button type="button" class="btn btn-sm btn-solid" data-on-click="QUIZ.applyLiveUpdate()">' + esc(QUIZ_T('Refresh set')) + '</button>' +
+        '<button type="button" class="ib" data-on-click="QUIZ._hideLiveBanner()" aria-label="Dismiss"><i class="ph ph-x"></i></button>';
+      wrap.insertBefore(b, wrap.firstChild);
+    }
+    b.hidden = false;
+  },
+  applyLiveUpdate(){
+    const u = QUIZ._pendingLiveUpdate;
+    QUIZ._hideLiveBanner();
+    if(!u || !Array.isArray(u.qs) || !u.qs.length) return;
+    QUIZ.startWith(u.qs, u.mode, u.chapterName, u.scope);
+  },
+  async _revalOnLaunch(fileId, cacheKey, prevQs, mode, chapterName, scope){
+    if(!S.online || S.forcedOffline) return;
+    try{
+      let freshRaw = null;
+      try{
+        freshRaw = await QUIZ._fetchFromCDN(fileId, 12000);
+        if(freshRaw && !(typeof freshRaw === 'object' && !Array.isArray(freshRaw) && freshRaw.success === false)){
+          await QDB.set(cacheKey, freshRaw);
+          QUIZ._stamp(cacheKey);
+        }
+      }catch(cdnErr){
+        if(String((cdnErr && cdnErr.message) || '').indexOf('CDN 404') !== -1){
+          const ok = await QUIZ._revalidateQuiet(fileId, cacheKey);
+          if(ok){ freshRaw = await QDB.get(cacheKey); QUIZ._stamp(cacheKey); }
+        }
+      }
+      if(!freshRaw) return;
+      const freshQs = normQ(freshRaw, fileId);
+      if(!freshQs.length) return;
+      if(QUIZ._qSignature(freshQs) !== QUIZ._qSignature(prevQs) &&
+         S.quiz && S.quiz.active && QUIZ._activeLoad && QUIZ._activeLoad.cacheKey === cacheKey){
+        QUIZ._pendingLiveUpdate = { fileId, cacheKey, mode, chapterName, scope, qs: freshQs };
+        QUIZ._showLiveBanner();
+      }
+    }catch(e){ window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
+  },
+
   async load(fileId, cacheKey, mode, chapterName, scope=null){
     const validCache = v => !!v && !(typeof v === 'object' && !Array.isArray(v) && v.success === false);
 
-    /* Cache-first, before the loader: a downloaded/recently opened set opens
-       on the next frame. The background revalidation still refreshes it, but
-       the student never waits behind a "Connecting…" overlay for data that is
-       already on the device. */
+    /* Cache-first launch: if the student is online (and has not opted into
+       strict online-only blocking) or offline, open any valid cached copy on
+       the next frame and revalidate silently behind it. Weekly sets stay strict. */
     const online = S.online && !S.forcedOffline;
+    const onlineOnly = _load('abhyas_online_only', false);
+    const isWeekly = !!(scope && scope.weeklyId);
     const cached = await QDB.get(cacheKey);
-    /* Online: the current file is fetched first (see _currentOrSaved), so a
-       correction is never hidden behind a saved copy. Offline: saved questions only. */
-    if(validCache(cached) && !online){
+    if(validCache(cached) && (!online || (!onlineOnly && !isWeekly))){
       const cachedQs = normQ(cached, fileId);
       if(cachedQs.length){
+        QUIZ._activeLoad = { fileId, cacheKey, mode, chapterName, scope };
         QUIZ.startWith(cachedQs, mode, chapterName, scope);
         setTimeout(()=>{ try{ CACHE.prefetchNext(fileId); }catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); } }, 2000);
+        if(online) QUIZ._revalOnLaunch(fileId, cacheKey, cachedQs, mode, chapterName, scope);
         return;
       }
-      toast(QUIZ_T('❌ No valid questions found in this file. Check the file format.'));
-      return;
+      if(!online){
+        toast(QUIZ_T('❌ No valid questions found in this file. Check the file format.'));
+        return;
+      }
     }
 
     if(!online){
@@ -306,6 +367,7 @@ const QUIZ = {
       return;
     }
     try{
+      QUIZ._activeLoad = { fileId, cacheKey, mode, chapterName, scope };
       const raw = await QUIZ._fetch(fileId, cacheKey);
       const qsArr = normQ(raw, fileId);
       if(!qsArr.length){ toast(QUIZ_T('❌ No valid questions found in this file. Check the file format.')); return; }
@@ -440,6 +502,7 @@ const QUIZ = {
 
   _doStart(qsArr, mode, chapterName, doShuffle=true, scope=null){
     QUIZ._palFilter = 'all';
+    if(typeof QUIZ._hideLiveBanner === 'function') QUIZ._hideLiveBanner();
     const isWeekly = !!(scope && scope.weeklyId);
     const reviewMode = !!(scope && scope.weeklyReviewMode);
     const sections = (mode === 'exam' && !reviewMode && scope && Array.isArray(scope.sections) && scope.sections.length)
@@ -2090,7 +2153,7 @@ const QUIZ = {
         const isMarked = S.quiz.marked instanceof Set && S.quiz.marked.has(i);
         const chapter = chapterInfo[i] || QUIZ._chapterInfo(q);
         return `<div class="qcard" data-qi="${i}" data-state="${skipped ? 'skipped' : correctPick ? 'correct' : 'wrong'}" data-conf="${conf}" data-marked="${isMarked ? '1' : '0'}" data-chapter="${esc(chapter.key)}" data-chapter-label="${esc(chapter.label)}" style="border-left-color:${correctPick?'var(--ok)':'var(--bad)'}">
-                     <div class="qm"><span class="qn mono">Q${i+1}</span><span class="ctag ${correctPick?'tg':'tr'}">${status}</span>${qReportHtml(q, `USER_REPORT.result(${i})`, `Report an issue with question ${i+1}`)}<button class="ib" data-on-click="QNA.fromResult(${i})" title="Open notes and Q&A for this chapter" aria-label="Open notes and Q&A for this chapter"><i class="ph ph-text-columns"></i></button>${qSearchHtml(q)}</div>
+                     <div class="qm"><span class="qn mono">Q${i+1}</span><span class="ctag ${correctPick?'tg':'tr'}">${status}</span>${qReportHtml(q, `USER_REPORT.result(${i})`, `Report an issue with question ${i+1}`)}<button class="ib" data-on-click="FORMULAS.openForResult(${i})" title="Open formulas, chapter PDFs &amp; note" aria-label="Open reference drawer for question ${i+1}"><i class="ph ph-book-open-text"></i></button><button class="ib" data-on-click="QNA.fromResult(${i})" title="Open notes and Q&A for this chapter" aria-label="Open notes and Q&A for this chapter"><i class="ph ph-text-columns"></i></button>${qSearchHtml(q)}</div>
           ${qMetaHtml(q)}
            ${showChapter ? '<div class="t-cap" style="color:var(--ink-3);margin:0 0 var(--sp-1)"><i class="ph ph-book-open"></i> ' + esc(chapter.label) + '</div>' : ''}
           <div class="qt" style="font-size:.82rem">${esc(q.q)}</div>

@@ -30,7 +30,7 @@ const ORIGINAL_KEEP_LEVELS = ['gk', 'iq'];
 
 // Levels offered as focus in the sprint settings.
 const FOCUS_LEVELS = ['level7', 'level5', 'gk', 'iq'];
-const FOCUS_DEFAULT_LEVELS = ['level7', 'gk'];
+const FOCUS_DEFAULT_LEVELS = ['level7', 'gk', 'iq'];
 const FOCUS_LABELS = {
   level7: 'Level 7',
   level5: 'Level 5',

@@ -99,8 +99,48 @@ function _renderDueStrip(){
         (i.meta ? '<span class="due-meta">' + esc(i.meta) + '</span>' : '') +
       '</button>'
     ).join('');
+    if (window.ALERTS_BAR) window.ALERTS_BAR.sync();
   });
 }
+
+window.ALERTS_BAR = {
+  _open: false,
+  toggle(){
+    this._open = !this._open;
+    this.sync();
+  },
+  sync(){
+    const box = $('home-alerts'), moreWrap = $('home-alerts-more'), btn = $('home-alerts-toggle');
+    if (!box) return;
+    const order = ['due-strip', 'verify-banner', 'announce-bar', 'backup-nudge-slot', 'recovery-slot'];
+    const active = [];
+    order.forEach(id => {
+      const el = $(id);
+      if (!el) return;
+      el.dataset.alertCollapse = '';
+      const hasBody = el.id === 'backup-nudge-slot' || el.id === 'recovery-slot'
+        ? el.children.length > 0 && !el.hidden && el.style.display !== 'none'
+        : !el.hidden && el.style.display !== 'none' && el.innerHTML.trim().length > 0;
+      if (hasBody) active.push(el);
+    });
+    if (active.length <= 1) {
+      order.forEach(id => { const el = $(id); if (el && el.dataset.alertCollapse === '1') el.style.display = ''; });
+      if (moreWrap) moreWrap.hidden = true;
+      return;
+    }
+    active.forEach((el, idx) => {
+      const hide = idx > 0 && !this._open;
+      el.style.display = hide ? 'none' : '';
+      if (hide) el.dataset.alertCollapse = '1';
+    });
+    if (moreWrap && btn) {
+      moreWrap.hidden = false;
+      btn.textContent = this._open
+        ? 'Hide extra notices'
+        : 'Show ' + (active.length - 1) + ' more notice' + (active.length - 1 === 1 ? '' : 's');
+    }
+  }
+};
 
 function _renderMarquee(){
   const bar = $('home-marquee'), track = $('marquee-track');
@@ -288,11 +328,13 @@ function _refreshHints(){
   try { if (typeof RESUME_UI         !== 'undefined') RESUME_UI.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof SPRINT_PAGE !== 'undefined' && SPRINT_PAGE.renderHomeStrip) SPRINT_PAGE.renderHomeStrip(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof DAILY10           !== 'undefined') DAILY10.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
+  try { if (typeof DAILY_LOOP        !== 'undefined') DAILY_LOOP.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof DIGEST            !== 'undefined') DIGEST.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof CALENDAR          !== 'undefined') CALENDAR.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof FORECAST          !== 'undefined') FORECAST.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof EXAM_MODE          !== 'undefined') EXAM_MODE.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
   try { if (typeof SYLLABUS_PROGRESS !== 'undefined') SYLLABUS_PROGRESS.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
+  try { if (window.ALERTS_BAR) window.ALERTS_BAR.sync(); } catch (e) { window.warnCaught && window.warnCaught('js/features/home-ui.js', e); }
 }
 
 /* The trial pill in the top bar. It already linked to the payment page; what it
@@ -341,3 +383,143 @@ window.SHARECARD = {
     catch(e){ toast('Could not share here. Your summary: ' + text, 8000); }
   }
 };
+
+window.DAILY_LOOP = (function () {
+  function todayISO() {
+    if (typeof localISODate === 'function') return localISODate(new Date());
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  function hasTodaySessionForChapter(chapterName) {
+    if (!chapterName) return false;
+    try {
+      const td = todayISO();
+      const sessions = (typeof S !== 'undefined' && S.prog && Array.isArray(S.prog.sessions)) ? S.prog.sessions : [];
+      return sessions.some(s => {
+        if (!s || !s.at) return false;
+        const d = new Date(s.at), p = n => String(n).padStart(2, '0');
+        const iso = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+        if (iso !== td) return false;
+        const lbl = String(s.chapter || s.ch || '');
+        return s.chapterKey === chapterName || lbl === chapterName || lbl.indexOf(chapterName + ' \u2014 ') === 0;
+      });
+    } catch (e) { return false; }
+  }
+
+  function steps() {
+    const td = todayISO();
+    const dailyDone = !!(
+      (typeof DAILY10 !== 'undefined' && DAILY10.isDone && DAILY10.isDone()) ||
+      (typeof QOTD_DAILY !== 'undefined' && QOTD_DAILY.doneToday && QOTD_DAILY.doneToday())
+    );
+    const hasOpened = typeof DAILY10 !== 'undefined' && DAILY10._openedFids && DAILY10._openedFids().length > 0;
+    const step1 = {
+      id: 'warmup',
+      title: 'Warm up with 10 questions',
+      meta: dailyDone ? 'Completed today' : (hasOpened ? '10 mixed questions from opened chapters' : '5-question cross-subject check'),
+      done: dailyDone,
+      cta: dailyDone ? 'Done' : (hasOpened ? 'Start 10' : 'Quick 5'),
+      go: hasOpened ? 'DAILY10.start()' : 'TODAY_PLAN.quick5()'
+    };
+
+    let due = 0, misc = 0;
+    try { if (typeof REV !== 'undefined' && REV.dueCount) due = REV.dueCount() || 0; } catch (e) { /* noop */ }
+    try { if (typeof MISCONCEPTIONS !== 'undefined' && MISCONCEPTIONS.list) misc = MISCONCEPTIONS.list().length || 0; } catch (e) { /* noop */ }
+    const revDone = due === 0 && misc === 0;
+    const step2 = {
+      id: 'reviews',
+      title: 'Clear due reviews',
+      meta: revDone
+        ? 'Review queue is clear'
+        : (misc > 0 ? misc + ' misconception' + (misc === 1 ? '' : 's') + ' \u00b7 ' + due + ' due' : due + ' question' + (due === 1 ? '' : 's') + ' due today'),
+      done: revDone,
+      cta: revDone ? 'Done' : (misc > 0 ? 'Fix now' : 'Review'),
+      go: misc > 0 ? 'MISCONCEPTIONS.start()' : (due > 10 && typeof WRONGBY !== 'undefined' ? 'WRONGBY.smartStart()' : "REV.start('wr','flashcard',true)")
+    };
+
+    let best = null;
+    try { if (typeof MARKS_MAP !== 'undefined' && MARKS_MAP.best) best = MARKS_MAP.best(); } catch (e) { /* noop */ }
+    const weakPracticed = best ? hasTodaySessionForChapter(best.name) : false;
+    const step3 = {
+      id: 'weak',
+      title: best ? ('Target ' + best.name) : 'Pick a focus chapter',
+      meta: best
+        ? (weakPracticed ? 'Practiced today \u00b7 ' : '') + Math.round((best.accuracy || 0) * 100) + '% acc \u00b7 ' + best.marks + ' exam marks at stake'
+        : 'Open a chapter to rank high-yield weak spots',
+      done: weakPracticed,
+      cta: weakPracticed ? 'Done' : (best ? 'Drill 20' : 'Browse'),
+      go: best ? ("MARKS_MAP.start('" + escAttrJs(best.lv) + "','" + escAttrJs(best.ch) + "')") : "UI.go('online')"
+    };
+
+    let paperDone = false, qotdDone = false;
+    try {
+      if (typeof DAILY_REPORT !== 'undefined' && DAILY_REPORT.papers) {
+        paperDone = DAILY_REPORT.papers().some(s => s && s.paperDate === td);
+      }
+    } catch (e) { /* noop */ }
+    try {
+      const st = (typeof SUBJ !== 'undefined' && SUBJ._qotdPublicState) ? SUBJ._qotdPublicState() : null;
+      qotdDone = !!(st && (st.phase === 'submitted' || st.phase === 'graded'));
+    } catch (e) { /* noop */ }
+    const step4Done = paperDone || qotdDone;
+    const step4 = {
+      id: 'paper',
+      title: "Paper & writing",
+      meta: paperDone
+        ? "Today's 100-mark paper logged"
+        : (qotdDone ? "Today's written answer submitted" : "Today's 100-mark paper or written question"),
+      done: step4Done,
+      cta: step4Done ? 'Done' : 'Open paper',
+      go: (typeof SYLLABUS_MOCK !== 'undefined' && SYLLABUS_MOCK.start) ? 'SYLLABUS_MOCK.start()' : "UI.go('subj-qotd')"
+    };
+
+    return [step1, step2, step3, step4];
+  }
+
+  function render() {
+    const box = $('daily-loop-slot');
+    if (!box) return;
+    const list = steps();
+    const doneCount = list.filter(s => s.done).length;
+    const pct = Math.round((doneCount / list.length) * 100);
+    const nextIdx = list.findIndex(s => !s.done);
+    const nextStep = nextIdx >= 0 ? list[nextIdx] : null;
+
+    box.innerHTML =
+      '<section class="card dloop-card" aria-labelledby="dloop-h">' +
+        '<div class="dloop-hd">' +
+          '<div>' +
+            '<h2 id="dloop-h"><i class="ph ph-path" aria-hidden="true"></i> <span>Daily study loop</span></h2>' +
+            '<p class="t-foot dloop-sub">' +
+              (nextStep ? ('Next: <b>' + esc(nextStep.title) + '</b>') : 'All four targets complete for today.') +
+            '</p>' +
+          '</div>' +
+          '<span class="dloop-count">' + doneCount + ' / ' + list.length + ' done</span>' +
+        '</div>' +
+        '<div class="dloop-bar" role="progressbar" aria-label="Daily study loop completion" aria-valuenow="' + pct + '" aria-valuemin="0" aria-valuemax="100"><i style="width:' + pct + '%"></i></div>' +
+        '<ol class="dloop-list">' +
+          list.map((s, idx) => {
+            const isNext = idx === nextIdx;
+            return '<li class="dloop-row' + (s.done ? ' is-done' : isNext ? ' is-next' : '') + '">' +
+              '<span class="dloop-num" aria-hidden="true">' +
+                (s.done ? '<i class="ph ph-check-circle"></i>' : String(idx + 1)) +
+              '</span>' +
+              '<div class="dloop-info">' +
+                '<div class="dloop-title">' + esc(s.title) + '</div>' +
+                '<div class="dloop-meta">' + esc(s.meta) + '</div>' +
+              '</div>' +
+              (s.done
+                ? '<span class="dloop-done-lbl"><i class="ph ph-check" aria-hidden="true"></i> Done</span>'
+                : '<button type="button" class="btn btn-sm ' + (isNext ? 'btn-solid' : 'btn-quiet') + '" data-on-click="' + s.go + '">' + esc(s.cta) + '</button>') +
+            '</li>';
+          }).join('') +
+        '</ol>' +
+      '</section>';
+  }
+
+  document.addEventListener('abhyas:progress', render);
+  document.addEventListener('abhyas:lang', render);
+
+  return { steps, render };
+})();

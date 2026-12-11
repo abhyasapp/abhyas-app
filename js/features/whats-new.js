@@ -13,6 +13,16 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '3.07', date: '2026-12-11', title: 'Instant cached chapters, Guided Daily Loop & Reference Drawer', items: [
+      { icon: 'ph-lightning', title: 'Instant cache-first chapter loading', text: 'Chapters saved on your device now open straight from local cache with zero waiting spinner, while checking quietly in the background for updated questions.' },
+      { icon: 'ph-path', title: 'Guided 4-step daily study loop', text: 'Home now guides you through Warm up, Clear due reviews, your weakest high-mark chapter, and Today\u2019s 100-mark paper or written answer.' },
+      { icon: 'ph-book-open-text', title: '3-tab Reference Drawer & composer checks', text: 'Access Formulas, matching Chapter PDFs, and your personal question note from practice or Results, plus see live pool coverage in the custom paper builder.' }
+    ] },
+    { version: '3.06', date: '2026-12-11', title: 'Focused cockpit, collapsible rail & Gandaki Civil First updates', items: [
+      { icon: 'ph-sidebar-simple', title: 'Collapsible rail & 4 structured hubs', text: 'Collapse the desktop sidebar to icon-only mode, switch smoothly across Practice, Today & Written, Review & Progress, and Data & Settings, or jump anywhere with Ctrl+K.' },
+      { icon: 'ph-exam', title: 'Gandaki Civil First Paper I + IQ drills', text: 'Full IQ chapter support, quick 5-minute cross-level checks, chapter offline bundles (MCQs + PDFs), and a unified 60-Day Sprint + Weekly Timetable workspace.' },
+      { icon: 'ph-cloud-check', title: 'Selective backups, safety snapshots & faster sync', text: 'Choose exact backup parts, roll back across 7 daily Drive copies, and auto-connect Drive seamlessly in the background.' }
+    ] },
     { version: '3.05', date: '2026-12-11', title: 'The day’s paper makes its own Drive copy', items: [
       { icon: 'ph-cloud-check', title: 'No button to press', text: 'When you submit the 100-mark paper and the newest copy on Drive is from an earlier day, the app saves today\u2019s copy by itself. A second paper on the same day does not save a second copy.' },
       { icon: 'ph-plugs', title: 'It needs a sign-in, and it stays quiet', text: 'This works when you signed in to Google Drive and the automatic backup switch is on. If you are signed out or offline, nothing happens and no message appears.' }

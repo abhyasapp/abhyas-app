@@ -1,4 +1,4 @@
-﻿﻿// js/features/today-plan.js — daily ten, sprint-60 widget, and the shared
+﻿// js/features/today-plan.js — daily ten, sprint-60 widget, and the shared
 // TODAY_PLAN helpers used by insights / resume / quick-5.
 
 Object.assign(window.SPRINT = window.SPRINT || {}, {
@@ -206,23 +206,36 @@ window.TODAY_PLAN = {
     QUIZ.daily();
   },
 
-  quick5(){
+  async quick5(){
     toast(PLAN_T('Loading 5 questions\u2026'), 1500);
-    const refs = (typeof ChapterData !== 'undefined' ? ChapterData.allFileRefs() : []).slice(0, 3);
-    if (!refs.length) { toast(PLAN_T('No content available yet.')); return; }
-    (async () => {
-      const all = [];
-      for (const ref of refs) {
-        try {
-          const raw = await QUIZ._fetch(ref.fid, ref.key);
-          all.push(...normQ(raw, ref.fid));
-        } catch (e) { window.warnCaught && window.warnCaught('js/features/today-plan.js', e); }
-        if (all.length >= 15) break;
-      }
-      if (!all.length) { toast(PLAN_T('Could not load a quick set \u2014 try again.')); return; }
-      const picked = shuf(all).slice(0, 5);
-      QUIZ.startWith(picked, 'flashcard', '\u26a1 Quick 5', null);
-    })();
+    const allRefs = typeof ChapterData !== 'undefined' ? ChapterData.allFileRefs() : [];
+    if (!allRefs.length) { toast(PLAN_T('No content available yet.')); return; }
+
+    let cached = new Set();
+    try { if (typeof QDB !== 'undefined' && QDB.keys) cached = new Set(await QDB.keys()); } catch (e) { window.warnCaught && window.warnCaught('js/features/today-plan.js', e); }
+
+    const pickedRefs = [];
+    const byLv = ['level7', 'gk', 'iq', 'level5'];
+    byLv.forEach(lv => {
+      const pool = allRefs.filter(r => r.lv === lv);
+      if (!pool.length) return;
+      const cachedPool = pool.filter(r => cached.has(r.key));
+      const src = cachedPool.length ? cachedPool : pool;
+      pickedRefs.push(src[Math.floor(Math.random() * src.length)]);
+    });
+    if (!pickedRefs.length) pickedRefs.push(...allRefs.slice(0, 3));
+
+    const all = [];
+    for (const ref of pickedRefs) {
+      try {
+        const raw = await QUIZ._fetch(ref.fid, ref.key);
+        all.push(...normQ(raw, ref.fid));
+      } catch (e) { window.warnCaught && window.warnCaught('js/features/today-plan.js', e); }
+      if (all.length >= 20) break;
+    }
+    if (!all.length) { toast(PLAN_T('Could not load a quick set \u2014 try again.')); return; }
+    const picked = shuf(all).slice(0, 5);
+    QUIZ.startWith(picked, 'flashcard', '\u26a1 Quick 5 (Mixed)', null);
   }
 };
 

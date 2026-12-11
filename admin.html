@@ -925,6 +925,37 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 }
 .data-grid{display:grid;grid-template-columns:1fr 1fr;gap:var(--sp-4);align-items:start}
 @media (max-width:980px){.data-grid{grid-template-columns:1fr}}
+
+/* Speed Grade Deck (subjective-grade-card.js) */
+.sg-head{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap;
+  padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-3);background:var(--surface);
+  border:var(--hairline-w) solid var(--sep);border-radius:var(--r-card)}
+.sg-pos{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-callout);font-weight:650;font-variant-numeric:tabular-nums}
+.sg-pos .t-cap{font-weight:500}
+.sg-nav{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sg-deck{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.9fr);gap:var(--sp-4);align-items:start}
+.sg-preview,.sg-panel{background:var(--surface);border:var(--hairline-w) solid var(--sep);border-radius:var(--r-panel);padding:var(--sp-4);min-width:0}
+.sg-panel{position:sticky;top:calc(var(--topbar-h) + var(--sp-3))}
+.sg-pdf-bar{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap;margin-bottom:var(--sp-3)}
+.sg-pdf-stage{background:var(--bg-grouped);border:var(--hairline-w) solid var(--sep);border-radius:var(--r-input);
+  min-height:360px;max-height:68vh;overflow-y:auto;padding:var(--sp-3);display:flex;flex-direction:column;gap:var(--sp-2)}
+.sg-pdf-pages{display:flex;flex-direction:column;gap:var(--sp-2);align-items:center}
+.sg-pdf-page{width:100%;max-width:100%;height:auto;display:block;border-radius:6px;background:#fff;box-shadow:var(--sh-1)}
+.sg-pdf-empty{margin:auto;text-align:center;padding:var(--sp-8) var(--sp-4);color:var(--ink-3);font-size:var(--fs-callout)}
+.sg-stepper{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.sg-stepper .grade-input{width:5.6rem;min-height:42px;height:42px;font-size:var(--fs-t3);font-variant-numeric:tabular-nums}
+.sg-step-btn{min-width:52px;height:42px;padding:0 var(--sp-2);border-radius:var(--r-input);
+  border:var(--hairline-w) solid var(--sep-strong);background:var(--bg-grouped);
+  font-family:var(--mono);font-size:var(--fs-foot);font-weight:700;color:var(--ink)}
+.sg-step-btn:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.sg-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:var(--hairline-w) solid var(--sep)}
+.ws-health{padding:var(--sp-3);border:var(--hairline-w) solid var(--sep);border-radius:var(--r-input);background:var(--bg-grouped);display:flex;flex-direction:column;gap:var(--sp-2)}
+.ws-health-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;font-size:var(--fs-callout)}
+@media (max-width:860px){
+  .sg-deck{grid-template-columns:1fr;gap:var(--sp-3)}
+  .sg-panel{position:sticky;bottom:calc(var(--sp-2) + var(--safe-b));top:auto;z-index:20;box-shadow:var(--sh-2)}
+  .sg-pdf-stage{min-height:280px;max-height:52vh}
+}
 </style>
 <script src="js/boot/async-css.js"></script>
 </head>
@@ -1270,6 +1301,10 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
           <div><h2>Study PDFs</h2><p>Model answers, notes and past papers for students to read in the app. Only paid students can open them.</p></div>
           <div class="acts"><button class="btn btn-primary btn-sm" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openUpload()"><i class="ph ph-upload-simple"></i> Upload PDF</button></div>
         </div>
+        <div class="admin-hub-pills" role="navigation" aria-label="PDF tools">
+          <button type="button" class="btn btn-primary btn-sm" aria-current="page" data-on-click="UI.nav('studydocs')">Study PDFs</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-on-click="UI.nav('qna')">Q&amp;A splitter</button>
+        </div>
         <div class="panel"><div id="studydocs-list" class="stack2"></div></div>
       </section>
 
@@ -1278,6 +1313,10 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
         <div class="page-head">
           <div><h2>Questions &amp; answers</h2><p>Cut a question paper into one PDF per question, each with its worked solution, and file it under the syllabus. Students find them by chapter, topic or search.</p></div>
           <div class="acts"><button class="btn btn-primary btn-sm" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openSplit()"><i class="ph ph-scissors"></i> Split a question paper</button></div>
+        </div>
+        <div class="admin-hub-pills" role="navigation" aria-label="PDF tools">
+          <button type="button" class="btn btn-secondary btn-sm" data-on-click="UI.nav('studydocs')">Study PDFs</button>
+          <button type="button" class="btn btn-primary btn-sm" aria-current="page" data-on-click="UI.nav('qna')">Q&amp;A splitter</button>
         </div>
         <div class="panel"><div id="qna-list" class="stack2"></div></div>
       </section>
@@ -1290,6 +1329,10 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
             <button class="btn btn-secondary btn-sm" data-on-click="HEALTH.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
             <button class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="HEALTH.exportCSV()"><i class="ph ph-download-simple"></i> Export CSV</button>
           </div>
+        </div>
+        <div class="admin-hub-pills" role="navigation" aria-label="Question quality tools">
+          <button type="button" class="btn btn-primary btn-sm" aria-current="page" data-on-click="UI.nav('content-health')">Content health</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-on-click="UI.nav('qreports')">Reports</button>
         </div>
         <div class="metrics mb4" id="ch-metrics"></div>
         <div class="toolbar">
@@ -1310,6 +1353,10 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
         <div class="page-head">
           <div><h2>Reports</h2><p>Questions students have flagged as wrong, unclear or broken.</p></div>
           <div class="acts"><button class="btn btn-secondary btn-sm" data-perm="qreports_manage" data-on-click="QREPORTS.refreshFile()"><i class="ph ph-arrows-clockwise"></i> Refresh a file</button><button class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="QREPORTS.exportCSV()"><i class="ph ph-download-simple"></i> Export CSV</button></div>
+        </div>
+        <div class="admin-hub-pills" role="navigation" aria-label="Question quality tools">
+          <button type="button" class="btn btn-secondary btn-sm" data-on-click="UI.nav('content-health')">Content health</button>
+          <button type="button" class="btn btn-primary btn-sm" aria-current="page" data-on-click="UI.nav('qreports')">Reports</button>
         </div>
         <div id="qr-summary" class="qr-summary" aria-label="Report summary"></div>
         <div class="toolbar">
@@ -1363,6 +1410,10 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
             <select class="select" id="qotd-status" data-on-change="SUBJ_QOTD.render()" aria-label="Status">
               <option value="all">All</option><option value="pending">Ungraded</option><option value="graded">Graded</option>
             </select>
+            <div class="segmented sg-mode" id="qotd-mode-toggle" role="group" aria-label="Grading layout">
+              <button type="button" class="active" data-sg-mode="list" aria-pressed="true" data-on-click="SPEED_GRADE.setMode('SUBJ_QOTD','list')">List</button>
+              <button type="button" data-sg-mode="speed" aria-pressed="false" data-on-click="SPEED_GRADE.setMode('SUBJ_QOTD','speed')">Speed grade</button>
+            </div>
             <button class="btn btn-quiet btn-sm spacer" data-on-click="SUBJ_QOTD.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
           </div>
           <div id="qotd-banner"></div>
@@ -1377,6 +1428,10 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
               <option value="pending">Ungraded</option>
               <option value="graded">Graded</option>
             </select>
+            <div class="segmented sg-mode" id="hourly-mode-toggle" role="group" aria-label="Grading layout">
+              <button type="button" class="active" data-sg-mode="list" aria-pressed="true" data-on-click="SPEED_GRADE.setMode('SUBJ_HOURLY','list')">List</button>
+              <button type="button" data-sg-mode="speed" aria-pressed="false" data-on-click="SPEED_GRADE.setMode('SUBJ_HOURLY','speed')">Speed grade</button>
+            </div>
             <button class="btn btn-quiet btn-sm spacer" data-on-click="SUBJ_HOURLY.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
           </div>
           <div id="hourly-list" class="stack2"></div>
@@ -1388,6 +1443,10 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
             <select class="select" id="exam-status" data-on-change="SUBJ_EXAM.render()" aria-label="Status">
               <option value="all">All</option><option value="pending">Ungraded</option><option value="graded">Graded</option>
             </select>
+            <div class="segmented sg-mode" id="exam-mode-toggle" role="group" aria-label="Grading layout">
+              <button type="button" class="active" data-sg-mode="list" aria-pressed="true" data-on-click="SPEED_GRADE.setMode('SUBJ_EXAM','list')">List</button>
+              <button type="button" data-sg-mode="speed" aria-pressed="false" data-on-click="SPEED_GRADE.setMode('SUBJ_EXAM','speed')">Speed grade</button>
+            </div>
             <button class="btn btn-quiet btn-sm spacer" data-on-click="SUBJ_EXAM.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
           </div>
           <div id="exam-list" class="stack2"></div>
@@ -1613,7 +1672,7 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
 
         <div class="panel" id="lks-panel">
           <div class="panel-hd">
-            <div><h2>Loksewa mark scheme</h2></div>
+            <div><h2>Loksewa mark scheme</h2><span class="admin-scheme-chip" id="lks-active-badge">Active: Gandaki Civil First (25 GK + 25 IQ + 50 Civil · 90m · −0.2)</span></div>
             <div class="acts"><button type="button" class="btn btn-secondary btn-sm" id="lks-gandaki-btn" data-perm="settings_manage" data-on-click="LKS_ADMIN.applyGandakiPreset()"><i class="ph ph-scales"></i> Gandaki Civil First (100m)</button></div>
           </div>
           <p class="t-foot mb3">How the <b>daily paper</b> is built and how <b>marks by group</b> are shown on the results of the weekly test, the daily paper and the hourly 50. Enter the groups and their marks from the PSC syllabus. If nothing is saved, the daily paper defaults to Gandaki PPSC Paper I: 25 General Awareness + 25 IQ + 50 Level 7 Civil Engineering (90 min, −20%).</p>

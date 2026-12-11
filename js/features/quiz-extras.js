@@ -240,8 +240,8 @@ window.READALOUD = {
         : '') +
       (!isExam
         ? '<button type="button" class="tts-btn" ' +
-            'data-on-click="FORMULAS.open()" title="Engineering formulas (R)" aria-label="Open engineering formulas">' +
-            '<i class="ph ph-function"></i> Formulas' +
+            'data-on-click="FORMULAS.open()" title="Study reference: formulas, PDFs &amp; notes (R)" aria-label="Open study reference drawer">' +
+            '<i class="ph ph-book-open-text"></i> Reference' +
           '</button>' +
           '<button type="button" class="tts-btn' + (pomoRunning ? ' is-active' : '') + '" id="fc-pomo-btn" ' +
             'data-on-click="POMODORO.togglePopover()" title="Focus timer (P)" aria-label="Toggle Pomodoro focus timer">' +

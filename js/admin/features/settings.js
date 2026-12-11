@@ -65,6 +65,15 @@ const LKS_ADMIN = {
     this._sync();
     const total = this.rows.reduce((n, r) => n + (Math.round(Number(r.marks)) || 0), 0);
     const t = $('lks-total'); if (t) t.textContent = 'Total: ' + total + ' marks';
+    const b = $('lks-active-badge');
+    if (b) {
+      const gk = this.rows.filter(r => r.level === 'gk').reduce((n, r) => n + (Math.round(Number(r.marks)) || 0), 0);
+      const iq = this.rows.filter(r => r.level === 'iq').reduce((n, r) => n + (Math.round(Number(r.marks)) || 0), 0);
+      const l7 = this.rows.filter(r => r.level === 'level7').reduce((n, r) => n + (Math.round(Number(r.marks)) || 0), 0);
+      b.textContent = (gk === 25 && iq === 25 && l7 === 50 && total === 100)
+        ? 'Active: Gandaki Civil First (25 GK + 25 IQ + 50 Civil · 90m · −0.2)'
+        : 'Scheme: ' + total + ' marks (' + this.rows.length + ' groups)';
+    }
   },
   _levelChanged(i){ this._sync(); this.rows[i].chapters = []; this.render(); },
   addRow(){ this._sync(); const cat = this._catalog(); this.rows.push({ name: '', marks: 10, level: (cat.keys().next().value) || 'level7', chapters: [] }); this.render(); },

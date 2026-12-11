@@ -233,9 +233,12 @@ const LOC = {
 
 window.LOC = LOC;
 
-/* Warm the hosted list when the screen opens (and when a direct #local load
-   settles), so the select is ready by the time the student looks at it. */
-if (typeof UI !== 'undefined' && UI.onEnter) UI.onEnter('local', () => LOC.loadIndex());
-function _repoBoot() { try { if (UI.cur === 'local') LOC.loadIndex(); } catch (e) { /* router not ready */ } }
+/* Warm the hosted list when Offline opens on its Local tab (or direct #local load). */
+function _repoBoot() {
+  try {
+    if (UI.cur === 'offline' && typeof OFFLINE_TABS !== 'undefined' && OFFLINE_TABS.current() === 'local') LOC.loadIndex();
+  } catch (e) { /* router not ready */ }
+}
+if (typeof UI !== 'undefined' && UI.onEnter) UI.onEnter('offline', () => setTimeout(_repoBoot, 20));
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', () => setTimeout(_repoBoot, 0));
 else setTimeout(_repoBoot, 0);

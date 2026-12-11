@@ -56,8 +56,15 @@ const PSY = {
   },
   all(){ document.querySelectorAll('#psy-levels input:not(:disabled)').forEach(c=>c.checked=true); PSY._info(); },
   none(){ document.querySelectorAll('#psy-levels input').forEach(c=>c.checked=false); PSY._info(); },
-  allLv(lv){ document.querySelectorAll(`#psy-lv-${lv} input:not(:disabled)`).forEach(c=>c.checked=true); PSY._info(); },
+  allLv(lv){ document.querySelectorAll(`#psy-lv-${lv} input:not(:disabled)`).forEach(c=>{ if (c.closest('.ch-item').style.display !== 'none') c.checked=true; }); PSY._info(); },
   noneLv(lv){ document.querySelectorAll(`#psy-lv-${lv} input`).forEach(c=>c.checked=false); PSY._info(); },
+  filter(raw){
+    const q = String(raw || '').trim().toLowerCase();
+    document.querySelectorAll('#psy-levels .ch-item').forEach(row => {
+      const text = (row.textContent || '').toLowerCase();
+      row.style.display = (!q || text.includes(q)) ? '' : 'none';
+    });
+  },
   _info(){
     const n = document.querySelectorAll('#psy-levels input:checked').length;
     document.getElementById('psy-info').textContent = n ? `${n} chapter${n>1?'s':''} selected — ready to load` : 'Select at least 1 chapter to continue';

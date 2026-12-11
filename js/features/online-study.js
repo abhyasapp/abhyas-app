@@ -25,7 +25,8 @@ const ON = {
             const fc = ChapterData.fileCount(lv,k);
             const o = document.createElement('option'); 
             o.value = k; 
-            o.textContent = `Ch${k}: ${n}${fc?'':' (coming soon)'}`; 
+            const prefix = /^\d+$/.test(String(k)) ? `Ch${k}: ` : '';
+            o.textContent = `${prefix}${n}${fc?'':' (coming soon)'}`; 
             cs.appendChild(o);
           });
         } catch(e) { console.warn('[ON.onLv] failed to load chapters', e); }

@@ -418,7 +418,13 @@ window.WRONGBY = {
       ['other',    'Not sorted yet',    'ph-question',  'Open All missed, choose Show every question, and say why you missed one. It moves into a group above.']
     ].filter(c => by[c[0]].length);
     if (!cards.length) { el.innerHTML = this._wNote() + '<div class="card"><div class="t-callout" style="color:var(--ink)">Nothing here yet. Missed questions are grouped by why you missed them.</div></div>'; return; }
-    el.innerHTML = this._wNote() + cards.map(c => '<div class="card" style="margin-bottom:var(--sp-2)"><div class="card-hd"><h3><i class="ph ' + c[2] + '"></i> ' + c[1] + '</h3>' +
+    const total = by.concept.length + by.careless.length + by.other.length;
+    const radar = '<div class="miscon-radar">' +
+      '<div class="miscon-radar-tile"><div class="t-cap">Concept gaps</div><div class="miscon-radar-n">' + by.concept.length + '</div><div class="t-cap">' + Math.round(by.concept.length * 100 / total) + '% of misses</div></div>' +
+      '<div class="miscon-radar-tile"><div class="t-cap">Careless slips</div><div class="miscon-radar-n">' + by.careless.length + '</div><div class="t-cap">' + Math.round(by.careless.length * 100 / total) + '% of misses</div></div>' +
+      '<div class="miscon-radar-tile"><div class="t-cap">Untagged</div><div class="miscon-radar-n">' + by.other.length + '</div><div class="t-cap">' + Math.round(by.other.length * 100 / total) + '% of misses</div></div>' +
+    '</div>';
+    el.innerHTML = this._wNote() + radar + cards.map(c => '<div class="card" style="margin-bottom:var(--sp-2)"><div class="card-hd"><h3><i class="ph ' + c[2] + '"></i> ' + c[1] + '</h3>' +
       '<span class="ctag ' + (c[0] === 'other' ? 'ta' : 'tr') + '">' + by[c[0]].length + '</span></div>' +
       '<p class="t-callout mb4">' + c[3] + '</p>' +
       '<div class="bg"><button class="btn btn-sm btn-solid" data-on-click="WRONGBY.startReason(\'' + c[0] + '\')">Practise these ' + by[c[0]].length + '</button></div></div>').join('');

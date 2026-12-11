@@ -18,7 +18,7 @@ const CACHE = {
     const _as = document.getElementById('autosync-toggle');
     if(_as) _as.checked = !!_load('abhyas_autosync', false);
     const _oo = document.getElementById('online-only-toggle');
-    if(_oo) _oo.checked = _load('abhyas_online_only', true);
+    if(_oo) _oo.checked = _load('abhyas_online_only', false);
 
     this._paintSummary(refs, cachedKeys);
 
@@ -90,9 +90,29 @@ const CACHE = {
       return;
     }
     const q = this._listQuery;
+    const byKey = new Map();
+    try {
+      if (typeof ChapterData !== 'undefined' && ChapterData.allFileRefs) {
+        ChapterData.allFileRefs().forEach(r => { if (r && r.key) byKey.set(r.key, r); });
+      }
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/cache.js', e); }
+
     const labeled = keys.map(k => {
-      const parts = String(k).split('_');
-      const label = parts.length >= 4 ? `${parts[0]} · Ch${parts[1]} · ${parts[2]} · ${parts[3]}` : String(k);
+      const sk = String(k);
+      let label = sk;
+      const ref = byKey.get(sk);
+      if (ref) {
+        const lvN = ChapterData.levelLabel ? ChapterData.levelLabel(ref.lv) : ref.lv;
+        const chN = ChapterData.chapterName ? ChapterData.chapterName(ref.lv, ref.ch) : ref.ch;
+        label = `${lvN} · ${chN} · ${ref.subtopic || ref.book || ''}`;
+      } else if (/^studydoc:/i.test(sk)) {
+        label = `Study PDF · ${sk.replace(/^studydoc:/i, '')}`;
+      } else if (/^subj_/i.test(sk)) {
+        label = `Written Bank · ${sk.replace(/^subj_/i, '')}`;
+      } else {
+        const parts = sk.split('_');
+        if (parts.length >= 4) label = `${parts[0]} · ${parts[1]} · ${parts[2]} · ${parts.slice(3).join(' ')}`;
+      }
       return { key: k, label };
     }).filter(row => !q || row.label.toLowerCase().includes(q) || String(row.key).toLowerCase().includes(q));
 

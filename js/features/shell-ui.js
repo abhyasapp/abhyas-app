@@ -424,13 +424,56 @@ window.QUICK = {
       });
     }
     [
+      { key: 'tab:local', label: 'Local JSON & hosted bank', sub: 'Open chapter files from this computer or repo', group: 'Downloads', icon: 'ph-folder-open', run: () => UI.go('local') },
+      { key: 'tab:timetable', label: 'Study timetable (.ics)', sub: 'Weekly schedule, live clock and reminders', group: 'Sprint', icon: 'ph-calendar-blank', run: () => UI.go('timetable') },
+      { key: 'tab:heatmap', label: 'Heatmap & chapter pace', sub: 'Weakest chapters and marks coverage', group: 'Progress', icon: 'ph-chart-bar', run: () => { UI.go('progress'); setTimeout(() => typeof PROG_TABS !== 'undefined' && PROG_TABS.show('heatmap'), 60); } },
+      { key: 'tab:drive', label: 'Google Drive daily backup', sub: 'Sync notes, misses, progress and cached packs', group: 'Backup', icon: 'ph-google-logo', run: () => { UI.go('data'); setTimeout(() => typeof BACKUP_TABS !== 'undefined' && BACKUP_TABS.show('backup'), 60); } },
+      { key: 'tab:recover', label: 'Recover & reset center', sub: 'Snapshots, selective or full data reset', group: 'Backup', icon: 'ph-lifebuoy', run: () => { UI.go('data'); setTimeout(() => typeof BACKUP_TABS !== 'undefined' && BACKUP_TABS.show('recover'), 60); } },
       { key: 'action:search', label: 'Search questions', sub: 'Find a word in the questions on this device', group: 'Questions', icon: 'ph-magnifying-glass', run: () => QSEARCH.open() },
+      { key: 'action:formulas', label: 'Civil Engineering Formulas', sub: 'Quick reference equations sheet', group: 'Reference', icon: 'ph-function', run: () => typeof FORMULAS !== 'undefined' && FORMULAS.open && FORMULAS.open() },
       { key: 'action:theme', label: 'Switch light or dark', sub: 'Change the app appearance', group: 'Actions', icon: 'ph-circle-half', run: () => UI.theme() },
       { key: 'action:focus', label: 'Toggle focus mode', sub: 'Hide streaks and badges while studying', group: 'Actions', icon: 'ph-eye', run: () => FOCUSMODE.toggle() },
       { key: 'action:font', label: 'Change text size', sub: 'Cycle the reading size on this device', group: 'Actions', icon: 'ph-text-aa', run: () => FONT.cycle() },
       { key: 'action:backup', label: 'Back up now', sub: 'Save progress to your account', group: 'Actions', icon: 'ph-cloud-arrow-up', run: () => DATA.syncNow() },
       { key: 'action:keys', label: 'Keyboard shortcuts', sub: 'See every shortcut in the app', group: 'Actions', icon: 'ph-keyboard', run: () => KEYSHEET.open() }
     ].forEach(a => add(a));
+    if (typeof LEVELS !== 'undefined' && typeof ChapterData !== 'undefined') {
+      LEVELS.forEach(lv => {
+        const chs = ChapterData.chapters(lv) || {};
+        const lvName = (typeof LEVEL_LABELS !== 'undefined' && LEVEL_LABELS[lv]) ? LEVEL_LABELS[lv] : lv;
+        Object.keys(chs).forEach(ch => {
+          const refs = ChapterData.chapterFileRefs ? ChapterData.chapterFileRefs(lv, ch) : [];
+          if (!refs.length) return;
+          add({
+            key: 'ch:' + lv + ':' + ch,
+            label: ChapterData.chapterName ? ChapterData.chapterName(lv, ch) : chs[ch],
+            sub: lvName + ' · ' + refs.length + (refs.length === 1 ? ' set' : ' sets'),
+            group: 'Chapters',
+            icon: lv === 'iq' ? 'ph-brain' : (lv === 'gk' ? 'ph-globe-hemisphere-east' : 'ph-book-open'),
+            run: () => {
+              UI.go('online');
+              setTimeout(() => { if (typeof CH_GRID !== 'undefined') { CH_GRID.setLevel(lv); CH_GRID.open(lv, ch); } }, 60);
+            }
+          });
+        });
+      });
+    }
+    if (typeof STUDYDOCS !== 'undefined' && Array.isArray(STUDYDOCS.docs)) {
+      STUDYDOCS.docs.slice(0, 30).forEach(d => {
+        if (!d || !d.id || !d.title) return;
+        add({
+          key: 'pdf:' + d.id,
+          label: d.title,
+          sub: (d.chapter || 'Study PDF') + (d.pages ? ' · ' + d.pages + 'p' : ''),
+          group: 'Study PDFs',
+          icon: 'ph-file-pdf',
+          run: () => {
+            UI.go('studydocs');
+            setTimeout(() => { if (typeof STUDYDOCS !== 'undefined' && STUDYDOCS.open) STUDYDOCS.open(d.id); }, 80);
+          }
+        });
+      });
+    }
     return out;
   },
   isOpen() {

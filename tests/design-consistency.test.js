@@ -93,7 +93,7 @@ describe('the Written status grammar', () => {
 describe('one header per screen', () => {
   it('every view has a page header or its own documented hero', () => {
     const views = [...html.matchAll(/<div class="view[^"]*" id="(view-[a-z-]+)">([\s\S]*?)(?=<div class="view|<\/main>)/g)];
-    expect(views.length).toBeGreaterThanOrEqual(18);
+    expect(views.length).toBeGreaterThanOrEqual(16); // local merged into offline tab, timetable merged into sprint tab
     for (const [, id, body] of views) {
       const hasHeader = body.includes('class="pg-head"');
       const ownHero = ['view-home', 'view-sprint'].includes(id);

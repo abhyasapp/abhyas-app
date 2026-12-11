@@ -114,7 +114,7 @@
     if (!primaryUrl) return Promise.reject(new Error('The backend address is not configured.'));
 
     if (typeof netFetch === 'function') {
-      return netFetch(GAS_URL, {
+      return netFetch(primaryUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain' },
         body: JSON.stringify(fullParams)

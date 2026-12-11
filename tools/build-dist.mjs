@@ -73,8 +73,10 @@ const bundle = parts.join('\n');
    Raised from 1200 -> 1240 KB for dashboard Weak-Topic Heatmap & Readiness Ring + NE i18n.
    Raised from 1240 -> 1250 KB for preview proxy routing wrapper, IQ chapter support, and bilingual strings (1242 KB measured).
    Raised from 1250 -> 1280 KB for automatic once-daily Google Drive + QDB cache backup/restore, chapter-level offline filters, and inline chapter download bar (1271 KB measured).
-   Raised from 1280 -> 1295 KB for Gandaki Civil First syllabus weighting, merged daily/hourly challenge tabs, and PDF viewer thumbnail rail, zoom presets, reading themes, and shortcuts popover (~1281 KB measured). */
-const BUDGET_KB = 1295;
+   Raised from 1280 -> 1295 KB for Gandaki Civil First syllabus weighting, merged daily/hourly challenge tabs, and PDF viewer thumbnail rail, zoom presets, reading themes, and shortcuts popover (~1281 KB measured).
+   Raised from 1295 -> 1310 KB for v3.06 hub consolidation (Sprint+Timetable tabs, Offline+Local tabs), Home Priority Alert Strip, Topbar streak pill, Command Palette chapter/PDF indexing, Chapter modal offline pack + PDF shortcuts, and Misconceptions Radar (~1305 KB measured).
+   Raised from 1310 -> 1335 KB for v3.07 cache-first background revalidation, Guided Daily Loop cockpit, 3-tab Slide-Over Reference Drawer (Formulas, Chapter PDFs, My Note), and Custom Paper Composer live summary (~1327 KB measured). */
+const BUDGET_KB = 1335;
 const bundleKb = Buffer.byteLength(bundle) / 1024;
 if (bundleKb > BUDGET_KB) {
   throw new Error('build-dist: js/bundle.js is ' + bundleKb.toFixed(0) + ' KB, over the ' + BUDGET_KB +

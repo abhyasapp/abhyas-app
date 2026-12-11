@@ -117,7 +117,7 @@ window.SYLLABUS_MOCK = {
     };
     const today = await tryId(this._dailyId());
     if (today) return today;
-    const y = new Date(this._nepalNow().getTime() - 86400000);
+    const y = new Date(Date.now() - 86400000);
     const prev = await tryId(this._dailyId(this._dateKey(y)));
     if (prev) { prev.previous = true; return prev; }
     return null;

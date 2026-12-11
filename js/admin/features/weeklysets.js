@@ -19,6 +19,7 @@ const WEEKLYSETS = {
           '<span class="fd-sub">Uploads to Drive straight away · under 4 MB</span>' +
         '</label>' +
         '<div class="t-foot mt2" id="ws-upload-status" aria-live="polite"></div>' +
+        '<div class="mt2" id="ws-health" aria-live="polite"></div>' +
       '</div>' +
       '<details class="mb4"><summary class="t-foot" style="cursor:pointer">Already on Drive? Paste the file ID instead</summary>' +
         '<input class="input mt2" type="text" id="ws-fileid" placeholder="Drive file ID"></details>' +
@@ -44,11 +45,78 @@ const WEEKLYSETS = {
     if (el) el.value = t.getFullYear() + '-' + p(t.getMonth() + 1) + '-' + p(t.getDate()) + 'T' + p(t.getHours()) + ':' + p(t.getMinutes());
   },
 
+  extractQuestions(raw){
+    if (Array.isArray(raw)) return raw;
+    if (raw && typeof raw === 'object') {
+      const list = raw.questions || raw.data || raw.quiz || raw.items;
+      if (Array.isArray(list)) return list;
+    }
+    return [];
+  },
+
+  analyzeBank(qs){
+    const list = Array.isArray(qs) ? qs : [];
+    const seen = new Set();
+    let duplicates = 0, missingKey = 0, missingExpl = 0;
+    const groups = { GK: 0, IQ: 0, Technical: 0, Other: 0 };
+
+    list.forEach(q => {
+      if (!q || typeof q !== 'object') return;
+      const stem = String(q.q || q.question || q.stem || '').toLowerCase().replace(/\s+/g, ' ').trim();
+      if (stem) {
+        if (seen.has(stem)) duplicates++;
+        else seen.add(stem);
+      }
+      const opts = q.options || q.opts || q.choices || [];
+      const corr = q.correct;
+      const cNum = Number(corr);
+      if (corr == null || corr === '' || !isFinite(cNum) || cNum < 0 || (Array.isArray(opts) && opts.length && cNum >= opts.length)) {
+        missingKey++;
+      }
+      const expl = String(q.explanation || q.exp || q.rationale || '').trim();
+      if (!expl) missingExpl++;
+
+      const tag = String(q.group || q.lv || q.subject || q.chapter || '').trim();
+      if (/^gk\b|general\s*awareness|loksewa\s*gk/i.test(tag)) groups.GK++;
+      else if (/^iq\b|aptitude|reasoning|verbal|numerical/i.test(tag)) groups.IQ++;
+      else if (tag && /^(lv?\d|l\d|civil|struct|hydraul|soil|geotech|survey|estimat|highway|water|sanitar|irriga|manage|draw|mech|arch)/i.test(tag)) groups.Technical++;
+      else if (q.chapter || q.lv) groups.Technical++;
+      else groups.Other++;
+    });
+
+    return { total: list.length, duplicates, missingKey, missingExpl, groups };
+  },
+
+  renderHealthHtml(rep){
+    if (!rep || !rep.total) {
+      return '<div class="banner banner-warning"><i class="ph ph-warning"></i><span>No valid question array detected in this file.</span></div>';
+    }
+    const gParts = ['GK', 'IQ', 'Technical', 'Other']
+      .filter(k => rep.groups[k] > 0)
+      .map(k => k + ': ' + rep.groups[k]);
+    const hasHardIssue = rep.duplicates > 0 || rep.missingKey > 0;
+    const tone = hasHardIssue ? 'banner-warning' : 'banner-accent';
+    const icon = hasHardIssue ? 'ph-warning' : 'ph-check-circle';
+    const checks = [];
+    if (rep.duplicates) checks.push(rep.duplicates + ' duplicate stem' + (rep.duplicates === 1 ? '' : 's'));
+    if (rep.missingKey) checks.push(rep.missingKey + ' missing answer key' + (rep.missingKey === 1 ? '' : 's'));
+    if (rep.missingExpl) checks.push(rep.missingExpl + ' without explanation');
+    const summary = checks.length ? checks.join(' · ') : 'All keys and explanations present, zero duplicates';
+
+    return '<div class="ws-health">' +
+      '<div class="ws-health-top"><b>' + rep.total + ' questions</b>' +
+        (gParts.length ? '<span class="t-cap">' + esc(gParts.join(' · ')) + '</span>' : '') +
+      '</div>' +
+      '<div class="banner ' + tone + '" style="margin:0"><i class="ph ' + icon + '"></i><span>' + esc(summary) + '</span></div>' +
+    '</div>';
+  },
+
   async onFilePicked(){
-    const input = $('ws-file'), status = $('ws-upload-status'), nameEl = $('ws-file-name');
+    const input = $('ws-file'), status = $('ws-upload-status'), nameEl = $('ws-file-name'), healthEl = $('ws-health');
     const file = input && input.files && input.files[0];
     if (!file) return;
     if (nameEl) nameEl.textContent = file.name;
+    if (healthEl) healthEl.innerHTML = '';
     if (file.size > 4 * 1024 * 1024) {
       if (status) status.innerHTML = '<span style="color:var(--danger)">That file is ' + (file.size / 1048576).toFixed(1) + ' MB — keep it under 4 MB.</span>';
       if (input) input.value = '';
@@ -57,6 +125,15 @@ const WEEKLYSETS = {
     }
     if (status) status.innerHTML = '<span class="inline-loader">Uploading to Drive</span>';
     try {
+      const text = await file.text();
+      try {
+        const parsed = JSON.parse(text);
+        const qs = this.extractQuestions(parsed);
+        if (healthEl) healthEl.innerHTML = this.renderHealthHtml(this.analyzeBank(qs));
+      } catch(jsonErr) {
+        if (healthEl) healthEl.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>Invalid JSON: ' + esc(jsonErr.message) + '</span></div>';
+      }
+
       const dataUrl = await new Promise((res, rej) => {
         const r = new FileReader();
         r.onload = () => res(r.result);
@@ -130,7 +207,7 @@ const WEEKLYSETS = {
       const res = await ADMIN.post('getFile', { fileId });
       if (!res.success) throw new Error(res.error || 'Could not open that file.');
       const raw = this._unwrap(res);
-      const qs = Array.isArray(raw) ? raw : (raw && (raw.questions || raw.data || raw.quiz || raw.items)) || [];
+      const qs = this.extractQuestions(raw);
       if (!Array.isArray(qs) || !qs.length) {
         const bd = $('bd-sheet');
         if (bd) bd.innerHTML = '<div class="banner banner-warning"><i class="ph ph-warning"></i><span>No questions found in that file.</span></div>';
@@ -138,8 +215,10 @@ const WEEKLYSETS = {
       }
       const bd = $('bd-sheet');
       if (!bd) return;
+      const healthHtml = this.renderHealthHtml(this.analyzeBank(qs));
       bd.innerHTML =
-        '<p class="t-callout mb4"><b>' + qs.length + '</b> questions found. Showing the first ' + Math.min(5, qs.length) + '.</p>' +
+        healthHtml +
+        '<p class="t-callout mt3 mb4">Showing the first ' + Math.min(5, qs.length) + ' of <b>' + qs.length + '</b>.</p>' +
         '<div class="stack2">' + qs.slice(0, 5).map((q, i) => {
           const text = q.q || q.question || q.stem || '(no text)';
           const opts = q.options || q.opts || q.choices || [];

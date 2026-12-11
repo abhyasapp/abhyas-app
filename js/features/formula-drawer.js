@@ -1,5 +1,6 @@
-// js/features/formula-drawer.js — Civil Engineering quick-reference formulas drawer.
-// Uses KaTeX renderMath() offline bundle and persistent pinned favorites.
+// js/features/formula-drawer.js — Slide-Over Study Reference Drawer:
+// Formulas + matched Chapter PDFs (Notes & Worked Q&A) + Personal Question Note.
+// Uses KaTeX renderMath() offline bundle, STUDYDOCS/QNA, and QNOTE.
 
 (function () {
   'use strict';
@@ -43,6 +44,15 @@
     { id: 'est-nep', cat: 'Estimating & Units', title: 'Nepal Land & Concrete Units', tex: '1\\ \\text{Ropani} = 508.74\\ \\text{m}^2 = 16\\ \\text{Aana}', note: '1 Bigha = 6772.63 m^2 = 20 Kattha; 1 bag cement = 50 kg = 0.0347 m^3' }
   ];
 
+  const CAT_HINTS = [
+    { cat: 'Structures', re: /\b(beam|bending|flexur|shear|torsion|buckl|euler|truss|indetermin|moment|deflection|som|structur)\b/i },
+    { cat: 'RCC', re: /\b(rcc|concrete|is\s*456|stirrup|bar|rebar|slab|column|footing|fck|fe\s*415|fe\s*500|development length)\b/i },
+    { cat: 'Geotech', re: /\b(soil|geotech|void|porosity|bearing|terzaghi|darcy|consolidat|permeab|compaction|proctor|clay|sand|foundation)\b/i },
+    { cat: 'Hydraulics', re: /\b(fluid|hydraul|manning|weir|pipe|reynolds|froude|open channel|critical depth|duty|delta|irrigation|pump|head loss)\b/i },
+    { cat: 'Surveying & Hwy', re: /\b(survey|level|theodolite|tach|bearing|contour|curvature|refraction|highway|road|sight distance|ssd|superelevation|bitumen|cbr|pavement)\b/i },
+    { cat: 'Estimating & Units', re: /\b(estimat|quantity|simpson|trapezoid|ropani|bigha|aana|kattha|valuation|rate|tender|boq|cement)\b/i }
+  ];
+
   function loadPins() {
     try {
       const raw = JSON.parse(localStorage.getItem(PIN_KEY) || '[]');
@@ -56,11 +66,24 @@
     try { localStorage.setItem(PIN_KEY, JSON.stringify([...set])); } catch (e) { /* storage full */ }
   }
 
+  function contextTokens(text) {
+    return String(text || '')
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]+/g, ' ')
+      .split(/\s+/)
+      .filter(w => w.length >= 3 && !['the', 'and', 'for', 'with', 'from', 'that', 'this', 'what', 'which', 'when', 'where', 'into', 'are', 'was', 'question', 'study', 'practice', 'level'].includes(w));
+  }
+
   window.FORMULAS = {
+    _tab: 'formulas',
     _cat: 'All',
     _q: '',
+    _pdfQ: '',
     _pins: loadPins(),
     _box: null,
+    _targetQ: null,
+    _targetResIdx: -1,
+    _docsBusy: false,
 
     _ensureBox() {
       if (this._box) return this._box;
@@ -74,12 +97,20 @@
       el.innerHTML =
         '<div class="fd-sheet" data-on-click="event.stopPropagation()">' +
           '<div class="fd-hd">' +
-            '<div class="fd-title-wrap"><i class="ph ph-function" aria-hidden="true"></i><h3 id="fd-title">Engineering formulas</h3></div>' +
-            '<button type="button" class="mcl" data-on-click="FORMULAS.close()" aria-label="Close formula reference"><i class="ph ph-x"></i></button>' +
+            '<div class="fd-title-wrap"><i class="ph ph-book-open-text" aria-hidden="true"></i><div><h3 id="fd-title">Study reference</h3><div class="fd-ctx" id="fd-ctx" hidden></div></div></div>' +
+            '<button type="button" class="mcl" data-on-click="FORMULAS.close()" aria-label="Close reference drawer"><i class="ph ph-x"></i></button>' +
           '</div>' +
-          '<div class="fd-controls">' +
+          '<div class="tabbar fd-tabs" id="fd-tabs" role="tablist" aria-label="Reference sections">' +
+            '<button type="button" class="active" data-tab="formulas" role="tab" aria-selected="true" data-on-click="FORMULAS.setTab(\'formulas\')">Formulas</button>' +
+            '<button type="button" data-tab="pdfs" role="tab" aria-selected="false" data-on-click="FORMULAS.setTab(\'pdfs\')">Chapter PDFs</button>' +
+            '<button type="button" data-tab="note" role="tab" aria-selected="false" data-on-click="FORMULAS.setTab(\'note\')">My Note</button>' +
+          '</div>' +
+          '<div class="fd-controls" id="fd-controls-formulas">' +
             '<input type="search" class="input" id="fd-search" placeholder="Search formula, code or symbol" aria-label="Search formulas" data-on-input="FORMULAS.setQuery(this.value)">' +
             '<div class="chg-tabs fd-cats" id="fd-cats" role="group" aria-label="Formula categories"></div>' +
+          '</div>' +
+          '<div class="fd-controls" id="fd-controls-pdfs" hidden>' +
+            '<input type="search" class="input" id="fd-pdf-search" placeholder="Filter chapter notes or worked Q&amp;A PDFs" aria-label="Filter reference PDFs" data-on-input="FORMULAS.setPdfQuery(this.value)">' +
           '</div>' +
           '<div class="fd-list" id="fd-list"></div>' +
         '</div>';
@@ -91,25 +122,93 @@
       return el;
     },
 
-    open() {
-      if (typeof S !== 'undefined' && S.quiz && S.quiz.active && S.quiz.mode === 'exam') {
+    _isResultsShown() {
+      const r = document.getElementById('res-wrap');
+      return !!(r && r.style.display !== 'none');
+    },
+
+    _activeQuestion() {
+      if (this._targetQ) return this._targetQ;
+      try {
+        if (typeof S !== 'undefined' && S.quiz && Array.isArray(S.quiz.qs)) {
+          return S.quiz.qs[S.quiz.idx] || null;
+        }
+      } catch (e) { /* noop */ }
+      return null;
+    },
+
+    _activeChapterLabel() {
+      const q = this._activeQuestion();
+      try {
+        if (typeof QUIZ !== 'undefined' && QUIZ._chapterInfo && q) {
+          const info = QUIZ._chapterInfo(q);
+          if (info && info.label && info.label !== 'Study') return info.label;
+        }
+      } catch (e) { /* noop */ }
+      try {
+        if (typeof S !== 'undefined' && S.quiz && S.quiz.ch) return String(S.quiz.ch);
+      } catch (e) { /* noop */ }
+      return '';
+    },
+
+    _suggestedCat() {
+      const q = this._activeQuestion();
+      const text = [this._activeChapterLabel(), q && q.q, q && q.explanation].filter(Boolean).join(' ');
+      if (!text) return '';
+      const hit = CAT_HINTS.find(h => h.re.test(text));
+      return hit ? hit.cat : '';
+    },
+
+    open(tab, opts) {
+      if (!this._isResultsShown() && typeof S !== 'undefined' && S.quiz && S.quiz.active && S.quiz.mode === 'exam') {
         if (typeof toast === 'function') toast(FORMULAS_T('Formula drawer is closed during a timed test.'));
         return;
       }
+      const o = opts || {};
+      this._targetQ = o.q || null;
+      this._targetResIdx = typeof o.resIdx === 'number' ? o.resIdx : -1;
+      if (tab && (tab === 'formulas' || tab === 'pdfs' || tab === 'note')) this._tab = tab;
+      else if (!o.keepTab) this._tab = 'formulas';
+
+      const sug = this._suggestedCat();
+      if (!o.keepCat && this._cat === 'All' && sug) this._suggested = sug;
+      else this._suggested = sug;
+
       const box = this._ensureBox();
       box.hidden = false;
       requestAnimationFrame(() => box.classList.add('show'));
       this.render();
       if (typeof DIALOG !== 'undefined') DIALOG.open(box, { onEscape: () => FORMULAS.close() });
-      const inp = document.getElementById('fd-search');
-      if (inp) setTimeout(() => inp.focus(), 60);
+      const inp = document.getElementById(this._tab === 'pdfs' ? 'fd-pdf-search' : 'fd-search');
+      if (inp && this._tab !== 'note') setTimeout(() => inp.focus(), 60);
+    },
+
+    openForResult(i, tab) {
+      const q = (typeof S !== 'undefined' && S.quiz && Array.isArray(S.quiz.qs)) ? S.quiz.qs[i] : null;
+      this.open(tab || 'formulas', { q: q, resIdx: i, keepTab: !!tab });
     },
 
     close() {
       if (!this._box || this._box.hidden) return;
       this._box.classList.remove('show');
       this._box.hidden = true;
+      /* Keep question-card notes in sync after edits inside the drawer. */
+      try {
+        if (typeof QNOTE !== 'undefined') {
+          const q = this._activeQuestion();
+          if (this._targetResIdx >= 0 && q) QNOTE.render('res-note-' + this._targetResIdx, q);
+          else if (typeof S !== 'undefined' && S.quiz && S.quiz.active && q) QNOTE.render('fc-note', q);
+        }
+      } catch (e) { window.warnCaught && window.warnCaught('js/features/formula-drawer.js', e); }
+      this._targetQ = null;
+      this._targetResIdx = -1;
       if (typeof DIALOG !== 'undefined') DIALOG.release(this._box);
+    },
+
+    setTab(tab) {
+      if (tab !== 'formulas' && tab !== 'pdfs' && tab !== 'note') return;
+      this._tab = tab;
+      this.render();
     },
 
     setCategory(cat) {
@@ -120,6 +219,11 @@
     setQuery(q) {
       this._q = String(q || '').trim().toLowerCase();
       this.renderList();
+    },
+
+    setPdfQuery(q) {
+      this._pdfQ = String(q || '').trim().toLowerCase();
+      this.renderPdfList();
     },
 
     togglePin(id) {
@@ -143,22 +247,64 @@
       }
     },
 
-    render() {
-      const catsEl = document.getElementById('fd-cats');
-      if (catsEl) {
-        const cats = ['All', 'Pinned', 'Structures', 'RCC', 'Geotech', 'Hydraulics', 'Surveying & Hwy', 'Estimating & Units'];
-        catsEl.innerHTML = cats.map(c => {
-          const count = c === 'Pinned' ? ' (' + this._pins.size + ')' : '';
-          return '<button type="button" class="' + (this._cat === c ? 'active' : '') + '" aria-pressed="' + (this._cat === c) + '" data-on-click="FORMULAS.setCategory(\'' + escAttrJs(c) + '\')">' + esc(FORMULAS_T(c)) + count + '</button>';
-        }).join('');
+    openDoc(id) {
+      if (!id) return;
+      if (typeof STUDYDOCS !== 'undefined' && STUDYDOCS.open) {
+        STUDYDOCS.open(id);
+      } else {
+        if (typeof toast === 'function') toast(FORMULAS_T('The PDF reader is not available. Reload the page.'));
       }
-      this.renderList();
+    },
+
+    render() {
+      const box = this._box;
+      if (!box) return;
+      const ctxEl = document.getElementById('fd-ctx');
+      if (ctxEl) {
+        const chLbl = this._activeChapterLabel();
+        const q = this._activeQuestion();
+        const qNum = this._targetResIdx >= 0 ? 'Q' + (this._targetResIdx + 1) : (typeof S !== 'undefined' && S.quiz && S.quiz.active ? 'Q' + (S.quiz.idx + 1) : '');
+        const label = [chLbl, q && qNum].filter(Boolean).join(' · ');
+        ctxEl.hidden = !label;
+        ctxEl.textContent = label;
+      }
+
+      const tabsEl = document.getElementById('fd-tabs');
+      if (tabsEl) {
+        tabsEl.querySelectorAll('button').forEach(b => {
+          const on = b.dataset.tab === this._tab;
+          b.classList.toggle('active', on);
+          b.setAttribute('aria-selected', on ? 'true' : 'false');
+        });
+      }
+
+      const fc = document.getElementById('fd-controls-formulas');
+      const pc = document.getElementById('fd-controls-pdfs');
+      if (fc) fc.hidden = this._tab !== 'formulas';
+      if (pc) pc.hidden = this._tab !== 'pdfs';
+
+      if (this._tab === 'formulas') {
+        const catsEl = document.getElementById('fd-cats');
+        if (catsEl) {
+          const cats = ['All', 'Pinned', 'Structures', 'RCC', 'Geotech', 'Hydraulics', 'Surveying & Hwy', 'Estimating & Units'];
+          catsEl.innerHTML = cats.map(c => {
+            const count = c === 'Pinned' ? ' (' + this._pins.size + ')' : '';
+            return '<button type="button" class="' + (this._cat === c ? 'active' : '') + '" aria-pressed="' + (this._cat === c) + '" data-on-click="FORMULAS.setCategory(\'' + escAttrJs(c) + '\')">' + esc(FORMULAS_T(c)) + count + '</button>';
+          }).join('');
+        }
+        this.renderList();
+      } else if (this._tab === 'pdfs') {
+        this._ensurePdfsAndRender();
+      } else {
+        this.renderNoteTab();
+      }
     },
 
     renderList() {
       const listEl = document.getElementById('fd-list');
       if (!listEl) return;
       const q = this._q;
+      const sug = this._suggested || '';
       const items = BANK.filter(f => {
         if (this._cat === 'Pinned' && !this._pins.has(f.id)) return false;
         if (this._cat !== 'All' && this._cat !== 'Pinned' && f.cat !== this._cat) return false;
@@ -167,14 +313,25 @@
           if (!hay.includes(q)) return false;
         }
         return true;
-      }).sort((a, b) => (this._pins.has(b.id) ? 1 : 0) - (this._pins.has(a.id) ? 1 : 0));
+      }).sort((a, b) => {
+        const pinDiff = (this._pins.has(b.id) ? 1 : 0) - (this._pins.has(a.id) ? 1 : 0);
+        if (pinDiff) return pinDiff;
+        if (sug && this._cat === 'All') {
+          return (b.cat === sug ? 1 : 0) - (a.cat === sug ? 1 : 0);
+        }
+        return 0;
+      });
 
       if (!items.length) {
         listEl.innerHTML = '<div class="empty"><p>' + esc(FORMULAS_T('No formulas match this filter.')) + '</p></div>';
         return;
       }
 
-      listEl.innerHTML = items.map(f => {
+      const hintBar = (sug && this._cat === 'All' && !q)
+        ? '<div class="fd-ctx-hint"><span>Matched topic: <b>' + esc(sug) + '</b></span><button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.setCategory(\'' + escAttrJs(sug) + '\')">Filter</button></div>'
+        : '';
+
+      listEl.innerHTML = hintBar + items.map(f => {
         const pinned = this._pins.has(f.id);
         return '<div class="fd-card' + (pinned ? ' is-pinned' : '') + '">' +
           '<div class="fd-card-top">' +
@@ -192,6 +349,106 @@
       try {
         if (typeof renderMath === 'function') renderMath(listEl);
       } catch (e) { window.warnCaught && window.warnCaught('js/features/formula-drawer.js', e); }
+    },
+
+    async _ensurePdfsAndRender() {
+      const listEl = document.getElementById('fd-list');
+      if (!listEl) return;
+      if (typeof STUDYDOCS === 'undefined') {
+        listEl.innerHTML = '<div class="empty"><p>Study PDFs are not loaded yet.</p></div>';
+        return;
+      }
+      if (!STUDYDOCS.loaded && !this._docsBusy && typeof STUDYDOCS.ensureLoaded === 'function') {
+        this._docsBusy = true;
+        listEl.innerHTML = '<div class="fd-card"><div class="skel w60"></div><div class="skel w100"></div></div>';
+        try { await STUDYDOCS.ensureLoaded(); } catch (e) { window.warnCaught && window.warnCaught('js/features/formula-drawer.js', e); }
+        this._docsBusy = false;
+      }
+      if (this._tab === 'pdfs') this.renderPdfList();
+    },
+
+    renderPdfList() {
+      const listEl = document.getElementById('fd-list');
+      if (!listEl) return;
+      const docs = (typeof STUDYDOCS !== 'undefined' && Array.isArray(STUDYDOCS.docs)) ? STUDYDOCS.docs : [];
+      if (!docs.length) {
+        listEl.innerHTML = '<div class="empty"><p>No study PDFs are synced yet.</p>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.close();UI.go(\'studydocs\')">Open Study PDFs</button></div>';
+        return;
+      }
+      const q = this._pdfQ;
+      const chLbl = this._activeChapterLabel();
+      const aq = this._activeQuestion();
+      const tokens = contextTokens(chLbl + ' ' + (aq && aq.q ? aq.q.slice(0, 120) : ''));
+
+      const scoreDoc = d => {
+        const chName = (d.chapterId && typeof subjChapterName === 'function') ? subjChapterName(d.chapterId) : '';
+        const hay = ((d.title || '') + ' ' + (d.description || '') + ' ' + chName + ' ' + (d.chapterId || '')).toLowerCase();
+        if (q && !hay.includes(q)) return -1;
+        let sc = 0;
+        tokens.forEach(t => { if (hay.includes(t)) sc += 2; });
+        if (typeof studyDocsIsQna === 'function' && studyDocsIsQna(d)) sc += 0.5;
+        return sc;
+      };
+
+      const ranked = docs.map(d => ({ doc: d, score: scoreDoc(d) }))
+        .filter(x => x.score >= 0)
+        .sort((a, b) => b.score - a.score || String(a.doc.title || '').localeCompare(String(b.doc.title || '')))
+        .slice(0, 24);
+
+      if (!ranked.length) {
+        listEl.innerHTML = '<div class="empty"><p>No PDFs match that filter.</p></div>';
+        return;
+      }
+
+      const matchedCount = ranked.filter(x => x.score >= 2).length;
+      listEl.innerHTML =
+        (matchedCount && chLbl && !q
+          ? '<div class="fd-ctx-hint"><span>' + matchedCount + ' PDF' + (matchedCount === 1 ? '' : 's') + ' matched to <b>' + esc(chLbl) + '</b></span></div>'
+          : '') +
+        ranked.map(({ doc, score }) => {
+          const isQna = typeof studyDocsIsQna === 'function' && studyDocsIsQna(doc);
+          const off = typeof STUDYDOCS !== 'undefined' && STUDYDOCS._isCached && STUDYDOCS._isCached(doc);
+          const chName = (!isQna && doc.chapterId && typeof subjChapterName === 'function') ? subjChapterName(doc.chapterId) : '';
+          return '<div class="fd-card' + (score >= 2 ? ' is-pinned' : '') + '">' +
+            '<div class="fd-card-top">' +
+              '<div><span class="fd-cat">' + esc(isQna ? 'Worked Q&A PDF' : ((typeof STUDYDOC_LABELS !== 'undefined' && STUDYDOC_LABELS[doc.category]) || 'Note')) + (chName ? ' · ' + esc(chName) : '') + '</span>' +
+              '<div class="fd-card-title">' + esc(doc.title || 'Untitled PDF') + '</div></div>' +
+              '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openDoc(\'' + escAttrJs(doc.id) + '\')"><i class="ph ph-book-open"></i> Open</button>' +
+            '</div>' +
+            (off || doc.sizeBytes
+              ? '<div class="fd-note">' + (off ? 'Available offline' : 'Streams on open') + (doc.sizeBytes && typeof formatBytes === 'function' ? ' · ' + esc(formatBytes(doc.sizeBytes)) : '') + '</div>'
+              : '') +
+          '</div>';
+        }).join('') +
+        '<div class="fd-pdf-footer">' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.close();UI.go(\'studydocs\')">All Study PDFs</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.close();UI.go(\'qna\')">All Worked Q&amp;As</button>' +
+        '</div>';
+    },
+
+    renderNoteTab() {
+      const listEl = document.getElementById('fd-list');
+      if (!listEl) return;
+      const q = this._activeQuestion();
+      if (!q || typeof QNOTE === 'undefined') {
+        listEl.innerHTML =
+          '<div class="fd-card">' +
+            '<div class="fd-card-title">Personal question note</div>' +
+            '<div class="fd-note">Open any question in Practice or Results to view and edit your synced note for that question here.</div>' +
+            '<div><button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.close();UI.go(\'notes\')">Open My Library</button></div>' +
+          '</div>';
+        return;
+      }
+      listEl.innerHTML =
+        '<div class="fd-card">' +
+          '<span class="fd-cat">Active question</span>' +
+          '<div class="fd-note">' + esc(String(q.q || '').slice(0, 220)) + (String(q.q || '').length > 220 ? '…' : '') + '</div>' +
+        '</div>' +
+        '<div id="fd-note-slot"></div>';
+      QNOTE.render('fd-note-slot', q);
     }
   };
+
+  window.REF_DRAWER = window.FORMULAS;
 })();
