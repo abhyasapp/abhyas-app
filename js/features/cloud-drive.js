@@ -320,6 +320,25 @@ window.CLOUD_UI = {
     return this.backup({ silent: true });
   },
 
+  /* After the day's paper: make today's copy without asking, but only when the
+     newest copy on Drive is from an earlier day. So the seven copies appear on
+     their own, and a second paper on the same day costs no upload. */
+  async afterPaper() {
+    if (!this._accessToken || !this.autoEnabled() || this._backingUp || this._paperBackup) return { skipped: 'setup' };
+    if (typeof S !== 'undefined' && S && (S.online === false || S.forcedOffline)) return { skipped: 'offline' };
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return { skipped: 'offline' };
+    const today = this.localDayKey(new Date());
+    let newest = null;
+    try {
+      const copies = await this.listCopies();
+      newest = copies.length ? copies[0].day : null;
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+    if (newest && newest >= today) return { skipped: 'fresh', newest };
+    this._paperBackup = true;
+    try { return await this.backup({ silent: true }); }
+    finally { this._paperBackup = false; }
+  },
+
   /* which: a copy id from listCopies(), or nothing for the newest. An older copy
      can be restored, which is the point of keeping seven of them. */
   async restore(which) {

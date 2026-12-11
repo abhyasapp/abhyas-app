@@ -68,6 +68,13 @@ const PROG = {
     if (typeof HOME !== 'undefined') HOME.render();
     /* The day's paper card reads these sessions, so it repaints when one lands. */
     try { document.dispatchEvent(new CustomEvent('abhyas:progress-updated')); } catch (e) { /* old browser */ }
+
+    /* The day's paper makes its own Drive copy, once the results have painted.
+       afterPaper() looks at Drive first, so a second paper in the day costs
+       nothing and a signed-out student is left alone. */
+    if (sess.dailyPaper && typeof CLOUD_UI !== 'undefined' && CLOUD_UI.afterPaper) {
+      setTimeout(() => { try { CLOUD_UI.afterPaper().catch(() => {}); } catch (e) { /* Drive is optional */ } }, 1500);
+    }
   },
 
   /* A prediction is a claim about an exam, so it is only made from exam-mode

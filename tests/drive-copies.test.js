@@ -118,6 +118,58 @@ describe('seven dated copies on Drive (3.04)', () => {
     expect(got).toBeTruthy();
   });
 
+  it('makes the day’s copy after a paper when the newest copy is older', async () => {
+    await p.ev(FAKE);
+    const res = await p.ev(`
+      (async () => {
+        CLOUD_UI._accessToken = 'token';
+        CLOUD_UI.includeCache = () => false;
+        window.__files = window.__files.filter(f => !f.name.includes(CLOUD_UI.localDayKey(new Date())));
+        window.__calls = [];
+        return await CLOUD_UI.afterPaper();
+      })()
+    `);
+    const want = 'abhyas_backup_' + (await p.ev('CLOUD_UI.localDayKey(new Date())')) + '.json';
+    expect(res.ok).toBe(true);
+    expect(res.copy).toBe(want);
+  });
+
+  it('does not back up twice in the same day', async () => {
+    await p.ev(FAKE);
+    const res = await p.ev(`
+      (async () => {
+        CLOUD_UI._accessToken = 'token';
+        window.__calls = [];
+        return await CLOUD_UI.afterPaper();
+      })()
+    `);
+    expect(res.skipped).toBe('fresh');
+    const uploads = await p.ev(`window.__calls.filter(c => c.url.includes('/upload/')).length`);
+    expect(uploads).toBe(0);
+  });
+
+  it('does nothing for a student who is not signed in', async () => {
+    await p.ev(FAKE);
+    const res = await p.ev(`
+      (async () => { CLOUD_UI._accessToken = null; return await CLOUD_UI.afterPaper(); })()
+    `);
+    expect(res.skipped).toBe('setup');
+  });
+
+  it('runs after a paper session, and only then', async () => {
+    await p.ev(FAKE);
+    await p.ev(`
+      window.__after = [];
+      CLOUD_UI.afterPaper = async () => { window.__after.push(1); return { ok: true }; };
+      PROG.recordSession({ at: Date.now(), mode: 'flashcard', total: 5, correct: 3, sessions: [] });
+    `);
+    await new Promise(r => setTimeout(r, 1800));
+    expect(await p.ev('window.__after.length')).toBe(0);
+    await p.ev(`PROG.recordSession({ at: Date.now(), mode: 'exam', dailyPaper: true, total: 100, correct: 50 });`);
+    await new Promise(r => setTimeout(r, 1800));
+    expect(await p.ev('window.__after.length')).toBe(1);
+  });
+
   it('falls back to the old single file when no dated copy exists', async () => {
     await p.ev(FAKE);
     const res = await p.ev(`

@@ -13,6 +13,10 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '3.05', date: '2026-12-11', title: 'The day’s paper makes its own Drive copy', items: [
+      { icon: 'ph-cloud-check', title: 'No button to press', text: 'When you submit the 100-mark paper and the newest copy on Drive is from an earlier day, the app saves today\u2019s copy by itself. A second paper on the same day does not save a second copy.' },
+      { icon: 'ph-plugs', title: 'It needs a sign-in, and it stays quiet', text: 'This works when you signed in to Google Drive and the automatic backup switch is on. If you are signed out or offline, nothing happens and no message appears.' }
+    ] },
     { version: '3.04', date: '2026-12-11', title: 'Seven days of Drive copies, and a way back', items: [
       { icon: 'ph-cloud-arrow-up', title: 'A copy for each day', text: 'A Drive backup now saves a file named with the date, and keeps the last seven. A mistake saved today does not replace a good copy from yesterday any more.' },
       { icon: 'ph-clock-counter-clockwise', title: 'Restore an older day', text: 'The Drive panel lists the copies on your Drive, newest first. Tap Restore on any of them to put that day\u2019s progress back on this device.' }
