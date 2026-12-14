@@ -104,7 +104,7 @@ describe('v3.08 UI upgrades: Quick Jump, No Objective Print, OBJ_QNA, Full Paper
     expect(out.sheetRes).toBe(false);
   });
 
-  it('separates Objective Q&As in Study library and jumps from active quiz', async () => {
+  it('opens the Objective Notes tab from an active quiz, and keeps it empty until notes arrive', async () => {
     const out = await p.ev(`(async () => {
       S.quiz = {
         active: true, idx: 0,
@@ -119,8 +119,8 @@ describe('v3.08 UI upgrades: Quick Jump, No Objective Print, OBJ_QNA, Full Paper
       return { tabActive, text };
     })()`);
     expect(out.tabActive).toBe(true);
-    expect(out.text).toContain('What is Slump cone height in mm?');
-    expect(out.text).toContain('Standard slump cone is 300 mm tall.');
+    expect(out.text).toContain('No objective notes yet');
+    expect(out.text).not.toContain('What is Slump cone height in mm?');
   });
 
   it('separates Full paper into Objective (Koshi default + Sangh 3-page) and Subjective tabs', async () => {
@@ -162,7 +162,7 @@ describe('v3.08 UI upgrades: Quick Jump, No Objective Print, OBJ_QNA, Full Paper
     expect(out.subjBuilderVisible).toBe(true);
   });
 
-  it('surfaces admin objective topic notes in Objective Q&As and connects topics to Quiz', async () => {
+  it('surfaces admin objective topic notes in Objective Notes and connects topics to Quiz', async () => {
     const out = await p.ev(`(async () => {
       STUDYDOCS.docs = [
         { id: 'obj1', chapterId: 'obj.level7.concrete.concrete-basics', title: 'Slump & Workability Sheet', description: 'Standard slump cone height 300 mm.', category: 'notes', status: 'published', sortOrder: 1, sizeBytes: 1200 },
@@ -172,7 +172,6 @@ describe('v3.08 UI upgrades: Quick Jump, No Objective Print, OBJ_QNA, Full Paper
       OBJ_QNA.openChapter('level7', 'concrete');
       await new Promise(r => setTimeout(r, 50));
       const oqnaText = document.getElementById('obj-qna-body').textContent;
-      const chSel = [...document.getElementById('obj-qna-ch').options].map(o => o.value);
 
       let launched = null;
       const origLoad = QUIZ.load;
@@ -180,12 +179,11 @@ describe('v3.08 UI upgrades: Quick Jump, No Objective Print, OBJ_QNA, Full Paper
       await OBJ_QNA.practiseTopic('level7', 'concrete', 'concrete Basics', 'exam');
       QUIZ.load = origLoad;
 
-      return { oqnaText, chSel, launched };
+      return { oqnaText, launched };
     })()`);
     expect(out.oqnaText).toContain('Slump & Workability Sheet');
     expect(out.oqnaText).toContain('Standard slump cone height 300 mm.');
     expect(out.oqnaText).not.toContain('Subjective Soil Notes');
-    expect(out.chSel).toContain('level7|concrete');
     expect(out.launched).toMatchObject({ fid: 'level7_concrete_1', mode: 'exam' });
   });
 });

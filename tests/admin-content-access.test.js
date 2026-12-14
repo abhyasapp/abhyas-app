@@ -152,10 +152,10 @@ describe('student Groups A–D, Qn# numbering, and solved inline answers (user.h
     expect(text).toContain('Solved answer');
   });
 
-  it('renders uploaded Objective Q&A packs in the Objective Worked Q&As panel', () => {
+  it('keeps the Objective Notes shelf empty: uploaded objective Q&A packs are no longer listed', () => {
     const text = p.ev('document.querySelector("#obj-qna-body").textContent');
-    expect(text).toContain('Soil MCQs Set 1');
-    expect(text).toContain('15 MCQs');
+    expect(text).toContain('No objective notes yet');
+    expect(text).not.toContain('Soil MCQs Set 1');
   });
 });
 

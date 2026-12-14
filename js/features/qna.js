@@ -958,123 +958,29 @@ window.OBJ_QNA = {
     '</div>';
   },
 
+  /* This tab is the objective-notes shelf. The cached MCQ list and the uploaded
+     objective Q&A packs are not shown here: notes only, and the shelf starts
+     empty until notes are uploaded. */
   render(){
     const box = $('obj-qna-body');
     if (!box) return;
     this._syncNotes();
-    this._renderFilterBars();
+    this._items = [];
+    this._qnaPacks = [];
 
-    const packs = this._filteredPacks();
     const notes = this._filteredNotes();
-    const topicBarHtml = this._renderTopicBar();
-    const packsHtml = this._renderPacksHtml(packs);
     const notesHtml = this._renderNotesHtml(notes);
 
-    if (!this._items.length && !notes.length && !packs.length) {
-      const offline = (typeof S !== 'undefined' && (!S.online || S.forcedOffline));
-      box.innerHTML = topicBarHtml + '<div class="card"><div class="empty">' +
-        '<div class="empty-i"><i class="ph ph-exam"></i></div>' +
-        '<p>' + esc(this._t('No objective Q&As loaded on this device yet')) + '</p>' +
-        '<p>' + esc(offline
-          ? this._t('Connect once to download chapter sets, or open any set in Chapters to add its worked questions here.')
-          : this._t('Sync sample chapter sets now, or open any quiz set — every cached question and worked explanation appears here automatically.')) + '</p>' +
-        '<div class="a">' +
-          (!offline ? '<button type="button" class="btn btn-solid" data-on-click="OBJ_QNA.warmMissing()"><i class="ph ph-cloud-arrow-down"></i> ' + esc(this._t('Load chapter Q&As')) + '</button>' : '') +
-          '<button type="button" class="btn btn-quiet" data-on-click="UI.go(\'online\')">' + esc(this._t('Open Chapters')) + '</button>' +
-        '</div></div></div>';
+    if (!notes.length) {
+      box.innerHTML = '<div class="card"><div class="empty">' +
+        '<div class="empty-i"><i class="ph ph-note-pencil"></i></div>' +
+        '<p>' + esc(this._t('No objective notes yet')) + '</p>' +
+        '<p>' + esc(this._t('Notes uploaded for the objective paper will appear here.')) + '</p>' +
+        '</div></div>';
       return;
     }
 
-    const filtered = this._filtered();
-    this._lastFiltered = filtered;
-
-    if (!filtered.length) {
-      if (notes.length || packs.length) {
-        box.innerHTML = topicBarHtml + packsHtml + notesHtml +
-          '<div class="card"><div class="empty">' +
-            '<p>' + esc(this._t('No matching MCQs cached for this filter yet')) + '</p>' +
-            '<div class="a">' +
-              '<button type="button" class="btn btn-solid" data-on-click="OBJ_QNA.warmMissing()"><i class="ph ph-cloud-arrow-down"></i> ' + esc(this._t('Load chapter Q&As')) + '</button>' +
-            '</div></div></div>';
-        return;
-      }
-      box.innerHTML = topicBarHtml + '<div class="card"><div class="empty">' +
-        '<div class="empty-i"><i class="ph ph-magnifying-glass"></i></div>' +
-        '<p>' + esc(this._t('No matching objective questions')) + '</p>' +
-        '<p>' + esc(this._t('Try another keyword, clear a level or status filter, or load more chapter sets.')) + '</p>' +
-        '<div class="a">' +
-          '<button type="button" class="btn btn-solid" data-on-click="OBJ_QNA.clearFilters()">' + esc(this._t('Show all loaded')) + '</button>' +
-          (this._cachedSetCount < this._totalSetCount
-            ? '<button type="button" class="btn btn-quiet" data-on-click="OBJ_QNA.warmMissing()"><i class="ph ph-cloud-arrow-down"></i> ' + esc(this._t('Load more chapters')) + '</button>'
-            : '') +
-        '</div></div></div>';
-      return;
-    }
-
-    const shown = filtered.slice(0, this._limit);
-    const hasMore = filtered.length > shown.length;
-    const uncached = Math.max(0, this._totalSetCount - this._cachedSetCount);
-
-    const headHtml =
-      '<div class="oqna-summary">' +
-        '<span class="t-foot">' + esc(filtered.length + ' ' + (filtered.length === 1 ? 'question' : 'questions') + ' (' + this._cachedSetCount + ' of ' + this._totalSetCount + ' sets synced)') + '</span>' +
-        '<div class="bg">' +
-          '<button type="button" class="btn btn-sm btn-solid" data-on-click="OBJ_QNA.practiseFiltered()"><i class="ph ph-play"></i> ' + esc(this._t('Practise')) + ' (' + Math.min(50, filtered.length) + ')</button>' +
-          (uncached > 0
-            ? '<button type="button" class="btn btn-sm btn-quiet" data-on-click="OBJ_QNA.warmMissing()"' + (this._warming ? ' disabled' : '') + '><i class="ph ph-cloud-arrow-down"></i> ' + esc(this._warming ? this._t('Loading…') : this._t('Load more sets')) + '</button>'
-            : '') +
-        '</div>' +
-      '</div>';
-
-    const cardsHtml = shown.map((it, idx) => {
-      const open = this._revealAll || this._revealed.has(it.key) || (this._focusKey && it.key === this._focusKey);
-      const starred = this._isStarred(it);
-      const noted = this._hasNote(it);
-      const missed = this._isMissed(it);
-      const focused = this._focusKey && it.key === this._focusKey;
-      const meta = [it.lvLabel, it.chapterName, it.subtopic].filter(Boolean).join(' · ');
-
-      const optsHtml = open
-        ? '<ul class="oqna-opts">' + it.options.map((opt, oi) => {
-            const ok = oi === it.correct;
-            return '<li class="oqna-opt' + (ok ? ' is-correct' : '') + '">' +
-              '<span class="oqna-let">' + String.fromCharCode(65 + oi) + '</span>' +
-              '<span>' + esc(opt) + '</span>' +
-              (ok ? '<i class="ph ph-check-circle" aria-label="Correct answer"></i>' : '') +
-            '</li>';
-          }).join('') + '</ul>' +
-          (it.explanation
-            ? '<div class="oqna-expl"><strong>' + esc(this._t('Worked explanation:')) + '</strong> ' + esc(it.explanation) + '</div>'
-            : '<div class="oqna-expl is-empty">' + esc(this._t('No written explanation stored for this question yet.')) + '</div>')
-        : '';
-
-      return '<article class="card oqna-card' + (focused ? ' is-focused' : '') + '">' +
-        '<div class="oqna-card-hd">' +
-          '<div class="oqna-meta">' + esc(meta || 'Objective MCQ') + (missed ? ' · <span class="oqna-missed">' + esc(this._t('Missed')) + '</span>' : '') + '</div>' +
-          '<div class="oqna-card-acts">' +
-            '<button type="button" class="ib' + (starred ? ' on' : '') + '" data-on-click="OBJ_QNA.toggleStar(\'' + escAttrJs(it.key) + '\')" aria-label="' + esc(starred ? 'Unsave question' : 'Save question') + '" title="' + esc(starred ? 'Unsave' : 'Save') + '"><i class="ph ' + (starred ? 'ph-bookmark-simple-fill' : 'ph-bookmark-simple') + '"></i></button>' +
-            '<button type="button" class="ib' + (noted ? ' on' : '') + '" data-on-click="OBJ_QNA.openNote(\'' + escAttrJs(it.key) + '\')" aria-label="Edit personal note" title="Personal note"><i class="ph ' + (noted ? 'ph-note-pencil' : 'ph-note') + '"></i></button>' +
-          '</div>' +
-        '</div>' +
-        '<div class="oqna-q">' + esc(it.q) + '</div>' +
-        optsHtml +
-        '<div class="oqna-foot">' +
-          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="OBJ_QNA.toggleReveal(\'' + escAttrJs(it.key) + '\')">' +
-            '<i class="ph ' + (open ? 'ph-eye-slash' : 'ph-eye') + '"></i> ' + esc(open ? this._t('Hide answer') : this._t('Show answer')) +
-          '</button>' +
-          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="OBJ_QNA.practiseItem(' + idx + ')">' +
-            '<i class="ph ph-play"></i> ' + esc(this._t('Practise set')) +
-          '</button>' +
-        '</div>' +
-      '</article>';
-    }).join('');
-
-    const moreHtml = hasMore
-      ? '<div class="oqna-more"><button type="button" class="btn btn-quiet" data-on-click="OBJ_QNA.showMore()">' +
-          esc(this._t('Show more')) + ' (' + (filtered.length - shown.length) + ' ' + esc(this._t('left')) + ')</button></div>'
-      : '';
-
-    box.innerHTML = topicBarHtml + packsHtml + notesHtml + headHtml + '<div class="oqna-list">' + cardsHtml + '</div>' + moreHtml;
+    box.innerHTML = notesHtml;
 
     try {
       if (typeof renderMath === 'function') renderMath(box);

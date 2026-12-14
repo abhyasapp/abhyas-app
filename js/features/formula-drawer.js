@@ -330,7 +330,7 @@
         const ci = opts.findIndex((o, j) => (typeof isOk === 'function' ? isOk(j, q.correct) : String(j) === String(q.correct)));
         const ansLine = isAnswered && ci >= 0
           ? '<div class="fd-ctx-hint" style="margin-top:8px"><span><b>Answer:</b> ' + String.fromCharCode(65 + ci) + '. ' + esc(String(opts[ci])) + '</span></div>'
-          : (!isAnswered ? '<div class="fd-note" style="margin-top:6px">Submit or reveal an answer in Practice to unlock the full worked solution here, or open Objective Q&amp;As to study solutions directly.</div>' : '');
+          : (!isAnswered ? '<div class="fd-note" style="margin-top:6px">Submit or reveal an answer in Practice to unlock the full worked solution here, or open Objective Notes to study solutions directly.</div>' : '');
         const explHtml = isAnswered && q.explanation
           ? '<div class="fd-note" style="margin-top:8px"><b>Worked solution:</b> ' + esc(String(q.explanation)) + '</div>'
           : (isAnswered ? '<div class="fd-note" style="margin-top:8px">No explanation recorded for this question yet.</div>' : '');
@@ -341,7 +341,7 @@
             ansLine +
             explHtml +
             '<div class="bg" style="margin-top:10px">' +
-              '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openObjLibrary()"><i class="ph ph-books"></i> Open in Objective Q&amp;As</button>' +
+              '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openObjLibrary()"><i class="ph ph-books"></i> Open in Objective Notes</button>' +
             '</div>' +
           '</div>';
       } else {
@@ -350,7 +350,7 @@
             '<div class="fd-card-title">Objective Worked Q&amp;As</div>' +
             '<div class="fd-note">Browse worked MCQ questions, worked explanations, and practice sets directly in Study library.</div>' +
             '<div class="bg" style="margin-top:10px">' +
-              '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openObjLibrary()"><i class="ph ph-books"></i> Open Objective Q&amp;As</button>' +
+              '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openObjLibrary()"><i class="ph ph-books"></i> Open Objective Notes</button>' +
             '</div>' +
           '</div>';
       }
@@ -474,7 +474,7 @@
       if (!docs.length) {
         listEl.innerHTML = '<div class="empty"><p>No study PDFs are synced yet.</p>' +
           '<div class="bg"><button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.close();UI.go(\'studydocs\')">Open Study PDFs</button>' +
-          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openObjLibrary()">Objective Q&amp;As</button></div></div>';
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openObjLibrary()">Objective Notes</button></div></div>';
         return;
       }
       const q = this._pdfQ;
@@ -524,7 +524,7 @@
         }).join('') +
         '<div class="fd-pdf-footer">' +
           '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.close();UI.go(\'studydocs\')">All Study PDFs</button>' +
-          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openObjLibrary()">Objective Q&amp;As</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openObjLibrary()">Objective Notes</button>' +
           '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.close();UI.go(\'qna\')">Subjective Q&amp;As</button>' +
         '</div>';
     },

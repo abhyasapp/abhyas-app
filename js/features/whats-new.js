@@ -13,6 +13,9 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '3.11', date: '2026-12-14', title: 'Objective Q&As became Objective Notes', items: [
+      { icon: 'ph-note-pencil', title: 'A clean shelf for objective notes', text: 'The objective section no longer lists MCQs and mixed Q&A sets. It holds only the objective notes you upload, filed by level and chapter.' }
+    ] },
     { version: '3.10', date: '2026-12-14', title: 'Long written questions now show in full', items: [
       { icon: 'ph-text-aa', title: 'No more cut questions', text: 'Long questions used to stop mid-word in the written-answer list. Each card now shows the whole question, with its marks and repetition.' }
     ] },

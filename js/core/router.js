@@ -226,7 +226,7 @@ const UI = {
 
   _VIEW_TITLES: {
     home: 'Home', sprint: '60-day sprint', weekly: 'Weekly test', hourly: 'Daily & hourly', 'subj-qotd': 'Daily & hourly',
-    'subj-mine': 'My submissions', studydocs: 'Model answers and notes', qna: 'Subjective Q&As', 'obj-qna': 'Objective Q&As', 'subj-exam': 'Full paper', 'subj-list': 'Browse questions',
+    'subj-mine': 'My submissions', studydocs: 'Model answers and notes', qna: 'Subjective Q&As', 'obj-qna': 'Objective Notes', 'subj-exam': 'Full paper', 'subj-list': 'Browse questions',
     online: 'Chapters', local: 'Local files', psycho: 'Mixed practice', bookmarks: 'Saved questions', wrong: 'Wrong bank',
     library: 'Study library',
     progress: 'Progress', offline: 'Offline downloads', data: 'Data and backup', timetable: 'Study timetable',

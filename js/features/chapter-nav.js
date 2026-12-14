@@ -290,7 +290,7 @@ window.CH_GRID = {
           : [];
         const pdfBox = (docMatches.length || typeof QNA !== 'undefined' || typeof OBJ_QNA !== 'undefined')
           ? '<div class="ch-pdf-links"><div class="t-cap mb2"><b>' + esc(T('Notes & Q&A')) + '</b></div><div class="bg">' +
-              (typeof OBJ_QNA !== 'undefined' ? '<button class="btn btn-sm btn-solid" type="button" data-on-click="CH_GRID.openObjQna(\'' + escAttrJs(lv) + '\',\'' + escAttrJs(ch) + '\')"><i class="ph ph-exam"></i> ' + esc(T('Objective Q&As & Notes')) + '</button>' : '') +
+              (typeof OBJ_QNA !== 'undefined' ? '<button class="btn btn-sm btn-solid" type="button" data-on-click="CH_GRID.openObjQna(\'' + escAttrJs(lv) + '\',\'' + escAttrJs(ch) + '\')"><i class="ph ph-exam"></i> ' + esc(T('Objective Notes')) + '</button>' : '') +
               docMatches.map(d => '<button class="btn btn-sm btn-quiet" type="button" data-on-click="CH_GRID.openPdf(\'' + escAttrJs(d.id) + '\')"><i class="ph ph-file-pdf"></i> ' + esc(d.title) + '</button>').join('') +
               (typeof QNA !== 'undefined' ? '<button class="btn btn-sm btn-quiet" type="button" data-on-click="CH_GRID.openQna(\'' + escAttrJs(name) + '\')"><i class="ph ph-text-columns"></i> ' + esc(T('Written Q&As')) + '</button>' : '') +
             '</div></div>'
