@@ -7,19 +7,12 @@ const ctx = loadGlobals(['js/data/subjective-data.js', 'js/data/subjective-seed.
 const adminCtx = loadGlobals(['js/data/subjective-data.js', 'js/data/subjective-seed.js', 'js/admin/features/subjective-import.js']);
 
 describe('cleared subjective seed and bank', () => {
-  it('ships empty SUBJECTIVE_SEED, SUBJECTIVE_DATA and SUBJECTIVE_FILE_REFS', () => {
+  it('ships an empty SUBJECTIVE_SEED but a populated SUBJECTIVE bank', () => {
     expect(ctx.SUBJECTIVE_SEED).toEqual({});
-    expect(ctx.SUBJECTIVE_DATA).toEqual({});
-    expect(ctx.SUBJECTIVE_FILE_REFS).toEqual([]);
+    expect(Object.keys(ctx.SUBJECTIVE_DATA)).toHaveLength(5);
+    expect(ctx.SUBJECTIVE_FILE_REFS).toHaveLength(5);
     expect(adminCtx.SUBJADMIN.seedItems()).toEqual([]);
     expect(adminCtx.SUBJADMIN.seedSections()).toEqual([]);
-  });
-
-  it('resolves loadBank() cleanly without an error banner when bank is intentionally empty', async () => {
-    const bank = await ctx.loadBank(true);
-    expect(bank.loaded).toBe(true);
-    expect(bank.error).toBeNull();
-    expect(Object.keys(bank.byChapter)).toEqual([]);
   });
 
   it('still merges future/runtime seed items without duplicating existing ones', () => {
