@@ -13,6 +13,10 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '3.09', date: '2026-12-14', title: 'Written answers now show how often each question is asked', items: [
+      { icon: 'ph-list-numbers', title: 'Numbered questions in every topic', text: 'Each topic counts its questions from 1, so you always know where you are.' },
+      { icon: 'ph-repeat', title: 'Marks and repetition on every card', text: 'Every question shows its marks and the number of papers that asked it, so you can study the questions that repeat most.' }
+    ] },
     { version: '3.08', date: '2026-12-14', title: 'Written answers filed by the official syllabus', items: [
       { icon: 'ph-list-dashes', title: 'Topics follow the PPSC Paper II syllabus', text: 'Written answers are now filed under the syllabus headings: Structure, Geotechnical, Water Resource, Transportation and Public Health. Highway is split into planning, geometric design, materials, pavement and so on, so you can find a topic in one tap.' },
       { icon: 'ph-stack', title: '194 solved subjective questions', text: 'Every chapter now carries question-and-answer sheets with marks, in the same layout as before.' }

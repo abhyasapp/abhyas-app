@@ -42,7 +42,7 @@ window.SUBJECTIVE_CHAPTERS = [
       "Road pavement",
       "Road construction technology",
       "Highway maintenance, repair and rehabilitation",
-      "Airport engineering (not in Paper II)" ] },
+      "Airport engineering" ] },
   { id: "publicHealth", group: "D", name: "Public Health Engineering", icon: "🚰", topics: [
       "Water supply", "Sanitary engineering", "Environment" ] }
 ];
