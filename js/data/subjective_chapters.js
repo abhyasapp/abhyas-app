@@ -1,7 +1,15 @@
 /* ═══════════════════════════════════════════════════════════════════════
-   SUBJECTIVE_CHAPTERS.JS — Subjective syllabus (Loksewa L7 CE).
-   Plain global; loaded via <script src> before subjective.js on both
-   user.html and admin.html.
+   SUBJECTIVE_CHAPTERS.JS — Subjective syllabus (PPSC Gandaki, Civil,
+   Officer Level 7, Paper II "Technical Subject").
+
+   Source: https://ppsc.gandaki.gov.np/images/courses/16957834615239_Civil%20second.pdf
+   Sections: A 30 marks (Structure, Geotech), B 25 (Water Resource),
+             C 25 (Transportation), D 20 (Public Health).
+
+   Chapter ids stay stable (qna.<chapter>.<topic> rows depend on them).
+   Topic names follow the syllabus headings, lower-case except acronyms.
+   "Airport engineering" is kept last in Transportation: the syllabus has
+   Highway only, but the app already carries airport questions.
 
    Exposes:
      window.SUBJECTIVE_CHAPTERS  — array of { id, group, name, icon, topics[] }
@@ -10,27 +18,40 @@
    ═══════════════════════════════════════════════════════════════════════ */
 window.SUBJECTIVE_CHAPTERS = [
   { id: "structure", group: "A", name: "Structure", icon: "🏗️", topics: [
-      "Reinforced Concrete Structures", "Steel and Timber Structures",
-      "Earthquake Resistant Building", "Mandatory Rule of Thumb",
-      "Structural Design of Bridge" ] },
+      "Reinforced concrete structures",
+      "Steel and timber structures",
+      "Earthquake resistant building construction",
+      "Mandatory rule of thumb in building design",
+      "Structural design of bridge",
+      "Comparison of steel, RC and masonry structures",
+      "Earthquake resistant features in steel, RC and masonry",
+      "Bridge management information system (Gandaki)" ] },
   { id: "geotech", group: "A", name: "Geotechnical Engineering", icon: "⛰️", topics: [
-      "Soil Mechanics", "Foundation Engineering",
-      "Site Investigation & Soil Exploration" ] },
-  { id: "irrigationAndCo", group: "B", name: "Water Resource / Irrigation", icon: "💧", topics: [
-      "Hydrology and Sediment", "Hydraulics", "Irrigation", "Hydropower" ] },
+      "Soil mechanics", "Foundation engineering",
+      "Site investigation and soil exploration" ] },
+  { id: "irrigationAndCo", group: "B", name: "Water Resource Engineering", icon: "💧", topics: [
+      "Hydrology and sediment", "Hydraulics", "Irrigation", "Hydropower" ] },
   { id: "transportAndCo", group: "C", name: "Transportation Engineering", icon: "🛣️", topics: [
-      "Highway Engineering", "Airport Engineering" ] },
+      "Highway planning and survey",
+      "Geometric design of highway",
+      "Evaluation of subgrade soil",
+      "Hill roads",
+      "Highway drainage",
+      "Highway materials",
+      "Traffic engineering",
+      "Road pavement",
+      "Road construction technology",
+      "Highway maintenance, repair and rehabilitation",
+      "Airport engineering (not in Paper II)" ] },
   { id: "publicHealth", group: "D", name: "Public Health Engineering", icon: "🚰", topics: [
-      "Water Supply", "Sanitation / Sewerage", "Environment" ] },
-  { id: "miscellaneous", group: "D", name: "Miscellaneous / General", icon: "📚", topics: [
-      "Project Management", "Quantity Surveying", "Ethics & Codes" ] }
+      "Water supply", "Sanitary engineering", "Environment" ] }
 ];
 
 window.SUBJECTIVE_GROUPS = {
   A: { name: "Group A — Structure + Geotech",  marks: 30, chapterIds: ["structure","geotech"] },
   B: { name: "Group B — Water Resource",       marks: 25, chapterIds: ["irrigationAndCo"] },
   C: { name: "Group C — Transportation",       marks: 25, chapterIds: ["transportAndCo"] },
-  D: { name: "Group D — Public Health & Misc", marks: 20, chapterIds: ["publicHealth","miscellaneous"] }
+  D: { name: "Group D — Public Health",        marks: 20, chapterIds: ["publicHealth"] }
 };
 
 window.SUBJECTIVE_TIMERS = {

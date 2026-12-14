@@ -11,7 +11,7 @@ const EXAM_GROUPS = {
   A: { name: "Group A — Structure + Geotech",    marks: 30, chapterIds: ["structure","geotech"] },
   B: { name: "Group B — Water Resource",         marks: 25, chapterIds: ["irrigationAndCo"] },
   C: { name: "Group C — Transportation",         marks: 25, chapterIds: ["transportAndCo"] },
-  D: { name: "Group D — Public Health & Misc",   marks: 20, chapterIds: ["publicHealth","miscellaneous"] }
+  D: { name: "Group D — Public Health",          marks: 20, chapterIds: ["publicHealth"] }
 };
 
 let EXAM = null;

@@ -96,7 +96,7 @@ describe('the syllabus tree', () => {
     expect(tree.map(c => c.chapterId)).toEqual(['structure', 'geotech', 'notasyllabus']);
     const geo = tree.find(c => c.chapterId === 'geotech');
     expect(geo.name).toBe('Geotechnical Engineering');
-    expect(geo.topics.map(t => t.name)).toEqual(['Soil Mechanics']);
+    expect(geo.topics.map(t => t.name)).toEqual(['Soil mechanics']);
     /* question number inside the topic comes from sortOrder, not upload time */
     expect(geo.topics[0].items.map(e => e.title)).toEqual(['Seepage', 'Bearing capacity']);
     expect(geo.topics[0].items.map(e => e.index)).toEqual([1, 2]);
@@ -174,7 +174,7 @@ describe('the student screen (user.html)', () => {
     expect(p.ev('document.querySelectorAll("#qna-body .qna-row").length')).toBe(2);
     const text = p.ev('document.querySelector("#qna-body").textContent');
     expect(text).toContain('Geotechnical Engineering');
-    expect(text).toContain('Soil Mechanics');
+    expect(text).toContain('Soil mechanics');
     /* question 1 in the topic is the lower sortOrder, not upload order */
     expect(text.indexOf('Seepage')).toBeLessThan(text.indexOf('Define bearing capacity'));
   });
