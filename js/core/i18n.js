@@ -1060,6 +1060,7 @@
     'Objective chapter printing is disabled. Use Missed questions or Full paper instead.': 'अध्यायगत वस्तुनिष्ठ प्रश्न प्रिन्ट गर्न बन्द गरिएको छ। छुटेका प्रश्न वा पूर्ण प्रश्नपत्र प्रयोग गर्नुहोस्।',
     'Notes & Q&A': 'नोट र प्रश्नोत्तर',
     'Objective Q&As & Notes': 'वस्तुनिष्ठ प्रश्नोत्तर र नोट',
+    'Objective Notes': 'वस्तुनिष्ठ नोट',
     'Written Q&As': 'लिखित प्रश्नोत्तर',
     'Koshi (Default · 90 L7 + 10 GK)': 'कोशी (पूर्वनिर्धारित · ९० तह ७ + १० GK)',
     'Sangh (Daily 3-page · 25 GK + 25 IQ + 50 Tech)': 'संघ (दैनिक ३-पृष्ठ · २५ GK + २५ IQ + ५० प्राविधिक)',
