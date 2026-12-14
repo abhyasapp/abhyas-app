@@ -8,7 +8,7 @@
 
      category    'model-answer'          (one of the server's allowed values)
      chapterId   'qna.<chapter>.<topic>'  ← this prefix is what marks the row
-     title       the question text (≤120 chars)
+     title       the question text (≤300 chars)
      description '<marks>M · <answer note>'  (≤400 chars)
      sortOrder   question number inside its topic
 
@@ -22,7 +22,7 @@
    ═══════════════════════════════════════════════════════════════════════ */
 
 const QNA_PREFIX = 'qna.';
-const QNA_MAX_TITLE = 120;
+const QNA_MAX_TITLE = 300;
 const QNA_MAX_NOTE = 400;
 
 /* Chapters come from the syllabus file; accept an explicit list so the

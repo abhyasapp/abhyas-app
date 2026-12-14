@@ -13,6 +13,9 @@ const WHATS_NEW = {
   SEEN_KEY: 'abhyas_seen_version',
 
   RELEASES: [
+    { version: '3.10', date: '2026-12-14', title: 'Long written questions now show in full', items: [
+      { icon: 'ph-text-aa', title: 'No more cut questions', text: 'Long questions used to stop mid-word in the written-answer list. Each card now shows the whole question, with its marks and repetition.' }
+    ] },
     { version: '3.09', date: '2026-12-14', title: 'Written answers now show how often each question is asked', items: [
       { icon: 'ph-list-numbers', title: 'Numbered questions in every topic', text: 'Each topic counts its questions from 1, so you always know where you are.' },
       { icon: 'ph-repeat', title: 'Marks and repetition on every card', text: 'Every question shows its marks and the number of papers that asked it, so you can study the questions that repeat most.' }

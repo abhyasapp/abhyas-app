@@ -198,7 +198,7 @@ const QNA_ADMIN = {
         '<input class="input mt2" type="text" id="qna-e-topic-custom" maxlength="60" placeholder="Or type a custom topic name (optional)" value="' + esc(customTopic) + '">' +
       '</div>' +
       '<div class="field"><label for="qna-e-title">Question</label>' +
-        '<textarea class="input" id="qna-e-title" rows="2" maxlength="120" placeholder="Define bearing capacity and state the Terzaghi equation.">' + esc(e ? e.title : '') + '</textarea></div>' +
+        '<textarea class="input" id="qna-e-title" rows="2" maxlength="300" placeholder="Define bearing capacity and state the Terzaghi equation.">' + esc(e ? e.title : '') + '</textarea></div>' +
       '<div class="fld-row">' +
         '<div class="sf" style="margin-bottom:0"><label for="qna-e-order">Qn #</label>' +
           '<input class="input" type="number" id="qna-e-order" min="1" max="999" value="' + qnVal + '"></div>' +
@@ -904,7 +904,7 @@ const QNA_ADMIN = {
           (this._created[r.uid] ? '<span class="badge badge-info flat">created</span>' : '') +
           '<button type="button" class="icon-btn sm" title="Open these pages" aria-label="Preview pages ' + r.start + '–' + r.end + '" data-on-click="QNA_ADMIN.previewRow(' + i + ')"><i class="ph ph-eye"></i></button>' +
         '</div>' +
-        '<textarea class="input" rows="2" maxlength="120" placeholder="The question, as written on the paper" data-on-input="QNA_ADMIN.setRow(' + i + ',\'title\',this.value)">' + esc(r.title) + '</textarea>' +
+        '<textarea class="input" rows="2" maxlength="300" placeholder="The question, as written on the paper" data-on-input="QNA_ADMIN.setRow(' + i + ',\'title\',this.value)">' + esc(r.title) + '</textarea>' +
         '<div class="fld-row mt2">' +
           '<div class="sf" style="margin-bottom:0;max-width:86px"><label>Qn #</label><input class="input" type="number" min="1" max="999" value="' + qnVal + '" data-on-input="QNA_ADMIN.setRow(' + i + ',\'order\',this.value)"></div>' +
           '<div class="sf" style="margin-bottom:0"><label>Chapter</label><select class="select" data-on-change="QNA_ADMIN.setRow(' + i + ',\'chapter\',this.value)">' +
