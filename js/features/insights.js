@@ -247,6 +247,83 @@ window.PACE = {
 };
 
 window.READINESS = {
+  _subjectAcc(fallbackAcc){
+    const buckets = { gk: { a: 0, c: 0 }, iq: { a: 0, c: 0 }, tech: { a: 0, c: 0 } };
+    const add = (lv, a, c) => {
+      const l = String(lv || '').toLowerCase();
+      const k = l === 'gk' ? 'gk' : l === 'iq' ? 'iq' : 'tech';
+      buckets[k].a += Number(a) || 0;
+      buckets[k].c += Number(c) || 0;
+    };
+    try {
+      const refs = typeof ChapterData !== 'undefined' && ChapterData.allFileRefs ? ChapterData.allFileRefs() : [];
+      const cov = (typeof S !== 'undefined' && S.cov) || {};
+      refs.forEach(r => {
+        const rec = cov[r.fid];
+        if (!rec) return;
+        let a = 0, c = 0;
+        if (rec.p && typeof rec.p === 'string') {
+          for (let i = 0; i < rec.p.length; i++) {
+            const ch = rec.p[i];
+            if (ch === '1') { a++; c++; }
+            else if (ch === '2') { a++; }
+          }
+        }
+        if (!a && Number(rec.a) > 0) {
+          a = Number(rec.a) || 0;
+          c = Number(rec.c) || 0;
+        }
+        if (a > 0) add(r.lv, a, c);
+      });
+    } catch (e) { /* ignore */ }
+
+    const sessions = (typeof S !== 'undefined' && S.prog && Array.isArray(S.prog.sessions)) ? S.prog.sessions : [];
+    sessions.forEach(s => {
+      if (!s) return;
+      if (Array.isArray(s.qres) && s.qres.length) {
+        s.qres.forEach(q => {
+          if (!q) return;
+          let lv = q.lv || s.lv || '';
+          if (!lv && q.uid && typeof fidFromUid === 'function' && typeof chapterRef === 'function') {
+            try { const ref = chapterRef(fidFromUid(q.uid)); if (ref) lv = ref.lv; } catch (e) { /* ignore */ }
+          }
+          if (lv) {
+            const lk = String(lv).toLowerCase() === 'gk' ? 'gk' : String(lv).toLowerCase() === 'iq' ? 'iq' : 'tech';
+            if (buckets[lk].a === 0) add(lv, 1, q.ok ? 1 : 0);
+          }
+        });
+      } else if (s.lv && Number(s.total) > 0) {
+        const lk = String(s.lv).toLowerCase() === 'gk' ? 'gk' : String(s.lv).toLowerCase() === 'iq' ? 'iq' : 'tech';
+        if (buckets[lk].a === 0) add(s.lv, Number(s.total) || 0, Number(s.correct) || 0);
+      }
+    });
+
+    const calc = (k, maxMarks) => {
+      const b = buckets[k];
+      const hasData = b.a > 0;
+      const pct = hasData ? Math.round((b.c / b.a) * 100) : Math.round(fallbackAcc);
+      const r = Math.max(0, Math.min(1, pct / 100));
+      const negRatio = (typeof LOKSEWA_NEGATIVE === 'number') ? LOKSEWA_NEGATIVE : 0.2;
+      const netRate = Math.max(0, r - (1 - r) * negRatio);
+      const marks = Math.round(maxMarks * netRate * 10) / 10;
+      return { acc: pct, marks, max: maxMarks, attempted: b.a, hasData };
+    };
+
+    const gk = calc('gk', 25);
+    const iq = calc('iq', 25);
+    const tech = calc('tech', 50);
+    const projectedMark = Math.max(0, Math.min(100, Math.round((gk.marks + iq.marks + tech.marks) * 10) / 10));
+    const weightedAcc = Math.round(gk.acc * 0.25 + iq.acc * 0.25 + tech.acc * 0.50);
+    return {
+      projectedMark,
+      weightedAcc,
+      passMark: 40,
+      passed: projectedMark >= 40,
+      gap: Math.round((projectedMark - 40) * 10) / 10,
+      breakdown: { gk, iq, tech }
+    };
+  },
+
   compute(){
     let p = null;
     try { p = (typeof PROG !== 'undefined' && PROG.predict) ? PROG.predict() : null; } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
@@ -280,9 +357,17 @@ window.READINESS = {
       pacePct = Math.min(100, Math.round((active14 / 10) * 100));
     } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
 
-    const score = Math.max(0, Math.min(100, Math.round(acc * 0.45 + covPct * 0.25 + srsPct * 0.15 + pacePct * 0.15)));
+    const gandaki = this._subjectAcc(acc);
+    const effAcc = Math.round(acc * 0.4 + gandaki.weightedAcc * 0.6);
+    const score = Math.max(0, Math.min(100, Math.round(effAcc * 0.45 + covPct * 0.25 + srsPct * 0.15 + pacePct * 0.15)));
     return {
       score, acc, covPct, srsPct, pacePct, provisional,
+      projectedMark: gandaki.projectedMark,
+      weightedAcc: gandaki.weightedAcc,
+      passMark: gandaki.passMark,
+      passed: gandaki.passed,
+      gap: gandaki.gap,
+      breakdown: gandaki.breakdown,
       confidence: p ? (p.confidence || 'Low') : 'Low',
       margin: p ? (p.margin || 12) : 15
     };
@@ -312,6 +397,21 @@ window.READINESS = {
         `<div class="pb"><div class="pb-f" style="width:${val}%;background:${val >= 70 ? 'var(--success)' : val >= 45 ? 'var(--accent)' : 'var(--warning)'}"></div></div>` +
       `</div>`;
 
+    const bd = r.breakdown;
+    const projBadge = r.passed
+      ? `<span class="ctag tg">+${r.gap} above 40 pass</span>`
+      : `<span class="ctag tr">${Math.abs(r.gap)} below 40 pass</span>`;
+    const subjLine = bd
+      ? `<div class="rd-gandaki">` +
+          `<div class="rd-g-top"><span><i class="ph ph-exam"></i> ${esc(INSIGHTS_T('Gandaki Paper I projection'))}: <b class="mono">${r.projectedMark} / 100</b> <span class="t-cap">(with −0.2 negative marking)</span></span>${projBadge}</div>` +
+          `<div class="rd-g-parts">` +
+            `<span>GK (25%): <b class="mono">${bd.gk.marks}/25</b>${bd.gk.hasData ? ' · ' + bd.gk.acc + '%' : ''}</span>` +
+            `<span>IQ (25%): <b class="mono">${bd.iq.marks}/25</b>${bd.iq.hasData ? ' · ' + bd.iq.acc + '%' : ''}</span>` +
+            `<span>Tech (50%): <b class="mono">${bd.tech.marks}/50</b>${bd.tech.hasData ? ' · ' + bd.tech.acc + '%' : ''}</span>` +
+          `</div>` +
+        `</div>`
+      : '';
+
     card.innerHTML =
       `<div class="card-hd"><h3><i class="ph ph-gauge"></i> ${esc(INSIGHTS_T('Exam readiness'))}</h3>` +
         `<span class="ctag ${r.provisional ? 'ta' : 'tg'}" id="readiness-conf">${esc(r.provisional ? INSIGHTS_T('Provisional · take 2 timed tests') : (r.confidence + ' confidence · ± ' + r.margin + '%'))}</span>` +
@@ -321,6 +421,7 @@ window.READINESS = {
         `<div class="rd-hero-bar"><div class="pb"><div class="pb-f" id="readiness-fill" style="width:${v}%;background:${v >= 70 ? 'var(--success)' : v >= 50 ? 'var(--warning)' : 'var(--danger)'}"></div></div>` +
         `<p class="t-foot rd-detail" id="readiness-detail">${weakest.length ? 'Focus next on: ' + weakest.map(w => '<b>' + esc(w.chapter) + '</b> (' + w.accuracy + '%)').join(' · ') : esc(INSIGHTS_T('Balanced across chapters so far. Keep timed tests weekly.'))}</p></div>` +
       `</div>` +
+      subjLine +
       `<div class="rd-factors">` +
         factor('Accuracy', r.acc) +
         factor('Syllabus coverage', r.covPct) +
@@ -670,55 +771,6 @@ window.SERVER_PROG = {
   }
 };
 
-window.CALENDAR = {
-  DAYS: 91,
-  _byDay(){
-    const map = {};
-    const sessions = (S.prog && Array.isArray(S.prog.sessions)) ? S.prog.sessions : [];
-    sessions.forEach(s => {
-      if (!s || !s.at) return;
-      const d = new Date(s.at);
-      if (isNaN(d.getTime())) return;
-      const p = n => String(n).padStart(2, '0');
-      const k = d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
-      map[k] = (map[k] || 0) + (Number(s.total) || 0);
-    });
-    return map;
-  },
-  render(){
-    const box = document.getElementById('calendar-slot');
-    if (!box) return;
-    const byDay = this._byDay();
-    if (!Object.keys(byDay).length) { box.innerHTML = ''; return; }
-    const now = new Date();
-    const cells = [];
-    for (let i = this.DAYS - 1; i >= 0; i--){
-      const d = new Date(now); d.setDate(d.getDate() - i);
-      const p = n => String(n).padStart(2, '0');
-      const k = d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
-      const n = byDay[k] || 0;
-      const level = n === 0 ? 0 : n <= 5 ? 1 : n <= 15 ? 2 : n <= 30 ? 3 : 4;
-      cells.push('<span class="cal-cell cal-' + level + '" title="' + esc(k) + ': ' + n + ' question' + (n === 1 ? '' : 's') + '"></span>');
-    }
-    let html = '';
-    for (let i = 0; i < cells.length; i += 7){ html += '<div class="cal-week">' + cells.slice(i, i + 7).join('') + '</div>'; }
-    const activeDays = Object.keys(byDay).length;
-    
-    requestAnimationFrame(() => {
-      box.innerHTML =
-        '<div class="card">' +
-          '<div class="card-hd"><h3><i class="ph ph-calendar-check"></i> Study calendar</h3>' +
-            '<span class="t-cap">' + activeDays + ' day' + (activeDays === 1 ? '' : 's') + ' studied</span></div>' +
-          '<div class="cal-grid">' + html + '</div>' +
-          '<div class="cal-legend"><span class="t-cap">Less</span>' +
-            '<span class="cal-cell cal-0"></span><span class="cal-cell cal-1"></span>' +
-            '<span class="cal-cell cal-2"></span><span class="cal-cell cal-3"></span>' +
-            '<span class="cal-cell cal-4"></span><span class="t-cap">More</span></div>' +
-        '</div>';
-    });
-  }
-};
-
 window.FORECAST = {
   render(){
     const box = document.getElementById('forecast-slot-2') || document.getElementById('forecast-slot');
@@ -854,7 +906,7 @@ window.HARDEST20 = {
     let picked = [];
     try { picked = await this.build(); } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
     QUIZ._hideLoader();
-    if (!picked.length){ toast('Practice a few chapters first \u2014 then this drills the ones you keep missing.', 5000); return; }
+    if (!picked.length){ toast(typeof I18N !== 'undefined' ? I18N.t('Practice a few chapters first — then this drills the ones you keep missing.') : 'Practice a few chapters first — then this drills the ones you keep missing.', 5000); return; }
     QUIZ.startWith(picked, 'flashcard', '\ud83c\udfaf Your hardest ' + picked.length, { sessionKind: 'drill' });
   }
 };

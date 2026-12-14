@@ -287,7 +287,8 @@ MODAL.openReview = function(username){
       : '<p class="t-foot mb4">No screenshot was attached.</p>') +
     (settled || !canReview
       ? '<div class="flex g2"><button class="btn btn-quiet btn-block" data-on-click="MODAL.close(\'review\')">Close</button></div>'
-      : '<div class="field"><label for="grant-duration">If verified, give them</label>' +
+      : '<div class="banner banner-info mb3"><i class="ph ph-sparkle"></i><span>Verifying this payment upgrades the student from <b>Trial (Limited)</b> to <b>Paid Verified (Unlimited)</b> immediately.</span></div>' +
+        '<div class="field"><label for="grant-duration">If verified, give them</label>' +
         '<select class="select" id="grant-duration"><option value="permanent">Permanent access</option><option value="year">One year</option></select></div>' +
         '<div class="field"><label for="rej-reason">If rejected, tell them why</label>' +
         '<input class="input" type="text" id="rej-reason" placeholder="Students see this message"></div>' +

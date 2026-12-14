@@ -438,9 +438,10 @@ const PROGRESS_RESET = {
     const lv = (document.getElementById('pr-level') || {}).value || 'level7';
     const T = this.run(scope, ch, lv);
     closeMod();
-    if(!T){ toast('Nothing was reset.'); return; }
+    const TR = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
+    if(!T){ toast(TR('Nothing was reset.')); return; }
     toastUndo('Reset done: ' + this.SCOPES[scope].label.replace(/^Reset /,'').toLowerCase(), () => {
-      if(RESET_SNAPSHOT.restore()){ try { HOME.render(); PROG.render(); HOME.updateBadges(); REV.renderList('wr'); RESET_SNAPSHOT.renderCard(); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } toast('Restored.'); }
+      if(RESET_SNAPSHOT.restore()){ try { HOME.render(); PROG.render(); HOME.updateBadges(); REV.renderList('wr'); RESET_SNAPSHOT.renderCard(); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); } toast(TR('Restored.')); }
     }, 12000);
   }
 };
@@ -547,12 +548,13 @@ const RESET_SNAPSHOT = {
   },
 
   _doRestore(){
+    const TR = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
     if(this.restore()){
-      toast('✅ Your data has been restored.');
+      toast(TR('✅ Your data has been restored.'));
       try { HOME.render(); PROG.render(); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress-reset.js', e); }
       this.renderCard();
     } else {
-      toast('Could not restore — the snapshot may have expired.');
+      toast(TR('Could not restore — the snapshot may have expired.'));
       this.renderCard();
     }
   },
@@ -560,7 +562,7 @@ const RESET_SNAPSHOT = {
   _dismiss(){
     this.clear();
     this.renderCard();
-    toast('Snapshot discarded.');
+    toast(typeof I18N !== 'undefined' ? I18N.t('Snapshot discarded.') : 'Snapshot discarded.');
   }
 };
 const AUTO_SNAPSHOT = {

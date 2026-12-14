@@ -25,7 +25,7 @@ import { transform } from 'esbuild';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = path.resolve(process.argv[2] || path.join(ROOT, 'dist'));
-const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'tests', 'tools', 'docs', 'dist', 'coverage', '.vscode', 'shots', '.playwright-cli', '.aistudio']);
+const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'tests', 'tools', 'docs', 'dist', 'coverage', '.vscode', 'shots', '.playwright-cli', '.aistudio', 'public']);
 const SKIP_FILES = /^(package(-lock)?\.json|eslint\.config\.mjs|vitest\.config\.mjs|server\.js|\.env(\..+)?|\.editorconfig|\.gitattributes|\.gitignore|README\.md|SECURITY\.md)$/;
 
 function copyTree(src, dst) {
@@ -75,8 +75,11 @@ const bundle = parts.join('\n');
    Raised from 1250 -> 1280 KB for automatic once-daily Google Drive + QDB cache backup/restore, chapter-level offline filters, and inline chapter download bar (1271 KB measured).
    Raised from 1280 -> 1295 KB for Gandaki Civil First syllabus weighting, merged daily/hourly challenge tabs, and PDF viewer thumbnail rail, zoom presets, reading themes, and shortcuts popover (~1281 KB measured).
    Raised from 1295 -> 1310 KB for v3.06 hub consolidation (Sprint+Timetable tabs, Offline+Local tabs), Home Priority Alert Strip, Topbar streak pill, Command Palette chapter/PDF indexing, Chapter modal offline pack + PDF shortcuts, and Misconceptions Radar (~1305 KB measured).
-   Raised from 1310 -> 1335 KB for v3.07 cache-first background revalidation, Guided Daily Loop cockpit, 3-tab Slide-Over Reference Drawer (Formulas, Chapter PDFs, My Note), and Custom Paper Composer live summary (~1327 KB measured). */
-const BUDGET_KB = 1335;
+   Raised from 1310 -> 1335 KB for v3.07 cache-first background revalidation, Guided Daily Loop cockpit, 3-tab Slide-Over Reference Drawer (Formulas, Chapter PDFs, My Note), and Custom Paper Composer live summary (~1327 KB measured).
+   Raised from 1335 -> 1345 KB for 3-page GK/IQ/Tech Daily Paper navigation, Gandaki Paper I weighted readiness + negative-marking projection, unified Study Library/Reset center, and adaptive weak-chapter prioritization (~1339 KB measured).
+   Raised from 1345 -> 1370 KB for Quick Rough Pad (canvas + scratchpad), expanded exam shortcuts, topic-wise result analytics + review search, live Sync Diagnostics drawer, and expanded NE translations (~1359 KB measured).
+   Raised from 1370 -> 1395 KB for Objective Q&A packs, Subjective Group A–D + inline PDF JSON answer decoding, and Trial vs Paid ACCESS_GATE controls (~1389 KB measured). */
+const BUDGET_KB = 1395;
 const bundleKb = Buffer.byteLength(bundle) / 1024;
 if (bundleKb > BUDGET_KB) {
   throw new Error('build-dist: js/bundle.js is ' + bundleKb.toFixed(0) + ' KB, over the ' + BUDGET_KB +

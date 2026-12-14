@@ -406,6 +406,10 @@ const PACKS = {
   },
 
   async syncLevel(lv){
+    if (typeof ACCESS_GATE !== 'undefined' && !ACCESS_GATE.canDownloadOffline()) {
+      ACCESS_GATE.promptUpgrade('Bulk offline level packs unlock after payment verification.');
+      return null;
+    }
     if (this._running) { toast(PACK_T('A download is already running')); return null; }
     if (typeof CACHE !== 'undefined' && typeof CACHE.dl === 'function') {
       await CACHE.dl([lv]);
@@ -424,6 +428,10 @@ const PACKS = {
      re-checked against the CDN and rewritten only when their content differs.
      A failed re-check keeps the copy already saved. */
   async sync(id){
+    if (typeof ACCESS_GATE !== 'undefined' && !ACCESS_GATE.canDownloadOffline()) {
+      ACCESS_GATE.promptUpgrade('Offline chapter packs unlock after payment verification.');
+      return null;
+    }
     if (this._running) { toast(PACK_T('A download is already running')); return null; }
     const pack = this.list(this._refs()).find(p => p.id === id);
     if (!pack) return null;

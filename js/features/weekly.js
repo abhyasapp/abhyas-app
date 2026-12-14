@@ -300,6 +300,10 @@ const WEEKLY = {
     if (!s.fileId) { toast(WEEKLY_T('This weekly set has no question file attached. Ask your admin to fix it.'), 7000); return; }
 
     let attempt = this.attempts[id];
+    if (!attempt && typeof ACCESS_GATE !== 'undefined' && ACCESS_GATE.isTrial()) {
+      ACCESS_GATE.promptUpgrade('Weekly full tests unlock once your payment is verified by an admin.');
+      return;
+    }
     if (!attempt && S.online && !S.forcedOffline) {
       try {
         const r = await netFetch(APPS, {

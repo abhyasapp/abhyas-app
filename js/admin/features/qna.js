@@ -19,6 +19,7 @@
 
 const QNA_ADMIN = {
   list: [], loaded: false,
+  _group: '', _q: '',
   MAX_SRC_BYTES: 40 * 1024 * 1024,
 
   DRAFT_KEY: 'abhyas_qna_draft',
@@ -35,6 +36,30 @@ const QNA_ADMIN = {
   _draft: null, _resume: null, _saveT: 0,
 
   /* ── list ─────────────────────────────────────────────────────────── */
+  setGroup(g){
+    this._group = String(g || '').toUpperCase();
+    const grp = $('qna-admin-groups');
+    if (grp) {
+      grp.querySelectorAll('button[data-grp]').forEach(btn => {
+        btn.classList.toggle('active', (btn.getAttribute('data-grp') || '') === this._group);
+      });
+    }
+    this.render();
+  },
+
+  setQuery(v){
+    this._q = String(v || '');
+    this.render();
+  },
+
+  clearFilters(){
+    this._group = '';
+    this._q = '';
+    const qEl = $('qna-admin-q');
+    if (qEl) qEl.value = '';
+    this.setGroup('');
+  },
+
   async load(force){
     const box = $('qna-list');
     if (!box) return;
@@ -53,46 +78,85 @@ const QNA_ADMIN = {
   },
 
   _questions(){
-    return (this.list || []).filter(d => isQnaDoc(d)).map(qnaEntry)
-      .sort((a, b) => (a.chapterName.localeCompare(b.chapterName)) || (a.topicName.localeCompare(b.topicName)) || (a.order - b.order));
+    const q = String(this._q || '').trim().toLowerCase();
+    const words = q.split(/\s+/).filter(Boolean);
+    return (this.list || []).filter(isQnaDoc).map(qnaEntry)
+      .filter(e => !this._group || String(e.group || '').toUpperCase() === this._group)
+      .filter(e => {
+        if (!words.length) return true;
+        const hay = (e._hay || '') + ' qn ' + e.order + ' q' + e.order;
+        return words.every(w => hay.indexOf(w) !== -1);
+      })
+      .sort((a, b) => (a.group.localeCompare(b.group)) || (a.chapterName.localeCompare(b.chapterName)) || (a.topicName.localeCompare(b.topicName)) || (a.order - b.order));
   },
 
   render(){
     const box = $('qna-list');
     if (!box) return;
-    const list = this._questions();
-    if (!list.length){
+    const allEntries = qnaDocs(this.list);
+    if (!allEntries.length){
       box.innerHTML = '<div class="empty"><i class="ph ph-text-columns"></i>' +
-        '<div class="t">No question PDFs yet</div>' +
-        '<div class="d">Upload a question paper and split it — each question becomes its own PDF with its worked solution.</div>' +
-        '<div class="a"><button class="btn btn-primary" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openSplit()">' +
-        '<i class="ph ph-scissors"></i> Split a question paper</button></div></div>';
+        '<div class="t">No subjective Q&amp;As yet</div>' +
+        '<div class="d">Add solved questions with Qn # &amp; group/topic tagging, batch import from text/JSON, or split an existing question paper PDF.</div>' +
+        '<div class="a flex g2 wrap" style="justify-content:center">' +
+          '<button class="btn btn-primary" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openAddSingle()"><i class="ph ph-plus"></i> Add solved Q&amp;A</button>' +
+          '<button class="btn btn-secondary" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openBatchAdd()"><i class="ph ph-list-plus"></i> Batch add Q&amp;As</button>' +
+          '<button class="btn btn-secondary" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openSplit()"><i class="ph ph-scissors"></i> Split PDF paper</button>' +
+        '</div></div>';
       ADMIN._applyPermissions();
       return;
     }
-    const canManage = ADMIN.can('studydocs_manage');
-    const byChapter = {};
-    list.forEach(e => { (byChapter[e.chapterName] = byChapter[e.chapterName] || []).push(e); });
 
-    box.innerHTML = Object.keys(byChapter).map(chapterName => {
-      const items = byChapter[chapterName];
-      return '<div class="qna-admin-group"><div class="qna-admin-h">' + esc(chapterName) +
-        '<span>' + items.length + ' question' + (items.length === 1 ? '' : 's') + '</span></div>' +
-        '<div class="rows">' + items.map(e => {
-          const hidden = e.doc.status === 'hidden';
-          const id = escAttrJs(e.id);
-          return '<div class="row">' +
-            '<div class="row-main"><div class="row-title">' + esc(e.title) + ' ' +
-              (e.marks ? '<span class="badge badge-info flat">' + e.marks + 'M</span> ' : '') + badge(hidden ? 'archived' : 'live', hidden ? 'Hidden' : 'Live') + '</div>' +
-              '<div class="row-sub">' + esc(e.topicName) + ' · ' + esc(formatBytes(e.sizeBytes)) +
-              (e.note ? '<br>' + esc(e.note) : '') + '</div></div>' +
-            '<div class="row-actions">' +
-              '<button class="icon-btn sm" aria-label="Open ' + esc(e.title) + '" title="Open" data-on-click="QNA_ADMIN.open(\'' + id + '\',\'' + escAttrJs(e.title) + '\')"><i class="ph ph-eye"></i></button>' +
-              (canManage ? '<button class="icon-btn sm" aria-label="Edit ' + esc(e.title) + '" title="Edit" data-on-click="QNA_ADMIN.openEdit(\'' + id + '\')"><i class="ph ph-pencil-simple"></i></button>' +
-                '<button class="icon-btn sm" aria-label="' + (hidden ? 'Show to students' : 'Hide from students') + '" title="' + (hidden ? 'Show to students' : 'Hide from students') + '" data-on-click="QNA_ADMIN.setStatus(\'' + id + '\',\'' + (hidden ? 'published' : 'hidden') + '\')"><i class="ph ph-' + (hidden ? 'eye-slash' : 'eye-closed') + '"></i></button>' +
-                '<button class="icon-btn sm danger" aria-label="Delete ' + esc(e.title) + '" title="Delete" data-on-click="QNA_ADMIN.del(\'' + id + '\',\'' + escAttrJs(e.title) + '\')"><i class="ph ph-trash"></i></button>' : '') +
-            '</div></div>';
-        }).join('') + '</div></div>';
+    const filtered = this._questions();
+    const tree = qnaTree(this.list, { q: '', group: this._group, entries: filtered });
+    if (!tree.length){
+      box.innerHTML = '<div class="empty"><i class="ph ph-magnifying-glass"></i>' +
+        '<div class="t">No subjective Q&amp;As match</div>' +
+        '<div class="d">Try clearing your search term or switching group filter.</div>' +
+        '<div class="a"><button class="btn btn-quiet" data-on-click="QNA_ADMIN.clearFilters()">Reset filters</button></div></div>';
+      return;
+    }
+
+    const canManage = ADMIN.can('studydocs_manage');
+    const byGrp = { A: [], B: [], C: [], D: [], '': [] };
+    tree.forEach(ch => {
+      const g = (ch.group && byGrp[ch.group]) ? ch.group : '';
+      byGrp[g].push(ch);
+    });
+
+    const grpOrder = ['A', 'B', 'C', 'D', ''];
+    box.innerHTML = grpOrder.filter(g => byGrp[g].length > 0).map(g => {
+      const chapters = byGrp[g];
+      const grpTotal = chapters.reduce((s, c) => s + c.count, 0);
+      const grpTitle = (typeof qnaGroupName === 'function') ? qnaGroupName(g) : (g ? 'Group ' + g : 'Other');
+      return '<div class="qna-admin-sec">' +
+        '<div class="qna-admin-sec-h"><span>' + esc(grpTitle) + '</span><span>' + grpTotal + ' question' + (grpTotal === 1 ? '' : 's') + '</span></div>' +
+        chapters.map(ch => {
+          return '<div class="qna-admin-group"><div class="qna-admin-h">' + esc(ch.name) +
+            '<span>' + ch.count + ' question' + (ch.count === 1 ? '' : 's') + ' · ' + ch.topics.length + ' topic' + (ch.topics.length === 1 ? '' : 's') + '</span></div>' +
+            ch.topics.map(t => {
+              return '<div class="qna-admin-topic"><div class="qna-admin-topic-h">' + esc(t.name) + ' <small>' + t.items.length + '</small></div>' +
+                '<div class="rows">' + t.items.map(e => {
+                  const hidden = e.doc.status === 'hidden';
+                  const id = escAttrJs(e.id);
+                  const qnNum = (e.order && e.order < 1000) ? e.order : e.index;
+                  return '<div class="row">' +
+                    '<div class="row-main"><div class="row-title">' +
+                      '<span class="badge badge-info flat">Qn ' + qnNum + '</span> ' + esc(e.title) + ' ' +
+                      (e.marks ? '<span class="badge badge-info flat">' + e.marks + 'M</span> ' : '') + badge(hidden ? 'archived' : 'live', hidden ? 'Hidden' : 'Live') + '</div>' +
+                      '<div class="row-sub">' + esc(t.name) + ' · ' + esc(formatBytes(e.sizeBytes)) +
+                      (e.note ? '<br>' + esc(e.note) : '') + '</div></div>' +
+                    '<div class="row-actions">' +
+                      '<button class="icon-btn sm" aria-label="Open ' + esc(e.title) + '" title="Open PDF" data-on-click="QNA_ADMIN.open(\'' + id + '\',\'' + escAttrJs(e.title) + '\')"><i class="ph ph-eye"></i></button>' +
+                      (canManage ? '<button class="icon-btn sm" aria-label="Edit ' + esc(e.title) + '" title="Edit" data-on-click="QNA_ADMIN.openEdit(\'' + id + '\')"><i class="ph ph-pencil-simple"></i></button>' +
+                        '<button class="icon-btn sm" aria-label="' + (hidden ? 'Show to students' : 'Hide from students') + '" title="' + (hidden ? 'Show to students' : 'Hide from students') + '" data-on-click="QNA_ADMIN.setStatus(\'' + id + '\',\'' + (hidden ? 'published' : 'hidden') + '\')"><i class="ph ph-' + (hidden ? 'eye-slash' : 'eye-closed') + '"></i></button>' +
+                        '<button class="icon-btn sm danger" aria-label="Delete ' + esc(e.title) + '" title="Delete" data-on-click="QNA_ADMIN.del(\'' + id + '\',\'' + escAttrJs(e.title) + '\')"><i class="ph ph-trash"></i></button>' : '') +
+                    '</div></div>';
+                }).join('') + '</div></div>';
+            }).join('') +
+          '</div>';
+        }).join('') +
+      '</div>';
     }).join('');
   },
 
@@ -102,28 +166,51 @@ const QNA_ADMIN = {
     STUDYDOCS.preview(id, title);
   },
 
+  _chapterOptions(chapters, group, selectedChapter){
+    const filtered = (chapters || []).filter(c => !group || String(c.group || '').toUpperCase() === group);
+    return '<option value="">Choose a chapter</option>' +
+      filtered.map(c => '<option value="' + esc(c.id) + '"' + (selectedChapter === c.id ? ' selected' : '') + '>' + esc(c.name) + (c.group ? ' · Group ' + esc(c.group) : '') + '</option>').join('');
+  },
+
   _fields(e){
     const chapters = window.SUBJECTIVE_CHAPTERS || [];
+    const group = e ? String(e.group || '').toUpperCase() : (this._group || '');
     const chapter = e ? e.chapterId : this._chapter;
-    const topics = (chapters.find(c => c.id === chapter) || {}).topics || [];
-    return '<div class="field"><label for="qna-e-title">Question</label>' +
+    const chObj = chapters.find(c => c.id === chapter) || null;
+    const topics = (chObj && chObj.topics) || [];
+    const eTopicSlug = e ? String(e.topic || '') : '';
+    const topicInList = !!(eTopicSlug && topics.some(t => qnaSlug(t) === eTopicSlug));
+    const customTopic = (e && eTopicSlug && !topicInList) ? (e.topicName || eTopicSlug) : '';
+    const qnVal = e && e.order ? e.order : 1;
+
+    return '<div class="fld-row">' +
+        '<div class="field"><label for="qna-e-group">Group</label><select class="select" id="qna-e-group" data-on-change="QNA_ADMIN._repaintChapters(\'qna-e-group\',\'qna-e-chapter\',\'qna-e-topic\',\'qna-e-topic-custom\')">' +
+          '<option value="">All groups</option>' +
+          ['A', 'B', 'C', 'D'].map(g => '<option value="' + g + '"' + (group === g ? ' selected' : '') + '>' + esc(qnaGroupName(g)) + '</option>').join('') +
+        '</select></div>' +
+        '<div class="field"><label for="qna-e-chapter">Chapter</label><select class="select" id="qna-e-chapter" data-on-change="QNA_ADMIN._repaintTopics(\'qna-e-chapter\',\'qna-e-topic\',\'qna-e-topic-custom\')">' +
+          this._chapterOptions(chapters, group, chapter) +
+        '</select></div>' +
+      '</div>' +
+      '<div class="field"><label for="qna-e-topic">Topic <span class="dim">(syllabus topic or custom)</span></label>' +
+        '<select class="select" id="qna-e-topic" data-on-change="QNA_ADMIN._clearCustomTopic(\'qna-e-topic-custom\')">' +
+          this._topicOptions(topics, topicInList ? eTopicSlug : '') + '</select>' +
+        '<input class="input mt2" type="text" id="qna-e-topic-custom" maxlength="60" placeholder="Or type a custom topic name (optional)" value="' + esc(customTopic) + '">' +
+      '</div>' +
+      '<div class="field"><label for="qna-e-title">Question</label>' +
         '<textarea class="input" id="qna-e-title" rows="2" maxlength="120" placeholder="Define bearing capacity and state the Terzaghi equation.">' + esc(e ? e.title : '') + '</textarea></div>' +
-      '<div class="field"><label for="qna-e-chapter">Chapter</label><select class="select" id="qna-e-chapter" data-on-change="QNA_ADMIN._repaintTopics(\'qna-e-chapter\',\'qna-e-topic\')">' +
-        '<option value="">Choose a chapter</option>' +
-        chapters.map(c => '<option value="' + esc(c.id) + '"' + (chapter === c.id ? ' selected' : '') + '>' + esc(c.name) + ' · Group ' + esc(c.group || '') + '</option>').join('') +
-      '</select></div>' +
-      '<div class="field"><label for="qna-e-topic">Topic <span class="dim">(how students find it in the syllabus)</span></label><select class="select" id="qna-e-topic">' +
-        this._topicOptions(topics, e ? e.topic : '') + '</select></div>' +
       '<div class="fld-row">' +
+        '<div class="sf" style="margin-bottom:0"><label for="qna-e-order">Qn #</label>' +
+          '<input class="input" type="number" id="qna-e-order" min="1" max="999" value="' + qnVal + '"></div>' +
         '<div class="sf" style="margin-bottom:0"><label for="qna-e-marks">Marks</label><select class="select" id="qna-e-marks">' +
-          [0, 5, 10, 15, 20].map(m => '<option value="' + m + '"' + ((e ? e.marks : 0) === m ? ' selected' : '') + '>' + (m ? m + ' marks' : 'No marks') + '</option>').join('') +
+          [0, 2.5, 5, 10, 15, 20].map(m => '<option value="' + m + '"' + ((e ? Number(e.marks) : 5) === m ? ' selected' : '') + '>' + (m ? m + ' marks' : 'No marks') + '</option>').join('') +
         '</select></div>' +
         '<div class="sf" style="margin-bottom:0"><label for="qna-e-status">Visibility</label><select class="select" id="qna-e-status">' +
           '<option value="published"' + (!e || e.doc.status !== 'hidden' ? ' selected' : '') + '>Visible</option>' +
           '<option value="hidden"' + (e && e.doc.status === 'hidden' ? ' selected' : '') + '>Hidden</option>' +
         '</select></div>' +
       '</div>' +
-      '<div class="field"><label for="qna-e-note">Answer note <span class="dim">(optional — the idea, the misconception, the trap)</span></label>' +
+      '<div class="field"><label for="qna-e-note">Answer key / examiner note <span class="dim">(optional — short takeaway shown under question)</span></label>' +
         '<input class="input" type="text" id="qna-e-note" maxlength="380" value="' + esc(e ? e.note : '') + '"></div>';
   },
 
@@ -135,18 +222,38 @@ const QNA_ADMIN = {
     }).join('');
   },
 
-  _repaintTopics(chapterId, topicId){
+  _repaintChapters(groupId, chapterId, topicId, customId){
+    const chapters = window.SUBJECTIVE_CHAPTERS || [];
+    const group = (($ (groupId) || {}).value || '').toUpperCase();
+    const chSel = $(chapterId);
+    if (chSel) chSel.innerHTML = this._chapterOptions(chapters, group, '');
+    this._repaintTopics(chapterId, topicId, customId);
+  },
+
+  _repaintTopics(chapterId, topicId, customId){
     const ch = (window.SUBJECTIVE_CHAPTERS || []).find(c => c.id === ($(chapterId) || {}).value);
     const sel = $(topicId);
     if (sel) sel.innerHTML = this._topicOptions((ch && ch.topics) || [], '');
+    if (customId) this._clearCustomTopic(customId);
+  },
+
+  _clearCustomTopic(customId){
+    const inp = $(customId);
+    if (inp) inp.value = '';
+  },
+
+  _resolveTopic(selId, customId){
+    const custom = (($ (customId) || {}).value || '').trim();
+    if (custom) return custom;
+    return (($ (selId) || {}).value || '').trim();
   },
 
   openEdit(id){
     const e = this._questions().find(x => x.id === id);
     if (!e) return TOAST.show('That question is no longer in the list — reload.', 'warning');
-    MODAL.sheet('Edit question',
+    MODAL.sheet('Edit subjective Q&A',
       this._fields(e) +
-      '<div class="t-foot mt2">The PDF itself cannot be replaced here. Delete this question and split the paper again if the pages are wrong.</div>' +
+      '<div class="t-foot mt2">The PDF itself cannot be replaced here. Delete this question and add/split again if the pages are wrong.</div>' +
       '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
       '<button class="btn btn-primary" style="flex:2" id="qna-e-save" data-on-click="QNA_ADMIN.saveEdit(\'' + escAttrJs(id) + '\')">Save</button></div>');
   },
@@ -154,7 +261,8 @@ const QNA_ADMIN = {
   async saveEdit(id){
     const title = qnaTitle(($('qna-e-title') || {}).value || '');
     const chapter = ($('qna-e-chapter') || {}).value || '';
-    const topic = ($('qna-e-topic') || {}).value || '';
+    const topic = this._resolveTopic('qna-e-topic', 'qna-e-topic-custom');
+    const qn = Math.max(1, parseInt(($('qna-e-order') || {}).value, 10) || 1);
     if (!title) return TOAST.show('Write the question first.', 'warning');
     if (!chapter) return TOAST.show('Choose the chapter this question belongs to.', 'warning');
     const btn = $('qna-e-save'); if (btn) btn.disabled = true;
@@ -165,6 +273,7 @@ const QNA_ADMIN = {
         category: 'model-answer',
         chapterId: qnaChapterId(chapter, topic),
         description: qnaDescription(($('qna-e-marks') || {}).value, ($('qna-e-note') || {}).value),
+        sortOrder: qn,
         status: ($('qna-e-status') || {}).value || 'published'
       });
       if (!r.success) throw new Error(r.error || 'Could not save.');
@@ -204,6 +313,325 @@ const QNA_ADMIN = {
       TOAST.show('Deleted', 'success');
       this.load(true);
     } catch (e){ TOAST.show(e.message, 'error'); }
+  },
+
+  /* ══ Single solved Q&A creator ═════════════════════════════════════ */
+  openAddSingle(){
+    MODAL.sheet('Add solved subjective Q&A',
+      '<p class="t-foot mb3">Enter a subjective question with its Qn #, marks, Group/Chapter/Topic, and full worked solution (or attach your scanned answer PDF). A multi-page printable solution PDF is auto-generated and synced to students.</p>' +
+      this._fields(null) +
+      '<div class="field"><label for="qna-s-answer">Solved answer / model solution <span class="dim">(formulas, steps, final result — displayed inline + inside the PDF)</span></label>' +
+        '<textarea class="input" id="qna-s-answer" rows="6" placeholder="Given data: ...&#10;Step 1: Formula & substitution ...&#10;Therefore, bearing capacity = ..."></textarea></div>' +
+      '<div class="field mt2"><span class="field-label">Or attach an existing PDF <span class="dim">(optional — overrides auto-generated PDF if selected)</span></span>' +
+        '<label class="file-drop" for="qna-s-file" style="padding:var(--sp-3)">' +
+          '<input type="file" id="qna-s-file" accept="application/pdf,.pdf" data-on-change="QNA_ADMIN.onSingleFilePicked()">' +
+          '<i class="ph ph-file-pdf fd-icon"></i>' +
+          '<span class="fd-main" id="qna-s-file-name">Optional PDF upload (up to 9 MB)</span>' +
+          '<span class="fd-sub">Leave empty to build a clean PDF automatically from your solved answer above.</span>' +
+        '</label></div>' +
+      '<label class="flex g2 mt3" style="align-items:center;cursor:pointer"><input type="checkbox" id="qna-s-publish" checked> <span class="t-callout">Visible to students immediately</span></label>' +
+      '<div class="t-foot mt2" id="qna-s-status" aria-live="polite"></div>' +
+      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button class="btn btn-primary" style="flex:2" id="qna-s-save" data-on-click="QNA_ADMIN.saveAddSingle()"><i class="ph ph-check"></i> Save solved Q&amp;A</button></div>'
+    );
+  },
+
+  onSingleFilePicked(){
+    const inp = $('qna-s-file'), nameEl = $('qna-s-file-name'), status = $('qna-s-status');
+    const f = (inp && inp.files && inp.files[0]) || (inp && inp._droppedFile);
+    if (!f) return;
+    if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') {
+      if (status) status.innerHTML = '<span style="color:var(--danger)">That is not a PDF.</span>';
+      inp.value = ''; return;
+    }
+    if (f.size > 9 * 1024 * 1024) {
+      if (status) status.innerHTML = '<span style="color:var(--danger)">Keep attached PDFs under 9 MB.</span>';
+      inp.value = ''; return;
+    }
+    if (nameEl) nameEl.textContent = f.name + ' · ' + formatBytes(f.size);
+    if (status) status.textContent = 'Attached PDF ready.';
+  },
+
+  async saveAddSingle(){
+    const title = qnaTitle(($('qna-e-title') || {}).value || '');
+    const chapter = ($('qna-e-chapter') || {}).value || '';
+    const topic = this._resolveTopic('qna-e-topic', 'qna-e-topic-custom');
+    const qn = Math.max(1, parseInt(($('qna-e-order') || {}).value, 10) || 1);
+    const marks = ($('qna-e-marks') || {}).value || '0';
+    const note = (($('qna-e-note') || {}).value || '').trim();
+    const answer = (($('qna-s-answer') || {}).value || '').trim();
+    const fileInput = $('qna-s-file');
+    const f = (fileInput && fileInput.files && fileInput.files[0]) || (fileInput && fileInput._droppedFile);
+    if (fileInput) fileInput._droppedFile = null;
+
+    if (!chapter) return TOAST.show('Choose a Group and Chapter first.', 'warning');
+    if (!title) return TOAST.show('Write the question text.', 'warning');
+    if (!answer && !f) return TOAST.show('Write the solved answer or attach a PDF.', 'warning');
+
+    const ch = (window.SUBJECTIVE_CHAPTERS || []).find(c => c.id === chapter) || { name: chapter, group: '' };
+    const topicLabel = qnaTopicName(ch, qnaSlug(topic)) || topic || 'General';
+    const publish = !!($('qna-s-publish') && $('qna-s-publish').checked);
+    const btn = $('qna-s-save'), status = $('qna-s-status');
+    if (btn) { btn.disabled = true; btn.classList.add('loading'); }
+    try {
+      const payload = {
+        title,
+        category: 'model-answer',
+        chapterId: qnaChapterId(chapter, topic),
+        description: qnaDescription(marks, note),
+        sortOrder: qn,
+        publish
+      };
+
+      if (f) {
+        if (status) status.innerHTML = '<span class="inline-loader">Requesting upload slot…</span>';
+        const up = await ADMIN.post('getStudyDocUploadUrl', {});
+        if (!up.success || !up.signedUrl || !up.path) throw new Error(up.error || 'Could not get upload slot.');
+        if (status) status.innerHTML = '<span class="inline-loader">Uploading PDF…</span>';
+        const put = await fetch(up.signedUrl, { method: 'PUT', headers: { 'Content-Type': 'application/pdf' }, body: f });
+        if (!put.ok) throw new Error('Storage refused upload (HTTP ' + put.status + ').');
+        payload.pdfPath = up.path;
+      } else {
+        if (typeof STUDYDOCS === 'undefined' || !STUDYDOCS._buildNotePdfBytes) {
+          throw new Error('PDF builder is not available.');
+        }
+        if (status) status.innerHTML = '<span class="inline-loader">Generating solution PDF…</span>';
+        const sub = [qnaGroupName(ch.group), ch.name, topicLabel, Number(marks) ? marks + ' Marks' : ''].filter(Boolean).join(' · ');
+        const body = answer + (note ? '\n\nExaminer Note: ' + note : '');
+        const kw = typeof abhyasEncodePayload === 'function'
+          ? [abhyasEncodePayload({ kind: 'subj-qna', qn, group: ch.group || '', chapterId: chapter, topic: topicLabel, marks: Number(marks) || 0, q: title, note, answer })]
+          : [];
+        const bytes = await STUDYDOCS._buildNotePdfBytes('Qn ' + qn + '. ' + title, sub, body, kw);
+        if (bytes.length > 260000) {
+          const up = await ADMIN.post('getStudyDocUploadUrl', {});
+          if (!up.success || !up.signedUrl || !up.path) throw new Error(up.error || 'Could not get upload slot.');
+          const blob = new Blob([bytes], { type: 'application/pdf' });
+          const put = await fetch(up.signedUrl, { method: 'PUT', headers: { 'Content-Type': 'application/pdf' }, body: blob });
+          if (!put.ok) throw new Error('Storage refused upload (HTTP ' + put.status + ').');
+          payload.pdfPath = up.path;
+        } else {
+          payload.pdfData = 'data:application/pdf;base64,' + this._base64(bytes);
+        }
+      }
+
+      if (status) status.innerHTML = '<span class="inline-loader">Publishing…</span>';
+      const r = await ADMIN.post('adminAddStudyDoc', payload, { fallback: false });
+      if (!r.success) throw new Error(r.error || 'Save failed.');
+      MODAL.close('sheet');
+      TOAST.show('Solved Qn ' + qn + ' published', 'success');
+      this.load(true);
+    } catch (e) {
+      if (status) status.innerHTML = '<span style="color:var(--danger)">' + esc(e && e.message || 'Save failed') + '</span>';
+      if (btn) { btn.disabled = false; btn.classList.remove('loading'); }
+    }
+  },
+
+  /* ══ Batch solved Q&As uploader ════════════════════════════════════ */
+  _batchItems: [],
+
+  openBatchAdd(){
+    this._batchItems = [];
+    const chapters = window.SUBJECTIVE_CHAPTERS || [];
+    const grp = this._group || '';
+    MODAL.sheet('Batch add solved subjective Q&As',
+      '<p class="t-foot mb3">Upload a <code>.json</code> list or paste <code>---</code>-separated blocks with Qn #, Marks, Topic, Question, and Solved Answer. Each question becomes a numbered card under its Group, Chapter, and Topic.</p>' +
+      '<div class="fld-row">' +
+        '<div class="field"><label for="qna-b-group">Group</label><select class="select" id="qna-b-group" data-on-change="QNA_ADMIN._repaintChapters(\'qna-b-group\',\'qna-b-chapter\',\'qna-b-topic\',\'qna-b-topic-custom\')">' +
+          '<option value="">All groups</option>' +
+          ['A', 'B', 'C', 'D'].map(g => '<option value="' + g + '"' + (grp === g ? ' selected' : '') + '>' + esc(qnaGroupName(g)) + '</option>').join('') +
+        '</select></div>' +
+        '<div class="field"><label for="qna-b-chapter">Chapter</label><select class="select" id="qna-b-chapter" data-on-change="QNA_ADMIN._repaintTopics(\'qna-b-chapter\',\'qna-b-topic\',\'qna-b-topic-custom\')">' +
+          this._chapterOptions(chapters, grp, this._chapter) +
+        '</select></div>' +
+      '</div>' +
+      '<div class="fld-row">' +
+        '<div class="field"><label for="qna-b-topic">Default topic</label><select class="select" id="qna-b-topic" data-on-change="QNA_ADMIN._clearCustomTopic(\'qna-b-topic-custom\')">' +
+          this._topicOptions((chapters.find(c => c.id === this._chapter) || {}).topics || [], '') +
+        '</select></div>' +
+        '<div class="field"><label for="qna-b-topic-custom">Or custom topic name</label><input class="input" type="text" id="qna-b-topic-custom" maxlength="60" placeholder="Optional topic name"></div>' +
+        '<div class="field" style="max-width:110px"><label for="qna-b-start">Start Qn #</label><input class="input" type="number" id="qna-b-start" min="1" max="999" value="1" data-on-input="QNA_ADMIN._onBatchText()"></div>' +
+      '</div>' +
+      '<div class="field mt2"><span class="field-label">Upload JSON file <span class="dim">(or paste blocks below)</span></span>' +
+        '<label class="file-drop" for="qna-b-file" style="padding:var(--sp-3)">' +
+          '<input type="file" id="qna-b-file" accept=".json,.txt,application/json,text/plain" data-on-change="QNA_ADMIN.onBatchFilePicked()">' +
+          '<i class="ph ph-file-arrow-up fd-icon"></i>' +
+          '<span class="fd-main" id="qna-b-file-name">Drop a .json / .txt file, or choose file</span>' +
+          '<span class="fd-sub">JSON shape: [{qn, marks, topic, q, note, answer}]</span>' +
+        '</label></div>' +
+      '<div class="field mt2"><label for="qna-b-text">Paste <code>---</code>-separated solved Q&amp;As</label>' +
+        '<textarea class="textarea mono" id="qna-b-text" rows="6" style="font-size:var(--fs-foot)" data-on-input="QNA_ADMIN._onBatchText()" placeholder="Qn 1 [10M] Topic: Bearing Capacity&#10;Q: State Terzaghi assumptions and derive ultimate bearing capacity.&#10;Note: Mention local vs general shear failure.&#10;Ans: Assumptions:&#10;1. Footing is shallow (Df <= B)...&#10;---&#10;Qn 2 [5M]&#10;Q: Factors affecting settlement of foundation.&#10;Ans: Immediate, consolidation, secondary compression..."></textarea></div>' +
+      '<div id="qna-b-preview" class="stack2 mt2"></div>' +
+      '<label class="flex g2 mt3" style="align-items:center;cursor:pointer"><input type="checkbox" id="qna-b-publish" checked> <span class="t-callout">Visible to students immediately</span></label>' +
+      '<div class="t-foot mt2" id="qna-b-status" aria-live="polite"></div>' +
+      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button class="btn btn-primary" style="flex:2" id="qna-b-save" data-on-click="QNA_ADMIN.saveBatchAdd()"><i class="ph ph-check"></i> Publish batch</button></div>'
+    );
+  },
+
+  _parseBatchInput(raw, startQn){
+    const txt = String(raw || '').replace(/^\uFEFF/, '').trim();
+    const baseQn = Math.max(1, parseInt(startQn, 10) || 1);
+    if (!txt) return [];
+    if (/^[[{]/.test(txt)) {
+      const parsed = JSON.parse(txt);
+      const arr = Array.isArray(parsed) ? parsed : (parsed && (parsed.questions || parsed.items || parsed.data)) || [];
+      return arr.filter(x => x && (x.q || x.question || x.title)).map((x, idx) => ({
+        qn: Math.max(1, parseInt(x.qn || x.order || x.number, 10) || (baseQn + idx)),
+        marks: Number(x.marks) || 0,
+        topic: String(x.topic || '').trim(),
+        q: qnaTitle(x.q || x.question || x.title || ''),
+        note: String(x.note || '').trim(),
+        answer: String(x.answer || x.solution || x.ans || '').trim()
+      })).filter(x => x.q);
+    }
+    const blocks = txt.split(/\r?\n\s*---+\s*\r?\n/).map(b => b.trim()).filter(Boolean);
+    const out = [];
+    blocks.forEach((blk, idx) => {
+      const lines = blk.split(/\r?\n/);
+      let qn = baseQn + idx, marks = 0, topic = '', q = '', note = '';
+      const ansLines = [];
+      let inAns = false;
+      lines.forEach(line => {
+        const s = line.trim();
+        if (!inAns) {
+          const head = /^(?:Qn\.?\s*(\d+))(?:\s*\[(\d+(?:\.\d+)?)\s*M?\])?(?:\s+Topic:\s*(.+))?$/i.exec(s);
+          if (head) {
+            qn = Math.max(1, parseInt(head[1], 10) || qn);
+            if (head[2]) marks = Number(head[2]) || 0;
+            if (head[3]) topic = head[3].trim();
+            return;
+          }
+          const qMatch = /^Q(?:\s*(\d+))?\s*:\s*(.+)$/i.exec(s);
+          if (qMatch && !q) {
+            if (qMatch[1]) qn = Math.max(1, parseInt(qMatch[1], 10) || qn);
+            q = qnaTitle(qMatch[2]);
+            return;
+          }
+          const mMatch = /^Marks\s*:\s*(\d+(?:\.\d+)?)/i.exec(s);
+          if (mMatch) { marks = Number(mMatch[1]) || 0; return; }
+          const tMatch = /^Topic\s*:\s*(.+)$/i.exec(s);
+          if (tMatch) { topic = tMatch[1].trim(); return; }
+          const nMatch = /^Note\s*:\s*(.+)$/i.exec(s);
+          if (nMatch) { note = nMatch[1].trim(); return; }
+          const aMatch = /^Ans(?:wer)?\s*:\s*(.*)$/i.exec(s);
+          if (aMatch) {
+            inAns = true;
+            if (aMatch[1]) ansLines.push(aMatch[1].trim());
+            return;
+          }
+          if (!q && s) q = qnaTitle(s);
+          else if (s) ansLines.push(line);
+        } else {
+          ansLines.push(line);
+        }
+      });
+      if (q) out.push({ qn, marks, topic, q, note, answer: ansLines.join('\n').trim() });
+    });
+    return out;
+  },
+
+  _onBatchText(){
+    const txt = ($('qna-b-text') || {}).value || '';
+    const startQn = ($('qna-b-start') || {}).value || 1;
+    try {
+      this._batchItems = this._parseBatchInput(txt, startQn);
+      this._paintBatchPreview();
+    } catch (e) {
+      this._batchItems = [];
+      const box = $('qna-b-preview');
+      if (box) box.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>' + esc(e && e.message || 'Could not parse batch input') + '</span></div>';
+    }
+  },
+
+  async onBatchFilePicked(){
+    const inp = $('qna-b-file'), nameEl = $('qna-b-file-name'), txtEl = $('qna-b-text');
+    const f = (inp && inp.files && inp.files[0]) || (inp && inp._droppedFile);
+    if (inp) inp._droppedFile = null;
+    if (!f) return;
+    if (nameEl) nameEl.textContent = f.name + ' · ' + formatBytes(f.size);
+    const raw = await f.text();
+    if (txtEl) txtEl.value = raw;
+    this._onBatchText();
+  },
+
+  _paintBatchPreview(){
+    const box = $('qna-b-preview');
+    if (!box) return;
+    const items = this._batchItems || [];
+    if (!items.length) { box.innerHTML = ''; return; }
+    box.innerHTML = '<div class="banner banner-accent"><i class="ph ph-check-circle"></i><span><b>' + items.length + ' solved question' + (items.length === 1 ? '' : 's') + '</b> parsed and ready to upload.</span></div>' +
+      items.slice(0, 4).map(it =>
+        '<div class="sub-card"><div class="t-callout" style="font-weight:650">Qn ' + it.qn + '. ' + esc(it.q) + (it.marks ? ' <span class="badge badge-info flat">' + it.marks + 'M</span>' : '') + '</div>' +
+        (it.topic ? '<div class="t-cap mt1">Topic: ' + esc(it.topic) + '</div>' : '') +
+        (it.answer ? '<div class="t-foot mt1">' + esc(it.answer.slice(0, 140)) + (it.answer.length > 140 ? '…' : '') + '</div>' : '<div class="t-foot mt1" style="color:var(--warning)">No answer text</div>') +
+        '</div>'
+      ).join('') +
+      (items.length > 4 ? '<div class="t-foot">…plus ' + (items.length - 4) + ' more question(s).</div>' : '');
+  },
+
+  async saveBatchAdd(){
+    const chapter = ($('qna-b-chapter') || {}).value || '';
+    if (!chapter) return TOAST.show('Choose a Group and Chapter first.', 'warning');
+    if (!this._batchItems || !this._batchItems.length) this._onBatchText();
+    const items = this._batchItems || [];
+    if (!items.length) return TOAST.show('Paste or upload at least one question.', 'warning');
+
+    const ch = (window.SUBJECTIVE_CHAPTERS || []).find(c => c.id === chapter) || { name: chapter, group: '' };
+    const defaultTopic = this._resolveTopic('qna-b-topic', 'qna-b-topic-custom');
+    const publish = !!($('qna-b-publish') && $('qna-b-publish').checked);
+    const btn = $('qna-b-save'), status = $('qna-b-status');
+    if (btn) { btn.disabled = true; btn.classList.add('loading'); }
+    BUSY.start();
+    let done = 0, failed = 0;
+    try {
+      for (const it of items) {
+        if (status) status.innerHTML = '<span class="inline-loader">Publishing Qn ' + it.qn + ' (' + (done + failed + 1) + ' of ' + items.length + ')…</span>';
+        try {
+          const topic = it.topic || defaultTopic;
+          const topicLabel = qnaTopicName(ch, qnaSlug(topic)) || topic || 'General';
+          const sub = [qnaGroupName(ch.group), ch.name, topicLabel, it.marks ? it.marks + ' Marks' : ''].filter(Boolean).join(' · ');
+          const body = (it.answer || it.note || 'Refer to question stem.') + (it.note && it.answer ? '\n\nExaminer Note: ' + it.note : '');
+          const kw = typeof abhyasEncodePayload === 'function'
+            ? [abhyasEncodePayload({ kind: 'subj-qna', qn: it.qn, group: ch.group || '', chapterId: chapter, topic: topicLabel, marks: Number(it.marks) || 0, q: it.q, note: it.note, answer: it.answer })]
+            : [];
+          const bytes = await STUDYDOCS._buildNotePdfBytes('Qn ' + it.qn + '. ' + it.q, sub, body, kw);
+          const payload = {
+            title: it.q,
+            category: 'model-answer',
+            chapterId: qnaChapterId(chapter, topic),
+            description: qnaDescription(it.marks, it.note),
+            sortOrder: it.qn,
+            publish
+          };
+          if (bytes.length > 260000) {
+            const up = await ADMIN.post('getStudyDocUploadUrl', {});
+            if (!up.success || !up.signedUrl || !up.path) throw new Error('Upload slot error');
+            const put = await fetch(up.signedUrl, { method: 'PUT', headers: { 'Content-Type': 'application/pdf' }, body: new Blob([bytes], { type: 'application/pdf' }) });
+            if (!put.ok) throw new Error('HTTP ' + put.status);
+            payload.pdfPath = up.path;
+          } else {
+            payload.pdfData = 'data:application/pdf;base64,' + this._base64(bytes);
+          }
+          const res = await ADMIN.post('adminAddStudyDoc', payload, { fallback: false });
+          if (!res || !res.success) throw new Error((res && res.error) || 'Failed');
+          done++;
+        } catch (err) {
+          failed++;
+          console.warn('[qna batch] Qn', it.qn, err && err.message);
+        }
+      }
+      if (done) {
+        TOAST.show(done + ' solved Q&A' + (done === 1 ? '' : 's') + ' uploaded' + (failed ? ' (' + failed + ' failed)' : ''), failed ? 'warning' : 'success');
+        await this.load(true);
+        if (!failed) MODAL.close('sheet');
+      } else {
+        TOAST.show('None of the questions could be uploaded.', 'error');
+      }
+      if (status) status.textContent = 'Published ' + done + ' of ' + items.length + (failed ? ' · ' + failed + ' failed' : '');
+    } finally {
+      BUSY.stop();
+      if (btn) { btn.disabled = false; btn.classList.remove('loading'); }
+    }
   },
 
   /* ══ the splitter ══════════════════════════════════════════════════ */
@@ -454,7 +882,10 @@ const QNA_ADMIN = {
     const fallback = this._chapter || (chapters[0] || {}).id || '';
     /* Remember that the chapter was filled in, not chosen, so a row the
        teacher never touched is not mistaken for protected work. */
-    carried.rows.forEach(r => { if (!r.chapter) { r.chapter = fallback; r.chapterDefault = true; } });
+    carried.rows.forEach(r => {
+      if (!r.chapter) { r.chapter = fallback; r.chapterDefault = true; }
+      if (!r.order) r.order = r.number;
+    });
     this._rows = carried.rows;
     this._paintRows();
     this._saveDraftSoon();
@@ -466,22 +897,24 @@ const QNA_ADMIN = {
     const chapters = window.SUBJECTIVE_CHAPTERS || [];
     box.innerHTML = this._rows.map((r, i) => {
       const meta = chapters.find(c => c.id === r.chapter) || null;
+      const qnVal = Math.max(1, parseInt(r.order, 10) || r.number);
       return '<div class="qna-row-edit">' +
-        '<div class="qna-row-h"><b>Question ' + r.number + '</b>' +
+        '<div class="qna-row-h"><b>Qn ' + qnVal + '</b>' +
           '<span>page' + (r.pages === 1 ? ' ' : 's ') + r.start + (r.pages > 1 ? '–' + r.end : '') + '</span>' +
           (this._created[r.uid] ? '<span class="badge badge-info flat">created</span>' : '') +
           '<button type="button" class="icon-btn sm" title="Open these pages" aria-label="Preview pages ' + r.start + '–' + r.end + '" data-on-click="QNA_ADMIN.previewRow(' + i + ')"><i class="ph ph-eye"></i></button>' +
         '</div>' +
         '<textarea class="input" rows="2" maxlength="120" placeholder="The question, as written on the paper" data-on-input="QNA_ADMIN.setRow(' + i + ',\'title\',this.value)">' + esc(r.title) + '</textarea>' +
         '<div class="fld-row mt2">' +
+          '<div class="sf" style="margin-bottom:0;max-width:86px"><label>Qn #</label><input class="input" type="number" min="1" max="999" value="' + qnVal + '" data-on-input="QNA_ADMIN.setRow(' + i + ',\'order\',this.value)"></div>' +
           '<div class="sf" style="margin-bottom:0"><label>Chapter</label><select class="select" data-on-change="QNA_ADMIN.setRow(' + i + ',\'chapter\',this.value)">' +
             '<option value="">Choose</option>' +
-            chapters.map(c => '<option value="' + esc(c.id) + '"' + (r.chapter === c.id ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') +
+            chapters.map(c => '<option value="' + esc(c.id) + '"' + (r.chapter === c.id ? ' selected' : '') + '>' + esc(c.name) + (c.group ? ' · G' + esc(c.group) : '') + '</option>').join('') +
           '</select></div>' +
           '<div class="sf" style="margin-bottom:0"><label>Topic</label><select class="select" data-on-change="QNA_ADMIN.setRow(' + i + ',\'topic\',this.value)">' +
             this._topicOptions((meta && meta.topics) || [], r.topic) + '</select></div>' +
-          '<div class="sf" style="margin-bottom:0"><label>Marks</label><select class="select" data-on-change="QNA_ADMIN.setRow(' + i + ',\'marks\',this.value)">' +
-            [0, 5, 10, 15, 20].map(m => '<option value="' + m + '"' + (Number(r.marks) === m ? ' selected' : '') + '>' + (m ? m + 'M' : '—') + '</option>').join('') +
+          '<div class="sf" style="margin-bottom:0;max-width:96px"><label>Marks</label><select class="select" data-on-change="QNA_ADMIN.setRow(' + i + ',\'marks\',this.value)">' +
+            [0, 2.5, 5, 10, 15, 20].map(m => '<option value="' + m + '"' + (Number(r.marks) === m ? ' selected' : '') + '>' + (m ? m + 'M' : '—') + '</option>').join('') +
           '</select></div>' +
         '</div>' +
         '<input class="input mt2" type="text" maxlength="380" placeholder="Answer note: the idea, the common misconception, what earns the marks" value="' + esc(r.note) + '" data-on-input="QNA_ADMIN.setRow(' + i + ',\'note\',this.value)">' +
@@ -708,7 +1141,7 @@ const QNA_ADMIN = {
             category: 'model-answer',
             chapterId: qnaChapterId(row.chapter, row.topic),
             description: qnaDescription(row.marks, row.note),
-            sortOrder: row.number,
+            sortOrder: Math.max(1, parseInt(row.order, 10) || row.number),
             publish,
             pdfData: 'data:application/pdf;base64,' + this._base64(pdf)
           }, { fallback: false });

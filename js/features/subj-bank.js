@@ -336,26 +336,23 @@ async function loadBank(force){
   if(BANK.loading) return BANK;
   BANK.loading = true;
 
-  const refs = SUBJ_FILE_REFS.filter(r => r.fileId && !/^REPLACE_WITH/.test(r.fileId));
-
-  if(!refs.length){
-    BANK = { byChapter: {}, loaded: true, loading: false, error: 'No chapter files configured in subjective-data.js' };
-    return BANK;
-  }
+  const refs = (window.SUBJECTIVE_FILE_REFS || SUBJ_FILE_REFS).filter(r => r.fileId && !/^REPLACE_WITH/.test(r.fileId));
 
   const byChapter = {};
   BANK.lastError = null;
-  let i = 0;
-  async function worker(){
-    while(i < refs.length){
-      const ref = refs[i++];
-      const qs = await _fetchSubjFile(ref);
-      if(qs.length){
-        (byChapter[ref.chapterId] = byChapter[ref.chapterId] || []).push(...qs);
+  if (refs.length) {
+    let i = 0;
+    async function worker(){
+      while(i < refs.length){
+        const ref = refs[i++];
+        const qs = await _fetchSubjFile(ref);
+        if(qs.length){
+          (byChapter[ref.chapterId] = byChapter[ref.chapterId] || []).push(...qs);
+        }
       }
     }
+    await Promise.all(Array.from({ length: Math.min(FETCH_CONCURRENCY, refs.length) }, worker));
   }
-  await Promise.all(Array.from({ length: Math.min(FETCH_CONCURRENCY, refs.length) }, worker));
 
   _mergeSeedQuestions(byChapter);
 
@@ -363,15 +360,13 @@ async function loadBank(force){
     byChapter[ch].sort((a, b) => String(a.topic).localeCompare(String(b.topic)));
   });
 
-  /* An empty bank is nearly always a failed fetch, not an empty syllabus —
-     say which, so the student knows whether to reconnect or wait for the
-     admin to upload something. */
   const offline = (typeof S !== 'undefined' && (!S.online || S.forcedOffline));
   const empty = !Object.keys(byChapter).length;
   BANK = {
     byChapter, loaded: true, loading: false,
     lastError: BANK.lastError || null,
     error: !empty ? null
+         : !refs.length ? null
          : offline ? 'You are offline. Connect once and the written questions will be saved to this device.'
          : (BANK.lastError || 'The question bank could not be loaded. Check your connection and try again.')
   };

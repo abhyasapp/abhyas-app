@@ -43,7 +43,7 @@ function initials(name) {
 }
 function statusLabel(s) {
   return ({
-    trial: 'Trial', active: 'Paid', expired: 'Expired', payment_pending: 'Awaiting review',
+    trial: 'Trial (Limited)', active: 'Paid (Unlimited)', expired: 'Expired', payment_pending: 'Awaiting review',
     rejected: 'Rejected', pending: 'Awaiting review', verified: 'Verified',
     graded: 'Graded', open: 'Open', resolved: 'Resolved', dismissed: 'Dismissed',
     live: 'Live', scheduled: 'Scheduled', archived: 'Archived'
@@ -1030,6 +1030,50 @@ window.USER_SESSION = USER_SESSION;
 window.setVal     = setVal;
 window.setText    = setText;
 window.setHTML    = setHTML;
+
+/* ── delegated drag-and-drop for .file-drop zones ── */
+(function () {
+  if (typeof document === 'undefined' || document._abhyasDropBound) return;
+  document._abhyasDropBound = true;
+  const zoneOf = t => (t && t.closest) ? t.closest('.file-drop') : null;
+  document.addEventListener('dragenter', e => {
+    const z = zoneOf(e.target);
+    if (!z) return;
+    e.preventDefault();
+    z.classList.add('dragover');
+  });
+  document.addEventListener('dragover', e => {
+    const z = zoneOf(e.target);
+    if (!z) return;
+    e.preventDefault();
+    if (e.dataTransfer) e.dataTransfer.dropEffect = 'copy';
+    z.classList.add('dragover');
+  });
+  document.addEventListener('dragleave', e => {
+    const z = zoneOf(e.target);
+    if (!z) return;
+    if (!e.relatedTarget || !z.contains(e.relatedTarget)) z.classList.remove('dragover');
+  });
+  document.addEventListener('drop', e => {
+    const z = zoneOf(e.target);
+    if (!z) return;
+    e.preventDefault();
+    e.stopPropagation();
+    z.classList.remove('dragover');
+    const files = e.dataTransfer && e.dataTransfer.files;
+    const input = z.querySelector('input[type="file"]');
+    if (!input || !files || !files.length) return;
+    input._droppedFile = files[0];
+    try {
+      const dt = new DataTransfer();
+      for (let i = 0; i < files.length; i++) dt.items.add(files[i]);
+      input.files = dt.files;
+    } catch (err) {
+      try { input.files = files; } catch (e2) { /* fallback reads input._droppedFile */ }
+    }
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+})();
 
 /* ── sanity check ── */
 (function () {

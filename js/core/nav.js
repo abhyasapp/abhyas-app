@@ -31,13 +31,13 @@
     hourly:     { icon: 'ph-sun-horizon',     label: 'Daily & hourly',          text: 'One daily MCQ, daily written question, Gandaki Paper I rehearsal, plus hourly written & 50-question challenges.' },
     'subj-qotd':{ icon: 'ph-sun-horizon',     label: 'Daily & hourly',          text: 'One daily MCQ, daily written question, Gandaki Paper I rehearsal, plus hourly written & 50-question challenges.' },
     'subj-mine':{ icon: 'ph-file-text',       label: 'My submissions',           text: "Everything you've sent for marking — with the PDF you uploaded, the score once it's marked, and any note from the marker." },
-    'subj-exam':{ icon: 'ph-note-pencil',     label: 'Full paper',               text: "A complete 100-mark paper, three hours, uploaded as a single PDF when you're done." },
+    'subj-exam':{ icon: 'ph-note-pencil',     label: 'Full paper',               text: 'Build an objective timed mock paper or sit a 100-mark written subjective exam — separated into two focused tabs.' },
     'subj-list':{ icon: 'ph-list-dashes',     label: 'Browse questions',         text: 'Every written question in the bank, grouped by chapter and topic.' },
     online:     { icon: 'ph-books',           label: 'Chapters',                 text: 'Pick a chapter, then a set of questions. Anything you open is saved to this device for offline study.' },
-    sprint:     { icon: 'ph-rocket',          label: '60-day sprint',            text: 'A structured 60-day plan with daily targets — new topics, reviews and drills — plus an exam date to track your pace against.' },
-    local:      { icon: 'ph-folder-open',     label: 'Open a file',              text: 'Open question files from this computer, or a chapter hosted with the app. Works with no connection at all once loaded.' },
+    sprint:     { icon: 'ph-rocket',          label: '60-day sprint',            text: 'A structured daily plan with GK → IQ → Technical targets, adjustable daily caps, and catch-up pacing.' },
+    local:      { icon: 'ph-folder-open',     label: 'Open a file',              text: 'Open .json question files from this computer. Works with no connection at all once loaded.' },
     psycho:     { icon: 'ph-lightning',       label: 'Mixed practice',           text: 'Draw from several chapters at once — closer to what the real paper feels like.' },
-    library:    { icon: 'ph-books',           label: 'My library',               text: 'Your notes and the questions you starred, in one searchable place. Missed questions are in Weak spots.' },
+    library:    { icon: 'ph-books',           label: 'Study library',            text: 'Model PDFs, objective & subjective Q&As, your notes and starred questions in one searchable place.' },
     wrong:      { icon: 'ph-target',          label: 'Weak spots',               text: 'Your missed questions, grouped four ways. Due now is the default — nothing else needs your attention today.' },
     progress:   { icon: 'ph-chart-bar',       label: 'Your progress',            text: 'Accuracy, heatmap and coverage in one place. Switch tabs to change the view.' },
     offline:    { icon: 'ph-download-simple', label: 'Downloads',                text: 'Save question sets to this device so they open during load-shedding or with no signal.' },
@@ -49,28 +49,24 @@
   /* kind:'count' → numeric badge (id kept so HOME.updateBadges() can fill it)
      kind:'hint'  → second line under the label (filled by SB_HINTS / WEEKLY) */
   const GROUPS = [
-    { key: 'practice', label: 'Practice', tab: 'study', items: [
+    { key: 'practice', label: 'Study & Exams', tab: 'study', items: [
       { view: 'online', sub: 'Work through a subtopic' },
       { view: 'sprint', sub: 'Daily targets & timetable' },
       { view: 'psycho', sub: 'Several chapters at once' },
       { view: 'subj-qotd', sub: 'Daily MCQ, paper & hourly', hint: { id: 'subj-qotd-hint', text: 'Tap to begin' }, badge: { id: 'subj-qotd-badge', cls: 'amb', text: 'New', hidden: true } },
       { view: 'weekly', sub: 'One graded attempt', hint: { id: 'weekly-hint', text: 'No sets yet' }, badge: { id: 'weekly-badge', cls: 'amb', text: 'Live', hidden: true } }
     ]},
-    { key: 'written', label: 'Written answers', tab: 'subjective', items: [
-      { view: 'subj-exam', sub: '100 marks, three hours' },
-      { view: 'subj-list', sub: 'The whole written bank' },
-      { view: 'studydocs', sub: 'PDFs from your teacher', count: { id: 'sdc', cls: 'ok', hidden: true } },
-      { view: 'qna', sub: 'One PDF per question' },
-      { view: 'subj-mine', sub: 'What you sent, and your score', hint: { id: 'subj-mine-hint', text: 'Nothing submitted yet' }, badge: { id: 'subj-mine-badge', cls: '', text: '0', hidden: true } }
+    { key: 'review', label: 'Written, Library & Review', tab: 'progress', items: [
+      { view: 'subj-exam', tab: 'subjective', sub: '100 marks, three hours' },
+      { view: 'subj-list', tab: 'subjective', sub: 'The whole written bank' },
+      { view: 'subj-mine', tab: 'subjective', sub: 'What you sent, and your score', hint: { id: 'subj-mine-hint', text: 'Nothing submitted yet' }, badge: { id: 'subj-mine-badge', cls: '', text: '0', hidden: true } },
+      { view: 'wrong', label: 'Weak spots', icon: 'ph-target', tab: 'progress', sub: 'What to work on next', count: { id: 'wrc', cls: '' } },
+      { view: 'library', label: 'Study library', icon: 'ph-books', tab: 'progress', sub: 'PDFs, worked Q&As, notes & saved', count: { id: 'bkc', cls: 'ok' } },
+      { view: 'progress', tab: 'progress', sub: 'Accuracy, heatmap, coverage' }
     ]},
-    { key: 'review', label: 'Review & progress', tab: 'progress', items: [
-      { view: 'wrong', label: 'Weak spots', icon: 'ph-target', sub: 'What to work on next', count: { id: 'wrc', cls: '' } },
-      { view: 'library', sub: 'Notes and saved questions', count: { id: 'bkc', cls: 'ok' } },
-      { view: 'progress', sub: 'Accuracy, heatmap, coverage' }
-    ]},
-    { key: 'tools', label: 'Tools', tab: 'more', items: [
+    { key: 'tools', label: 'Sync & Setup', tab: 'more', items: [
       { view: 'offline', label: 'Downloads', sub: 'Offline sets & local files' },
-      { view: 'data', sub: 'Export, Drive & settings' },
+      { view: 'data', sub: 'Export, Drive & reset center' },
       { view: 'tutorial', label: 'How this works', icon: 'ph-question', sub: 'A short tour', special: 'tutorial' }
     ]}
   ];
@@ -96,7 +92,7 @@
   }));
 
   const ALL = GROUPS.reduce(
-    (a, g) => a.concat(g.items.map(it => Object.assign({ group: g.key, tab: g.tab }, it))),
+    (a, g) => a.concat(g.items.map(it => Object.assign({ group: g.key, tab: it.tab || g.tab }, it))),
     []
   );
 
@@ -228,14 +224,14 @@
   function sheet(tab) {
     const t = TABS[tab];
     if (!t) return null;
-    const gs = GROUPS.filter(g => g.tab === tab);
+    const sections = GROUPS.map(g => ({
+      label: T(g.label),
+      items: g.items.filter(it => (it.tab || g.tab) === tab)
+    })).filter(s => s.items.length > 0);
     return {
       title: T(t.title),
       icon: t.icon,
-      sections: gs.map(g => ({
-        label: gs.length > 1 ? T(g.label) : '',
-        items: g.items
-      }))
+      sections: sections.length === 1 ? [{ label: '', items: sections[0].items }] : sections
     };
   }
 
@@ -243,8 +239,13 @@
   const VIEW_TAB = {
     home: 'bn-home',
     local: 'bn-more',
-    timetable: 'bn-progress',
+    timetable: 'bn-study',
     bookmarks: 'bn-progress',
+    studydocs: 'bn-progress',
+    qna: 'bn-progress',
+    'obj-qna': 'bn-progress',
+    'objective-qna': 'bn-progress',
+    pdfs: 'bn-progress',
     hourly: 'bn-study'
   };
   ALL.forEach(it => {

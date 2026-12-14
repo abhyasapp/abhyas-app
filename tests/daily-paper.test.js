@@ -14,16 +14,16 @@ const SETUP = `
     options: ['A', 'B', 'C', 'D'],
     correct: i % 4,
     explain: 'Because.',
-    lv: i < 50 ? 'level7' : 'gk',
-    ch: i < 50 ? '1' : '1'
+    lv: i < 50 ? 'level7' : i < 75 ? 'iq' : 'gk',
+    ch: '1'
   }));
   S.online = true; S.forcedOffline = false;
   QDB.get = async () => null;
   QDB.set = async () => true;
   QUIZ._showLoader = () => {};
   QUIZ._hideLoader = () => {};
-  QUIZ.startWith = (qs, mode, title, scope) => { window.__started = { n: qs.length, mode, title, scope, firstLv: qs[0] && qs[0].lv, via: 'startWith' }; };
-  QUIZ._doStart = (qs, mode, title, fresh, scope) => { window.__started = { n: qs.length, mode, title, scope, firstLv: qs[0] && qs[0].lv, via: '_doStart' }; };
+  QUIZ.startWith = (qs, mode, title, scope) => { window.__started = { n: qs.length, mode, title, scope, firstLv: qs[0] && qs[0].lv, lvs: qs.map(q => q.lv), via: 'startWith' }; };
+  QUIZ._doStart = (qs, mode, title, fresh, scope) => { window.__started = { n: qs.length, mode, title, scope, firstLv: qs[0] && qs[0].lv, lvs: qs.map(q => q.lv), via: '_doStart' }; };
 `;
 
 describe('the day’s 100-mark paper is one file (3.01)', () => {
@@ -41,7 +41,7 @@ describe('the day’s 100-mark paper is one file (3.01)', () => {
     expect(await p.ev(`SYLLABUS_MOCK._dateKey(new Date(Date.UTC(2026,11,10,18,15)))`)).toBe('2026-12-11');
   });
 
-  it('starts from one file instead of reading every set', async () => {
+  it('starts from one file and partitions questions into 3 pages (GK -> IQ -> Technicals)', async () => {
     await p.ev(SETUP);
     await p.ev(`
       QUIZ._fetchFromCDN = async (id) => { window.__fetched.push(id); return window.__paper; };
@@ -54,12 +54,57 @@ describe('the day’s 100-mark paper is one file (3.01)', () => {
     expect(started.n).toBe(100);
     expect(started.mode).toBe('exam');
     expect(started.scope.loksewaMock).toBe(true);
+    expect(started.scope.pageMode).toBe('free');
     expect(started.scope.timeLimitSec).toBe(5400);
     expect(started.title).toContain('Daily 100-mark Loksewa paper');
     // The whole paper starts: no "how many questions" picker above 20.
     expect(started.via).toBe('_doStart');
-    // The level each question came from survives, so the results can group by it.
-    expect(started.firstLv).toBe('level7');
+    // Strictly bucketed GK (0..24) -> IQ (25..49) -> Technicals (50..99).
+    expect(started.firstLv).toBe('gk');
+    expect(started.lvs[24]).toBe('gk');
+    expect(started.lvs[25]).toBe('iq');
+    expect(started.lvs[49]).toBe('iq');
+    expect(started.lvs[50]).toBe('level7');
+    expect(started.scope.sections.map(s => s.key)).toEqual(['gk', 'iq', 'tech']);
+    expect(started.scope.sections.map(s => s.count)).toEqual([25, 25, 50]);
+  });
+
+  it('renders 3-page navigation tabs and bottom pager and switches pages cleanly', async () => {
+    const fresh = await bootPage(ROOT, 'user.html', { fetchReply: () => '[]' });
+    try {
+      const out = await fresh.ev(`(async () => {
+        const paper = [
+          { uid: 'g1', q: 'GK 1', options: ['A', 'B'], correct: 0, lv: 'gk' },
+          { uid: 'i1', q: 'IQ 1', options: ['A', 'B'], correct: 0, lv: 'iq' },
+          { uid: 't1', q: 'Tech 1', options: ['A', 'B'], correct: 0, lv: 'level7' }
+        ];
+        const part = partitionDailyPaperQuestions(paper);
+        QUIZ._doStart(part.questions, 'exam', 'Daily 3-Page Test', true, {
+          loksewaMock: true, dailyPaper: true, timeLimitSec: 5400,
+          pageMode: 'free', sections: part.sections
+        });
+        await new Promise(r => requestAnimationFrame(() => setTimeout(r, 20)));
+        const visOn = () => Array.from(document.querySelectorAll('#ex-qs .eqc')).map(el => !el.hidden);
+        const p1 = { idx: S.quiz.sectionIdx, vis: visOn(), footer: document.getElementById('ex-page-footer').textContent };
+        QUIZ.switchPage(1);
+        const p2 = { idx: S.quiz.sectionIdx, vis: visOn(), footer: document.getElementById('ex-page-footer').textContent };
+        QUIZ.goTo(2);
+        const p3 = { idx: S.quiz.sectionIdx, vis: visOn(), tabs: document.querySelectorAll('.ex-page-tab').length };
+        QUIZ._stopTimer();
+        return { p1, p2, p3 };
+      })()`);
+      expect(out.p1.idx).toBe(0);
+      expect(out.p1.vis).toEqual([true, false, false]);
+      expect(out.p1.footer).toContain('Page 1 of 3');
+      expect(out.p2.idx).toBe(1);
+      expect(out.p2.vis).toEqual([false, true, false]);
+      expect(out.p2.footer).toContain('Page 2 of 3');
+      expect(out.p3.idx).toBe(2);
+      expect(out.p3.vis).toEqual([false, false, true]);
+      expect(out.p3.tabs).toBe(3);
+    } finally {
+      await fresh.close();
+    }
   });
 
   it('uses yesterday’s paper when today’s is not out yet', async () => {
@@ -103,6 +148,7 @@ describe('the day’s 100-mark paper is one file (3.01)', () => {
     await p.ev('SYLLABUS_MOCK.start()');
     const started = await p.ev('window.__started');
     expect(started.n).toBe(100);
+    expect(started.firstLv).toBe('gk');
     expect(await p.ev('window.__fetched.length')).toBe(2);   // today, then yesterday
   });
 

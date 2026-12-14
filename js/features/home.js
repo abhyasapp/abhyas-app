@@ -7,10 +7,10 @@ const HOME = {
          (js/features/home-hero.js); this only refreshes the numbers that live
          in other cards. */
       HOME.updateBadges();
+      HOME.renderQuotaBar();
       if (typeof EXAM_MODE !== 'undefined') EXAM_MODE.render();
       if (typeof STREAK !== 'undefined') STREAK.renderBar();
       HOME.renderRecent();
-      HOME.tickClock();
 
       if(typeof WEEKLY!=='undefined') WEEKLY._renderHomeCard();
       if(typeof SB_HINTS!=='undefined') SB_HINTS.refresh();
@@ -22,14 +22,37 @@ const HOME = {
     }
   },
 
+  renderQuotaBar(){
+    const el = document.getElementById('trial-quota-bar');
+    if (!el) return;
+    if (typeof ACCESS_GATE === 'undefined' || !ACCESS_GATE.isTrial()) {
+      el.hidden = true;
+      el.innerHTML = '';
+      return;
+    }
+    const T = (s, p) => (typeof I18N !== 'undefined' && I18N.t) ? I18N.t(s, p) : s;
+    const u = ACCESS_GATE.usage();
+    const rem = ACCESS_GATE.remainingMcq();
+    const pdfUsed = Math.min(ACCESS_GATE.FREE_STUDY_PDFS, (u.studyDocIds || []).length);
+    el.hidden = false;
+    el.className = 'trial-bar';
+    el.innerHTML =
+      '<div class="trial-bar-main">' +
+        '<i class="ph ph-hourglass-medium" aria-hidden="true"></i>' +
+        '<span><b>' + esc(T('Trial plan (Limited)')) + '</b> · ' +
+          esc(rem + '/' + ACCESS_GATE.DAILY_MCQ_LIMIT + ' MCQs left today · ' +
+          ACCESS_GATE.FREE_SETS_PER_CHAPTER + ' sets/ch · ' +
+          pdfUsed + '/' + ACCESS_GATE.FREE_STUDY_PDFS + ' PDFs') +
+        '</span>' +
+      '</div>' +
+      '<a class="btn btn-sm btn-solid" href="index.html?pay=1">' + esc(T('Upgrade')) + '</a>';
+  },
+
   updateBadges(){
     const set = (id,v)=>{ const e=document.getElementById(id); if(e) e.textContent = v; };
     const dueWr = (typeof REV !== 'undefined' && REV.dueCount) ? REV.dueCount() : 0;
     set('bkc', S.bk.length); set('wrc', S.wr.length);
-    
-    const wrDueEl = document.getElementById('wrc-due');
-    if(wrDueEl) wrDueEl.textContent = dueWr;
-    
+
     const total = S.bk.length + dueWr;
     const bnBadge = document.getElementById('bn-badge');
     if(bnBadge){
@@ -38,9 +61,6 @@ const HOME = {
     }
     set('nav-bk-badge', S.bk.length);
     set('nav-wr-badge', S.wr.length);
-    
-    const oldDueBadge = document.getElementById('nav-wr-due-badge');
-    if(oldDueBadge){ oldDueBadge.textContent = dueWr; oldDueBadge.style.display = dueWr>0?'':'none'; }
   },
 
   /* A brand-new account: nothing answered and no chapter opened yet. */
@@ -52,41 +72,39 @@ const HOME = {
     } catch (e) { return false; }
   },
 
-  /* The rail's one progress surface: the three numbers a student checks, and
-     a way through to Progress for everything else. */
+  /* The rail's one standing surface: non-duplicate Gandaki readiness, due
+     reviews, and sessions this week — never repeating Hero accuracy/total. */
   renderTeaser(){
     const box = document.getElementById('home-teaser-body');
     if (!box) return;
     const p = (S.prog || {});
-    const total = Number(p.total) || 0;
-    const acc = total ? Math.round((Number(p.correct) || 0) / total * 100) : 0;
     const weekAgo = Date.now() - 7 * 86400000;
     const week = ((p.sessions) || []).filter(s => s && (Number(s.at) || 0) >= weekAgo).length;
+    const dueWr = (typeof REV !== 'undefined' && REV.dueCount) ? (REV.dueCount() || 0) : 0;
+    let projStr = '—';
+    try {
+      const rd = (typeof READINESS !== 'undefined' && READINESS.compute) ? READINESS.compute() : null;
+      if (rd && typeof rd.projectedMark === 'number') projStr = rd.projectedMark + '/100';
+      else if (rd && typeof rd.score === 'number') projStr = rd.score + '%';
+    } catch (e) { /* ignore */ }
     const T = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
     box.innerHTML =
       '<div class="teaser-grid">' +
-        '<div class="teaser-cell"><span class="n">' + acc + '%</span><span class="l">' + esc(T('accuracy')) + '</span></div>' +
-        '<div class="teaser-cell"><span class="n">' + total + '</span><span class="l">' + esc(T('questions answered')) + '</span></div>' +
+        '<div class="teaser-cell"><span class="n">' + esc(projStr) + '</span><span class="l">' + esc(T('projected mark')) + '</span></div>' +
+        '<div class="teaser-cell"><span class="n">' + dueWr + '</span><span class="l">' + esc(T('due today')) + '</span></div>' +
         '<div class="teaser-cell"><span class="n">' + week + '</span><span class="l">' + esc(T('sessions this week')) + '</span></div>' +
       '</div>';
   },
 
-  /* The main column is only the doorway card until there is something to
-     continue or a timed card to show. Mark the dashboard so CSS can size
-     that card against the rail instead of leaving a near-empty column, and
-     swap in the two-step setup card while the account has no history. */
+  /* The main column holds the guided loop and daily/timed cards. Mark the
+     dashboard fresh until the first session or opened chapter. */
   _markSparse(){
     const dash = document.querySelector('.home-dash');
     const main = dash && dash.querySelector('.home-main');
     if (!main) return;
-    /* Cards arrive inside the slot divs, and the hidden setup card still
-       matches a selector, so both are excluded from "there is work here". */
-    const cards = main.querySelectorAll('.card:not(.home-jump):not(.home-start)').length;
+    const cards = main.querySelectorAll('.card:not(.home-start)').length;
     const fresh = HOME._isNew();
     dash.classList.toggle('is-sparse', cards === 0);
-    /* One card leaves half the column white on a desktop; the doorway card
-       fills it. Two cards already do, and the doorways only repeat the
-       sidebar there. */
     dash.classList.toggle('has-work', cards >= 2);
     dash.classList.toggle('is-new', fresh);
     const setup = document.getElementById('home-start');
@@ -141,26 +159,15 @@ const HOME = {
         </div>`;
       }).join('');
     });
-  },
-
-  _clockTimer:null,
-  tickClock(){
-    if(HOME._clockTimer) clearInterval(HOME._clockTimer);
-    if(!document.getElementById('hclock') && !document.getElementById('h-session')) return;
-    
-    const tick = ()=>{
-      if (!document.body.contains(document.getElementById('hclock'))) {
-        if (HOME._clockTimer) { clearInterval(HOME._clockTimer); HOME._clockTimer = null; }
-        return;
-      }
-      const now = new Date();
-      const cl = document.getElementById('hclock'); if(cl) cl.textContent = fmtTime(now);
-      const dt = document.getElementById('hdate');   if(dt) dt.textContent = fmtDate(now,{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-      if(typeof TT !== 'undefined') TT.renderCurrentSessionWidget('h-session');
-    };
-    tick();
-    HOME._clockTimer = setInterval(tick, 1000);
   }
 };
+
+if (typeof document !== 'undefined' && document.addEventListener) {
+  const _refreshHomeStanding = () => {
+    try { HOME.renderTeaser(); HOME.updateBadges(); } catch (e) { /* ignore */ }
+  };
+  document.addEventListener('abhyas:progress', _refreshHomeStanding);
+  document.addEventListener('abhyas:progress-updated', _refreshHomeStanding);
+}
 
 window.HOME = HOME;

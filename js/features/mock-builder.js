@@ -1,5 +1,5 @@
 // js/features/mock-builder.js — Custom multi-section timed mock paper builder.
-// Integrates with PSY view (#view-psycho) and QUIZ sectioned exam mode.
+// Lives in Full paper -> Objective (#view-subj-exam #fp-panel-objective) and feeds QUIZ sectioned exam mode.
 
 (function () {
   'use strict';
@@ -15,51 +15,70 @@
     if (typeof ChapterData === 'undefined') return [];
     const chs = ChapterData.chapters(lv) || {};
     return Object.keys(chs)
-      .filter(ch => ChapterData.fileCount(lv, ch) > 0)
+      .filter(ch => (typeof ChapterData.fileCount === 'function'
+        ? ChapterData.fileCount(lv, ch)
+        : (typeof ChapterData.chapterFileRefs === 'function' ? ChapterData.chapterFileRefs(lv, ch).length : 1)) > 0)
       .map(ch => ({ lv, ch, name: chs[ch] }));
-  }
-
-  function defaultSections() {
-    const l7 = chaptersByLevel('level7');
-    const l5 = chaptersByLevel('level5');
-    const gk = chaptersByLevel('gk');
-    const half = Math.max(1, Math.ceil(l7.length / 2));
-    return [
-      {
-        id: nextId(),
-        title: 'Section A — Core Civil',
-        chapters: l7.slice(0, half).map(x => x.lv + ':' + x.ch),
-        count: 25,
-        mins: 22
-      },
-      {
-        id: nextId(),
-        title: 'Section B — Applied & Design',
-        chapters: l7.slice(half).concat(l5.slice(0, 4)).map(x => x.lv + ':' + x.ch),
-        count: 25,
-        mins: 23
-      },
-      {
-        id: nextId(),
-        title: 'Section C — GK & Aptitude',
-        chapters: gk.map(x => x.lv + ':' + x.ch),
-        count: 20,
-        mins: 15
-      }
-    ];
   }
 
   window.MOCK_BUILDER = {
     _sections: null,
     _pool: 'all', // 'all' | 'unseen' | 'missed'
     _negMark: true,
-    _title: 'Custom Mock Paper',
+    _title: '',
     _expanded: null,
+    _activePreset: 'koshi',
+
+    _syncAutoChapters() {
+      if (!Array.isArray(this._sections)) return;
+      this._sections.forEach(s => {
+        if (s && Array.isArray(s._autoLevels) && !s.chapters.length) {
+          const picked = [];
+          s._autoLevels.forEach(lv => {
+            chaptersByLevel(lv).forEach(x => picked.push(x.lv + ':' + x.ch));
+          });
+          if (picked.length) s.chapters = picked;
+        }
+      });
+    },
+
+    _buildPreset(name) {
+      if (name === 'koshi') {
+        const l7 = chaptersByLevel('level7');
+        const gk = chaptersByLevel('gk');
+        this._activePreset = 'koshi';
+        this._title = 'Koshi Civil Paper I (90 L7 + 10 GK)';
+        this._negMark = true;
+        this._sections = [
+          { id: nextId(), title: 'Level 7 — Civil Technicals', _autoLevels: ['level7'], chapters: l7.map(x => x.lv + ':' + x.ch), count: 90, mins: 81 },
+          { id: nextId(), title: 'General Knowledge (GK)', _autoLevels: ['gk'], chapters: gk.map(x => x.lv + ':' + x.ch), count: 10, mins: 9 }
+        ];
+        this._expanded = null;
+        return true;
+      }
+      if (name === 'sangh') {
+        const gk = chaptersByLevel('gk');
+        const iq = chaptersByLevel('iq');
+        const l7 = chaptersByLevel('level7');
+        this._activePreset = 'sangh';
+        this._title = 'Sangh Paper I (GK 25 · IQ 25 · Tech 50)';
+        this._negMark = true;
+        this._sections = [
+          { id: nextId(), title: 'Page 1 · GK', _autoLevels: ['gk'], chapters: gk.map(x => x.lv + ':' + x.ch), count: 25, mins: 22 },
+          { id: nextId(), title: 'Page 2 · IQ', _autoLevels: ['iq'], chapters: iq.map(x => x.lv + ':' + x.ch), count: 25, mins: 23 },
+          { id: nextId(), title: 'Page 3 · Technicals (Level 7)', _autoLevels: ['level7'], chapters: l7.map(x => x.lv + ':' + x.ch), count: 50, mins: 45 }
+        ];
+        this._expanded = null;
+        return true;
+      }
+      return false;
+    },
 
     _ensureInit() {
-      if (!this._sections) {
-        this._sections = defaultSections();
-        if (this._sections[0]) this._expanded = this._sections[0].id;
+      if (this._sections === null) {
+        this._buildPreset('koshi');
+      } else {
+        this._syncAutoChapters();
       }
     },
 
@@ -75,37 +94,13 @@
     },
 
     loadTemplate(name) {
-      if (name === 'loksewa100') {
-        const l7 = chaptersByLevel('level7');
-        const gk = chaptersByLevel('gk');
-        const iq = chaptersByLevel('iq');
-        const half = Math.max(1, Math.ceil(l7.length / 2));
-        this._title = 'Gandaki Civil First (Paper I · 100m)';
-        this._negMark = true;
-        this._sections = [
-          { id: nextId(), title: 'Part I-A — General Awareness (25m)', chapters: gk.map(x => x.lv + ':' + x.ch), count: 25, mins: 22 },
-          { id: nextId(), title: 'Part I-B — General Ability / IQ (25m)', chapters: iq.map(x => x.lv + ':' + x.ch), count: 25, mins: 23 },
-          { id: nextId(), title: 'Part II-A — Civil Technical Group A (25m)', chapters: l7.slice(0, half).map(x => x.lv + ':' + x.ch), count: 25, mins: 22 },
-          { id: nextId(), title: 'Part II-B — Civil Technical Group B (25m)', chapters: l7.slice(half).map(x => x.lv + ':' + x.ch), count: 25, mins: 23 }
-        ];
-        this._expanded = null;
-        this.render();
-        return;
-      }
-      if (name === 'sprint30') {
-        const l7 = chaptersByLevel('level7');
-        const gk = chaptersByLevel('gk');
-        this._title = 'Quick 2-Section Sprint';
-        this._sections = [
-          { id: nextId(), title: 'Technical Focus', chapters: l7.slice(0, 8).map(x => x.lv + ':' + x.ch), count: 20, mins: 18 },
-          { id: nextId(), title: 'GK Rapid Check', chapters: gk.map(x => x.lv + ':' + x.ch), count: 10, mins: 8 }
-        ];
-        this._expanded = null;
+      if (this._buildPreset(name)) {
         this.render();
         return;
       }
       const saved = this._loadPresets().find(p => p.id === name);
       if (saved) {
+        this._activePreset = saved.id;
         this._title = saved.title || 'Custom Mock';
         this._negMark = !!saved.negMark;
         this._pool = saved.pool || 'all';
@@ -117,6 +112,10 @@
 
     savePreset() {
       this._ensureInit();
+      if (!this._sections.length) {
+        if (typeof toast === 'function') toast(MB_T('Add at least 1 section before saving a template.'));
+        return;
+      }
       const presets = this._loadPresets();
       const id = 'p_' + Date.now();
       const label = (this._title || 'Custom Mock').trim();
@@ -135,6 +134,15 @@
     deletePreset(id) {
       const next = this._loadPresets().filter(p => p.id !== id);
       this._savePresets(next);
+      if (this._activePreset === id) this._activePreset = '';
+      this.render();
+    },
+
+    clearAll() {
+      this._sections = [];
+      this._title = '';
+      this._activePreset = '';
+      this._expanded = null;
       this.render();
     },
 
@@ -145,10 +153,11 @@
         return;
       }
       const id = nextId();
+      this._activePreset = '';
       this._sections.push({
         id,
         title: 'Section ' + String.fromCharCode(65 + this._sections.length),
-        chapters: chaptersByLevel('level7').slice(0, 4).map(x => x.lv + ':' + x.ch),
+        chapters: [],
         count: 20,
         mins: 18
       });
@@ -158,8 +167,9 @@
 
     removeSection(id) {
       this._ensureInit();
-      if (this._sections.length <= 1) return;
+      this._activePreset = '';
       this._sections = this._sections.filter(s => s.id !== id);
+      if (this._expanded === id) this._expanded = null;
       this.render();
     },
 
@@ -173,8 +183,8 @@
       const s = this._sections.find(x => x.id === id);
       if (!s) return;
       if (field === 'title') s.title = String(val || '').slice(0, 60);
-      else if (field === 'count') s.count = Math.max(5, Math.min(80, parseInt(val, 10) || 10));
-      else if (field === 'mins') s.mins = Math.max(3, Math.min(120, parseInt(val, 10) || 10));
+      else if (field === 'count') s.count = Math.max(5, Math.min(100, parseInt(val, 10) || 10));
+      else if (field === 'mins') s.mins = Math.max(3, Math.min(180, parseInt(val, 10) || 10));
       this._updateTotals();
     },
 
@@ -182,6 +192,7 @@
       this._ensureInit();
       const s = this._sections.find(x => x.id === id);
       if (!s) return;
+      delete s._autoLevels;
       const set = new Set(s.chapters);
       if (on) set.add(key); else set.delete(key);
       s.chapters = [...set];
@@ -192,6 +203,7 @@
       this._ensureInit();
       const s = this._sections.find(x => x.id === id);
       if (!s) return;
+      delete s._autoLevels;
       const items = chaptersByLevel(lv).map(x => x.lv + ':' + x.ch);
       s.chapters = items;
       this.render();
@@ -201,6 +213,7 @@
       this._ensureInit();
       const s = this._sections.find(x => x.id === id);
       if (!s) return;
+      delete s._autoLevels;
       s.chapters = [];
       this.render();
     },
@@ -228,53 +241,58 @@
       const totalQ = this._sections.reduce((n, s) => n + (Number(s.count) || 0), 0);
       const totalM = this._sections.reduce((n, s) => n + (Number(s.mins) || 0), 0);
 
-      const secHtml = this._sections.map((s, idx) => {
-        const open = this._expanded === s.id;
-        const chPickHtml = !open ? '' : allLvs.map(([lv, lvLbl]) => {
-          const list = chaptersByLevel(lv);
-          if (!list.length) return '';
-          const set = new Set(s.chapters);
-          return '<div class="mb-lv-group">' +
-            '<div class="mb-lv-hd"><span>' + esc(lvLbl) + '</span>' +
-              '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.pickGroup(\'' + s.id + '\',\'' + lv + '\')">' + esc(MB_T('Select level')) + '</button>' +
+      const secHtml = this._sections.length
+        ? this._sections.map((s, idx) => {
+          const open = this._expanded === s.id;
+          const chPickHtml = !open ? '' : allLvs.map(([lv, lvLbl]) => {
+            const list = chaptersByLevel(lv);
+            if (!list.length) return '';
+            const set = new Set(s.chapters);
+            return '<div class="mb-lv-group">' +
+              '<div class="mb-lv-hd"><span>' + esc(lvLbl) + '</span>' +
+                '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.pickGroup(\'' + s.id + '\',\'' + lv + '\')">' + esc(MB_T('Select level')) + '</button>' +
+              '</div>' +
+              '<div class="mb-ch-chips">' +
+                list.map(c => {
+                  const key = c.lv + ':' + c.ch;
+                  const chk = set.has(key);
+                  return '<label class="mb-ch-opt' + (chk ? ' is-on' : '') + '">' +
+                    '<input type="checkbox" ' + (chk ? 'checked ' : '') + 'data-on-change="MOCK_BUILDER.toggleChapter(\'' + s.id + '\',\'' + escAttrJs(key) + '\',this.checked)">' +
+                    '<span>' + esc(c.name) + '</span></label>';
+                }).join('') +
+              '</div></div>';
+          }).join('');
+
+          return '<div class="mb-sec-card">' +
+            '<div class="mb-sec-hd">' +
+              '<span class="mb-sec-num mono">' + (idx + 1) + '</span>' +
+              '<input type="text" class="input mb-sec-title" value="' + esc(s.title) + '" aria-label="Section title" data-on-input="MOCK_BUILDER.setField(\'' + s.id + '\',\'title\',this.value)">' +
+              '<label class="mb-num-lbl"><span>Q</span><input type="number" class="input mb-num" min="5" max="100" value="' + s.count + '" aria-label="Questions in section" data-on-change="MOCK_BUILDER.setField(\'' + s.id + '\',\'count\',this.value)"></label>' +
+              '<label class="mb-num-lbl"><span>Min</span><input type="number" class="input mb-num" min="3" max="180" value="' + s.mins + '" aria-label="Minutes for section" data-on-change="MOCK_BUILDER.setField(\'' + s.id + '\',\'mins\',this.value)"></label>' +
+              '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.toggleExpand(\'' + s.id + '\')" aria-expanded="' + open + '">' +
+                '<i class="ph ' + (open ? 'ph-caret-up' : 'ph-sliders-horizontal') + '"></i> ' + s.chapters.length + ' ' + esc(MB_T('ch')) +
+              '</button>' +
+              '<button type="button" class="ib" data-on-click="MOCK_BUILDER.removeSection(\'' + s.id + '\')" aria-label="' + esc(MB_T('Remove section')) + '"><i class="ph ph-trash"></i></button>' +
             '</div>' +
-            '<div class="mb-ch-chips">' +
-              list.map(c => {
-                const key = c.lv + ':' + c.ch;
-                const chk = set.has(key);
-                return '<label class="mb-ch-opt' + (chk ? ' is-on' : '') + '">' +
-                  '<input type="checkbox" ' + (chk ? 'checked ' : '') + 'data-on-change="MOCK_BUILDER.toggleChapter(\'' + s.id + '\',\'' + escAttrJs(key) + '\',this.checked)">' +
-                  '<span>' + esc(c.name) + '</span></label>';
-              }).join('') +
-            '</div></div>';
-        }).join('');
+            (open ? '<div class="mb-sec-body">' +
+              '<div class="mb-sec-tools"><span class="t-cap">' + esc(MB_T('Pick chapters included in this section:')) + '</span>' +
+                '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.clearChapters(\'' + s.id + '\')">' + esc(MB_T('Clear')) + '</button></div>' +
+              chPickHtml + '</div>' : '') +
+          '</div>';
+        }).join('')
+        : '<div class="mb-empty">' +
+            '<p class="mb-empty-t">' + esc(MB_T('Your objective mock paper starts blank')) + '</p>' +
+            '<p class="t-foot">' + esc(MB_T('Add sections below to choose chapters, question counts and timers, or pick Koshi (Default) or Sangh above.')) + '</p>' +
+          '</div>';
 
-        return '<div class="mb-sec-card">' +
-          '<div class="mb-sec-hd">' +
-            '<span class="mb-sec-num mono">' + (idx + 1) + '</span>' +
-            '<input type="text" class="input mb-sec-title" value="' + esc(s.title) + '" aria-label="Section title" data-on-input="MOCK_BUILDER.setField(\'' + s.id + '\',\'title\',this.value)">' +
-            '<label class="mb-num-lbl"><span>Q</span><input type="number" class="input mb-num" min="5" max="80" value="' + s.count + '" aria-label="Questions in section" data-on-change="MOCK_BUILDER.setField(\'' + s.id + '\',\'count\',this.value)"></label>' +
-            '<label class="mb-num-lbl"><span>Min</span><input type="number" class="input mb-num" min="3" max="120" value="' + s.mins + '" aria-label="Minutes for section" data-on-change="MOCK_BUILDER.setField(\'' + s.id + '\',\'mins\',this.value)"></label>' +
-            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.toggleExpand(\'' + s.id + '\')" aria-expanded="' + open + '">' +
-              '<i class="ph ' + (open ? 'ph-caret-up' : 'ph-sliders-horizontal') + '"></i> ' + s.chapters.length + ' ' + esc(MB_T('ch')) +
-            '</button>' +
-            (this._sections.length > 1
-              ? '<button type="button" class="ib" data-on-click="MOCK_BUILDER.removeSection(\'' + s.id + '\')" aria-label="' + esc(MB_T('Remove section')) + '"><i class="ph ph-trash"></i></button>'
-              : '') +
-          '</div>' +
-          (open ? '<div class="mb-sec-body">' +
-            '<div class="mb-sec-tools"><span class="t-cap">' + esc(MB_T('Pick chapters included in this section:')) + '</span>' +
-              '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.clearChapters(\'' + s.id + '\')">' + esc(MB_T('Clear')) + '</button></div>' +
-            chPickHtml + '</div>' : '') +
-        '</div>';
-      }).join('');
-
+      const koshiOn = this._activePreset === 'koshi';
+      const sanghOn = this._activePreset === 'sangh';
       const presetButtons =
-        '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.loadTemplate(\'loksewa100\')">Loksewa 100 (4 sections)</button>' +
-        '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.loadTemplate(\'sprint30\')">30Q Sprint (2 sections)</button>' +
+        '<button type="button" id="mb-preset-koshi" class="btn btn-sm ' + (koshiOn ? 'btn-solid' : 'btn-quiet') + '" data-on-click="MOCK_BUILDER.loadTemplate(\'koshi\')">' + esc(MB_T('Koshi (Default · 90 L7 + 10 GK)')) + '</button>' +
+        '<button type="button" id="mb-preset-sangh" class="btn btn-sm ' + (sanghOn ? 'btn-solid' : 'btn-quiet') + '" data-on-click="MOCK_BUILDER.loadTemplate(\'sangh\')">' + esc(MB_T('Sangh (Daily 3-page · 25 GK + 25 IQ + 50 Tech)')) + '</button>' +
         presets.map(p =>
           '<span class="mb-preset-chip">' +
-            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.loadTemplate(\'' + escAttrJs(p.id) + '\')">' + esc(p.title) + '</button>' +
+            '<button type="button" class="btn btn-sm ' + (this._activePreset === p.id ? 'btn-solid' : 'btn-quiet') + '" data-on-click="MOCK_BUILDER.loadTemplate(\'' + escAttrJs(p.id) + '\')">' + esc(p.title) + '</button>' +
             '<button type="button" class="ib" data-on-click="MOCK_BUILDER.deletePreset(\'' + escAttrJs(p.id) + '\')" aria-label="Delete saved template"><i class="ph ph-x"></i></button>' +
           '</span>'
         ).join('');
@@ -282,14 +300,16 @@
       host.innerHTML =
         '<div class="card mb-card" id="mock-builder-card">' +
           '<div class="card-hd">' +
-            '<h3><i class="ph ph-exam"></i> ' + esc(MB_T('Custom mock paper builder')) + '</h3>' +
+            '<h3><i class="ph ph-exam"></i> ' + esc(MB_T('Custom objective mock builder')) + '</h3>' +
             '<span class="t-cap mono" id="mb-summary">' + MB_T('{s} sections · {q} questions · {m} min', { s: this._sections.length, q: totalQ, m: totalM }) + '</span>' +
           '</div>' +
-          '<p class="t-foot mb3">' + esc(MB_T('Build an exam with sequential section timers. When one section clock hits zero, the paper locks that section and moves to the next.')) + '</p>' +
+          '<p class="t-foot mb3">' + esc(sanghOn
+            ? MB_T('Uses the 3-page Daily Question layout (Page 1 GK · Page 2 IQ · Page 3 Technicals) with free switching between pages on one shared timer.')
+            : MB_T('Build an objective MCQ paper with sequential section timers. When one section clock hits zero, the paper locks that section and moves to the next.')) + '</p>' +
           '<div class="bg mb3 mb-presets">' + presetButtons + '</div>' +
           '<div class="fld-row mb3">' +
             '<div class="sf u-mb-0"><label for="mb-title-inp">' + esc(MB_T('Paper title')) + '</label>' +
-              '<input type="text" class="input" id="mb-title-inp" value="' + esc(this._title) + '" data-on-input="MOCK_BUILDER.setPaperTitle(this.value)"></div>' +
+              '<input type="text" class="input" id="mb-title-inp" value="' + esc(this._title) + '" placeholder="' + esc(MB_T('e.g. Loksewa Civil Paper I')) + '" data-on-input="MOCK_BUILDER.setPaperTitle(this.value)"></div>' +
             '<div class="sf u-mb-0"><label for="mb-pool-sel">' + esc(MB_T('Question pool')) + '</label>' +
               '<select class="select" id="mb-pool-sel" data-on-change="MOCK_BUILDER.setPool(this.value)">' +
                 '<option value="all"' + (this._pool === 'all' ? ' selected' : '') + '>' + esc(MB_T('All available questions')) + '</option>' +
@@ -300,18 +320,23 @@
           '<div class="mb-sections stack2 mb3">' + secHtml + '</div>' +
           '<div class="bg mb3">' +
             '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.addSection()"><i class="ph ph-plus"></i> ' + esc(MB_T('Add section')) + '</button>' +
-            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.savePreset()"><i class="ph ph-floppy-disk"></i> ' + esc(MB_T('Save template')) + '</button>' +
+            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.savePreset()"' + (this._sections.length ? '' : ' disabled') + '><i class="ph ph-floppy-disk"></i> ' + esc(MB_T('Save template')) + '</button>' +
+            (this._sections.length ? '<button type="button" class="btn btn-sm btn-quiet" data-on-click="MOCK_BUILDER.clearAll()"><i class="ph ph-eraser"></i> ' + esc(MB_T('Clear paper')) + '</button>' : '') +
           '</div>' +
           '<label class="u-toggle-row-sm mb3" for="mb-neg-toggle">' +
             '<span class="t-callout u-flex-1">' + esc(MB_T('Apply Loksewa negative marking (+1 correct, −0.20 wrong)')) + '</span>' +
             '<input type="checkbox" id="mb-neg-toggle"' + (this._negMark ? ' checked' : '') + ' data-on-change="MOCK_BUILDER.setNeg(this.checked)">' +
           '</label>' +
-          '<button type="button" class="btn btn-solid btn-lg btn-blk" data-on-click="MOCK_BUILDER.start()"><i class="ph ph-timer"></i> ' + esc(MB_T('Start timed mock paper')) + '</button>' +
+          '<button type="button" class="btn btn-solid btn-lg btn-blk" data-on-click="MOCK_BUILDER.start()"' + (this._sections.length ? '' : ' disabled') + '><i class="ph ph-timer"></i> ' + esc(MB_T('Start timed mock paper')) + '</button>' +
         '</div>';
     },
 
     async start() {
       this._ensureInit();
+      if (!this._sections.length) {
+        if (typeof toast === 'function') toast(MB_T('Add at least 1 section before starting.'));
+        return;
+      }
       const empty = this._sections.find(s => !s.chapters.length);
       if (empty) {
         if (typeof toast === 'function') toast(MB_T('Pick at least 1 chapter for {name}.', { name: empty.title }));
@@ -398,12 +423,40 @@
         return;
       }
 
+      if (typeof ACCESS_GATE !== 'undefined' && ACCESS_GATE.isTrial()) {
+        const cap = Math.min(ACCESS_GATE.FULL_PAPER_Q_CAP, ACCESS_GATE.remainingMcq());
+        if (cap <= 0) {
+          ACCESS_GATE.promptUpgrade('Your daily trial MCQ quota is finished. Upgrade for unlimited mock papers.');
+          return;
+        }
+        if (allQs.length > cap) {
+          allQs.length = cap;
+          if (builtSections.length) builtSections.length = 1;
+          if (builtSections[0]) builtSections[0].count = allQs.length;
+          if (typeof toast === 'function') toast(MB_T('Trial limit: capped at {n} questions.', { n: cap }), 3500);
+        }
+      }
+
+      const isSangh = this._activePreset === 'sangh';
+      const totalMins = this._sections.reduce((n, s) => n + (Number(s.mins) || 0), 0);
       const scope = {
         sessionKind: 'drill',
         loksewaMock: this._negMark,
+        pageMode: isSangh ? 'free' : undefined,
+        timeLimitSec: isSangh ? Math.max(60, Math.round(totalMins * 60)) : undefined,
         sections: builtSections
       };
       QUIZ._doStart(allQs, 'exam', this._title || 'Custom Mock Paper', false, scope);
     }
   };
+
+  try {
+    if (window.ChapterDataReady && typeof window.ChapterDataReady.then === 'function') {
+      window.ChapterDataReady.then(() => {
+        if (!window.MOCK_BUILDER || !Array.isArray(window.MOCK_BUILDER._sections)) return;
+        window.MOCK_BUILDER._syncAutoChapters();
+        if (document.getElementById('mock-builder-card')) window.MOCK_BUILDER.render();
+      }).catch(() => {});
+    }
+  } catch (e) { /* optional */ }
 })();

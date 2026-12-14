@@ -135,7 +135,10 @@ window.SYLLABUS_MOCK = {
       if (!loksewaGroupFor(scheme, ref.lv, ref.ch)) continue;
       try {
         const raw = await QUIZ._fetch(ref.fid, ref.key);
-        normQ(raw, ref.fid).forEach(q => pool.push({ q, lv: ref.lv, ch: ref.ch }));
+        normQ(raw, ref.fid).forEach(q => {
+          if (!q.lv) q.lv = ref.lv;
+          pool.push({ q, lv: ref.lv, ch: ref.ch });
+        });
       } catch (e) { window.warnCaught && window.warnCaught('js/features/syllabus.js', e); }
     }
     return pool;
@@ -190,11 +193,19 @@ window.SYLLABUS_MOCK = {
     if (shortfalls.length){
       toast('Short of questions for ' + shortfalls.map(s => s.name + ' (' + s.got + ' of ' + s.wanted + ')').join(', ') + '. Running a ' + qs.length + '-question paper.', 7000);
     }
+    const parted = (typeof partitionDailyPaperQuestions === 'function')
+      ? partitionDailyPaperQuestions(qs)
+      : { questions: qs, sections: [] };
+    qs = parted.questions;
+    const pages = Array.isArray(parted.sections) && parted.sections.length > 1 ? parted.sections : undefined;
+
     /* The paper is sat in full: the "how many questions" picker that startWith
        shows above 20 would cut a 100-mark paper to 20 and make the clock and the
        cut-off look easier than the exam. */
     const scope = {
       loksewaMock: true,
+      pageMode: pages ? 'free' : undefined,
+      sections: pages,
       timeLimitSec: LKS.minutes() * 60,
       /* Marks the session as the day's paper, so Progress can show the mark it
          earned and which subject pulled it down. */
@@ -219,7 +230,7 @@ window.SYLLABUS_MOCK = {
         '<div class="card-hd"><h3><i class="ph ph-note-pencil"></i> Today\u2019s ' + scheme.total + '-mark Loksewa paper</h3>' +
           '<span class="ctag ta">' + scheme.total + ' marks \u00b7 ' + LKS.minutes() + ' min</span></div>' +
         '<p class="t-foot" style="margin-bottom:var(--sp-3);line-height:1.55">' +
-          'Gandaki PPSC Civil First Paper I format (Pass: <b>40</b>, <b>\u22120.2</b> wrong, <b>0</b> blank, no calculator). Same paper all day; new one tomorrow.</p>' +
+          '3-page Gandaki PPSC Paper I format: <b>Page 1 GK</b> (25) \u00b7 <b>Page 2 IQ</b> (25) \u00b7 <b>Page 3 Technicals</b> (50). Pass: <b>40</b>, <b>\u22120.2</b> wrong, <b>0</b> blank. Same paper all day; new one tomorrow.</p>' +
         scheme.groups.map(g => '<div class="syl-row"><span class="syl-label">' + esc(g.name) + ' <span class="t-cap">(' + partOf(g) + ')</span></span><span class="syl-marks">' + g.marks + '</span></div>').join('') +
         '<button class="btn btn-solid btn-blk" style="margin-top:var(--sp-3)" data-on-click="SYLLABUS_MOCK.start()">' +
           '<i class="ph ph-play-circle"></i> Start today\u2019s paper</button>' +

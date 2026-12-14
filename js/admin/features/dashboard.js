@@ -151,7 +151,13 @@ const TRENDS = {
       ['Signups in last 30 days', t.periodSignups || 0],
       ['Payments approved in last 30 days', t.periodPaid || 0]
     ];
-    ADMIN.downloadCSV(ADMIN.toCSV(['Metric', 'Value'], rows), 'abhyas_business_report.csv');
+    const series = Array.isArray(this.last.series) ? this.last.series : [];
+    if (series.length) {
+      rows.push(['', '', '']);
+      rows.push(['Date (NPT)', 'New students', 'Payments approved']);
+      series.forEach(d => rows.push([d.date || '', Number(d.signups) || 0, Number(d.paid) || 0]));
+    }
+    ADMIN.downloadCSV(ADMIN.toCSV(['Metric / Date', 'Value / New students', 'Payments approved'], rows), 'abhyas_business_report.csv');
     TOAST.show('Business report downloaded', 'success');
   }
 };

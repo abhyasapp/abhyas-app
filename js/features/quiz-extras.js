@@ -137,7 +137,7 @@ window.RECOVERY = {
   async start(){
     const refs = this._strongFiles();
     if (!refs.length) { QUIZ.daily(); return; }
-    toast('Loading 5 gentle questions\u2026', 1500);
+    toast(typeof I18N !== 'undefined' ? I18N.t('Loading 5 gentle questions…') : 'Loading 5 gentle questions…', 1500);
     const all = [];
     for (const ref of refs.slice(0, 2)) {
       try {
@@ -178,7 +178,7 @@ window.QNCOPY = {
   },
   async copy(){
     const txt = this.text();
-    if (!txt) { toast('Nothing to copy yet', 1500); return; }
+    if (!txt) { toast(typeof I18N !== 'undefined' ? I18N.t('Nothing to copy yet') : 'Nothing to copy yet', 1500); return; }
     let ok = false;
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -247,7 +247,11 @@ window.READALOUD = {
             'data-on-click="POMODORO.togglePopover()" title="Focus timer (P)" aria-label="Toggle Pomodoro focus timer">' +
             '<i class="ph ph-timer"></i> <span id="fc-pomo-lbl">' + esc(pomoText) + '</span>' +
           '</button>'
-        : '');
+        : '') +
+      '<button type="button" class="tts-btn" id="fc-rp-btn" ' +
+        'data-on-click="ROUGHPAD.toggle()" title="Rough pad (S)" aria-label="Open quick rough pad">' +
+        '<i class="ph ph-pencil-line"></i> Rough pad' +
+      '</button>';
   },
   toggle(){
     if (!this.supported()) return;
@@ -326,9 +330,9 @@ window.COPY_EXPL = {
         btn.innerHTML = '<i class="ph ph-check"></i>';
         setTimeout(() => { btn.innerHTML = orig; }, 1200);
       }
-      if (typeof toast === 'function') toast('Explanation copied');
+      if (typeof toast === 'function') toast(typeof I18N !== 'undefined' ? I18N.t('Explanation copied') : 'Explanation copied');
     } catch(e){
-      if (typeof toast === 'function') toast('Could not copy \u2014 long-press the text instead');
+      if (typeof toast === 'function') toast(typeof I18N !== 'undefined' ? I18N.t('Could not copy — long-press the text instead') : 'Could not copy — long-press the text instead');
     }
   }
 };
@@ -662,5 +666,221 @@ window.QHIST = {
         'Seen ' + r.seen + '\u00d7 \u00b7 ' + r.correct + ' correct ' +
         '<b class="' + cls + '">(' + pct + '%)</b>' +
       '</div>';
+  }
+};
+
+function rpT(s){ return typeof I18N !== 'undefined' ? I18N.t(s) : s; }
+
+window.ROUGHPAD = {
+  _box: null,
+  _tab: 'sketch',
+  _tool: 'pen',
+  _strokes: [],
+  _notes: '',
+  _curStroke: null,
+  _drawing: false,
+
+  isOpen(){
+    return !!(this._box && !this._box.hidden);
+  },
+  toggle(){
+    if (this.isOpen()) this.close();
+    else this.open();
+  },
+  reset(){
+    this.close();
+    this._strokes = [];
+    this._notes = '';
+    this._curStroke = null;
+    this._drawing = false;
+    const ta = document.getElementById('rp-notes');
+    if (ta) ta.value = '';
+    this._redraw();
+  },
+  _ensureBox(){
+    if (this._box) return this._box;
+    const bg = document.createElement('div');
+    bg.id = 'roughpad-drawer';
+    bg.className = 'fd-bg';
+    bg.hidden = true;
+    bg.setAttribute('role', 'dialog');
+    bg.setAttribute('aria-modal', 'true');
+    bg.setAttribute('aria-label', rpT('Rough pad'));
+    bg.innerHTML =
+      '<div class="fd-sheet rp-sheet" data-on-click="event.stopPropagation()">' +
+        '<div class="fd-hd">' +
+          '<div class="fd-title-wrap"><i class="ph ph-pencil-line"></i><h3>' + esc(rpT('Rough pad')) + '</h3></div>' +
+          '<button type="button" class="mcl" data-on-click="ROUGHPAD.close()" aria-label="Close"><i class="ph ph-x"></i></button>' +
+        '</div>' +
+        '<div class="rp-tabs" role="tablist">' +
+          '<button type="button" class="rp-tab is-active" id="rp-tab-sketch" data-rp-tab="sketch" data-on-click="ROUGHPAD.setTab(\'sketch\')"><i class="ph ph-scribble-loop"></i> ' + esc(rpT('Sketch')) + '</button>' +
+          '<button type="button" class="rp-tab" id="rp-tab-notes" data-rp-tab="notes" data-on-click="ROUGHPAD.setTab(\'notes\')"><i class="ph ph-note-pencil"></i> ' + esc(rpT('Scratch notes')) + '</button>' +
+        '</div>' +
+        '<div class="rp-pane" id="rp-pane-sketch">' +
+          '<div class="rp-toolbar">' +
+            '<div class="rp-tool-group" role="group" aria-label="Drawing tool">' +
+              '<button type="button" class="btn btn-sm btn-solid" id="rp-tool-pen" data-on-click="ROUGHPAD.setTool(\'pen\')"><i class="ph ph-pen"></i> ' + esc(rpT('Pen')) + '</button>' +
+              '<button type="button" class="btn btn-sm btn-quiet" id="rp-tool-eraser" data-on-click="ROUGHPAD.setTool(\'eraser\')"><i class="ph ph-eraser"></i> ' + esc(rpT('Eraser')) + '</button>' +
+            '</div>' +
+            '<div class="rp-tool-group">' +
+              '<button type="button" class="btn btn-sm btn-quiet" id="rp-undo" data-on-click="ROUGHPAD.undo()"><i class="ph ph-arrow-counter-clockwise"></i> ' + esc(rpT('Undo')) + '</button>' +
+              '<button type="button" class="btn btn-sm btn-quiet" id="rp-clear" data-on-click="ROUGHPAD.clear()"><i class="ph ph-trash"></i> ' + esc(rpT('Clear')) + '</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="rp-canvas-wrap">' +
+            '<canvas id="rp-canvas" class="rp-canvas" aria-label="' + esc(rpT('Sketch')) + '"></canvas>' +
+          '</div>' +
+        '</div>' +
+        '<div class="rp-pane" id="rp-pane-notes" hidden>' +
+          '<textarea id="rp-notes" class="rp-notes-input" placeholder="Quick steps, equations, constants\u2026"></textarea>' +
+          '<div class="rp-notes-foot">' +
+            '<span class="t-cap">Session scratchpad \u2014 clears when you start a new quiz.</span>' +
+            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="ROUGHPAD.clearNotes()"><i class="ph ph-trash"></i> ' + esc(rpT('Clear')) + '</button>' +
+          '</div>' +
+        '</div>' +
+      '</div>';
+    bg.addEventListener('click', e => { if (e.target === bg) this.close(); });
+    document.body.appendChild(bg);
+    this._box = bg;
+    this._bindCanvas();
+    const ta = bg.querySelector('#rp-notes');
+    if (ta) {
+      ta.value = this._notes || '';
+      ta.addEventListener('input', () => { this._notes = ta.value; });
+    }
+    return bg;
+  },
+  open(){
+    const bg = this._ensureBox();
+    bg.hidden = false;
+    requestAnimationFrame(() => {
+      bg.classList.add('show');
+      this._resizeCanvas();
+      this._redraw();
+    });
+    if (typeof DIALOG !== 'undefined') DIALOG.open(bg, { onEscape: () => ROUGHPAD.close() });
+    if (this._tab === 'notes') {
+      const ta = document.getElementById('rp-notes');
+      if (ta) setTimeout(() => ta.focus(), 50);
+    }
+  },
+  close(){
+    if (!this._box || this._box.hidden) return;
+    this._box.classList.remove('show');
+    this._box.hidden = true;
+    if (typeof DIALOG !== 'undefined') DIALOG.release(this._box);
+  },
+  setTab(tab){
+    if (tab !== 'sketch' && tab !== 'notes') return;
+    this._tab = tab;
+    const skBtn = document.getElementById('rp-tab-sketch');
+    const ntBtn = document.getElementById('rp-tab-notes');
+    const skPane = document.getElementById('rp-pane-sketch');
+    const ntPane = document.getElementById('rp-pane-notes');
+    if (skBtn) skBtn.classList.toggle('is-active', tab === 'sketch');
+    if (ntBtn) ntBtn.classList.toggle('is-active', tab === 'notes');
+    if (skPane) skPane.hidden = (tab !== 'sketch');
+    if (ntPane) ntPane.hidden = (tab !== 'notes');
+    if (tab === 'sketch') requestAnimationFrame(() => { this._resizeCanvas(); this._redraw(); });
+    else { const ta = document.getElementById('rp-notes'); if (ta) setTimeout(() => ta.focus(), 40); }
+  },
+  setTool(tool){
+    this._tool = (tool === 'eraser') ? 'eraser' : 'pen';
+    const pen = document.getElementById('rp-tool-pen');
+    const ers = document.getElementById('rp-tool-eraser');
+    if (pen) { pen.classList.toggle('btn-solid', this._tool === 'pen'); pen.classList.toggle('btn-quiet', this._tool !== 'pen'); }
+    if (ers) { ers.classList.toggle('btn-solid', this._tool === 'eraser'); ers.classList.toggle('btn-quiet', this._tool !== 'eraser'); }
+  },
+  undo(){
+    if (!this._strokes.length) return;
+    this._strokes.pop();
+    this._redraw();
+  },
+  clear(){
+    this._strokes = [];
+    this._redraw();
+    if (typeof toast === 'function') toast(rpT('Rough pad cleared'), 1400);
+  },
+  clearNotes(){
+    this._notes = '';
+    const ta = document.getElementById('rp-notes');
+    if (ta) { ta.value = ''; ta.focus(); }
+  },
+  _resizeCanvas(){
+    const c = document.getElementById('rp-canvas');
+    if (!c || !c.parentElement) return;
+    const rect = c.parentElement.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = Math.max(240, Math.round(rect.width));
+    const h = Math.max(240, Math.round(rect.height));
+    if (c.width !== w * dpr || c.height !== h * dpr) {
+      c.width = w * dpr;
+      c.height = h * dpr;
+      c.style.width = w + 'px';
+      c.style.height = h + 'px';
+    }
+  },
+  _bindCanvas(){
+    const c = document.getElementById('rp-canvas');
+    if (!c || c._rpBound) return;
+    c._rpBound = true;
+    const pt = e => {
+      const r = c.getBoundingClientRect();
+      return [
+        Math.max(0, Math.min(1, (e.clientX - r.left) / Math.max(1, r.width))),
+        Math.max(0, Math.min(1, (e.clientY - r.top) / Math.max(1, r.height)))
+      ];
+    };
+    c.addEventListener('pointerdown', e => {
+      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
+      this._resizeCanvas();
+      this._drawing = true;
+      try { c.setPointerCapture && c.setPointerCapture(e.pointerId); } catch (_) {}
+      this._curStroke = { tool: this._tool, pts: [pt(e)] };
+      this._strokes.push(this._curStroke);
+      this._redraw();
+    });
+    c.addEventListener('pointermove', e => {
+      if (!this._drawing || !this._curStroke) return;
+      this._curStroke.pts.push(pt(e));
+      this._redraw();
+    });
+    const finish = () => {
+      this._drawing = false;
+      this._curStroke = null;
+    };
+    c.addEventListener('pointerup', finish);
+    c.addEventListener('pointercancel', finish);
+    window.addEventListener('resize', () => { if (this.isOpen() && this._tab === 'sketch') { this._resizeCanvas(); this._redraw(); } });
+  },
+  _redraw(){
+    const c = document.getElementById('rp-canvas');
+    if (!c) return;
+    if (typeof navigator !== 'undefined' && /jsdom/i.test(navigator.userAgent || '')) return;
+    let ctx;
+    try { ctx = c.getContext && c.getContext('2d'); } catch (_) { ctx = null; }
+    if (!ctx) return;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const w = c.width, h = c.height;
+    ctx.clearRect(0, 0, w, h);
+    const styles = getComputedStyle(document.documentElement);
+    const ink = (styles.getPropertyValue('--ink') || '#18181b').trim();
+    const bg = (styles.getPropertyValue('--surface') || '#ffffff').trim();
+    ctx.lineCap = 'round';
+    ctx.lineJoin = 'round';
+    for (const s of this._strokes) {
+      const pts = s.pts || [];
+      if (!pts.length) continue;
+      ctx.beginPath();
+      ctx.strokeStyle = (s.tool === 'eraser') ? bg : ink;
+      ctx.lineWidth = (s.tool === 'eraser' ? 16 : 2.4) * dpr;
+      ctx.moveTo(pts[0][0] * w, pts[0][1] * h);
+      if (pts.length === 1) {
+        ctx.lineTo(pts[0][0] * w + 0.1, pts[0][1] * h + 0.1);
+      } else {
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0] * w, pts[i][1] * h);
+      }
+      ctx.stroke();
+    }
   }
 };

@@ -1,4 +1,39 @@
-/* js/core/psync.js — PSYNC (progress sync) + the cross-tab storage listener. */
+/* js/core/psync.js — PSYNC (progress sync), live event ring buffer & cross-tab listener. */
+
+const PSYNC_T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
+
+window.SYNC_LOG = {
+  KEY: 'abhyas_sync_log',
+  MAX: 60,
+  list(){
+    try {
+      const raw = localStorage.getItem(this.KEY);
+      const arr = raw ? JSON.parse(raw) : [];
+      return Array.isArray(arr) ? arr : [];
+    } catch (e) { return []; }
+  },
+  record(kind, msg, meta){
+    try {
+      const list = this.list();
+      list.unshift({
+        at: Date.now(),
+        kind: String(kind || 'info'),
+        msg: String(msg || ''),
+        meta: (meta && typeof meta === 'object') ? meta : null
+      });
+      localStorage.setItem(this.KEY, JSON.stringify(list.slice(0, this.MAX)));
+      if (typeof window.SYNC_DIAG !== 'undefined' && window.SYNC_DIAG.isOpen()) {
+        window.SYNC_DIAG.render();
+      }
+    } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
+  },
+  clear(){
+    try { localStorage.removeItem(this.KEY); } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
+    if (typeof window.SYNC_DIAG !== 'undefined' && window.SYNC_DIAG.isOpen()) {
+      window.SYNC_DIAG.render();
+    }
+  }
+};
 
 const PSYNC = {
   _timer: null,
@@ -39,15 +74,21 @@ const PSYNC = {
       el = document.createElement('div');
       el.id = 'res-sync';
       el.setAttribute('role', 'status');
-      el.style.cssText = 'display:flex;align-items:center;gap:.4rem;font-size:.75rem;color:var(--ink-3,#555);margin:.25rem 0 .75rem';
+      el.style.cssText = 'display:flex;align-items:center;gap:.45rem;flex-wrap:wrap;font-size:.75rem;color:var(--ink-3,#555);margin:.25rem 0 .75rem';
       const ic = document.createElement('i'); ic.className = 'ph'; ic.setAttribute('aria-hidden', 'true');
-      const tx = document.createElement('span');
-      el.append(ic, tx);
+      const tx = document.createElement('span'); tx.className = 'res-sync-txt';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'btn btn-xs btn-quiet res-sync-diag-btn';
+      btn.setAttribute('data-on-click', 'SYNC_DIAG.open()');
+      btn.innerHTML = '<i class="ph ph-pulse" aria-hidden="true"></i> ' + esc(PSYNC_T('Sync diagnostics'));
+      el.append(ic, tx, btn);
       wrap.insertBefore(el, wrap.firstChild);
     }
     const d = this.describe();
     el.dataset.state = d.state;
-    el.lastChild.textContent = d.text;
+    const txEl = el.querySelector('.res-sync-txt') || el.children[1];
+    if (txEl) txEl.textContent = d.text;
     el.firstChild.className = 'ph ' + ({ synced: 'ph-cloud-check', syncing: 'ph-cloud-arrow-up', pending: 'ph-cloud-arrow-up',
       offline: 'ph-cloud-slash', error: 'ph-cloud-warning', local: 'ph-device-mobile' }[d.state] || 'ph-cloud');
   },
@@ -185,7 +226,11 @@ const PSYNC = {
       if(list[0] && list[0].user === user && JSON.stringify(list[0].data) === json) return true;
       list.unshift({ at: Date.now(), reason: String(reason||'sync'), user, counts: c, data: full });
       for(let keep = Math.min(list.length, 3); keep >= 1; keep--){
-        try { localStorage.setItem(this._SNAP_KEY, JSON.stringify(list.slice(0, keep))); return true; } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
+        try {
+          localStorage.setItem(this._SNAP_KEY, JSON.stringify(list.slice(0, keep)));
+          SYNC_LOG.record('snap', 'Saved local safety copy (' + String(reason || 'sync') + ')', c);
+          return true;
+        } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
       }
     } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); }
     return false;
@@ -376,23 +421,33 @@ const PSYNC = {
       if(res && res.success){
         this._setRev(res.updatedAt);
         this._markSynced();
+        SYNC_LOG.record('ok', 'Account backup synced', { rev: res.updatedAt || '' });
       } else if(res && res.conflict && !_isRetry){
         const out = await this.mergeIn(res.data, 'before-sync');
-        if(!out.ok){ this._setStatus('Sync paused: ' + out.error); this._setState('error'); return; }
+        if(!out.ok){
+          this._setStatus('Sync paused: ' + out.error);
+          this._setState('error');
+          SYNC_LOG.record('err', 'Conflict merge paused: ' + out.error);
+          return;
+        }
         this._setRev(res.updatedAt);
-        toast('\ud83d\udd04 Combined with your other device. Nothing was removed.');
+        SYNC_LOG.record('merge', 'Merged remote changes before push', out.added || null);
+        toast(PSYNC_T('\ud83d\udd04 Combined with your other device. Nothing was removed.'));
         return this.pushNow(true);
       } else if(res && res.sessionInvalid){
         this._setStatus('Session expired — please log in again.');
         this._setState('error');
+        SYNC_LOG.record('err', 'Sync stopped — session expired');
       } else { 
         this._setStatus('Backup failed \u2014 will retry automatically.'); 
         this._setState('error'); 
+        SYNC_LOG.record('err', 'Account backup rejected — retry scheduled', { error: (res && res.error) || 'unknown' });
         this._scheduleRetry();
       }
     }catch(e){ 
       this._setStatus('Backup failed (offline?) \u2014 will retry automatically.'); 
       this._setState('error'); 
+      SYNC_LOG.record('err', 'Account backup failed (network/offline)', { error: (e && e.message) || 'fetch' });
       this._scheduleRetry();
     }
   },
@@ -419,7 +474,7 @@ const PSYNC = {
     await this._pull(false, { snapOnly: true });
   },
   async forceRestore(){
-    if(!S.online || !S.user || !S.user.token){ toast('Need internet to check your cloud backup'); return; }
+    if(!S.online || !S.user || !S.user.token){ toast(PSYNC_T('Need internet to check your cloud backup')); return; }
     await this._pull(true);
   },
   async _pull(force, opts){
@@ -431,7 +486,8 @@ const PSYNC = {
       }, 15000);
       const res = await r.json();
       if(!res || !res.success || !res.data){
-        if(force) toast('No cloud backup found for this account yet.');
+        if(force) toast(PSYNC_T('No cloud backup found for this account yet.'));
+        SYNC_LOG.record('info', 'Cloud pull checked — no remote backup found');
         return;
       }
       /* A quiet check for a run started elsewhere: adopted, never merged, and
@@ -440,19 +496,26 @@ const PSYNC = {
         let d = res.data;
         try { if (typeof d === 'string') d = await syncDecode(d); } catch (e) { return; }
         if (this._applyRemoteSnap(d && d.snap)) {
-          toast('\ud83d\udcf1 Picked up where you left off on another device.', 4500);
+          SYNC_LOG.record('merge', 'Adopted in-progress practice run from another device');
+          toast(PSYNC_T('\ud83d\udcf1 Picked up where you left off on another device.'), 4500);
         }
         return;
       }
       const out = await this.mergeIn(res.data, 'before-restore');
-      if(!out.ok){ if(force) toast(out.error, 6000); return; }
+      if(!out.ok){
+        if(force) toast(out.error, 6000);
+        SYNC_LOG.record('err', 'Cloud pull merge failed: ' + out.error);
+        return;
+      }
       this._setRev(res.updatedAt);
       const a = out.added, n = a.wr + a.bk + a.fl + a.sessions + a.notes;
-      toast(n > 0 ? '\u2705 Added your saved progress from the cloud. Nothing on this device was removed.' : '\u2705 Already up to date. Nothing was removed.', 5000);
+      SYNC_LOG.record('merge', n > 0 ? ('Pulled +' + n + ' items from cloud backup') : 'Pulled cloud backup — already up to date', a);
+      toast(PSYNC_T(n > 0 ? '\u2705 Added your saved progress from the cloud. Nothing on this device was removed.' : '\u2705 Already up to date. Nothing was removed.'), 5000);
       this._setStatus('Checked cloud backup: ' + fmtDateTime(new Date()));
       if(n >= 0) this.scheduleSync(); 
     }catch(e){
-      if(force) toast('Could not reach your cloud backup. Check your connection and try again.');
+      SYNC_LOG.record('err', 'Cloud pull failed (network)', { error: (e && e.message) || 'fetch' });
+      if(force) toast(PSYNC_T('Could not reach your cloud backup. Check your connection and try again.'));
     }
   },
 
@@ -469,14 +532,20 @@ const PSYNC = {
     const res = await r.json();
     if(!res || !res.success || !res.data) return { ok:false, error:(res && res.error) || 'That copy is not available.' };
     const out = await this.mergeIn(res.data, 'before-recover');
-    if(out.ok) this.scheduleSync();
+    if(out.ok){
+      SYNC_LOG.record('recover', 'Merged cloud history slot #' + slot, out.added || null);
+      this.scheduleSync();
+    }
     return out;
   },
   async recoverSnapshot(i){
     const snap = this.listSnapshots()[i];
     if(!snap) return { ok:false, error:'That copy is no longer on this device.' };
     const out = await this.mergeIn(snap.data, 'before-recover');
-    if(out.ok) this.scheduleSync();
+    if(out.ok){
+      SYNC_LOG.record('recover', 'Restored local safety snapshot (' + (snap.reason || 'sync') + ')', out.added || null);
+      this.scheduleSync();
+    }
     return out;
   }
 };
@@ -516,6 +585,144 @@ window.addEventListener('pagehide', ()=>PSYNC.flushOnHide());
 })();
 
 window.PSYNC = PSYNC;
+
+window.SYNC_DIAG = {
+  _box: null,
+  isOpen(){
+    return !!(this._box && !this._box.hidden);
+  },
+  _ensureBox(){
+    if (this._box) return this._box;
+    const bg = document.createElement('div');
+    bg.id = 'sync-diag-drawer';
+    bg.className = 'fd-bg';
+    bg.hidden = true;
+    bg.setAttribute('role', 'dialog');
+    bg.setAttribute('aria-modal', 'true');
+    bg.setAttribute('aria-label', PSYNC_T('Sync diagnostics'));
+    bg.innerHTML =
+      '<div class="fd-sheet rp-sheet" data-on-click="event.stopPropagation()">' +
+        '<div class="fd-hd">' +
+          '<div class="fd-title-wrap"><i class="ph ph-pulse"></i><h3>' + esc(PSYNC_T('Sync diagnostics')) + '</h3></div>' +
+          '<button type="button" class="mcl" data-on-click="SYNC_DIAG.close()" aria-label="Close"><i class="ph ph-x"></i></button>' +
+        '</div>' +
+        '<div class="sd-body" id="sd-body"></div>' +
+      '</div>';
+    bg.addEventListener('click', e => { if (e.target === bg) this.close(); });
+    document.body.appendChild(bg);
+    this._box = bg;
+    return bg;
+  },
+  open(){
+    const bg = this._ensureBox();
+    bg.hidden = false;
+    this.render();
+    requestAnimationFrame(() => bg.classList.add('show'));
+    if (typeof DIALOG !== 'undefined') DIALOG.open(bg, { onEscape: () => SYNC_DIAG.close() });
+  },
+  close(){
+    if (!this._box || this._box.hidden) return;
+    this._box.classList.remove('show');
+    this._box.hidden = true;
+    if (typeof DIALOG !== 'undefined') DIALOG.release(this._box);
+  },
+  async syncNow(){
+    if (typeof DATA !== 'undefined' && DATA.syncNow) await DATA.syncNow();
+    else await PSYNC.pushNow();
+    this.render();
+    toast(PSYNC_T('Sync check complete'), 1600);
+  },
+  async pullMerge(){
+    await PSYNC.forceRestore();
+    this.render();
+  },
+  async restoreSnap(i){
+    const out = await PSYNC.recoverSnapshot(i);
+    if (out && out.ok) toast(PSYNC_T('✅ Your data has been restored.'), 3200);
+    else toast((out && out.error) || PSYNC_T('Could not restore — the snapshot may have expired.'), 3500);
+    this.render();
+  },
+  openRecover(){
+    this.close();
+    if (typeof UI !== 'undefined' && UI.go) UI.go('data');
+    setTimeout(() => { if (typeof BACKUP_TABS !== 'undefined' && BACKUP_TABS.show) BACKUP_TABS.show('recover'); }, 60);
+  },
+  exportJson(){
+    const report = {
+      exportedAt: new Date().toISOString(),
+      online: !!(typeof S !== 'undefined' && S.online && !S.forcedOffline),
+      forcedOffline: !!(typeof S !== 'undefined' && S.forcedOffline),
+      state: PSYNC.describe(),
+      pendingCount: PSYNC.pendingCount(),
+      lastAccountSyncAt: PSYNC.lastSync() ? new Date(PSYNC.lastSync()).toISOString() : null,
+      driveMeta: (typeof CLOUD_UI !== 'undefined' && CLOUD_UI.lastBackupMeta) ? CLOUD_UI.lastBackupMeta() : null,
+      snapshots: PSYNC.listSnapshots().map(s => ({ at: s.at, reason: s.reason, counts: s.counts })),
+      events: SYNC_LOG.list()
+    };
+    const blob = new Blob([JSON.stringify(report, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'abhyas_sync_diagnostics_' + (typeof today === 'function' ? today() : Date.now()) + '.json';
+    a.click();
+    URL.revokeObjectURL(url);
+    toast(PSYNC_T('Diagnostics log downloaded'), 1800);
+  },
+  render(){
+    const body = document.getElementById('sd-body');
+    if (!body) return;
+    const desc = PSYNC.describe();
+    const pend = PSYNC.pendingCount();
+    const lastAt = PSYNC.lastSync();
+    const lastStr = lastAt && typeof fmtDateTime === 'function' ? fmtDateTime(lastAt) : 'Not synced yet';
+    const dMeta = (typeof CLOUD_UI !== 'undefined' && CLOUD_UI.lastBackupMeta) ? CLOUD_UI.lastBackupMeta() : null;
+    const dStr = (dMeta && dMeta.day) ? (dMeta.day + (dMeta.at && typeof fmtTime === 'function' ? ' · ' + fmtTime(dMeta.at) : '')) : 'Not backed up';
+    const snaps = PSYNC.listSnapshots();
+    const events = SYNC_LOG.list();
+    const kindLabel = k => ({ ok: 'OK', err: 'ERR', merge: 'MERGE', drive: 'DRIVE', snap: 'SNAP', recover: 'RECOVER', info: 'INFO' }[k] || 'EVENT');
+
+    body.innerHTML =
+      '<div class="sd-summary">' +
+        '<div class="sd-tile"><div class="t-cap">Account sync</div><div class="sd-val">' + esc(desc.state.toUpperCase()) + (pend ? ' · ' + pend + ' queued' : '') + '</div><div class="t-cap">' + esc(desc.text) + '</div></div>' +
+        '<div class="sd-tile"><div class="t-cap">Last account backup</div><div class="sd-val num">' + esc(lastStr) + '</div><div class="t-cap">Drive: ' + esc(dStr) + '</div></div>' +
+      '</div>' +
+      '<div class="bg sd-actions">' +
+        '<button type="button" class="btn btn-sm btn-solid" data-on-click="SYNC_DIAG.syncNow()"><i class="ph ph-cloud-arrow-up"></i> ' + esc(PSYNC_T('Sync now')) + '</button>' +
+        '<button type="button" class="btn btn-sm btn-quiet" data-on-click="SYNC_DIAG.pullMerge()"><i class="ph ph-cloud-arrow-down"></i> ' + esc(PSYNC_T('Pull & merge')) + '</button>' +
+        '<button type="button" class="btn btn-sm btn-quiet" data-on-click="SYNC_DIAG.exportJson()"><i class="ph ph-export"></i> ' + esc(PSYNC_T('Export log')) + '</button>' +
+        '<button type="button" class="btn btn-sm btn-quiet" data-on-click="SYNC_DIAG.openRecover()"><i class="ph ph-lifebuoy"></i> ' + esc(PSYNC_T('Open Backup & Recover')) + '</button>' +
+      '</div>' +
+      '<div class="sd-sec">' +
+        '<div class="sd-sec-hd"><span>' + esc(PSYNC_T('Local safety copies')) + ' (' + snaps.length + ')</span></div>' +
+        (snaps.length
+          ? snaps.map((s, i) => {
+              const c = s.counts || {};
+              const when = typeof fmtDateTime === 'function' ? fmtDateTime(s.at) : String(s.at);
+              return '<div class="sd-row">' +
+                '<div class="sd-row-main"><div class="sd-row-title">' + esc(s.reason || 'sync') + ' <span class="t-cap num">' + esc(when) + '</span></div>' +
+                '<div class="t-cap num">' + (c.sessions || 0) + ' sessions · ' + (c.wr || 0) + ' missed · ' + (c.notes || 0) + ' notes</div></div>' +
+                '<button type="button" class="btn btn-xs btn-quiet" data-on-click="SYNC_DIAG.restoreSnap(' + i + ')"><i class="ph ph-arrow-counter-clockwise"></i> Restore</button>' +
+              '</div>';
+            }).join('')
+          : '<div class="t-foot">Safety snapshots appear automatically before merges and resets.</div>') +
+      '</div>' +
+      '<div class="sd-sec">' +
+        '<div class="sd-sec-hd"><span>' + esc(PSYNC_T('Recent sync events')) + ' (' + events.length + ')</span>' +
+          (events.length ? '<button type="button" class="btn btn-xs btn-quiet" data-on-click="SYNC_LOG.clear()">' + esc(PSYNC_T('Clear')) + '</button>' : '') +
+        '</div>' +
+        (events.length
+          ? '<div class="sd-events">' + events.map(ev => {
+              const when = typeof fmtDateTime === 'function' ? fmtDateTime(ev.at) : '';
+              return '<div class="sd-ev">' +
+                '<span class="sd-badge is-' + esc(ev.kind) + '">' + esc(kindLabel(ev.kind)) + '</span>' +
+                '<div class="sd-ev-body"><div class="sd-ev-msg">' + esc(ev.msg) + '</div>' +
+                (when ? '<div class="t-cap num">' + esc(when) + '</div>' : '') + '</div>' +
+              '</div>';
+            }).join('') + '</div>'
+          : '<div class="t-foot">' + esc(PSYNC_T('No sync events recorded yet.')) + '</div>') +
+      '</div>';
+  }
+};
 
 /* Going offline or coming back changes what the status line should say. */
 window.addEventListener('online',  () => { try { if (document.getElementById('res-sync')) PSYNC.renderResultBadge(); } catch (e) { window.warnCaught && window.warnCaught('js/core/psync.js', e); } });

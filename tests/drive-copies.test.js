@@ -139,6 +139,10 @@ describe('seven dated copies on Drive (3.04)', () => {
     const res = await p.ev(`
       (async () => {
         CLOUD_UI._accessToken = 'token';
+        const todayName = 'abhyas_backup_' + CLOUD_UI.localDayKey(new Date()) + '.json';
+        if (!window.__files.some(f => f.name === todayName)) {
+          window.__files.push({ id: 'id_today', name: todayName, size: 1212, modifiedTime: '' });
+        }
         window.__calls = [];
         return await CLOUD_UI.afterPaper();
       })()

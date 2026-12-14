@@ -1,13 +1,15 @@
-// js/features/net-toggle.js — forced-offline toggle, the two paint helpers,
-// and the online/offline listeners that used to sit at file scope.
+// js/features/net-toggle.js — forced-offline toggle, the paint helpers,
+// and the online/offline listeners.
+
+const NET_T = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
 
 function _updateOfflineWarn() {
   const modern = document.getElementById('on-offline-warn');
   if (modern) modern.style.display = (S.online && !S.forcedOffline) ? 'none' : 'flex';
   const bar = document.getElementById('offbar');
   if (bar) {
-    if (!S.online) { bar.textContent = '📡 Network offline — serving from local cache'; bar.classList.add('show'); }
-    else if (S.forcedOffline) { bar.textContent = '🔴 Offline mode forced — network blocked by you'; bar.classList.add('show'); }
+    if (!S.online) { bar.textContent = NET_T('📡 Network offline — serving from local cache'); bar.classList.add('show'); }
+    else if (S.forcedOffline) { bar.textContent = NET_T('🔴 Offline mode forced — network blocked by you'); bar.classList.add('show'); }
     else bar.classList.remove('show');
   }
 }
@@ -27,20 +29,16 @@ function _updateNetBtn() {
     btn.classList.toggle('forced', S.forcedOffline);
     btn.setAttribute('aria-pressed', String(!!S.forcedOffline));
   }
-  const dot = document.getElementById('net-dot');
-  const txt = document.getElementById('net-txt');
-  if (dot) dot.className = 'net-dot' + (effectivelyOnline ? '' : ' off');
-  if (txt) txt.textContent = S.forcedOffline ? 'Offline (manual)' : (S.online ? 'Online' : 'Offline');
 }
 
 const NET = {
   toggle() {
-    if (!S.online && !S.forcedOffline) { toast('📡 No network connection — connect to the internet first'); return; }
+    if (!S.online && !S.forcedOffline) { toast(NET_T('📡 No network connection — connect to the internet first')); return; }
     S.forcedOffline = !S.forcedOffline;
     _save(LS.FORCED_OFFLINE, S.forcedOffline);
-    if (S.forcedOffline) toast('🔴 Offline mode on — all network requests blocked');
+    if (S.forcedOffline) toast(NET_T('🔴 Offline mode on — all network requests blocked'));
     else {
-      toast('🟢 Online mode restored — network requests allowed');
+      toast(NET_T('🟢 Online mode restored — network requests allowed'));
       if (PSYNC._timer) PSYNC.pushNow();
       if (typeof WEEKLY !== 'undefined') WEEKLY.retryUnsynced();
     }
@@ -56,13 +54,12 @@ window.addEventListener('online', async () => {
   const reallyOnline = await NETCHECK.ping();
   if (!reallyOnline) return;
   if (!S.forcedOffline) {
-    toast('🌐 Back online');
+    toast(NET_T('🌐 Back online'));
     if (PSYNC._timer) PSYNC.pushNow();
     if (typeof WEEKLY !== 'undefined') WEEKLY.retryUnsynced();
     try { if (typeof USER_REPORT !== 'undefined' && USER_REPORT.flush) USER_REPORT.flush(); } catch (e) { window.warnCaught && window.warnCaught('js/features/net-toggle.js', e); }
-    }
-     else {
-    toast('🌐 Network restored — still in forced offline mode');
+  } else {
+    toast(NET_T('🌐 Network restored — still in forced offline mode'));
   }
 });
 
@@ -71,7 +68,7 @@ setTimeout(() => { try { if (typeof USER_REPORT !== 'undefined' && USER_REPORT.f
 window.addEventListener('offline', () => {
   const wasForcedOff = S.forcedOffline;
   S.online = false;
-  if (!wasForcedOff) toast('📡 Network lost — switched to offline mode automatically');
+  if (!wasForcedOff) toast(NET_T('📡 Network lost — switched to offline mode automatically'));
   _updateNetBtn();
   _updateOfflineWarn();
 });

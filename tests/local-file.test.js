@@ -90,94 +90,24 @@ describe('Open a file — computer source', () => {
   });
 });
 
-describe('Open a file — hosted question bank', () => {
+describe('Open a file — hosted bank removed', () => {
   let p;
   beforeAll(async () => { p = await bootPage(ROOT, 'user.html', { fetchReply: () => '[]' }); }, 120000);
   afterAll(() => p && p.close());
 
-  const mock = `(() => {
-    const files = {
-      'question-bank/index.json': ${JSON.stringify(INDEX)},
-      'question-bank/ch1__gk_geo_id1.json': ${JSON.stringify({ chapter: 'Geography', questions: [{ q: 'Q geo', options: ['a', 'b'], correct: 0 }] })}
-    };
-    window.fetch = async (url) => {
-      const key = String(url).split('?')[0];
-      return files[key]
-        ? { ok: true, json: async () => files[key] }
-        : { ok: false, status: 404, json: async () => ({}) };
-    };
-  })()`;
-
-  it('lists hosted chapters grouped by subject and searches them', async () => {
-    const out = await p.ev(`(async () => {
-      ${mock};
-      LOC._topics = null;
-      await LOC.loadIndex();
-      const groups = [...document.querySelectorAll('#loc-repo-file optgroup')].map(g => g.label);
-      const all = [...document.querySelectorAll('#loc-repo-file option')].map(o => o.textContent);
-      LOC.fillFiles('concrete');
-      const only = [...document.querySelectorAll('#loc-repo-file option')].map(o => o.textContent);
-      LOC.fillFiles('');
-      return { groups, all, only };
-    })()`);
-    expect(out.groups).toEqual(['GK', 'Technical']);
-    expect(out.all).toContain('Geography — 108 q');
-    expect(out.only).toContain('Concrete — 836 q');
-    expect(out.only).not.toContain('Geography — 108 q');
-  });
-
-  it('fetches the chosen chapter by its flat file name and loads it', async () => {
-    const out = await p.ev(`(async () => {
-      ${mock};
-      LOC._topics = null;
-      S.localQs = null;
-      document.getElementById('loc-repo-file').value = '';
-      await LOC.loadIndex();
-      document.getElementById('loc-repo-file').value = '1';
-      await LOC.openRepo();
-      return {
-        n: (S.localQs || []).length,
-        label: LOC._label,
-        info: document.getElementById('loc-info').textContent,
-        pr: document.getElementById('loc-pr').disabled
-      };
-    })()`);
-    expect(out.n).toBe(1);
-    expect(out.label).toBe('Geography');
-    expect(out.info).toContain('1 question');
-    expect(out.pr).toBe(false);
-  });
-
-  it('with nothing chosen it fetches nothing', async () => {
-    const out = await p.ev(`(async () => {
-      ${mock};
-      LOC._topics = null;
-      await LOC.loadIndex();
-      document.getElementById('loc-repo-file').value = '';
-      const before = (S.localQs || []).length;
-      await LOC.openRepo();
-      return { before, after: (S.localQs || []).length };
-    })()`);
-    expect(out.after).toBe(out.before);
-  });
-
-  it('keeps the chosen chapter while the search changes, and says when nothing matches', async () => {
-    const out = await p.ev(`(async () => {
-      ${mock};
-      LOC._topics = null;
-      await LOC.loadIndex();
-      const sel = document.getElementById('loc-repo-file');
-      sel.value = '191';
-      LOC.fillFiles('concrete');
-      const kept = sel.value;
-      const title = sel.title;
-      LOC.fillFiles('zzz-nothing-matches');
-      const empty = [...sel.options].map(o => o.textContent);
-      return { kept, title, empty, dropped: sel.value };
-    })()`);
-    expect(out.kept).toBe('191');
-    expect(out.title).toContain('Concrete');
-    expect(out.empty.join(' ')).toContain('No chapter matches');
-    expect(out.dropped).toBe('');
+  it('keeps only the local file/folder source without #loc-repo-card', async () => {
+    const out = await p.ev(`(() => ({
+      repoCard: !!document.getElementById('loc-repo-card'),
+      repoFile: !!document.getElementById('loc-repo-file'),
+      loadIndex: typeof LOC.loadIndex,
+      openRepo: typeof LOC.openRepo,
+      tabLabel: (document.getElementById('offline-tab-btn-local') || {}).textContent || ''
+    }))()`);
+    expect(out.repoCard).toBe(false);
+    expect(out.repoFile).toBe(false);
+    expect(out.loadIndex).toBe('undefined');
+    expect(out.openRepo).toBe('undefined');
+    expect(out.tabLabel.trim()).toBe('Local files');
   });
 });
+

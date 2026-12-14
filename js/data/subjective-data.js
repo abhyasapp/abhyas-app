@@ -15,44 +15,8 @@
      window.SUBJECTIVE_FILE_INDEX — fileId → chapter meta
      window.SUBJECTIVE_FILE_REFS  — [{ chapterId, name, group, icon, fileId }]
    ═══════════════════════════════════════════════════════════════════════ */
-window.SUBJECTIVE_DATA = {
-  structure: {
-    name: "Structure",
-    group: "A",
-    icon: "🏗️",
-    fileId: "subjective-content/questions/GROUP-A-STRUCTURE.json"
-  },
-  geotech: {
-    name: "Geotechnical Engineering",
-    group: "A",
-    icon: "⛰️",
-    fileId: "subjective-content/questions/GROUP-A-GEOTECH.json"
-  },
-  irrigationAndCo: {
-    name: "Water Resource / Irrigation",
-    group: "B",
-    icon: "💧",
-    fileId: "subjective-content/questions/GROUP-B.json"
-  },
-  transportAndCo: {
-    name: "Transportation Engineering",
-    group: "C",
-    icon: "🛣️",
-    fileId: "subjective-content/questions/group-C.json"
-  },
-  publicHealth: {
-    name: "Public Health Engineering",
-    group: "D",
-    icon: "🚰",
-    fileId: "subjective-content/questions/group-D.json"
-  },
-  miscellaneous: {
-    name: "Miscellaneous / General",
-    group: "D",
-    icon: "📚",
-    fileId: "subjective-content/questions/MISCELLENIOUS.json"
-  }
-};
+/* Written question files cleared until new subjective banks are uploaded. */
+window.SUBJECTIVE_DATA = {};
 
 window.SUBJECTIVE_FILE_INDEX = (function(){
   const idx = {};

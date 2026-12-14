@@ -3,7 +3,7 @@
 
 const UI = {
   cur: 'home',
-  ALIAS: { 'subjective': 'subj-qotd', 'hourly': 'subj-qotd', 'daily': 'subj-qotd', 'heatmap': 'progress', 'server-progress': 'progress', 'local': 'offline', 'timetable': 'sprint' },
+  ALIAS: { 'subjective': 'subj-qotd', 'hourly': 'subj-qotd', 'daily': 'subj-qotd', 'heatmap': 'progress', 'server-progress': 'progress', 'local': 'offline', 'timetable': 'sprint', 'studydocs': 'library', 'qna': 'library', 'pdfs': 'library', 'obj-qna': 'library', 'objective-qna': 'library' },
   /* The tab a deep link such as #progress/coverage asked for. */
   hashTab: '',
   _enter: {},
@@ -40,10 +40,21 @@ const UI = {
     const view = document.getElementById('view-' + canon) ? canon : '';
     /* A view with a tab strip can be opened on one tab: #progress/heatmap,
        #backup/storage, #daily/hourly, or legacy #hourly. */
-    UI.hashTab = ((view === 'progress' || view === 'data' || view === 'offline' || view === 'subj-qotd' || view === 'sprint') && parts[1]) ? parts[1] : '';
+    UI.hashTab = ((view === 'progress' || view === 'data' || view === 'offline' || view === 'subj-qotd' || view === 'sprint' || view === 'library' || view === 'subj-exam') && parts[1]) ? parts[1] : '';
     if (view === 'subj-qotd' && !UI.hashTab && (k === 'hourly' || v === 'hourly')) UI.hashTab = 'hourly';
     if (view === 'offline' && !UI.hashTab && (k === 'local' || v === 'local')) UI.hashTab = 'local';
     if (view === 'sprint' && !UI.hashTab && (k === 'timetable' || v === 'timetable')) UI.hashTab = 'timetable';
+    if (view === 'library') {
+      if (!UI.hashTab) {
+        if (k === 'studydocs' || k === 'pdfs') UI.hashTab = 'pdfs';
+        else if (k === 'obj-qna' || k === 'objective-qna') UI.hashTab = 'obj-qna';
+        else if (k === 'qna' || k === 'worked') UI.hashTab = 'qna';
+        else if (k === 'bookmarks' || k === 'saved' || k === 'favourites' || k === 'notes') UI.hashTab = 'personal';
+      } else if (UI.hashTab === 'saved' || UI.hashTab === 'notes') {
+        if (typeof LIBRARY !== 'undefined') LIBRARY.TAB = UI.hashTab;
+        UI.hashTab = 'personal';
+      }
+    }
     return view;
   },
 
@@ -84,6 +95,12 @@ const UI = {
       }
       else if (v === 'sprint' && UI.hashTab && typeof SPRINT_TABS !== 'undefined') {
         try { SPRINT_TABS.show(UI.hashTab); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
+      }
+      else if (v === 'library' && UI.hashTab && typeof LIB_HUB_TABS !== 'undefined') {
+        try { LIB_HUB_TABS.show(UI.hashTab); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
+      }
+      else if (v === 'subj-exam' && UI.hashTab && typeof FULLPAPER_TABS !== 'undefined') {
+        try { FULLPAPER_TABS.show(UI.hashTab); } catch (err) { window.warnCaught && window.warnCaught('js/core/router.js', err); }
       }
     });
 
@@ -200,7 +217,8 @@ const UI = {
   HASH_ALIAS: {
     chapters: 'online', downloads: 'offline', written: 'subjective',
     subjective: 'subj-qotd', hourly: 'subj-qotd', daily: 'subj-qotd',
-    weak: 'wrong', favourites: 'library', saved: 'library',
+    weak: 'wrong', favourites: 'library', saved: 'library', notes: 'library', bookmarks: 'library',
+    studydocs: 'library', pdfs: 'library', qna: 'library', worked: 'library', 'obj-qna': 'library', 'objective-qna': 'library',
     /* The page is called Backup everywhere a student sees it; #backup/storage
        is what a link should say. */
     backup: 'data'
@@ -208,9 +226,9 @@ const UI = {
 
   _VIEW_TITLES: {
     home: 'Home', sprint: '60-day sprint', weekly: 'Weekly test', hourly: 'Daily & hourly', 'subj-qotd': 'Daily & hourly',
-    'subj-mine': 'My submissions', studydocs: 'Model answers and notes', qna: 'Questions and answers', 'subj-exam': 'Full paper', 'subj-list': 'Browse questions',
+    'subj-mine': 'My submissions', studydocs: 'Model answers and notes', qna: 'Subjective Q&As', 'obj-qna': 'Objective Q&As', 'subj-exam': 'Full paper', 'subj-list': 'Browse questions',
     online: 'Chapters', local: 'Local files', psycho: 'Mixed practice', bookmarks: 'Saved questions', wrong: 'Wrong bank',
-    library: 'My library',
+    library: 'Study library',
     progress: 'Progress', offline: 'Offline downloads', data: 'Data and backup', timetable: 'Study timetable',
   },
   _syncViewTitle(v, el) {
@@ -227,11 +245,27 @@ const UI = {
       const mainEl = document.getElementById('main');
       if (mainEl && UI.cur) UI._scroll[UI.cur] = mainEl.scrollTop || 0;
     } catch (e) { window.warnCaught && window.warnCaught('js/core/router.js', e); }
-    /* Saved questions live in My library now. Old links, shortcuts and #bookmarks
-       still work: they open the Saved tab. Legacy UI.go('hourly') opens the Hourly tab. */
+    /* Support programmatic 'view/tab' navigation (e.g. 'subj-exam/subjective'). */
+    if (typeof v === 'string' && v.includes('/')) {
+      const idx = v.indexOf('/');
+      const tail = v.slice(idx + 1).trim().toLowerCase();
+      v = v.slice(0, idx).trim().toLowerCase();
+      if (tail) UI.hashTab = tail;
+    }
+    /* Model PDFs, Worked Q&As, Notes and Saved questions live in the unified Study library. */
     if (v === 'bookmarks') {
+      UI.hashTab = 'personal';
       v = 'library';
       if (typeof LIBRARY !== 'undefined') LIBRARY.TAB = 'saved';
+    } else if (v === 'studydocs' || v === 'pdfs') {
+      UI.hashTab = 'pdfs';
+      v = 'library';
+    } else if (v === 'obj-qna' || v === 'objective-qna') {
+      UI.hashTab = 'obj-qna';
+      v = 'library';
+    } else if (v === 'qna' || v === 'worked') {
+      UI.hashTab = 'qna';
+      v = 'library';
     } else if (v === 'hourly') {
       UI.hashTab = 'hourly';
       v = 'subj-qotd';
@@ -241,6 +275,9 @@ const UI = {
     } else if (v === 'timetable') {
       UI.hashTab = 'timetable';
       v = 'sprint';
+    } else if (v === 'library' && (UI.hashTab === 'saved' || UI.hashTab === 'notes')) {
+      if (typeof LIBRARY !== 'undefined') LIBRARY.TAB = UI.hashTab;
+      UI.hashTab = 'personal';
     }
     const qw = document.getElementById('quiz-wrap');
     if (S.quiz.active && qw && qw.style.display !== 'none') {

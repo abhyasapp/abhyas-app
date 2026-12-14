@@ -147,7 +147,7 @@ describe('the sidebar leads with the run you left open', () => {
     expect(out.chip).toBeFalsy();
   });
 
-  it('consolidates the sidebar into 4 groups and persists desktop collapse', async () => {
+  it('consolidates the sidebar into 3 groups and persists desktop collapse', async () => {
     const out = await p.ev(`(() => {
       localStorage.removeItem('abhyas_sb_compact');
       const groups = NAV.GROUPS.map(g => g.key);
@@ -158,7 +158,7 @@ describe('the sidebar leads with the run you left open', () => {
       const clsOff = document.body.classList.contains('sb-compact');
       return { groups, on, clsOn, storedOn, off, clsOff };
     })()`);
-    expect(out.groups).toEqual(['practice', 'written', 'review', 'tools']);
+    expect(out.groups).toEqual(['practice', 'review', 'tools']);
     expect(out.on).toBe(true);
     expect(out.clsOn).toBe(true);
     expect(out.storedOn).toBe('1');

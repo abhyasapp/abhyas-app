@@ -57,6 +57,13 @@
   const groupOf = (u) => levelGroupOf(u && u.lv);
   const groupOrder = (units) => LEVEL_GROUPS.filter((g) => units.some((u) => groupOf(u) === g));
 
+  const SLICE_GROUP_RANK = { gk: 0, iq: 1, l7: 2, level5: 3 };
+  const sortDaySlices = (slices) => slices.slice().sort((a, b) => {
+    const ra = SLICE_GROUP_RANK[groupOf(a)];
+    const rb = SLICE_GROUP_RANK[groupOf(b)];
+    return (ra == null ? 9 : ra) - (rb == null ? 9 : rb);
+  });
+
   /**
    * @param {Object} o
    * @param {Array}  o.units          [{fid, lv, ch, book, name, n, seen}] eligible question files, in syllabus order
@@ -67,6 +74,8 @@
    * @param {string[]} [o.off]        days the student took off
    * @param {number} [o.newDoneToday] unseen questions already covered today
    * @param {number} [o.baselineSeen] questions already seen when the sprint began
+   * @param {number} [o.dailyCap]     optional max new questions per study day (0 = auto)
+   * @param {string[]} [o.deferFids]  file ids skipped for today only
    */
   function buildPlan(o) {
     const units = (o.units || []).map((u, i) => ({
@@ -80,6 +89,8 @@
     const today = validIso(o.today) ? o.today : start;
     const restSet = new Set(o.rest || []), offSet = new Set(o.off || []);
     const studyDay = (iso) => !restSet.has(iso) && !offSet.has(iso);
+    const dailyCap = Math.max(0, Math.floor(Number(o.dailyCap)) || 0);
+    const deferSet = new Set(Array.isArray(o.deferFids) ? o.deferFids.map(String) : []);
 
     const N = diffDays(start, exam) + 1;
     const sp = phaseSplit(N);
@@ -120,6 +131,15 @@
 
     const availDays = [];
     for (let d = eToday; d <= horizonEnd && availDays.length < 400; d = addDays(d, 1)) if (studyDay(d)) availDays.push(d);
+    if (dailyCap > 0 && remaining > dailyCap * availDays.length) {
+      const capLimit = eToday <= lastNewDay ? lastNewDay : (eToday < exam ? addDays(exam, -1) : eToday);
+      if (capLimit > horizonEnd) {
+        for (let d = addDays(horizonEnd, 1); d <= capLimit && availDays.length < 400; d = addDays(d, 1)) {
+          if (studyDay(d)) availDays.push(d);
+        }
+        horizonEnd = capLimit;
+      }
+    }
     let noStudyDays = false;
     if (!availDays.length && remaining > 0) { availDays.push(eToday); noStudyDays = true; }
     const K = availDays.length;
@@ -127,17 +147,31 @@
 
     // Even spread (differences of at most 1) of the start-of-today backlog over the available days.
     const adjTotal = remaining + (todayAvail ? doneToday : 0);
+    let capOverflow = false;
+    let capOverflowCount = 0;
     const shares = [];
-    for (let k = 0, prev = 0; k < K; k++) {
-      const cum = Math.round((k + 1) * adjTotal / K);
-      shares.push(cum - prev); prev = cum;
+    if (dailyCap > 0 && K > 0) {
+      const maxFit = dailyCap * K;
+      const spreadTotal = Math.min(adjTotal, maxFit);
+      capOverflow = adjTotal > maxFit;
+      capOverflowCount = Math.max(0, adjTotal - maxFit);
+      for (let k = 0, prev = 0; k < K; k++) {
+        const cum = Math.round((k + 1) * spreadTotal / K);
+        shares.push(Math.min(dailyCap, cum - prev));
+        prev = cum;
+      }
+    } else {
+      for (let k = 0, prev = 0; k < K; k++) {
+        const cum = Math.round((k + 1) * adjTotal / K);
+        shares.push(cum - prev); prev = cum;
+      }
     }
     const quotaToday = todayAvail && K ? shares[0] : 0;
     const todayRemaining = todayAvail ? Math.max(0, quotaToday - doneToday) : 0;
 
-    // One queue per selected level (Level 7, Level 5 and GK). They are consumed in proportion to
-    // what each has left, so every level finishes on the same final day instead of one being left
-    // for the end. Inside a queue, chapters go in order.
+    // One queue per selected level (Level 7, Level 5, GK, IQ). Consumed in proportion to
+    // what each has left so every level finishes together; within a day, slices are ordered
+    // GK -> IQ -> Technical (Level 7 -> Level 5).
     const groups = groupOrder(units);
     const queues = {};
     groups.forEach((g) => { queues[g] = []; });
@@ -145,24 +179,32 @@
       .slice()
       .sort((a, b) => a.priority - b.priority || a.order - b.order)
       .forEach((u) => queues[groupOf(u)].push({ u, left: u.rem }));
-    const qRem = (q) => q.reduce((a, x) => a + x.left, 0);
-    const take = (q, count) => {
+    const qRem = (q, allowDeferred) => q.reduce((a, x) => a + (allowDeferred || !deferSet.has(x.u.fid) ? x.left : 0), 0);
+    const take = (q, count, allowDeferred) => {
       const slices = [];
-      while (count > 0 && q.length) {
-        const head = q[0];
+      let idx = 0;
+      while (count > 0 && idx < q.length) {
+        const head = q[idx];
+        if (!allowDeferred && deferSet.has(head.u.fid)) { idx++; continue; }
         const t = Math.min(count, head.left);
-        slices.push({ fid: head.u.fid, lv: head.u.lv, ch: head.u.ch, book: head.u.book, name: head.u.name, count: t });
-        head.left -= t; count -= t;
-        if (head.left <= 0) q.shift();
+        if (t > 0) {
+          slices.push({ fid: head.u.fid, lv: head.u.lv, ch: head.u.ch, book: head.u.book, name: head.u.name, count: t });
+          head.left -= t; count -= t;
+        }
+        if (head.left <= 0) q.splice(idx, 1);
+        else idx++;
       }
       return slices;
     };
 
     const schedule = [];
     for (let k = 0; k < K; k++) {
+      const allowDeferred = k > 0 || !deferSet.size;
       const amount = k === 0 && todayAvail ? todayRemaining : shares[k];
-      const amounts = splitBy(amount, groups.map((g) => qRem(queues[g])));
-      const slices = groups.reduce((out, g, i) => out.concat(take(queues[g], amounts[i])), []);
+      const availReqs = groups.map((g) => qRem(queues[g], allowDeferred));
+      const amounts = splitBy(amount, availReqs);
+      const rawSlices = groups.reduce((out, g, i) => out.concat(take(queues[g], amounts[i], allowDeferred)), []);
+      const slices = sortDaySlices(rawSlices);
       const iso = availDays[k];
       schedule.push({
         iso, dayNum: diffDays(start, iso) + 1, phase: phaseOf(Math.max(1, Math.min(N, diffDays(start, iso) + 1)), N),
@@ -210,7 +252,7 @@
       start, exam, today: eToday, N, split: sp, learnEnd, contentEnd, bufferDays, mockStart, lastNewDay,
       dayNum, phase, daysToExam, examPassed,
       totalAll, seenAll, remaining, coveragePct, expectedPct,
-      studyDaysLeft: K, noStudyDays, compressed,
+      studyDaysLeft: K, noStudyDays, compressed, dailyCap, capOverflow, capOverflowCount,
       quotaToday, todayRemaining, doneToday, requiredPerDay: K ? Math.ceil(adjTotal / K) : 0,
       todaySlices: schedule.length && todayAvail ? schedule[0].slices : [],
       schedule, perUnit, levels, levelList,

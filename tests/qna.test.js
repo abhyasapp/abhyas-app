@@ -44,6 +44,16 @@ describe('chapter/topic encoding', () => {
     expect(g.qnaTopicName({ topics: [] }, 'bearing-capacity')).toBe('Bearing Capacity');
     expect(g.qnaTopicName(null, '')).toBe('General');
   });
+
+  it('encodes and parses obj.<lv>.<ch>[.<topic>] notes separately from qna. rows', () => {
+    const id = g.objNoteChapterId('level7', 'concrete', 'Slump Test');
+    expect(id).toBe('obj.level7.concrete.slump-test');
+    expect(g.isObjNoteDoc({ chapterId: id })).toBe(true);
+    expect(g.isQnaDoc({ chapterId: id })).toBe(false);
+    expect(g.objNoteParse({ chapterId: id })).toEqual({ lv: 'level7', ch: 'concrete', topic: 'slump-test' });
+    expect(g.objNoteChapterId('gk', 'general', '')).toBe('obj.gk.general');
+    expect(g.isObjNoteDoc({ chapterId: 'qna.geotech.soil-mechanics' })).toBe(false);
+  });
 });
 
 describe('marks and the answer note share the description column', () => {

@@ -61,6 +61,32 @@ describe('Admin Speed Grade Deck & Weekly Set Bank Health (3.07)', () => {
     expect(out.deckAfter).toContain('1 ungraded');
   });
 
+  it('supports one-tap score presets (0/40/60/80/100%) and renders hourly queue on Today', async () => {
+    const out = await p.ev(`(() => {
+      ADMIN.creds = { user: 'grader', token: 'tok', expires: Date.now() + 3600000 };
+      ADMIN._perms = { role: 'owner', features: {} };
+      SUBJ_STORE.all = [
+        { id: 'h1', kind: 'hourly', username: 'hari', status: 'submitted', questionMarks: 5, submittedAt: Date.now() }
+      ];
+      TODAY.render();
+      const qHtml = document.getElementById('queue').innerHTML;
+      SPEED_GRADE.setMode('SUBJ_HOURLY', 'speed');
+      SUBJ_HOURLY.render();
+      const presets = document.querySelectorAll('#hourly-list .sg-preset-btn').length;
+      const p40 = SPEED_GRADE.setPreset('SUBJ_HOURLY', 'h1', 5, 0.4);
+      const p80 = SPEED_GRADE.setPreset('SUBJ_HOURLY', 'h1', 5, 0.8);
+      const val = document.getElementById('SUBJ_HOURLY-score-h1').value;
+      SPEED_GRADE.setMode('SUBJ_HOURLY', 'list');
+      return { qHtml, presets, p40, p80, val };
+    })()`);
+    expect(out.qHtml).toContain('Hourly tests to grade');
+    expect(out.qHtml).toContain("UI.nav('subj-hourly')");
+    expect(out.presets).toBe(5);
+    expect(out.p40).toBe(2);
+    expect(out.p80).toBe(4);
+    expect(out.val).toBe('4');
+  });
+
   it('analyzes question banks for Gandaki groups, duplicates, missing keys, and missing explanations', async () => {
     const out = await p.ev(`(() => {
       const sample = [
@@ -132,5 +158,31 @@ describe('Student Custom Paper Composer Live Summary (3.07)', () => {
     expect(out.shortHtml).toContain('2.5m: 1 · 5m: 1 · 10m: 1');
     expect(out.shortHtml).toContain('target is 50');
     expect(out.okHtml).not.toContain('target is 15');
+  });
+
+  it('renders Gandaki Paper I weighted projection in READINESS and routes unified library tabs', async () => {
+    const out = await p.ev(`(() => {
+      S.prog = {
+        total: 40, correct: 28,
+        sessions: [
+          { at: Date.now(), mode: 'exam', pct: 70, total: 20, correct: 14, lv: 'level7' },
+          { at: Date.now() - 3600000, mode: 'exam', pct: 80, total: 10, correct: 8, lv: 'gk' },
+          { at: Date.now() - 7200000, mode: 'flashcard', pct: 60, total: 10, correct: 6, lv: 'iq' }
+        ]
+      };
+      const rd = READINESS.compute();
+      UI.go('studydocs');
+      const libTabPdfs = UI.cur + ':' + LIB_HUB_TABS.current();
+      UI.go('qna');
+      const libTabQna = UI.cur + ':' + LIB_HUB_TABS.current();
+      return { rd, libTabPdfs, libTabQna };
+    })()`);
+    expect(out.rd.projectedMark).toBeGreaterThan(0);
+    expect(out.rd.passMark).toBe(40);
+    expect(out.rd.breakdown.gk.max).toBe(25);
+    expect(out.rd.breakdown.iq.max).toBe(25);
+    expect(out.rd.breakdown.tech.max).toBe(50);
+    expect(out.libTabPdfs).toBe('library:pdfs');
+    expect(out.libTabQna).toBe('library:qna');
   });
 });

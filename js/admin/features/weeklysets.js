@@ -3,20 +3,78 @@
 // plural, MODAL, CONFIRM, BUSY, TOAST).
 
 const WEEKLYSETS = {
-  list: [], uploadedFileId: '', _lastResults: null,
+  list: [], uploadedFileId: '', _lastResults: null, _pendingFile: null, _localQs: null,
+
+  _b64Utf8(str){
+    if (typeof TextEncoder !== 'undefined') {
+      const bytes = new TextEncoder().encode(String(str || ''));
+      let bin = '';
+      for (let i = 0; i < bytes.length; i += 0x8000) {
+        bin += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + 0x8000, bytes.length)));
+      }
+      return btoa(bin);
+    }
+    return btoa(unescape(encodeURIComponent(String(str || ''))));
+  },
+
+  sampleTemplate(){
+    return [
+      {
+        q: 'For a singly reinforced rectangular RC beam, what is the maximum depth of neutral axis ratio (xu,max/d) for Fe 415 steel as per IS 456?',
+        options: ['0.53', '0.48', '0.46', '0.44'],
+        correct: 1,
+        explanation: 'For Fe 415, xu,max / d = 700 / (1100 + 0.87 * 415) = 0.48.',
+        group: 'Technical',
+        lv: 'level7',
+        chapter: 'Structural engineering'
+      },
+      {
+        q: 'Which river basin covers the largest catchment area inside Nepal?',
+        options: ['Koshi', 'Gandaki', 'Karnali', 'Mahakali'],
+        correct: 0,
+        explanation: 'The Koshi basin drains eastern Nepal and is the largest river system by basin volume.',
+        group: 'GK',
+        lv: 'gk',
+        chapter: 'Geography of Nepal'
+      },
+      {
+        q: 'Find the next number in the series: 3, 7, 15, 31, ?',
+        options: ['57', '61', '63', '65'],
+        correct: 2,
+        explanation: 'Each term follows 2n + 1: 31 * 2 + 1 = 63.',
+        group: 'IQ',
+        lv: 'iq',
+        chapter: 'Number series'
+      }
+    ];
+  },
+
+  downloadSample(){
+    const json = JSON.stringify(this.sampleTemplate(), null, 2);
+    const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'weekly-test-sample.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  },
 
   openCreate(){
     /* Clear any stale uploaded file ID from a previous attempt. */
     this.uploadedFileId = '';
+    this._pendingFile = null;
+    this._localQs = null;
     MODAL.sheet('Schedule a weekly set',
       '<div class="field"><label for="ws-title">Title</label>' +
         '<input class="input" type="text" id="ws-title" placeholder="Week 12 — Structural analysis"></div>' +
-      '<div class="field"><span class="field-label">Question file</span>' +
+      '<div class="field"><div class="flex between center mb1"><span class="field-label">Question file</span>' +
+        '<button type="button" class="btn btn-quiet btn-sm" data-on-click="WEEKLYSETS.downloadSample()"><i class="ph ph-download-simple"></i> Sample .json</button></div>' +
         '<label class="file-drop" for="ws-file">' +
-          '<input type="file" id="ws-file" accept="application/json,.json" data-on-change="WEEKLYSETS.onFilePicked()">' +
+          '<input type="file" id="ws-file" accept=".json,application/json,text/plain,.txt" data-on-change="WEEKLYSETS.onFilePicked()">' +
           '<i class="ph ph-file-arrow-up fd-icon"></i>' +
-          '<span class="fd-main" id="ws-file-name">Choose a .json question bank</span>' +
-          '<span class="fd-sub">Uploads to Drive straight away · under 4 MB</span>' +
+          '<span class="fd-main" id="ws-file-name">Drop a .json question bank here, or choose a file</span>' +
+          '<span class="fd-sub">Validates questions before uploading · under 4 MB</span>' +
         '</label>' +
         '<div class="t-foot mt2" id="ws-upload-status" aria-live="polite"></div>' +
         '<div class="mt2" id="ws-health" aria-live="polite"></div>' +
@@ -111,43 +169,70 @@ const WEEKLYSETS = {
     '</div>';
   },
 
-  async onFilePicked(){
+  async retryUpload(){
+    if (!this._pendingFile) return TOAST.show('Choose a .json file first', 'warning');
+    return this.onFilePicked(this._pendingFile);
+  },
+
+  async onFilePicked(overrideFile){
     const input = $('ws-file'), status = $('ws-upload-status'), nameEl = $('ws-file-name'), healthEl = $('ws-health');
-    const file = input && input.files && input.files[0];
+    const file = overrideFile || (input && input.files && input.files[0]) || (input && input._droppedFile);
+    if (input) input._droppedFile = null;
     if (!file) return;
     if (nameEl) nameEl.textContent = file.name;
     if (healthEl) healthEl.innerHTML = '';
+    this._localQs = null;
     if (file.size > 4 * 1024 * 1024) {
+      this._pendingFile = null;
       if (status) status.innerHTML = '<span style="color:var(--danger)">That file is ' + (file.size / 1048576).toFixed(1) + ' MB — keep it under 4 MB.</span>';
       if (input) input.value = '';
-      if (nameEl) nameEl.textContent = 'Choose a .json question bank';
+      if (nameEl) nameEl.textContent = 'Drop a .json question bank here, or choose a file';
       return;
     }
-    if (status) status.innerHTML = '<span class="inline-loader">Uploading to Drive</span>';
+    if (status) status.innerHTML = '<span class="inline-loader">Validating question bank…</span>';
+    let cleanText, qs;
     try {
-      const text = await file.text();
-      try {
-        const parsed = JSON.parse(text);
-        const qs = this.extractQuestions(parsed);
-        if (healthEl) healthEl.innerHTML = this.renderHealthHtml(this.analyzeBank(qs));
-      } catch(jsonErr) {
-        if (healthEl) healthEl.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>Invalid JSON: ' + esc(jsonErr.message) + '</span></div>';
+      const rawText = typeof file.text === 'function'
+        ? await file.text()
+        : await new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onload = () => res(String(r.result || ''));
+            r.onerror = () => rej(new Error('Could not read that file.'));
+            r.readAsText(file);
+          });
+      cleanText = String(rawText || '').replace(/^\uFEFF/, '');
+      const parsed = JSON.parse(cleanText);
+      qs = this.extractQuestions(parsed);
+      if (healthEl) healthEl.innerHTML = this.renderHealthHtml(this.analyzeBank(qs));
+      if (!qs.length) {
+        if (status) status.innerHTML = '<span style="color:var(--danger)">No questions found — expected a JSON array or {"questions":[...]}.</span>';
+        return;
       }
+      this._localQs = qs;
+      this._pendingFile = file;
+      const titleEl = $('ws-title');
+      if (titleEl && !titleEl.value.trim()) {
+        titleEl.value = file.name.replace(/\.(json|txt)$/i, '').replace(/[_-]+/g, ' ').trim();
+      }
+    } catch (jsonErr) {
+      this._pendingFile = null;
+      if (healthEl) healthEl.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>Invalid JSON: ' + esc(jsonErr && jsonErr.message || 'Parse error') + '</span></div>';
+      if (status) status.innerHTML = '<span style="color:var(--danger)">Fix the JSON error above before uploading.</span>';
+      return;
+    }
 
-      const dataUrl = await new Promise((res, rej) => {
-        const r = new FileReader();
-        r.onload = () => res(r.result);
-        r.onerror = () => rej(new Error('Could not read that file.'));
-        r.readAsDataURL(file);
-      });
-      const r = await ADMIN.post('adminUploadWeeklySetFile', { fileData: dataUrl, filename: file.name });
+    if (status) status.innerHTML = '<span class="inline-loader">Uploading ' + qs.length + ' questions…</span>';
+    try {
+      const fileData = 'data:application/json;base64,' + this._b64Utf8(cleanText);
+      const timeoutMs = (typeof RETRY_CONFIG !== 'undefined' && RETRY_CONFIG.timeouts && RETRY_CONFIG.timeouts.upload) || 45000;
+      const r = await ADMIN.post('adminUploadWeeklySetFile', { fileData, filename: file.name }, { timeoutMs, fallback: false });
       if (!r.success) throw new Error(r.error || 'Upload failed.');
       this.uploadedFileId = r.fileId;
       const fileIdEl = $('ws-fileid'); if (fileIdEl) fileIdEl.value = r.fileId;
-      if (status) status.innerHTML = '<span style="color:var(--success)">Uploaded · file ID ' + esc(r.fileId) + '</span>';
-    } catch(e){
-      if (status) status.innerHTML = '<span style="color:var(--danger)">' + esc(e.message) + '</span>';
-      if (input) input.value = '';
+      if (status) status.innerHTML = '<span style="color:var(--success)">Uploaded ' + qs.length + ' questions · file ID ' + esc(r.fileId) + '</span>';
+    } catch (e) {
+      if (status) status.innerHTML = '<span style="color:var(--danger)">' + esc(e && e.message ? e.message : 'Upload failed.') + '</span> ' +
+        '<button type="button" class="btn btn-quiet btn-sm" data-on-click="WEEKLYSETS.retryUpload()"><i class="ph ph-arrow-clockwise"></i> Retry upload</button>';
     }
   },
 
@@ -180,6 +265,7 @@ const WEEKLYSETS = {
         '<div class="row-actions">' +
           '<button class="icon-btn sm" data-on-click="WEEKLYSETS.showResults(\'' + escAttrJs(s.id) + '\',\'' + escAttrJs(s.title || '') + '\')" aria-label="Results for ' + esc(s.title || '') + '" title="Results"><i class="ph ph-chart-bar"></i></button>' +
           '<button class="icon-btn sm" data-on-click="WEEKLYSETS.preview(\'' + escAttrJs(s.fileId || '') + '\',\'' + escAttrJs(s.title || '') + '\')" aria-label="Preview ' + esc(s.title || '') + '" title="Preview"><i class="ph ph-eye"></i></button>' +
+          (canManage ? '<button class="icon-btn sm" data-on-click="WEEKLYSETS.openEdit(\'' + escAttrJs(s.id) + '\')" aria-label="Edit ' + esc(s.title || '') + '" title="Edit schedule"><i class="ph ph-pencil-simple"></i></button>' : '') +
           (canManage ? (archived
             ? '<button class="icon-btn sm" data-on-click="WEEKLYSETS.setStatus(\'' + escAttrJs(s.id) + '\',\'active\')" aria-label="Restore" title="Restore"><i class="ph ph-arrow-counter-clockwise"></i></button>'
             : '<button class="icon-btn sm" data-on-click="WEEKLYSETS.setStatus(\'' + escAttrJs(s.id) + '\',\'archived\')" aria-label="Archive" title="Archive"><i class="ph ph-archive"></i></button>') : '') +
@@ -200,8 +286,31 @@ const WEEKLYSETS = {
     return null;
   },
 
+  _renderPreviewCards(bd, qs){
+    const healthHtml = this.renderHealthHtml(this.analyzeBank(qs));
+    bd.innerHTML =
+      healthHtml +
+      '<p class="t-callout mt3 mb4">Showing the first ' + Math.min(8, qs.length) + ' of <b>' + qs.length + '</b>.</p>' +
+      '<div class="stack2">' + qs.slice(0, 8).map((q, i) => {
+        const text = q.q || q.question || q.stem || '(no text)';
+        const opts = q.options || q.opts || q.choices || [];
+        return '<div class="sub-card"><div class="t-callout" style="font-weight:600">' + (i + 1) + '. ' + esc(String(text).slice(0, 220)) + '</div>' +
+          (Array.isArray(opts) && opts.length ? '<div class="t-foot mt2">' + opts.map((o, oi) =>
+            String.fromCharCode(65 + oi) + ') ' + esc(String(o)) +
+            (q.correct != null && Number(q.correct) === oi ? ' \u2713' : '')
+          ).join('  ·  ') + '</div>' : '') +
+        '</div>';
+      }).join('') + '</div>';
+  },
+
   async preview(fileId, title){
-    if (!fileId) return TOAST.show('Upload a file or paste a file ID first', 'warning');
+    if (!fileId && Array.isArray(this._localQs) && this._localQs.length) {
+      MODAL.sheet('Preview: ' + (title || 'Local question bank'), '<div id="ws-prev-box"></div>');
+      const bd = $('bd-sheet');
+      if (bd) this._renderPreviewCards(bd, this._localQs);
+      return;
+    }
+    if (!fileId) return TOAST.show('Upload a valid .json question file or paste a file ID first', 'warning');
     MODAL.sheet('Preview: ' + (title || fileId), '<div class="skeleton sk-100"></div><div class="skeleton sk-80"></div><div class="skeleton sk-60"></div>');
     try {
       const res = await ADMIN.post('getFile', { fileId });
@@ -214,22 +323,12 @@ const WEEKLYSETS = {
         return;
       }
       const bd = $('bd-sheet');
-      if (!bd) return;
-      const healthHtml = this.renderHealthHtml(this.analyzeBank(qs));
-      bd.innerHTML =
-        healthHtml +
-        '<p class="t-callout mt3 mb4">Showing the first ' + Math.min(5, qs.length) + ' of <b>' + qs.length + '</b>.</p>' +
-        '<div class="stack2">' + qs.slice(0, 5).map((q, i) => {
-          const text = q.q || q.question || q.stem || '(no text)';
-          const opts = q.options || q.opts || q.choices || [];
-          return '<div class="sub-card"><div class="t-callout" style="font-weight:600">' + (i + 1) + '. ' + esc(String(text).slice(0, 220)) + '</div>' +
-            (Array.isArray(opts) && opts.length ? '<div class="t-foot mt2">' + opts.map((o, oi) =>
-              String.fromCharCode(65 + oi) + ') ' + esc(String(o)) +
-              (q.correct != null && Number(q.correct) === oi ? ' \u2713' : '')
-            ).join('  ·  ') + '</div>' : '') +
-          '</div>';
-        }).join('') + '</div>';
-    } catch(e){
+      if (bd) this._renderPreviewCards(bd, qs);
+    } catch (e) {
+      if (Array.isArray(this._localQs) && this._localQs.length) {
+        const bd = $('bd-sheet');
+        if (bd) { this._renderPreviewCards(bd, this._localQs); return; }
+      }
       const bd = $('bd-sheet');
       if (bd) bd.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>' + esc(e.message) + '</span></div>';
     }
@@ -314,6 +413,54 @@ const WEEKLYSETS = {
       ADMIN.refresh(['weeklysets']);
     } catch(e){ TOAST.show(e.message || 'Could not schedule that set', 'error'); }
     if (btn) btn.classList.remove('loading');
+  },
+
+  openEdit(id){
+    const s = (this.list || []).find(x => x.id === id);
+    if (!s) return TOAST.show('Weekly set not found', 'warning');
+    const p = n => String(n).padStart(2, '0');
+    const d = s.releaseAt ? new Date(s.releaseAt) : null;
+    const relVal = (d && !isNaN(d))
+      ? d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes())
+      : '';
+    MODAL.sheet('Edit weekly set',
+      '<div class="field"><label for="ws-e-title">Title</label>' +
+        '<input class="input" type="text" id="ws-e-title" value="' + esc(s.title || '') + '"></div>' +
+      '<div class="field"><label for="ws-e-chapter">Chapter label <span class="dim">(optional)</span></label>' +
+        '<input class="input" type="text" id="ws-e-chapter" value="' + esc(s.chapterLabel || '') + '"></div>' +
+      '<div class="field"><label for="ws-e-release">Unlocks at</label>' +
+        '<input class="input" type="datetime-local" id="ws-e-release" value="' + esc(relVal) + '"></div>' +
+      '<div class="field"><label for="ws-e-status">Status</label><select class="select" id="ws-e-status">' +
+        '<option value="active"' + (s.status !== 'archived' ? ' selected' : '') + '>Active</option>' +
+        '<option value="archived"' + (s.status === 'archived' ? ' selected' : '') + '>Archived</option>' +
+      '</select></div>' +
+      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button class="btn btn-primary" style="flex:2" id="ws-e-save" data-on-click="WEEKLYSETS.saveEdit(\'' + escAttrJs(id) + '\')">Save changes</button></div>'
+    );
+  },
+
+  async saveEdit(id){
+    const title = ($('ws-e-title') || {}).value ? $('ws-e-title').value.trim() : '';
+    const chapterLabel = ($('ws-e-chapter') || {}).value ? $('ws-e-chapter').value.trim() : '';
+    const releaseLocal = ($('ws-e-release') || {}).value || '';
+    const status = ($('ws-e-status') || {}).value || 'active';
+    if (!title) return TOAST.show('Give the set a title', 'error');
+    if (!releaseLocal) return TOAST.show('Choose when it unlocks', 'error');
+    const releaseAt = new Date(releaseLocal);
+    if (isNaN(releaseAt)) return TOAST.show('That unlock time is not valid', 'error');
+    const btn = $('ws-e-save'); if (btn) btn.classList.add('loading');
+    try {
+      const res = await ADMIN.post('adminUpdateWeeklySet', {
+        id, title, chapterLabel, releaseAt: releaseAt.toISOString(), status
+      }, { fallback: false });
+      if (!res.success) throw new Error(res.error);
+      MODAL.close('sheet');
+      TOAST.show('Weekly set updated', 'success');
+      ADMIN.refresh(['weeklysets']);
+    } catch (e) {
+      if (btn) btn.classList.remove('loading');
+      TOAST.show(e.message || 'Could not update that set', 'error');
+    }
   },
 
   async setStatus(id, status){

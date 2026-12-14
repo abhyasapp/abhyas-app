@@ -90,9 +90,11 @@ const SUBJ = {
     return ms > 0 ? _fmtCooldown(ms) : '';
   },
 
-  _listFilter: { query: '', chapter: '', year: '', status: '', marks: '' },
+  _listFilter: { query: '', group: '', chapter: '', year: '', status: '', marks: '' },
   _filterList(query) {
     if (typeof query === 'string') this._listFilter.query = query.toLowerCase();
+    const grp = document.getElementById('subj-list-group');
+    if (grp) this._listFilter.group = grp.value;
     const sel = document.getElementById('subj-list-chapter');
     if (sel) this._listFilter.chapter = sel.value;
     const year = document.getElementById('subj-list-year');
@@ -105,8 +107,8 @@ const SUBJ = {
   },
 
   _clearListFilters() {
-    this._listFilter = { query: '', chapter: '', year: '', status: '', marks: '' };
-    ['subj-list-search', 'subj-list-chapter', 'subj-list-year', 'subj-list-status', 'subj-list-marks'].forEach(id => {
+    this._listFilter = { query: '', group: '', chapter: '', year: '', status: '', marks: '' };
+    ['subj-list-search', 'subj-list-group', 'subj-list-chapter', 'subj-list-year', 'subj-list-status', 'subj-list-marks'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.value = '';
     });

@@ -46,7 +46,7 @@ function setup({ entries = [], readiness = null, fcount = {}, cov = {} } = {}) {
 }
 
 describe('dashboard weak-topic heatmap', () => {
-  it('shows baseline readiness ring and untouched tiles before 5 questions answered', () => {
+  it('shows baseline readiness ring and untouched tiles for Level 7 without an All levels tab', () => {
     const { HEATMAP, doc } = setup({
       fcount: { f1: 20, f2: 15, f3: 10, f4: 10, f5: 10, f6: 10 }
     });
@@ -55,10 +55,12 @@ describe('dashboard weak-topic heatmap', () => {
     expect(root.querySelector('.hhm-ring').classList.contains('is-idle')).toBe(true);
     expect(root.querySelector('.hhm-ring-val').textContent).toBe('0%');
     expect(root.querySelector('.hhm-ready-title').textContent).toContain('Baseline needed');
-    expect(root.querySelectorAll('.hhm-tile.hm-untouched').length).toBe(6);
+    const lvTexts = [...root.querySelectorAll('.hhm-lv-tabs button')].map((b) => b.textContent.trim());
+    expect(lvTabsCheck(lvTexts)).toEqual(['Level 7', 'Level 5', 'GK', 'IQ']);
+    expect(root.querySelectorAll('.hhm-tile.hm-untouched').length).toBe(3);
   });
 
-  it('highlights weak, needs-work, and strong topics in priority order with readiness score', () => {
+  it('highlights weak and strong topics within Level 7 and filters cleanly to Level 5, GK, and IQ', () => {
     const { HEATMAP, doc } = setup({
       entries: [
         { chapter: 'Concrete Technology', accuracy: 88, attempted: 20, correct: 18 },
@@ -81,17 +83,19 @@ describe('dashboard weak-topic heatmap', () => {
     expect(tiles[0].textContent).toContain('Soil Mechanics');
     expect(tiles[0].querySelector('.hhm-drill')).not.toBeNull();
 
-    expect(tiles[1].classList.contains('hm-needs')).toBe(true);
-    expect(tiles[1].textContent).toContain('Surveying');
-
-    expect(tiles[2].classList.contains('hm-strong')).toBe(true);
-    expect(tiles[2].textContent).toContain('Concrete Technology');
-    expect(tiles[2].querySelector('.hhm-drill')).toBeNull();
+    expect(tiles[1].classList.contains('hm-strong')).toBe(true);
+    expect(tiles[1].textContent).toContain('Concrete Technology');
+    expect(tiles[1].querySelector('.hhm-drill')).toBeNull();
 
     HEATMAP.setHomeState('weak');
     expect(root.querySelectorAll('.hhm-tile').length).toBe(1);
 
     HEATMAP.setHomeState('all');
+    HEATMAP.setHomeLevel('level5');
+    expect(root.querySelectorAll('.hhm-tile').length).toBe(1);
+    expect(root.querySelector('.hhm-tile').classList.contains('hm-needs')).toBe(true);
+    expect(root.querySelector('.hhm-tile').textContent).toContain('Surveying');
+
     HEATMAP.setHomeLevel('gk');
     expect(root.querySelectorAll('.hhm-tile').length).toBe(1);
     expect(root.querySelector('.hhm-tile').textContent).toContain('Nepal Geography');
@@ -101,3 +105,5 @@ describe('dashboard weak-topic heatmap', () => {
     expect(root.querySelector('.hhm-tile').textContent).toContain('Verbal Reasoning');
   });
 });
+
+function lvTabsCheck(arr) { return arr; }

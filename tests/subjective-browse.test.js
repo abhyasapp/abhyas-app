@@ -6,10 +6,26 @@ import { ROOT } from './helpers/load-globals.js';
 
 describe('subjective question filters', () => {
   let p;
+  let initialEmpty;
   beforeAll(async () => {
     p = await bootPage(ROOT, 'user.html', { waitMs: 1300 });
-    await p.ev(`(async () => {
+    initialEmpty = await p.ev(`(async () => {
       if (typeof SUBJ !== 'undefined' && !SUBJ.ready()) await SUBJ.init();
+      _renderList();
+      return document.getElementById('subj-list-body').textContent;
+    })()`);
+    await p.ev(`(async () => {
+      window.SUBJECTIVE_SEED = {
+        publicHealth: [
+          { id: 'seed-ph-ws-01', topic: 'Water Supply', marks: 2.5, source: 'PSC–2076/05/13', q: 'Define safe yield of a well.' },
+          { id: 'seed-ph-ws-02', topic: 'Water Supply', marks: 2.5, source: 'Koshi–2080/10/27', q: 'Define self-cleaning velocity in sewers.' },
+          { id: 'seed-ph-san-01', topic: 'Sanitation / Sewerage', marks: 5, source: 'PSC–2080/10/20', q: 'Differentiate between separate and combined sewerage.' }
+        ],
+        structure: [
+          { id: 'seed-st-01', topic: 'Reinforced Concrete Structures', marks: 10, source: 'PSC–2080/08/12', q: 'Compare working stress and limit state design.' }
+        ]
+      };
+      await loadBank(true);
       localStorage.removeItem('abhyas_subj_attempted_v1');
       S.user = { username: 'filter_tester', token: 'test-token' };
       SUBJ._listFilter = { query:'', chapter:'', year:'', status:'', marks:'' };
@@ -18,7 +34,8 @@ describe('subjective question filters', () => {
   }, 120000);
   afterAll(() => p && p.close());
 
-  it('shows the exam source under the question', async () => {
+  it('starts cleanly empty before questions are added and shows exam source once loaded', async () => {
+    expect(initialEmpty).toContain('Nothing to browse yet');
     const text = await p.ev(`document.getElementById('subj-list-body').textContent`);
     expect(text).toContain('2076/05/13');
     expect(text).toContain('2.5M');
@@ -35,7 +52,7 @@ describe('subjective question filters', () => {
       const half = document.querySelectorAll('.subj-q-row').length;
       return { years, only2080, half };
     })()`);
-    expect(out.years).toBeGreaterThan(0);
+    expect(out.years).toBe(3);
     expect(out.only2080).toBe(true);
     expect(out.half).toBe(1);
   });
@@ -55,8 +72,8 @@ describe('subjective question filters', () => {
       return { attempted, unseen, all };
     })()`);
     expect(out.attempted).toBe(1);
-    expect(out.unseen).toBe(260);
-    expect(out.all).toBe(261);
+    expect(out.unseen).toBe(3);
+    expect(out.all).toBe(4);
   });
 
   it('prints the generated full paper rather than a chapter bank', async () => {

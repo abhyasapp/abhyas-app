@@ -153,7 +153,10 @@ window.STUDYDOCS = {
      live in the Questions & answers screen (js/features/qna.js) and reading
      this badge would otherwise never clear. */
   _noteDocs(){
-    return (this.docs || []).filter(d => !(typeof studyDocsIsQna === 'function' && studyDocsIsQna(d)));
+    return (this.docs || []).filter(d =>
+      !(typeof studyDocsIsQna === 'function' && studyDocsIsQna(d)) &&
+      !(typeof isAnyObjDoc === 'function' ? isAnyObjDoc(d) : (typeof isObjNoteDoc === 'function' && isObjNoteDoc(d)))
+    );
   },
 
   _updateBadge(){
@@ -161,8 +164,8 @@ window.STUDYDOCS = {
     const n = seen === null ? 0 : studyDocsNewIds(this._noteDocs(), seen).length;
     const b = $('sdc');
     if (b) { b.hidden = n === 0; b.textContent = n > 99 ? '99+' : String(n); }
-    const hint = document.querySelector('#nav-studydocs');
-    if (hint) hint.setAttribute('title', n ? n + ' new' : '');
+    const hint = document.querySelector('#nav-library') || document.querySelector('#nav-studydocs');
+    if (hint && n) hint.setAttribute('title', n + ' new PDF' + (n === 1 ? '' : 's'));
     return n;
   },
 
@@ -266,7 +269,9 @@ window.STUDYDOCS = {
     let best = null;
     (Array.isArray(docs) ? docs : []).forEach(d => {
       if (!d || !d.id) return;
-      const docKind = (typeof studyDocsIsQna === 'function' && studyDocsIsQna(d)) ? 'qna' : 'note';
+      const isQna = (typeof studyDocsIsQna === 'function' && studyDocsIsQna(d));
+      const isObj = (typeof isObjNoteDoc === 'function' && isObjNoteDoc(d));
+      const docKind = isQna ? 'qna' : (isObj ? 'objnote' : 'note');
       if (kind && kind !== docKind) return;
       const pos = this._readPosition(d);
       if (!pos || pos.page < 2) return;
@@ -364,6 +369,13 @@ window.STUDYDOCS = {
     const d = (this.docs || []).find(x => x.id === id) ||
       this._read(this.LIST_KEY, []).find(x => x.id === id);
     if (!d) { toast('That PDF is no longer available.'); return; }
+    if (typeof ACCESS_GATE !== 'undefined' && typeof ACCESS_GATE.canOpenStudyDoc === 'function') {
+      if (!ACCESS_GATE.canOpenStudyDoc(id)) {
+        ACCESS_GATE.promptUpgrade('Free trial allows up to ' + ACCESS_GATE.FREE_STUDY_PDFS + ' study PDFs / solved Q&As. Upgrade for unlimited access.');
+        return;
+      }
+      ACCESS_GATE.recordStudyOpen(id);
+    }
     const nav = opts && opts.nav ? opts.nav : null;
     if (!window.PDFVIEW) { toast('The PDF reader did not load. Reload the page and try again.', 5000); return; }
 

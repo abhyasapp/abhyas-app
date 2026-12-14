@@ -21,6 +21,9 @@
   const KEY_REST  = 'abhyas_sprint_rest';
   const KEY_OFF   = 'abhyas_sprint_off';
   const KEY_FOCUS = 'abhyas_sprint_focus';
+  const KEY_DURATION = 'abhyas_sprint_days';
+  const KEY_CAP   = 'abhyas_sprint_cap';
+  const KEY_DEFER = 'abhyas_sprint_defer';
   // FOCUS_DEFAULT_LEVELS, FOCUS_LEVELS, FOCUS_LABELS, PLAN_LEVEL_LABELS come from js/core/levels.js
 
   const PERMIN = 0.9;                    // minutes per practice question (unchanged from v1)
@@ -31,27 +34,50 @@
   // ── settings (kept in the same localStorage keys, so Reset Progress and cloud sync keep working) ──
   function _iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
   function _todayIso() { return _iso(new Date()); }
+  function _readDeferred(today) {
+    try {
+      const raw = JSON.parse(localStorage.getItem(KEY_DEFER) || 'null');
+      if (raw && raw.iso === today && Array.isArray(raw.fids)) return raw.fids.map(String);
+    } catch (e) { /* ignore */ }
+    return [];
+  }
+  function _writeDeferred(today, fids) {
+    try {
+      if (!fids || !fids.length) localStorage.removeItem(KEY_DEFER);
+      else localStorage.setItem(KEY_DEFER, JSON.stringify({ iso: today, fids }));
+    } catch (e) { /* storage full */ }
+  }
   /** start, the real exam date (may be ''), and `end` = the last day of the sprint:
-   *  60 days, or the day before the exam if that comes sooner (as the exam-date dialog promises). */
+   *  duration (30, 60 or 90 days), or the day before the exam if that comes sooner. */
   function _read() {
-    let start = null, examDate = '', rest = [], off = [];
+    let start = null, examDate = '', rest = [], off = [], days = 60, dailyCap = 0;
     try {
       start = localStorage.getItem(KEY_START);
       examDate = localStorage.getItem(KEY_EXAM) || '';
       if (!P.validIso(examDate)) examDate = localStorage.getItem(KEY_EXAM_LEGACY) || '';
       rest  = JSON.parse(localStorage.getItem(KEY_REST) || '[]');
       off   = JSON.parse(localStorage.getItem(KEY_OFF)  || '[]');
+      const dNum = parseInt(localStorage.getItem(KEY_DURATION) || '60', 10);
+      if (dNum === 30 || dNum === 60 || dNum === 90) days = dNum;
+      const capNum = parseInt(localStorage.getItem(KEY_CAP) || '0', 10);
+      if (isFinite(capNum) && capNum >= 0) dailyCap = capNum;
     } catch (e) { /* use defaults */ }
     if (!Array.isArray(rest)) rest = [];
     if (!Array.isArray(off)) off = [];
     if (!P.validIso(start)) { start = _todayIso(); try { localStorage.setItem(KEY_START, start); } catch (e) { window.warnCaught && window.warnCaught('js/features/sprint.js', e); } }
     if (!P.validIso(examDate) || examDate <= start) examDate = '';
-    let end = P.addDays(start, 59);
+    let end = P.addDays(start, days - 1);
     if (examDate && P.addDays(examDate, -1) < end) end = P.addDays(examDate, -1);
-    return { start, end, examDate, rest: rest.filter(P.validIso), off: off.filter(P.validIso) };
+    return {
+      start, end, days, dailyCap, examDate,
+      deferFids: _readDeferred(_todayIso()),
+      rest: rest.filter(P.validIso), off: off.filter(P.validIso)
+    };
   }
   function _write(field, value) {
     try {
+      if (field === 'duration') { localStorage.setItem(KEY_DURATION, String(value)); return; }
+      if (field === 'cap') { localStorage.setItem(KEY_CAP, String(value)); return; }
       localStorage.setItem(
         field === 'rest' ? KEY_REST : field === 'off' ? KEY_OFF : field === 'exam' ? KEY_EXAM : KEY_START,
         typeof value === 'string' ? value : JSON.stringify(value));
@@ -213,6 +239,7 @@
     const plan = P.buildPlan({
       units, today, start: cfg.start, exam: cfg.end, rest: cfg.rest, off: cfg.off,
       newDoneToday: (LOG.days()[today] || {}).newSeen || 0, baselineSeen: base ? base.seen : 0,
+      dailyCap: cfg.dailyCap, deferFids: cfg.deferFids
     });
     plan.unknownFiles = unknown;
     plan.cfg = cfg;
@@ -411,21 +438,71 @@
       '</div>';
   }
 
+  function _sliceRow(s) {
+    const chunks = [];
+    if (s.count > 12) {
+      chunks.push('<button type="button" class="row-btn ghost" data-sprint="new" data-fid="' + _esc(s.fid) + '" data-count="10">10 Q</button>');
+    }
+    if (s.count > 22) {
+      chunks.push('<button type="button" class="row-btn ghost" data-sprint="new" data-fid="' + _esc(s.fid) + '" data-count="20">20 Q</button>');
+    }
+    const startLbl = s.count > 12 ? ('All ' + s.count) : 'Start';
+    return '<div class="list-row sprint-slice-row">' +
+      '<div class="row-ic"><i class="ph ph-chart-line"></i></div>' +
+      '<div class="row-body"><div class="row-title">' + _esc(s.name) + '</div>' +
+      '<div class="row-sub">' + _esc(s.count + ' new question' + (s.count === 1 ? '' : 's') + ' \u00b7 ' + _lvLabel(s.lv) + ' \u00b7 about ' + _fmtMinutes(Math.round(s.count * PERMIN))) + '</div></div>' +
+      '<div class="sprint-slice-acts">' +
+        chunks.join('') +
+        '<button class="row-btn" type="button" data-sprint="new" data-fid="' + _esc(s.fid) + '" data-count="' + s.count + '">' + _esc(startLbl) + '</button>' +
+        '<button class="row-btn ghost" type="button" data-sprint="defer" data-fid="' + _esc(s.fid) + '" title="' + _esc(T('Skip this chapter for today')) + '">' + _esc(T('Later')) + '</button>' +
+      '</div>' +
+    '</div>';
+  }
+
   function _renderToday(plan, t) {
+    const capBanner = document.getElementById('sprint-cap-banner');
+    if (capBanner) {
+      if (plan.capOverflow && plan.dailyCap > 0) {
+        capBanner.hidden = false;
+        capBanner.innerHTML = '<i class="ph ph-warning-circle"></i><div><strong>' +
+          _esc(T('Daily cap leaves {n} questions past the sprint horizon', { n: plan.capOverflowCount })) +
+          '</strong><br>Raise the daily cap or set a later exam date in Reports &amp; Plan settings.</div>';
+      } else {
+        capBanner.hidden = true;
+      }
+    }
+
+    const deferBar = document.getElementById('sprint-defer-bar');
+    const deferred = (plan.cfg && Array.isArray(plan.cfg.deferFids)) ? plan.cfg.deferFids : [];
+    if (deferBar) {
+      if (deferred.length) {
+        deferBar.hidden = false;
+        deferBar.innerHTML = '<span class="t-foot">' + _esc(deferred.length + ' chapter' + (deferred.length === 1 ? '' : 's') + ' skipped for today') + '</span>' +
+          '<button type="button" class="row-btn ghost" data-sprint="undefer-all"><i class="ph ph-arrow-counter-clockwise"></i> ' + _esc(T('Restore skipped')) + '</button>';
+      } else {
+        deferBar.hidden = true;
+      }
+    }
+
     const host = document.getElementById('sprint-today-list');
     if (!host) return;
     const rows = [];
+
+    if (typeof ACCESS_GATE !== 'undefined' && ACCESS_GATE.isTrial() && !ACCESS_GATE.canUseSprintDay(plan.dayNum)) {
+      rows.push('<div class="trial-bar"><div class="trial-bar-main"><i class="ph ph-lock-simple"></i><span><b>' +
+        _esc(T('Trial limit: Days 1–3 included')) + '</b> · ' +
+        _esc(T('Day {d} unlocks after admin payment verification.', { d: plan.dayNum })) +
+        '</span></div><a class="btn btn-sm btn-solid" href="index.html?pay=1">' + _esc(T('Upgrade')) + '</a></div>');
+    }
 
     if (plan.unknownFiles.length) {
       rows.push(_row('ph-books', '', T('Set up your syllabus'), T('Count the questions so every chapter gets a day'), T('Set up'), 'data-sprint="count"'));
     }
     const onRest = plan.quotaToday === 0 && plan.remaining > 0 && plan.status !== 'compressed';
     if (plan.remaining > 0 && plan.todaySlices.length) {
-      plan.todaySlices.forEach((s) => {
-        rows.push(_row('ph-chart-line', '', s.name,
-          s.count + ' new question' + (s.count === 1 ? '' : 's') + ' \u00b7 ' + _lvLabel(s.lv) + ' \u00b7 about ' + _fmtMinutes(Math.round(s.count * PERMIN)),
-          'Start', 'data-sprint="new" data-fid="' + _esc(s.fid) + '" data-count="' + s.count + '"'));
-      });
+      plan.todaySlices.forEach((s) => rows.push(_sliceRow(s)));
+    } else if (plan.remaining > 0 && deferred.length && !plan.todaySlices.length) {
+      rows.push(_row('ph-clock', '', T('Chapters skipped for today'), T('All remaining chapters for today were moved to upcoming days.'), T('Restore skipped'), 'data-sprint="undefer-all"'));
     } else if (plan.remaining > 0 && plan.todayRemaining === 0 && plan.quotaToday > 0) {
       rows.push(_row('ph-check-circle', '', T('New questions for today'), plan.quotaToday + ' of ' + plan.quotaToday + ' covered', '', '', true));
     } else if (onRest) {
@@ -626,6 +703,7 @@
   }
 
   function _renderJourney(plan) {
+    _setText('sprint-journey-title', plan.N + '-day journey');
     _setText('sprint-day-count', 'Day ' + plan.dayNum + ' / ' + plan.N);
     const target = plan.cfg.examDate || plan.exam;
     const left = Math.max(0, P.diffDays(_todayIso(), target));
@@ -775,8 +853,14 @@
 
   function _renderSettings(plan) {
     _renderFocus();
+    const lenSel = document.getElementById('sprint-len-sel');
+    if (lenSel && document.activeElement !== lenSel) lenSel.value = String(plan.cfg.days || 60);
+    const capSel = document.getElementById('sprint-cap-sel');
+    if (capSel && document.activeElement !== capSel) capSel.value = String(plan.cfg.dailyCap || 0);
     const ex = document.getElementById('sprint-exam-input');
     if (ex && document.activeElement !== ex) { ex.value = plan.cfg.examDate || ''; ex.min = P.addDays(_todayIso(), 1); }
+    const clrEx = document.getElementById('sprint-clear-exam');
+    if (clrEx) clrEx.hidden = !plan.cfg.examDate;
     const restIn = document.getElementById('sprint-rest-input');
     if (restIn) { restIn.min = _todayIso(); restIn.max = plan.exam; }
     const list = document.getElementById('sprint-rest-list');
@@ -802,6 +886,11 @@
     },
 
     async startNew(fid, count) {
+      const p = _plan();
+      if (typeof ACCESS_GATE !== 'undefined' && !ACCESS_GATE.canUseSprintDay(p.dayNum)) {
+        ACCESS_GATE.promptUpgrade('Free trial covers Sprint Days 1–' + ACCESS_GATE.SPRINT_MAX_DAY + '. Upgrade to continue Day ' + p.dayNum + '.');
+        return;
+      }
       const ref = RUN._ref(fid);
       if (!ref) { toast(T('That set is not available.')); return; }
       QUIZ._showLoader(T('Opening today’s questions…'));
@@ -817,6 +906,11 @@
     },
 
     async _startSlices(slices, total, title, tag, meta) {
+      const p = _plan();
+      if (typeof ACCESS_GATE !== 'undefined' && !ACCESS_GATE.canUseSprintDay(p.dayNum)) {
+        ACCESS_GATE.promptUpgrade('Free trial covers Sprint Days 1–' + ACCESS_GATE.SPRINT_MAX_DAY + '. Upgrade to unlock Day ' + p.dayNum + '.');
+        return;
+      }
       if (!slices.length || !total) { toast(T('Nothing new left to catch up on today.')); return; }
       QUIZ._showLoader(T('Building your catch-up block…'));
       const picked = [];
@@ -862,6 +956,11 @@
     },
 
     async startDrill() {
+      const p = _plan();
+      if (typeof ACCESS_GATE !== 'undefined' && !ACCESS_GATE.canUseSprintDay(p.dayNum)) {
+        ACCESS_GATE.promptUpgrade('Free trial covers Sprint Days 1–' + ACCESS_GATE.SPRINT_MAX_DAY + '. Upgrade to unlock Day ' + p.dayNum + ' drills.');
+        return;
+      }
       const n = 20;
       const eligible = new Set(_eligibleRefs().map((r) => r.fid));
       const fidOf = (q) => { const u = String((q && q.uid) || ''), i = u.lastIndexOf('_'); return i > 0 ? u.slice(0, i) : ''; };
@@ -885,6 +984,11 @@
     },
 
     async startMock(n) {
+      const p = _plan();
+      if (typeof ACCESS_GATE !== 'undefined' && !ACCESS_GATE.canUseSprintDay(p.dayNum)) {
+        ACCESS_GATE.promptUpgrade('Free trial covers Sprint Days 1–' + ACCESS_GATE.SPRINT_MAX_DAY + '. Upgrade for Sprint mock exams.');
+        return;
+      }
       n = n || 50;
       const refs = shuf(_eligibleRefs().filter((r) => (_S().fcount || {})[r.fid] > 0));
       if (!refs.length) { toast(T('Count your syllabus first so a mock can be built.')); return; }
@@ -973,6 +1077,53 @@
     toast(T('Exam date saved. Your plan has been re-spread.'));
     return true;
   }
+  function clearExamDate() {
+    try {
+      localStorage.removeItem(KEY_EXAM);
+      localStorage.removeItem(KEY_EXAM_LEGACY);
+    } catch (e) { /* ignore */ }
+    try { if (typeof HOME !== 'undefined' && HOME.render) HOME.render(); } catch (e) { /* ignore */ }
+    renderPage(); renderHomeStrip();
+    if (typeof toast === 'function') toast(T('Exam date cleared. Using your sprint length instead.'));
+  }
+  function setDuration(days) {
+    const n = parseInt(days, 10);
+    const clean = (n === 30 || n === 60 || n === 90) ? n : 60;
+    _write('duration', clean);
+    renderPage(); renderHomeStrip();
+    if (typeof toast === 'function') toast(T('Sprint set to {n} days.', { n: clean }));
+  }
+  function setDailyCap(cap) {
+    const n = Math.max(0, parseInt(cap, 10) || 0);
+    _write('cap', n);
+    renderPage(); renderHomeStrip();
+    if (typeof toast === 'function') toast(n ? T('Daily cap set to {n} new questions.', { n }) : T('Daily cap set to automatic.'));
+  }
+  function deferToday(fid) {
+    if (!fid) return;
+    const today = _todayIso();
+    const list = _readDeferred(today);
+    if (!list.includes(fid)) list.push(fid);
+    _writeDeferred(today, list);
+    renderPage(); renderHomeStrip();
+    if (typeof toast === 'function') toast(T('Moved chapter to tomorrow.'));
+  }
+  function restoreDeferred() {
+    _writeDeferred(_todayIso(), []);
+    renderPage(); renderHomeStrip();
+    if (typeof toast === 'function') toast(T('Restored skipped chapters for today.'));
+  }
+  function restartSprint() {
+    const today = _todayIso();
+    _write('start', today);
+    _writeDeferred(today, []);
+    const seenAll = _syllabus().units.reduce((a, u) => a + u.seen, 0);
+    LOG.setBaseline(today, Math.max(0, seenAll - (LOG.dayRec(today).newSeen || 0)), true);
+    const fresh = _plan();
+    if (!fresh.unknownFiles.length) LOG.setPlanned(today, fresh.quotaToday, true);
+    renderPage(); renderHomeStrip();
+    if (typeof toast === 'function') toast(T('Sprint restarted from Day 1. Your solved progress was kept.'));
+  }
   function addRestDay(iso) {
     if (!P.validIso(iso)) return;
     const { rest } = _read();
@@ -1002,6 +1153,8 @@
     if (act === 'new') RUN.startNew(el.getAttribute('data-fid'), Number(el.getAttribute('data-count')) || 0);
     else if (act === 'all-new') RUN.startAllNew();
     else if (act === 'catchup') RUN.startCatchUp();
+    else if (act === 'defer') deferToday(el.getAttribute('data-fid'));
+    else if (act === 'undefer-all') restoreDeferred();
     else if (act === 'review') RUN.startReview();
     else if (act === 'drill') RUN.startDrill();
     else if (act === 'mock') RUN.startMock(50);
@@ -1010,6 +1163,8 @@
     else if (act === 'copy-report') _copyReport();
     else if (act === 'export-calendar') exportCalendar();
     else if (act === 'save-exam') { const i = document.getElementById('sprint-exam-input'); if (i) setExamDate(i.value); }
+    else if (act === 'clear-exam') clearExamDate();
+    else if (act === 'restart') restartSprint();
     else if (act === 'add-rest') {
       const i = document.getElementById('sprint-rest-input');
       if (!i || !i.value) { toast(T('Pick a date first.')); return; }
@@ -1096,12 +1251,13 @@
     render() { renderHomeStrip(); renderPage(); },
     renderHomeStrip, renderPage, isEligible, openFocus, toggleFocusLevel,
     focusKeys: () => _eligibleRefs().map((r) => _focusKey(r.lv, r.ch)),
-    takeTodayOff, setExamDate, addRestDay, removeRestDay, exportCalendar,
+    takeTodayOff, setExamDate, clearExamDate, setDuration, setDailyCap, deferToday, restoreDeferred, restartSprint,
+    addRestDay, removeRestDay, exportCalendar,
     run: RUN, plan: _plan, targets: () => _targets(_plan()),
   };
 
   window.SPRINT = window.SPRINT || {};
-  ['takeTodayOff', 'setExamDate', 'addRestDay', 'removeRestDay', 'renderPage', 'renderHomeStrip', 'exportCalendar'].forEach((k) => { window.SPRINT[k] = window.SPRINT_PAGE[k]; });
+  ['takeTodayOff', 'setExamDate', 'clearExamDate', 'setDuration', 'setDailyCap', 'deferToday', 'restoreDeferred', 'restartSprint', 'addRestDay', 'removeRestDay', 'renderPage', 'renderHomeStrip', 'exportCalendar'].forEach((k) => { window.SPRINT[k] = window.SPRINT_PAGE[k]; });
   window.SPRINT.run = RUN;
 
   function _hookNav() {

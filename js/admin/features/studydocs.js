@@ -4,7 +4,7 @@
 // subjChapterName, formatBytes). PDFVIEW is used at call time only.
 
 const STUDYDOCS = {
-  list: [], loaded: false, MAX_BYTES: 9 * 1024 * 1024,
+  list: [], loaded: false, MAX_BYTES: 9 * 1024 * 1024, tab: 'subjective',
 
   async load(force){
     const box = $('studydocs-list');
@@ -22,16 +22,49 @@ const STUDYDOCS = {
     }
   },
 
-  /* Per-question PDFs share this table but are managed by the Q&A splitter:
-     their chapter id carries the syllabus topic, and this editor would wipe
-     it on save. List them there, not here. */
+  setTab(t){
+    this.tab = (t === 'objective') ? 'objective' : 'subjective';
+    const subBtn = $('sd-tab-subjective'), objBtn = $('sd-tab-objective');
+    if (subBtn) {
+      const on = this.tab === 'subjective';
+      subBtn.classList.toggle('active', on);
+      subBtn.setAttribute('aria-selected', on ? 'true' : 'false');
+      subBtn.setAttribute('tabindex', on ? '0' : '-1');
+    }
+    if (objBtn) {
+      const on = this.tab === 'objective';
+      objBtn.classList.toggle('active', on);
+      objBtn.setAttribute('aria-selected', on ? 'true' : 'false');
+      objBtn.setAttribute('tabindex', on ? '0' : '-1');
+    }
+    this.render();
+  },
+
+  /* Per-question PDFs (qna.*), Objective Topic Notes (obj.*), and Objective
+     Q&A packs (objq.*) share this table so separate views keep them cleanly
+     separated without touching the backend schema. */
   _docs(){
-    return (this.list || []).filter(d => !(typeof isQnaDoc === 'function' && isQnaDoc(d)));
+    return (this.list || []).filter(d =>
+      !(typeof isQnaDoc === 'function' && isQnaDoc(d)) &&
+      !(typeof isAnyObjDoc === 'function' ? isAnyObjDoc(d) : (typeof isObjNoteDoc === 'function' && isObjNoteDoc(d)))
+    );
+  },
+
+  _objDocs(){
+    const notes = typeof objNoteDocs === 'function' ? objNoteDocs(this.list || []).map(x => Object.assign({ kind: 'note' }, x)) : [];
+    const packs = typeof objQnaDocs === 'function' ? objQnaDocs(this.list || []).map(x => Object.assign({ kind: 'qna-pack' }, x)) : [];
+    return packs.concat(notes).sort((a, b) =>
+      (a.order - b.order) || a.lvLabel.localeCompare(b.lvLabel) || a.chapterName.localeCompare(b.chapterName) || a.title.localeCompare(b.title)
+    );
   },
 
   render(){
     const box = $('studydocs-list');
     if (!box) return;
+    if (this.tab === 'objective') {
+      this._renderObjective(box);
+      return;
+    }
     const docs = this._docs();
     if (!docs.length) {
       box.innerHTML = '<div class="empty"><i class="ph ph-file-pdf"></i><div class="t">No study PDFs yet</div>' +
@@ -58,6 +91,41 @@ const STUDYDOCS = {
     }).join('') + '</div>';
   },
 
+  _renderObjective(box){
+    const docs = this._objDocs();
+    if (!docs.length) {
+      box.innerHTML = '<div class="empty"><i class="ph ph-list-checks"></i><div class="t">No objective Q&amp;As or topic notes yet</div>' +
+        '<div class="d">Upload chapter MCQs with worked explanations or topic PDF notes tied to a Level, Chapter, and Subtopic — students see them in Objective Q&amp;As and can launch them directly in Quiz.</div>' +
+        '<div class="a flex g2 wrap" style="justify-content:center">' +
+          '<button class="btn btn-primary" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjQnaUpload()"><i class="ph ph-list-checks"></i> Upload Objective Q&amp;As</button>' +
+          '<button class="btn btn-secondary" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjUpload()"><i class="ph ph-note-pencil"></i> Upload Objective Note</button>' +
+        '</div></div>';
+      ADMIN._applyPermissions();
+      return;
+    }
+    const canManage = ADMIN.can('studydocs_manage');
+    box.innerHTML = '<div class="rows">' + docs.map(e => {
+      const d = e.doc || {};
+      const hidden = d.status === 'hidden';
+      const id = escAttrJs(e.id);
+      const loc = [e.lvLabel, e.chapterName, e.topic ? e.topicName : ''].filter(Boolean).join(' · ');
+      const kindBadge = e.kind === 'qna-pack'
+        ? '<span class="badge badge-info flat">' + (e.qCount ? e.qCount + ' MCQs' : 'MCQ Pack') + '</span>'
+        : '<span class="badge flat">Topic Note</span>';
+      return '<div class="row">' +
+        '<div class="row-main"><div class="row-title">' + esc(e.title) + ' ' + kindBadge + ' ' + badge(hidden ? 'archived' : 'live', hidden ? 'Hidden' : 'Visible') + '</div>' +
+        '<div class="row-sub">' + esc(loc) + ' · ' + esc(formatBytes(e.sizeBytes)) +
+          ' · added ' + esc(fullTime(d.uploadedAt)) +
+          (e.note ? '<br>' + esc(e.note) : '') + '</div></div>' +
+        '<div class="row-actions">' +
+          '<button class="icon-btn sm" data-on-click="STUDYDOCS.preview(\'' + id + '\',\'' + escAttrJs(e.title) + '\')" aria-label="Open ' + esc(e.title) + '" title="Open PDF"><i class="ph ph-eye"></i></button>' +
+          (canManage ? '<button class="icon-btn sm" data-on-click="STUDYDOCS.openObjEdit(\'' + id + '\')" aria-label="Edit ' + esc(e.title) + '" title="Edit"><i class="ph ph-pencil-simple"></i></button>' +
+            '<button class="icon-btn sm" data-on-click="STUDYDOCS.setStatus(\'' + id + '\',\'' + (hidden ? 'published' : 'hidden') + '\')" aria-label="' + (hidden ? 'Show to students' : 'Hide from students') + '" title="' + (hidden ? 'Show to students' : 'Hide from students') + '"><i class="ph ph-' + (hidden ? 'eye-slash' : 'eye-closed') + '"></i></button>' +
+            '<button class="icon-btn sm danger" data-on-click="STUDYDOCS.del(\'' + id + '\',\'' + escAttrJs(e.title) + '\')" aria-label="Delete ' + esc(e.title) + '" title="Delete"><i class="ph ph-trash"></i></button>' : '') +
+        '</div></div>';
+    }).join('') + '</div>';
+  },
+
   _fields(d){
     const cats = Object.keys(STUDYDOC_LABELS);
     return '<div class="field"><label for="sd-title">Title</label>' +
@@ -70,6 +138,475 @@ const STUDYDOCS = {
       '<div class="field"><label for="sd-desc">Short note <span class="dim">(optional, shown under the title)</span></label>' +
         '<input class="input" type="text" id="sd-desc" maxlength="400" placeholder="Worked answers for the last five years" value="' + esc(d ? d.description : '') + '"></div>' +
       '<label class="flex g2 mt2" style="align-items:center;cursor:pointer"><input type="checkbox" id="sd-pin"' + (d && d.sortOrder <= 1 ? ' checked' : '') + '> <span class="t-callout">Show at the top of the list</span></label>';
+  },
+
+  _objLevels(){
+    return [
+      ['level7', 'Level 7 — Civil'],
+      ['level5', 'Level 5 — Diploma'],
+      ['gk', 'General Knowledge (GK)'],
+      ['iq', 'IQ']
+    ];
+  },
+
+  _objChaptersFor(lv){
+    const out = [];
+    try {
+      if (typeof ChapterData !== 'undefined' && ChapterData.chapters) {
+        const chs = ChapterData.chapters(lv) || {};
+        Object.keys(chs).forEach(id => out.push({ id, name: chs[id] }));
+      }
+    } catch (e) { /* ChapterData optional */ }
+    return out;
+  },
+
+  _objTopicsFor(lv, ch){
+    const seen = new Set(), out = [];
+    try {
+      if (typeof ChapterData !== 'undefined' && ChapterData.chapterFileRefs && lv && ch) {
+        (ChapterData.chapterFileRefs(lv, ch) || []).forEach(r => {
+          const s = String((r && r.subtopic) || '').trim();
+          if (s && !seen.has(s)) { seen.add(s); out.push(s); }
+        });
+      }
+    } catch (e) { /* ChapterData optional */ }
+    return out;
+  },
+
+  _objFields(entry){
+    const lv = (entry && entry.lv) || 'level7';
+    const ch = (entry && entry.ch) || '';
+    const topicText = (entry && entry.topic && entry.topicName !== 'General') ? entry.topicName : '';
+    const chs = this._objChaptersFor(lv);
+    const hasChosenInList = chs.some(c => c.id === ch);
+    const customChVal = (!hasChosenInList && ch) ? ch : '';
+    const selChVal = hasChosenInList ? ch : (customChVal ? '__custom' : (chs[0] ? chs[0].id : '__custom'));
+    const effectiveCh = selChVal === '__custom' ? customChVal : selChVal;
+    const topics = this._objTopicsFor(lv, effectiveCh);
+
+    return '<div class="fld-row">' +
+      '<div class="field"><label for="sd-obj-lv">Level</label><select class="select" id="sd-obj-lv" data-on-change="STUDYDOCS._objLvChanged()">' +
+        this._objLevels().map(([id, lbl]) => '<option value="' + id + '"' + (lv === id ? ' selected' : '') + '>' + esc(lbl) + '</option>').join('') +
+      '</select></div>' +
+      '<div class="field"><label for="sd-obj-ch">Objective chapter</label><select class="select" id="sd-obj-ch" data-on-change="STUDYDOCS._objChChanged()">' +
+        chs.map(c => '<option value="' + esc(c.id) + '"' + (selChVal === c.id ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('') +
+        '<option value="__custom"' + (selChVal === '__custom' ? ' selected' : '') + '>Custom chapter id…</option>' +
+      '</select></div></div>' +
+      '<div class="field" id="sd-obj-ch-custom-wrap"' + (selChVal === '__custom' ? '' : ' hidden') + '>' +
+        '<label for="sd-obj-ch-custom">Chapter id</label>' +
+        '<input class="input" type="text" id="sd-obj-ch-custom" maxlength="28" placeholder="e.g. concrete" value="' + esc(customChVal) + '">' +
+      '</div>' +
+      '<div class="fld-row">' +
+        '<div class="field"><label for="sd-obj-topic-sel">Syllabus subtopic <span class="dim">(optional)</span></label>' +
+          '<select class="select" id="sd-obj-topic-sel" data-on-change="STUDYDOCS._objTopicChanged()">' +
+            '<option value="">Whole chapter (no subtopic)</option>' +
+            topics.map(t => '<option value="' + esc(t) + '"' + (topicText === t ? ' selected' : '') + '>' + esc(t) + '</option>').join('') +
+          '</select></div>' +
+        '<div class="field"><label for="sd-obj-topic">Or custom topic name</label>' +
+          '<input class="input" type="text" id="sd-obj-topic" maxlength="60" placeholder="e.g. Slump test" value="' + esc(topicText) + '"></div>' +
+      '</div>' +
+      '<div class="field"><label for="sd-obj-title">Note title</label>' +
+        '<input class="input" type="text" id="sd-obj-title" maxlength="120" placeholder="Concrete Workability & Slump Limits" value="' + esc(entry ? entry.title : '') + '"></div>' +
+      '<div class="field"><label for="sd-obj-desc">Summary / key points <span class="dim">(shown inline on Objective Q&amp;A cards · max 400 chars)</span></label>' +
+        '<textarea class="input" id="sd-obj-desc" rows="3" maxlength="400" placeholder="Key formulas, IS code limits, or quick takeaways for this topic…">' + esc(entry ? entry.note : '') + '</textarea></div>' +
+      '<label class="flex g2 mt2" style="align-items:center;cursor:pointer"><input type="checkbox" id="sd-obj-pin"' + (entry && entry.order <= 1 ? ' checked' : '') + '> <span class="t-callout">Pin at top of matching topic</span></label>';
+  },
+
+  _objLvChanged(){
+    const lv = ($('sd-obj-lv') || {}).value || 'level7';
+    const chSel = $('sd-obj-ch');
+    if (!chSel) return;
+    const chs = this._objChaptersFor(lv);
+    chSel.innerHTML = chs.map(c => '<option value="' + esc(c.id) + '">' + esc(c.name) + '</option>').join('') +
+      '<option value="__custom"' + (!chs.length ? ' selected' : '') + '>Custom chapter id…</option>';
+    this._objChChanged();
+  },
+
+  _objChChanged(){
+    const lv = ($('sd-obj-lv') || {}).value || 'level7';
+    const ch = ($('sd-obj-ch') || {}).value || '';
+    const customWrap = $('sd-obj-ch-custom-wrap');
+    if (customWrap) customWrap.hidden = ch !== '__custom';
+    const topSel = $('sd-obj-topic-sel');
+    if (topSel) {
+      const topics = ch && ch !== '__custom' ? this._objTopicsFor(lv, ch) : [];
+      topSel.innerHTML = '<option value="">Whole chapter (no subtopic)</option>' +
+        topics.map(t => '<option value="' + esc(t) + '">' + esc(t) + '</option>').join('');
+    }
+  },
+
+  _objTopicChanged(){
+    const sel = $('sd-obj-topic-sel'), inp = $('sd-obj-topic');
+    if (sel && inp && sel.value) inp.value = sel.value;
+  },
+
+  _selectedObjChapterId(useQnaPrefix){
+    const lv = ($('sd-obj-lv') || {}).value || 'level7';
+    const chSel = ($('sd-obj-ch') || {}).value || '';
+    const ch = chSel === '__custom' ? (($('sd-obj-ch-custom') || {}).value || '').trim() : chSel;
+    const topic = (($('sd-obj-topic') || {}).value || '').trim();
+    if (useQnaPrefix && typeof objQnaChapterId === 'function') return objQnaChapterId(lv, ch, topic);
+    return (typeof objNoteChapterId === 'function') ? objNoteChapterId(lv, ch, topic) : '';
+  },
+
+  _objQnaRows: [],
+
+  openObjQnaUpload(){
+    this._objQnaRows = [{ q: '', options: ['', '', '', ''], correct: 0, explanation: '' }];
+    MODAL.sheet('Upload Objective Chapter Q&As',
+      '<p class="t-foot mb3">Upload an MCQ <code>.json</code> file or add questions &amp; worked explanations below. A printable solution PDF is auto-generated and synced live to <b>Objective Q&amp;As</b> and <b>Quiz</b>.</p>' +
+      this._objFields(null).replace('Note title', 'Q&A Pack title').replace('Concrete Workability & Slump Limits', 'e.g. Level 7 Structural — Beam & Slab MCQs').replace('Summary / key points <span class="dim">(shown inline on Objective Q&amp;A cards · max 400 chars)</span>', 'Short summary <span class="dim">(optional)</span>') +
+      '<div class="field mt3"><span class="field-label">Option A — Upload .json MCQ bank <span class="dim">(or skip to type below)</span></span>' +
+        '<label class="file-drop" for="sd-objq-file" style="padding:var(--sp-4)">' +
+          '<input type="file" id="sd-objq-file" accept=".json,application/json,text/plain,.txt" data-on-change="STUDYDOCS.onObjQnaFilePicked()">' +
+          '<i class="ph ph-file-arrow-up fd-icon"></i>' +
+          '<span class="fd-main" id="sd-objq-file-name">Drop a .json MCQ file here, or choose file</span>' +
+          '<span class="fd-sub">Supports [{q, options:[A,B,C,D], correct:0..3, explanation}]</span>' +
+        '</label>' +
+      '</div>' +
+      '<div class="field mt3"><div class="flex between center mb2"><span class="field-label">Questions &amp; Worked Answers (<span id="sd-objq-count">1</span>)</span>' +
+        '<button type="button" class="btn btn-secondary btn-sm" data-on-click="STUDYDOCS.addObjQnaRow()"><i class="ph ph-plus"></i> Add MCQ</button></div>' +
+        '<div id="sd-objq-rows" class="stack2"></div>' +
+      '</div>' +
+      '<div class="t-foot mt2" id="sd-objq-status" aria-live="polite"></div>' +
+      '<label class="flex g2 mt3" style="align-items:center;cursor:pointer"><input type="checkbox" id="sd-obj-publish" checked> <span class="t-callout">Visible to students immediately</span></label>' +
+      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button class="btn btn-primary" style="flex:2" id="sd-objq-save" data-on-click="STUDYDOCS.saveObjQnaPack()"><i class="ph ph-check"></i> Save Objective Q&amp;As</button></div>'
+    );
+    this._paintObjQnaRows();
+  },
+
+  _paintObjQnaRows(){
+    const box = $('sd-objq-rows');
+    const countEl = $('sd-objq-count');
+    if (countEl) countEl.textContent = String(this._objQnaRows.length);
+    if (!box) return;
+    if (this._objQnaRows.length > 15) {
+      box.innerHTML = '<div class="banner banner-accent"><i class="ph ph-check-circle"></i><span><b>' + this._objQnaRows.length + ' MCQs loaded</b> from JSON and ready to publish. Preview first 3:</span></div>' +
+        this._objQnaRows.slice(0, 3).map((r, i) =>
+          '<div class="sub-card"><div class="t-callout" style="font-weight:600">' + (i + 1) + '. ' + esc(String(r.q || '').slice(0, 180)) + '</div>' +
+          '<div class="t-foot mt1">' + (r.options || []).map((o, oi) => String.fromCharCode(65 + oi) + ') ' + esc(o) + (Number(r.correct) === oi ? ' ✓' : '')).join(' · ') + '</div></div>'
+        ).join('');
+      return;
+    }
+    box.innerHTML = this._objQnaRows.map((r, i) => {
+      const opts = r.options || ['', '', '', ''];
+      return '<div class="sub-card">' +
+        '<div class="flex between center mb2"><b class="t-foot">MCQ ' + (i + 1) + '</b>' +
+          (this._objQnaRows.length > 1 ? '<button type="button" class="icon-btn sm danger" data-on-click="STUDYDOCS.removeObjQnaRow(' + i + ')" aria-label="Remove MCQ ' + (i + 1) + '"><i class="ph ph-trash"></i></button>' : '') +
+        '</div>' +
+        '<textarea class="input" rows="2" placeholder="Question stem…" data-on-input="STUDYDOCS.setObjQnaField(' + i + ',\'q\',this.value)">' + esc(r.q || '') + '</textarea>' +
+        '<div class="fld-row mt2">' +
+          [0, 1, 2, 3].map(oi => '<input class="input" type="text" placeholder="Option ' + String.fromCharCode(65 + oi) + '" value="' + esc(opts[oi] || '') + '" data-on-input="STUDYDOCS.setObjQnaOpt(' + i + ',' + oi + ',this.value)">').join('') +
+        '</div>' +
+        '<div class="fld-row mt2">' +
+          '<div class="sf" style="margin-bottom:0"><label>Correct option</label><select class="select" data-on-change="STUDYDOCS.setObjQnaField(' + i + ',\'correct\',this.value)">' +
+            [0, 1, 2, 3].map(oi => '<option value="' + oi + '"' + (Number(r.correct) === oi ? ' selected' : '') + '>' + String.fromCharCode(65 + oi) + '</option>').join('') +
+          '</select></div>' +
+          '<div class="sf" style="margin-bottom:0"><label>Worked explanation <span class="dim">(optional)</span></label>' +
+            '<input class="input" type="text" placeholder="Why this option is right + formula…" value="' + esc(r.explanation || '') + '" data-on-input="STUDYDOCS.setObjQnaField(' + i + ',\'explanation\',this.value)"></div>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  },
+
+  addObjQnaRow(){
+    this._objQnaRows.push({ q: '', options: ['', '', '', ''], correct: 0, explanation: '' });
+    this._paintObjQnaRows();
+  },
+
+  removeObjQnaRow(i){
+    if (this._objQnaRows.length <= 1) return;
+    this._objQnaRows.splice(Number(i), 1);
+    this._paintObjQnaRows();
+  },
+
+  setObjQnaField(i, field, val){
+    const r = this._objQnaRows[Number(i)];
+    if (!r) return;
+    r[field] = field === 'correct' ? Number(val) || 0 : String(val || '');
+  },
+
+  setObjQnaOpt(i, oi, val){
+    const r = this._objQnaRows[Number(i)];
+    if (!r) return;
+    if (!Array.isArray(r.options)) r.options = ['', '', '', ''];
+    r.options[Number(oi)] = String(val || '');
+  },
+
+  async onObjQnaFilePicked(){
+    const input = $('sd-objq-file'), nameEl = $('sd-objq-file-name'), status = $('sd-objq-status');
+    const f = (input && input.files && input.files[0]) || (input && input._droppedFile);
+    if (input) input._droppedFile = null;
+    if (!f) return;
+    if (nameEl) nameEl.textContent = f.name;
+    try {
+      const txt = (await f.text()).replace(/^\uFEFF/, '');
+      const raw = JSON.parse(txt);
+      const arr = Array.isArray(raw) ? raw : (raw && (raw.questions || raw.data || raw.items)) || [];
+      const valid = arr.filter(x => x && (x.q || x.question || x.stem)).map(x => ({
+        q: String(x.q || x.question || x.stem || '').trim(),
+        options: Array.isArray(x.options || x.opts || x.choices) ? (x.options || x.opts || x.choices).slice(0, 6).map(String) : ['', '', '', ''],
+        correct: Math.max(0, Number(x.correct) || 0),
+        explanation: String(x.explanation || x.exp || x.rationale || '').trim()
+      }));
+      if (!valid.length) throw new Error('No MCQ items found in that JSON file.');
+      this._objQnaRows = valid;
+      const t = $('sd-obj-title');
+      if (t && !t.value.trim()) t.value = f.name.replace(/\.(json|txt)$/i, '').replace(/[_-]+/g, ' ').trim();
+      this._paintObjQnaRows();
+      if (status) status.innerHTML = '<span style="color:var(--success)">' + valid.length + ' MCQs ready to save.</span>';
+    } catch (e) {
+      if (status) status.innerHTML = '<span style="color:var(--danger)">' + esc(e && e.message || 'Invalid JSON') + '</span>';
+    }
+  },
+
+  async saveObjQnaPack(){
+    const titleEl = $('sd-obj-title');
+    const title = titleEl ? titleEl.value.trim() : '';
+    const summary = (($('sd-obj-desc') || {}).value || '').trim();
+    const chapterId = this._selectedObjChapterId(true);
+    if (!chapterId) return TOAST.show('Choose an objective level and chapter', 'warning');
+    if (!title) { if (titleEl) titleEl.classList.add('invalid'); return TOAST.show('Give this Q&A pack a title', 'warning'); }
+    const cleanQs = (this._objQnaRows || []).map(r => ({
+      q: String(r.q || '').trim(),
+      options: (r.options || []).map(o => String(o || '').trim()).filter(Boolean),
+      correct: Math.max(0, Number(r.correct) || 0),
+      explanation: String(r.explanation || '').trim()
+    })).filter(r => r.q && r.options.length >= 2);
+    if (!cleanQs.length) return TOAST.show('Enter at least one question with 2+ options', 'warning');
+
+    const btn = $('sd-objq-save'), status = $('sd-objq-status');
+    if (btn) { btn.disabled = true; btn.classList.add('loading'); }
+    try {
+      if (status) status.innerHTML = '<span class="inline-loader">Building worked Q&amp;A PDF…</span>';
+      const parsed = typeof objQnaParse === 'function' ? objQnaParse({ chapterId }) : { lv: '', ch: '', topic: '' };
+      const topicVal = (($('sd-obj-topic') || {}).value || '').trim();
+      const sub = [parsed.lv.toUpperCase(), parsed.ch, topicVal].filter(Boolean).join(' · ');
+      const bodyLines = cleanQs.map((r, i) =>
+        'Q' + (i + 1) + '. ' + r.q + '\n' +
+        r.options.map((o, oi) => '  ' + String.fromCharCode(65 + oi) + ') ' + o + (oi === r.correct ? '  [Correct]' : '')).join('\n') +
+        (r.explanation ? '\nExplanation: ' + r.explanation : '')
+      ).join('\n\n');
+      const kwPayload = typeof abhyasEncodePayload === 'function'
+        ? [abhyasEncodePayload({ kind: 'objq', lv: parsed.lv, ch: parsed.ch, topic: topicVal || parsed.topic, questions: cleanQs })]
+        : [];
+      const bytes = await this._buildNotePdfBytes(title, sub + (summary ? ' — ' + summary : ''), bodyLines, kwPayload);
+
+      const publish = !!($('sd-obj-publish') && $('sd-obj-publish').checked);
+      const sortOrder = ($('sd-obj-pin') && $('sd-obj-pin').checked) ? 1 : 100;
+      const desc = (cleanQs.length + 'Q · ' + (summary || 'Objective worked Q&As')).slice(0, 400);
+      const payload = { title, category: 'notes', chapterId, description: desc, sortOrder, publish };
+
+      if (bytes.length > 260000) {
+        if (status) status.innerHTML = '<span class="inline-loader">Requesting storage slot…</span>';
+        const up = await ADMIN.post('getStudyDocUploadUrl', {});
+        if (!up.success || !up.signedUrl || !up.path) throw new Error(up.error || 'Could not get upload slot.');
+        const blob = new Blob([bytes], { type: 'application/pdf' });
+        const put = await fetch(up.signedUrl, { method: 'PUT', headers: { 'Content-Type': 'application/pdf' }, body: blob });
+        if (!put.ok) throw new Error('Storage refused upload (HTTP ' + put.status + ').');
+        payload.pdfPath = up.path;
+      } else {
+        payload.pdfData = 'data:application/pdf;base64,' + this._base64(bytes);
+      }
+
+      if (status) status.innerHTML = '<span class="inline-loader">Publishing…</span>';
+      const r = await ADMIN.post('adminAddStudyDoc', payload, { fallback: false });
+      if (!r.success) throw new Error(r.error || 'Save failed.');
+      MODAL.close('sheet');
+      this.setTab('objective');
+      TOAST.show(cleanQs.length + ' objective Q&As published', 'success');
+      this.load(true);
+    } catch (e) {
+      if (status) status.innerHTML = '<span style="color:var(--danger)">' + esc(e && e.message || 'Save failed') + '</span>';
+      if (btn) { btn.disabled = false; btn.classList.remove('loading'); }
+    }
+  },
+
+  openObjUpload(){
+    MODAL.sheet('Upload objective topic note',
+      this._objFields(null) +
+      '<div class="field mt2"><span class="field-label">PDF file <span class="dim">(optional — if omitted, a clean 1-page PDF is generated from your note above)</span></span>' +
+        '<label class="file-drop" for="sd-obj-file">' +
+          '<input type="file" id="sd-obj-file" accept="application/pdf,.pdf" data-on-change="STUDYDOCS.onObjFilePicked()">' +
+          '<i class="ph ph-file-arrow-up fd-icon"></i>' +
+          '<span class="fd-main" id="sd-obj-file-name">Choose a PDF (or leave blank for text note)</span>' +
+          '<span class="fd-sub">Under 9 MB. Appears inside Objective Q&amp;As and Chapters.</span>' +
+        '</label><div class="t-foot mt2" id="sd-obj-status" aria-live="polite"></div></div>' +
+      '<label class="flex g2 mt2" style="align-items:center;cursor:pointer"><input type="checkbox" id="sd-obj-publish" checked> <span class="t-callout">Visible to students now</span></label>' +
+      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button class="btn btn-primary" style="flex:2" id="sd-obj-save" data-on-click="STUDYDOCS.uploadObjNote()">Save objective note</button></div>');
+  },
+
+  onObjFilePicked(){
+    const input = $('sd-obj-file'), status = $('sd-obj-status'), nameEl = $('sd-obj-file-name');
+    const f = input && input.files && input.files[0];
+    if (!f) return;
+    if (nameEl) nameEl.textContent = f.name;
+    if (!/\.pdf$/i.test(f.name) && f.type !== 'application/pdf') {
+      if (status) status.innerHTML = '<span style="color:var(--danger)">That is not a PDF.</span>';
+      input.value = ''; if (nameEl) nameEl.textContent = 'Choose a PDF (or leave blank for text note)'; return;
+    }
+    if (f.size > this.MAX_BYTES) {
+      if (status) status.innerHTML = '<span style="color:var(--danger)">Keep PDFs under 9 MB.</span>';
+      input.value = ''; if (nameEl) nameEl.textContent = 'Choose a PDF (or leave blank for text note)'; return;
+    }
+    if (status) status.textContent = formatBytes(f.size) + ' ready';
+    const t = $('sd-obj-title');
+    if (t && !t.value.trim()) t.value = f.name.replace(/\.pdf$/i, '').replace(/[_-]+/g, ' ').trim();
+  },
+
+  _pdfSafeText(s){
+    return String(s || '')
+      .replace(/[\u2018\u2019]/g, "'")
+      .replace(/[\u201C\u201D]/g, '"')
+      .replace(/[\u2013\u2014]/g, '-')
+      .replace(/\u2022/g, '*')
+      .replace(/[^\x20-\x7E\xA0-\xFF\n]/g, ' ');
+  },
+
+  _base64(bytes){
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + 0x8000, bytes.length)));
+    }
+    return btoa(bin);
+  },
+
+  async _buildNotePdfBytes(title, subtitle, bodyText, keywords){
+    if (typeof PDFLib === 'undefined' || !PDFLib.PDFDocument) {
+      throw new Error('Attach a PDF file (PDF builder is not loaded yet).');
+    }
+    const pdfDoc = await PDFLib.PDFDocument.create();
+    if (Array.isArray(keywords) && keywords.length && typeof pdfDoc.setKeywords === 'function') {
+      pdfDoc.setKeywords(keywords);
+    }
+    const fontBold = await pdfDoc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+    const fontReg = await pdfDoc.embedFont(PDFLib.StandardFonts.Helvetica);
+    let page = pdfDoc.addPage([595, 842]);
+    let y = 790;
+    const ensureSpace = (step) => {
+      if (y - step < 54) {
+        page = pdfDoc.addPage([595, 842]);
+        y = 790;
+      }
+    };
+    const drawWrapped = (text, font, size, maxWidth, step) => {
+      const paras = this._pdfSafeText(text).split(/\r?\n/);
+      for (const p of paras) {
+        const words = p.trim().split(/\s+/).filter(Boolean);
+        if (!words.length) { y -= step * 0.6; ensureSpace(step); continue; }
+        let line = '';
+        for (const w of words) {
+          const test = line ? line + ' ' + w : w;
+          if (font.widthOfTextAtSize(test, size) > maxWidth && line) {
+            ensureSpace(step);
+            page.drawText(line, { x: 48, y, size, font });
+            y -= step;
+            line = w;
+          } else {
+            line = test;
+          }
+        }
+        if (line) {
+          ensureSpace(step);
+          page.drawText(line, { x: 48, y, size, font });
+          y -= step;
+        }
+      }
+    };
+    drawWrapped(title, fontBold, 15, 499, 21);
+    if (subtitle) { y -= 4; drawWrapped(subtitle, fontReg, 10.5, 499, 15); }
+    y -= 10;
+    if (bodyText) drawWrapped(bodyText, fontReg, 11, 499, 16);
+    return await pdfDoc.save();
+  },
+
+  async uploadObjNote(){
+    const titleEl = $('sd-obj-title');
+    const title = titleEl ? titleEl.value.trim() : '';
+    const desc = (($('sd-obj-desc') || {}).value || '').trim();
+    const fileInput = $('sd-obj-file');
+    const f = fileInput && fileInput.files && fileInput.files[0];
+    const chapterId = this._selectedObjChapterId();
+    if (!chapterId) return TOAST.show('Choose an objective level and chapter', 'warning');
+    if (!title) { if (titleEl) titleEl.classList.add('invalid'); return TOAST.show('Give the note a title', 'warning'); }
+    if (!f && !desc) return TOAST.show('Attach a PDF or enter note key points', 'warning');
+
+    const btn = $('sd-obj-save'), status = $('sd-obj-status');
+    if (btn) { btn.disabled = true; btn.textContent = 'Saving…'; }
+    try {
+      const publish = !!($('sd-obj-publish') && $('sd-obj-publish').checked);
+      const sortOrder = ($('sd-obj-pin') && $('sd-obj-pin').checked) ? 1 : 100;
+      const payload = { title, category: 'notes', chapterId, description: desc.slice(0, 400), sortOrder, publish };
+
+      if (f) {
+        if (status) status.innerHTML = '<span class="inline-loader">Requesting upload slot</span>';
+        const up = await ADMIN.post('getStudyDocUploadUrl', {});
+        if (!up.success || !up.signedUrl || !up.path) throw new Error(up.error || 'The server did not return an upload slot.');
+        if (status) status.innerHTML = '<span class="inline-loader">Uploading PDF</span>';
+        const put = await fetch(up.signedUrl, { method: 'PUT', headers: { 'Content-Type': 'application/pdf' }, body: f });
+        if (!put.ok) throw new Error('Storage refused the upload (HTTP ' + put.status + ').');
+        payload.pdfPath = up.path;
+      } else {
+        if (status) status.innerHTML = '<span class="inline-loader">Creating note PDF</span>';
+        const meta = typeof objNoteParse === 'function' ? objNoteParse({ chapterId }) : { lv: '', ch: '', topic: '' };
+        const sub = [meta.lv.toUpperCase(), meta.ch, ($('sd-obj-topic') || {}).value || ''].filter(Boolean).join(' · ');
+        const bytes = await this._buildNotePdfBytes(title, sub, desc);
+        payload.pdfData = 'data:application/pdf;base64,' + this._base64(bytes);
+      }
+
+      if (status) status.innerHTML = '<span class="inline-loader">Saving</span>';
+      const r = await ADMIN.post('adminAddStudyDoc', payload, { fallback: false });
+      if (!r.success) throw new Error(r.error || 'Upload failed.');
+      MODAL.close('sheet');
+      this.setTab('objective');
+      TOAST.show('Objective note saved' + (!publish ? ' (hidden)' : ''), 'success');
+      this.load(true);
+    } catch (e) {
+      if (status) status.innerHTML = '<span style="color:var(--danger)">' + esc(e.message) + '</span>';
+      if (btn) { btn.disabled = false; btn.textContent = 'Save objective note'; }
+    }
+  },
+
+  openObjEdit(id){
+    const d = this.list.find(x => x.id === id);
+    if (!d) return;
+    const isQnaPack = typeof isObjQnaDoc === 'function' && isObjQnaDoc(d);
+    const entry = isQnaPack
+      ? objQnaEntry(d)
+      : (typeof objNoteEntry === 'function' ? objNoteEntry(d) : { id: d.id, title: d.title, note: d.description, lv: 'level7', ch: '', topic: '', topicName: '', order: d.sortOrder });
+    MODAL.sheet(isQnaPack ? 'Edit objective Q&A pack' : 'Edit objective topic note',
+      this._objFields(entry) +
+      '<div class="field mt2"><label for="sd-obj-state">Visibility</label><select class="select" id="sd-obj-state">' +
+        '<option value="published"' + (d.status !== 'hidden' ? ' selected' : '') + '>Visible to students</option>' +
+        '<option value="hidden"' + (d.status === 'hidden' ? ' selected' : '') + '>Hidden</option></select></div>' +
+      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button class="btn btn-primary" style="flex:2" id="sd-obj-save" data-on-click="STUDYDOCS.saveObjEdit(\'' + escAttrJs(id) + '\')">Save</button></div>');
+  },
+
+  async saveObjEdit(id){
+    const d = this.list.find(x => x.id === id);
+    const isQnaPack = !!(d && typeof isObjQnaDoc === 'function' && isObjQnaDoc(d));
+    const titleEl = $('sd-obj-title');
+    const title = titleEl ? titleEl.value.trim() : '';
+    const chapterId = this._selectedObjChapterId(isQnaPack);
+    if (!chapterId) return TOAST.show('Choose an objective level and chapter', 'warning');
+    if (!title) { if (titleEl) titleEl.classList.add('invalid'); return TOAST.show('Give it a title', 'warning'); }
+    const btn = $('sd-obj-save'); if (btn) btn.disabled = true;
+    try {
+      const r = await ADMIN.post('adminUpdateStudyDoc', {
+        id,
+        title,
+        category: 'notes',
+        chapterId,
+        description: (($('sd-obj-desc') || {}).value || '').trim().slice(0, 400),
+        sortOrder: ($('sd-obj-pin') && $('sd-obj-pin').checked) ? 1 : 100,
+        status: ($('sd-obj-state') || {}).value || 'published'
+      });
+      if (!r.success) throw new Error(r.error || 'Could not save.');
+      MODAL.close('sheet'); TOAST.show('Saved', 'success'); this.load(true);
+    } catch (e) { if (btn) btn.disabled = false; TOAST.show(e.message, 'error'); }
   },
 
   openUpload(){
@@ -128,11 +665,6 @@ const STUDYDOCS = {
       });
       if (!put.ok) throw new Error('Storage refused the upload (HTTP ' + put.status + ').');
       if (status) status.innerHTML = '<span class="inline-loader">Saving</span>';
-      /* The file is already in Supabase Storage at `up.path`. If
-         adminAddStudyDoc is retried on GAS, GAS cannot read that path —
-         the record would be silently orphaned. Disable fallback for this
-         one call so a Supabase failure surfaces as a clear error instead
-         of a "successful" record GAS cannot open. */
       const r = await ADMIN.post('adminAddStudyDoc', {
         title,
         category: ($('sd-cat') || {}).value || 'model-answer',

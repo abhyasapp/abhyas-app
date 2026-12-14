@@ -13,6 +13,8 @@
 //
 // It reuses the Data tools that already exist rather than carrying its own copies, and it never
 // touches progress, notes, saved questions or the miss list.
+const REFRESH_T = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
+
 const REFRESH = {
   running: false,
   _lines: [],
@@ -77,13 +79,13 @@ const REFRESH = {
   /* ── Refresh everything ────────────────────────────────────────────── */
   async run() {
     if (this.running) return false;
-    if (this.inQuiz()) { toast('Finish or leave your quiz first, then refresh.'); return false; }
+    if (this.inQuiz()) { toast(REFRESH_T('Finish or leave your quiz first, then refresh.')); return false; }
     this._lines = [];
     this._paint();
     this._panel(!this._onDataScreen());
     if (!this.online()) {
       this._set('net', 'Connection', 'warn', 'You are offline. Refresh needs the internet; your saved questions still work.');
-      toast('You are offline. Nothing to refresh right now.');
+      toast(REFRESH_T('You are offline. Nothing to refresh right now.'));
       return false;
     }
     this._busy(true);

@@ -10,8 +10,9 @@ const TODAY = {
     /* SUBJ_STORE.all is initialised to [] in the store module, but the
        store may not be loaded yet when this first runs. Guard both. */
     const subsAll = (typeof SUBJ_STORE !== 'undefined' && Array.isArray(SUBJ_STORE.all)) ? SUBJ_STORE.all : [];
-    const qotdPending  = subsAll.filter(s => s && (s.kind || 'qotd') === 'qotd' && s.status !== 'graded').length;
-    const examPending  = subsAll.filter(s => s && s.kind === 'exam' && s.status !== 'graded').length;
+    const qotdPending   = subsAll.filter(s => s && (s.kind || 'qotd') === 'qotd' && s.status !== 'graded').length;
+    const hourlyPending = subsAll.filter(s => s && s.kind === 'hourly' && s.status !== 'graded').length;
+    const examPending   = subsAll.filter(s => s && s.kind === 'exam' && s.status !== 'graded').length;
     const reportList   = (typeof QREPORTS !== 'undefined' && Array.isArray(QREPORTS.all)) ? QREPORTS.all : [];
     const openReports  = reportList.filter(r => r && r.status === 'open').length;
     const expiringEl   = $('expiring-list');
@@ -31,6 +32,9 @@ const TODAY = {
       { n:qotdPending, tone:'urgent', icon:'ph-sun-horizon',
         t:'Daily answers to grade', done:'Every answer graded', busy:'Written answers from today',
         go:"UI.nav('subj-qotd')" },
+      { n:hourlyPending, tone:'urgent', icon:'ph-timer',
+        t:'Hourly tests to grade', done:'No hourly papers waiting', busy:'4-question timed sprints waiting',
+        go:"UI.nav('subj-hourly')" },
       { n:examPending, tone:'urgent', icon:'ph-note-pencil',
         t:'Exam papers to grade', done:'No papers waiting', busy:'Full papers submitted as PDF',
         go:"UI.nav('subj-exam')" },

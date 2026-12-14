@@ -74,7 +74,7 @@
         <i class="ph ph-shield-check"></i><span class="tb-admin-label">Admin</span>
       </button>
       <button class="tb-btn" id="net-mode-btn" data-on-click="NET.toggle()" title="Online — tap to work offline" aria-label="Online — tap to work offline" aria-pressed="false"><i class="ph ph-wifi-high"></i></button>
-      <button class="tb-btn u-rel" id="tb-sync-btn" data-on-click="UI.go('data')" title="Sync and backup" aria-label="Sync and backup"><i class="ph ph-cloud-check"></i><span id="tb-sync-dot"></span></button>
+      <button class="tb-btn u-rel" id="tb-sync-btn" data-on-click="SYNC_DIAG.open()" title="Sync and backup" aria-label="Sync and backup"><i class="ph ph-cloud-check"></i><span id="tb-sync-dot"></span></button>
       <button class="tb-btn tb-search" data-on-click="QUICK.open()" title="Search screens, actions and questions (Ctrl+K)" aria-label="Search the app and the questions"><i class="ph ph-magnifying-glass"></i></button>
       <div class="tb-more">
         <button class="tb-btn" id="tb-more-btn" type="button" data-on-click="HEADERMENU.toggle()" aria-haspopup="menu" aria-expanded="false" aria-controls="tb-menu-pop" aria-label="More options" title="More"><i class="ph ph-dots-three-vertical"></i></button>
@@ -142,6 +142,7 @@
       <div class="view on" id="view-home">
         <div id="home-hero"></div>
         <div id="home-alerts">
+          <div id="trial-quota-bar" hidden></div>
           <div id="backup-nudge-slot"></div>
           <div id="home-marquee" class="marquee-bar" style="display:none" role="status" aria-live="polite">
             <i class="ph ph-megaphone-simple marquee-icon" aria-hidden="true"></i>
@@ -188,45 +189,16 @@
               <div id="daily10-slot"></div>
               <div id="exam-mode-slot"></div>
             </div>
-
-            <!-- Always here: a new student has no history to continue, so the
-                 main column would otherwise be empty on first open. -->
-            <section class="card home-jump" aria-labelledby="home-jump-h">
-              <div class="card-hd"><h2 id="home-jump-h"><i class="ph ph-compass"></i> <span data-i18n>Jump into practice</span></h2></div>
-              <div class="home-jump-grid">
-                <button class="home-jump-tile" type="button" data-on-click="UI.go('online')">
-                  <i class="ph ph-books" aria-hidden="true"></i>
-                  <b data-i18n>Chapters</b><span data-i18n>Every chapter, by level</span>
-                  <i class="ph ph-caret-right home-jump-chev" aria-hidden="true"></i>
-                </button>
-                <button class="home-jump-tile" type="button" data-on-click="UI.go('psycho')">
-                  <i class="ph ph-shuffle" aria-hidden="true"></i>
-                  <b data-i18n>Mixed practice</b><span data-i18n>Questions from everywhere</span>
-                  <i class="ph ph-caret-right home-jump-chev" aria-hidden="true"></i>
-                </button>
-                <button class="home-jump-tile" type="button" data-on-click="ON.start('exam')">
-                  <i class="ph ph-note-pencil" aria-hidden="true"></i>
-                  <b data-i18n>Timed test</b><span data-i18n>Under exam conditions</span>
-                  <i class="ph ph-caret-right home-jump-chev" aria-hidden="true"></i>
-                </button>
-              </div>
-            </section>
-
           </div>
 
-          <aside class="home-rail" aria-label="Your progress">
-            <section class="card" id="streak-card">
+          <aside class="home-rail" aria-label="Your standing and readiness">
+            <!-- Single rail surface: 7-day study bar plus non-duplicate readiness projection & weekly standing. -->
+            <section class="card home-teaser" aria-labelledby="home-teaser-h">
               <div class="card-hd">
-                <h3><i class="ph ph-flame"></i> <span data-i18n>Streak</span></h3>
+                <h3 id="home-teaser-h"><i class="ph ph-gauge"></i> <span data-i18n>Standing &amp; readiness</span></h3>
                 <span class="ctag tw" id="stk-tag">0 days</span>
               </div>
               <div class="sk-bar" id="sk-bar"></div>
-            </section>
-
-            <!-- One surface for the numbers. Pace, achievements and the weekly
-                 board live on Progress, so Home does not report them twice. -->
-            <section class="card home-teaser" aria-labelledby="home-teaser-h">
-              <div class="card-hd"><h3 id="home-teaser-h"><i class="ph ph-chart-bar"></i> <span data-i18n>Your progress</span></h3></div>
               <div id="home-teaser-body"></div>
               <!-- A real link, so the address bar, Back and a shared URL all
                    open the number this card is about. -->
@@ -235,9 +207,9 @@
               </a>
             </section>
           </aside>
-        </div>
 
-        <section class="card home-hm-card" id="home-weak-heatmap" aria-labelledby="home-hm-h"></section>
+          <section class="card home-hm-card" id="home-weak-heatmap" aria-labelledby="home-hm-h"></section>
+        </div>
       </div>
 
       <!-- SPRINT -->
@@ -275,10 +247,12 @@
                 <div class="target" data-target="drill"><div class="target-lbl" data-i18n>Drill</div><div class="target-val"><span class="v">0</span> <span class="of">/ 0</span></div><div class="bar thin"><i style="width:0%"></i></div></div>
                 <div class="target" data-target="time"><div class="target-lbl" data-i18n>Time</div><div class="target-val"><span class="v">0m</span> <span class="of">/ 0</span></div><div class="bar thin"><i style="width:0%"></i></div></div>
               </div>
+              <div class="cov-banner sprint-cap-banner" id="sprint-cap-banner" hidden></div>
               <div class="section-head list-head u-sect-tight"><h2 data-i18n>Today's list</h2>
                 <button class="row-btn ghost" id="sprint-start-all" type="button" data-sprint="all-new" hidden><i class="ph ph-play"></i> <span data-i18n>Start all</span></button>
                 <span class="hint">Tap Start to begin</span>
               </div>
+              <div class="sprint-defer-bar" id="sprint-defer-bar" hidden></div>
               <div class="list" id="sprint-today-list"></div>
             </section>
             <section class="card">
@@ -310,7 +284,7 @@
             </section>
             <section class="card journey-card">
               <div class="journey-title">
-                <h2 data-i18n>60-day journey</h2>
+                <h2 id="sprint-journey-title" data-i18n>60-day journey</h2>
                 <span class="day-count" id="sprint-day-count">Day 1 / 60</span>
               </div>
               <div class="journey-sub" id="sprint-journey-sub">—</div>
@@ -402,6 +376,25 @@
                 <span class="grow t-foot">Use the plan in Google Calendar, Apple Calendar or Outlook.</span>
                 <button class="row-btn ghost" type="button" data-sprint="export-calendar"><i class="ph ph-calendar-plus"></i> <span data-i18n>Add to calendar</span></button>
               </div>
+              <div class="sprint-set-grid">
+                <div>
+                  <label class="set-lbl" for="sprint-len-sel" data-i18n>Sprint length</label>
+                  <select class="select" id="sprint-len-sel" data-on-change="SPRINT.setDuration(this.value)">
+                    <option value="30">30 days (Fast track)</option>
+                    <option value="60" selected>60 days (Standard)</option>
+                    <option value="90">90 days (Steady pace)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="set-lbl" for="sprint-cap-sel" data-i18n>Daily new-question cap</label>
+                  <select class="select" id="sprint-cap-sel" data-on-change="SPRINT.setDailyCap(this.value)">
+                    <option value="0">Auto (finish on time)</option>
+                    <option value="25">Up to 25 Q / day</option>
+                    <option value="40">Up to 40 Q / day</option>
+                    <option value="60">Up to 60 Q / day</option>
+                  </select>
+                </div>
+              </div>
               <label class="set-lbl" data-i18n>Focus topics</label>
               <div class="set-row">
                 <span class="grow t-foot" id="sprint-focus-summary">All Level 7 + GK topics</span>
@@ -412,6 +405,7 @@
               <div class="set-row">
                 <input class="input" type="date" id="sprint-exam-input">
                 <button class="row-btn" type="button" data-sprint="save-exam">Save</button>
+                <button class="row-btn ghost" type="button" id="sprint-clear-exam" data-sprint="clear-exam" hidden>Clear</button>
               </div>
               <label class="set-lbl" for="sprint-rest-input">Plan a rest day</label>
               <div class="set-row">
@@ -419,6 +413,10 @@
                 <button class="row-btn ghost" type="button" data-sprint="add-rest">Add</button>
               </div>
               <div class="rest-list" id="sprint-rest-list"></div>
+              <div class="set-row sprint-restart-row">
+                <span class="grow t-foot" data-i18n>Start fresh from Day 1 today without erasing your solved questions or accuracy.</span>
+                <button class="row-btn ghost" type="button" data-sprint="restart"><i class="ph ph-arrow-counter-clockwise"></i> <span data-i18n>Restart Day 1</span></button>
+              </div>
             </section>
           </div>
         </div>
@@ -493,52 +491,37 @@
         </div>
       </div>
 
-      <!-- STUDY DOCS -->
-      <div class="view" id="view-studydocs">
-        <div class="pg-head" data-head="studydocs"></div>
-        <div class="card sd-bar u-mb-3">
-          <div class="toolbar"><input type="search" id="sd-q" placeholder="Search by title or topic" autocomplete="off" data-on-input="STUDYDOCS.setQuery(this.value)" aria-label="Search study PDFs"></div>
-          <div class="sd-chips" id="sd-chips" role="group" aria-label="Filter by type"></div>
-        </div>
-        <div id="studydocs-body">
-          <div class="card"><div class="skel w80"></div><div class="skel w60"></div><div class="skel w100"></div></div>
-        </div>
-      </div>
-
-      <!-- QNA — one PDF per question, filed under the syllabus -->
-      <div class="view" id="view-qna">
-        <div class="pg-head" data-head="qna"></div>
-        <div class="card sd-bar u-mb-3">
-          <div class="toolbar"><input type="search" id="qna-q" placeholder="Search a question, a topic or a key word" autocomplete="off" data-on-input="QNA.setQuery(this.value)" aria-label="Search questions"></div>
-          <div class="sd-chips" id="qna-chips" role="group" aria-label="Filter by syllabus group"></div>
-        </div>
-        <div id="qna-body">
-          <div class="card"><div class="skel w80"></div><div class="skel w60"></div><div class="skel w100"></div></div>
-        </div>
-      </div>
-
-      <!-- SUBJ-EXAM -->
+      <!-- SUBJ-EXAM / FULL PAPER (Objective | Subjective) -->
       <div class="view" id="view-subj-exam">
         <div class="pg-head" data-head="subj-exam"></div>
-        <div id="subj-exam-body">
-          <div class="card u-p-4"><div class="skel w40"></div><div class="skel w100"></div><div class="skel w80"></div></div>
+        <div class="tabbar mb3" id="fp-tabs" role="tablist" aria-label="Full paper type">
+          <button type="button" class="active" id="fp-btn-objective" data-tab="objective" role="tab" aria-controls="fp-panel-objective" aria-selected="true">Objective</button>
+          <button type="button" id="fp-btn-subjective" data-tab="subjective" role="tab" aria-controls="fp-panel-subjective" aria-selected="false" tabindex="-1">Subjective</button>
         </div>
-        <div class="card" id="exam-builder">
-          <div class="card-hd"><h3><i class="ph ph-sliders-horizontal"></i> Build your own paper</h3><span class="ctag tp">Custom</span></div>
-          <p class="t-callout mb3">Choose the chapters and a marks target. Questions are drawn at random from the bank each time.</p>
-          <div class="field-label">Chapters</div>
-          <div id="exam-builder-chapters" class="stack2 exam-chapters-box"></div>
-          <div class="bg mb3">
-            <button class="btn btn-sm btn-quiet" data-on-click="SUBJ_BUILDER.selectAll()">Select all</button>
-            <button class="btn btn-sm btn-quiet" data-on-click="SUBJ_BUILDER.clear()">Clear</button>
+        <div id="fp-panel-objective" role="tabpanel" aria-labelledby="fp-btn-objective">
+          <div id="mock-builder-slot"></div>
+        </div>
+        <div id="fp-panel-subjective" role="tabpanel" aria-labelledby="fp-btn-subjective" hidden>
+          <div id="subj-exam-body">
+            <div class="card u-p-4"><div class="skel w40"></div><div class="skel w100"></div><div class="skel w80"></div></div>
           </div>
-          <div class="fld-row mb3">
-            <div class="sf u-mb-0"><label for="exam-builder-marks">Total marks</label><input type="number" id="exam-builder-marks" value="100" min="20" max="150" step="5" inputmode="numeric" data-on-input="SUBJ_BUILDER.updateSummary()"></div>
-            <div class="sf u-mb-0"><label for="exam-builder-mode">Question size</label><select id="exam-builder-mode" data-on-change="SUBJ_BUILDER.updateSummary()"><option value="both">Any size (2.5, 5 and 10)</option><option value="2.5">2.5 mark only</option><option value="5">5 mark only</option><option value="10">10 mark only</option></select></div>
+          <div class="card" id="exam-builder">
+            <div class="card-hd"><h3><i class="ph ph-sliders-horizontal"></i> Build your own paper</h3><span class="ctag tp">Custom</span></div>
+            <p class="t-callout mb3">Choose the chapters and a marks target. Questions are drawn at random from the bank each time.</p>
+            <div class="field-label">Chapters</div>
+            <div id="exam-builder-chapters" class="stack2 exam-chapters-box"></div>
+            <div class="bg mb3">
+              <button class="btn btn-sm btn-quiet" data-on-click="SUBJ_BUILDER.selectAll()">Select all</button>
+              <button class="btn btn-sm btn-quiet" data-on-click="SUBJ_BUILDER.clear()">Clear</button>
+            </div>
+            <div class="fld-row mb3">
+              <div class="sf u-mb-0"><label for="exam-builder-marks">Total marks</label><input type="number" id="exam-builder-marks" value="100" min="20" max="150" step="5" inputmode="numeric" data-on-input="SUBJ_BUILDER.updateSummary()"></div>
+              <div class="sf u-mb-0"><label for="exam-builder-mode">Question size</label><select id="exam-builder-mode" data-on-change="SUBJ_BUILDER.updateSummary()"><option value="both">Any size (2.5, 5 and 10)</option><option value="2.5">2.5 mark only</option><option value="5">5 mark only</option><option value="10">10 mark only</option></select></div>
+            </div>
+            <div id="exam-builder-summary" class="eb-summary" aria-live="polite"></div>
+            <button class="btn btn-solid btn-lg btn-blk" id="exam-builder-go" data-on-click="SUBJ_BUILDER.generate()"><i class="ph ph-shuffle"></i> Build the paper</button>
+            <p class="t-cap text-center u-mt-2" id="exam-builder-note"></p>
           </div>
-          <div id="exam-builder-summary" class="eb-summary" aria-live="polite"></div>
-          <button class="btn btn-solid btn-lg btn-blk" id="exam-builder-go" data-on-click="SUBJ_BUILDER.generate()"><i class="ph ph-shuffle"></i> Build the paper</button>
-          <p class="t-cap text-center u-mt-2" id="exam-builder-note"></p>
         </div>
       </div>
 
@@ -547,6 +530,13 @@
         <div class="pg-head" data-head="subj-list"></div>
         <div class="toolbar">
           <input type="search" id="subj-list-search" placeholder="Search the question text" data-on-input="SUBJ._filterList(this.value)" aria-label="Search questions">
+          <select id="subj-list-group" data-on-change="SUBJ._filterList()" aria-label="Filter by group">
+            <option value="">All groups</option>
+            <option value="A">Group A</option>
+            <option value="B">Group B</option>
+            <option value="C">Group C</option>
+            <option value="D">Group D</option>
+          </select>
           <select id="subj-list-chapter" data-on-change="SUBJ._filterList()" aria-label="Filter by chapter"><option value="">All chapters</option></select>
           <select id="subj-list-year" data-on-change="SUBJ._filterList()" aria-label="Filter by exam year"><option value="">All exam years</option></select>
           <select id="subj-list-status" data-on-change="SUBJ._filterList()" aria-label="Filter by attempt status">
@@ -574,19 +564,18 @@
         <div id="on-resume-slot"></div>
         <div id="chgrid"></div>
         <div class="on-card-banner"><span><i class="ph ph-cloud-arrow-down"></i></span> Questions stream from Drive and save themselves for offline use as you go.</div>
-        <details class="card quick-jump-card">
-          <summary><i class="ph ph-funnel"></i> <span>Quick jump (step by step)</span></summary>
-          <select class="sel-c" id="on-lv" data-on-change="ON.onLv()" aria-label="Level"><option value="">Select a level…</option><option value="level5">Level 5 — Diploma</option><option value="level7">Level 7 — Civil Engineering</option><option value="gk">General Knowledge</option><option value="iq">IQ &amp; General Ability</option></select>
-          <select class="sel-c" id="on-ch" disabled data-on-change="ON.onCh()" aria-label="Chapter"><option value="">Select a chapter…</option></select>
-          <select class="sel-c" id="on-bk" disabled data-on-change="ON.onBook()" aria-label="Book"><option value="">Select a book…</option></select>
-          <select class="sel-c" id="on-to" disabled data-on-change="ONPROG.render()" aria-label="Subtopic"><option value="">Select a subtopic…</option></select>
-          <div id="on-chapter-offline" hidden></div>
-          <hr>
-          <div class="bg">
-            <button class="btn btn-solid btn-lg grow" data-on-click="ON.start('flashcard')"><i class="ph ph-cards"></i> Practise</button>
-            <button class="btn btn-a btn-lg grow" data-on-click="ON.start('exam')"><i class="ph ph-note-pencil"></i> Timed test</button>
+        <details class="card quick-jump-card" id="quick-jump-card" open>
+          <summary><i class="ph ph-funnel" aria-hidden="true"></i> <span data-i18n>Quick jump (step by step)</span></summary>
+          <div class="qj-steps">
+            <select id="qj-lv" class="input" aria-label="Select a level" data-on-change="QUICK_JUMP.onLevel(this.value)"><option value="">Select a level…</option></select>
+            <select id="qj-ch" class="input" aria-label="Select a chapter" disabled data-on-change="QUICK_JUMP.onChapter(this.value)"><option value="">Select a chapter…</option></select>
+            <select id="qj-bk" class="input" aria-label="Select a book" disabled data-on-change="QUICK_JUMP.onBook(this.value)"><option value="">Select a book…</option></select>
+            <select id="qj-sub" class="input" aria-label="Select a subtopic" disabled data-on-change="QUICK_JUMP.onSubtopic(this.value)"><option value="">Select a subtopic…</option></select>
           </div>
-          <div id="on-progress-preview"></div>
+          <div class="qj-acts">
+            <button type="button" class="btn btn-solid btn-lg" id="qj-pr" disabled data-on-click="QUICK_JUMP.start('flashcard')"><i class="ph ph-cards" aria-hidden="true"></i> <span data-i18n>Practise</span></button>
+            <button type="button" class="btn btn-quiet btn-lg" id="qj-ex" disabled data-on-click="QUICK_JUMP.start('exam')"><i class="ph ph-note-pencil" aria-hidden="true"></i> <span data-i18n>Timed test</span></button>
+          </div>
         </details>
         <div class="card" id="on-progress-card">
           <div class="card-hd">
@@ -630,37 +619,82 @@
           </div>
           <button class="btn btn-solid btn-lg btn-blk" data-on-click="PSY.start('weak')"><i class="ph ph-target"></i> Only what I get wrong</button>
         </div>
-        <div id="mock-builder-slot" class="u-mt-4"></div>
       </div>
 
-      <!-- MY LIBRARY -->
+      <!-- UNIFIED STUDY LIBRARY (My Notes & Saved | Model PDFs | Objective Q&As | Subjective Q&As) -->
       <div class="view" id="view-library">
         <div class="pg-head" data-head="library"></div>
-        <div class="lib-head">
-          <div class="lib-actions">
-            <button class="btn btn-solid" data-on-click="LIBRARY.start()"><i class="ph ph-cards"></i> Review these</button>
-            <button class="btn btn-quiet" data-on-click="LIBRARY.exportNotes()"><i class="ph ph-download-simple"></i> Export notes</button>
+        <div class="tabbar" id="lib-hub-tabs" role="tablist" aria-label="Study library sections">
+          <button type="button" class="active" id="lib-hub-btn-personal" data-tab="personal" role="tab" aria-controls="lib-hub-panel-personal" aria-selected="true">My Notes &amp; Saved</button>
+          <button type="button" id="lib-hub-btn-pdfs" data-tab="pdfs" role="tab" aria-controls="lib-hub-panel-pdfs" aria-selected="false" tabindex="-1">Notes &amp; Model PDFs <span class="sb-badge ok" id="sdc" hidden>0</span></button>
+          <button type="button" id="lib-hub-btn-obj-qna" data-tab="obj-qna" role="tab" aria-controls="lib-hub-panel-obj-qna" aria-selected="false" tabindex="-1">Objective Q&amp;As</button>
+          <button type="button" id="lib-hub-btn-qna" data-tab="qna" role="tab" aria-controls="lib-hub-panel-qna" aria-selected="false" tabindex="-1">Subjective Q&amp;As</button>
+        </div>
+
+        <div id="lib-hub-panel-personal" role="tabpanel" aria-labelledby="lib-hub-btn-personal">
+          <div class="lib-head">
+            <div class="lib-actions">
+              <button class="btn btn-solid" data-on-click="LIBRARY.start()"><i class="ph ph-cards"></i> Review these</button>
+              <button class="btn btn-quiet" data-on-click="LIBRARY.exportNotes()"><i class="ph ph-download-simple"></i> Export notes</button>
+            </div>
+          </div>
+          <div class="card lib-card">
+            <div class="tabbar" id="lib-tabs" role="group" aria-label="Filter your library">
+              <button class="active" data-tab="all" data-on-click="LIBRARY.setTab('all')" aria-pressed="true">All</button>
+              <button data-tab="notes" data-on-click="LIBRARY.setTab('notes')" aria-pressed="false">Notes</button>
+              <button data-tab="saved" data-on-click="LIBRARY.setTab('saved')" aria-pressed="false">Saved</button>
+            </div>
+            <div class="toolbar lib-toolbar">
+              <input type="search" id="lib-search" placeholder="Search notes, questions and options" data-on-input="LIBRARY.search(this.value)" aria-label="Search your library">
+              <button class="btn btn-sm btn-quiet" data-on-click="LIBRARY.clearSearch()">Clear</button>
+            </div>
+            <div id="lib-saved-bar" class="bg u-mb-2" hidden>
+              <button class="btn btn-sm btn-a" data-on-click="REV.start('bk','flashcard')"><i class="ph ph-cards"></i> Practise saved</button>
+              <button class="btn btn-sm btn-quiet" data-on-click="REV.start('bk','exam')"><i class="ph ph-note-pencil"></i> Test</button>
+              <button class="btn btn-sm btn-r" data-on-click="REV.clearAll('bk')" aria-label="Clear saved questions"><i class="ph ph-trash"></i></button>
+            </div>
+            <div id="lib-summary" class="t-foot u-mb-2"></div>
+            <div id="lib-list" class="stack2"></div>
+          </div>
+          <button class="btn btn-quiet btn-blk lib-weak" data-on-click="UI.go('wrong')"><i class="ph ph-target"></i> Missed questions are in Weak spots <span id="lib-weak-count" class="t-foot"></span></button>
+        </div>
+
+        <div id="lib-hub-panel-pdfs" role="tabpanel" aria-labelledby="lib-hub-btn-pdfs" hidden>
+          <div class="card sd-bar u-mb-3">
+            <div class="toolbar"><input type="search" id="sd-q" placeholder="Search by title or topic" autocomplete="off" data-on-input="STUDYDOCS.setQuery(this.value)" aria-label="Search study PDFs"></div>
+            <div class="sd-chips" id="sd-chips" role="group" aria-label="Filter by type"></div>
+          </div>
+          <div id="studydocs-body">
+            <div class="card"><div class="skel w80"></div><div class="skel w60"></div><div class="skel w100"></div></div>
           </div>
         </div>
-        <div class="card lib-card">
-          <div class="tabbar" id="lib-tabs" role="group" aria-label="Filter your library">
-            <button class="active" data-tab="all" data-on-click="LIBRARY.setTab('all')" aria-pressed="true">All</button>
-            <button data-tab="notes" data-on-click="LIBRARY.setTab('notes')" aria-pressed="false">Notes</button>
-            <button data-tab="saved" data-on-click="LIBRARY.setTab('saved')" aria-pressed="false">Saved</button>
+
+        <div id="lib-hub-panel-obj-qna" role="tabpanel" aria-labelledby="lib-hub-btn-obj-qna" hidden>
+          <div class="card sd-bar u-mb-3">
+            <div class="toolbar">
+              <input type="search" id="obj-qna-q" placeholder="Search MCQs, worked solutions, or topics" autocomplete="off" data-on-input="OBJ_QNA.setQuery(this.value)" aria-label="Search objective worked Q&amp;As">
+              <select id="obj-qna-ch" class="select" data-on-change="OBJ_QNA.setChapter(this.value)" aria-label="Filter objective Q&amp;As by chapter"><option value="">All chapters</option></select>
+              <button type="button" class="btn btn-sm btn-quiet" id="obj-qna-reveal-all" data-on-click="OBJ_QNA.toggleRevealAll()">Show all answers</button>
+            </div>
+            <div class="oqna-filter-row">
+              <div class="chg-tabs" id="obj-qna-lvs" role="group" aria-label="Filter objective Q&amp;As by level"></div>
+              <div class="mtabs" id="obj-qna-modes" role="group" aria-label="Filter objective Q&amp;As by status"></div>
+            </div>
           </div>
-          <div class="toolbar lib-toolbar">
-            <input type="search" id="lib-search" placeholder="Search notes, questions and options" data-on-input="LIBRARY.search(this.value)" aria-label="Search your library">
-            <button class="btn btn-sm btn-quiet" data-on-click="LIBRARY.clearSearch()">Clear</button>
+          <div id="obj-qna-body">
+            <div class="card"><div class="skel w80"></div><div class="skel w60"></div><div class="skel w100"></div></div>
           </div>
-          <div id="lib-saved-bar" class="bg u-mb-2" hidden>
-            <button class="btn btn-sm btn-a" data-on-click="REV.start('bk','flashcard')"><i class="ph ph-cards"></i> Practise saved</button>
-            <button class="btn btn-sm btn-quiet" data-on-click="REV.start('bk','exam')"><i class="ph ph-note-pencil"></i> Test</button>
-            <button class="btn btn-sm btn-r" data-on-click="REV.clearAll('bk')" aria-label="Clear saved questions"><i class="ph ph-trash"></i></button>
-          </div>
-          <div id="lib-summary" class="t-foot u-mb-2"></div>
-          <div id="lib-list" class="stack2"></div>
         </div>
-        <button class="btn btn-quiet btn-blk lib-weak" data-on-click="UI.go('wrong')"><i class="ph ph-target"></i> Missed questions are in Weak spots <span id="lib-weak-count" class="t-foot"></span></button>
+
+        <div id="lib-hub-panel-qna" role="tabpanel" aria-labelledby="lib-hub-btn-qna" hidden>
+          <div class="card sd-bar u-mb-3">
+            <div class="toolbar"><input type="search" id="qna-q" placeholder="Search a question, a topic or a key word" autocomplete="off" data-on-input="QNA.setQuery(this.value)" aria-label="Search questions"></div>
+            <div class="sd-chips" id="qna-chips" role="group" aria-label="Filter by syllabus group"></div>
+          </div>
+          <div id="qna-body">
+            <div class="card"><div class="skel w80"></div><div class="skel w60"></div><div class="skel w100"></div></div>
+          </div>
+        </div>
       </div>
 
       <!-- WRONG -->
@@ -789,7 +823,7 @@
           <button type="button" class="active" id="offline-tab-btn-chapters" data-tab="chapters" role="tab" aria-controls="offline-tab-chapters" aria-selected="true">Chapters</button>
           <button type="button" id="offline-tab-btn-levels" data-tab="levels" role="tab" aria-controls="offline-tab-levels" aria-selected="false" tabindex="-1">By level</button>
           <button type="button" id="offline-tab-btn-saved" data-tab="saved" role="tab" aria-controls="offline-tab-saved" aria-selected="false" tabindex="-1">Saved on device</button>
-          <button type="button" id="offline-tab-btn-local" data-tab="local" role="tab" aria-controls="offline-tab-local" aria-selected="false" tabindex="-1">Local &amp; repo</button>
+          <button type="button" id="offline-tab-btn-local" data-tab="local" role="tab" aria-controls="offline-tab-local" aria-selected="false" tabindex="-1">Local files</button>
         </div>
 
         <div id="offline-tab-chapters" role="tabpanel" aria-labelledby="offline-tab-btn-chapters">
@@ -838,19 +872,6 @@
             <div class="bg">
               <button class="btn btn-solid btn-lg grow" id="loc-pr" disabled data-on-click="LOC.start('flashcard')"><i class="ph ph-cards"></i> Practise</button>
               <button class="btn btn-a btn-lg grow" id="loc-ex" disabled data-on-click="LOC.start('exam')"><i class="ph ph-note-pencil"></i> Timed test</button>
-            </div>
-          </div>
-
-          <div class="card" id="loc-repo-card">
-            <div class="card-hd"><h3><i class="ph ph-database"></i> From the app's question bank</h3><span class="ctag tp">Hosted</span></div>
-            <p class="t-foot mb3">Every chapter file is hosted with the app, so you can open one without a file on this computer. It is fetched and loaded exactly like a local file — your chapters and downloads are not touched.</p>
-            <div id="loc-repo-state" class="t-foot mb2" aria-live="polite"></div>
-            <div class="toolbar">
-              <input type="search" id="loc-repo-q" placeholder="Search a chapter or subject" autocomplete="off" data-on-input="LOC.fillFiles(this.value)" aria-label="Search the hosted question bank">
-              <select id="loc-repo-file" data-on-change="LOC.label(this)" aria-label="Choose a hosted chapter file"><option value="">Loading…</option></select>
-            </div>
-            <div class="bg">
-              <button class="btn btn-solid" type="button" data-on-click="LOC.openRepo()"><i class="ph ph-folder-open"></i> Open the set</button>
             </div>
           </div>
         </div>
@@ -937,43 +958,40 @@
           <div id="auto-backup-slot"></div>
           <div id="reset-recover-slot"></div>
           <div class="card" id="recover-card">
-            <div class="card-hd"><h3><i class="ph ph-lifebuoy"></i> Recover data</h3><span class="ctag tg">Safe</span></div>
-            <p class="t-callout mb3">Syncing only ever adds to your data. If something looks missing, add back an earlier copy here. Adding a copy never deletes what you have now.</p>
+            <div class="card-hd"><h3><i class="ph ph-lifebuoy"></i> Restore an earlier copy</h3><span class="ctag tg">Safe</span></div>
+            <p class="t-callout mb3">Syncing only ever adds to your data. If something looks missing, restore an earlier snapshot here without deleting current progress.</p>
             <div class="t-foot mb2"><b>Saved on this device</b> before a sync changed anything</div>
             <div id="recover-local" class="mb3"></div>
             <div class="t-foot mb2"><b>Earlier cloud copies</b></div>
             <div id="recover-cloud"><button class="btn btn-quiet btn-sm" data-on-click="RECOVER.loadCloud()"><i class="ph ph-cloud-arrow-down"></i> Check earlier cloud copies</button></div>
+            <div class="bg u-mt-3"><button class="btn btn-quiet btn-sm" type="button" data-on-click="SYNC_DIAG.open()"><i class="ph ph-pulse"></i> Sync diagnostics &amp; log</button></div>
             <div id="recover-msg" class="t-foot u-mt-2" aria-live="polite"></div>
           </div>
-          <div class="card">
-            <div class="card-hd"><h3>Reset progress</h3><span class="ctag tr">Careful</span></div>
-            <p class="t-callout mb4">Start over completely, or reset just the wrong bank, the 60-day sprint, one chapter or exam history. You can back up first, and a copy is kept on this device until your next reset so you can undo. Bookmarks, flags, notes, PDFs and reports are never removed.</p>
-            <div class="bg"><button class="btn btn-r" data-on-click="PROGRESS_RESET.open()"><i class="ph ph-arrow-counter-clockwise"></i> Reset progress…</button></div>
-          </div>
-          <div class="card">
-            <div class="card-hd"><h3>Reset center</h3><span class="ctag tr">Careful</span></div>
-            <p class="t-callout mb4">Choose what to remove and where: this device, your account, your own Google Drive — or a mix. Notes, downloads, progress and settings can be cleared separately.</p>
-            <div class="bg">
-              <button class="btn btn-r" data-on-click="RESET_CENTER.open()"><i class="ph ph-sliders-horizontal"></i> Open reset center</button>
+          <div class="card" id="unified-reset-card">
+            <div class="card-hd"><h3><i class="ph ph-sliders-horizontal"></i> Reset &amp; delete data</h3><span class="ctag tr">Careful</span></div>
+            <p class="t-callout mb4">Reset one area cleanly (wrong bank, sprint, chapter, or history) with a local safety snapshot, or clear data selectively across this device, your account, and Google Drive.</p>
+            <div class="bg mb3">
+              <button class="btn btn-r" data-on-click="PROGRESS_RESET.open()"><i class="ph ph-arrow-counter-clockwise"></i> Selective progress reset…</button>
+              <button class="btn btn-quiet" data-on-click="RESET_CENTER.open()"><i class="ph ph-sliders-horizontal"></i> Reset center (Device / Account / Drive)</button>
               <button class="btn btn-quiet" data-on-click="DATA.reset()"><i class="ph ph-warning"></i> Clear everything on this device</button>
             </div>
+            <details class="danger-fold">
+              <summary>Server reset &amp; delete account</summary>
+              <div class="card-hd u-mt-3"><h3>Your data on the server</h3><span class="ctag tr">Permanent</span></div>
+              <p class="t-callout mb4">Clearing only this browser restores your cloud backup on next login. Reset server progress everywhere below, or permanently delete your account.</p>
+              <div class="bg"><button class="btn btn-r" data-on-click="DATA.resetCloud()"><i class="ph ph-arrow-counter-clockwise"></i> Reset my progress everywhere</button></div>
+              <p class="t-callout mb3 u-mt-5"><b>Delete my account.</b> Removes your login, progress, payment record, weekly-set attempts and written answers, including uploaded files. It cannot be undone. Signed up with Google and never set a password? Use "Forgot password" on the login page first. A backup in your own Google Drive is not touched. <a href="privacy.html" target="_blank" rel="noopener">What we store</a>.</p>
+              <div class="sf">
+                <label for="del-pw">Password</label>
+                <input class="input" type="password" id="del-pw" autocomplete="current-password">
+              </div>
+              <div class="sf">
+                <label for="del-typed">Type DELETE to confirm</label>
+                <input class="input" type="text" id="del-typed" autocomplete="off">
+              </div>
+              <div class="bg"><button class="btn btn-r" data-on-click="DATA.deleteAccount()"><i class="ph ph-trash"></i> Delete my account</button></div>
+            </details>
           </div>
-          <details class="card danger-fold">
-            <summary>Server reset &amp; delete account</summary>
-            <div class="card-hd u-mt-2"><h3>Your data on the server</h3><span class="ctag tr">Permanent</span></div>
-            <p class="t-callout mb4">"Reset this device" only clears this browser — while you are logged in, your cloud backup is restored on the next visit. To really start over, reset it here.</p>
-            <div class="bg"><button class="btn btn-r" data-on-click="DATA.resetCloud()"><i class="ph ph-arrow-counter-clockwise"></i> Reset my progress everywhere</button></div>
-            <p class="t-callout mb3 u-mt-5"><b>Delete my account.</b> Removes your login, progress, payment record, weekly-set attempts and written answers, including uploaded files. It cannot be undone. Signed up with Google and never set a password? Use "Forgot password" on the login page first. A backup in your own Google Drive is not touched. <a href="privacy.html" target="_blank" rel="noopener">What we store</a>.</p>
-            <div class="sf">
-              <label for="del-pw">Password</label>
-              <input class="input" type="password" id="del-pw" autocomplete="current-password">
-            </div>
-            <div class="sf">
-              <label for="del-typed">Type DELETE to confirm</label>
-              <input class="input" type="text" id="del-typed" autocomplete="off">
-            </div>
-            <div class="bg"><button class="btn btn-r" data-on-click="DATA.deleteAccount()"><i class="ph ph-trash"></i> Delete my account</button></div>
-          </details>
         </div>
 
         <div id="data-tab-security" role="tabpanel" aria-labelledby="data-tab-btn-security" hidden>
@@ -1063,7 +1081,7 @@
             <div id="fc-hist"></div>
             <div id="fc-note"></div>
             <div id="fc-similar"></div>
-            <div class="kbd-hint"><kbd>A</kbd>–<kbd>D</kbd> or <kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>Enter</kbd> next · <kbd>N</kbd> unanswered · <kbd>B</kbd> save · <kbd>R</kbd> reference · <kbd>P</kbd> focus · <kbd>?</kbd> keys · <kbd>Esc</kbd> quit</div>
+            <div class="kbd-hint"><kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>Enter</kbd> next · <kbd>J</kbd>/<kbd>K</kbd> step · <kbd>N</kbd> unanswered · <kbd>B</kbd> save · <kbd>S</kbd> rough pad · <kbd>R</kbd> reference · <kbd>?</kbd> keys · <kbd>Esc</kbd> quit</div>
           </div>
           <div class="fc-nav" id="fc-nav">
             <button class="btn btn-quiet" id="fc-prev" data-on-click="QUIZ.fcNav(-1)" aria-label="Back to the previous question"><i class="ph ph-arrow-left"></i> <span class="fc-nav-lbl">Back</span></button>
@@ -1083,6 +1101,7 @@
                 <div class="qb-left-actions">
                   <button class="qb-btn ok" data-on-click="QUIZ.submitExam()"><i class="ph ph-check"></i> Submit</button>
                   <button class="qb-btn" type="button" data-on-click="QUIZ.showPalette()"><i class="ph ph-squares-four"></i> Grid</button>
+                  <button class="qb-btn" type="button" data-on-click="ROUGHPAD.toggle()" title="Quick rough pad (S)" aria-label="Open quick rough pad"><i class="ph ph-pencil-line"></i> Rough pad</button>
                   <button class="qb-btn skip" id="ex-skip-nav" data-on-click="QUIZ.jumpToUnanswered()" style="display:none" title="Jump to the next unanswered question">Unanswered (<span id="ex-skip-count">0</span>)</button>
                 </div>
               </div>
@@ -1096,11 +1115,13 @@
           </div>
           <div id="ex-sec-slot"></div>
           <div id="ex-qs"></div>
+          <div id="ex-page-footer"></div>
           <div class="ex-bottom" id="ex-bottom">
             <button class="btn btn-quiet" id="ex-bottom-skip" data-on-click="QUIZ.jumpToUnanswered()" hidden><i class="ph ph-arrow-down"></i> <span id="ex-bottom-left">0</span> left</button>
             <span class="ex-bottom-count mono" id="ex-bottom-count" role="status" aria-live="polite">0 / 0</span>
             <button class="btn btn-solid btn-lg" data-on-click="QUIZ.submitExam()"><i class="ph ph-check-circle"></i> Submit</button>
           </div>
+          <div class="kbd-hint"><kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>↓</kbd>/<kbd>↑</kbd> or <kbd>J</kbd>/<kbd>K</kbd> step · <kbd>F</kbd> mark · <kbd>C</kbd> clear · <kbd>G</kbd> grid · <kbd>N</kbd> unanswered · <kbd>S</kbd> rough pad · <kbd>?</kbd> keys</div>
         </div>
 
         <div id="res-wrap" style="display:none">
@@ -1120,6 +1141,12 @@
               <button class="btn btn-quiet btn-lg" data-on-click="UI.go('home')"><i class="ph ph-house"></i> Home</button>
             </div>
             <h3 class="t-t3 mb3">Every question</h3>
+            <div id="res-search-row" class="res-search-row" hidden>
+              <div class="res-search-wrap">
+                <i class="ph ph-magnifying-glass"></i>
+                <input id="res-review-search" class="input" type="search" placeholder="Search reviewed questions…" autocomplete="off" data-on-input="QUIZ.filterReviewSearch(this.value)" aria-label="Search reviewed questions">
+              </div>
+            </div>
             <div id="res-chapter-row" class="toolbar" hidden>
               <label class="t-foot u-lbl-nowrap" for="res-chapter-filter">Review by chapter</label>
               <select id="res-chapter-filter" class="sel-chapter" data-on-change="QUIZ.filterReviewChapter(this.value)" aria-label="Choose a chapter to review"></select>

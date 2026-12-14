@@ -502,9 +502,23 @@ const QUIZ = {
 
   _doStart(qsArr, mode, chapterName, doShuffle=true, scope=null){
     QUIZ._palFilter = 'all';
+    if(typeof ROUGHPAD !== 'undefined') ROUGHPAD.reset();
     if(typeof QUIZ._hideLiveBanner === 'function') QUIZ._hideLiveBanner();
     const isWeekly = !!(scope && scope.weeklyId);
     const reviewMode = !!(scope && scope.weeklyReviewMode);
+
+    if (!reviewMode && typeof ACCESS_GATE !== 'undefined' && ACCESS_GATE.isTrial()) {
+      const rem = ACCESS_GATE.remainingMcq();
+      if (rem <= 0) {
+        ACCESS_GATE.promptUpgrade('You reached your daily trial limit of ' + ACCESS_GATE.DAILY_MCQ_LIMIT + ' MCQs. Upgrade for unlimited practice.');
+        return;
+      }
+      if (qsArr.length > rem) {
+        qsArr = qsArr.slice(0, rem);
+        toast(QUIZ_T('Trial limit: {n} MCQs remaining today.', { n: rem }), 3500);
+      }
+    }
+
     const sections = (mode === 'exam' && !reviewMode && scope && Array.isArray(scope.sections) && scope.sections.length)
       ? scope.sections.map(s => Object.assign({}, s, { completed: false, spentSec: 0 }))
       : null;
@@ -523,9 +537,12 @@ const QUIZ = {
 
     if (mode === 'exam' && !reviewMode && typeof POMODORO !== 'undefined') POMODORO.pauseIfExam();
 
-    const examSeconds = sections
-      ? Math.max(60, Math.round((sections[0].mins || 10) * 60))
-      : ((mode==='exam' && !reviewMode) ? qsArr.length*90 : 0);
+    const isFreePages = !!(scope && scope.pageMode === 'free');
+    const examSeconds = (mode === 'exam' && !reviewMode)
+      ? (sections && !isFreePages
+          ? Math.max(60, Math.round((sections[0].mins || 10) * 60))
+          : ((scope && Number(scope.timeLimitSec) > 0) ? Math.round(Number(scope.timeLimitSec)) : qsArr.length * 90))
+      : 0;
     if (sections && sections[0]) sections[0].startedAt = Date.now();
     S.quiz = {
       qs: effectiveShuffle ? shuf(qsArr) : [...qsArr],
@@ -583,7 +600,7 @@ const QUIZ = {
           const ref = picks[_di++];
           try{
             const raw = await QUIZ._fetch(ref.fid, ref.key);
-            all.push(...normQ(raw, ref.fid));
+            normQ(raw, ref.fid).forEach(q => { q.lv = ref.lv; all.push(q); });
           }catch(e){
             failed++;
             console.warn('[daily] Failed to load', ref.key, e.message);
@@ -593,7 +610,10 @@ const QUIZ = {
       await Promise.all(Array.from({length: Math.min(4, picks.length)}, _dworker));
       if(!all.length){ toast(QUIZ_T('❌ Could not load daily challenge — try caching data first')); return; }
       if(failed>0) toast(QUIZ_T('⚠️ {f} files failed — challenge uses {n} questions', { f: failed, n: all.length }));
-      const qsArr = shuf(all).slice(0,30);
+      let qsArr = shuf(all).slice(0,30);
+      if (typeof partitionDailyPaperQuestions === 'function') {
+        qsArr = partitionDailyPaperQuestions(qsArr).questions;
+      }
       QUIZ.startWith(qsArr, 'flashcard', '🌟 Daily Challenge');
     })();
   },
@@ -602,46 +622,72 @@ const QUIZ = {
     const TARGET = 25;
     const seen = new Set();
     const pool = [];
-    const addAll = list => { for(const q of list){ if(q && q.uid && !seen.has(q.uid)){ seen.add(q.uid); pool.push(q); } } };
+    const keyOf = q => (typeof QKEY !== 'undefined' && QKEY.of) ? QKEY.of(q) : (q && (q.uid || q.qid));
+    const addQ = (q) => {
+      if (!q || (!q.uid && !q.qid)) return;
+      const k = keyOf(q);
+      if (!k || seen.has(k)) return;
+      seen.add(k);
+      pool.push(q);
+    };
+    const missScore = q => {
+      const mc = (typeof WRONGBY !== 'undefined' && WRONGBY.missCount) ? (WRONGBY.missCount(q) || 0) : 0;
+      const overMs = Math.max(0, Date.now() - (Number(q._nextDue) || 0));
+      const reasonBoost = q && q._misconception ? 3 : 0;
+      return mc * 4 + reasonBoost + Math.min(5, overMs / 86400000);
+    };
 
-    addAll(REV.dueWrong());
-    addAll(S.bk.filter(q => q.tag==='Confusing' || q.tag==='Need Check'));
+    const dueSorted = (REV.dueWrong ? REV.dueWrong() : []).slice().sort((a, b) => missScore(b) - missScore(a));
+    dueSorted.forEach(addQ);
 
-    if(pool.length >= TARGET){
-      QUIZ.startWith(shuf(pool).slice(0,TARGET), 'flashcard', '🎯 Adaptive Practice');
+    if (pool.length < TARGET && Array.isArray(S.wr)) {
+      const leeches = S.wr.filter(q => q && !q._withdrawn).slice().sort((a, b) => missScore(b) - missScore(a));
+      leeches.forEach(addQ);
+    }
+    (S.bk || []).filter(q => q && (q.tag === 'Confusing' || q.tag === 'Need Check')).forEach(addQ);
+
+    if (pool.length >= TARGET) {
+      QUIZ.startWith(pool.slice(0, TARGET), 'flashcard', '🎯 Adaptive Practice');
       return;
     }
 
     const refs = ChapterData.allFileRefs();
-    if(!refs.length){
-      if(pool.length){ QUIZ.startWith(shuf(pool), 'flashcard', '🎯 Adaptive Practice'); return; }
+    if (!refs.length) {
+      if (pool.length) { QUIZ.startWith(pool.slice(0, TARGET), 'flashcard', '🎯 Adaptive Practice'); return; }
       toast(QUIZ_T('No content configured yet')); return;
     }
     toast(QUIZ_T('⏳ Building your adaptive practice set…'));
     const need = TARGET - pool.length;
-    const _acc = ref => {
-      const rec = S.chapStats[`${ChapterData.chapterName(ref.lv, ref.ch)} — ${ref.book}`];
-      return (rec && rec.attempted >= 5) ? (rec.correct / rec.attempted) * 100 : null;
+    const _refPriority = ref => {
+      const chName = ChapterData.chapterName(ref.lv, ref.ch);
+      const rec = S.chapStats[`${chName} — ${ref.book}`];
+      const acc = (rec && rec.attempted >= 3) ? (rec.correct / rec.attempted) : 0.65;
+      const mInfo = (typeof loksewaTopicMatch === 'function') ? loksewaTopicMatch(chName) : null;
+      const weight = mInfo ? mInfo.marks : (ref.lv === 'gk' || ref.lv === 'iq' ? 4 : 3);
+      return (1 - acc) * weight;
     };
-    const _weak = refs.filter(r => { const a = _acc(r); return a !== null && a < 60; });
-    const _rest = refs.filter(r => !_weak.includes(r));
-    if(_weak.length) toast(QUIZ_T('Focusing on the chapters you find hardest.'), 3000);
-    const picks = shuf(_weak).slice(0, 5).concat(shuf(_rest)).slice(0, Math.min(8, refs.length));
+    const ranked = refs.slice().sort((a, b) => _refPriority(b) - _refPriority(a));
+    const hasWeak = ranked.some(r => {
+      const rec = S.chapStats[`${ChapterData.chapterName(r.lv, r.ch)} — ${r.book}`];
+      return rec && rec.attempted >= 3 && (rec.correct / rec.attempted) < 0.65;
+    });
+    if (hasWeak) toast(QUIZ_T('Focusing on your weak high-mark chapters.'), 3000);
+    const picks = ranked.slice(0, Math.min(8, ranked.length));
     let failed = 0;
-    const stopAt = pool.length + need*2;
-    for(const ref of picks){
-      if(pool.length >= stopAt) break;
-      try{
+    const stopAt = pool.length + need * 2;
+    for (const ref of picks) {
+      if (pool.length >= stopAt) break;
+      try {
         const raw = await QUIZ._fetch(ref.fid, ref.key);
-        addAll(normQ(raw, ref.fid));
-      }catch(e){
+        normQ(raw, ref.fid).forEach(addQ);
+      } catch (e) {
         failed++;
         console.warn('[adaptive] Failed to load', ref.key, e.message);
       }
     }
-    if(!pool.length){ toast(QUIZ_T('❌ Could not build a practice set — try caching data first')); return; }
-    if(failed>0) toast(QUIZ_T('⚠️ {f} files failed — practice set uses what loaded', { f: failed }));
-    QUIZ.startWith(shuf(pool).slice(0,TARGET), 'flashcard', '🎯 Adaptive Practice');
+    if (!pool.length) { toast(QUIZ_T('❌ Could not build a practice set — try caching data first')); return; }
+    if (failed > 0) toast(QUIZ_T('⚠️ {f} files failed — practice set uses what loaded', { f: failed }));
+    QUIZ.startWith(pool.slice(0, TARGET), 'flashcard', '🎯 Adaptive Practice');
   },
 
   _startTimer(){
@@ -652,11 +698,12 @@ const QUIZ = {
         S.quiz.left = Math.max(0, Math.round((S.quiz.examEndAt - Date.now())/1000));
         const tEl=document.getElementById('ex-tmr'); if(tEl) tEl.textContent=fmt(S.quiz.left);
         if(S.quiz.left<=0){
-          if(Array.isArray(S.quiz.sections) && S.quiz.sectionIdx < S.quiz.sections.length - 1){
+          const isFreePages = !!(S.quiz.scope && S.quiz.scope.pageMode === 'free');
+          if(!isFreePages && Array.isArray(S.quiz.sections) && S.quiz.sectionIdx < S.quiz.sections.length - 1){
             QUIZ.nextSection(true);
             return;
           }
-          if(Array.isArray(S.quiz.sections) && S.quiz.sections[S.quiz.sectionIdx]){
+          if(!isFreePages && Array.isArray(S.quiz.sections) && S.quiz.sections[S.quiz.sectionIdx]){
             const curSec = S.quiz.sections[S.quiz.sectionIdx];
             curSec.spentSec = Math.round((curSec.mins || 10) * 60);
             curSec.completed = true;
@@ -706,6 +753,17 @@ const QUIZ = {
     const c = document.getElementById('eqc-'+qi);
     if(c && !c.hidden){ c.scrollIntoView({block:'start', behavior:'smooth'}); const o = c.querySelector('.eo'); if(o) o.focus({preventScroll:true}); }
   },
+  _exStep(delta){
+    const vis = Array.from(document.querySelectorAll('#ex-qs .eqc:not([hidden])'))
+      .map(el => parseInt(String(el.id || '').replace('eqc-', ''), 10))
+      .filter(Number.isFinite);
+    if(!vis.length) return;
+    const cur = QUIZ._exCurrent();
+    let idx = vis.indexOf(cur);
+    if(idx === -1) idx = 0;
+    const nextIdx = Math.max(0, Math.min(vis.length - 1, idx + (delta > 0 ? 1 : -1)));
+    QUIZ._exGo(vis[nextIdx]);
+  },
 
   toggleMark(qi){
     if(!S.quiz.marked) S.quiz.marked = new Set();
@@ -737,24 +795,40 @@ const QUIZ = {
     const filter = QUIZ._palFilter || 'all';
     const counts = QUIZ._palCounts();
     const secs = Array.isArray(S.quiz.sections) ? S.quiz.sections : null;
-    const activeSec = secs ? secs[S.quiz.sectionIdx || 0] : null;
-    const entries = S.quiz.qs.map((q, i) => {
-      const inSec = !activeSec || (i >= activeSec.start && i < activeSec.start + activeSec.count);
-      const done = S.quiz.ans[i] !== null && S.quiz.ans[i] !== undefined;
-      return { q, i, done, marked: marked.has(i), inSec };
-    }).filter(x => x.inSec);
-    const visible = entries.filter(x => filter === 'all' ||
+    const isFree = !!(S.quiz.scope && S.quiz.scope.pageMode === 'free');
+    const activeSec = (secs && !isFree) ? secs[S.quiz.sectionIdx || 0] : null;
+    const matchesFilter = (x) => filter === 'all' ||
       (filter === 'unanswered' && !x.done) ||
       (filter === 'answered' && x.done) ||
-      (filter === 'marked' && x.marked));
-    const tiles = visible.map(x => {
+      (filter === 'marked' && x.marked);
+    const renderTile = (x) => {
       const m = x.marked, done = x.done;
       const bg = m ? 'var(--warning-soft)' : done ? 'var(--accent-soft)' : 'var(--bg-sunken)';
       const bd = m ? 'var(--warning)' : done ? 'var(--accent)' : 'var(--sep-strong)';
       const col = m ? 'var(--warning)' : done ? 'var(--accent)' : 'var(--ink-2)';
       const state = m ? 'marked for review' : done ? 'answered' : 'not answered';
       return `<button type="button" data-qi="${x.i}" data-on-click="QUIZ.goTo(${x.i})" aria-label="Question ${x.i+1}, ${state}" style="min-width:0;height:40px;border-radius:8px;border:1.5px solid ${bd};background:${bg};color:${col};font-weight:700;font-family:var(--mono);font-size:.8rem">${x.i+1}</button>`;
-    }).join('');
+    };
+    const entries = S.quiz.qs.map((q, i) => {
+      const inSec = !activeSec || (i >= activeSec.start && i < activeSec.start + activeSec.count);
+      const done = S.quiz.ans[i] !== null && S.quiz.ans[i] !== undefined;
+      return { q, i, done, marked: marked.has(i), inSec };
+    }).filter(x => x.inSec);
+    const visible = entries.filter(matchesFilter);
+    const gridHtml = (isFree && secs && secs.length)
+      ? '<div id="pal-grid">' + secs.map((sec, si) => {
+          const secEntries = entries.filter(x => x.i >= sec.start && x.i < sec.start + sec.count && matchesFilter(x));
+          if (!secEntries.length) return '';
+          const secAns = entries.filter(x => x.i >= sec.start && x.i < sec.start + sec.count && x.done).length;
+          return `<div style="margin-bottom:var(--sp-3)">` +
+            `<div class="t-cap mb2" style="display:flex;justify-content:space-between;align-items:center">` +
+              `<b>${esc(sec.title)}</b>` +
+              `<span class="mono">${secAns}/${sec.count}</span>` +
+            `</div>` +
+            `<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px">${secEntries.map(renderTile).join('')}</div>` +
+          `</div>`;
+        }).join('') + '</div>'
+      : `<div id="pal-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px">${visible.map(renderTile).join('')}</div>`;
     const tab = (key, label) =>
       `<button type="button" data-pal-filter="${key}" data-on-click="QUIZ.palFilter('${key}')" aria-pressed="${filter === key}" class="${filter === key ? 'active' : ''}">${label} <span class="n">${counts[key]}</span></button>`;
     const empty = visible.length ? '' : '<p class="empty" style="padding:var(--sp-3)">' +
@@ -770,12 +844,19 @@ const QUIZ = {
       `</div>` +
       `<p class="t-foot mb3">${counts.answered} answered · ${counts.unanswered} blank · ${counts.marked} marked for review` +
         (filter === 'all' ? '' : ` · showing ${visible.length}`) + `</p>` +
-      `<div id="pal-grid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:6px">${tiles}</div>` + empty;
+      (visible.length ? gridHtml : empty);
     if(refresh){ const b = document.getElementById('mbody'); if(b) b.innerHTML = html; return; }
     openMod('Question grid', html);
   },
   goTo(i){
     closeMod();
+    const secs = Array.isArray(S.quiz.sections) ? S.quiz.sections : null;
+    if (secs && S.quiz.scope && S.quiz.scope.pageMode === 'free') {
+      const owner = secs.findIndex(s => i >= s.start && i < s.start + s.count);
+      if (owner !== -1 && owner !== (S.quiz.sectionIdx || 0)) {
+        QUIZ.switchPage(owner);
+      }
+    }
     const el = document.getElementById('eqc-' + i);
     if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
   },
@@ -891,12 +972,15 @@ const QUIZ = {
   },
   _resumeSnapshot(snap, adjustedLeft){
     const sections = Array.isArray(snap.sections) ? snap.sections : null;
+    const isFreePages = !!(snap.scope && snap.scope.pageMode === 'free');
     const sectionIdx = Math.max(0, Math.min(Number(snap.sectionIdx) || 0, sections ? sections.length - 1 : 0));
     const curSec = sections ? sections[sectionIdx] : null;
-    const originalTotal = curSec ? Math.round((curSec.mins || 10) * 60) : (snap.qs.length * 90);
+    const originalTotal = (curSec && !isFreePages)
+      ? Math.round((curSec.mins || 10) * 60)
+      : ((snap.scope && Number(snap.scope.timeLimitSec) > 0) ? Math.round(Number(snap.scope.timeLimitSec)) : (snap.qs.length * 90));
     const spentBeforeSnap = Math.max(0, originalTotal - (snap.left||0));
     const startedAt = snap.startedAt || (snap.savedAt - spentBeforeSnap*1000) || Date.now();
-    if (curSec) curSec.startedAt = Date.now() - Math.max(0, originalTotal - adjustedLeft) * 1000;
+    if (curSec && !isFreePages) curSec.startedAt = Date.now() - Math.max(0, originalTotal - adjustedLeft) * 1000;
     S.quiz = {
       qs: snap.qs, ans: snap.ans, mode:'exam',
       idx: Math.max(0, Math.min(Number(snap.idx) || 0, snap.qs.length - 1)), timer:null, elapsed:0,
@@ -981,6 +1065,7 @@ const QUIZ = {
       close();
       QUIZ._stopTimer();
       if(isExam && !isReview) QUIZ._clearExamSnapshot();
+      if(typeof ROUGHPAD !== 'undefined') ROUGHPAD.reset();
       if(canResume){ try { if(typeof PRACTICE_RESUME !== 'undefined') PRACTICE_RESUME.clear(); } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); } }
       S.quiz.active = false;
       document.getElementById('quiz-wrap').style.display = 'none';
@@ -1065,7 +1150,7 @@ const QUIZ = {
       document.getElementById('fc-acts').innerHTML = `
         ${reviewControls}
         <button class="ib" data-on-click="USER_REPORT.current()" title="Report an issue with this question" aria-label="Report an issue with this question"><i class="ph ph-warning-circle"></i></button>
-        <button class="ib" data-on-click="QNA.fromCurrent()" title="Open notes and Q&A for this chapter" aria-label="Open notes and Q&A for this chapter"><i class="ph ph-text-columns"></i></button>
+        <button class="ib" data-on-click="OBJ_QNA.fromCurrent()" title="Open Objective Worked Q&amp;As for this question" aria-label="Open Objective Worked Q&amp;As for this question"><i class="ph ph-text-columns"></i></button>
         ${qSearchHtml(q)}
         ${S.quiz.reviewOnly ? '' : `<select class="sel-c" aria-label="Tag this question" style="font-size:.68rem;padding:.2rem .35rem;width:auto" data-on-change="QUIZ._tagCurrent(this.value)">
           <option value="">🏷 Tag…</option>
@@ -1199,19 +1284,21 @@ const QUIZ = {
      the same cards but make a specific repair pass one tap away. */
   _reviewFilter: 'all',
   _reviewChapter: '',
+  _reviewQuery: '',
   _reviewChapterNames: null,
   _chapterInfo(q){
-    const fallback = { key: '__set__', label: (S.quiz && S.quiz.ch) || 'This set' };
-    if(typeof fidFromUid !== 'function' || typeof chapterRef !== 'function') return fallback;
+    const fallback = { key: '__set__', label: (S.quiz && S.quiz.ch) || 'This set', lv: '', ch: '' };
     try{
-      const fid = fidFromUid(String((q && q.uid) || ''));
-      const ref = chapterRef(fid);
-      if(!ref) return fallback;
-      let label = ref.ch || 'Other';
-      if(typeof ChapterData !== 'undefined' && ChapterData.chapterName){
-        label = ChapterData.chapterName(ref.lv, ref.ch) || label;
+      const fid = (typeof fidFromUid === 'function') ? fidFromUid(String((q && q.uid) || '')) : '';
+      const ref = (fid && typeof chapterRef === 'function') ? chapterRef(fid) : null;
+      const lv = (ref && ref.lv != null && ref.lv !== '') ? ref.lv : (q && q.lv != null ? q.lv : '');
+      const ch = (ref && ref.ch != null && ref.ch !== '') ? ref.ch : (q && q.ch != null ? q.ch : '');
+      if(lv === '' && ch === '') return fallback;
+      let label = (ch !== '' ? String(ch) : '') || String(lv) || 'Other';
+      if(typeof ChapterData !== 'undefined' && ChapterData.chapterName && lv !== '' && ch !== ''){
+        label = ChapterData.chapterName(lv, ch) || label;
       }
-      return { key: String(ref.lv || '') + ':' + String(ref.ch || ''), label };
+      return { key: String(lv) + ':' + String(ch), label, lv, ch };
     }catch(e){ return fallback; }
   },
   _renderReviewChapters(){
@@ -1270,20 +1357,128 @@ const QUIZ = {
     ).join('');
     box.hidden = false;
   },
-  filterReviewChapter(key){
-    if(!S.quiz || !Array.isArray(S.quiz.qs)) return;
-    const next = String(key || '');
-    const chapters = QUIZ._reviewChapterNames;
-    if(next && chapters && !chapters.has(next)) return;
-    QUIZ._reviewChapter = next;
+  filterReviewChapter(val){
+    QUIZ._reviewChapter = String(val || '');
     const sel = document.getElementById('res-chapter-filter');
-    if(sel && sel.value !== next) sel.value = next;
+    if(sel && sel.value !== QUIZ._reviewChapter) sel.value = QUIZ._reviewChapter;
     QUIZ.filterReview(QUIZ._reviewFilter || 'all');
+  },
+  filterReviewSearch(val){
+    QUIZ._reviewQuery = String(val || '').trim().toLowerCase();
+    QUIZ.filterReview(QUIZ._reviewFilter || 'all');
+  },
+  focusResultTopic(key){
+    const k = String(key || '');
+    if(QUIZ._reviewChapterNames && QUIZ._reviewChapterNames.size > 1 && QUIZ._reviewChapterNames.has(k)){
+      QUIZ.filterReviewChapter(k);
+    } else {
+      QUIZ.filterReview('wrong');
+    }
+    const target = document.getElementById('res-search-row') || document.getElementById('res-review');
+    if(target && typeof target.scrollIntoView === 'function'){
+      requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  },
+  drillResultTopic(key){
+    if(!S.quiz || !Array.isArray(S.quiz.qs)) return;
+    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('🔒 Weekly sets are one attempt only')); return; }
+    const want = String(key || '');
+    const allInTopic = [];
+    const missedInTopic = [];
+    let topicLabel = (S.quiz && S.quiz.ch) || 'Topic';
+    let lv = '', ch = '';
+    S.quiz.qs.forEach((q, i) => {
+      const info = QUIZ._chapterInfo(q);
+      if(want && info.key !== want) return;
+      topicLabel = info.label || topicLabel;
+      lv = info.lv || lv;
+      ch = info.ch || ch;
+      allInTopic.push(q);
+      const a = S.quiz.ans[i];
+      if(a === null || a === undefined || !isOk(a, q.correct)) missedInTopic.push(q);
+    });
+    const pool = missedInTopic.length ? missedInTopic : allInTopic;
+    if(!pool.length){ toast(QUIZ_T('No weak topic needs drilling in this result.')); return; }
+    const scope = { lv, ch, sessionKind: 'drill' };
+    QUIZ.startWith(pool, 'flashcard', topicLabel + ' (Drill)', scope);
+  },
+  _topicBuckets(){
+    const qs = (S.quiz && Array.isArray(S.quiz.qs)) ? S.quiz.qs : [];
+    const ans = (S.quiz && Array.isArray(S.quiz.ans)) ? S.quiz.ans : [];
+    const map = new Map();
+    qs.forEach((q, i) => {
+      const info = QUIZ._chapterInfo(q);
+      let b = map.get(info.key);
+      if(!b){
+        b = { key: info.key, label: info.label, lv: info.lv, ch: info.ch, total: 0, correct: 0, wrong: 0, skipped: 0, missedCount: 0 };
+        map.set(info.key, b);
+      }
+      b.total++;
+      const a = ans[i];
+      if(a === null || a === undefined){ b.skipped++; b.missedCount++; }
+      else if(isOk(a, q.correct)) b.correct++;
+      else { b.wrong++; b.missedCount++; }
+    });
+    return Array.from(map.values()).map(b => {
+      const accuracy = b.total ? Math.round((b.correct / b.total) * 100) : 0;
+      const net = +(b.correct - b.wrong * 0.2).toFixed(1);
+      return Object.assign(b, { accuracy, net });
+    }).sort((a, b) => (a.accuracy - b.accuracy) || (b.missedCount - a.missedCount));
+  },
+  _renderTopicAnalytics(){
+    const prev = document.getElementById('res-topic-analytics');
+    if(prev) prev.remove();
+    const qs = (S.quiz && Array.isArray(S.quiz.qs)) ? S.quiz.qs : [];
+    if(qs.length < 3) return;
+    const buckets = QUIZ._topicBuckets();
+    if(!buckets.length) return;
+    const isWeekly = !!(S.quiz.scope && S.quiz.scope.weeklyId);
+    const weakest = !isWeekly ? (buckets.find(b => b.missedCount > 0 && b.accuracy < 75) || buckets.find(b => b.missedCount > 0) || null) : null;
+    const multiTopic = buckets.length > 1;
+    const rowsHtml = buckets.map(b => {
+      const tier = b.accuracy >= 75 ? 'ok' : b.accuracy >= 45 ? 'mid' : 'low';
+      const tierLbl = b.accuracy >= 75 ? '✓ Solid' : b.accuracy >= 45 ? '~ Fair' : '! Focus';
+      const actBtns =
+        (multiTopic
+          ? '<button type="button" class="btn btn-xs btn-quiet" data-on-click="QUIZ.focusResultTopic(\'' + escAttrJs(b.key) + '\')"><i class="ph ph-funnel"></i> Filter</button>'
+          : '') +
+        (!isWeekly && b.missedCount > 0
+          ? '<button type="button" class="btn btn-xs btn-quiet" data-on-click="QUIZ.drillResultTopic(\'' + escAttrJs(b.key) + '\')"><i class="ph ph-target"></i> Drill ' + b.missedCount + '</button>'
+          : '');
+      return '<div class="res-topic-row">' +
+        '<div class="res-topic-top">' +
+          '<span class="res-topic-name">' + esc(b.label) + '</span>' +
+          '<span class="res-topic-meta">' +
+            '<span class="res-topic-tier is-' + tier + '">' + esc(tierLbl) + '</span>' +
+            '<span class="res-topic-pct num">' + b.accuracy + '%</span>' +
+          '</span>' +
+        '</div>' +
+        '<div class="res-topic-bar" aria-hidden="true"><i class="is-' + tier + '" style="width:' + Math.max(2, b.accuracy) + '%"></i></div>' +
+        '<div class="res-topic-foot">' +
+          '<span class="t-cap num">' + b.correct + ' right · ' + b.wrong + ' wrong · ' + b.skipped + ' blank · Net ' + b.net.toFixed(1) + '</span>' +
+          (actBtns ? '<span class="res-topic-acts">' + actBtns + '</span>' : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+    const card = document.createElement('section');
+    card.id = 'res-topic-analytics';
+    card.className = 'card-alt res-topic-card';
+    card.innerHTML =
+      '<div class="res-topic-hd">' +
+        '<h3 class="t-t3"><i class="ph ph-chart-bar-horizontal"></i> ' + esc(QUIZ_T('Topic analytics')) + '</h3>' +
+        (weakest
+          ? '<button type="button" class="btn btn-sm btn-solid" data-on-click="QUIZ.drillResultTopic(\'' + escAttrJs(weakest.key) + '\')"><i class="ph ph-target"></i> ' + esc(QUIZ_T('Drill weak topic')) + '</button>'
+          : '') +
+      '</div>' +
+      '<div class="res-topic-list">' + rowsHtml + '</div>';
+    const reviewHeading = document.querySelector('#res-wrap > .card > h3.t-t3');
+    if(reviewHeading && reviewHeading.parentNode) reviewHeading.parentNode.insertBefore(card, reviewHeading);
   },
   filterReview(mode){
     if(!S.quiz || !Array.isArray(S.quiz.qs)) return;
     const filter = mode || 'all';
     const chapter = QUIZ._reviewChapter || '';
+    const query = QUIZ._reviewQuery || '';
     const box = document.getElementById('res-review');
     if(!box) return;
     QUIZ._reviewFilter = filter;
@@ -1291,12 +1486,18 @@ const QUIZ = {
     Array.from(box.children).forEach(card => {
       const i = Number(card.dataset && card.dataset.qi);
       if(!Number.isFinite(i) || !S.quiz.qs[i]) return;
+      const q = S.quiz.qs[i];
       const a = S.quiz.ans[i];
-      const state = (a === null || a === undefined) ? 'skipped' : (isOk(a, S.quiz.qs[i].correct) ? 'correct' : 'wrong');
+      const state = (a === null || a === undefined) ? 'skipped' : (isOk(a, q.correct) ? 'correct' : 'wrong');
       const conf = S.quiz.conf && S.quiz.conf[i];
       const marked = S.quiz.marked instanceof Set && S.quiz.marked.has(i);
       const inChapter = !chapter || card.dataset.chapter === chapter;
-      const show = inChapter && (filter === 'all' || filter === state || (filter === 'marked' && marked) || (filter === 'confident' && state === 'wrong' && conf === 'sure'));
+      let matchQuery = true;
+      if(query){
+        const hay = [q.q, ...(q.options || []), q.explanation, q.pqn, q.qid].filter(Boolean).join(' ').toLowerCase();
+        matchQuery = hay.indexOf(query) !== -1;
+      }
+      const show = inChapter && matchQuery && (filter === 'all' || filter === state || (filter === 'marked' && marked) || (filter === 'confident' && state === 'wrong' && conf === 'sure'));
       card.hidden = !show;
       if(show) visible++;
     });
@@ -1305,7 +1506,7 @@ const QUIZ = {
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-pressed', on ? 'true' : 'false');
     });
-    if((filter === 'marked' || chapter) && visible){
+    if((filter === 'marked' || chapter) && visible && !query){
       const first = box.querySelector('.qcard:not([hidden])');
       if(first && typeof first.scrollIntoView === 'function'){
         requestAnimationFrame(() => first.scrollIntoView({ behavior: 'smooth', block: 'start' }));
@@ -1327,17 +1528,19 @@ const QUIZ = {
         : filter === 'skipped' ? 'skipped questions'
         : 'questions';
       const chapterName = chapter && QUIZ._reviewChapterNames && QUIZ._reviewChapterNames.get(chapter);
-      empty.textContent = chapterName
-        ? 'No ' + wanted + ' in ' + chapterName.label + '.'
-        : filter === 'confident'
-          ? 'No confident misses in this set — your “sure” answers held up.'
-          : filter === 'marked'
-            ? 'No questions were marked for review in this set.'
-            : filter === 'wrong'
-              ? 'No wrong answers in this set.'
-              : filter === 'skipped'
-                ? 'You answered every question.'
-                : 'No questions to show.';
+      empty.textContent = query
+        ? 'No matching ' + wanted + ' for “' + QUIZ._reviewQuery + '”.'
+        : chapterName
+          ? 'No ' + wanted + ' in ' + chapterName.label + '.'
+          : filter === 'confident'
+            ? 'No confident misses in this set — your “sure” answers held up.'
+            : filter === 'marked'
+              ? 'No questions were marked for review in this set.'
+              : filter === 'wrong'
+                ? 'No wrong answers in this set.'
+                : filter === 'skipped'
+                  ? 'You answered every question.'
+                  : 'No questions to show.';
     }
   },
   /* A compact, evidence-based read on whether the learner's confidence
@@ -1426,6 +1629,7 @@ const QUIZ = {
       S.quiz.run = 0;
       PROG.track(false); REV.trackAnswer(q, false);
     }
+    if (typeof ACCESS_GATE !== 'undefined' && ACCESS_GATE.isTrial()) ACCESS_GATE.recordMcq(1);
     QUIZ._renderFlashcard();
   },
   fcNav(dir){
@@ -1495,30 +1699,91 @@ const QUIZ = {
 
   _renderSectionStrip(){
     const slot = document.getElementById('ex-sec-slot');
-    if(!slot) return;
+    const foot = document.getElementById('ex-page-footer');
     const secs = Array.isArray(S.quiz.sections) ? S.quiz.sections : null;
-    if(!secs || !secs.length){ slot.innerHTML = ''; return; }
+    if(!secs || !secs.length){
+      if(slot) slot.innerHTML = '';
+      if(foot) foot.innerHTML = '';
+      return;
+    }
     const idx = S.quiz.sectionIdx || 0;
     const cur = secs[idx];
     const hasNext = idx < secs.length - 1;
-    slot.innerHTML =
-      '<div class="ex-sec-strip">' +
-        '<div class="ex-sec-steps">' +
-          secs.map((s, si) => {
-            const st = si < idx ? 'is-done' : si === idx ? 'is-active' : 'is-locked';
-            const icon = si < idx ? 'ph-check-circle' : si === idx ? 'ph-timer' : 'ph-lock-simple';
-            return '<div class="ex-sec-step ' + st + '">' +
-              '<i class="ph ' + icon + '" aria-hidden="true"></i>' +
-              '<span>' + esc(s.title) + ' (' + s.count + 'Q)</span>' +
-            '</div>';
-          }).join('') +
-        '</div>' +
-        (hasNext
-          ? '<button type="button" class="btn btn-sm btn-solid" data-on-click="QUIZ.nextSection(false)">' + esc(QUIZ_T('Finish section')) + ' <i class="ph ph-arrow-right"></i></button>'
-          : '') +
-      '</div>';
+    const isFree = !!(S.quiz.scope && S.quiz.scope.pageMode === 'free');
+    const pageIcon = key => key === 'gk' ? 'ph-globe-hemisphere-east' : key === 'iq' ? 'ph-brain' : 'ph-buildings';
+    if(slot){
+      if(isFree){
+        slot.innerHTML =
+          '<div class="ex-sec-strip ex-page-strip">' +
+            '<div class="ex-page-tabs" role="tablist" aria-label="Paper pages">' +
+              secs.map((s, si) => {
+                let done = 0;
+                for(let i = s.start; i < s.start + s.count; i++){
+                  if(S.quiz.ans[i] !== null && S.quiz.ans[i] !== undefined) done++;
+                }
+                const on = si === idx;
+                return '<button type="button" role="tab" aria-selected="' + on + '" class="ex-page-tab' + (on ? ' is-active' : '') + (done === s.count ? ' is-done' : '') + '" data-on-click="QUIZ.switchPage(' + si + ')">' +
+                  '<i class="ph ' + pageIcon(s.key) + '" aria-hidden="true"></i>' +
+                  '<span>' + esc(s.title) + '</span>' +
+                  '<span class="ex-page-cnt mono">' + done + '/' + s.count + '</span>' +
+                '</button>';
+              }).join('') +
+            '</div>' +
+          '</div>';
+      } else {
+        slot.innerHTML =
+          '<div class="ex-sec-strip">' +
+            '<div class="ex-sec-steps">' +
+              secs.map((s, si) => {
+                const st = si < idx ? 'is-done' : si === idx ? 'is-active' : 'is-locked';
+                const icon = si < idx ? 'ph-check-circle' : si === idx ? 'ph-timer' : 'ph-lock-simple';
+                return '<div class="ex-sec-step ' + st + '">' +
+                  '<i class="ph ' + icon + '" aria-hidden="true"></i>' +
+                  '<span>' + esc(s.title) + ' (' + s.count + 'Q)</span>' +
+                '</div>';
+              }).join('') +
+            '</div>' +
+            (hasNext
+              ? '<button type="button" class="btn btn-sm btn-solid" data-on-click="QUIZ.nextSection(false)">' + esc(QUIZ_T('Finish section')) + ' <i class="ph ph-arrow-right"></i></button>'
+              : '') +
+          '</div>';
+      }
+    }
+    if(foot){
+      if(isFree){
+        foot.innerHTML =
+          '<div class="ex-page-pager">' +
+            '<button type="button" class="btn btn-quiet" data-on-click="QUIZ.switchPage(' + (idx - 1) + ')"' + (idx <= 0 ? ' disabled' : '') + '>' +
+              '<i class="ph ph-arrow-left"></i> Previous page' +
+            '</button>' +
+            '<span class="ex-page-pos mono">Page ' + (idx + 1) + ' of ' + secs.length + ' · ' + esc(cur ? cur.title : '') + '</span>' +
+            (hasNext
+              ? '<button type="button" class="btn btn-solid" data-on-click="QUIZ.switchPage(' + (idx + 1) + ')">Next page <i class="ph ph-arrow-right"></i></button>'
+              : '<button type="button" class="btn btn-solid" data-on-click="QUIZ.submitExam()"><i class="ph ph-check-circle"></i> Submit paper</button>') +
+          '</div>';
+      } else {
+        foot.innerHTML = '';
+      }
+    }
     const chip = document.getElementById('ex-chip');
     if(chip && cur) chip.textContent = cur.title + ' — ' + S.quiz.ch;
+  },
+
+  switchPage(idx){
+    const secs = Array.isArray(S.quiz.sections) ? S.quiz.sections : null;
+    if(!secs || !secs.length) return;
+    const next = Math.max(0, Math.min(Number(idx) || 0, secs.length - 1));
+    if(S.quiz.sectionIdx === next) return;
+    S.quiz.sectionIdx = next;
+    S.quiz.idx = secs[next].start;
+    QUIZ._renderSectionStrip();
+    QUIZ._applySectionVisibility();
+    QUIZ._updateSkippedNav();
+    QUIZ._snapshotExam();
+    const wrap = document.getElementById('ex-wrap');
+    if(wrap && typeof wrap.scrollIntoView === 'function') wrap.scrollIntoView({ behavior:'smooth', block:'start' });
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+    QUIZ._announce(secs[next].title);
   },
 
   _applySectionVisibility(){
@@ -1641,6 +1906,7 @@ const QUIZ = {
     const ctr = document.getElementById('ex-ctr'); if(ctr) ctr.textContent = `${answered}/${S.quiz.qs.length}`;
     const an = document.getElementById('ex-ans'); if(an) an.textContent = answered;
     const pf = document.getElementById('ex-pf'); if(pf) pf.style.width = `${(answered/S.quiz.qs.length)*100}%`;
+    if(S.quiz.scope && S.quiz.scope.pageMode === 'free' && Array.isArray(S.quiz.sections)) QUIZ._renderSectionStrip();
   },
   _updateSkippedNav(){
     const btn = document.getElementById('ex-skip-nav');
@@ -1663,6 +1929,10 @@ const QUIZ = {
         document.getElementById('eqc-'+idx)?.scrollIntoView({behavior:'smooth', block:'center'});
         return;
       }
+    }
+    if(S.quiz.scope && S.quiz.scope.pageMode === 'free'){
+      const firstBlank = S.quiz.ans.findIndex(a => a === null || a === undefined);
+      if(firstBlank !== -1){ QUIZ.goTo(firstBlank); return; }
     }
     toast(QUIZ_T('🎉 Nothing left unanswered'));
   },
@@ -1692,7 +1962,8 @@ const QUIZ = {
         if (!ok) return;
       }
 
-      if(Array.isArray(S.quiz.sections) && S.quiz.sections[S.quiz.sectionIdx || 0]){
+      const isFreePages = !!(S.quiz.scope && S.quiz.scope.pageMode === 'free');
+      if(!isFreePages && Array.isArray(S.quiz.sections) && S.quiz.sections[S.quiz.sectionIdx || 0]){
         const curSec = S.quiz.sections[S.quiz.sectionIdx || 0];
         if (!curSec.completed) {
           const totalSec = Math.round((curSec.mins || 10) * 60);
@@ -1716,6 +1987,10 @@ const QUIZ = {
         PROG.track(correctPick);
         REV.trackAnswer(q, correctPick, { conf: (S.quiz.conf && S.quiz.conf[qi]) || '' });
       });
+      if (!S.quiz.reviewOnly && typeof ACCESS_GATE !== 'undefined' && ACCESS_GATE.isTrial()) {
+        const answeredN = (S.quiz.ans || []).filter(a => a !== null && a !== undefined).length;
+        if (answeredN) ACCESS_GATE.recordMcq(answeredN);
+      }
       QUIZ._showResults();
     } finally {
       S.quiz._submitting = false;
@@ -1965,6 +2240,7 @@ const QUIZ = {
       const oldSec = document.getElementById('res-sections');
       if (oldSec) oldSec.remove();
       if (Array.isArray(S.quiz.sections) && S.quiz.sections.length) {
+        const isFreePages = !!(S.quiz.scope && S.quiz.scope.pageMode === 'free');
         const sRows = S.quiz.sections.map(sec => {
           let scCor = 0, scWr = 0, scSk = 0;
           for (let i = sec.start; i < sec.start + sec.count; i++) {
@@ -1975,6 +2251,7 @@ const QUIZ = {
             else scWr++;
           }
           const acc = sec.count ? Math.round((scCor / sec.count) * 100) : 0;
+          const net = (scCor - scWr * 0.2).toFixed(1) + ' / ' + sec.count;
           const timeUsed = sec.spentSec ? fmt(sec.spentSec) : '00:00';
           return '<tr>' +
             '<td>' + esc(sec.title) + '</td>' +
@@ -1982,16 +2259,16 @@ const QUIZ = {
             '<td class="num" style="text-align:center;color:var(--success)">' + scCor + '</td>' +
             '<td class="num" style="text-align:center;color:var(--danger)">' + scWr + '</td>' +
             '<td class="num" style="text-align:center">' + scSk + '</td>' +
-            '<td class="num" style="text-align:center">' + timeUsed + '</td>' +
+            '<td class="num" style="text-align:center">' + (isFreePages ? esc(net) : timeUsed) + '</td>' +
             '<td class="num" style="text-align:right;font-weight:700">' + acc + '%</td>' +
           '</tr>';
         }).join('');
         const secEl = document.createElement('div');
         secEl.id = 'res-sections';
         secEl.innerHTML =
-          '<h3 class="t-t3" style="margin:var(--sp-4) 0 var(--sp-2)"><i class="ph ph-exam"></i> ' + esc(QUIZ_T('Section performance')) + '</h3>' +
+          '<h3 class="t-t3" style="margin:var(--sp-4) 0 var(--sp-2)"><i class="ph ph-exam"></i> ' + esc(QUIZ_T(isFreePages ? 'Page breakdown' : 'Section performance')) + '</h3>' +
           '<div class="table-wrap" style="margin-bottom:var(--sp-3)"><table>' +
-            '<thead><tr><th>Section</th><th style="text-align:center">Q</th><th style="text-align:center">Right</th><th style="text-align:center">Wrong</th><th style="text-align:center">Blank</th><th style="text-align:center">Time</th><th style="text-align:right">Accuracy</th></tr></thead>' +
+            '<thead><tr><th>' + (isFreePages ? 'Page' : 'Section') + '</th><th style="text-align:center">Q</th><th style="text-align:center">Right</th><th style="text-align:center">Wrong</th><th style="text-align:center">Blank</th><th style="text-align:center">' + (isFreePages ? 'Net mark' : 'Time') + '</th><th style="text-align:right">Accuracy</th></tr></thead>' +
             '<tbody>' + sRows + '</tbody>' +
           '</table></div>';
         const stats = document.getElementById('res-stats');
@@ -2144,6 +2421,12 @@ const QUIZ = {
       const chapterInfo = S.quiz.qs.map(q => QUIZ._chapterInfo(q));
       const showChapter = new Set(chapterInfo.map(c => c.key)).size > 1;
       QUIZ._reviewChapter = '';
+      QUIZ._reviewQuery = '';
+      const qInp = document.getElementById('res-review-search');
+      if(qInp) qInp.value = '';
+      const qRow = document.getElementById('res-search-row');
+      if(qRow) qRow.hidden = !(S.quiz.qs.length > 1);
+      QUIZ._renderTopicAnalytics();
       document.getElementById('res-review').innerHTML = S.quiz.qs.map((q,i)=>{
         const a = S.quiz.ans[i];
         const correctPick = isOk(a,q.correct);
@@ -2153,7 +2436,7 @@ const QUIZ = {
         const isMarked = S.quiz.marked instanceof Set && S.quiz.marked.has(i);
         const chapter = chapterInfo[i] || QUIZ._chapterInfo(q);
         return `<div class="qcard" data-qi="${i}" data-state="${skipped ? 'skipped' : correctPick ? 'correct' : 'wrong'}" data-conf="${conf}" data-marked="${isMarked ? '1' : '0'}" data-chapter="${esc(chapter.key)}" data-chapter-label="${esc(chapter.label)}" style="border-left-color:${correctPick?'var(--ok)':'var(--bad)'}">
-                     <div class="qm"><span class="qn mono">Q${i+1}</span><span class="ctag ${correctPick?'tg':'tr'}">${status}</span>${qReportHtml(q, `USER_REPORT.result(${i})`, `Report an issue with question ${i+1}`)}<button class="ib" data-on-click="FORMULAS.openForResult(${i})" title="Open formulas, chapter PDFs &amp; note" aria-label="Open reference drawer for question ${i+1}"><i class="ph ph-book-open-text"></i></button><button class="ib" data-on-click="QNA.fromResult(${i})" title="Open notes and Q&A for this chapter" aria-label="Open notes and Q&A for this chapter"><i class="ph ph-text-columns"></i></button>${qSearchHtml(q)}</div>
+                     <div class="qm"><span class="qn mono">Q${i+1}</span><span class="ctag ${correctPick?'tg':'tr'}">${status}</span>${qReportHtml(q, `USER_REPORT.result(${i})`, `Report an issue with question ${i+1}`)}<button class="ib" data-on-click="FORMULAS.openForResult(${i})" title="Open formulas, chapter PDFs &amp; note" aria-label="Open reference drawer for question ${i+1}"><i class="ph ph-book-open-text"></i></button><button class="ib" data-on-click="OBJ_QNA.fromResult(${i})" title="Open Objective Worked Q&amp;A for this question" aria-label="Open Objective Worked Q&amp;A for question ${i+1}"><i class="ph ph-text-columns"></i></button>${qSearchHtml(q)}</div>
           ${qMetaHtml(q)}
            ${showChapter ? '<div class="t-cap" style="color:var(--ink-3);margin:0 0 var(--sp-1)"><i class="ph ph-book-open"></i> ' + esc(chapter.label) + '</div>' : ''}
           <div class="qt" style="font-size:.82rem">${esc(q.q)}</div>
@@ -2320,21 +2603,25 @@ const QUIZ = {
       '<div class="ks-row"><span class="ks-keys">' + keys.map(k => '<kbd>' + esc(k) + '</kbd>').join(' ') + '</span><span>' + esc(QUIZ_T(label)) + '</span></div>';
     const body = isExam
       ? '<div class="ks-list">' +
-          row(['1', '–', '5'], 'Choose option A–E on visible question') +
+          row(['A', '–', 'E'], 'Choose option (or 1–5) on visible question') +
+          row(['↓', '↑', '/', 'J', 'K'], 'Step to next / previous question') +
           row(['C'], 'Clear selected response') +
-          row(['M'], 'Mark question for review') +
-          row(['N', '/', 'P'], 'Next / previous question') +
+          row(['F', '/', 'M'], 'Mark question for review') +
+          row(['N'], 'Jump to next unanswered question') +
           row(['G'], 'Open question grid') +
+          row(['S'], 'Toggle quick rough pad') +
+          row(['R'], 'Open reference & formula drawer') +
           row(['?'], 'Open shortcut help') +
           row(['Esc'], 'Exit exam') +
         '</div>'
       : '<div class="ks-list">' +
-          row(['1', '–', '5'], 'Choose option (or A–E)') +
+          row(['A', '–', 'E'], 'Choose option (or 1–5)') +
           row(['Enter'], 'Advance to next question') +
-          row(['←', '→'], 'Move to previous / next question') +
+          row(['←', '→', '/', 'J', 'K'], 'Previous / next question') +
           row(['N'], 'Jump to next unanswered question') +
           row(['B'], 'Save / bookmark question') +
           row(['F'], 'Flag / add to review') +
+          row(['S'], 'Toggle quick rough pad') +
           row(['R'], 'Open Engineering formula drawer') +
           row(['P'], 'Toggle Pomodoro focus timer') +
           row(['?'], 'Open shortcut help') +
@@ -2350,24 +2637,52 @@ document.addEventListener('keydown', e=>{
   if(_anyModalOpen()) return;
   const tag = (e.target && e.target.tagName) || '';
   if(tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
-  if(e.key==='Escape'){ if(S.quiz.active) QUIZ.quit(); return; }
   if(e.ctrlKey || e.metaKey || e.altKey) return;
+  const roughOpen = typeof ROUGHPAD !== 'undefined' && ROUGHPAD.isOpen();
+  const refOpen = !!document.getElementById('fd-bg')?.classList.contains('show');
+  if(e.key==='Escape'){
+    if(roughOpen || refOpen) return; // handled by DIALOG onEscape
+    if(S.quiz.active) QUIZ.quit();
+    return;
+  }
+  const k = e.key.toLowerCase();
+  if(k === 's' && typeof ROUGHPAD !== 'undefined' && !S.quiz.reviewOnly){
+    e.preventDefault();
+    ROUGHPAD.toggle();
+    return;
+  }
+  if(roughOpen || refOpen) return;
   if(e.key === '?'){ e.preventDefault(); QUIZ.shortcuts(); return; }
   if(S.quiz.reviewOnly) return;
   if(S.quiz.mode==='exam'){
-    const cur = QUIZ._exCurrent(), n = S.quiz.qs.length, k = e.key.toLowerCase();
-    if(['1','2','3','4','5'].includes(k)){ const i = Number(k)-1; if(S.quiz.qs[cur]?.options[i]!==undefined){ e.preventDefault(); QUIZ.exAnswer(cur, i); } }
-    else if(k==='c'){ QUIZ.clearAnswer(cur); }
-    else if(k==='m'){ QUIZ.toggleMark(cur); }
-    else if(k==='g'){ e.preventDefault(); QUIZ.showPalette(); }
-    else if(k==='n'){ if(cur < n-1) QUIZ._exGo(cur+1); }
-    else if(k==='p'){ if(cur > 0) QUIZ._exGo(cur-1); }
+    const cur = QUIZ._exCurrent();
+    if(['1','2','3','4','5'].includes(k)){
+      const i = Number(k)-1;
+      if(S.quiz.qs[cur]?.options[i]!==undefined){ e.preventDefault(); QUIZ.exAnswer(cur, i); }
+      return;
+    }
+    const letterIdx = 'abcde'.indexOf(k);
+    if(letterIdx > -1){
+      if(S.quiz.qs[cur]?.options[letterIdx]!==undefined){ e.preventDefault(); QUIZ.exAnswer(cur, letterIdx); }
+      return;
+    }
+    if(e.key === 'ArrowDown' || k === 'j'){ e.preventDefault(); QUIZ._exStep(1); return; }
+    if(e.key === 'ArrowUp' || k === 'k'){ e.preventDefault(); QUIZ._exStep(-1); return; }
+    if(k==='c'){ QUIZ.clearAnswer(cur); return; }
+    if(k==='m' || k==='f'){ e.preventDefault(); QUIZ.toggleMark(cur); return; }
+    if(k==='g'){ e.preventDefault(); QUIZ.showPalette(); return; }
+    if(k==='n'){ e.preventDefault(); QUIZ.jumpToUnanswered(); return; }
+    if(k==='p'){ e.preventDefault(); QUIZ._exStep(-1); return; }
+    if(k==='r'){
+      e.preventDefault();
+      if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('Reference formulas are locked during weekly exams.')); return; }
+      if(typeof FORMULAS !== 'undefined') FORMULAS.open();
+    }
     return;
   }
   if(S.quiz.mode!=='exam'){
-    const k = e.key.toLowerCase();
-    if(e.key==='ArrowRight') QUIZ.fcNav(1);
-    if(e.key==='ArrowLeft') QUIZ.fcNav(-1);
+    if(e.key==='ArrowRight' || k==='j') { if(k==='j') e.preventDefault(); QUIZ.fcNav(1); return; }
+    if(e.key==='ArrowLeft' || k==='k') { if(k==='k') e.preventDefault(); QUIZ.fcNav(-1); return; }
     if(e.key==='Enter'){
       const answered = S.quiz.ans[S.quiz.idx] !== null && S.quiz.ans[S.quiz.idx] !== undefined;
       const onOption = !!(e.target && e.target.closest && e.target.closest('#fc-opts'));

@@ -66,25 +66,36 @@ function qnaParse(d) {
   return { chapterId: rest.slice(0, dot), topic: rest.slice(dot + 1) };
 }
 
-/* "10M · definition, then the derivation" → { marks: 10, note: 'definition…' } */
+/* "10M · definition" or "2.5M · formula" → { marks: 10 / 2.5, note: 'definition…' } */
 function qnaMarksValue(d) {
-  const m = /^(\d{1,3})\s*M\s*(?:[·:\-–]\s*)?/i.exec(String((d && d.description) || ''));
+  const m = /^(\d{1,3}(?:\.\d+)?)\s*M\s*(?:[·:\-–]\s*)?/i.exec(String((d && d.description) || ''));
   const n = m ? Number(m[1]) : 0;
   return n > 0 && n <= 150 ? n : 0;
 }
 
 function qnaNoteText(d) {
   const s = String((d && d.description) || '').trim();
-  const m = /^\d{1,3}\s*M\s*(?:[·:\-–]\s*)?/i.exec(s);
+  const m = /^\d{1,3}(?:\.\d+)?\s*M\s*(?:[·:\-–]\s*)?/i.exec(s);
   return m ? s.slice(m[0].length).trim() : s;
 }
 
-/* Compose the description the splitter writes. */
+/* Compose the description the splitter and solved-Q&A creator write. */
 function qnaDescription(marks, note) {
-  const n = Math.round(Number(marks) || 0);
+  const raw = Number(marks) || 0;
+  const n = Math.round(raw * 10) / 10;
   const text = String(note == null ? '' : note).replace(/\s+/g, ' ').trim();
   const prefix = n > 0 && n <= 150 ? n + 'M · ' : '';
   return (prefix + text).slice(0, QNA_MAX_NOTE);
+}
+
+function qnaGroupName(group) {
+  const g = String(group || '').trim().toUpperCase();
+  return ({
+    A: 'Group A — Structure & Geotechnical',
+    B: 'Group B — Water Resource & Irrigation',
+    C: 'Group C — Transportation Engineering',
+    D: 'Group D — Public Health, Laws & Misc'
+  })[g] || (g ? 'Group ' + g : 'Other');
 }
 
 function qnaTitle(text) {
@@ -314,8 +325,202 @@ function qnaPendingRows(rows, created) {
   return (Array.isArray(rows) ? rows : []).filter(r => r && !done[r.uid]);
 }
 
+const OBJ_NOTE_PREFIX = 'obj.';
+
+function isObjNoteDoc(d) {
+  return !!d && typeof d.chapterId === 'string' && d.chapterId.indexOf(OBJ_NOTE_PREFIX) === 0;
+}
+
+function objNoteChapterId(lv, ch, topic) {
+  const l = String(lv == null ? '' : lv).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 12);
+  const c = String(ch == null ? '' : ch).trim().replace(/[^a-zA-Z0-9_-]/g, '-').replace(/^-+|-+$/g, '').slice(0, 28);
+  if (!l || !c) return '';
+  const t = qnaSlug(topic);
+  return (OBJ_NOTE_PREFIX + l + '.' + c + (t ? '.' + t : '')).slice(0, 80);
+}
+
+function objNoteParse(d) {
+  const raw = d && typeof d.chapterId === 'string' ? d.chapterId : '';
+  if (raw.indexOf(OBJ_NOTE_PREFIX) !== 0) return { lv: '', ch: '', topic: '' };
+  const rest = raw.slice(OBJ_NOTE_PREFIX.length);
+  const d1 = rest.indexOf('.');
+  if (d1 < 0) return { lv: rest, ch: '', topic: '' };
+  const lv = rest.slice(0, d1);
+  const rem = rest.slice(d1 + 1);
+  const d2 = rem.indexOf('.');
+  if (d2 < 0) return { lv, ch: rem, topic: '' };
+  return { lv, ch: rem.slice(0, d2), topic: rem.slice(d2 + 1) };
+}
+
+function objNoteMeta(lv, ch, topicSlug) {
+  const lvLow = String(lv || '').toLowerCase();
+  const lvNames = { level7: 'Level 7', level5: 'Level 5', gk: 'GK', iq: 'IQ' };
+  let lvLabel = lvNames[lvLow] || lvLow;
+  try {
+    if (typeof levelLabel === 'function' && lvLow) lvLabel = levelLabel(lvLow) || lvLabel;
+  } catch (e) { /* fallback map */ }
+
+  let chapterName = String(ch || '');
+  let topicName = '';
+  try {
+    if (typeof ChapterData !== 'undefined') {
+      if (ChapterData.chapterName && lvLow && ch) {
+        chapterName = ChapterData.chapterName(lvLow, ch) || chapterName;
+      }
+      if (topicSlug && ChapterData.chapterFileRefs && lvLow && ch) {
+        const refs = ChapterData.chapterFileRefs(lvLow, ch) || [];
+        const hit = refs.find(r => r && qnaSlug(r.subtopic) === topicSlug);
+        if (hit && hit.subtopic) topicName = String(hit.subtopic).trim();
+      }
+    }
+  } catch (e) { /* ChapterData optional */ }
+
+  if (topicSlug && !topicName) {
+    topicName = String(topicSlug).split('-').filter(Boolean)
+      .map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  }
+  return { lvLabel, chapterName, topicName };
+}
+
+function objNoteEntry(d) {
+  const parsed = objNoteParse(d);
+  const meta = objNoteMeta(parsed.lv, parsed.ch, parsed.topic);
+  const title = qnaTitle(d && d.title);
+  const note = String((d && d.description) || '').trim();
+  const lv = String(parsed.lv || '').toLowerCase();
+  const ch = String(parsed.ch || '');
+  return {
+    id: d && d.id,
+    doc: d,
+    title,
+    lv,
+    lvLabel: meta.lvLabel,
+    ch,
+    chKey: (lv && ch) ? (lv + '|' + ch) : '',
+    chapterName: meta.chapterName || ch || 'General',
+    topic: parsed.topic,
+    topicName: meta.topicName || 'General',
+    note,
+    order: d && Number.isFinite(Number(d.sortOrder)) ? Number(d.sortOrder) : 100,
+    updatedAt: d && Number(d.updatedAt || d.uploadedAt || 0),
+    sizeBytes: d && Number(d.sizeBytes || 0),
+    _hay: (title + ' ' + note + ' ' + meta.topicName + ' ' + meta.chapterName + ' ' + meta.lvLabel).toLowerCase()
+  };
+}
+
+function objNoteDocs(docs) {
+  return (Array.isArray(docs) ? docs : []).filter(isObjNoteDoc).map(objNoteEntry);
+}
+
+const OBJ_QNA_PREFIX = 'objq.';
+
+function isObjQnaDoc(d) {
+  return !!d && typeof d.chapterId === 'string' && d.chapterId.indexOf(OBJ_QNA_PREFIX) === 0;
+}
+
+function isAnyObjDoc(d) {
+  return isObjNoteDoc(d) || isObjQnaDoc(d);
+}
+
+function objQnaChapterId(lv, ch, topic) {
+  const l = String(lv == null ? '' : lv).trim().toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 12);
+  const c = String(ch == null ? '' : ch).trim().replace(/[^a-zA-Z0-9_-]/g, '-').replace(/^-+|-+$/g, '').slice(0, 28);
+  if (!l || !c) return '';
+  const t = qnaSlug(topic);
+  return (OBJ_QNA_PREFIX + l + '.' + c + (t ? '.' + t : '')).slice(0, 80);
+}
+
+function objQnaParse(d) {
+  const raw = d && typeof d.chapterId === 'string' ? d.chapterId : '';
+  if (raw.indexOf(OBJ_QNA_PREFIX) !== 0) return { lv: '', ch: '', topic: '' };
+  const rest = raw.slice(OBJ_QNA_PREFIX.length);
+  const d1 = rest.indexOf('.');
+  if (d1 < 0) return { lv: rest, ch: '', topic: '' };
+  const lv = rest.slice(0, d1);
+  const rem = rest.slice(d1 + 1);
+  const d2 = rem.indexOf('.');
+  if (d2 < 0) return { lv, ch: rem, topic: '' };
+  return { lv, ch: rem.slice(0, d2), topic: rem.slice(d2 + 1) };
+}
+
+function objQnaEntry(d) {
+  const parsed = objQnaParse(d);
+  const meta = objNoteMeta(parsed.lv, parsed.ch, parsed.topic);
+  const title = qnaTitle(d && d.title);
+  const note = String((d && d.description) || '').trim();
+  const lv = String(parsed.lv || '').toLowerCase();
+  const ch = String(parsed.ch || '');
+  const qCountMatch = /^(\d{1,4})\s*Q\b/i.exec(note);
+  return {
+    id: d && d.id,
+    doc: d,
+    kind: 'qna-pack',
+    title,
+    lv,
+    lvLabel: meta.lvLabel,
+    ch,
+    chKey: (lv && ch) ? (lv + '|' + ch) : '',
+    chapterName: meta.chapterName || ch || 'General',
+    topic: parsed.topic,
+    topicName: meta.topicName || 'General',
+    note,
+    qCount: qCountMatch ? Number(qCountMatch[1]) : 0,
+    order: d && Number.isFinite(Number(d.sortOrder)) ? Number(d.sortOrder) : 100,
+    updatedAt: d && Number(d.updatedAt || d.uploadedAt || 0),
+    sizeBytes: d && Number(d.sizeBytes || 0),
+    _hay: (title + ' ' + note + ' ' + meta.topicName + ' ' + meta.chapterName + ' ' + meta.lvLabel).toLowerCase()
+  };
+}
+
+function objQnaDocs(docs) {
+  return (Array.isArray(docs) ? docs : []).filter(isObjQnaDoc).map(objQnaEntry);
+}
+
+/* ── Structured JSON payload inside generated study PDFs ────────────── */
+function _qnaUtf8ToB64(str) {
+  if (typeof TextEncoder !== 'undefined') {
+    const bytes = new TextEncoder().encode(String(str || ''));
+    let bin = '';
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i + 0x8000, bytes.length)));
+    }
+    return btoa(bin);
+  }
+  return btoa(unescape(encodeURIComponent(String(str || ''))));
+}
+
+function _qnaB64ToUtf8(b64) {
+  const bin = atob(String(b64 || '').replace(/\s+/g, ''));
+  if (typeof TextDecoder !== 'undefined') {
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder().decode(bytes);
+  }
+  return decodeURIComponent(escape(bin));
+}
+
+function abhyasEncodePayload(obj) {
+  return 'ABHYAS_JSON:' + _qnaUtf8ToB64(JSON.stringify(obj));
+}
+
+function abhyasExtractPayloadFromPdfBase64(b64) {
+  try {
+    const clean = String(b64 || '').replace(/^data:application\/pdf(?:;[^,]*)?;base64,/i, '').replace(/\s+/g, '');
+    if (!clean) return { ok: false, data: null };
+    const raw = atob(clean);
+    const m = /ABHYAS_JSON:([A-Za-z0-9+/=]+)/.exec(raw);
+    if (!m) return { ok: false, data: null };
+    const data = JSON.parse(_qnaB64ToUtf8(m[1]));
+    return { ok: true, data };
+  } catch (e) {
+    return { ok: false, data: null };
+  }
+}
+
 if (typeof window !== 'undefined') {
   window.QNA_PREFIX = QNA_PREFIX;
+  window.OBJ_NOTE_PREFIX = OBJ_NOTE_PREFIX;
+  window.OBJ_QNA_PREFIX = OBJ_QNA_PREFIX;
   window.qnaSlug = qnaSlug;
   window.qnaChapterId = qnaChapterId;
   window.isQnaDoc = isQnaDoc;
@@ -323,6 +528,7 @@ if (typeof window !== 'undefined') {
   window.qnaMarksValue = qnaMarksValue;
   window.qnaNoteText = qnaNoteText;
   window.qnaDescription = qnaDescription;
+  window.qnaGroupName = qnaGroupName;
   window.qnaDocs = qnaDocs;
   window.qnaTree = qnaTree;
   window.qnaGroups = qnaGroups;
@@ -330,4 +536,17 @@ if (typeof window !== 'undefined') {
   window.qnaCarryRows = qnaCarryRows;
   window.qnaPendingRows = qnaPendingRows;
   window.qnaRowWork = qnaRowWork;
+  window.isObjNoteDoc = isObjNoteDoc;
+  window.isObjQnaDoc = isObjQnaDoc;
+  window.isAnyObjDoc = isAnyObjDoc;
+  window.objNoteChapterId = objNoteChapterId;
+  window.objNoteParse = objNoteParse;
+  window.objNoteEntry = objNoteEntry;
+  window.objNoteDocs = objNoteDocs;
+  window.objQnaChapterId = objQnaChapterId;
+  window.objQnaParse = objQnaParse;
+  window.objQnaEntry = objQnaEntry;
+  window.objQnaDocs = objQnaDocs;
+  window.abhyasEncodePayload = abhyasEncodePayload;
+  window.abhyasExtractPayloadFromPdfBase64 = abhyasExtractPayloadFromPdfBase64;
 }

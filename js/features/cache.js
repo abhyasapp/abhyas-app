@@ -194,6 +194,10 @@ const CACHE = {
   },
 
   async dl(groups){
+    if (typeof ACCESS_GATE !== 'undefined' && !ACCESS_GATE.canDownloadOffline()) {
+      ACCESS_GATE.promptUpgrade('Bulk offline chapter downloads require paid verified access.');
+      return;
+    }
     if (CACHE._running) { toast(CACHE_T('A download is already running')); return; }
     
     const only = Array.isArray(groups) && groups.length ? new Set(groups) : null;

@@ -225,28 +225,34 @@ window.CH_GRID = {
       const offline = !(S.online && !S.forcedOffline);
       const missedFor = fid => (typeof WRONGBY !== 'undefined') ? WRONGBY.countFor(fid) : 0;
       
+      const isTrial = (typeof ACCESS_GATE !== 'undefined' && ACCESS_GATE.isTrial());
+      const freeLimit = isTrial ? ACCESS_GATE.FREE_SETS_PER_CHAPTER : Infinity;
+
       requestAnimationFrame(() => {
-        const rows = refs.map(r => {
+        const rows = refs.map((r, idx) => {
           const st = this._stats([r]);
           const cached = keys.has(r.key);
           const blocked = offline && !cached;
+          const lockedTrial = isTrial && idx >= freeLimit;
           const m = missedFor(r.fid);
           const imp = (typeof PROGRESS_RESET !== 'undefined') ? PROGRESS_RESET.setImpact(r.fid) : null;
           const canSetReset = !!(imp && (imp.sessions || imp.missed || imp.sets));
-          return '<div class="row">' +
+          return '<div class="row' + (lockedTrial ? ' trial-lock-row' : '') + '">' +
             '<div class="row-main">' +
               '<div class="t-callout ch-part-name">' + esc(prettySub(r.subtopic)) +
-                (r.book ? '<span class="ch-part-book">' + esc(r.book) + '</span>' : '') + '</div>' +
+                (r.book ? '<span class="ch-part-book">' + esc(r.book) + '</span>' : '') +
+                (lockedTrial ? ' <span class="badge st-trial"><i class="ph ph-lock-simple"></i> Paid</span>' : '') + '</div>' +
               '<div class="t-cap"><span class="ch-part-seen" data-fid="' + esc(r.fid) + '">' +
               (st.total ? st.seen + ' of ' + st.total + ' seen' : (st.seen ? st.seen + ' seen' : 'Not started')) + '</span>' +
               (cached ? ' · saved on this device' : (blocked ? ' · needs a connection' : '')) +
               (m ? ' · ' + m + ' missed' : '') + '</div>' +
             '</div>' +
             '<div class="ch-part-actions">' +
-              '<button class="btn btn-sm btn-a" type="button"' + (blocked ? ' disabled' : '') + ' data-on-click="CH_GRID.go(\'' + r.fid + '\',\'flashcard\')">Practise</button>' +
-              (m ? '<button class="btn btn-sm btn-r" type="button" data-on-click="closeMod();WRONGBY.startFile(\'' + escAttrJs(r.fid) + '\',false)">Missed (' + m + ')</button>' : '') +
-              '<button class="btn btn-sm btn-quiet" type="button"' + (blocked ? ' disabled' : '') + ' data-on-click="CH_GRID.go(\'' + r.fid + '\',\'exam\')">Test</button>' +
-              '<button class="btn btn-sm ch-row-print" type="button" title="Print a revision sheet"' + (blocked ? ' disabled' : '') + ' data-on-click="PRINT_Q.sheet(\'' + escAttrJs(r.fid) + '\')"><i class="ph ph-printer"></i></button>' +
+              (lockedTrial
+                ? '<button class="btn btn-sm btn-quiet" type="button" data-on-click="ACCESS_GATE.promptUpgrade()"><i class="ph ph-lock-simple"></i> Unlock</button>'
+                : '<button class="btn btn-sm btn-a" type="button"' + (blocked ? ' disabled' : '') + ' data-on-click="CH_GRID.go(\'' + r.fid + '\',\'flashcard\')">Practise</button>' +
+                  (m ? '<button class="btn btn-sm btn-r" type="button" data-on-click="closeMod();WRONGBY.startFile(\'' + escAttrJs(r.fid) + '\',false)">Missed (' + m + ')</button>' : '') +
+                  '<button class="btn btn-sm btn-quiet" type="button"' + (blocked ? ' disabled' : '') + ' data-on-click="CH_GRID.go(\'' + r.fid + '\',\'exam\')">Test</button>') +
               (canSetReset ? '<button class="btn btn-sm btn-quiet ch-row-reset" type="button" title="' + esc(T('Reset this set')) + '" aria-label="' + esc(T('Reset this set') + ': ' + prettySub(r.subtopic)) + '" data-on-click="CH_GRID.resetSet(\'' + escAttrJs(r.fid) + '\')"><i class="ph ph-trash"></i></button>' : '') +
             '</div></div>';
         }).join('');
@@ -272,15 +278,21 @@ window.CH_GRID = {
 
         const docMatches = (typeof STUDYDOCS !== 'undefined' && Array.isArray(STUDYDOCS.docs))
           ? STUDYDOCS.docs.filter(d => {
+              if (!d) return false;
+              if (typeof isObjNoteDoc === 'function' && isObjNoteDoc(d)) {
+                const p = objNoteParse(d);
+                return String(p.lv || '').toLowerCase() === String(lv || '').toLowerCase() && p.ch === String(ch || '');
+              }
               const hay = String((d.chapter || '') + ' ' + (d.title || '')).toLowerCase();
               const needle = String(name || '').toLowerCase().replace(/^ch\d+:\s*/, '').trim();
               return needle && hay.includes(needle);
-            }).slice(0, 3)
+            }).slice(0, 4)
           : [];
-        const pdfBox = (docMatches.length || typeof QNA !== 'undefined')
-          ? '<div class="ch-pdf-links"><div class="t-cap mb2"><b>Chapter PDFs &amp; Q&amp;A</b></div><div class="bg">' +
+        const pdfBox = (docMatches.length || typeof QNA !== 'undefined' || typeof OBJ_QNA !== 'undefined')
+          ? '<div class="ch-pdf-links"><div class="t-cap mb2"><b>' + esc(T('Notes & Q&A')) + '</b></div><div class="bg">' +
+              (typeof OBJ_QNA !== 'undefined' ? '<button class="btn btn-sm btn-solid" type="button" data-on-click="CH_GRID.openObjQna(\'' + escAttrJs(lv) + '\',\'' + escAttrJs(ch) + '\')"><i class="ph ph-exam"></i> ' + esc(T('Objective Q&As & Notes')) + '</button>' : '') +
               docMatches.map(d => '<button class="btn btn-sm btn-quiet" type="button" data-on-click="CH_GRID.openPdf(\'' + escAttrJs(d.id) + '\')"><i class="ph ph-file-pdf"></i> ' + esc(d.title) + '</button>').join('') +
-              (typeof QNA !== 'undefined' ? '<button class="btn btn-sm btn-quiet" type="button" data-on-click="CH_GRID.openQna(\'' + escAttrJs(name) + '\')"><i class="ph ph-text-columns"></i> Chapter Q&amp;A PDFs</button>' : '') +
+              (typeof QNA !== 'undefined' ? '<button class="btn btn-sm btn-quiet" type="button" data-on-click="CH_GRID.openQna(\'' + escAttrJs(name) + '\')"><i class="ph ph-text-columns"></i> ' + esc(T('Written Q&As')) + '</button>' : '') +
             '</div></div>'
           : '';
 
@@ -307,7 +319,7 @@ window.CH_GRID = {
       });
     } catch(e) {
       console.error('[CH_GRID.open] failed:', e);
-      toast('Could not open chapter. Please try again.');
+      toast(T('Could not open chapter. Please try again.'));
     }
   },
 
@@ -335,7 +347,7 @@ window.CH_GRID = {
     toastUndo(T('Chapter progress reset'), () => {
       if(!RESET_SNAPSHOT.restore()) return;
       try { CH_GRID.render(); PROG.render(); HOME.render(); HOME.updateBadges(); RESET_SNAPSHOT.renderCard(); } catch (e) { window.warnCaught && window.warnCaught('js/features/chapter-nav.js', e); }
-      toast('Restored.');
+      toast(T('Restored.'));
     }, 12000);
   },
 
@@ -362,7 +374,7 @@ window.CH_GRID = {
     toastUndo(T('Set progress reset'), () => {
       if(!RESET_SNAPSHOT.restore()) return;
       try { CH_GRID.render(); PROG.render(); HOME.render(); HOME.updateBadges(); RESET_SNAPSHOT.renderCard(); } catch (e) { window.warnCaught && window.warnCaught('js/features/chapter-nav.js', e); }
-      toast('Restored.');
+      toast(T('Restored.'));
     }, 12000);
   },
 
@@ -374,8 +386,19 @@ window.CH_GRID = {
 
   openPdf(id){
     closeMod();
+    const doc = (typeof STUDYDOCS !== 'undefined' && Array.isArray(STUDYDOCS.docs)) ? STUDYDOCS.docs.find(x => x && x.id === id) : null;
+    if (doc && typeof isObjNoteDoc === 'function' && isObjNoteDoc(doc)) {
+      if (typeof STUDYDOCS !== 'undefined' && STUDYDOCS.open) STUDYDOCS.open(id);
+      return;
+    }
     UI.go('studydocs');
     setTimeout(() => { if (typeof STUDYDOCS !== 'undefined' && STUDYDOCS.open) STUDYDOCS.open(id); }, 80);
+  },
+
+  openObjQna(lv, ch){
+    closeMod();
+    if (typeof OBJ_QNA !== 'undefined' && OBJ_QNA.openChapter) OBJ_QNA.openChapter(lv, ch);
+    else UI.go('obj-qna');
   },
 
   openQna(name){
@@ -389,12 +412,16 @@ window.CH_GRID = {
   startFid(fid, mode){
     if (navigator.vibrate) navigator.vibrate(10);
     const r = this._ref(fid);
-    if (!r) { toast('That set is not available.'); return; }
+    if (!r) { toast(T('That set is not available.')); return; }
     const name = ChapterData.chapterName(r.lv, r.ch) + ' \u2014 ' + r.book;
     QUIZ.load(r.fid, r.key, mode, name, { lv: r.lv, ch: r.ch, book: r.book, sub: r.subtopic, fid: r.fid });
   },
 
   async startChapter(lv, ch, mode){
+    if (typeof ACCESS_GATE !== 'undefined' && ACCESS_GATE.isTrial()) {
+      ACCESS_GATE.promptUpgrade('Full-chapter runs require paid access. On trial, open the first ' + ACCESS_GATE.FREE_SETS_PER_CHAPTER + ' topic sets inside each chapter.');
+      return;
+    }
     closeMod();
     const refs = ChapterData.chapterFileRefs(lv, ch);
     if (!refs.length) return;
@@ -415,9 +442,152 @@ window.CH_GRID = {
     
     await Promise.all(Array.from({ length: Math.min(4, refs.length) }, worker));
     QUIZ._hideLoader();
-    if (!all.length) { toast('Could not load this chapter. Download it while online first.', 5000); return; }
+    if (!all.length) { toast(T('Could not load this chapter. Download it while online first.'), 5000); return; }
     if (failed) toast(failed + ' set(s) could not load. Starting with ' + all.length + ' questions.', 4000);
     QUIZ.startWith(all, mode, ChapterData.chapterName(lv, ch) + ' \u2014 ' + refs[0].book, { lv: lv, ch: ch });
+  }
+};
+
+window.QUICK_JUMP = {
+  lv: '',
+  ch: '',
+  bk: '',
+  fid: '',
+
+  _levels(){
+    return (typeof CH_GRID !== 'undefined' && Array.isArray(CH_GRID.LEVELS))
+      ? CH_GRID.LEVELS
+      : [['level7', 'Level 7 — Civil'], ['level5', 'Level 5 — Diploma'], ['gk', 'General Knowledge'], ['iq', 'IQ']];
+  },
+
+  _refs(lv, ch){
+    try { return (lv && ch && typeof ChapterData !== 'undefined') ? ChapterData.chapterFileRefs(lv, ch) : []; }
+    catch (e) { return []; }
+  },
+
+  _books(lv, ch){
+    const refs = this._refs(lv, ch);
+    const seen = [];
+    refs.forEach(r => {
+      const bk = String((r && r.book) || 'Standard').trim() || 'Standard';
+      if (seen.indexOf(bk) === -1) seen.push(bk);
+    });
+    return seen;
+  },
+
+  _subtopics(lv, ch, bk){
+    return this._refs(lv, ch).filter(r => {
+      const rbk = String((r && r.book) || 'Standard').trim() || 'Standard';
+      return !bk || rbk === bk;
+    });
+  },
+
+  init(){
+    const lvEl = $('qj-lv');
+    if (!lvEl) return;
+    lvEl.innerHTML = '<option value="">' + esc(T('Select a level…')) + '</option>' +
+      this._levels().map(([id, lbl]) => '<option value="' + esc(id) + '">' + esc(T(lbl)) + '</option>').join('');
+    if (this.lv) lvEl.value = this.lv;
+    this._syncChapters();
+    this._syncBooks();
+    this._syncSubtopics();
+    this._syncButtons();
+  },
+
+  onLevel(lv){
+    this.lv = String(lv || '');
+    this.ch = '';
+    this.bk = '';
+    this.fid = '';
+    this._syncChapters();
+    this._syncBooks();
+    this._syncSubtopics();
+    this._syncButtons();
+  },
+
+  onChapter(ch){
+    this.ch = String(ch || '');
+    this.bk = '';
+    this.fid = '';
+    this._syncBooks();
+    this._syncSubtopics();
+    this._syncButtons();
+  },
+
+  onBook(bk){
+    this.bk = String(bk || '');
+    this.fid = '';
+    this._syncSubtopics();
+    this._syncButtons();
+  },
+
+  onSubtopic(fid){
+    this.fid = String(fid || '');
+    this._syncButtons();
+  },
+
+  _syncChapters(){
+    const chEl = $('qj-ch');
+    if (!chEl) return;
+    if (!this.lv) {
+      chEl.disabled = true;
+      chEl.innerHTML = '<option value="">' + esc(T('Select a chapter…')) + '</option>';
+      return;
+    }
+    let chs = {};
+    try { chs = ChapterData.chapters(this.lv) || {}; } catch (e) { chs = {}; }
+    const keys = Object.keys(chs).filter(ch => this._refs(this.lv, ch).length > 0);
+    chEl.disabled = !keys.length;
+    chEl.innerHTML = '<option value="">' + esc(T('Select a chapter…')) + '</option>' +
+      keys.map(ch => '<option value="' + esc(ch) + '">' + esc(chs[ch]) + '</option>').join('');
+    if (this.ch && keys.indexOf(this.ch) !== -1) chEl.value = this.ch;
+    else this.ch = '';
+  },
+
+  _syncBooks(){
+    const bkEl = $('qj-bk');
+    if (!bkEl) return;
+    if (!this.lv || !this.ch) {
+      bkEl.disabled = true;
+      bkEl.innerHTML = '<option value="">' + esc(T('Select a book…')) + '</option>';
+      return;
+    }
+    const books = this._books(this.lv, this.ch);
+    bkEl.disabled = !books.length;
+    bkEl.innerHTML = '<option value="">' + esc(T('Select a book…')) + '</option>' +
+      books.map(bk => '<option value="' + esc(bk) + '">' + esc(bk) + '</option>').join('');
+    if (books.length === 1 && !this.bk) this.bk = books[0];
+    if (this.bk && books.indexOf(this.bk) !== -1) bkEl.value = this.bk;
+    else this.bk = '';
+  },
+
+  _syncSubtopics(){
+    const subEl = $('qj-sub');
+    if (!subEl) return;
+    if (!this.lv || !this.ch || !this.bk) {
+      subEl.disabled = true;
+      subEl.innerHTML = '<option value="">' + esc(T('Select a subtopic…')) + '</option>';
+      return;
+    }
+    const refs = this._subtopics(this.lv, this.ch, this.bk);
+    subEl.disabled = !refs.length;
+    subEl.innerHTML = '<option value="">' + esc(T('Select a subtopic…')) + '</option>' +
+      refs.map(r => '<option value="' + esc(r.fid) + '">' + esc(prettySub(r.subtopic)) + '</option>').join('');
+    if (refs.length === 1 && !this.fid) this.fid = refs[0].fid;
+    if (this.fid && refs.some(r => r.fid === this.fid)) subEl.value = this.fid;
+    else this.fid = '';
+  },
+
+  _syncButtons(){
+    const ok = !!this.fid;
+    const pr = $('qj-pr'), ex = $('qj-ex');
+    if (pr) pr.disabled = !ok;
+    if (ex) ex.disabled = !ok;
+  },
+
+  start(mode){
+    if (!this.fid) { toast(T('Choose a subtopic first.')); return; }
+    if (typeof CH_GRID !== 'undefined' && CH_GRID.startFid) CH_GRID.startFid(this.fid, mode || 'flashcard');
   }
 };
 
@@ -466,15 +636,20 @@ window.CHAP_VERDICTS = {
 };
 
 window.HEATMAP = {
-  _lv: 'all',
+  _lv: 'level7',
   _state: 'all',
-  _homeLv: 'all',
+  _homeLv: 'level7',
   _homeState: 'all',
   _homeSort: 'priority', // 'priority' | 'syllabus'
   _homeAll: false,
+  _LEVEL_IDS: ['level7', 'level5', 'gk', 'iq'],
+
+  _normLevel(lv){
+    return this._LEVEL_IDS.indexOf(lv) !== -1 ? lv : 'level7';
+  },
 
   setLevel(lv){
-    this._lv = lv || 'all';
+    this._lv = this._normLevel(lv);
     this.render();
   },
 
@@ -484,7 +659,7 @@ window.HEATMAP = {
   },
 
   setHomeLevel(lv){
-    this._homeLv = lv || 'all';
+    this._homeLv = this._normLevel(lv);
     this._homeAll = false;
     this.renderDashboard();
   },
@@ -558,7 +733,7 @@ window.HEATMAP = {
     const box = document.getElementById('home-weak-heatmap');
     if (!box || typeof ChapterData === 'undefined') return;
 
-    const { rows, weakN, needsN, strongN, untouchedN } = this._collect();
+    const { rows } = this._collect();
     const rd = (typeof READINESS !== 'undefined' && READINESS.compute) ? READINESS.compute() : null;
 
     const score = rd ? rd.score : 0;
@@ -571,7 +746,13 @@ window.HEATMAP = {
       : score >= 55 ? T('Building readiness')
       : T('Needs focused practice');
 
-    const lvRows = this._homeLv === 'all' ? rows : rows.filter(r => r.lv === this._homeLv);
+    const activeLv = this._normLevel(this._homeLv);
+    this._homeLv = activeLv;
+    const lvRows = rows.filter(r => r.lv === activeLv);
+    const lvWeak = lvRows.filter(r => r.cls === 'weak').length;
+    const lvNeeds = lvRows.filter(r => r.cls === 'needs').length;
+    const lvStrong = lvRows.filter(r => r.cls === 'strong').length;
+    const lvUntouched = lvRows.filter(r => r.cls === 'untouched').length;
     const filtered = lvRows.filter(r => this._homeState === 'all' || r.cls === this._homeState);
 
     const priorityRank = { weak: 0, needs: 1, strong: 2, untouched: 3 };
@@ -590,9 +771,11 @@ window.HEATMAP = {
     const cap = (!this._homeAll && ordered.length > 12) ? 12 : ordered.length;
     const shown = ordered.slice(0, cap);
 
-    const topWeak = rows
+    const topWeak = lvRows
       .filter(r => r.cls === 'weak' || r.cls === 'needs')
-      .sort((a, b) => (a.acc ?? 100) - (b.acc ?? 100) || b.missed - a.missed)[0];
+      .sort((a, b) => (a.acc ?? 100) - (b.acc ?? 100) || b.missed - a.missed)[0]
+      || rows.filter(r => r.cls === 'weak' || r.cls === 'needs')
+        .sort((a, b) => (a.acc ?? 100) - (b.acc ?? 100) || b.missed - a.missed)[0];
 
     const ctaHtml = topWeak
       ? '<button type="button" class="btn btn-solid hhm-cta" data-on-click="HEATMAP.drillChapter(\'' + escAttrJs(topWeak.lv) + '\',\'' + escAttrJs(topWeak.ch) + '\')">' +
@@ -610,16 +793,16 @@ window.HEATMAP = {
         (rd.provisional ? ' · ' + T('Provisional') : '')
       : T('Answer 5 questions in any chapter to see your readiness score.');
 
-    const lvTabs = [['all','All levels'], ['level7','Level 7'], ['level5','Level 5'], ['gk','GK'], ['iq','IQ']].map(([id, lbl]) =>
-      '<button type="button" class="' + (this._homeLv === id ? 'active' : '') + '" aria-pressed="' + (this._homeLv === id) + '" data-on-click="HEATMAP.setHomeLevel(\'' + id + '\')">' + esc(T(lbl)) + '</button>'
+    const lvTabs = [['level7','Level 7'], ['level5','Level 5'], ['gk','GK'], ['iq','IQ']].map(([id, lbl]) =>
+      '<button type="button" class="' + (activeLv === id ? 'active' : '') + '" aria-pressed="' + (activeLv === id) + '" data-on-click="HEATMAP.setHomeLevel(\'' + id + '\')">' + esc(T(lbl)) + '</button>'
     ).join('');
 
     const stTabs = [
       ['all', T('All') + ' (' + lvRows.length + ')'],
-      ['weak', T('Weak') + ' (' + lvRows.filter(r => r.cls === 'weak').length + ')'],
-      ['needs', T('Needs work') + ' (' + lvRows.filter(r => r.cls === 'needs').length + ')'],
-      ['strong', T('Strong') + ' (' + lvRows.filter(r => r.cls === 'strong').length + ')'],
-      ['untouched', T('Unstarted') + ' (' + lvRows.filter(r => r.cls === 'untouched').length + ')']
+      ['weak', T('Weak') + ' (' + lvWeak + ')'],
+      ['needs', T('Needs work') + ' (' + lvNeeds + ')'],
+      ['strong', T('Strong') + ' (' + lvStrong + ')'],
+      ['untouched', T('Unstarted') + ' (' + lvUntouched + ')']
     ].map(([id, lbl]) =>
       '<button type="button" class="mtab' + (this._homeState === id ? ' active' : '') + '" aria-pressed="' + (this._homeState === id) + '" data-on-click="HEATMAP.setHomeState(\'' + id + '\')">' + esc(lbl) + '</button>'
     ).join('');
@@ -659,10 +842,10 @@ window.HEATMAP = {
         '<div>' +
           '<h2 id="home-hm-h"><i class="ph ph-squares-four" aria-hidden="true"></i> ' + esc(T('Weak-topic heatmap')) + '</h2>' +
           '<p class="t-cap hhm-summary">' +
-            weakN + ' ' + esc(T('weak')) + ' · ' +
-            needsN + ' ' + esc(T('Needs work').toLowerCase()) + ' · ' +
-            strongN + ' ' + esc(T('strong')) + ' · ' +
-            untouchedN + ' ' + esc(T('Not started').toLowerCase()) +
+            lvWeak + ' ' + esc(T('weak')) + ' · ' +
+            lvNeeds + ' ' + esc(T('Needs work').toLowerCase()) + ' · ' +
+            lvStrong + ' ' + esc(T('strong')) + ' · ' +
+            lvUntouched + ' ' + esc(T('Not started').toLowerCase()) +
           '</p>' +
         '</div>' +
         '<a class="quiet-btn hhm-link" href="#progress/heatmap">' + esc(T('Full trends')) + ' <i class="ph ph-arrow-right" aria-hidden="true"></i></a>' +
@@ -706,28 +889,32 @@ window.HEATMAP = {
   render(){
     const box = document.getElementById('heatmap-body');
     if (!box || typeof ChapterData === 'undefined') return;
-    const { rows, levels, weakN, needsN, strongN, untouchedN } = this._collect();
+    const { rows, levels } = this._collect();
+    const activeLv = this._normLevel(this._lv);
+    this._lv = activeLv;
+    const lvRows = rows.filter(r => r.lv === activeLv);
+    const lvWeak = lvRows.filter(r => r.cls === 'weak').length;
+    const lvNeeds = lvRows.filter(r => r.cls === 'needs').length;
+    const lvStrong = lvRows.filter(r => r.cls === 'strong').length;
+    const lvUntouched = lvRows.filter(r => r.cls === 'untouched').length;
 
-    const filtered = rows.filter(r =>
-      (this._lv === 'all' || r.lv === this._lv) &&
-      (this._state === 'all' || r.cls === this._state)
-    );
+    const filtered = lvRows.filter(r => this._state === 'all' || r.cls === this._state);
 
-    const lvTabs = [['all','All levels'], ['level7','Level 7'], ['level5','Level 5'], ['gk','GK'], ['iq','IQ']].map(([id, lbl]) =>
-      '<button type="button" class="' + (this._lv === id ? 'active' : '') + '" aria-pressed="' + (this._lv === id) + '" data-on-click="HEATMAP.setLevel(\'' + id + '\')">' + esc(T(lbl)) + '</button>'
+    const lvTabs = [['level7','Level 7'], ['level5','Level 5'], ['gk','GK'], ['iq','IQ']].map(([id, lbl]) =>
+      '<button type="button" class="' + (activeLv === id ? 'active' : '') + '" aria-pressed="' + (activeLv === id) + '" data-on-click="HEATMAP.setLevel(\'' + id + '\')">' + esc(T(lbl)) + '</button>'
     ).join('');
 
     const stTabs = [
-      ['all', T('All') + ' (' + rows.length + ')'],
-      ['weak', T('Weak') + ' (' + weakN + ')'],
-      ['needs', T('Needs work') + ' (' + needsN + ')'],
-      ['strong', T('Strong') + ' (' + strongN + ')'],
-      ['untouched', T('Unstarted') + ' (' + untouchedN + ')']
+      ['all', T('All') + ' (' + lvRows.length + ')'],
+      ['weak', T('Weak') + ' (' + lvWeak + ')'],
+      ['needs', T('Needs work') + ' (' + lvNeeds + ')'],
+      ['strong', T('Strong') + ' (' + lvStrong + ')'],
+      ['untouched', T('Unstarted') + ' (' + lvUntouched + ')']
     ].map(([id, lbl]) =>
       '<button type="button" class="mtab' + (this._state === id ? ' active' : '') + '" aria-pressed="' + (this._state === id) + '" data-on-click="HEATMAP.setState(\'' + id + '\')">' + esc(lbl) + '</button>'
     ).join('');
 
-    const grouped = levels.map(([lv, name]) => {
+    const grouped = levels.filter(([lv]) => lv === activeLv).map(([lv, name]) => {
       const items = filtered.filter(r => r.lv === lv);
       if (!items.length) return '';
       const cards = items.map(r => {
@@ -756,7 +943,7 @@ window.HEATMAP = {
       box.innerHTML =
         '<div class="card hm-wrap">' +
           '<div class="card-hd"><h3><i class="ph ph-squares-four"></i> ' + esc(T('Weak-topic heatmap')) + '</h3>' +
-            '<span class="t-cap mono">' + weakN + ' ' + esc(T('weak')) + ' · ' + strongN + ' ' + esc(T('strong')) + '</span></div>' +
+            '<span class="t-cap mono">' + lvWeak + ' ' + esc(T('weak')) + ' · ' + lvStrong + ' ' + esc(T('strong')) + '</span></div>' +
           '<div class="chg-tabs" role="group" aria-label="Filter heatmap by level">' + lvTabs + '</div>' +
           '<div class="mtabs hm-st-tabs" role="group" aria-label="Filter heatmap by status">' + stTabs + '</div>' +
           (grouped || '<div class="empty"><p>' + esc(T('No chapters match this filter.')) + '</p></div>') +

@@ -102,6 +102,7 @@
           '</div>' +
           '<div class="tabbar fd-tabs" id="fd-tabs" role="tablist" aria-label="Reference sections">' +
             '<button type="button" class="active" data-tab="formulas" role="tab" aria-selected="true" data-on-click="FORMULAS.setTab(\'formulas\')">Formulas</button>' +
+            '<button type="button" data-tab="objqna" role="tab" aria-selected="false" data-on-click="FORMULAS.setTab(\'objqna\')">Obj. Q&amp;A</button>' +
             '<button type="button" data-tab="pdfs" role="tab" aria-selected="false" data-on-click="FORMULAS.setTab(\'pdfs\')">Chapter PDFs</button>' +
             '<button type="button" data-tab="note" role="tab" aria-selected="false" data-on-click="FORMULAS.setTab(\'note\')">My Note</button>' +
           '</div>' +
@@ -167,7 +168,7 @@
       const o = opts || {};
       this._targetQ = o.q || null;
       this._targetResIdx = typeof o.resIdx === 'number' ? o.resIdx : -1;
-      if (tab && (tab === 'formulas' || tab === 'pdfs' || tab === 'note')) this._tab = tab;
+      if (tab && (tab === 'formulas' || tab === 'objqna' || tab === 'pdfs' || tab === 'note')) this._tab = tab;
       else if (!o.keepTab) this._tab = 'formulas';
 
       const sug = this._suggestedCat();
@@ -180,7 +181,7 @@
       this.render();
       if (typeof DIALOG !== 'undefined') DIALOG.open(box, { onEscape: () => FORMULAS.close() });
       const inp = document.getElementById(this._tab === 'pdfs' ? 'fd-pdf-search' : 'fd-search');
-      if (inp && this._tab !== 'note') setTimeout(() => inp.focus(), 60);
+      if (inp && this._tab !== 'note' && this._tab !== 'objqna') setTimeout(() => inp.focus(), 60);
     },
 
     openForResult(i, tab) {
@@ -206,7 +207,7 @@
     },
 
     setTab(tab) {
-      if (tab !== 'formulas' && tab !== 'pdfs' && tab !== 'note') return;
+      if (tab !== 'formulas' && tab !== 'objqna' && tab !== 'pdfs' && tab !== 'note') return;
       this._tab = tab;
       this.render();
     },
@@ -256,6 +257,19 @@
       }
     },
 
+    openObjLibrary() {
+      const idx = this._targetResIdx;
+      const q = this._activeQuestion();
+      this.close();
+      if (typeof OBJ_QNA !== 'undefined') {
+        if (idx >= 0 && typeof OBJ_QNA.fromResult === 'function') OBJ_QNA.fromResult(idx);
+        else if (q && typeof OBJ_QNA.fromCurrent === 'function') OBJ_QNA.fromCurrent();
+        else if (typeof OBJ_QNA.openQuery === 'function') OBJ_QNA.openQuery(this._activeChapterLabel());
+        return;
+      }
+      if (typeof UI !== 'undefined' && UI.go) UI.go('obj-qna');
+    },
+
     render() {
       const box = this._box;
       if (!box) return;
@@ -293,11 +307,97 @@
           }).join('');
         }
         this.renderList();
+      } else if (this._tab === 'objqna') {
+        this.renderObjQnaTab();
       } else if (this._tab === 'pdfs') {
         this._ensurePdfsAndRender();
       } else {
         this.renderNoteTab();
       }
+    },
+
+    renderObjQnaTab() {
+      const listEl = document.getElementById('fd-list');
+      if (!listEl) return;
+      const q = this._activeQuestion();
+      const chLbl = this._activeChapterLabel();
+      const isResults = this._isResultsShown();
+      const isAnswered = isResults || (typeof S !== 'undefined' && S.quiz && Array.isArray(S.quiz.ans) && S.quiz.ans[S.quiz.idx] != null);
+
+      let curHtml = '';
+      if (q) {
+        const opts = Array.isArray(q.options) ? q.options : [];
+        const ci = opts.findIndex((o, j) => (typeof isOk === 'function' ? isOk(j, q.correct) : String(j) === String(q.correct)));
+        const ansLine = isAnswered && ci >= 0
+          ? '<div class="fd-ctx-hint" style="margin-top:8px"><span><b>Answer:</b> ' + String.fromCharCode(65 + ci) + '. ' + esc(String(opts[ci])) + '</span></div>'
+          : (!isAnswered ? '<div class="fd-note" style="margin-top:6px">Submit or reveal an answer in Practice to unlock the full worked solution here, or open Objective Q&amp;As to study solutions directly.</div>' : '');
+        const explHtml = isAnswered && q.explanation
+          ? '<div class="fd-note" style="margin-top:8px"><b>Worked solution:</b> ' + esc(String(q.explanation)) + '</div>'
+          : (isAnswered ? '<div class="fd-note" style="margin-top:8px">No explanation recorded for this question yet.</div>' : '');
+        curHtml =
+          '<div class="fd-card is-pinned">' +
+            '<span class="fd-cat">' + esc(chLbl || 'Active MCQ') + '</span>' +
+            '<div class="fd-card-title">' + esc(String(q.q || '')) + '</div>' +
+            ansLine +
+            explHtml +
+            '<div class="bg" style="margin-top:10px">' +
+              '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openObjLibrary()"><i class="ph ph-books"></i> Open in Objective Q&amp;As</button>' +
+            '</div>' +
+          '</div>';
+      } else {
+        curHtml =
+          '<div class="fd-card">' +
+            '<div class="fd-card-title">Objective Worked Q&amp;As</div>' +
+            '<div class="fd-note">Browse worked MCQ questions, worked explanations, and practice sets directly in Study library.</div>' +
+            '<div class="bg" style="margin-top:10px">' +
+              '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openObjLibrary()"><i class="ph ph-books"></i> Open Objective Q&amp;As</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      let notesHtml = '';
+      if (typeof OBJ_QNA !== 'undefined' && typeof OBJ_QNA.notesFor === 'function') {
+        const sc = (typeof S !== 'undefined' && S.quiz && S.quiz.scope) ? S.quiz.scope : {};
+        const notes = OBJ_QNA.notesFor(sc.lv, sc.ch, sc.sub, chLbl, 3);
+        if (notes.length) {
+          notesHtml = '<div class="fd-ctx-hint"><span>' + notes.length + ' teacher topic note' + (notes.length === 1 ? '' : 's') + '</span></div>' +
+            notes.map(n =>
+              '<div class="fd-card">' +
+                '<span class="fd-cat">' + esc([n.lvLabel, n.chapterName, n.topic ? n.topicName : ''].filter(Boolean).join(' · ')) + '</span>' +
+                '<div class="fd-card-title">' + esc(n.title) + '</div>' +
+                (n.note ? '<div class="fd-note">' + esc(n.note) + '</div>' : '') +
+                '<div class="bg" style="margin-top:8px">' +
+                  '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openDoc(\'' + escAttrJs(n.id) + '\')"><i class="ph ph-file-pdf"></i> Read PDF note</button>' +
+                '</div>' +
+              '</div>'
+            ).join('');
+        }
+      }
+
+      let relatedHtml = '';
+      if (typeof OBJ_QNA !== 'undefined' && typeof OBJ_QNA.relatedFor === 'function') {
+        const rel = OBJ_QNA.relatedFor(q, chLbl, 4);
+        if (rel.length) {
+          relatedHtml = '<div class="fd-ctx-hint"><span>' + rel.length + ' related worked Q&amp;A' + (rel.length === 1 ? '' : 's') + ' on this device</span></div>' +
+            rel.map(item => {
+              const ci = item.correct;
+              const ansTxt = (ci >= 0 && item.options && item.options[ci] != null)
+                ? String.fromCharCode(65 + ci) + '. ' + item.options[ci]
+                : '';
+              return '<div class="fd-card">' +
+                '<span class="fd-cat">' + esc(item.chapterName || item.lvLabel || 'MCQ') + (item.subtopic ? ' · ' + esc(item.subtopic) : '') + '</span>' +
+                '<div class="fd-card-title">' + esc(item.q) + '</div>' +
+                (ansTxt ? '<div class="fd-note"><b>Ans:</b> ' + esc(ansTxt) + '</div>' : '') +
+                (item.explanation ? '<div class="fd-note">' + esc(item.explanation) + '</div>' : '') +
+              '</div>';
+            }).join('');
+        }
+      }
+
+      listEl.innerHTML = curHtml + notesHtml + relatedHtml;
+      try {
+        if (typeof renderMath === 'function') renderMath(listEl);
+      } catch (e) { window.warnCaught && window.warnCaught('js/features/formula-drawer.js', e); }
     },
 
     renderList() {
@@ -373,7 +473,8 @@
       const docs = (typeof STUDYDOCS !== 'undefined' && Array.isArray(STUDYDOCS.docs)) ? STUDYDOCS.docs : [];
       if (!docs.length) {
         listEl.innerHTML = '<div class="empty"><p>No study PDFs are synced yet.</p>' +
-          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.close();UI.go(\'studydocs\')">Open Study PDFs</button></div>';
+          '<div class="bg"><button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.close();UI.go(\'studydocs\')">Open Study PDFs</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openObjLibrary()">Objective Q&amp;As</button></div></div>';
         return;
       }
       const q = this._pdfQ;
@@ -412,7 +513,7 @@
           const chName = (!isQna && doc.chapterId && typeof subjChapterName === 'function') ? subjChapterName(doc.chapterId) : '';
           return '<div class="fd-card' + (score >= 2 ? ' is-pinned' : '') + '">' +
             '<div class="fd-card-top">' +
-              '<div><span class="fd-cat">' + esc(isQna ? 'Worked Q&A PDF' : ((typeof STUDYDOC_LABELS !== 'undefined' && STUDYDOC_LABELS[doc.category]) || 'Note')) + (chName ? ' · ' + esc(chName) : '') + '</span>' +
+              '<div><span class="fd-cat">' + esc(isQna ? 'Subjective Q&A PDF' : ((typeof STUDYDOC_LABELS !== 'undefined' && STUDYDOC_LABELS[doc.category]) || 'Note')) + (chName ? ' · ' + esc(chName) : '') + '</span>' +
               '<div class="fd-card-title">' + esc(doc.title || 'Untitled PDF') + '</div></div>' +
               '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openDoc(\'' + escAttrJs(doc.id) + '\')"><i class="ph ph-book-open"></i> Open</button>' +
             '</div>' +
@@ -423,7 +524,8 @@
         }).join('') +
         '<div class="fd-pdf-footer">' +
           '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.close();UI.go(\'studydocs\')">All Study PDFs</button>' +
-          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.close();UI.go(\'qna\')">All Worked Q&amp;As</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openObjLibrary()">Objective Q&amp;As</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.close();UI.go(\'qna\')">Subjective Q&amp;As</button>' +
         '</div>';
     },
 

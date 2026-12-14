@@ -159,7 +159,8 @@ const AUTH = {
       'abhyas_weekly_last_retake', 'abhyas_weekly_papers',
       'abhyas_corr_seen', 'abhyas_corr_checked', 'abhyas_daily',
       'abhyas_daily10_done', 'abhyas_daily10_streak', 'abhyas_wr_mastered',
-      'abhyas_hardq', 'abhyas_qts', 'abhyas_tut_seen', 'abhyas_studydocs_seen'
+      'abhyas_hardq', 'abhyas_qts', 'abhyas_tut_seen', 'abhyas_studydocs_seen',
+      'abhyas_trial_usage_v1'
     ];
     const prefixes = ['abhyas_notes_', 'abhyas_subj_custom_last_', 'abhyas_backup_'];
     const drop = (k) => { try { localStorage.removeItem(k); } catch (e) { window.warnCaught && window.warnCaught('js/core/auth.js', e); } };
@@ -311,6 +312,7 @@ const AUTH = {
       statusEl.classList.toggle('is-warn', !!st.warn);
       if (st.title) statusEl.setAttribute('title', st.title); else statusEl.removeAttribute('title');
     }
+    try { if (typeof HOME !== 'undefined' && HOME.renderQuotaBar) HOME.renderQuotaBar(); } catch (e) { /* ignore */ }
   },
 
   async logout() {

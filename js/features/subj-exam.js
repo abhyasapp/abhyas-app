@@ -165,7 +165,11 @@ function _renderExam(){
     const cooldownNote = cdMs > 0
       ? `<p style="font-size:.7rem;color:var(--ros);margin-top:.6rem;text-align:center"><i class="ph ph-clock"></i> Custom builder available again in <b>${_fmtCooldown(cdMs)}</b></p>`
       : '';
+    const trialBanner = (typeof ACCESS_GATE !== 'undefined' && ACCESS_GATE.isTrial())
+      ? `<div class="trial-bar" style="margin-bottom:var(--sp-3)"><div class="trial-bar-main"><i class="ph ph-lock-simple"></i><span><b>Trial plan</b> · Proper 100-mark written exams and admin grading unlock once your payment is verified.</span></div><a class="btn btn-sm btn-solid" href="index.html?pay=1">Upgrade</a></div>`
+      : '';
     body.innerHTML = `
+      ${trialBanner}
       <div class="card">
         <div class="card-hd"><h3><i class="ph ph-note-pencil"></i> Proper Exam — 100 Marks</h3>
           <span class="ctag ta">Group A/B/C/D</span></div>
@@ -347,6 +351,10 @@ function _stopExamTick(){
 }
 
 function _examGenerate(){
+  if (typeof ACCESS_GATE !== 'undefined' && ACCESS_GATE.isTrial()) {
+    ACCESS_GATE.promptUpgrade('Proper 100-mark written exams unlock after payment verification.');
+    return;
+  }
   EXAM = _generateExam();
   _pendingExamFile = null;
   _persistExam();

@@ -15,7 +15,7 @@ const UI = {
   _railPrevFocus: null,
 
   nav(id, opts = {}){
-    const tabMap = { 'subj-qotd':'qotd', 'subj-exam':'exam', 'subj-add':'add' };
+    const tabMap = { 'subj-qotd':'qotd', 'subj-hourly':'hourly', 'subj-exam':'exam', 'subj-add':'add' };
     let tab = null;
     if (tabMap[id]) { tab = tabMap[id]; id = 'subjective'; }
 
@@ -138,6 +138,7 @@ const UI = {
         row('<kbd>' + mod + '</kbd> <kbd>1</kbd>\u2013<kbd>9</kbd>', 'Jump to a section') +
         row('<kbd>?</kbd>', 'Show this list') +
         row('<kbd>J</kbd> / <kbd>K</kbd>', 'Next or previous grading card or payment row') +
+        row('<kbd>1</kbd>\u2013<kbd>5</kbd>', 'Quick score preset in Speed Grade (0 / 40% / 60% / 80% / 100%)') +
         row('<kbd>Ctrl</kbd>+<kbd>↵</kbd>', 'Save grade from score/feedback field') +
         row('<kbd>Esc</kbd>', 'Close a dialog or menu') +
       '</div>', { wide:false });
@@ -277,6 +278,19 @@ document.addEventListener('keydown', e => {
     if (UI.current === 'payments' && ['1', '2', '3'].includes(kl) && !document.querySelector('.overlay.show, #palette.show')) {
       const statuses = { '1': 'pending', '2': 'verified', '3': 'all' };
       if (typeof PAYMENTS !== 'undefined') { PAYMENTS.filterBy(statuses[kl]); }
+      return;
+    }
+    if (UI.current === 'subjective' && ['1', '2', '3', '4', '5'].includes(kl) && !document.querySelector('.overlay.show, #palette.show')) {
+      const inp = document.querySelector('#view-subjective [role="tabpanel"]:not([hidden]) .sg-deck .grade-input');
+      if (inp && typeof SPEED_GRADE !== 'undefined' && SPEED_GRADE.setPreset) {
+        const m = String(inp.id || '').match(/^(SUBJ_[A-Z]+)-score-(.+)$/);
+        if (m) {
+          const ratios = { '1': 0, '2': 0.4, '3': 0.6, '4': 0.8, '5': 1 };
+          const max = parseFloat(inp.getAttribute('max') || '10') || 10;
+          e.preventDefault();
+          SPEED_GRADE.setPreset(m[1], m[2], max, ratios[kl]);
+        }
+      }
     }
   }
 });

@@ -234,6 +234,24 @@ const USERS = {
     ADMIN.refresh(['stats','users','payments']);
   },
 
+  exportCohortCSV(){
+    const rows = this._visibleRows();
+    if (!rows.length) return TOAST.show('No students match the current filter', 'warning');
+    const data = rows.map(u => [
+      u.username, u.name || '', u.email || '', u.mobile || '',
+      u.status || '', this.accessLabel(u),
+      u.createdAt ? new Date(u.createdAt).toISOString() : '',
+      u.trialExpiresAt ? new Date(u.trialExpiresAt).toISOString() : '',
+      u.permanentAccess ? 'yes' : 'no'
+    ]);
+    const tag = (($('u-filter') || {}).value || 'all').replace(/[^a-z0-9_-]/gi, '');
+    ADMIN.downloadCSV(ADMIN.toCSV(
+      ['Username','Name','Email','Mobile','Status','Access','Joined','Trial ends','Permanent'],
+      data
+    ), 'students_cohort_' + tag + '_' + localISODate(new Date()) + '.csv');
+    TOAST.show('Exported ' + plural(rows.length, 'student'), 'success');
+  },
+
   view(username){
     const u = (ADMIN.data.users || []).find(x => x.username === username);
     if (!u) return;
@@ -244,6 +262,13 @@ const USERS = {
     const canManage = ADMIN.can('users_manage');
     const isAdmin = (ADMIN.data.admins || []).some(a => a.username.toLowerCase() === username.toLowerCase());
 
+    const isPaid = !!(u.permanentAccess || u.status === 'active');
+    const scopeBanner = isPaid
+      ? '<div class="banner banner-success mb4"><i class="ph ph-check-circle"></i><span><b>Paid Verified (Unlimited)</b> — Full access to all chapters, weekly &amp; 100-mark written exams, solved Q&amp;As, offline packs, and full 60-day sprint.</span></div>'
+      : (u.status === 'trial'
+          ? '<div class="banner banner-warning mb4"><i class="ph ph-hourglass-medium"></i><span><b>Trial (Limited)</b> — 30 MCQs/day · 2 sets per chapter · 2 study PDFs · Sprint Days 1–3 · Mock cap 10Q · No weekly/written exams. Verify payment or grant access below to unlock unlimited access.</span></div>'
+          : '<div class="banner banner-danger mb4"><i class="ph ph-lock-simple"></i><span><b>Access locked (' + esc(statusLabel(u.status || 'expired')) + ')</b> — Verify payment or grant permanent/1-year access below to restore full study access.</span></div>');
+
     tt.textContent = u.name || u.username;
     bd.innerHTML =
       '<div class="flex center g3 mb4">' +
@@ -253,6 +278,7 @@ const USERS = {
         '<button class="copy-btn" data-on-click="copyText(\'' + un + '\',\'Username copied\')" aria-label="Copy username"><i class="ph ph-copy"></i></button></div></div>' +
         '<span style="margin-left:auto">' + badge(u.status || 'trial') + '</span>' +
       '</div>' +
+      scopeBanner +
       (isAdmin ? '<div class="banner banner-info"><i class="ph ph-shield-check"></i><span>This person is also an admin.</span></div>' : '') +
       '<dl class="dl mb4">' +
         '<div><dt>Email</dt><dd>' + (esc(u.email) || '—') + '</dd></div>' +

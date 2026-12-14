@@ -386,11 +386,13 @@ window.CLOUD_UI = {
       clearTimeout(this._autoTimer); this._autoTimer = null;
       try { localStorage.setItem(this.META_KEY, JSON.stringify(meta)); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
       this.render();
+      if (typeof SYNC_LOG !== 'undefined') SYNC_LOG.record('drive', 'Drive backup saved (' + meta.notes + ' notes, ' + cachedSets + ' sets)', { copy: copyName });
       if (!silent && typeof toast === 'function') toast(DRIVE_T('✅ Backup saved to Google Drive.'));
       this.loadCopies();
       return { ok: true, notes: meta.notes, cachedSets, copy: copyName, pruned };
     } catch (e) {
       console.error(e);
+      if (typeof SYNC_LOG !== 'undefined') SYNC_LOG.record('err', 'Drive backup failed: ' + ((e && e.message) || 'error'));
       if (!silent && typeof toast === 'function') toast(DRIVE_T('❌ Drive backup failed.'), 5000);
       return { ok: false, error: e && e.message };
     } finally {
@@ -480,10 +482,12 @@ window.CLOUD_UI = {
 
       this._refreshLocal();
       if (typeof CACHE !== 'undefined' && CACHE.render) CACHE.render();
+      if (typeof SYNC_LOG !== 'undefined') SYNC_LOG.record('drive', 'Restored Drive copy' + (usedDay ? ' (' + usedDay + ')' : ''), { cacheRestored });
       if (typeof toast === 'function') toast(DRIVE_T(usedDay ? '✅ Restored the copy from {day}.' : '✅ Restored from Drive.', { day: usedDay }));
       return { ok: true, cacheRestored };
     } catch (e) {
       console.error(e);
+      if (typeof SYNC_LOG !== 'undefined') SYNC_LOG.record('err', 'Drive restore failed: ' + ((e && e.message) || 'error'));
       if (typeof toast === 'function') toast(DRIVE_T('❌ Could not restore from Drive.'), 5000);
       return { ok: false, error: e && e.message };
     }
@@ -518,6 +522,7 @@ window.CLOUD_UI = {
       this._mergeQMeta(source.qnoteMeta);
       const addedMissed = this._mergeWr(source.wr);
       this._refreshLocal();
+      if (typeof SYNC_LOG !== 'undefined') SYNC_LOG.record('drive', 'Pulled notes from Drive (+' + addedNotes + ' notes, +' + addedMissed + ' missed)');
       if (typeof toast === 'function') {
         toast(DRIVE_T('✅ Got {n} notes and {m} missed questions. Nothing was removed.',
           { n: addedNotes, m: addedMissed }), 5000);
@@ -525,6 +530,7 @@ window.CLOUD_UI = {
       return { ok: true, notes: addedNotes, missed: addedMissed };
     } catch (e) {
       console.error(e);
+      if (typeof SYNC_LOG !== 'undefined') SYNC_LOG.record('err', 'Drive notes pull failed: ' + ((e && e.message) || 'error'));
       if (typeof toast === 'function') toast(DRIVE_T('❌ Could not read the notes from Drive.'), 5000);
       return { ok: false, error: e && e.message };
     }

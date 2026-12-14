@@ -84,6 +84,8 @@ window.BACKUP_OVERVIEW = {
         '<div class="bg" style="margin-top:var(--sp-3)">' +
           '<button class="btn btn-secondary" type="button" data-on-click="DATA.syncNow()">' +
             '<i class="ph ph-cloud-arrow-up"></i> Back up now</button>' +
+          '<button class="btn btn-quiet" type="button" data-on-click="SYNC_DIAG.open()">' +
+            '<i class="ph ph-pulse"></i> ' + esc(DATA_T('Sync diagnostics')) + '</button>' +
           '<button class="btn btn-quiet" type="button" data-on-click="BACKUP_TABS.show(\'storage\')">' +
             '<i class="ph ph-hard-drives"></i> What is on this device</button>' +
         '</div>' +
@@ -134,21 +136,6 @@ const DATA = {
     a.click();
     URL.revokeObjectURL(url);
     toast(DATA_T('📥 Backup downloaded'));
-  },
-  importFile(){
-    const input = document.getElementById('data-import-file');
-    const file = input?.files?.[0];
-    if(!file){ toast(DATA_T('Choose a backup file first')); return; }
-    const r = new FileReader();
-    r.onload = e=>{
-      let data;
-      try{ data = JSON.parse(e.target.result); }
-      catch{ toast(DATA_T('❌ Invalid backup file')); return; }
-      if(!confirm('Import this backup? It will be merged with your current data (existing chapter accuracy is kept if it\'s higher).')) return;
-      DATA._applyImport(data);
-    };
-    r.onerror = ()=>toast(DATA_T('❌ Could not read file'));
-    r.readAsText(file);
   },
 
   imp(){

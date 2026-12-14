@@ -194,6 +194,10 @@ function composeLoksewaPaper(scheme, pool, rng) {
   (pool || []).forEach(p => {
     const g = loksewaGroupFor(sch, p.lv, p.ch);
     if (!g) return;
+    if (p.q && typeof p.q === 'object') {
+      if (!p.q.lv && p.lv) p.q.lv = p.lv;
+      if (!p.q.ch && p.ch) p.q.ch = p.ch;
+    }
     (byGroup[g.key][p.ch] = byGroup[g.key][p.ch] || []).push(p.q);
   });
   const questions = [], perGroup = {}, shortfalls = [];
@@ -269,11 +273,53 @@ function loksewaSchemeConflict(rows) {
   }
   return '';
 }
-window.GANDAKI_SYLLABUS       = GANDAKI_SYLLABUS;
-window.LEVEL7_TOPIC_MARKS     = LEVEL7_TOPIC_MARKS;
-window.loksewaTopicMatch      = loksewaTopicMatch;
-window.normalizeLoksewaScheme = normalizeLoksewaScheme;
-window.loksewaSchemeConflict  = loksewaSchemeConflict;
-window.defaultLoksewaScheme   = defaultLoksewaScheme;
-window.composeLoksewaPaper    = composeLoksewaPaper;
-window.loksewaGroupFor        = loksewaGroupFor;
+function loksewaPageBucket(q) {
+  let lv = String((q && q.lv) || '').toLowerCase().trim();
+  if (!lv && q && q.uid && typeof fidFromUid === 'function' && typeof chapterRef === 'function') {
+    try {
+      const ref = chapterRef(fidFromUid(String(q.uid)));
+      if (ref && ref.lv) lv = String(ref.lv).toLowerCase().trim();
+    } catch (e) { /* ignore */ }
+  }
+  if (lv === 'gk') return 0;
+  if (lv === 'iq') return 1;
+  return 2;
+}
+
+function partitionDailyPaperQuestions(qs) {
+  const buckets = [[], [], []];
+  (Array.isArray(qs) ? qs : []).forEach(q => {
+    if (!q) return;
+    buckets[loksewaPageBucket(q)].push(q);
+  });
+  const meta = [
+    { key: 'gk', title: 'Page 1 \u00b7 GK' },
+    { key: 'iq', title: 'Page 2 \u00b7 IQ' },
+    { key: 'tech', title: 'Page 3 \u00b7 Technicals' }
+  ];
+  const questions = [];
+  const sections = [];
+  buckets.forEach((list, idx) => {
+    if (!list.length) return;
+    const start = questions.length;
+    list.forEach(q => questions.push(q));
+    sections.push({
+      key: meta[idx].key,
+      title: meta[idx].title,
+      start: start,
+      count: list.length
+    });
+  });
+  return { questions, sections };
+}
+
+window.GANDAKI_SYLLABUS            = GANDAKI_SYLLABUS;
+window.LEVEL7_TOPIC_MARKS          = LEVEL7_TOPIC_MARKS;
+window.loksewaTopicMatch           = loksewaTopicMatch;
+window.normalizeLoksewaScheme      = normalizeLoksewaScheme;
+window.loksewaSchemeConflict       = loksewaSchemeConflict;
+window.defaultLoksewaScheme        = defaultLoksewaScheme;
+window.composeLoksewaPaper         = composeLoksewaPaper;
+window.loksewaGroupFor             = loksewaGroupFor;
+window.loksewaPageBucket           = loksewaPageBucket;
+window.partitionDailyPaperQuestions = partitionDailyPaperQuestions;

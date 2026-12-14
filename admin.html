@@ -182,8 +182,8 @@ input[type=checkbox],input[type=radio]{width:17px;height:17px;accent-color:var(-
   gap:var(--sp-1);background:var(--field-bg);border:1.5px dashed var(--field-border-hover);
   border-radius:var(--r-card);padding:var(--sp-6) var(--sp-4);cursor:pointer;text-align:center;
   transition:border-color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease),box-shadow var(--dur-fast) var(--ease)}
-.file-drop:hover,.file-drop:focus-within{border-color:var(--accent);border-style:solid;background:color-mix(in srgb,var(--accent-soft) 65%,var(--surface));box-shadow:var(--focus-ring)}
-.file-drop input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.file-drop:hover,.file-drop:focus-within,.file-drop.dragover{border-color:var(--accent);border-style:solid;background:color-mix(in srgb,var(--accent-soft) 65%,var(--surface));box-shadow:var(--focus-ring)}
+.file-drop input[type=file]{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;cursor:pointer}
 .file-drop .fd-icon{font-size:1.5rem;color:var(--ink-3)}
 .file-drop .fd-main{font-size:var(--fs-callout);font-weight:600;color:var(--ink)}
 .file-drop .fd-sub{font-size:var(--fs-cap);color:var(--ink-3)}
@@ -794,7 +794,20 @@ th,td{border-bottom-width:var(--hairline-w)}
    Page grid for marking where each question starts, and the per-question
    editor under it.
    ═══════════════════════════════════════════════════════════════════════ */
+.qna-admin-sec + .qna-admin-sec { margin-top: var(--sp-5); }
+.qna-admin-sec-h {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 6px 10px; margin-bottom: var(--sp-2);
+  border-radius: var(--r-input); background: var(--accent-soft); border: var(--hairline-w) solid var(--accent-line);
+  color: var(--accent); font-size: var(--fs-foot); font-weight: 800; letter-spacing: .04em; text-transform: uppercase;
+}
 .qna-admin-group + .qna-admin-group { margin-top: var(--sp-4); }
+.qna-admin-topic + .qna-admin-topic { margin-top: var(--sp-2); }
+.qna-admin-topic-h {
+  display: flex; align-items: center; gap: 6px; padding: 4px 2px;
+  font-size: var(--fs-cap); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3);
+}
+.qna-admin-topic-h small { font-size: var(--fs-cap); background: var(--bg-grouped); padding: 1px 6px; border-radius: 99px; }
 .qna-admin-h {
   display: flex; align-items: baseline; gap: var(--sp-2);
   padding: 0 0 var(--sp-2); color: var(--ink);
@@ -948,14 +961,38 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
   border:var(--hairline-w) solid var(--sep-strong);background:var(--bg-grouped);
   font-family:var(--mono);font-size:var(--fs-foot);font-weight:700;color:var(--ink)}
 .sg-step-btn:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.sg-presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.sg-preset-btn{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 10px;border-radius:var(--r-input);border:var(--hairline-w) solid var(--sep-strong);background:var(--bg-grouped);font-size:var(--fs-cap);font-weight:650;color:var(--ink-2);font-variant-numeric:tabular-nums;cursor:pointer;transition:background var(--dur-fast) var(--ease),border-color var(--dur-fast) var(--ease),color var(--dur-fast) var(--ease)}
+.sg-preset-btn:hover{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.sg-preset-btn .mono{opacity:.8}
 .sg-actions{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:var(--hairline-w) solid var(--sep)}
 .ws-health{padding:var(--sp-3);border:var(--hairline-w) solid var(--sep);border-radius:var(--r-input);background:var(--bg-grouped);display:flex;flex-direction:column;gap:var(--sp-2)}
 .ws-health-top{display:flex;justify-content:space-between;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;font-size:var(--fs-callout)}
+.bv-status{font-size:var(--fs-foot);color:var(--ink-3);margin-bottom:var(--sp-3);font-variant-numeric:tabular-nums}
+.bv-item{background:var(--surface);border:var(--hairline-w) solid var(--sep);border-radius:var(--r-card);padding:var(--sp-3) var(--sp-4)}
+.bv-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--sp-2);flex-wrap:wrap}
+.bv-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bv-acts{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.bv-stem{font-size:var(--fs-callout);font-weight:600;color:var(--ink);margin-top:var(--sp-2);line-height:1.45}
+.bv-detail{font-size:var(--fs-foot);color:var(--ink-2);margin-top:4px;line-height:1.45}
+.bv-pre{background:var(--bg-grouped);border:var(--hairline-w) solid var(--sep);border-radius:var(--r-input);padding:var(--sp-3);font-family:var(--mono);font-size:var(--fs-foot);overflow:auto;max-height:52vh;white-space:pre-wrap;word-break:break-word}
 @media (max-width:860px){
   .sg-deck{grid-template-columns:1fr;gap:var(--sp-3)}
   .sg-panel{position:sticky;bottom:calc(var(--sp-2) + var(--safe-b));top:auto;z-index:20;box-shadow:var(--sh-2)}
   .sg-pdf-stage{min-height:280px;max-height:52vh}
 }
+.rubric-chip-wrap{display:inline-flex;align-items:center;gap:2px}
+.rubric-chip-del{padding:2px 6px;border-radius:var(--r-control);border:var(--hairline-w) solid var(--sep-strong);background:var(--bg-grouped);color:var(--ink-3);font-size:11px;font-weight:700;cursor:pointer}
+.rubric-chip-del:hover{background:var(--danger-soft);color:var(--danger);border-color:var(--danger)}
+.rubric-chip-add{border-style:dashed;color:var(--accent)}
+.sg-bulk-cb{width:17px;height:17px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.bulk-bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);background:var(--surface);border:var(--hairline-w) solid var(--sep);border-radius:var(--r-card)}
+.sg-swipe-hint{display:none;align-items:center;gap:6px;margin-bottom:var(--sp-2)}
+@media (hover:none) and (pointer:coarse),(max-width:860px){.sg-swipe-hint{display:flex}}
+.sg-deck{position:relative;transition:transform var(--dur-fast) var(--ease)}
+.sg-swipe-cue{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:30;padding:4px 12px;border-radius:var(--r-full);font-size:var(--fs-cap);font-weight:750;background:var(--surface);border:var(--hairline-w) solid var(--sep-strong);box-shadow:var(--sh-2);pointer-events:none}
+.sg-swipe-cue.is-skip{color:var(--warning);border-color:var(--warning)}
+.sg-swipe-cue.is-score{color:var(--success);border-color:var(--success)}
 </style>
 <script src="js/boot/async-css.js"></script>
 </head>
@@ -1208,6 +1245,7 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
             <option value="rejected">Rejected</option>
           </select>
           <span class="spacer t-cap" id="u-result-count" role="status" aria-live="polite"></span>
+          <button class="btn btn-quiet btn-sm" data-perm="exports" data-on-click="USERS.exportCohortCSV()" title="Export currently filtered cohort"><i class="ph ph-download-simple"></i> Cohort CSV</button>
           <button class="btn btn-quiet btn-sm" data-on-click="USERS.clearFilters()" aria-label="Reset student filters">Reset</button>
         </div>
         <div id="u-trunc"></div>
@@ -1298,12 +1336,20 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
       <!-- ═══════════════════════════ STUDY PDFs ═══════════════════════════ -->
       <section class="view" id="view-studydocs" aria-label="Study PDFs">
         <div class="page-head">
-          <div><h2>Study PDFs</h2><p>Model answers, notes and past papers for students to read in the app. Only paid students can open them.</p></div>
-          <div class="acts"><button class="btn btn-primary btn-sm" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openUpload()"><i class="ph ph-upload-simple"></i> Upload PDF</button></div>
+          <div><h2>Study PDFs &amp; Objective Q&amp;As</h2><p>Subjective model answers plus objective chapter Q&amp;As and topic notes synced to students.</p></div>
+          <div class="acts">
+            <button class="btn btn-secondary btn-sm" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjQnaUpload()"><i class="ph ph-list-checks"></i> Upload Objective Q&amp;As</button>
+            <button class="btn btn-secondary btn-sm" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjUpload()"><i class="ph ph-note-pencil"></i> Upload Objective Note</button>
+            <button class="btn btn-primary btn-sm" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openUpload()"><i class="ph ph-upload-simple"></i> Upload PDF</button>
+          </div>
         </div>
         <div class="admin-hub-pills" role="navigation" aria-label="PDF tools">
-          <button type="button" class="btn btn-primary btn-sm" aria-current="page" data-on-click="UI.nav('studydocs')">Study PDFs</button>
+          <button type="button" class="btn btn-primary btn-sm" aria-current="page" data-on-click="UI.nav('studydocs')">Study PDFs &amp; Q&amp;As</button>
           <button type="button" class="btn btn-secondary btn-sm" data-on-click="UI.nav('qna')">Q&amp;A splitter</button>
+        </div>
+        <div class="tabbar mb4" id="sd-admin-tabs" role="tablist">
+          <button type="button" id="sd-tab-subjective" class="active" data-tab="subjective" role="tab" aria-selected="true" data-on-click="STUDYDOCS.setTab('subjective')">Subjective PDFs</button>
+          <button type="button" id="sd-tab-objective" data-tab="objective" role="tab" aria-selected="false" tabindex="-1" data-on-click="STUDYDOCS.setTab('objective')">Objective Notes &amp; Q&amp;As</button>
         </div>
         <div class="panel"><div id="studydocs-list" class="stack2"></div></div>
       </section>
@@ -1311,12 +1357,26 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
       <!-- ══════════════════ QUESTIONS & ANSWERS ══════════════════════ -->
       <section class="view" id="view-qna" aria-label="Questions and answers">
         <div class="page-head">
-          <div><h2>Questions &amp; answers</h2><p>Cut a question paper into one PDF per question, each with its worked solution, and file it under the syllabus. Students find them by chapter, topic or search.</p></div>
-          <div class="acts"><button class="btn btn-primary btn-sm" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openSplit()"><i class="ph ph-scissors"></i> Split a question paper</button></div>
+          <div><h2>Questions &amp; answers</h2><p>Upload solved questions &amp; answers with Qn numbers and Group / Topic separation, or split an existing PDF paper.</p></div>
+          <div class="acts">
+            <button class="btn btn-secondary btn-sm" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openBatchAdd()"><i class="ph ph-stack-plus"></i> Batch add Q&amp;As</button>
+            <button class="btn btn-secondary btn-sm" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openAddSingle()"><i class="ph ph-plus"></i> Add solved Q&amp;A</button>
+            <button class="btn btn-primary btn-sm" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openSplit()"><i class="ph ph-scissors"></i> Split paper PDF</button>
+          </div>
         </div>
         <div class="admin-hub-pills" role="navigation" aria-label="PDF tools">
-          <button type="button" class="btn btn-secondary btn-sm" data-on-click="UI.nav('studydocs')">Study PDFs</button>
-          <button type="button" class="btn btn-primary btn-sm" aria-current="page" data-on-click="UI.nav('qna')">Q&amp;A splitter</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-on-click="UI.nav('studydocs')">Study PDFs &amp; Q&amp;As</button>
+          <button type="button" class="btn btn-primary btn-sm" aria-current="page" data-on-click="UI.nav('qna')">Subjective Q&amp;As</button>
+        </div>
+        <div class="toolbar">
+          <input class="input search" type="search" id="qna-admin-q" placeholder="Search Qn #, question, chapter or topic" data-on-input="QNA_ADMIN.setQuery(this.value)" aria-label="Search subjective Q&amp;As">
+          <div class="segmented" id="qna-admin-groups" role="group" aria-label="Filter by group">
+            <button type="button" class="active" data-grp="" data-on-click="QNA_ADMIN.setGroup('')">All</button>
+            <button type="button" data-grp="A" data-on-click="QNA_ADMIN.setGroup('A')">Group A</button>
+            <button type="button" data-grp="B" data-on-click="QNA_ADMIN.setGroup('B')">Group B</button>
+            <button type="button" data-grp="C" data-on-click="QNA_ADMIN.setGroup('C')">Group C</button>
+            <button type="button" data-grp="D" data-on-click="QNA_ADMIN.setGroup('D')">Group D</button>
+          </div>
         </div>
         <div class="panel"><div id="qna-list" class="stack2"></div></div>
       </section>
@@ -1334,18 +1394,45 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
           <button type="button" class="btn btn-primary btn-sm" aria-current="page" data-on-click="UI.nav('content-health')">Content health</button>
           <button type="button" class="btn btn-secondary btn-sm" data-on-click="UI.nav('qreports')">Reports</button>
         </div>
-        <div class="metrics mb4" id="ch-metrics"></div>
-        <div class="toolbar">
-          <input class="input search" type="search" id="ch-search" placeholder="Search question, chapter or uid" data-on-input="HEALTH.search(this.value)" aria-label="Search content health">
-          <select class="select" id="ch-filter" data-on-change="HEALTH.setFilter(this.value)" aria-label="Filter content health">
-            <option value="all">All quality signals</option>
-            <option value="combined">Reported and heavily missed</option>
-            <option value="reported">Reported only</option>
-            <option value="missed">Heavily missed only</option>
-          </select>
-          <button class="btn btn-quiet btn-sm spacer" data-on-click="HEALTH.clearFilters()">Reset</button>
+        <div class="tabbar mb4" id="ch-tabs" role="tablist">
+          <button type="button" class="active" data-tab="queue" role="tab" aria-selected="true" aria-controls="ch-panel-queue" data-on-click="HEALTH.switchTab('queue')">Quality queue</button>
+          <button type="button" data-tab="validator" role="tab" aria-selected="false" aria-controls="ch-panel-validator" tabindex="-1" data-on-click="HEALTH.switchTab('validator')">Bank validator</button>
         </div>
-        <div id="ch-list" class="stack2"></div>
+        <div id="ch-panel-queue" role="tabpanel">
+          <div class="metrics mb4" id="ch-metrics"></div>
+          <div class="toolbar">
+            <input class="input search" type="search" id="ch-search" placeholder="Search question, chapter or uid" data-on-input="HEALTH.search(this.value)" aria-label="Search content health">
+            <select class="select" id="ch-filter" data-on-change="HEALTH.setFilter(this.value)" aria-label="Filter content health">
+              <option value="all">All quality signals</option>
+              <option value="combined">Reported and heavily missed</option>
+              <option value="reported">Reported only</option>
+              <option value="missed">Heavily missed only</option>
+            </select>
+            <button class="btn btn-quiet btn-sm spacer" data-on-click="HEALTH.clearFilters()">Reset</button>
+          </div>
+          <div id="ch-list" class="stack2"></div>
+        </div>
+        <div id="ch-panel-validator" role="tabpanel" hidden>
+          <div class="toolbar">
+            <select class="select" id="bv-level" data-on-change="BANK_VALIDATOR.setLevel(this.value)" aria-label="Validator level"><option value="">All levels</option></select>
+            <select class="select" id="bv-filter" data-on-change="BANK_VALIDATOR.setFilter(this.value)" aria-label="Filter validator issues">
+              <option value="all">All issues</option>
+              <option value="error">Errors only</option>
+              <option value="warning">Warnings only</option>
+              <option value="duplicate_qid">Duplicate QIDs</option>
+              <option value="bad_correct_idx">Invalid answer key</option>
+              <option value="few_options">Too few options</option>
+              <option value="missing_explanation">Missing explanation</option>
+              <option value="broken_img">Suspect image path</option>
+            </select>
+            <input class="input search" type="search" id="bv-search" placeholder="Search chapter, qid or stem" data-on-input="BANK_VALIDATOR.search(this.value)" aria-label="Search validator issues">
+            <button type="button" class="btn btn-primary btn-sm" id="bv-scan-btn" data-on-click="BANK_VALIDATOR.runScan()"><i class="ph ph-shield-check"></i> Run bank scan</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="BANK_VALIDATOR.exportCSV()"><i class="ph ph-download-simple"></i> Export CSV</button>
+          </div>
+          <div class="bv-status" id="bv-status" role="status" aria-live="polite">Select a level or run a full bank scan to inspect chapter integrity.</div>
+          <div class="metrics mb4" id="bv-metrics"></div>
+          <div id="bv-list" class="stack2"></div>
+        </div>
       </section>
 
       <!-- ═══════════════════════════ REPORTS ═══════════════════════════ -->
@@ -1414,7 +1501,8 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
               <button type="button" class="active" data-sg-mode="list" aria-pressed="true" data-on-click="SPEED_GRADE.setMode('SUBJ_QOTD','list')">List</button>
               <button type="button" data-sg-mode="speed" aria-pressed="false" data-on-click="SPEED_GRADE.setMode('SUBJ_QOTD','speed')">Speed grade</button>
             </div>
-            <button class="btn btn-quiet btn-sm spacer" data-on-click="SUBJ_QOTD.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
+            <button class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="BULK_GRADE.exportCSV('SUBJ_QOTD',10)"><i class="ph ph-download-simple"></i> Export CSV</button>
+            <button class="btn btn-quiet btn-sm" data-on-click="SUBJ_QOTD.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
           </div>
           <div id="qotd-banner"></div>
           <div id="qotd-list" class="stack2"></div>
@@ -1432,7 +1520,8 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
               <button type="button" class="active" data-sg-mode="list" aria-pressed="true" data-on-click="SPEED_GRADE.setMode('SUBJ_HOURLY','list')">List</button>
               <button type="button" data-sg-mode="speed" aria-pressed="false" data-on-click="SPEED_GRADE.setMode('SUBJ_HOURLY','speed')">Speed grade</button>
             </div>
-            <button class="btn btn-quiet btn-sm spacer" data-on-click="SUBJ_HOURLY.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
+            <button class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="BULK_GRADE.exportCSV('SUBJ_HOURLY',10)"><i class="ph ph-download-simple"></i> Export CSV</button>
+            <button class="btn btn-quiet btn-sm" data-on-click="SUBJ_HOURLY.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
           </div>
           <div id="hourly-list" class="stack2"></div>
         </div>
@@ -1447,7 +1536,8 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
               <button type="button" class="active" data-sg-mode="list" aria-pressed="true" data-on-click="SPEED_GRADE.setMode('SUBJ_EXAM','list')">List</button>
               <button type="button" data-sg-mode="speed" aria-pressed="false" data-on-click="SPEED_GRADE.setMode('SUBJ_EXAM','speed')">Speed grade</button>
             </div>
-            <button class="btn btn-quiet btn-sm spacer" data-on-click="SUBJ_EXAM.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
+            <button class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="BULK_GRADE.exportCSV('SUBJ_EXAM',100)"><i class="ph ph-download-simple"></i> Export CSV</button>
+            <button class="btn btn-quiet btn-sm" data-on-click="SUBJ_EXAM.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
           </div>
           <div id="exam-list" class="stack2"></div>
         </div>
@@ -1486,19 +1576,6 @@ th.sortable:focus-visible{outline:2px solid var(--focus);outline-offset:-2px}
               <span class="t-cap spacer" id="sp-status" aria-live="polite"></span>
             </div>
             <div id="sp-preview" class="stack2 mt4"></div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-hd">
-              <div>
-                <h2>Bundled Public Health questions</h2>
-                <div class="sub">The 67 Water Supply, Sanitation and Environment questions transcribed from the Old Subjective Questions pages. Importing writes them to the server bank; duplicates are skipped, so it is safe to run again.</div>
-              </div>
-            </div>
-            <div class="flex g2 wrap center">
-              <button class="btn btn-primary" data-on-click="SUBJADMIN.importSeed()"><i class="ph ph-cloud-arrow-up"></i> Import 67 questions</button>
-            </div>
-            <div id="subj-seed-result" class="mt3"></div>
           </div>
 
           <div class="panel">

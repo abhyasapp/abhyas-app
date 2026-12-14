@@ -44,6 +44,7 @@
   UI.onEnter('online',   () => {
     if (typeof RESUME_UI !== 'undefined') RESUME_UI.render();
     if (typeof CH_GRID !== 'undefined') CH_GRID.render();
+    if (typeof QUICK_JUMP !== 'undefined') QUICK_JUMP.init();
   });
   
   UI.onEnter('weekly',   () => {
@@ -72,7 +73,7 @@
   ['home', 'progress'].forEach(view => UI.onEnter(view, () => { if (typeof APP_SWITCH !== 'undefined') APP_SWITCH.refresh(); }));
   
   UI.onEnter('studydocs', () => STUDYDOCS.load(false));
-  UI.onEnterAny(v => { if (v !== 'studydocs' && typeof STUDYDOCS !== 'undefined') STUDYDOCS.chapter = ''; });
+  UI.onEnterAny(v => { if (v !== 'library' && v !== 'studydocs' && typeof STUDYDOCS !== 'undefined') STUDYDOCS.chapter = ''; });
   UI.onEnter('data', () => { if (typeof RECOVER !== 'undefined') RECOVER.render(); });
   
   UI.onLeave('subj-qotd', () => { try { if (typeof HOURLY !== 'undefined') HOURLY.unmount(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); } });
@@ -353,7 +354,7 @@
     P.show(P.wanted());
   })();
 
-  /* ── Offline tabs (Chapters | By level | Saved on device | Local & repo) ── */
+  /* ── Offline tabs (Chapters | By level | Saved on device | Local files) ── */
   (function offlineTabs() {
     const P = tabStrip({
       bar: 'offline-tabs', panel: 'offline-tab-', tabs: ['chapters', 'levels', 'saved', 'local'],
@@ -362,7 +363,6 @@
         if (name === 'chapters' && typeof PACKS !== 'undefined' && PACKS.render) PACKS.render();
         if (name === 'levels' && typeof CACHE !== 'undefined' && CACHE.renderLevelGrid) CACHE.renderLevelGrid();
         if (name === 'saved' && typeof CACHE !== 'undefined' && CACHE.renderSavedList) CACHE.renderSavedList();
-        if (name === 'local' && typeof LOC !== 'undefined' && LOC.loadIndex) LOC.loadIndex();
       }
     });
     if (!P) return;
@@ -391,6 +391,50 @@
     });
     if (!P) return;
     window.DAILY_TABS = {
+      show: (name) => P.show(name, { write: true }),
+      current: P.current
+    };
+    P.show(P.wanted());
+  })();
+
+  /* ── Study library hub tabs (My Notes & Saved | Model PDFs | Objective Q&As | Subjective Q&As) ── */
+  (function libraryHubTabs() {
+    const P = tabStrip({
+      bar: 'lib-hub-tabs', panel: 'lib-hub-panel-', tabs: ['personal', 'pdfs', 'obj-qna', 'qna'],
+      key: 'abhyas_lib_hub_tab', view: 'library', hash: 'library',
+      onShow(name) {
+        if (name === 'pdfs' && typeof STUDYDOCS !== 'undefined' && STUDYDOCS.load) STUDYDOCS.load(false);
+        else if (name === 'obj-qna' && typeof OBJ_QNA !== 'undefined' && OBJ_QNA.load) OBJ_QNA.load(false);
+        else if (name === 'qna' && typeof QNA !== 'undefined' && QNA.load) QNA.load(false);
+        else if (name === 'personal' && typeof LIBRARY !== 'undefined' && LIBRARY.render) LIBRARY.render();
+      }
+    });
+    if (!P) return;
+    window.LIB_HUB_TABS = {
+      show: (name) => P.show(name, { write: true }),
+      current: P.current
+    };
+    P.show(P.wanted());
+  })();
+
+  /* ── Full paper tabs (Objective mock builder | Subjective written exam) ── */
+  (function fullPaperTabs() {
+    const P = tabStrip({
+      bar: 'fp-tabs', panel: 'fp-panel-', tabs: ['objective', 'subjective'],
+      key: 'abhyas_fullpaper_tab', view: 'subj-exam', hash: 'subj-exam',
+      onShow(name) {
+        if (name === 'objective' && typeof MOCK_BUILDER !== 'undefined' && MOCK_BUILDER.render) MOCK_BUILDER.render();
+        if (name === 'subjective') {
+          if (typeof SUBJ !== 'undefined' && SUBJ._renderExam) SUBJ._renderExam();
+          if (typeof SUBJ_BUILDER !== 'undefined' && SUBJ_BUILDER._populate) {
+            SUBJ_BUILDER._populate();
+            if (SUBJ_BUILDER._updateCooldownUI) SUBJ_BUILDER._updateCooldownUI();
+          }
+        }
+      }
+    });
+    if (!P) return;
+    window.FULLPAPER_TABS = {
       show: (name) => P.show(name, { write: true }),
       current: P.current
     };

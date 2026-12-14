@@ -279,9 +279,10 @@ window.LIBRARY = {
   },
 
   review(uid) {
+    const T = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
     const e = (this._entries || []).find(x => x.key === uid || x.uid === uid);
-    if (!e || !e.q || !e.options.length) { toast('Question details are not downloaded yet.'); return; }
-    if (typeof QUIZ === 'undefined' || typeof QUIZ.startWith !== 'function') { toast('Practice is not available right now.'); return; }
+    if (!e || !e.q || !e.options.length) { toast(T('Question details are not downloaded yet.')); return; }
+    if (typeof QUIZ === 'undefined' || typeof QUIZ.startWith !== 'function') { toast(T('Practice is not available right now.')); return; }
     QUIZ.startWith([{
       uid: e.uid, qid: e.qid, nid: e.nid, pqn: e.pqn, q: e.q, options: e.options.slice(),
       correct: e.correct, explanation: e.explanation
@@ -289,9 +290,10 @@ window.LIBRARY = {
   },
 
   start() {
+    const T = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
     const rows = this._filtered().filter(e => e.q && e.options.length);
-    if (!rows.length) { toast('Nothing here can be practised yet.'); return; }
-    if (typeof QUIZ === 'undefined' || typeof QUIZ.startWith !== 'function') { toast('Practice is not available right now.'); return; }
+    if (!rows.length) { toast(T('Nothing here can be practised yet.')); return; }
+    if (typeof QUIZ === 'undefined' || typeof QUIZ.startWith !== 'function') { toast(T('Practice is not available right now.')); return; }
     QUIZ.startWith(rows.map(e => ({
       uid: e.uid, qid: e.qid, nid: e.nid, pqn: e.pqn, q: e.q, options: e.options.slice(),
       correct: e.correct, explanation: e.explanation
@@ -311,16 +313,17 @@ window.LIBRARY = {
   },
 
   saveNote(uid) {
+    const T = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
     const el = document.getElementById('lib-note-edit');
     if (!el || typeof QNOTE === 'undefined') return;
     QNOTE.set(uid, el.value);
     MODAL.close('sheet');
-    toast(QNOTE.get(uid) ? 'Note saved' : 'Note cleared');
+    toast(QNOTE.get(uid) ? T('Note saved') : T('Note cleared'));
     this.render();
   },
 
   exportNotes() {
     if (typeof EXPORTNOTES !== 'undefined' && EXPORTNOTES.run) EXPORTNOTES.run();
-    else toast('Note export is not available right now.');
+    else toast(typeof I18N !== 'undefined' ? I18N.t('Note export is not available right now.') : 'Note export is not available right now.');
   }
 };
