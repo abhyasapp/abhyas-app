@@ -18,8 +18,18 @@ window.HEALTH = {
   _filter: 'all',
 
   setFilter(v) {
-    this._filter = ['all', 'combined', 'reported', 'missed'].includes(v) ? v : 'all';
+    this._filter = ['all', 'critical', 'combined', 'reported', 'missed'].includes(v) ? v : 'all';
+    const sel = $('ch-filter');
+    if (sel && sel.value !== this._filter) sel.value = this._filter;
     this.paint();
+  },
+
+  filterCritical() {
+    this.setFilter(this._filter === 'critical' ? 'all' : 'critical');
+  },
+
+  _isCritical(r) {
+    return !!(r && (Number(r.wrongRate) >= 60 || Number(r.open) >= 2));
   },
 
   search(v) {
@@ -187,6 +197,7 @@ window.HEALTH = {
   _visible() {
     const t = this._term;
     return this._rows.filter(r => {
+      if (this._filter === 'critical' && !this._isCritical(r)) return false;
       if (this._filter === 'combined' && r.kind !== 'combined') return false;
       if (this._filter === 'reported' && !r.open) return false;
       if (this._filter === 'missed' && !r.hasMissed) return false;
@@ -215,9 +226,11 @@ window.HEALTH = {
     const reportAction = r.reportId
       ? '<button class="btn btn-secondary btn-sm" data-on-click="HEALTH.fix(\'' + escAttrJs(r.reportId) + '\')"><i class="ph ph-pencil-simple"></i> Fix the question</button>'
       : '';
+    const crit = this._isCritical(r);
     return '<div class="miss">' +
       '<div class="miss-top">' +
         '<div class="miss-q"><div class="t-cap" style="margin-bottom:3px">#' + (i + 1) +
+          (crit ? ' <span class="ctag tr">Critical</span>' : '') +
           (r.kind === 'combined' ? ' <span class="ctag tr">Reported + missed</span>' : r.open ? ' <span class="ctag ta">Reported</span>' : ' <span class="ctag">Heavily missed</span>') +
         '</div>' + esc(String(title).slice(0, 260)) + '</div>' +
         '<div class="miss-rate"><div class="v">' + (r.wrongRate == null ? '—' : r.wrongRate + '%') + '</div>' +
@@ -241,8 +254,36 @@ window.HEALTH = {
     '</div>';
   },
 
+  _paintAlerts() {
+    const box = $('ch-alerts');
+    if (!box) return;
+    if (!this._rows.length) { box.innerHTML = ''; return; }
+    const crits = this._rows.filter(r => this._isCritical(r));
+    if (!crits.length) {
+      box.innerHTML = '<div class="banner banner-accent"><i class="ph ph-shield-check"></i><span>No critical alerts (&ge;60% wrong rate or 2+ open reports).</span></div>';
+      return;
+    }
+    const highMiss = crits.filter(r => Number(r.wrongRate) >= 60).length;
+    const multiRep = crits.filter(r => Number(r.open) >= 2).length;
+    const details = [
+      highMiss ? highMiss + ' at \u226560% miss rate' : '',
+      multiRep ? multiRep + ' with 2+ open reports' : ''
+    ].filter(Boolean).join(' \u00b7 ');
+    const active = this._filter === 'critical';
+    box.innerHTML =
+      '<div class="banner banner-danger" style="justify-content:space-between;flex-wrap:wrap">' +
+        '<div class="flex center g2"><i class="ph ph-warning-octagon"></i>' +
+          '<span><b>' + crits.length + ' critical question' + (crits.length === 1 ? '' : 's') + '</b>' +
+          (details ? ' \u00b7 ' + esc(details) : '') + '</span></div>' +
+        '<button type="button" class="btn btn-sm ' + (active ? 'btn-quiet' : 'btn-danger') + '" data-on-click="HEALTH.filterCritical()">' +
+          (active ? 'Show all' : 'Filter critical (' + crits.length + ')') +
+        '</button>' +
+      '</div>';
+  },
+
   paint() {
     const rows = this._visible();
+    this._paintAlerts();
     this._metrics(rows);
     const box = $('ch-list');
     if (!box) return;

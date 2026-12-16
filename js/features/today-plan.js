@@ -1,4 +1,4 @@
-﻿// js/features/today-plan.js — daily ten, sprint-60 widget, and the shared
+// js/features/today-plan.js — daily ten, sprint-60 widget, and the shared
 // TODAY_PLAN helpers used by insights / resume / quick-5.
 
 Object.assign(window.SPRINT = window.SPRINT || {}, {
@@ -17,8 +17,13 @@ Object.assign(window.SPRINT = window.SPRINT || {}, {
     this._refreshStrip();
   },
 
-  reset(){
-    if (!confirm('Restart your 60-day sprint from today?')) return;
+  async reset(){
+    const ok = await ASK.confirm({
+      title: PLAN_T('Restart 60-day sprint?'),
+      body: PLAN_T('Restart your 60-day sprint from today?'),
+      ok: PLAN_T('Restart')
+    });
+    if (!ok) return;
     this._saveOff([]);
     this.begin();
   },

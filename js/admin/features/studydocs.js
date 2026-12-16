@@ -5,6 +5,82 @@
 
 const STUDYDOCS = {
   list: [], loaded: false, MAX_BYTES: 9 * 1024 * 1024, tab: 'subjective',
+  _q: '', _type: 'all', _level: 'all', _vis: 'all', _t: null,
+
+  debouncedFilter(){
+    const inp = $('sd-search');
+    this._q = (inp && inp.value) || '';
+    clearTimeout(this._t);
+    this._t = setTimeout(() => this.render(), 180);
+  },
+
+  setFilter(key, val){
+    if (key === 'type') this._type = val || 'all';
+    else if (key === 'level') this._level = val || 'all';
+    else if (key === 'vis') this._vis = val || 'all';
+    else if (key === 'q') this._q = String(val || '');
+    this.render();
+  },
+
+  clearFilters(){
+    this._q = '';
+    this._type = 'all';
+    this._level = 'all';
+    this._vis = 'all';
+    this._syncToolbarControls();
+    this.render();
+  },
+
+  _syncToolbarControls(){
+    const qEl = $('sd-search'), tEl = $('sd-type'), lEl = $('sd-level'), vEl = $('sd-vis');
+    if (qEl && qEl.value !== this._q) qEl.value = this._q;
+    if (tEl && tEl.value !== this._type) tEl.value = this._type;
+    if (lEl && lEl.value !== this._level) lEl.value = this._level;
+    if (vEl && vEl.value !== this._vis) vEl.value = this._vis;
+  },
+
+  _hasActiveFilter(){
+    return !!(String(this._q || '').trim() || this._type !== 'all' || this._level !== 'all' || this._vis !== 'all');
+  },
+
+  _updateCount(shown, total){
+    const el = $('sd-result-count');
+    if (!el) return;
+    if (!total) { el.textContent = ''; return; }
+    el.textContent = shown === total ? plural(total, 'item') : (shown + ' of ' + total);
+  },
+
+  _matchesSubj(d){
+    if (!d) return false;
+    const isHidden = d.status === 'hidden';
+    if (this._vis === 'hidden' && !isHidden) return false;
+    if (this._vis === 'published' && isHidden) return false;
+    if (this._type !== 'all' && d.category !== this._type) return false;
+    if (this._level !== 'all' && this._level !== 'subjective') return false;
+    const words = String(this._q || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    const chapName = d.chapterId ? (subjChapterName(d.chapterId) || d.chapterId) : '';
+    const hay = [d.title, d.description, STUDYDOC_LABELS[d.category] || 'Other', chapName, d.uploadedBy].filter(Boolean).join(' ').toLowerCase();
+    return words.every(w => hay.includes(w));
+  },
+
+  _matchesObj(e){
+    if (!e) return false;
+    const d = e.doc || {};
+    const isHidden = d.status === 'hidden';
+    if (this._vis === 'hidden' && !isHidden) return false;
+    if (this._vis === 'published' && isHidden) return false;
+    if (this._type !== 'all') {
+      if (this._type === 'objq' && e.kind !== 'qna-pack') return false;
+      else if (this._type === 'obj' && e.kind !== 'note') return false;
+      else if (this._type !== 'objq' && this._type !== 'obj' && d.category !== this._type) return false;
+    }
+    if (this._level !== 'all' && e.lv !== this._level) return false;
+    const words = String(this._q || '').toLowerCase().trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return true;
+    const hay = e._hay || [e.title, e.note, e.lvLabel, e.chapterName, e.topicName, e.ch].filter(Boolean).join(' ').toLowerCase();
+    return words.every(w => hay.includes(w));
+  },
 
   async load(force){
     const box = $('studydocs-list');
@@ -61,16 +137,26 @@ const STUDYDOCS = {
   render(){
     const box = $('studydocs-list');
     if (!box) return;
+    this._syncToolbarControls();
     if (this.tab === 'objective') {
       this._renderObjective(box);
       return;
     }
-    const docs = this._docs();
-    if (!docs.length) {
+    const allDocs = this._docs();
+    if (!allDocs.length) {
+      this._updateCount(0, 0);
       box.innerHTML = '<div class="empty"><i class="ph ph-file-pdf"></i><div class="t">No study PDFs yet</div>' +
         '<div class="d">Upload a model-answer PDF and students will find it under Written answers.</div>' +
         '<div class="a"><button class="btn btn-primary" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openUpload()">Upload a PDF</button></div></div>';
       ADMIN._applyPermissions();
+      return;
+    }
+    const docs = allDocs.filter(d => this._matchesSubj(d));
+    this._updateCount(docs.length, allDocs.length);
+    if (!docs.length) {
+      box.innerHTML = '<div class="empty"><i class="ph ph-magnifying-glass"></i><div class="t">No study PDFs match</div>' +
+        '<div class="d">Try another keyword, or reset the type, level, and status filters.</div>' +
+        '<div class="a"><button class="btn btn-quiet" data-on-click="STUDYDOCS.clearFilters()">Reset filters</button></div></div>';
       return;
     }
     const canManage = ADMIN.can('studydocs_manage');
@@ -92,8 +178,9 @@ const STUDYDOCS = {
   },
 
   _renderObjective(box){
-    const docs = this._objDocs();
-    if (!docs.length) {
+    const allDocs = this._objDocs();
+    if (!allDocs.length) {
+      this._updateCount(0, 0);
       box.innerHTML = '<div class="empty"><i class="ph ph-list-checks"></i><div class="t">No objective Q&amp;As or topic notes yet</div>' +
         '<div class="d">Upload chapter MCQs with worked explanations or topic PDF notes tied to a Level, Chapter, and Subtopic — students see them in Objective Q&amp;As and can launch them directly in Quiz.</div>' +
         '<div class="a flex g2 wrap" style="justify-content:center">' +
@@ -101,6 +188,14 @@ const STUDYDOCS = {
           '<button class="btn btn-secondary" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjUpload()"><i class="ph ph-note-pencil"></i> Upload Objective Note</button>' +
         '</div></div>';
       ADMIN._applyPermissions();
+      return;
+    }
+    const docs = allDocs.filter(e => this._matchesObj(e));
+    this._updateCount(docs.length, allDocs.length);
+    if (!docs.length) {
+      box.innerHTML = '<div class="empty"><i class="ph ph-magnifying-glass"></i><div class="t">No objective Q&amp;As or notes match</div>' +
+        '<div class="d">Try another keyword, or reset the type, level, and status filters.</div>' +
+        '<div class="a"><button class="btn btn-quiet" data-on-click="STUDYDOCS.clearFilters()">Reset filters</button></div></div>';
       return;
     }
     const canManage = ADMIN.can('studydocs_manage');
@@ -254,16 +349,23 @@ const STUDYDOCS = {
   openObjQnaUpload(){
     this._objQnaRows = [{ q: '', options: ['', '', '', ''], correct: 0, explanation: '' }];
     MODAL.sheet('Upload Objective Chapter Q&As',
-      '<p class="t-foot mb3">Upload an MCQ <code>.json</code> file or add questions &amp; worked explanations below. A printable solution PDF is auto-generated and synced live to <b>Objective Q&amp;As</b> and <b>Quiz</b>.</p>' +
+      '<p class="t-foot mb3">Upload an MCQ <code>.json</code> or <code>.csv</code> file, paste questions, or add worked explanations below. A printable solution PDF is auto-generated and synced live to <b>Objective Q&amp;As</b> and <b>Quiz</b>.</p>' +
       this._objFields(null).replace('Note title', 'Q&A Pack title').replace('Concrete Workability & Slump Limits', 'e.g. Level 7 Structural — Beam & Slab MCQs').replace('Summary / key points <span class="dim">(shown inline on Objective Q&amp;A cards · max 400 chars)</span>', 'Short summary <span class="dim">(optional)</span>') +
-      '<div class="field mt3"><span class="field-label">Option A — Upload .json MCQ bank <span class="dim">(or skip to type below)</span></span>' +
+      '<div class="field mt3"><span class="field-label">Option A — Upload .json / .csv / .txt MCQ bank</span>' +
         '<label class="file-drop" for="sd-objq-file" style="padding:var(--sp-4)">' +
-          '<input type="file" id="sd-objq-file" accept=".json,application/json,text/plain,.txt" data-on-change="STUDYDOCS.onObjQnaFilePicked()">' +
+          '<input type="file" id="sd-objq-file" accept=".json,.csv,.tsv,.txt,application/json,text/csv,text/plain" data-on-change="STUDYDOCS.onObjQnaFilePicked()">' +
           '<i class="ph ph-file-arrow-up fd-icon"></i>' +
-          '<span class="fd-main" id="sd-objq-file-name">Drop a .json MCQ file here, or choose file</span>' +
-          '<span class="fd-sub">Supports [{q, options:[A,B,C,D], correct:0..3, explanation}]</span>' +
+          '<span class="fd-main" id="sd-objq-file-name">Drop a .json, .csv, or .txt MCQ file here, or choose file</span>' +
+          '<span class="fd-sub">Supports CSV (Q,A,B,C,D,Answer,Explanation), JSON, or numbered text</span>' +
         '</label>' +
       '</div>' +
+      '<details class="mt2" id="sd-objq-paste-wrap"><summary class="t-foot" style="cursor:pointer;font-weight:600"><i class="ph ph-clipboard-text"></i> Option B — Paste CSV / Excel rows / numbered MCQs</summary>' +
+        '<textarea class="input mt2" id="sd-objq-paste" rows="5" placeholder="Paste CSV (Q,A,B,C,D,Answer,Explanation), TSV from Excel, JSON array, or numbered text:&#10;1. Which soil has highest plasticity?&#10;A) Sand&#10;B) Silt&#10;C) Clay&#10;D) Gravel&#10;Answer: C&#10;Explanation: Clay minerals hold absorbed double-layer water."></textarea>' +
+        '<div class="flex g2 mt2 wrap center">' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-on-click="STUDYDOCS.importObjQnaPaste()"><i class="ph ph-magic-wand"></i> Parse &amp; preview MCQs</button>' +
+          '<span class="t-cap" id="sd-objq-paste-status" aria-live="polite"></span>' +
+        '</div>' +
+      '</details>' +
       '<div class="field mt3"><div class="flex between center mb2"><span class="field-label">Questions &amp; Worked Answers (<span id="sd-objq-count">1</span>)</span>' +
         '<button type="button" class="btn btn-secondary btn-sm" data-on-click="STUDYDOCS.addObjQnaRow()"><i class="ph ph-plus"></i> Add MCQ</button></div>' +
         '<div id="sd-objq-rows" class="stack2"></div>' +
@@ -282,10 +384,11 @@ const STUDYDOCS = {
     if (countEl) countEl.textContent = String(this._objQnaRows.length);
     if (!box) return;
     if (this._objQnaRows.length > 15) {
-      box.innerHTML = '<div class="banner banner-accent"><i class="ph ph-check-circle"></i><span><b>' + this._objQnaRows.length + ' MCQs loaded</b> from JSON and ready to publish. Preview first 3:</span></div>' +
-        this._objQnaRows.slice(0, 3).map((r, i) =>
+      box.innerHTML = '<div class="banner banner-accent"><i class="ph ph-check-circle"></i><span><b>' + this._objQnaRows.length + ' MCQs loaded</b> and ready to publish. Preview first ' + Math.min(5, this._objQnaRows.length) + ':</span></div>' +
+        this._objQnaRows.slice(0, 5).map((r, i) =>
           '<div class="sub-card"><div class="t-callout" style="font-weight:600">' + (i + 1) + '. ' + esc(String(r.q || '').slice(0, 180)) + '</div>' +
-          '<div class="t-foot mt1">' + (r.options || []).map((o, oi) => String.fromCharCode(65 + oi) + ') ' + esc(o) + (Number(r.correct) === oi ? ' ✓' : '')).join(' · ') + '</div></div>'
+          '<div class="t-foot mt1">' + (r.options || []).map((o, oi) => String.fromCharCode(65 + oi) + ') ' + esc(o) + (Number(r.correct) === oi ? ' ✓' : '')).join(' · ') + '</div>' +
+          (r.explanation ? '<div class="t-cap mt1">' + esc(String(r.explanation).slice(0, 140)) + '</div>' : '') + '</div>'
         ).join('');
       return;
     }
@@ -334,6 +437,41 @@ const STUDYDOCS = {
     r.options[Number(oi)] = String(val || '');
   },
 
+  _parseBulkMcqs(text){
+    if (typeof WEEKLYSETS !== 'undefined' && typeof WEEKLYSETS.parseBulkMcqs === 'function') {
+      return WEEKLYSETS.parseBulkMcqs(text);
+    }
+    const raw = JSON.parse(String(text || '').replace(/^\uFEFF/, ''));
+    const arr = Array.isArray(raw) ? raw : (raw && (raw.questions || raw.data || raw.items)) || [];
+    const questions = arr.filter(x => x && (x.q || x.question || x.stem)).map(x => ({
+      q: String(x.q || x.question || x.stem || '').trim(),
+      options: Array.isArray(x.options || x.opts || x.choices) ? (x.options || x.opts || x.choices).slice(0, 6).map(String) : ['', '', '', ''],
+      correct: Math.max(0, Number(x.correct) || 0),
+      explanation: String(x.explanation || x.exp || x.rationale || '').trim()
+    }));
+    return { questions, warnings: [], skipped: 0, format: 'json' };
+  },
+
+  importObjQnaPaste(){
+    const ta = $('sd-objq-paste'), pStat = $('sd-objq-paste-status'), status = $('sd-objq-status');
+    try {
+      const bulk = this._parseBulkMcqs(ta ? ta.value : '');
+      if (!bulk.questions.length) throw new Error(bulk.warnings[0] || 'No valid MCQs found.');
+      this._objQnaRows = bulk.questions.map(x => ({
+        q: x.q,
+        options: (x.options || []).slice(0, 6),
+        correct: Math.max(0, Number(x.correct) || 0),
+        explanation: x.explanation || ''
+      }));
+      this._paintObjQnaRows();
+      const skipMsg = bulk.skipped ? ' (' + bulk.skipped + ' skipped)' : '';
+      if (pStat) pStat.innerHTML = '<span style="color:var(--success)">Imported ' + bulk.questions.length + ' MCQs' + esc(skipMsg) + '</span>';
+      if (status) status.innerHTML = '<span style="color:var(--success)">' + bulk.questions.length + ' MCQs ready to save.</span>';
+    } catch (e) {
+      if (pStat) pStat.innerHTML = '<span style="color:var(--danger)">' + esc(e && e.message || 'Parse error') + '</span>';
+    }
+  },
+
   async onObjQnaFilePicked(){
     const input = $('sd-objq-file'), nameEl = $('sd-objq-file-name'), status = $('sd-objq-status');
     const f = (input && input.files && input.files[0]) || (input && input._droppedFile);
@@ -342,22 +480,17 @@ const STUDYDOCS = {
     if (nameEl) nameEl.textContent = f.name;
     try {
       const txt = (await f.text()).replace(/^\uFEFF/, '');
-      const raw = JSON.parse(txt);
-      const arr = Array.isArray(raw) ? raw : (raw && (raw.questions || raw.data || raw.items)) || [];
-      const valid = arr.filter(x => x && (x.q || x.question || x.stem)).map(x => ({
-        q: String(x.q || x.question || x.stem || '').trim(),
-        options: Array.isArray(x.options || x.opts || x.choices) ? (x.options || x.opts || x.choices).slice(0, 6).map(String) : ['', '', '', ''],
-        correct: Math.max(0, Number(x.correct) || 0),
-        explanation: String(x.explanation || x.exp || x.rationale || '').trim()
-      }));
-      if (!valid.length) throw new Error('No MCQ items found in that JSON file.');
+      const bulk = this._parseBulkMcqs(txt);
+      const valid = bulk.questions;
+      if (!valid.length) throw new Error(bulk.warnings[0] || 'No valid MCQ items found in that file.');
       this._objQnaRows = valid;
       const t = $('sd-obj-title');
-      if (t && !t.value.trim()) t.value = f.name.replace(/\.(json|txt)$/i, '').replace(/[_-]+/g, ' ').trim();
+      if (t && !t.value.trim()) t.value = f.name.replace(/\.(json|csv|tsv|txt)$/i, '').replace(/[_-]+/g, ' ').trim();
       this._paintObjQnaRows();
-      if (status) status.innerHTML = '<span style="color:var(--success)">' + valid.length + ' MCQs ready to save.</span>';
+      const skipMsg = bulk.skipped ? ' (' + bulk.skipped + ' skipped)' : '';
+      if (status) status.innerHTML = '<span style="color:var(--success)">' + valid.length + ' MCQs ready to save' + esc(skipMsg) + '.</span>';
     } catch (e) {
-      if (status) status.innerHTML = '<span style="color:var(--danger)">' + esc(e && e.message || 'Invalid JSON') + '</span>';
+      if (status) status.innerHTML = '<span style="color:var(--danger)">' + esc(e && e.message || 'Invalid MCQ file') + '</span>';
     }
   },
 

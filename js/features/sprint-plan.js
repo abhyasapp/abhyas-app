@@ -137,7 +137,6 @@
         for (let d = addDays(horizonEnd, 1); d <= capLimit && availDays.length < 400; d = addDays(d, 1)) {
           if (studyDay(d)) availDays.push(d);
         }
-        horizonEnd = capLimit;
       }
     }
     let noStudyDays = false;

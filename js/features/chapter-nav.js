@@ -35,6 +35,7 @@ window.MASTERY = {
 window.CH_GRID = {
   lv: '',
   mf: 'all',            // mastery filter: all | not-started | practising | strong
+  qf: '',               // quick filter: '' | missed | streak
   q: '',                // chapter-name search
   LEVELS: (typeof LEVELS !== 'undefined' ? LEVELS : ['level7', 'level5', 'gk', 'iq']).map(lv => [lv, (typeof LEVEL_LABELS !== 'undefined' ? LEVEL_LABELS[lv] : null) || lv]),
   MFILTERS: ['all', 'not-started', 'practising', 'strong'],
@@ -76,6 +77,48 @@ window.CH_GRID = {
     // more seen than the set now contains.
     if (total > 0) seen = Math.min(seen, total);
     return { seen: seen, total: total, complete: refs.length > 0 && known === refs.length };
+  },
+
+  _dayKey(ts){
+    const d = new Date(Number(ts) || 0);
+    if (isNaN(d.getTime())) return '';
+    return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  },
+
+  _chapterStreak(lv, ch, refs){
+    const sessions = (typeof S !== 'undefined' && S.prog && Array.isArray(S.prog.sessions)) ? S.prog.sessions : [];
+    if (!sessions.length) return 0;
+    const fids = new Set((Array.isArray(refs) ? refs : []).map(r => r && r.fid).filter(Boolean));
+    const days = new Set();
+    const wantLv = String(lv || '');
+    const wantCh = String(ch || '');
+    for (const s of sessions) {
+      if (!s) continue;
+      const ts = s.at || s.ts;
+      if (!ts) continue;
+      const hit = (s.lv === wantLv && String(s.ch || '') === wantCh) ||
+        (s.fid && fids.has(s.fid)) ||
+        (Array.isArray(s.fileIds) && s.fileIds.some(fid => fids.has(fid))) ||
+        (Array.isArray(s.qres) && s.qres.some(qr => qr && fids.has(qr.fid)));
+      if (!hit) continue;
+      const k = this._dayKey(ts);
+      if (k) days.add(k);
+    }
+    if (!days.size) return 0;
+    const cur = new Date();
+    cur.setHours(0, 0, 0, 0);
+    let key = this._dayKey(cur.getTime());
+    if (!days.has(key)) {
+      cur.setDate(cur.getDate() - 1);
+      key = this._dayKey(cur.getTime());
+      if (!days.has(key)) return 0;
+    }
+    let streak = 0;
+    while (days.has(this._dayKey(cur.getTime()))) {
+      streak++;
+      cur.setDate(cur.getDate() - 1);
+    }
+    return streak;
   },
 
   _last(){
@@ -121,18 +164,26 @@ window.CH_GRID = {
           const st = this._stats(refs);
           const pct = (st.complete && st.total) ? Math.min(100, Math.round(st.seen / st.total * 100)) : null;
           const missed = (typeof WRONGBY !== 'undefined') ? WRONGBY.countForChapter(this.lv, ch) : 0;
+          const streak = has ? this._chapterStreak(this.lv, ch, refs) : 0;
           const mst = has ? MASTERY.chapter(this.lv, ch) : null;
           const done = !!mst && mst.state === 'complete';
           const gate = (mst && mst.state === 'in-progress' && mst.needs && mst.needs.length) ? mst.needs[0] : '';
-          return { ch: ch, refs: refs, has: has, st: st, pct: pct, missed: missed,
+          return { ch: ch, refs: refs, has: has, st: st, pct: pct, missed: missed, streak: streak,
                    mst: mst, done: done, gate: gate, state: this._state(mst) };
         });
 
         // Counts cover only chapters you can act on: one with no downloaded
         // sets has no state to show, so it appears under All and nowhere else.
         const counts = { 'not-started': 0, practising: 0, strong: 0 };
-        items.forEach(it => { if (it.has && counts[it.state] != null) counts[it.state]++; });
-        const shown = items.filter(it => this.mf === 'all' ? true : (it.has && it.state === this.mf));
+        let missedTotal = 0, streakTotal = 0;
+        items.forEach(it => {
+          if (it.has && counts[it.state] != null) counts[it.state]++;
+          if (it.has && it.missed > 0) missedTotal++;
+          if (it.has && it.streak >= 1) streakTotal++;
+        });
+        let shown = items.filter(it => this.mf === 'all' ? true : (it.has && it.state === this.mf));
+        if (this.qf === 'missed') shown = shown.filter(it => it.has && it.missed > 0);
+        else if (this.qf === 'streak') shown = shown.filter(it => it.has && it.streak >= 1);
         const needle = String(this.q || '').trim().toLowerCase();
         const searched = shown.filter(it => !needle || String(chs[it.ch] || '').toLowerCase().indexOf(needle) !== -1);
 
@@ -146,6 +197,13 @@ window.CH_GRID = {
               '<span class="n">' + n + '</span></button>';
           }).join('') + '</div>';
 
+        const quickRow = '<div class="chg-qfilter" role="group" aria-label="' + esc(T('Quick filters')) + '">' +
+          '<button type="button" class="chg-qf' + (this.qf === 'missed' ? ' active' : '') + '" aria-pressed="' + (this.qf === 'missed') + '" data-on-click="CH_GRID.toggleQuickFilter(\'missed\')">' +
+            '<i class="ph ph-target" aria-hidden="true"></i> ' + esc(T('Has missed')) + '<span class="n">' + missedTotal + '</span></button>' +
+          '<button type="button" class="chg-qf' + (this.qf === 'streak' ? ' active' : '') + '" aria-pressed="' + (this.qf === 'streak') + '" data-on-click="CH_GRID.toggleQuickFilter(\'streak\')">' +
+            '<i class="ph ph-flame" aria-hidden="true"></i> ' + esc(T('On streak')) + '<span class="n">' + streakTotal + '</span></button>' +
+        '</div>';
+
         const cards = searched.map(it => {
           if (!it.has) {
             return '<button type="button" class="chg-card" disabled>' +
@@ -155,6 +213,7 @@ window.CH_GRID = {
           const meta = (it.done ? Math.round(it.mst.accuracy * 100) + '% accuracy \u00b7 '
                         : (it.pct !== null ? it.pct + '% seen \u00b7 ' : (it.st.seen ? it.st.seen + ' seen \u00b7 ' : ''))) +
               it.refs.length + (it.refs.length === 1 ? ' set' : ' sets') +
+              (it.streak >= 1 ? ' \u00b7 ' + it.streak + 'd streak' : '') +
               (it.missed ? ' \u00b7 ' + it.missed + ' missed' : '') + (it.gate ? ' \u00b7 ' + it.gate : '');
           // The missed chip used to float over the card and could collide with
           // the title; both chips now share a row with the title below them.
@@ -171,12 +230,15 @@ window.CH_GRID = {
         const empty = cards ? '' : (needle
           ? '<div class="chg-empty"><p>' + esc(T('No chapters match your search.')) + '</p>' +
             '<button type="button" class="btn btn-quiet" data-on-click="CH_GRID.setQuery(\'\')">' + esc(T('Clear search')) + '</button></div>'
-          : '<div class="chg-empty"><p>' + esc(this.EMPTY_COPY[this.mf] || T('No chapters in this list yet.')) + '</p>' +
-            '<button type="button" class="btn btn-quiet" data-on-click="CH_GRID.setFilter(\'all\')">' + esc(T('Show all chapters')) + '</button></div>');
+          : this.qf
+            ? '<div class="chg-empty"><p>' + esc(this.qf === 'missed' ? T('No chapters with missed questions here.') : T('No active chapter streaks here yet — practise a set to start one.')) + '</p>' +
+              '<button type="button" class="btn btn-quiet" data-on-click="CH_GRID.toggleQuickFilter(\'' + this.qf + '\')">' + esc(T('Show all chapters')) + '</button></div>'
+            : '<div class="chg-empty"><p>' + esc(this.EMPTY_COPY[this.mf] || T('No chapters in this list yet.')) + '</p>' +
+              '<button type="button" class="btn btn-quiet" data-on-click="CH_GRID.setFilter(\'all\')">' + esc(T('Show all chapters')) + '</button></div>');
 
         box.innerHTML = html +
           '<div class="chg-search"><i class="ph ph-magnifying-glass"></i><input class="input" type="search" id="chg-q" value="' + esc(this.q) + '" placeholder="' + esc(T('Search chapters')) + '" aria-label="' + esc(T('Search chapters')) + '" data-on-input="CH_GRID.setQuery(this.value)"></div>' +
-          '<div class="chg-tabs">' + tabs + '</div>' + filterRow +
+          '<div class="chg-tabs">' + tabs + '</div>' + filterRow + quickRow +
           '<div class="chg-tools"><span class="chg-tools-hint">' + esc(T('Out of date?')) + '</span>' +
             '<button type="button" class="btn btn-quiet btn-sm" data-on-click="DATA.refreshQuestions()"><i class="ph ph-arrows-clockwise"></i> ' + esc(T('Refresh questions')) + '</button></div>' +
           '<div class="chg-grid">' + cards + '</div>' + empty;
@@ -202,6 +264,14 @@ window.CH_GRID = {
   setFilter(id){
     if (navigator.vibrate) navigator.vibrate(5);
     this.mf = this.MFILTERS.includes(id) ? id : 'all';
+    if (id === 'all' && this.qf) this.qf = '';
+    this.render();
+  },
+
+  toggleQuickFilter(id){
+    if (navigator.vibrate) navigator.vibrate(5);
+    const next = (id === 'missed' || id === 'streak') ? id : '';
+    this.qf = (this.qf === next) ? '' : next;
     this.render();
   },
 

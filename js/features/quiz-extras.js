@@ -679,6 +679,8 @@ window.ROUGHPAD = {
   _notes: '',
   _curStroke: null,
   _drawing: false,
+  _qIdx: null,
+  _qCollapsed: false,
 
   isOpen(){
     return !!(this._box && !this._box.hidden);
@@ -693,8 +695,11 @@ window.ROUGHPAD = {
     this._notes = '';
     this._curStroke = null;
     this._drawing = false;
+    this._qIdx = null;
+    this._qCollapsed = false;
     const ta = document.getElementById('rp-notes');
     if (ta) ta.value = '';
+    this._renderQuestion();
     this._redraw();
   },
   _ensureBox(){
@@ -712,6 +717,7 @@ window.ROUGHPAD = {
           '<div class="fd-title-wrap"><i class="ph ph-pencil-line"></i><h3>' + esc(rpT('Rough pad')) + '</h3></div>' +
           '<button type="button" class="mcl" data-on-click="ROUGHPAD.close()" aria-label="Close"><i class="ph ph-x"></i></button>' +
         '</div>' +
+        '<section class="rp-q-card" id="rp-q-card" hidden aria-label="' + esc(rpT('Current question')) + '"></section>' +
         '<div class="rp-tabs" role="tablist">' +
           '<button type="button" class="rp-tab is-active" id="rp-tab-sketch" data-rp-tab="sketch" data-on-click="ROUGHPAD.setTab(\'sketch\')"><i class="ph ph-scribble-loop"></i> ' + esc(rpT('Sketch')) + '</button>' +
           '<button type="button" class="rp-tab" id="rp-tab-notes" data-rp-tab="notes" data-on-click="ROUGHPAD.setTab(\'notes\')"><i class="ph ph-note-pencil"></i> ' + esc(rpT('Scratch notes')) + '</button>' +
@@ -750,9 +756,165 @@ window.ROUGHPAD = {
     }
     return bg;
   },
+  _visibleIndices(){
+    if (typeof S === 'undefined' || !S.quiz || !Array.isArray(S.quiz.qs) || !S.quiz.qs.length) return [];
+    if (S.quiz.mode === 'exam') {
+      const vis = Array.from(document.querySelectorAll('#ex-qs .eqc:not([hidden])'))
+        .map(el => parseInt(String(el.id || '').replace('eqc-', ''), 10))
+        .filter(n => Number.isFinite(n) && n >= 0 && n < S.quiz.qs.length);
+      if (vis.length) return vis;
+    }
+    return S.quiz.qs.map((_, i) => i);
+  },
+  _resolveQuestionIdx(){
+    if (typeof S === 'undefined' || !S.quiz || !S.quiz.active || !Array.isArray(S.quiz.qs) || !S.quiz.qs.length) return -1;
+    const maxIdx = S.quiz.qs.length - 1;
+    if (S.quiz.mode !== 'exam') {
+      return Math.max(0, Math.min(maxIdx, Number(S.quiz.idx) || 0));
+    }
+    const idx = Number(S.quiz.idx);
+    if (Number.isFinite(idx) && idx >= 0 && idx <= maxIdx) {
+      const card = document.getElementById('eqc-' + idx);
+      if (card && !card.hidden) {
+        const r = card.getBoundingClientRect();
+        if (r.height === 0 && r.bottom === 0) return idx;
+        if (r.bottom > 110 && r.top < (window.innerHeight || 800) - 40) return idx;
+      } else if (!document.getElementById('ex-qs') || !document.querySelector('#ex-qs .eqc')) {
+        return idx;
+      }
+    }
+    if (typeof QUIZ !== 'undefined' && typeof QUIZ._exCurrent === 'function') {
+      const cur = Number(QUIZ._exCurrent());
+      if (Number.isFinite(cur)) return Math.max(0, Math.min(maxIdx, cur));
+    }
+    return Math.max(0, Math.min(maxIdx, Number(S.quiz.idx) || 0));
+  },
+  syncQuestion(explicitIdx){
+    if (typeof S === 'undefined' || !S.quiz || !S.quiz.active || !Array.isArray(S.quiz.qs) || !S.quiz.qs.length) {
+      this._qIdx = null;
+      this._renderQuestion();
+      return;
+    }
+    const maxIdx = S.quiz.qs.length - 1;
+    if (explicitIdx !== undefined && explicitIdx !== null && Number.isFinite(Number(explicitIdx))) {
+      this._qIdx = Math.max(0, Math.min(maxIdx, Number(explicitIdx)));
+    } else {
+      this._qIdx = this._resolveQuestionIdx();
+    }
+    this._renderQuestion();
+  },
+  toggleQuestion(){
+    this._qCollapsed = !this._qCollapsed;
+    this._renderQuestion();
+    if (this.isOpen() && this._tab === 'sketch') {
+      requestAnimationFrame(() => { this._resizeCanvas(); this._redraw(); });
+    }
+  },
+  stepQuestion(delta){
+    if (typeof S === 'undefined' || !S.quiz || !S.quiz.active || !Array.isArray(S.quiz.qs) || !S.quiz.qs.length) return;
+    const step = delta > 0 ? 1 : -1;
+    if (S.quiz.mode !== 'exam') {
+      if (typeof QUIZ !== 'undefined' && typeof QUIZ.fcNav === 'function') QUIZ.fcNav(step);
+      return;
+    }
+    const vis = this._visibleIndices();
+    if (!vis.length) return;
+    const cur = (this._qIdx != null && vis.indexOf(this._qIdx) !== -1) ? this._qIdx : this._resolveQuestionIdx();
+    let pos = vis.indexOf(cur);
+    if (pos === -1) pos = 0;
+    const nextPos = Math.max(0, Math.min(vis.length - 1, pos + step));
+    const target = vis[nextPos];
+    this._qIdx = target;
+    S.quiz.idx = target;
+    const el = document.getElementById('eqc-' + target);
+    if (el && !el.hidden && el.scrollIntoView) {
+      try { el.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (_) {}
+    }
+    this._renderQuestion();
+    if (this.isOpen() && this._tab === 'sketch') {
+      requestAnimationFrame(() => { this._resizeCanvas(); this._redraw(); });
+    }
+  },
+  pickOption(qi, oi){
+    if (typeof S === 'undefined' || !S.quiz || !S.quiz.active || S.quiz.mode !== 'exam' || S.quiz.reviewOnly) return;
+    if (typeof QUIZ !== 'undefined' && typeof QUIZ.exAnswer === 'function') {
+      QUIZ.exAnswer(qi, oi);
+    }
+  },
+  _renderQuestion(){
+    const card = document.getElementById('rp-q-card');
+    if (!card) return;
+    if (typeof S === 'undefined' || !S.quiz || !S.quiz.active || !Array.isArray(S.quiz.qs) || !S.quiz.qs.length) {
+      card.hidden = true;
+      card.innerHTML = '';
+      return;
+    }
+    const maxIdx = S.quiz.qs.length - 1;
+    let qi = (this._qIdx != null && Number.isFinite(this._qIdx)) ? this._qIdx : this._resolveQuestionIdx();
+    if (qi < 0 || qi > maxIdx) qi = this._resolveQuestionIdx();
+    if (qi < 0 || !S.quiz.qs[qi]) {
+      card.hidden = true;
+      card.innerHTML = '';
+      return;
+    }
+    this._qIdx = qi;
+    const q = S.quiz.qs[qi];
+    const total = S.quiz.qs.length;
+    const vis = this._visibleIndices();
+    const visPos = vis.indexOf(qi);
+    const hasPrev = visPos > 0;
+    const hasNext = visPos !== -1 && visPos < vis.length - 1;
+    const savedAns = Array.isArray(S.quiz.ans) ? S.quiz.ans[qi] : null;
+    const hasAns = savedAns !== null && savedAns !== undefined;
+    const interactiveExam = S.quiz.mode === 'exam' && !S.quiz.reviewOnly;
+    const optsHtml = Array.isArray(q.options) && q.options.length
+      ? '<div class="rp-q-opts">' + q.options.map((opt, oi) => {
+          const sel = hasAns && savedAns === oi;
+          const letter = String.fromCharCode(65 + oi);
+          const cleanOpt = String(opt == null ? '' : opt).replace(/^[A-Ea-e][.)]\s*/, '');
+          if (interactiveExam) {
+            return '<button type="button" class="rp-q-opt' + (sel ? ' is-selected' : '') + '" data-on-click="ROUGHPAD.pickOption(' + qi + ',' + oi + ')" aria-pressed="' + sel + '">' +
+              '<span class="rp-q-opt-k">' + letter + '</span>' +
+              '<span class="rp-q-opt-v">' + esc(cleanOpt) + '</span>' +
+            '</button>';
+          }
+          return '<div class="rp-q-opt is-readonly' + (sel ? ' is-selected' : '') + '">' +
+            '<span class="rp-q-opt-k">' + letter + '</span>' +
+            '<span class="rp-q-opt-v">' + esc(cleanOpt) + '</span>' +
+          '</div>';
+        }).join('') + '</div>'
+      : '';
+    const imgHtml = (typeof qImgHtml === 'function') ? qImgHtml(q) : '';
+    const chapText = q.ch ? String(q.ch) : '';
+    card.hidden = false;
+    card.classList.toggle('is-collapsed', !!this._qCollapsed);
+    card.innerHTML =
+      '<div class="rp-q-head">' +
+        '<div class="rp-q-meta">' +
+          '<span class="rp-q-num mono">Q' + (qi + 1) + '/' + total + '</span>' +
+          (hasAns ? '<span class="rp-q-picked">' + esc(rpT('Selected')) + ': ' + String.fromCharCode(65 + savedAns) + '</span>' : '') +
+          (chapText ? '<span class="rp-q-ch">' + esc(chapText) + '</span>' : '') +
+        '</div>' +
+        '<div class="rp-q-ctrls">' +
+          '<button type="button" class="rp-q-nav-btn" data-on-click="ROUGHPAD.stepQuestion(-1)"' + (hasPrev ? '' : ' disabled') + ' aria-label="' + esc(rpT('Previous question')) + '" title="' + esc(rpT('Previous question')) + '"><i class="ph ph-caret-left"></i></button>' +
+          '<button type="button" class="rp-q-nav-btn" data-on-click="ROUGHPAD.stepQuestion(1)"' + (hasNext ? '' : ' disabled') + ' aria-label="' + esc(rpT('Next question')) + '" title="' + esc(rpT('Next question')) + '"><i class="ph ph-caret-right"></i></button>' +
+          '<button type="button" class="rp-q-toggle" data-on-click="ROUGHPAD.toggleQuestion()" aria-expanded="' + (!this._qCollapsed) + '">' +
+            esc(rpT(this._qCollapsed ? 'Show' : 'Hide')) + ' <i class="ph ph-caret-' + (this._qCollapsed ? 'down' : 'up') + '"></i>' +
+          '</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="rp-q-body"' + (this._qCollapsed ? ' hidden' : '') + '>' +
+        '<div class="rp-q-stem">' + esc(q.q || '') + '</div>' +
+        imgHtml +
+        optsHtml +
+      '</div>';
+    if (typeof renderMath === 'function') renderMath(card);
+    if (typeof wireQImgRetries === 'function') wireQImgRetries(card);
+  },
   open(){
     const bg = this._ensureBox();
     bg.hidden = false;
+    this.syncQuestion();
     requestAnimationFrame(() => {
       bg.classList.add('show');
       this._resizeCanvas();

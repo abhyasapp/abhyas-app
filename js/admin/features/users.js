@@ -112,6 +112,7 @@ const USERS = {
     tb.innerHTML = page.map(u => {
       const st = u.status || 'trial';
       const un = escAttrJs(u.username);
+      const canQuickVerify = canManage && (st === 'trial' || st === 'expired' || st === 'payment_pending') && !u.permanentAccess;
       return '<tr class="' + (this.selected.has(u.username) ? 'selected' : '') + '">' +
         '<td class="td-check"><input type="checkbox"' + (this.selected.has(u.username) ? ' checked' : '') +
           ' data-on-click="USERS.toggle(\'' + un + '\', event)" aria-label="Select ' + esc(u.username) + '"></td>' +
@@ -125,6 +126,7 @@ const USERS = {
         '<td data-label="Joined"><span title="' + esc(fullTime(u.createdAt)) + '">' + relTime(u.createdAt) + '</span></td>' +
         '<td data-label="Access" class="t-foot">' + esc(this.accessLabel(u)) + '</td>' +
         '<td class="td-actions"><div class="row-actions">' +
+          (canQuickVerify ? '<button class="icon-btn sm verify-paid-btn" data-on-click="USERS.quickVerify(\'' + un + '\')" aria-label="Verify paid access for ' + esc(u.username) + '" title="Verify Paid"><i class="ph ph-check-circle"></i></button>' : '') +
           '<button class="icon-btn sm" data-on-click="USERS.view(\'' + un + '\')" aria-label="Open ' + esc(u.username) + '" title="Open"><i class="ph ph-arrow-right"></i></button>' +
           (canManage ? '<button class="icon-btn sm" data-on-click="USERS.edit(\'' + un + '\')" aria-label="Edit ' + esc(u.username) + '" title="Edit"><i class="ph ph-pencil-simple"></i></button>' : ADMIN.lockedBtn('users_manage', 'Edit')) +
           (canManage ? '<button class="icon-btn sm danger" data-on-click="USERS.del(\'' + un + '\')" aria-label="Delete ' + esc(u.username) + '" title="Delete"><i class="ph ph-trash"></i></button>' : ADMIN.lockedBtn('users_manage', 'Delete')) +
@@ -210,6 +212,110 @@ const USERS = {
     BUSY.stop();
     this.selected.clear();
     ADMIN.refresh(['stats','users']);
+  },
+  async bulkVerifyPaid(duration){
+    if (!this.selected.size) return;
+    const dur = duration === 'year' ? 'year' : 'permanent';
+    const usernames = [...this.selected];
+    const pendingSet = new Set(
+      (ADMIN.data.payments || []).filter(p => p && p.status === 'pending').map(p => p.username)
+    );
+    const withPay = usernames.filter(u => pendingSet.has(u));
+    const withoutPay = usernames.filter(u => !pendingSet.has(u));
+    const ok = await CONFIRM.ask({
+      title: 'Verify Paid access',
+      body: 'Grant <b>' + (dur === 'year' ? '1-year' : 'permanent') + ' Paid Verified (Unlimited)</b> access to <b>' +
+        plural(usernames.length, 'student') + '</b>' +
+        (withPay.length ? ' (verifies ' + plural(withPay.length, 'pending transfer') + ')' : '') + '?',
+      confirmText: 'Verify Paid'
+    });
+    if (!ok) return;
+    BUSY.start();
+    let good = 0, bad = 0;
+    try {
+      if (withPay.length) {
+        const payRes = await ADMIN.post('adminReviewPaymentsBatch', {
+          usernames: JSON.stringify(withPay),
+          status: 'verified',
+          rejectionReason: ''
+        });
+        if (payRes && payRes.success && Array.isArray(payRes.results)) {
+          good += payRes.results.filter(r => r && r.success).length;
+          bad += payRes.results.filter(r => !r || !r.success).length;
+        } else if (payRes && payRes.success) {
+          good += withPay.length;
+        } else {
+          bad += withPay.length;
+        }
+        if (dur === 'year') {
+          await ADMIN.post('adminGrantAccessBatch', { usernames: JSON.stringify(withPay), duration: 'year' }).catch(() => null);
+        }
+      }
+      if (withoutPay.length) {
+        const grRes = await ADMIN.post('adminGrantAccessBatch', { usernames: JSON.stringify(withoutPay), duration: dur });
+        if (grRes && grRes.success && Array.isArray(grRes.results)) {
+          good += grRes.results.filter(r => r && r.success).length;
+          bad += grRes.results.filter(r => !r || !r.success).length;
+        } else if (grRes && grRes.success) {
+          good += withoutPay.length;
+        } else {
+          bad += withoutPay.length;
+        }
+      }
+      TOAST.show(good + ' verified paid' + (bad ? ', ' + bad + ' failed' : ''), bad ? 'warning' : 'success');
+    } catch (e) { TOAST.show(e.message || 'Bulk verification failed.', 'error'); }
+    BUSY.stop();
+    this.selected.clear();
+    this.updateBulkBar();
+    ADMIN.refresh(['stats', 'users', 'payments']);
+  },
+  async bulkExtendTrial(days){
+    if (!this.selected.size) return;
+    const addDays = Math.max(1, Math.round(Number(days) || 7));
+    const usernames = [...this.selected];
+    const ok = await CONFIRM.ask({
+      title: 'Extend trial (+' + addDays + 'd)',
+      body: 'Extend free trial access by <b>+' + addDays + ' days</b> for <b>' + plural(usernames.length, 'student') + '</b>?',
+      confirmText: 'Extend +' + addDays + 'd'
+    });
+    if (!ok) return;
+    BUSY.start();
+    const now = Date.now();
+    let good = 0, bad = 0;
+    try {
+      for (let i = 0; i < usernames.length; i += 5) {
+        const chunk = usernames.slice(i, i + 5);
+        await Promise.all(chunk.map(async un => {
+          const u = (ADMIN.data.users || []).find(x => x.username === un) || { username: un };
+          const curExp = u.trialExpiresAt ? new Date(u.trialExpiresAt).getTime() : 0;
+          const base = Math.max(now, isFinite(curExp) ? curExp : 0);
+          const nextIso = new Date(base + addDays * 86400000).toISOString();
+          const res = await ADMIN.post('adminUpdateUser', {
+            username: un,
+            name: u.name || '',
+            email: u.email || '',
+            mobile: u.mobile || '',
+            status: 'trial',
+            permanentAccess: false,
+            trialExpiresAt: nextIso,
+            extendTrialDays: addDays
+          });
+          if (res && res.success) {
+            good++;
+            u.status = 'trial';
+            u.permanentAccess = false;
+            u.trialExpiresAt = nextIso;
+          } else {
+            bad++;
+          }
+        }));
+      }
+      TOAST.show('Trial extended +' + addDays + 'd for ' + good + (bad ? ', ' + bad + ' failed' : ''), bad ? 'warning' : 'success');
+    } catch (e) { TOAST.show(e.message || 'Could not extend trials.', 'error'); }
+    BUSY.stop();
+    this.selected.clear();
+    this.updateBulkBar();
+    ADMIN.refresh(['stats', 'users']);
   },
   async bulkDelete(){
     if (!this.selected.size) return;
@@ -505,6 +611,70 @@ const USERS = {
       ADMIN.refresh(['stats','users']);
     } catch(e){ TOAST.show(e.message, 'error'); }
     if (btn) btn.classList.remove('loading');
+  },
+
+  quickVerify(username){
+    const u = (ADMIN.data.users || []).find(x => x.username === username);
+    if (!u) return;
+    const un = escAttrJs(username);
+    const pay = (ADMIN.data.payments || []).find(p => p.username === username);
+    const st = u.status || 'trial';
+    MODAL.sheet('Verify Paid Access — ' + (u.name || u.username),
+      '<div class="flex center g3 mb4">' +
+        '<span class="avatar lg">' + esc(initials(u.name || u.username)) + '</span>' +
+        '<div><div class="t-t3">' + esc(u.name || u.username) + '</div>' +
+        '<div class="t-cap mono">' + esc(u.username) + '</div></div>' +
+        '<span style="margin-left:auto">' + badge(st) + '</span>' +
+      '</div>' +
+      '<div class="banner banner-info mb3"><i class="ph ph-sparkle"></i><span>Upgrades <b>' + esc(statusLabel(st)) + '</b> to <b>Paid Verified (Unlimited)</b> — unlocks every chapter, weekly &amp; 100-mark written exams, solved Q&amp;As, offline packs, and full 60-day sprint.</span></div>' +
+      (pay
+        ? '<div class="panel" style="margin:0 0 var(--sp-4);background:var(--bg-grouped);border:none">' +
+            '<dl class="dl">' +
+              '<div><dt>Payment TX</dt><dd class="mono">' + (esc(pay.txId) || '—') + '</dd></div>' +
+              '<div><dt>Payment status</dt><dd>' + badge(pay.status || 'pending') + '</dd></div>' +
+              (pay.remarks ? '<div><dt>Remarks</dt><dd>' + esc(pay.remarks) + '</dd></div>' : '') +
+            '</dl>' +
+            (pay.screenshotUrl && pay.screenshotUrl.startsWith('http')
+              ? '<button class="btn btn-secondary btn-sm mt3" data-on-click="ADMIN.downloadScreenshot(\'' + escAttrJs(pay.screenshotUrl) + '\',\'' + un + '_payment.png\')"><i class="ph ph-download-simple"></i> Download screenshot</button>'
+              : '') +
+          '</div>'
+        : '<p class="t-foot mb4">No payment transfer on record — verifying now grants Paid Verified (Unlimited) access directly.</p>') +
+      '<div class="flex g2 wrap mt4">' +
+        '<button type="button" class="btn btn-quiet" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button type="button" class="btn btn-secondary" id="qv-year" style="flex:1" data-on-click="USERS._confirmQuickVerify(\'' + un + '\',\'year\')"><i class="ph ph-calendar"></i> One Year (Paid)</button>' +
+        '<button type="button" class="btn btn-primary" id="qv-perm" style="flex:1" data-on-click="USERS._confirmQuickVerify(\'' + un + '\',\'permanent\')"><i class="ph ph-infinity"></i> Permanent (Paid)</button>' +
+      '</div>');
+  },
+
+  async _confirmQuickVerify(username, duration){
+    const dur = duration === 'year' ? 'year' : 'permanent';
+    const bPerm = $('qv-perm'), bYear = $('qv-year');
+    if (bPerm) bPerm.disabled = true;
+    if (bYear) bYear.disabled = true;
+    const pendingPay = (ADMIN.data.payments || []).find(p => p.username === username && p.status === 'pending');
+    BUSY.start();
+    try {
+      if (pendingPay) {
+        const rev = await ADMIN.post('adminReviewPayment', { username, status: 'verified', rejectionReason: '' });
+        if (!rev || !rev.success) throw new Error((rev && rev.error) || 'Could not verify payment.');
+        if (dur === 'year') {
+          const gr = await ADMIN.post('adminGrantAccess', { username, duration: 'year' });
+          if (!gr || !gr.success) throw new Error((gr && gr.error) || 'Payment verified, but one-year access could not be granted.');
+        }
+      } else {
+        const gr = await ADMIN.post('adminGrantAccess', { username, duration: dur });
+        if (!gr || !gr.success) throw new Error((gr && gr.error) || 'Could not grant paid access.');
+      }
+      MODAL.close('sheet');
+      MODAL.close('user');
+      TOAST.show(username + ' verified — ' + (dur === 'year' ? '1-year' : 'permanent') + ' paid access active', 'success');
+      ADMIN.refresh(['stats', 'users', 'payments']);
+    } catch (e) {
+      if (bPerm) bPerm.disabled = false;
+      if (bYear) bYear.disabled = false;
+      TOAST.show(e.message, 'error');
+    }
+    BUSY.stop();
   },
 
   async grantAccess(username, duration){

@@ -3,7 +3,7 @@
 const LOKSEWA_NEGATIVE = 0.2;
 
 function isLoksewaFormat(scope) {
-  return !!(scope && (scope.weeklyId || scope.loksewaMock || scope.hourlySprint));
+  return !!(scope && (scope.weeklyId || scope.loksewaMock || scope.hourlySprint || scope.simulateNegative));
 }
 
 /* The usual Loksewa pass mark. */
@@ -313,7 +313,62 @@ function partitionDailyPaperQuestions(qs) {
   return { questions, sections };
 }
 
+const READINESS_TRACKS = Object.freeze({
+  koshi: Object.freeze({
+    id: 'koshi',
+    label: 'Koshi (90 L7 + 10 GK)',
+    shortLabel: 'Koshi',
+    title: 'Koshi Paper I projection',
+    passMark: 40,
+    parts: Object.freeze([
+      Object.freeze({ key: 'tech', label: 'Tech', marks: 90 }),
+      Object.freeze({ key: 'gk', label: 'GK', marks: 10 })
+    ])
+  }),
+  sangh: Object.freeze({
+    id: 'sangh',
+    label: 'Sangh Federal (70 L7 + 15 GK + 15 IQ)',
+    shortLabel: 'Sangh',
+    title: 'Sangh Paper I projection',
+    passMark: 40,
+    parts: Object.freeze([
+      Object.freeze({ key: 'gk', label: 'GK', marks: 15 }),
+      Object.freeze({ key: 'iq', label: 'IQ', marks: 15 }),
+      Object.freeze({ key: 'tech', label: 'Tech', marks: 70 })
+    ])
+  }),
+  gandaki: Object.freeze({
+    id: 'gandaki',
+    label: 'Gandaki (25 GK + 25 IQ + 50 L7)',
+    shortLabel: 'Gandaki',
+    title: 'Gandaki Paper I projection',
+    passMark: 40,
+    parts: Object.freeze([
+      Object.freeze({ key: 'gk', label: 'GK', marks: 25 }),
+      Object.freeze({ key: 'iq', label: 'IQ', marks: 25 }),
+      Object.freeze({ key: 'tech', label: 'Tech', marks: 50 })
+    ])
+  })
+});
+
+const READINESS_TRACK_KEY = 'abhyas_readiness_track';
+function getReadinessTrack() {
+  try {
+    const v = String(localStorage.getItem(READINESS_TRACK_KEY) || '').toLowerCase();
+    if (READINESS_TRACKS[v]) return v;
+  } catch (e) { /* storage optional */ }
+  return 'gandaki';
+}
+function setReadinessTrack(track) {
+  const next = READINESS_TRACKS[track] ? track : 'gandaki';
+  try { localStorage.setItem(READINESS_TRACK_KEY, next); } catch (e) { /* storage optional */ }
+  return next;
+}
+
 window.GANDAKI_SYLLABUS            = GANDAKI_SYLLABUS;
+window.READINESS_TRACKS            = READINESS_TRACKS;
+window.getReadinessTrack           = getReadinessTrack;
+window.setReadinessTrack           = setReadinessTrack;
 window.LEVEL7_TOPIC_MARKS          = LEVEL7_TOPIC_MARKS;
 window.loksewaTopicMatch           = loksewaTopicMatch;
 window.normalizeLoksewaScheme      = normalizeLoksewaScheme;

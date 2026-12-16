@@ -7,13 +7,6 @@ import { ROOT } from './helpers/load-globals.js';
 const FILE_A = JSON.stringify({ chapter: 'Estimating', questions: [{ q: 'Q one', options: ['a', 'b'], correct: 0 }] });
 const FILE_B = JSON.stringify({ chapter: 'Concrete', questions: [{ q: 'Q two', options: ['a', 'b'], correct: 1 }] });
 
-const INDEX = {
-  topics: [
-    { subject: 'GK', chapter: 'Geography', chapter_id: 1, count: 108, file: 'exametix\\topics\\ch1__gk_geo_id1.json' },
-    { subject: 'Technical', chapter: 'Concrete', chapter_id: 191, count: 836, file: 'exametix\\topics\\ch191__concrete_id191.json' }
-  ]
-};
-
 describe('Open a file — computer source', () => {
   let p;
   beforeAll(async () => { p = await bootPage(ROOT, 'user.html', { fetchReply: () => '[]' }); }, 120000);

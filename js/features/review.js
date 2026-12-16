@@ -430,8 +430,10 @@ const REV = {
             const r = q._reason || (q._misconception ? 'careless' : '');
             return `<select class="sel-c" style="margin-top:.4rem;font-size:.7rem;padding:.25rem .4rem;width:auto" data-on-change='WRONGBY.setReason(${uidJson}, this.value)'>
               <option value="">Why did I miss this?</option>
-              <option value="careless" ${r === 'careless' ? 'selected' : ''}>Careless</option>
               <option value="concept"  ${r === 'concept'  ? 'selected' : ''}>Concept gap</option>
+              <option value="formula"  ${r === 'formula'  ? 'selected' : ''}>Formula / Unit</option>
+              <option value="careless" ${r === 'careless' ? 'selected' : ''}>Careless</option>
+              <option value="time"     ${r === 'time'     ? 'selected' : ''}>Time pressure</option>
             </select>`;
           })() : '';
           

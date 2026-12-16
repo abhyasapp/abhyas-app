@@ -357,6 +357,10 @@ window.OBJ_QNA = {
   _notes: [],
   _qnaPacks: [],
   _packCache: {},
+  _previewPacks: new Set(),
+  _previewLimits: new Map(),
+  _revealedPackAnswers: new Map(),
+  _loadingPacks: new Set(),
   _lastFiltered: [],
   _sessionQs: [],
   _sessionLabel: '',
@@ -643,9 +647,9 @@ window.OBJ_QNA = {
     if (!item || typeof S === 'undefined') return;
     if (!Array.isArray(S.bk)) S.bk = [];
     const q = item.rawQ;
-    let idx = -1;
-    if (typeof QKEY !== 'undefined' && QKEY.indexOf) idx = QKEY.indexOf(S.bk, q);
-    else idx = S.bk.findIndex(x => x && (x.uid === q.uid || (q.qid && x.qid === q.qid)));
+    const idx = (typeof QKEY !== 'undefined' && QKEY.indexOf)
+      ? QKEY.indexOf(S.bk, q)
+      : S.bk.findIndex(x => x && (x.uid === q.uid || (q.qid && x.qid === q.qid)));
     if (idx >= 0) {
       S.bk.splice(idx, 1);
       if (typeof toast === 'function') toast(this._t('Removed from saved questions'));
@@ -911,6 +915,167 @@ window.OBJ_QNA = {
     '</div>';
   },
 
+  _findPack(id){
+    const pid = String(id || '');
+    if (!pid) return null;
+    let pack = (this._qnaPacks || []).find(p => p && p.id === pid) || null;
+    if (!pack) {
+      this._syncNotes();
+      pack = (this._qnaPacks || []).find(p => p && p.id === pid) || null;
+    }
+    return pack;
+  },
+
+  async _loadPackQuestions(pack){
+    if (!pack || !pack.id) return [];
+    let qs = Array.isArray(pack.items) && pack.items.length ? pack.items : this._packCache[pack.id];
+    if (Array.isArray(qs) && qs.length) {
+      pack.items = qs;
+      return qs;
+    }
+    let base64 = '';
+    try {
+      if (typeof QDB !== 'undefined' && typeof QDB.get === 'function') {
+        const hit = await QDB.get('studydoc:' + pack.id);
+        if (hit && hit.base64) base64 = hit.base64;
+      }
+    } catch (e) { /* ignore cache miss */ }
+    if (!base64 && typeof STUDYDOCS !== 'undefined' && STUDYDOCS._fetchStudyPdf && pack.doc) {
+      try {
+        const res = await STUDYDOCS._fetchStudyPdf(pack.doc);
+        if (res && res.base64) {
+          base64 = res.base64;
+          if (typeof STUDYDOCS._cacheSet === 'function') STUDYDOCS._cacheSet(pack.doc, res);
+        }
+      } catch (e) { /* ignore network failure */ }
+    }
+    if (base64 && typeof abhyasExtractPayloadFromPdfBase64 === 'function') {
+      const parsed = abhyasExtractPayloadFromPdfBase64(base64);
+      if (parsed && parsed.ok && parsed.data && Array.isArray(parsed.data.questions)) {
+        qs = parsed.data.questions
+          .filter(q => q && q.q)
+          .map((q, qi) => Object.assign({ uid: 'objq_' + pack.id + '_' + qi }, q));
+      }
+    }
+    qs = Array.isArray(qs) ? qs : [];
+    if (qs.length) {
+      this._packCache[pack.id] = qs;
+      pack.items = qs;
+    }
+    return qs;
+  },
+
+  _refreshPackViews(){
+    try {
+      if (typeof STUDYDOCS !== 'undefined' && typeof STUDYDOCS.render === 'function' && $('studydocs-body')) {
+        STUDYDOCS.render();
+      }
+    } catch (e) { /* noop */ }
+  },
+
+  async togglePackPreview(id){
+    const pid = String(id || '');
+    if (!pid) return;
+    if (this._previewPacks.has(pid)) {
+      this._previewPacks.delete(pid);
+      this._refreshPackViews();
+      return;
+    }
+    if (typeof ACCESS_GATE !== 'undefined' && typeof ACCESS_GATE.canOpenStudyDoc === 'function') {
+      if (!ACCESS_GATE.canOpenStudyDoc(pid)) {
+        ACCESS_GATE.promptUpgrade('Free trial allows up to ' + ACCESS_GATE.FREE_STUDY_PDFS + ' study PDFs / solved Q&As. Upgrade for unlimited access.');
+        return;
+      }
+      ACCESS_GATE.recordStudyOpen(pid);
+    }
+    this._previewPacks.add(pid);
+    const pack = this._findPack(pid);
+    if (!pack) { this._refreshPackViews(); return; }
+    const hasCached = (Array.isArray(pack.items) && pack.items.length) || (Array.isArray(this._packCache[pid]) && this._packCache[pid].length);
+    if (!hasCached) {
+      this._loadingPacks.add(pid);
+      this._refreshPackViews();
+      try {
+        await this._loadPackQuestions(pack);
+      } finally {
+        this._loadingPacks.delete(pid);
+      }
+    }
+    this._refreshPackViews();
+  },
+
+  showAllPackPreview(id){
+    const pid = String(id || '');
+    if (!pid) return;
+    this._previewLimits.set(pid, Infinity);
+    this._refreshPackViews();
+  },
+
+  togglePackAnswer(packId, qi){
+    const pid = String(packId || '');
+    const idx = Number(qi);
+    if (!pid || !Number.isFinite(idx)) return;
+    let set = this._revealedPackAnswers.get(pid);
+    if (!set) {
+      set = new Set();
+      this._revealedPackAnswers.set(pid, set);
+    }
+    if (set.has(idx)) set.delete(idx); else set.add(idx);
+    this._refreshPackViews();
+  },
+
+  _renderPackPreviewHtml(p){
+    const pid = String(p.id || '');
+    const idJs = escAttrJs(pid);
+    if (this._loadingPacks.has(pid)) {
+      return '<div class="objq-prev"><div class="objq-prev-empty t-foot">' + esc(this._t('Loading MCQ preview…')) + '</div></div>';
+    }
+    const qs = (Array.isArray(p.items) && p.items.length) ? p.items : (this._packCache[pid] || []);
+    if (!qs.length) {
+      return '<div class="objq-prev"><div class="objq-prev-empty t-foot">' +
+        esc(this._t('Scanned PDF MCQ pack — tap Read PDF to view pages.')) + '</div></div>';
+    }
+    const limit = this._previewLimits.get(pid) || 5;
+    const shown = qs.slice(0, limit);
+    const revSet = this._revealedPackAnswers.get(pid) || new Set();
+    const rowsHtml = shown.map((q, qi) => {
+      const opts = Array.isArray(q.options) ? q.options : [];
+      const corrIdx = this._correctIdx(q);
+      const isRev = revSet.has(qi);
+      const optsHtml = opts.length
+        ? '<ul class="oqna-opts objq-prev-opts">' + opts.map((opt, oi) => {
+            const ok = isRev && oi === corrIdx;
+            return '<li class="oqna-opt' + (ok ? ' is-correct' : '') + '">' +
+              '<span class="oqna-let">' + String.fromCharCode(65 + oi) + '.</span>' +
+              '<span>' + esc(opt) + '</span>' +
+              (ok ? '<i class="ph ph-check-circle" aria-hidden="true"></i>' : '') +
+            '</li>';
+          }).join('') + '</ul>'
+        : '';
+      const explHtml = (isRev && q.explanation)
+        ? '<div class="oqna-expl">' + esc(q.explanation) + '</div>'
+        : '';
+      return '<div class="objq-prev-item">' +
+        '<div class="objq-prev-q"><span class="objq-prev-n">' + (qi + 1) + '.</span><span>' + esc(q.q) + '</span></div>' +
+        optsHtml +
+        explHtml +
+        '<div class="objq-prev-acts">' +
+          '<button type="button" class="btn btn-sm btn-quiet" aria-pressed="' + isRev + '" data-on-click="OBJ_QNA.togglePackAnswer(\'' + idJs + '\',' + qi + ')">' +
+            '<i class="ph ph-' + (isRev ? 'eye-slash' : 'eye') + '"></i> ' + esc(this._t(isRev ? 'Hide answer' : 'Check answer')) +
+          '</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="OBJ_QNA.practisePackFrom(\'' + idJs + '\',' + qi + ',\'flashcard\')">' +
+            '<i class="ph ph-play"></i> ' + esc(this._t('Practise from here')) +
+          '</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+    const moreBtn = qs.length > shown.length
+      ? '<div class="objq-prev-more"><button type="button" class="btn btn-sm btn-quiet" data-on-click="OBJ_QNA.showAllPackPreview(\'' + idJs + '\')">' +
+          esc(this._t('Show all {n} MCQs', { n: qs.length })) + '</button></div>'
+      : '';
+    return '<div class="objq-prev">' + rowsHtml + moreBtn + '</div>';
+  },
+
   _renderPacksHtml(packs){
     if (!packs || !packs.length) return '';
     return '<div class="oqna-notes-sec">' +
@@ -919,16 +1084,24 @@ window.OBJ_QNA = {
       '</div>' +
       '<div class="oqna-notes-list">' + packs.map(p => {
         const meta = [p.lvLabel, p.chapterName, p.topic ? p.topicName : ''].filter(Boolean).join(' · ');
-        const qBadge = p.qCount ? (p.qCount + ' MCQs') : (Array.isArray(p.items) && p.items.length ? (p.items.length + ' MCQs') : 'MCQ Pack');
-        return '<article class="card oqna-note-card">' +
-          '<div class="oqna-meta">' + esc(meta) + ' · ' + esc(qBadge) + '</div>' +
+        const qs = (Array.isArray(p.items) && p.items.length) ? p.items : (this._packCache[p.id] || []);
+        const qBadge = p.qCount ? (p.qCount + ' MCQs') : (qs.length ? (qs.length + ' MCQs') : 'MCQ Pack');
+        const cached = (typeof STUDYDOCS !== 'undefined' && STUDYDOCS._isCached) ? STUDYDOCS._isCached(p.doc || p) : false;
+        const isOpen = this._previewPacks.has(p.id);
+        const idJs = escAttrJs(p.id);
+        return '<article class="card oqna-note-card objq-pack-card">' +
+          '<div class="oqna-meta">' + esc(meta) + ' · ' + esc(qBadge) + (cached ? ' · ' + esc(this._t('Offline ready')) : '') + '</div>' +
           '<div class="oqna-note-t"><i class="ph ph-list-checks"></i> ' + esc(p.title) + '</div>' +
           (p.note ? '<div class="oqna-expl">' + esc(p.note) + '</div>' : '') +
           '<div class="oqna-foot">' +
-            '<button type="button" class="btn btn-sm btn-solid" data-on-click="OBJ_QNA.practisePack(\'' + escAttrJs(p.id) + '\',\'flashcard\')"><i class="ph ph-play"></i> ' + esc(this._t('Practise pack')) + '</button>' +
-            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="OBJ_QNA.practisePack(\'' + escAttrJs(p.id) + '\',\'exam\')"><i class="ph ph-timer"></i> ' + esc(this._t('Timed test')) + '</button>' +
-            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="STUDYDOCS.open(\'' + escAttrJs(p.id) + '\')"><i class="ph ph-file-pdf"></i> ' + esc(this._t('Read PDF')) + '</button>' +
+            '<button type="button" class="btn btn-sm btn-quiet' + (isOpen ? ' is-open' : '') + '" aria-expanded="' + isOpen + '" data-on-click="OBJ_QNA.togglePackPreview(\'' + idJs + '\')">' +
+              '<i class="ph ph-' + (isOpen ? 'caret-up' : 'list-magnifying-glass') + '"></i> ' + esc(this._t(isOpen ? 'Hide preview' : 'Preview MCQs')) +
+            '</button>' +
+            '<button type="button" class="btn btn-sm btn-solid" data-on-click="OBJ_QNA.practisePack(\'' + idJs + '\',\'flashcard\')"><i class="ph ph-play"></i> ' + esc(this._t('Practise pack')) + '</button>' +
+            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="OBJ_QNA.practisePack(\'' + idJs + '\',\'exam\')"><i class="ph ph-timer"></i> ' + esc(this._t('Timed test')) + '</button>' +
+            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="STUDYDOCS.open(\'' + idJs + '\')"><i class="ph ph-file-pdf"></i> ' + esc(this._t('Read PDF')) + '</button>' +
           '</div>' +
+          (isOpen ? this._renderPackPreviewHtml(p) : '') +
         '</article>';
       }).join('') + '</div>' +
     '</div>';
@@ -966,7 +1139,6 @@ window.OBJ_QNA = {
     if (!box) return;
     this._syncNotes();
     this._items = [];
-    this._qnaPacks = [];
 
     const notes = this._filteredNotes();
     const notesHtml = this._renderNotesHtml(notes);
@@ -1021,44 +1193,37 @@ window.OBJ_QNA = {
   },
 
   async practisePack(id, mode){
+    return this.practisePackFrom(id, 0, mode);
+  },
+
+  async practisePackFrom(id, startIdx, mode){
     if (typeof QUIZ === 'undefined' || typeof QUIZ.startWith !== 'function') return;
-    const pack = (this._qnaPacks || []).find(p => p.id === id);
+    const pack = this._findPack(id);
     if (!pack) return;
     let qs = Array.isArray(pack.items) && pack.items.length ? pack.items : this._packCache[pack.id];
     if (!qs || !qs.length) {
-      if (typeof STUDYDOCS === 'undefined' || !STUDYDOCS._fetchStudyPdf || !pack.doc) {
-        if (typeof toast === 'function') toast(this._t('Connect once to load this pack.'));
-        return;
-      }
+      if (typeof QUIZ._showLoader === 'function') QUIZ._showLoader(this._t('Loading pack…'));
       try {
-        QUIZ._showLoader(this._t('Loading pack…'));
-        const res = await STUDYDOCS._fetchStudyPdf(pack.doc);
-        if (res && res.base64 && typeof STUDYDOCS._cacheSet === 'function') STUDYDOCS._cacheSet(pack.doc, res);
-        const parsed = res && res.base64 && typeof abhyasExtractPayloadFromPdfBase64 === 'function'
-          ? abhyasExtractPayloadFromPdfBase64(res.base64) : null;
-        qs = (parsed && parsed.ok && parsed.data && Array.isArray(parsed.data.questions))
-          ? parsed.data.questions.map((q, qi) => Object.assign({ uid: 'objq_' + pack.id + '_' + qi }, q))
-          : [];
-        if (qs.length) {
-          this._packCache[pack.id] = qs;
-          pack.items = qs;
-        }
+        qs = await this._loadPackQuestions(pack);
       } catch (e) {
         qs = [];
       } finally {
-        QUIZ._hideLoader();
+        if (typeof QUIZ._hideLoader === 'function') QUIZ._hideLoader();
       }
     }
     if (!qs || !qs.length) {
       if (typeof STUDYDOCS !== 'undefined' && STUDYDOCS.open) STUDYDOCS.open(pack.id);
       return;
     }
+    const offset = Math.max(0, Math.min(Number(startIdx) || 0, qs.length - 1));
+    const ordered = offset > 0 ? qs.slice(offset).concat(qs.slice(0, offset)) : qs.slice();
     const quizMode = mode === 'exam' ? 'exam' : 'flashcard';
-    QUIZ.startWith(qs, quizMode, pack.title || pack.chapterName, {
+    QUIZ.startWith(ordered, quizMode, pack.title || pack.chapterName, {
       lv: pack.lv,
       ch: pack.ch,
       sub: pack.topicName !== 'General' ? pack.topicName : '',
-      sessionKind: 'drill'
+      sessionKind: 'drill',
+      preserveOrder: true
     });
   },
 

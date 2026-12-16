@@ -184,6 +184,23 @@
       if (inp && this._tab !== 'note' && this._tab !== 'objqna') setTimeout(() => inp.focus(), 60);
     },
 
+    matchForQuestion(q, chLabel) {
+      if (!q) return null;
+      const text = [chLabel, q.q, q.explanation].filter(Boolean).join(' ');
+      if (!text) return null;
+      const hit = CAT_HINTS.find(h => h.re.test(text));
+      if (hit) {
+        const count = BANK.filter(f => f.cat === hit.cat).length;
+        return { cat: hit.cat, count };
+      }
+      return null;
+    },
+
+    openForCategory(cat, opts) {
+      this._cat = cat || 'All';
+      this.open('formulas', Object.assign({ keepCat: true }, opts || {}));
+    },
+
     openForResult(i, tab) {
       const q = (typeof S !== 'undefined' && S.quiz && Array.isArray(S.quiz.qs)) ? S.quiz.qs[i] : null;
       this.open(tab || 'formulas', { q: q, resIdx: i, keepTab: !!tab });
@@ -324,36 +341,33 @@
       const isResults = this._isResultsShown();
       const isAnswered = isResults || (typeof S !== 'undefined' && S.quiz && Array.isArray(S.quiz.ans) && S.quiz.ans[S.quiz.idx] != null);
 
-      let curHtml = '';
-      if (q) {
-        const opts = Array.isArray(q.options) ? q.options : [];
-        const ci = opts.findIndex((o, j) => (typeof isOk === 'function' ? isOk(j, q.correct) : String(j) === String(q.correct)));
-        const ansLine = isAnswered && ci >= 0
-          ? '<div class="fd-ctx-hint" style="margin-top:8px"><span><b>Answer:</b> ' + String.fromCharCode(65 + ci) + '. ' + esc(String(opts[ci])) + '</span></div>'
-          : (!isAnswered ? '<div class="fd-note" style="margin-top:6px">Submit or reveal an answer in Practice to unlock the full worked solution here, or open Objective Notes to study solutions directly.</div>' : '');
-        const explHtml = isAnswered && q.explanation
-          ? '<div class="fd-note" style="margin-top:8px"><b>Worked solution:</b> ' + esc(String(q.explanation)) + '</div>'
-          : (isAnswered ? '<div class="fd-note" style="margin-top:8px">No explanation recorded for this question yet.</div>' : '');
-        curHtml =
-          '<div class="fd-card is-pinned">' +
-            '<span class="fd-cat">' + esc(chLbl || 'Active MCQ') + '</span>' +
-            '<div class="fd-card-title">' + esc(String(q.q || '')) + '</div>' +
-            ansLine +
-            explHtml +
-            '<div class="bg" style="margin-top:10px">' +
-              '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openObjLibrary()"><i class="ph ph-books"></i> Open in Objective Notes</button>' +
-            '</div>' +
-          '</div>';
-      } else {
-        curHtml =
-          '<div class="fd-card">' +
+      const curHtml = q
+        ? (() => {
+            const opts = Array.isArray(q.options) ? q.options : [];
+            const ci = opts.findIndex((o, j) => (typeof isOk === 'function' ? isOk(j, q.correct) : String(j) === String(q.correct)));
+            const ansLine = isAnswered && ci >= 0
+              ? '<div class="fd-ctx-hint" style="margin-top:8px"><span><b>Answer:</b> ' + String.fromCharCode(65 + ci) + '. ' + esc(String(opts[ci])) + '</span></div>'
+              : (!isAnswered ? '<div class="fd-note" style="margin-top:6px">Submit or reveal an answer in Practice to unlock the full worked solution here, or open Objective Notes to study solutions directly.</div>' : '');
+            const explHtml = isAnswered && q.explanation
+              ? '<div class="fd-note" style="margin-top:8px"><b>Worked solution:</b> ' + esc(String(q.explanation)) + '</div>'
+              : (isAnswered ? '<div class="fd-note" style="margin-top:8px">No explanation recorded for this question yet.</div>' : '');
+            return '<div class="fd-card is-pinned">' +
+              '<span class="fd-cat">' + esc(chLbl || 'Active MCQ') + '</span>' +
+              '<div class="fd-card-title">' + esc(String(q.q || '')) + '</div>' +
+              ansLine +
+              explHtml +
+              '<div class="bg" style="margin-top:10px">' +
+                '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openObjLibrary()"><i class="ph ph-books"></i> Open in Objective Notes</button>' +
+              '</div>' +
+            '</div>';
+          })()
+        : '<div class="fd-card">' +
             '<div class="fd-card-title">Objective Worked Q&amp;As</div>' +
             '<div class="fd-note">Browse worked MCQ questions, worked explanations, and practice sets directly in Study library.</div>' +
             '<div class="bg" style="margin-top:10px">' +
               '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openObjLibrary()"><i class="ph ph-books"></i> Open Objective Notes</button>' +
             '</div>' +
           '</div>';
-      }
 
       let notesHtml = '';
       if (typeof OBJ_QNA !== 'undefined' && typeof OBJ_QNA.notesFor === 'function') {

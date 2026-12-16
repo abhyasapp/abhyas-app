@@ -356,8 +356,11 @@ async function openPdf(id, username){
     const bytes = new Uint8Array(chars.length);
     for (let i = 0; i < chars.length; i++) bytes[i] = chars.charCodeAt(i);
     const url = URL.createObjectURL(new Blob([bytes], { type: res.mimeType || 'application/pdf' }));
-    const tab = window.open(url, '_blank');
-    if (!tab) TOAST.show('Your browser blocked the pop-up — allow pop-ups for this site', 'error', 6000);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = res.filename || ((username || 'submission') + '.pdf');
+    document.body.appendChild(a); a.click(); a.remove();
+    TOAST.show('PDF downloaded.', 'info', 3000);
     setTimeout(() => URL.revokeObjectURL(url), 300000);
   } catch(e){
     TOAST.show(e.message || 'Could not open that PDF', 'error', 6000);

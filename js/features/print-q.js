@@ -47,7 +47,10 @@ window.PRINT_Q = {
           (j === ci ? ' <span class="tick">&#10003;</span>' : '') +
         '</div>'
       ).join('');
-      const why = q._reason === 'concept' ? 'Concept gap' : q._reason === 'careless' ? 'Careless' : '';
+      const why = q._reason === 'concept' ? 'Concept gap'
+        : q._reason === 'formula' ? 'Formula / Unit'
+        : q._reason === 'careless' ? 'Careless'
+        : q._reason === 'time' ? 'Time pressure' : '';
       const note = ((typeof QNOTE !== 'undefined' && QNOTE.get) ? QNOTE.get(q) : '') || q._note || '';
       let miss;
       try { miss = (typeof WRONGBY !== 'undefined' && WRONGBY.missCount) ? WRONGBY.missCount(q) : 0; }
@@ -172,6 +175,33 @@ window.PRINT_Q = {
       '</body></html>';
   },
 
+  _printHtml(html, filename, fallbackMsg){
+    try {
+      const frame = document.createElement('iframe');
+      frame.setAttribute('aria-hidden', 'true');
+      frame.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0;visibility:hidden';
+      document.body.appendChild(frame);
+      const doc = frame.contentDocument || (frame.contentWindow && frame.contentWindow.document);
+      if (!doc || !frame.contentWindow) throw new Error('print frame unavailable');
+      doc.open();
+      doc.write(html);
+      doc.close();
+      setTimeout(() => {
+        try {
+          frame.contentWindow.focus();
+          frame.contentWindow.print();
+        } catch (e) {
+          const ok = this._download(html, filename);
+          toast(ok ? fallbackMsg : PRINT_T('Could not create the download. Try again.'), 5000);
+        }
+        setTimeout(() => { try { frame.remove(); } catch (_) {} }, 60000);
+      }, 300);
+    } catch (e) {
+      const ok = this._download(html, filename);
+      toast(ok ? fallbackMsg : PRINT_T('Could not create the download. Try again.'), 5000);
+    }
+  },
+
   async subjSheet(chapterId, title){
     if (!chapterId) { toast(PRINT_T('Choose a written chapter first.')); return; }
     let bank = (typeof BANK !== 'undefined') ? BANK : null;
@@ -184,17 +214,7 @@ window.PRINT_Q = {
     const label = title || ((ch.icon ? ch.icon + ' ' : '') + (ch.name || chapterId));
     const group = ch.group ? 'Group ' + ch.group : '';
     const html = this.subjSheetHtml(qs, label, group);
-    let w = null;
-    try { w = window.open('', '_blank'); } catch (e) { w = null; }
-    if (!w) {
-      const ok = this._download(html, 'Abhyas_written_' + this._slug(label) + '.html');
-      toast(ok ? PRINT_T('Pop-up blocked \u2014 the written set was downloaded instead.') : PRINT_T('Could not create the download. Try again.'), 5000);
-      return;
-    }
-    w.document.open();
-    w.document.write(html);
-    w.document.close();
-    setTimeout(function(){ try { w.focus(); w.print(); } catch (e) { window.warnCaught && window.warnCaught('js/features/print-q.js', e); } }, 400);
+    this._printHtml(html, 'Abhyas_written_' + this._slug(label) + '.html', PRINT_T('Print is unavailable here — the written set was downloaded instead.'));
   },
 
   /* The generated Full paper is the printable set. It is not a chapter bank:
@@ -278,16 +298,6 @@ window.PRINT_Q = {
   examSheet(exam, opts){
     if (!exam || !Array.isArray(exam.sections)) { toast(PRINT_T('Generate a paper first.')); return; }
     const html = this.examSheetHtml(exam, opts || {});
-    let w = null;
-    try { w = window.open('', '_blank'); } catch (e) { w = null; }
-    if (!w) {
-      const ok = this._download(html, 'Abhyas_full_paper.html');
-      toast(ok ? PRINT_T('Pop-up blocked \u2014 the full paper was downloaded instead.') : PRINT_T('Could not create the download. Try again.'), 5000);
-      return;
-    }
-    w.document.open();
-    w.document.write(html);
-    w.document.close();
-    setTimeout(function(){ try { w.focus(); w.print(); } catch (e) { window.warnCaught && window.warnCaught('js/features/print-q.js', e); } }, 400);
+    this._printHtml(html, 'Abhyas_full_paper.html', PRINT_T('Print is unavailable here — the full paper was downloaded instead.'));
   }
 };

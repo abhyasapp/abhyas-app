@@ -20,6 +20,32 @@ let _pendingQotdFile = null;
 let _lastQotdPhase = null;
 let _hintTick = 0;
 
+const SUBJ_RUBRIC_ITEMS = [
+  { key: 'clause', label: 'Cited relevant IS / NBC / NS clause or formula' },
+  { key: 'sketch', label: 'Included neat labelled sketch & consistent units' },
+  { key: 'steps',  label: 'Shown clear step-by-step calculation / derivation' },
+  { key: 'time',   label: 'Checked presentation & completed within time target' }
+];
+
+function _subjRubricHtml(kind, state) {
+  const rub = (state && state.rubric && typeof state.rubric === 'object') ? state.rubric : {};
+  const doneCount = SUBJ_RUBRIC_ITEMS.filter(it => !!rub[it.key]).length;
+  const rows = SUBJ_RUBRIC_ITEMS.map(it => {
+    const on = !!rub[it.key];
+    return `<label class="rubric-row${on ? ' checked' : ''}">` +
+      `<input type="checkbox" ${on ? 'checked' : ''} data-on-change="SUBJ._toggleRubric('${kind}','${it.key}',this)">` +
+      `<span>${esc(it.label)}</span>` +
+    `</label>`;
+  }).join('');
+  return `<div class="rubric-box" id="subj-rubric-${kind}">` +
+    `<div class="rubric-hd">` +
+      `<h4><i class="ph ph-check-square-offset"></i> Written self-check rubric</h4>` +
+      `<span class="rubric-score${doneCount === SUBJ_RUBRIC_ITEMS.length ? ' done' : ''}" id="subj-rubric-score-${kind}">${doneCount}/${SUBJ_RUBRIC_ITEMS.length}</span>` +
+    `</div>` +
+    `<div class="rubric-list">${rows}</div>` +
+  `</div>`;
+}
+
 function _todayKey() {
   return (typeof window.today === 'function') ? window.today() : new Date().toISOString().slice(0, 10);
 }
@@ -243,6 +269,7 @@ function _renderQotd(){
           <span class="ds">Select all your page photos at once. We turn them into one PDF for you.</span>
         </label>
         <div id="qotd-file-slot"></div>
+        ${_subjRubricHtml('qotd', QOTD)}
         <button class="btn btn-solid btn-lg btn-blk" id="qotd-submit" style="margin-top:.7rem" disabled data-on-click="SUBJ._qotdSubmit()">
           <i class="ph ph-paper-plane-tilt"></i> Submit for Review
         </button>

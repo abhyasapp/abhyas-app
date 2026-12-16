@@ -70,7 +70,11 @@ const LKS_ADMIN = {
       const gk = this.rows.filter(r => r.level === 'gk').reduce((n, r) => n + (Math.round(Number(r.marks)) || 0), 0);
       const iq = this.rows.filter(r => r.level === 'iq').reduce((n, r) => n + (Math.round(Number(r.marks)) || 0), 0);
       const l7 = this.rows.filter(r => r.level === 'level7').reduce((n, r) => n + (Math.round(Number(r.marks)) || 0), 0);
-      b.textContent = (gk === 25 && iq === 25 && l7 === 50 && total === 100)
+      b.textContent = (gk === 10 && iq === 0 && l7 === 90 && total === 100)
+        ? 'Active: Koshi Province PSC (90 Civil + 10 GK · −0.2)'
+        : (gk === 15 && iq === 15 && l7 === 70 && total === 100)
+        ? 'Active: Sangh Federal PSC (15 GK + 15 IQ + 70 Civil · −0.2)'
+        : (gk === 25 && iq === 25 && l7 === 50 && total === 100)
         ? 'Active: Gandaki Civil First (25 GK + 25 IQ + 50 Civil · 90m · −0.2)'
         : 'Scheme: ' + total + ' marks (' + this.rows.length + ' groups)';
     }
@@ -81,7 +85,7 @@ const LKS_ADMIN = {
 
   problem(){ this._sync(); return loksewaSchemeConflict(this.rows); },
 
-  applyGandakiPreset(){
+  _buildLevel7Rows(marksArr, fallbackName){
     const cat = this._catalog();
     const l7 = cat.get('level7');
     const l7List = l7 ? [...l7.chapters.entries()].map(([id, name]) => ({ id, name })) : [];
@@ -93,18 +97,44 @@ const LKS_ADMIN = {
         if (hit && buckets[hit.index]) buckets[hit.index].push(c.id);
       });
     }
-    const rows = [
+    if (typeof LEVEL7_TOPIC_MARKS !== 'undefined' && Array.isArray(LEVEL7_TOPIC_MARKS)) {
+      return LEVEL7_TOPIC_MARKS.map((t, i) => ({
+        name: t.name,
+        marks: (Array.isArray(marksArr) && marksArr[i] != null) ? marksArr[i] : t.marks,
+        level: 'level7',
+        chapters: buckets[i] || []
+      }));
+    }
+    const total = Array.isArray(marksArr) ? marksArr.reduce((n, x) => n + x, 0) : 50;
+    return [{ name: fallbackName || 'General Technical Subject (Civil)', marks: total, level: 'level7', chapters: [] }];
+  },
+
+  applyKoshiPreset(){
+    // 90 Level 7 Civil (proportional across the 10 syllabus subjects = 90) + 10 GK
+    const l7Marks90 = [13, 11, 11, 11, 9, 9, 9, 7, 5, 5];
+    this.rows = [
+      { name: 'General Awareness & Contemporary Issues', marks: 10, level: 'gk', chapters: [] }
+    ].concat(this._buildLevel7Rows(l7Marks90, 'Civil Engineering (Level 7)'));
+    this.render();
+    TOAST.show('Koshi Province PSC (90 Civil + 10 GK) loaded — review and click Save.', 'info', 4500);
+  },
+
+  applySanghPreset(){
+    // 15 GK + 15 IQ + 70 Level 7 Civil (proportional across the 10 syllabus subjects = 70)
+    const l7Marks70 = [10, 8, 8, 8, 7, 7, 7, 6, 5, 4];
+    this.rows = [
+      { name: 'General Awareness & Contemporary Issues', marks: 15, level: 'gk', chapters: [] },
+      { name: 'General Ability Test (IQ)', marks: 15, level: 'iq', chapters: [] }
+    ].concat(this._buildLevel7Rows(l7Marks70, 'Civil Engineering (Level 7)'));
+    this.render();
+    TOAST.show('Sangh Federal PSC (15 GK + 15 IQ + 70 Civil) loaded — review and click Save.', 'info', 4500);
+  },
+
+  applyGandakiPreset(){
+    this.rows = [
       { name: 'General Awareness & Contemporary Issues', marks: 25, level: 'gk', chapters: [] },
       { name: 'General Ability Test (IQ)', marks: 25, level: 'iq', chapters: [] }
-    ];
-    if (typeof LEVEL7_TOPIC_MARKS !== 'undefined' && Array.isArray(LEVEL7_TOPIC_MARKS)) {
-      LEVEL7_TOPIC_MARKS.forEach((t, i) => {
-        rows.push({ name: t.name, marks: t.marks, level: 'level7', chapters: buckets[i] || [] });
-      });
-    } else {
-      rows.push({ name: 'General Technical Subject (Civil)', marks: 50, level: 'level7', chapters: [] });
-    }
-    this.rows = rows;
+    ].concat(this._buildLevel7Rows(null, 'General Technical Subject (Civil)'));
     this.render();
     TOAST.show('Gandaki Civil First (100 marks) loaded — review chapters and click Save.', 'info', 4500);
   },

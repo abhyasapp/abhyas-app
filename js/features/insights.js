@@ -298,6 +298,19 @@ window.READINESS = {
       }
     });
 
+    const trackId = (typeof getReadinessTrack === 'function') ? getReadinessTrack() : 'koshi';
+    const trackDef = (typeof READINESS_TRACKS !== 'undefined' && READINESS_TRACKS[trackId])
+      ? READINESS_TRACKS[trackId]
+      : {
+          id: 'koshi',
+          title: 'Koshi Paper I projection',
+          passMark: 40,
+          parts: [
+            { key: 'tech', label: 'Tech', marks: 90 },
+            { key: 'gk', label: 'GK', marks: 10 }
+          ]
+        };
+
     const calc = (k, maxMarks) => {
       const b = buckets[k];
       const hasData = b.a > 0;
@@ -309,19 +322,32 @@ window.READINESS = {
       return { acc: pct, marks, max: maxMarks, attempted: b.a, hasData };
     };
 
-    const gk = calc('gk', 25);
-    const iq = calc('iq', 25);
-    const tech = calc('tech', 50);
-    const projectedMark = Math.max(0, Math.min(100, Math.round((gk.marks + iq.marks + tech.marks) * 10) / 10));
-    const weightedAcc = Math.round(gk.acc * 0.25 + iq.acc * 0.25 + tech.acc * 0.50);
+    const breakdown = {};
+    const parts = (trackDef.parts || []).map(part => {
+      const item = calc(part.key, part.marks);
+      breakdown[part.key] = item;
+      return Object.assign({ key: part.key, label: part.label }, item);
+    });
+    const projectedMark = Math.max(0, Math.min(100, Math.round(parts.reduce((sum, p) => sum + p.marks, 0) * 10) / 10));
+    const totalMax = parts.reduce((sum, p) => sum + p.max, 0) || 100;
+    const weightedAcc = Math.round(parts.reduce((sum, p) => sum + p.acc * (p.max / totalMax), 0));
+    const passMark = Number(trackDef.passMark) || 40;
     return {
+      trackId: trackDef.id,
+      trackTitle: trackDef.title,
       projectedMark,
       weightedAcc,
-      passMark: 40,
-      passed: projectedMark >= 40,
-      gap: Math.round((projectedMark - 40) * 10) / 10,
-      breakdown: { gk, iq, tech }
+      passMark,
+      passed: projectedMark >= passMark,
+      gap: Math.round((projectedMark - passMark) * 10) / 10,
+      parts,
+      breakdown
     };
+  },
+
+  setTrack(trackId){
+    if (typeof setReadinessTrack === 'function') setReadinessTrack(trackId);
+    this.render();
   },
 
   compute(){
@@ -357,17 +383,20 @@ window.READINESS = {
       pacePct = Math.min(100, Math.round((active14 / 10) * 100));
     } catch (e) { window.warnCaught && window.warnCaught('js/features/insights.js', e); }
 
-    const gandaki = this._subjectAcc(acc);
-    const effAcc = Math.round(acc * 0.4 + gandaki.weightedAcc * 0.6);
+    const proj = this._subjectAcc(acc);
+    const effAcc = Math.round(acc * 0.4 + proj.weightedAcc * 0.6);
     const score = Math.max(0, Math.min(100, Math.round(effAcc * 0.45 + covPct * 0.25 + srsPct * 0.15 + pacePct * 0.15)));
     return {
       score, acc, covPct, srsPct, pacePct, provisional,
-      projectedMark: gandaki.projectedMark,
-      weightedAcc: gandaki.weightedAcc,
-      passMark: gandaki.passMark,
-      passed: gandaki.passed,
-      gap: gandaki.gap,
-      breakdown: gandaki.breakdown,
+      trackId: proj.trackId,
+      trackTitle: proj.trackTitle,
+      projectedMark: proj.projectedMark,
+      weightedAcc: proj.weightedAcc,
+      passMark: proj.passMark,
+      passed: proj.passed,
+      gap: proj.gap,
+      parts: proj.parts,
+      breakdown: proj.breakdown,
       confidence: p ? (p.confidence || 'Low') : 'Low',
       margin: p ? (p.margin || 12) : 15
     };
@@ -397,17 +426,27 @@ window.READINESS = {
         `<div class="pb"><div class="pb-f" style="width:${val}%;background:${val >= 70 ? 'var(--success)' : val >= 45 ? 'var(--accent)' : 'var(--warning)'}"></div></div>` +
       `</div>`;
 
-    const bd = r.breakdown;
+    const tracks = [['koshi', 'Koshi'], ['sangh', 'Sangh'], ['gandaki', 'Gandaki']];
+    const trackSwitch =
+      `<div class="rd-track-seg" role="group" aria-label="${esc(INSIGHTS_T('Exam readiness track'))}">` +
+        tracks.map(([id, lbl]) =>
+          `<button type="button" class="rd-track-btn${r.trackId === id ? ' on' : ''}" aria-pressed="${r.trackId === id ? 'true' : 'false'}" data-on-click="READINESS.setTrack('${id}')">${esc(lbl)}</button>`
+        ).join('') +
+      `</div>`;
+
     const projBadge = r.passed
-      ? `<span class="ctag tg">+${r.gap} above 40 pass</span>`
-      : `<span class="ctag tr">${Math.abs(r.gap)} below 40 pass</span>`;
-    const subjLine = bd
+      ? `<span class="rd-pass ok">+${r.gap} above ${r.passMark} pass</span>`
+      : `<span class="rd-pass low">${Math.abs(r.gap)} below ${r.passMark} pass</span>`;
+    const subjLine = (r.parts && r.parts.length)
       ? `<div class="rd-gandaki">` +
-          `<div class="rd-g-top"><span><i class="ph ph-exam"></i> ${esc(INSIGHTS_T('Gandaki Paper I projection'))}: <b class="mono">${r.projectedMark} / 100</b> <span class="t-cap">(with −0.2 negative marking)</span></span>${projBadge}</div>` +
-          `<div class="rd-g-parts">` +
-            `<span>GK (25%): <b class="mono">${bd.gk.marks}/25</b>${bd.gk.hasData ? ' · ' + bd.gk.acc + '%' : ''}</span>` +
-            `<span>IQ (25%): <b class="mono">${bd.iq.marks}/25</b>${bd.iq.hasData ? ' · ' + bd.iq.acc + '%' : ''}</span>` +
-            `<span>Tech (50%): <b class="mono">${bd.tech.marks}/50</b>${bd.tech.hasData ? ' · ' + bd.tech.acc + '%' : ''}</span>` +
+          `<div class="rd-g-top"><span><i class="ph ph-exam"></i> ${esc(INSIGHTS_T(r.trackTitle))}: <b class="mono">${r.projectedMark} / 100</b> <span class="t-cap">(with −0.2 negative marking)</span></span>${projBadge}</div>` +
+          `<div class="rd-g-row">` +
+            `<div class="rd-g-parts">` +
+              r.parts.map(pt =>
+                `<span>${esc(pt.label)} (${pt.max}%): <b class="mono">${pt.marks}/${pt.max}</b>${pt.hasData ? ' · ' + pt.acc + '%' : ''}</span>`
+              ).join('') +
+            `</div>` +
+            trackSwitch +
           `</div>` +
         `</div>`
       : '';

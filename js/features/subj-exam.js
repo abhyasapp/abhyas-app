@@ -270,6 +270,7 @@ function _renderExam(){
           <span class="ds">Select all page photos at once (or one PDF), under 8 MB</span>
         </label>
         <div id="exam-file-slot"></div>
+        ${typeof _subjRubricHtml === 'function' ? _subjRubricHtml('exam', EXAM) : ''}
         <button class="btn btn-solid btn-lg btn-blk" id="exam-submit" style="margin-top:.7rem" ${_pendingExamFile ? '' : 'disabled'} data-on-click="SUBJ._examSubmit()">
           <i class="ph ph-paper-plane-tilt"></i> Submit Paper for Grading
         </button>

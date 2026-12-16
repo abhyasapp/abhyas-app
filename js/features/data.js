@@ -234,7 +234,12 @@ const DATA = {
   },
 
   async clearQ(){
-    if(!confirm('Clear cached question downloads? Your progress/bookmarks stay intact.')) return;
+    const ok = await ASK.confirm({
+      title: DATA_T('Clear cached downloads?'),
+      body: DATA_T('Clear cached question downloads? Your progress and bookmarks stay intact.'),
+      ok: DATA_T('Clear cache')
+    });
+    if(!ok) return;
     await QDB.clear();
     toast(DATA_T('🧹 Question cache cleared'));
   },

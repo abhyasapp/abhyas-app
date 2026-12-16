@@ -289,16 +289,26 @@ window.STUDYDOCS = {
     return best;
   },
 
+  _mcqPacks(){
+    if (typeof objQnaDocs !== 'function') return [];
+    return objQnaDocs(this.docs)
+      .filter(p => !p.doc || p.doc.status !== 'hidden')
+      .sort((a, b) => (a.order - b.order) || a.chapterName.localeCompare(b.chapterName) || a.title.localeCompare(b.title));
+  },
+
   render(note){
     const box = $('studydocs-body'), chips = $('sd-chips');
     if (!box) return;
     
     const cats = studyDocsCategories(this.docs);
+    const allPacks = this._mcqPacks();
+    if (allPacks.length) cats.push({ category: 'objq', label: 'MCQ Packs', count: allPacks.length });
     if (this.cat !== 'all' && !cats.some(c => c.category === this.cat)) this.cat = 'all';
     
     if (chips) {
+      const totalAll = this._noteDocs().length + allPacks.length;
       chips.innerHTML = cats.length < 2 ? '' :
-        '<button type="button" class="sd-chip' + (this.cat === 'all' ? ' on' : '') + '" data-on-click="STUDYDOCS.setCat(\'all\')">All<small>' + this._noteDocs().length + '</small></button>' +
+        '<button type="button" class="sd-chip' + (this.cat === 'all' ? ' on' : '') + '" data-on-click="STUDYDOCS.setCat(\'all\')">All<small>' + totalAll + '</small></button>' +
         cats.map(c => '<button type="button" class="sd-chip' + (this.cat === c.category ? ' on' : '') + '" data-on-click="STUDYDOCS.setCat(\'' + c.category + '\')">' + esc(c.label) + '<small>' + c.count + '</small></button>').join('');
     }
     
@@ -306,40 +316,56 @@ window.STUDYDOCS = {
       ? '<div class="banner" style="margin-bottom:var(--sp-2)"><i class="ph ph-funnel"></i><span>Showing PDFs for <b>' + esc(subjChapterName(this.chapter) || 'this chapter') + '</b>. <button class="btn btn-sm btn-quiet" data-on-click="STUDYDOCS.clearChapter()">Show all</button></span></div>' : '';
     const banner = chapBar + (note ? '<div class="banner banner-warning" style="margin-bottom:var(--sp-2)"><i class="ph ph-wifi-slash"></i><span>' + esc(note) + '</span></div>' : '');
     
-    if (!this.docs.length) {
+    let list = this.cat === 'objq' ? [] : studyDocsFilter(this.docs, { cat: this.cat, q: this.q });
+    if (this.chapter) list = list.filter(d => d.chapterId === this.chapter);
+
+    const words = String(this.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let packs = (this.cat === 'all' || this.cat === 'objq') && !this.chapter ? allPacks : [];
+    if (words.length && packs.length) {
+      packs = packs.filter(p => words.every(w => (p._hay || '').indexOf(w) !== -1));
+    }
+
+    if (!this._noteDocs().length && !allPacks.length) {
       box.innerHTML = banner + '<div class="card"><div class="empty"><div class="empty-i"><i class="ph ph-file-pdf"></i></div><p>No PDFs yet</p><p>When your teacher adds model answers or notes, they will appear here.</p></div></div>';
       return;
     }
     
-    let list = studyDocsFilter(this.docs, { cat: this.cat, q: this.q });
-    if (this.chapter) list = list.filter(d => d.chapterId === this.chapter);
-    
-    if (!list.length) {
+    if (!list.length && !packs.length) {
       box.innerHTML = banner + '<div class="card"><div class="empty"><div class="empty-i"><i class="ph ph-magnifying-glass"></i></div><p>Nothing matches</p><p>Try a different word, or choose All.</p></div></div>';
       return;
     }
     
     requestAnimationFrame(() => {
+      const packsHtml = (packs.length && typeof OBJ_QNA !== 'undefined' && typeof OBJ_QNA._renderPacksHtml === 'function')
+        ? OBJ_QNA._renderPacksHtml(packs)
+        : '';
+      const listHtml = list.length
+        ? '<div class="sd-list">' + list.map(d => {
+            const off = this._isCached(d);
+            const readAt = (this._readPosition(d) || {}).page || 0;
+            return '<div class="card sd-card">' +
+              '<div class="sd-ic"><i class="ph ph-file-pdf"></i></div>' +
+              '<div class="sd-main">' +
+                '<div class="sd-title">' + esc(d.title) + '</div>' +
+                (d.description ? '<div class="sd-desc">' + esc(d.description) + '</div>' : '') +
+                '<div class="sd-meta"><span class="sd-tag">' + esc(STUDYDOC_LABELS[d.category] || 'Other') + '</span>' +
+                  (d.chapterId && subjChapterName(d.chapterId) ? '<span class="sd-tag">' + esc(subjChapterName(d.chapterId)) + '</span>' : '') +
+                  (this.newIds.has(d.id) ? '<span class="sd-new">New</span>' : '') +
+                  '<span>' + esc(formatBytes(d.sizeBytes)) + '</span>' +
+                  (off ? '<span class="sd-off"><i class="ph ph-check-circle"></i> Works offline</span>' : '') + '</div>' +
+                '<div class="sd-acts"><button class="btn btn-solid btn-sm" data-on-click="STUDYDOCS.open(\'' + escAttrJs(d.id) + '\')" title="' + (readAt > 1 ? 'Continue reading at page ' + readAt : 'Open this PDF') + '"><i class="ph ph-book-open"></i> ' + (readAt > 1 ? 'Continue p. ' + readAt : 'Read') + '</button>' +
+                  (off ? '<button class="btn btn-quiet btn-sm" data-on-click="STUDYDOCS.removeOffline(\'' + escAttrJs(d.id) + '\')"><i class="ph ph-trash"></i> Free up space</button>' : '') +
+                '</div>' +
+              '</div></div>';
+          }).join('') + '</div>'
+        : '';
       box.innerHTML = banner +
         ((typeof READING_RESUME !== 'undefined' && READING_RESUME.chip) ? READING_RESUME.chip('note') : '') +
-        '<div class="sd-list">' + list.map(d => {
-        const off = this._isCached(d);
-        const readAt = (this._readPosition(d) || {}).page || 0;
-        return '<div class="card sd-card">' +
-          '<div class="sd-ic"><i class="ph ph-file-pdf"></i></div>' +
-          '<div class="sd-main">' +
-            '<div class="sd-title">' + esc(d.title) + '</div>' +
-            (d.description ? '<div class="sd-desc">' + esc(d.description) + '</div>' : '') +
-            '<div class="sd-meta"><span class="sd-tag">' + esc(STUDYDOC_LABELS[d.category] || 'Other') + '</span>' +
-              (d.chapterId && subjChapterName(d.chapterId) ? '<span class="sd-tag">' + esc(subjChapterName(d.chapterId)) + '</span>' : '') +
-              (this.newIds.has(d.id) ? '<span class="sd-new">New</span>' : '') +
-              '<span>' + esc(formatBytes(d.sizeBytes)) + '</span>' +
-              (off ? '<span class="sd-off"><i class="ph ph-check-circle"></i> Works offline</span>' : '') + '</div>' +
-            '<div class="sd-acts"><button class="btn btn-solid btn-sm" data-on-click="STUDYDOCS.open(\'' + escAttrJs(d.id) + '\')" title="' + (readAt > 1 ? 'Continue reading at page ' + readAt : 'Open this PDF') + '"><i class="ph ph-book-open"></i> ' + (readAt > 1 ? 'Continue p. ' + readAt : 'Read') + '</button>' +
-              (off ? '<button class="btn btn-quiet btn-sm" data-on-click="STUDYDOCS.removeOffline(\'' + escAttrJs(d.id) + '\')"><i class="ph ph-trash"></i> Free up space</button>' : '') +
-            '</div>' +
-          '</div></div>';
-      }).join('') + '</div>';
+        packsHtml +
+        listHtml;
+      try {
+        if (typeof renderMath === 'function') renderMath(box);
+      } catch (e) { /* KaTeX optional */ }
     });
   },
 

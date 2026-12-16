@@ -90,6 +90,7 @@ let S = null; // the open document (null = closed)
 let GEN = 0;  // bumped on open/close so stale async work bails
 let prevFocus = null;
 let resizeTimer = null;
+let pendingDiscardAction = null;
 
 /* ── styles (self-contained; no dependency on page CSS) ────────────── */
 const CSS = `
@@ -147,10 +148,10 @@ color:#c2c7c4;font-size:1.1rem;font-weight:600}
 .pdfv.drawing .pdfv-page canvas.pdfv-ink{touch-action:none}
 .pdfv.theme-sepia .pdfv-page canvas:not(.pdfv-ink):not(.pdfv-hl),
 .pdfv.theme-sepia .pdfv-thumb-cv{filter:sepia(.24) brightness(.97) contrast(.96)}
-.pdfv.theme-night .pdfv-scroll{background:#181b1c}
+.pdfv.theme-night .pdfv-scroll{background:#16191b}
 .pdfv.theme-night .pdfv-page{background:#141617}
 .pdfv.theme-night .pdfv-page canvas:not(.pdfv-ink):not(.pdfv-hl),
-.pdfv.theme-night .pdfv-thumb-cv{filter:invert(.9) hue-rotate(180deg)}
+.pdfv.theme-night .pdfv-thumb-cv{filter:invert(.92) hue-rotate(180deg) contrast(1.06)}
 .pdfv-help{position:fixed;top:calc(env(safe-area-inset-top,0px) + 52px);right:.75rem;z-index:20;
 width:min(310px,calc(100vw - 1.5rem));padding:.75rem .85rem;border-radius:12px;
 background:#1f2426;border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 32px rgba(0,0,0,.55);font-size:.75rem;line-height:1.45}
@@ -190,6 +191,11 @@ background:#262c2e;border:1px solid rgba(255,255,255,.16);box-shadow:0 10px 28px
 .pdfv-note textarea{min-height:74px;padding:.4rem .5rem;border-radius:8px;border:1px solid rgba(255,255,255,.2);
 background:rgba(0,0,0,.35);color:inherit;font-family:inherit;font-size:16px;resize:vertical}
 .pdfv-note-row{display:flex;gap:.4rem;justify-content:flex-end}
+.pdfv-discard{display:none;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding:.45rem .65rem;
+background:#4a2020;border-bottom:1px solid rgba(255,155,147,.4);color:#ffe9e7;font-size:.76rem;flex-shrink:0}
+.pdfv-discard.on{display:flex}
+.pdfv-discard-acts{display:flex;gap:.35rem;margin-left:auto}
+.pdfv-discard-acts .pdfv-discard-yes{background:#c93b3b;border-color:#ff9b93;color:#fff}
 @media(max-width:620px){
 .pdfv-hide-sm{display:none}
 .pdfv-title{flex:0 0 100%;order:-1;font-size:.72rem;padding:0 .1rem;line-height:1.2}
@@ -235,16 +241,30 @@ function positionGet(key, total) {
   const page = Math.round(Number(rec.page));
   if (!isFinite(page) || page < 1) return null;
   const max = Math.max(1, Math.round(Number(total) || Number(rec.total) || 1));
-  return { page: clamp(page, 1, max), total: max, at: Number(rec.at) || 0 };
+  const out = { page: clamp(page, 1, max), total: max, at: Number(rec.at) || 0 };
+  if (rec.fitMode === 'page' || rec.fitMode === 'width' || rec.fitMode === 'zoom') {
+    out.fitMode = rec.fitMode;
+  }
+  const z = Number(rec.zoom);
+  if (isFinite(z) && z > 0) out.zoom = z;
+  return out;
 }
-function positionSet(key, page, total) {
+function positionSet(key, page, total, viewOpts) {
   if (!key) return;
   const max = Math.max(1, Math.round(Number(total) || 1));
   const at = clamp(Math.round(Number(page) || 1), 1, max);
   const all = positionsRead();
   const old = all[key];
-  if (old && Number(old.page) === at && Number(old.total) === max) return;
-  all[key] = { page: at, total: max, at: Date.now() };
+  const fitMode = (viewOpts && (viewOpts.mode === 'page' || viewOpts.mode === 'width' || viewOpts.mode === 'zoom'))
+    ? viewOpts.mode
+    : (old && (old.fitMode === 'page' || old.fitMode === 'width' || old.fitMode === 'zoom') ? old.fitMode : undefined);
+  const rawZoom = (viewOpts && viewOpts.zoom != null) ? Number(viewOpts.zoom) : (old && old.zoom != null ? Number(old.zoom) : NaN);
+  const zoom = (isFinite(rawZoom) && rawZoom > 0) ? Math.round(rawZoom * 1000) / 1000 : undefined;
+  if (old && Number(old.page) === at && Number(old.total) === max && old.fitMode === fitMode && old.zoom === zoom) return;
+  const rec = { page: at, total: max, at: Date.now() };
+  if (fitMode) rec.fitMode = fitMode;
+  if (zoom !== undefined) rec.zoom = zoom;
+  all[key] = rec;
   const keep = Object.keys(all)
     .filter(k => all[k] && typeof all[k] === 'object')
     .sort((a, b) => (Number(all[b].at) || 0) - (Number(all[a].at) || 0))
@@ -412,6 +432,13 @@ function ensureUI() {
       '<span class="pdfv-findcount" data-el="findcount" aria-live="polite"></span>' +
       '<button type="button" data-a="findclose" aria-label="Close find">&#10005;</button>' +
     '</div>' +
+    '<div class="pdfv-discard" data-el="discard" role="alertdialog" aria-label="Unsaved marks">' +
+      '<span>Some of your marks have not been saved. Discard them and continue?</span>' +
+      '<div class="pdfv-discard-acts">' +
+        '<button type="button" data-a="discardno">Keep editing</button>' +
+        '<button type="button" data-a="discardyes" class="pdfv-discard-yes">Discard &amp; continue</button>' +
+      '</div>' +
+    '</div>' +
     '<div class="pdfv-body">' +
       '<aside class="pdfv-thumbs" data-el="thumbs" aria-label="Page thumbnails"></aside>' +
       '<div class="pdfv-scroll" data-el="scroll" tabindex="0" aria-label="PDF pages"><div class="pdfv-pages" data-el="pages"></div></div>' +
@@ -536,7 +563,11 @@ function setBusy(on) {
 async function open(opts) {
   opts = opts || {};
   ensureUI();
-  if (!confirmDiscard()) return;
+  if (!opts._confirmedDiscard && S && S.dirty) {
+    showDiscardPrompt(() => open(Object.assign({}, opts, { _confirmedDiscard: true })));
+    return;
+  }
+  hideDiscardPrompt();
   teardown();
   const gen = ++GEN;
   prevFocus = document.activeElement;
@@ -634,14 +665,18 @@ async function open(opts) {
 
   let saved = null;
   try { saved = localStorage.getItem(FIT_KEY); } catch (e) { window.warnCaught && window.warnCaught('js/features/pdf-viewer.js', e); }
+  const resume = positionGet(resumeKey, S.pages.length);
   S.mode = (opts.fit === 'width' || (!opts.fit && saved === 'width')) ? 'width' : 'page';
+  if (!opts.fit && resume && resume.fitMode) {
+    if (resume.fitMode === 'zoom' && resume.zoom > 0) { S.mode = 'zoom'; S.zoom = resume.zoom; }
+    else if (resume.fitMode === 'page' || resume.fitMode === 'width') { S.mode = resume.fitMode; }
+  }
   if (S.ann) {
     /* Marking wants the page as wide as it will go. */
     S.mode = 'width';
     setTool('hand'); setColor(COLORS[0].hex); setWidth(3); paintState();
   }
   layout(false);
-  const resume = positionGet(resumeKey, S.pages.length);
   els.scroll.scrollTop = resume && resume.page > 1
     ? Math.max(0, S.pages[resume.page - 1].top - TOP_PAD)
     : 0;
@@ -763,14 +798,24 @@ function teardown() {
   }
 }
 
-function confirmDiscard() {
-  if (!S || !S.dirty) return true;
-  return window.confirm('Some of your marks have not been saved. Close anyway and lose them?');
+function showDiscardPrompt(onConfirm) {
+  pendingDiscardAction = typeof onConfirm === 'function' ? onConfirm : null;
+  if (els.discard) {
+    els.discard.classList.add('on');
+    const keepBtn = els.discard.querySelector('[data-a="discardno"]');
+    if (keepBtn) keepBtn.focus();
+  }
 }
 
-function close() {
+function hideDiscardPrompt() {
+  pendingDiscardAction = null;
+  if (els.discard) els.discard.classList.remove('on');
+}
+
+function _forceClose() {
+  hideDiscardPrompt();
+  if (S) S.dirty = false;
   if (!root || !root.classList.contains('on')) return;
-  if (!confirmDiscard()) return;
   if (document.fullscreenElement && document.exitFullscreen) { try { document.exitFullscreen(); } catch (e) { window.warnCaught && window.warnCaught('js/features/pdf-viewer.js', e); } }
   teardown();
   toggleHelp(false);
@@ -780,6 +825,15 @@ function close() {
   if (!document.querySelector('.overlay.show')) document.body.style.overflow = '';
   const f = prevFocus; prevFocus = null;
   if (f && f.focus) { try { f.focus({ preventScroll: true }); } catch (e) { window.warnCaught && window.warnCaught('js/features/pdf-viewer.js', e); } }
+}
+
+function close(force) {
+  if (!root || !root.classList.contains('on')) return;
+  if (!force && S && S.dirty) {
+    showDiscardPrompt(() => _forceClose());
+    return;
+  }
+  _forceClose();
 }
 
 /* ── layout ────────────────────────────────────────────────────────── */
@@ -903,32 +957,42 @@ function zoomBy(factor) {
   layout(true); update();
 }
 
+function isAppDark() {
+  return document.documentElement.classList.contains('dark') ||
+    (document.body && document.body.classList.contains('dark'));
+}
+
 function readTheme() {
   try {
     const t = localStorage.getItem(THEME_KEY);
-    return t === 'sepia' || t === 'night' ? t : 'normal';
-  } catch (_) { return 'normal'; }
+    return (t === 'normal' || t === 'sepia' || t === 'night' || t === 'auto') ? t : 'auto';
+  } catch (_) { return 'auto'; }
 }
 
 function applyTheme(t, persist) {
   if (!root) return;
-  const next = t === 'sepia' || t === 'night' ? t : 'normal';
+  const pref = (t === 'normal' || t === 'sepia' || t === 'night' || t === 'auto') ? t : 'auto';
+  const effective = pref === 'auto' ? (isAppDark() ? 'night' : 'normal') : pref;
   root.classList.remove('theme-sepia', 'theme-night');
-  if (next !== 'normal') root.classList.add('theme-' + next);
+  if (effective !== 'normal') root.classList.add('theme-' + effective);
   if (els.themebtn) {
-    const labels = { normal: 'Normal', sepia: 'Sepia', night: 'Night' };
-    els.themebtn.textContent = labels[next];
-    els.themebtn.classList.toggle('on', next !== 'normal');
-    els.themebtn.setAttribute('aria-label', 'Reading theme: ' + labels[next]);
+    const labels = { auto: 'Auto', normal: 'Normal', sepia: 'Sepia', night: 'Night' };
+    els.themebtn.textContent = labels[pref];
+    els.themebtn.classList.toggle('on', effective !== 'normal');
+    els.themebtn.setAttribute('aria-label', 'Reading theme: ' + labels[pref] + (pref === 'auto' ? ' (' + effective + ')' : ''));
   }
   if (persist !== false) {
-    try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+    try { localStorage.setItem(THEME_KEY, pref); } catch (_) {}
   }
 }
 
 function cycleTheme() {
-  const order = ['normal', 'sepia', 'night'];
+  const order = ['normal', 'sepia', 'night', 'auto'];
   const cur = readTheme();
+  if (cur === 'auto') {
+    applyTheme(isAppDark() ? 'normal' : 'sepia', true);
+    return;
+  }
   applyTheme(order[(order.indexOf(cur) + 1) % order.length], true);
 }
 
@@ -1093,7 +1157,7 @@ function update() {
   let cur = 0;
   for (let i = 0; i < S.pages.length; i++) { if (S.pages[i].top <= probe) cur = i; else break; }
   S.current = cur;
-  if (S.resumeKey) positionSet(S.resumeKey, cur + 1, S.pages.length);
+  if (S.resumeKey) positionSet(S.resumeKey, cur + 1, S.pages.length, { mode: S.mode, zoom: S.zoom });
   if (document.activeElement !== els.pgin) els.pgin.value = String(cur + 1);
   updateZoomLabel();
   if (els.rotlabel) els.rotlabel.textContent = (S.rot || 0) + '\u00B0';
@@ -1522,11 +1586,25 @@ function onClick(e) {
   if (!btn || btn.disabled) return;
   const a = btn.dataset.a;
   if (a === 'close') close();
+  else if (a === 'discardno') hideDiscardPrompt();
+  else if (a === 'discardyes') {
+    const act = pendingDiscardAction;
+    if (S) S.dirty = false;
+    hideDiscardPrompt();
+    if (act) act();
+  }
   else if (a === 'retry') { const o = btn._retry; if (o) open(o); }
   else if (a === 'qprev' || a === 'qnext') {
     const nav = S && S.nav;
     const fn = nav && (a === 'qprev' ? nav.prev : nav.next);
-    if (typeof fn === 'function') { close(); fn(); }
+    if (typeof fn === 'function') {
+      if (S && S.dirty) {
+        showDiscardPrompt(() => { _forceClose(); fn(); });
+      } else {
+        close(true);
+        fn();
+      }
+    }
   }
   else if (a === 'thumbs') toggleThumbs();
   else if (a === 'thumb') {
@@ -1570,7 +1648,8 @@ function onKey(e) {
   const inInput = e.target === els.pgin || e.target === els.findq || e.target === els.zoomsel;
   if (e.key === 'Escape') {
     e.preventDefault(); e.stopPropagation();
-    if (els.help && !els.help.hidden) toggleHelp(false);
+    if (els.discard && els.discard.classList.contains('on')) hideDiscardPrompt();
+    else if (els.help && !els.help.hidden) toggleHelp(false);
     else if (root.classList.contains('finding')) toggleFind(false);
     else close();
     return;
@@ -1615,9 +1694,7 @@ function download() {
 }
 
 function openRaw() {
-  if (!S || !S.blobUrl) return;
-  const w = window.open(S.blobUrl, '_blank');
-  if (!w) download(); // pop-ups blocked — the download still works
+  download();
 }
 
 function toggleFull() {
@@ -1630,7 +1707,7 @@ window.PDFVIEW = {
   open,
   close,
   position(key) { return positionGet(key); },
-  rememberPosition(key, page, total) { positionSet(key, page, total); return positionGet(key); },
+  rememberPosition(key, page, total, viewOpts) { positionSet(key, page, total, viewOpts); return positionGet(key); },
   isOpen() { return !!(root && root.classList.contains('on')); },
   isAnnotating() { return !!(S && S.ann); },           // legacy alias
   hasUnsavedMarks() { return !!(S && S.ann && S.dirty); }, // legacy alias

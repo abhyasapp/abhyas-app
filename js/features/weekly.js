@@ -178,9 +178,14 @@ const WEEKLY = {
             ? '↻ Last practice ' + lastPct + '% · Official ' + offPct + '%'
             : '✓ ' + lastPct + '%' + (attempted.standing ? ' · Rank ' + attempted.standing.rank + '/' + attempted.standing.total : '');
           const hint = canRetake ? ' · Tap to review or retest' : ' · Tap to review';
-          return `<div class="qb-btn ok" style="cursor:pointer;width:100%;justify-content:space-between;align-items:center;opacity:.92" data-on-click='WEEKLY.open(${idJson})'>
-            <span><i class="ph ph-check-circle"></i> ${esc(s.title)}${s.chapterLabel?` <span style="opacity:.6">— ${esc(s.chapterLabel)}</span>`:''}</span>
-            <span class="ctag tg" style="font-size:.62rem;font-weight:700">${tag}${hint}</span>
+          const missed = this._missedPaper(s);
+          const missedN = missed ? missed.qs.length : 0;
+          return `<div class="wk-card-row">
+            <button type="button" class="qb-btn ok wk-card-main" data-on-click='WEEKLY.open(${idJson})'>
+              <span><i class="ph ph-check-circle"></i> ${esc(s.title)}${s.chapterLabel?` <span style="opacity:.6">— ${esc(s.chapterLabel)}</span>`:''}</span>
+              <span class="ctag tg" style="font-size:.62rem;font-weight:700">${tag}${hint}</span>
+            </button>
+            ${missedN ? `<button type="button" class="btn btn-sm btn-quiet wk-missed-btn" data-on-click='WEEKLY.practiceMissedById(${idJson})'><i class="ph ph-target"></i> ${esc(WEEKLY_T('Drill {n} missed', { n: missedN }))}</button>` : ''}
           </div>`;
         }
 

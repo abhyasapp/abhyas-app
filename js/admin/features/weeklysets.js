@@ -60,6 +60,200 @@ const WEEKLYSETS = {
     setTimeout(() => URL.revokeObjectURL(url), 4000);
   },
 
+  downloadSampleCsv(){
+    const rows = [
+      ['Question', 'Option A', 'Option B', 'Option C', 'Option D', 'Answer', 'Explanation', 'Group'],
+      ...this.sampleTemplate().map(q => [
+        q.q, q.options[0] || '', q.options[1] || '', q.options[2] || '', q.options[3] || '',
+        String.fromCharCode(65 + Number(q.correct || 0)), q.explanation || '', q.group || ''
+      ])
+    ];
+    const csvCell = v => '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
+    const csv = rows.map(r => r.map(csvCell).join(',')).join('\r\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'weekly-test-sample.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  },
+
+  _parseDelimitedRows(text, delim){
+    const rows = [];
+    let row = [], cell = '', inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const ch = text[i];
+      if (inQuotes) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { cell += '"'; i++; }
+          else inQuotes = false;
+        } else {
+          cell += ch;
+        }
+      } else if (ch === '"') {
+        inQuotes = true;
+      } else if (ch === delim) {
+        row.push(cell.trim());
+        cell = '';
+      } else if (ch === '\r' || ch === '\n') {
+        if (ch === '\r' && text[i + 1] === '\n') i++;
+        row.push(cell.trim());
+        if (row.some(c => c !== '')) rows.push(row);
+        row = [];
+        cell = '';
+      } else {
+        cell += ch;
+      }
+    }
+    row.push(cell.trim());
+    if (row.some(c => c !== '')) rows.push(row);
+    return rows;
+  },
+
+  parseBulkMcqs(rawText){
+    const text = String(rawText || '').replace(/^\uFEFF/, '').trim();
+    const warnings = [];
+    if (!text) return { questions: [], warnings: ['Paste or upload MCQs first.'], skipped: 0, format: 'empty' };
+
+    const resolveKey = (rawKey, opts, zeroBasedDigits) => {
+      const s = String(rawKey == null ? '' : rawKey).trim();
+      if (!s) return -1;
+      const letterMatch = s.match(/^([A-Fa-f])(?:[.)\s]|$)/);
+      if (letterMatch) {
+        const idx = letterMatch[1].toUpperCase().charCodeAt(0) - 65;
+        return idx >= 0 && idx < opts.length ? idx : -1;
+      }
+      if (/^\d+$/.test(s)) {
+        const n = Number(s);
+        const idx = zeroBasedDigits ? n : (n - 1);
+        return idx >= 0 && idx < opts.length ? idx : -1;
+      }
+      const norm = s.toLowerCase();
+      return opts.findIndex(o => String(o || '').trim().toLowerCase() === norm);
+    };
+
+    const normalizeItem = (item, rowLabel, zeroBasedDigits) => {
+      if (!item || typeof item !== 'object') { warnings.push(rowLabel + ': invalid item'); return null; }
+      const q = String(item.q || item.question || item.stem || '').trim();
+      const rawOpts = item.options || item.opts || item.choices || [item.a, item.b, item.c, item.d, item.e, item.f];
+      const opts = (Array.isArray(rawOpts) ? rawOpts : []).map(o => String(o == null ? '' : o).trim()).filter(Boolean);
+      if (!q) { warnings.push(rowLabel + ': missing question text'); return null; }
+      if (opts.length < 2) { warnings.push(rowLabel + ': needs at least 2 options'); return null; }
+      let corr = typeof item.correct === 'number' ? item.correct : resolveKey(item.correct ?? item.answer ?? item.ans, opts, zeroBasedDigits);
+      if (typeof item.correct === 'number' && !zeroBasedDigits && (item.correct < 0 || item.correct >= opts.length)) corr = -1;
+      if (corr < 0 || corr >= opts.length) { warnings.push(rowLabel + ': invalid answer key'); return null; }
+      const out = { q, options: opts, correct: corr };
+      const expl = String(item.explanation || item.exp || item.rationale || '').trim();
+      if (expl) out.explanation = expl;
+      if (item.group) out.group = String(item.group).trim();
+      if (item.lv) out.lv = String(item.lv).trim();
+      if (item.chapter) out.chapter = String(item.chapter).trim();
+      return out;
+    };
+
+    if (/^[[{]/.test(text)) {
+      const parsed = JSON.parse(text);
+      const rawList = this.extractQuestions(parsed);
+      const questions = [];
+      rawList.forEach((it, idx) => {
+        const q = normalizeItem(it, 'JSON #' + (idx + 1), true);
+        if (q) questions.push(q);
+      });
+      return { questions, warnings, skipped: rawList.length - questions.length, format: 'json' };
+    }
+
+    const lines = text.split(/\r?\n/);
+    const hasOptionLines = lines.some(l => /^\s*\(?[A-Da-d][).:]\s+/.test(l)) &&
+      lines.some(l => /^\s*(?:ans(?:wer)?|correct|key)\s*[:=-]/i.test(l));
+    if (hasOptionLines) {
+      const blocks = [];
+      let cur = null;
+      const pushCur = () => { if (cur && cur.q) blocks.push(cur); cur = null; };
+      lines.forEach(rawLine => {
+        const line = rawLine.trim();
+        if (!line) return;
+        const optM = line.match(/^\(?([A-Fa-f])[).:]\s+(.+)$/);
+        const ansM = line.match(/^(?:ans(?:wer)?|correct|key)\s*[:=-]\s*(.+)$/i);
+        const expM = line.match(/^(?:expl(?:anation)?|rationale|note)\s*[:=-]\s*(.+)$/i);
+        const grpM = line.match(/^(?:group|subject|topic)\s*[:=-]\s*(.+)$/i);
+        if (optM && cur) {
+          cur.options.push(optM[2].trim());
+        } else if (ansM && cur) {
+          cur.answer = ansM[1].trim();
+        } else if (expM && cur) {
+          cur.explanation = (cur.explanation ? cur.explanation + ' ' : '') + expM[1].trim();
+        } else if (grpM && cur) {
+          cur.group = grpM[1].trim();
+        } else {
+          const qStart = line.match(/^(?:Q\s*)?\d+[).:-]\s*(.+)$/i);
+          if (qStart || !cur || cur.options.length > 0) {
+            pushCur();
+            cur = { q: (qStart ? qStart[1] : line).trim(), options: [], answer: '', explanation: '', group: '' };
+          } else {
+            cur.q += ' ' + line;
+          }
+        }
+      });
+      pushCur();
+      const hasZero = blocks.some(b => String(b.answer || '').trim() === '0');
+      const questions = [];
+      blocks.forEach((b, idx) => {
+        const q = normalizeItem(b, 'Block #' + (idx + 1), hasZero);
+        if (q) questions.push(q);
+      });
+      return { questions, warnings, skipped: blocks.length - questions.length, format: 'text' };
+    }
+
+    const firstLine = lines.find(l => l.trim()) || '';
+    const tabCount = (firstLine.match(/\t/g) || []).length;
+    const commaCount = (firstLine.match(/,/g) || []).length;
+    const delim = tabCount >= commaCount && tabCount > 0 ? '\t' : ',';
+    const rows = this._parseDelimitedRows(text, delim);
+    if (!rows.length) return { questions: [], warnings: ['No rows detected.'], skipped: 0, format: 'csv' };
+
+    const hdr = rows[0].map(h => String(h || '').toLowerCase().trim());
+    const looksLikeHeader = hdr.some(h => /^(q|question|stem)$/.test(h)) &&
+      hdr.some(h => /^(a|opt\s*a|option\s*a|ans|answer|correct)$/.test(h));
+    let idxMap = { q: 0, opts: [1, 2, 3, 4], ans: 5, expl: 6, group: 7 };
+    const dataRows = looksLikeHeader ? rows.slice(1) : rows;
+    if (looksLikeHeader) {
+      const findCol = re => hdr.findIndex(h => re.test(h));
+      const qi = findCol(/^(q|question|stem)$/);
+      const ai = findCol(/^(ans|answer|correct|key|correct_index)$/);
+      const ei = findCol(/^(expl|explanation|rationale|solution)$/);
+      const gi = findCol(/^(group|subject|section|lv)$/);
+      const optCols = [];
+      ['a', 'b', 'c', 'd', 'e', 'f'].forEach(ch => {
+        const ci = hdr.findIndex(h => h === ch || h === 'option ' + ch || h === 'option_' + ch || h === 'opt ' + ch || h === 'opt_' + ch);
+        if (ci >= 0) optCols.push(ci);
+      });
+      idxMap = {
+        q: qi >= 0 ? qi : 0,
+        opts: optCols.length >= 2 ? optCols : [1, 2, 3, 4],
+        ans: ai >= 0 ? ai : (optCols.length ? Math.max(...optCols) + 1 : 5),
+        expl: ei,
+        group: gi
+      };
+    }
+
+    const hasZero = dataRows.some(r => String(r[idxMap.ans] || '').trim() === '0');
+    const questions = [];
+    dataRows.forEach((r, idx) => {
+      const rowNum = (looksLikeHeader ? idx + 2 : idx + 1);
+      const item = {
+        q: r[idxMap.q] || '',
+        options: idxMap.opts.map(ci => (ci >= 0 && r[ci] != null) ? r[ci] : ''),
+        answer: idxMap.ans >= 0 ? (r[idxMap.ans] || '') : '',
+        explanation: idxMap.expl >= 0 ? (r[idxMap.expl] || '') : '',
+        group: idxMap.group >= 0 ? (r[idxMap.group] || '') : ''
+      };
+      const q = normalizeItem(item, 'Row ' + rowNum, hasZero);
+      if (q) questions.push(q);
+    });
+    return { questions, warnings, skipped: dataRows.length - questions.length, format: delim === '\t' ? 'tsv' : 'csv' };
+  },
+
   openCreate(){
     /* Clear any stale uploaded file ID from a previous attempt. */
     this.uploadedFileId = '';
@@ -68,17 +262,27 @@ const WEEKLYSETS = {
     MODAL.sheet('Schedule a weekly set',
       '<div class="field"><label for="ws-title">Title</label>' +
         '<input class="input" type="text" id="ws-title" placeholder="Week 12 — Structural analysis"></div>' +
-      '<div class="field"><div class="flex between center mb1"><span class="field-label">Question file</span>' +
-        '<button type="button" class="btn btn-quiet btn-sm" data-on-click="WEEKLYSETS.downloadSample()"><i class="ph ph-download-simple"></i> Sample .json</button></div>' +
+      '<div class="field"><div class="flex between center mb1 wrap g2"><span class="field-label">Question file</span>' +
+        '<div class="flex g2">' +
+          '<button type="button" class="btn btn-quiet btn-sm" data-on-click="WEEKLYSETS.downloadSampleCsv()"><i class="ph ph-file-csv"></i> Sample .csv</button>' +
+          '<button type="button" class="btn btn-quiet btn-sm" data-on-click="WEEKLYSETS.downloadSample()"><i class="ph ph-download-simple"></i> Sample .json</button>' +
+        '</div></div>' +
         '<label class="file-drop" for="ws-file">' +
-          '<input type="file" id="ws-file" accept=".json,application/json,text/plain,.txt" data-on-change="WEEKLYSETS.onFilePicked()">' +
+          '<input type="file" id="ws-file" accept=".json,.csv,.tsv,.txt,application/json,text/csv,text/plain" data-on-change="WEEKLYSETS.onFilePicked()">' +
           '<i class="ph ph-file-arrow-up fd-icon"></i>' +
-          '<span class="fd-main" id="ws-file-name">Drop a .json question bank here, or choose a file</span>' +
-          '<span class="fd-sub">Validates questions before uploading · under 4 MB</span>' +
+          '<span class="fd-main" id="ws-file-name">Drop a .json, .csv, or .txt MCQ file here, or choose file</span>' +
+          '<span class="fd-sub">Auto-converts CSV / TSV / JSON &amp; validates before upload · under 4 MB</span>' +
         '</label>' +
         '<div class="t-foot mt2" id="ws-upload-status" aria-live="polite"></div>' +
         '<div class="mt2" id="ws-health" aria-live="polite"></div>' +
       '</div>' +
+      '<details class="mb3" id="ws-paste-wrap"><summary class="t-foot" style="cursor:pointer;font-weight:600"><i class="ph ph-clipboard-text"></i> Or paste CSV / Excel rows / numbered MCQs (live preview)</summary>' +
+        '<textarea class="input mt2" id="ws-paste" rows="5" placeholder="Paste CSV (Q,A,B,C,D,Answer,Explanation,Group), TSV from Excel, JSON array, or numbered text:&#10;1. For Fe 415 beam, xu,max/d is?&#10;A) 0.53&#10;B) 0.48&#10;C) 0.46&#10;D) 0.44&#10;Answer: B"></textarea>' +
+        '<div class="flex g2 mt2 wrap center">' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-on-click="WEEKLYSETS.parsePasted()"><i class="ph ph-magic-wand"></i> Validate &amp; upload pasted MCQs</button>' +
+          '<span class="t-cap" id="ws-paste-status" aria-live="polite"></span>' +
+        '</div>' +
+      '</details>' +
       '<details class="mb4"><summary class="t-foot" style="cursor:pointer">Already on Drive? Paste the file ID instead</summary>' +
         '<input class="input mt2" type="text" id="ws-fileid" placeholder="Drive file ID"></details>' +
       '<div class="field"><label for="ws-chapter">Chapter label <span class="dim">(optional)</span></label>' +
@@ -91,6 +295,43 @@ const WEEKLYSETS = {
         '<button class="btn btn-primary grow" id="ws-create" data-on-click="WEEKLYSETS.create()">Schedule set</button>' +
       '</div>'
     );
+  },
+
+  async parsePasted(){
+    const ta = $('ws-paste'), pStat = $('ws-paste-status'), status = $('ws-upload-status'), healthEl = $('ws-health');
+    const rawText = ta ? ta.value : '';
+    let parsed;
+    try {
+      parsed = this.parseBulkMcqs(rawText);
+    } catch (err) {
+      if (pStat) pStat.innerHTML = '<span style="color:var(--danger)">' + esc(err && err.message || 'Parse failed') + '</span>';
+      return;
+    }
+    if (!parsed.questions.length) {
+      if (healthEl) healthEl.innerHTML = '';
+      if (pStat) pStat.innerHTML = '<span style="color:var(--danger)">' + esc(parsed.warnings[0] || 'No valid MCQs found.') + '</span>';
+      return;
+    }
+    this._localQs = parsed.questions;
+    if (healthEl) healthEl.innerHTML = this.renderHealthHtml(this.analyzeBank(parsed.questions));
+    const warnNote = parsed.skipped ? ' (' + parsed.skipped + ' skipped: ' + parsed.warnings.slice(0, 2).join('; ') + ')' : '';
+    if (pStat) pStat.innerHTML = '<span style="color:var(--success)">Parsed ' + parsed.questions.length + ' MCQs (' + esc(parsed.format.toUpperCase()) + ')' + esc(warnNote) + '</span>';
+
+    const cleanText = JSON.stringify(parsed.questions, null, 2);
+    const titleVal = (($('ws-title') || {}).value || '').trim();
+    const fname = (titleVal ? titleVal.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') : 'pasted-weekly-set') + '.json';
+    if (status) status.innerHTML = '<span class="inline-loader">Uploading ' + parsed.questions.length + ' pasted questions…</span>';
+    try {
+      const fileData = 'data:application/json;base64,' + this._b64Utf8(cleanText);
+      const timeoutMs = (typeof RETRY_CONFIG !== 'undefined' && RETRY_CONFIG.timeouts && RETRY_CONFIG.timeouts.upload) || 45000;
+      const r = await ADMIN.post('adminUploadWeeklySetFile', { fileData, filename: fname }, { timeoutMs, fallback: false });
+      if (!r.success) throw new Error(r.error || 'Upload failed.');
+      this.uploadedFileId = r.fileId;
+      const fileIdEl = $('ws-fileid'); if (fileIdEl) fileIdEl.value = r.fileId;
+      if (status) status.innerHTML = '<span style="color:var(--success)">Uploaded ' + parsed.questions.length + ' questions · file ID ' + esc(r.fileId) + '</span>';
+    } catch (e) {
+      if (status) status.innerHTML = '<span style="color:var(--danger)">' + esc(e && e.message ? e.message : 'Upload failed.') + '</span>';
+    }
   },
 
   fillNextWednesday(){
@@ -190,7 +431,7 @@ const WEEKLYSETS = {
       return;
     }
     if (status) status.innerHTML = '<span class="inline-loader">Validating question bank…</span>';
-    let cleanText, qs;
+    let cleanText, qs, uploadName = file.name;
     try {
       const rawText = typeof file.text === 'function'
         ? await file.text()
@@ -200,24 +441,35 @@ const WEEKLYSETS = {
             r.onerror = () => rej(new Error('Could not read that file.'));
             r.readAsText(file);
           });
-      cleanText = String(rawText || '').replace(/^\uFEFF/, '');
-      const parsed = JSON.parse(cleanText);
-      qs = this.extractQuestions(parsed);
+      const stripped = String(rawText || '').replace(/^\uFEFF/, '').trim();
+      if (/^[[{]/.test(stripped)) {
+        cleanText = stripped;
+        const parsed = JSON.parse(cleanText);
+        qs = this.extractQuestions(parsed);
+      } else {
+        const bulk = this.parseBulkMcqs(stripped);
+        qs = bulk.questions;
+        cleanText = JSON.stringify(qs, null, 2);
+        uploadName = file.name.replace(/\.(csv|tsv|txt)$/i, '') + '.json';
+        if (bulk.skipped && status) {
+          status.innerHTML = '<span style="color:var(--warning)">Imported ' + qs.length + ' (' + bulk.skipped + ' skipped). Uploading…</span>';
+        }
+      }
       if (healthEl) healthEl.innerHTML = this.renderHealthHtml(this.analyzeBank(qs));
       if (!qs.length) {
-        if (status) status.innerHTML = '<span style="color:var(--danger)">No questions found — expected a JSON array or {"questions":[...]}.</span>';
+        if (status) status.innerHTML = '<span style="color:var(--danger)">No valid MCQs found in this file.</span>';
         return;
       }
       this._localQs = qs;
       this._pendingFile = file;
       const titleEl = $('ws-title');
       if (titleEl && !titleEl.value.trim()) {
-        titleEl.value = file.name.replace(/\.(json|txt)$/i, '').replace(/[_-]+/g, ' ').trim();
+        titleEl.value = file.name.replace(/\.(json|csv|tsv|txt)$/i, '').replace(/[_-]+/g, ' ').trim();
       }
     } catch (jsonErr) {
       this._pendingFile = null;
-      if (healthEl) healthEl.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>Invalid JSON: ' + esc(jsonErr && jsonErr.message || 'Parse error') + '</span></div>';
-      if (status) status.innerHTML = '<span style="color:var(--danger)">Fix the JSON error above before uploading.</span>';
+      if (healthEl) healthEl.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>Parse error: ' + esc(jsonErr && jsonErr.message || 'Invalid file') + '</span></div>';
+      if (status) status.innerHTML = '<span style="color:var(--danger)">Fix the format error above before uploading.</span>';
       return;
     }
 
@@ -225,7 +477,7 @@ const WEEKLYSETS = {
     try {
       const fileData = 'data:application/json;base64,' + this._b64Utf8(cleanText);
       const timeoutMs = (typeof RETRY_CONFIG !== 'undefined' && RETRY_CONFIG.timeouts && RETRY_CONFIG.timeouts.upload) || 45000;
-      const r = await ADMIN.post('adminUploadWeeklySetFile', { fileData, filename: file.name }, { timeoutMs, fallback: false });
+      const r = await ADMIN.post('adminUploadWeeklySetFile', { fileData, filename: uploadName }, { timeoutMs, fallback: false });
       if (!r.success) throw new Error(r.error || 'Upload failed.');
       this.uploadedFileId = r.fileId;
       const fileIdEl = $('ws-fileid'); if (fileIdEl) fileIdEl.value = r.fileId;

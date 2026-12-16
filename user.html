@@ -1045,6 +1045,7 @@
               <div class="qbz qbz-l">
                 <div class="qb-ctr" id="fc-ctr">1<em>/0</em></div>
                 <button class="qb-btn quit" data-on-click="QUIZ.quit()"><i class="ph ph-x"></i> Quit</button>
+                <button class="qb-btn" type="button" data-on-click="QUIZ.shortcuts()" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><i class="ph ph-keyboard"></i> Keys</button>
               </div>
               <div class="qbz qbz-c">
                 <div class="qb-tiles">
@@ -1072,6 +1073,7 @@
             <div class="fc-feedback" id="fc-feedback" role="status" aria-live="polite" hidden></div>
             <div id="fc-conf"></div>
             <div class="expl" id="fc-expl"></div>
+            <div id="fc-expl-formula" class="expl-formula" hidden></div>
             <div id="fc-hist"></div>
             <div id="fc-note"></div>
             <div id="fc-similar"></div>
@@ -1096,6 +1098,8 @@
                   <button class="qb-btn ok" data-on-click="QUIZ.submitExam()"><i class="ph ph-check"></i> Submit</button>
                   <button class="qb-btn" type="button" data-on-click="QUIZ.showPalette()"><i class="ph ph-squares-four"></i> Grid</button>
                   <button class="qb-btn" type="button" data-on-click="ROUGHPAD.toggle()" title="Quick rough pad (S)" aria-label="Open quick rough pad"><i class="ph ph-pencil-line"></i> Rough pad</button>
+                  <button class="qb-btn" type="button" id="ex-neg-btn" data-on-click="QUIZ.toggleNegSim()" title="Toggle Loksewa −0.2 negative marking simulator" aria-pressed="false" hidden><i class="ph ph-percent"></i> −0.2 Sim</button>
+                  <button class="qb-btn" type="button" data-on-click="QUIZ.shortcuts()" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><i class="ph ph-keyboard"></i> Keys</button>
                   <button class="qb-btn skip" id="ex-skip-nav" data-on-click="QUIZ.jumpToUnanswered()" style="display:none" title="Jump to the next unanswered question">Unanswered (<span id="ex-skip-count">0</span>)</button>
                 </div>
               </div>

@@ -215,8 +215,12 @@
     if (_mode === 'signup')  _show('form-signup');
     if (_mode === 'forgot')  _show('form-forgot');
     if (_mode === 'reset')   _show('form-reset');
-    if (_mode === 'trial')   _show('form-trial');
-    if (_mode === 'payment') _show('form-payment');
+    if (_mode === 'trial')   { _show('form-trial'); _startTrialTimer(); }
+    if (_mode === 'payment') {
+      _show('form-payment');
+      var backTrial = _get('pay-back-trial');
+      if (backTrial) backTrial.style.display = (_session && _session.access && _session.access.level === 'trial') ? '' : 'none';
+    }
     if (_mode === 'status')  _show('form-status');
     if (_mode === 'redirecting') _show('form-redirecting');
 
@@ -258,6 +262,10 @@
   /* Routing after session is established                              */
   /* ================================================================ */
 
+  function _hasPayIntent() {
+    try { return /[?&]pay=1(?:&|$)/.test(window.location.search || ''); } catch (e) { return false; }
+  }
+
   function _routeByAccess() {
     if (!_session) { _setMode('login'); return; }
     var a = _session.access || {};
@@ -269,6 +277,13 @@
       return;
     }
     if (a.level === 'trial') {
+      if (_hasPayIntent()) {
+        _setMode('payment');
+        _renderPayment();
+        _maybeShowVerifyBanner();
+        _maybeShowMobilePrompt();
+        return;
+      }
       _setMode('trial');
       _startTrialTimer();
       _maybeShowVerifyBanner();
@@ -432,6 +447,9 @@
 
     var price = _get('faq-price');
     if (price) price.textContent = s.paymentAmount ? ('Rs ' + s.paymentAmount) : _tr('a small amount');
+
+    var backTrial = _get('pay-back-trial');
+    if (backTrial) backTrial.style.display = (_session.access && _session.access.level === 'trial') ? '' : 'none';
 
     _paintPublicPrice();
 

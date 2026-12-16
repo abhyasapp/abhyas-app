@@ -477,6 +477,11 @@ const QUIZ = {
           <input id="qlm-shuffle" type="checkbox" ${isWeekly?'disabled':''} style="width:16px;height:16px;accent-color:var(--amb);cursor:pointer">
           <i class="ph ph-shuffle"></i> Shuffle question order
         </label>
+        ${mode === 'exam' && !isWeekly ? `
+        <label style="display:flex;align-items:center;gap:.5rem;margin-bottom:.75rem;cursor:pointer;font-size:.8rem;color:var(--t2)">
+          <input id="qlm-neg" type="checkbox" ${(scope && (scope.loksewaMock || scope.simulateNegative) || (function(){ try{ return localStorage.getItem('abhyas_sim_neg') === '1'; }catch(e){ return false; } })()) ? 'checked' : ''} style="width:16px;height:16px;accent-color:var(--amb);cursor:pointer">
+          <i class="ph ph-percent"></i> Simulate Loksewa −0.2 negative marking
+        </label>` : ''}
         <div style="display:flex;gap:.4rem">
           <button id="qlm-start" style="flex:1;padding:.62rem;background:linear-gradient(135deg,var(--amb2),var(--amb));border:none;border-radius:var(--r2);color:var(--on-accent);font-weight:700;font-size:.85rem;cursor:pointer;font-family:var(--ff)">Start →</button>
           <button id="qlm-cancel" style="padding:.62rem .9rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r2);color:var(--t2);font-size:.83rem;cursor:pointer;font-family:var(--ff)"><i class="ph ph-x"></i></button>
@@ -494,9 +499,15 @@ const QUIZ = {
     document.getElementById('qlm-start').onclick = ()=>{
       const n = Math.min(total, Math.max(1, parseInt(document.getElementById('qlm-inp').value)||total));
       const doShuffle = document.getElementById('qlm-shuffle').checked;
+      const negEl = document.getElementById('qlm-neg');
+      let nextScope = scope;
+      if (negEl) {
+        try { localStorage.setItem('abhyas_sim_neg', negEl.checked ? '1' : '0'); } catch (e) { /* storage optional */ }
+        nextScope = Object.assign({}, scope || {}, { simulateNegative: !!negEl.checked });
+      }
       close();
       const picked = doShuffle ? shuf(qsArr).slice(0,n) : qsArr.slice(0,n);
-      QUIZ._doStart(picked, mode, chapterName, false, scope);
+      QUIZ._doStart(picked, mode, chapterName, false, nextScope);
     };
   },
 
@@ -522,7 +533,7 @@ const QUIZ = {
     const sections = (mode === 'exam' && !reviewMode && scope && Array.isArray(scope.sections) && scope.sections.length)
       ? scope.sections.map(s => Object.assign({}, s, { completed: false, spentSec: 0 }))
       : null;
-    const effectiveShuffle = (isWeekly || sections) ? false : doShuffle;
+    const effectiveShuffle = (isWeekly || sections || (scope && scope.preserveOrder)) ? false : doShuffle;
 
     const presetAnswers = reviewMode && scope.weeklyAttempt
       ? (scope.weeklyAttempt.answers || []).slice()
@@ -739,19 +750,27 @@ const QUIZ = {
   },
   _exCurrent(){
     const cards = Array.from(document.querySelectorAll('#ex-qs .eqc')).filter(c => !c.hidden);
+    let anyLayout = false;
     for(let i=0;i<cards.length;i++){
-      if(cards[i].getBoundingClientRect().bottom > 110){
+      const r = cards[i].getBoundingClientRect();
+      if(r.height > 0 || r.bottom !== 0) anyLayout = true;
+      if(r.bottom > 110){
         const idNum = parseInt(String(cards[i].id || '').replace('eqc-', ''), 10);
         return Number.isFinite(idNum) ? idNum : i;
       }
+    }
+    if(!anyLayout && S.quiz && Array.isArray(S.quiz.qs) && S.quiz.qs.length){
+      return Math.max(0, Math.min(S.quiz.qs.length - 1, Number(S.quiz.idx) || 0));
     }
     const last = cards[cards.length - 1];
     if(last){ const idNum = parseInt(String(last.id || '').replace('eqc-', ''), 10); return Number.isFinite(idNum) ? idNum : 0; }
     return 0;
   },
   _exGo(qi){
+    if(S.quiz) S.quiz.idx = qi;
     const c = document.getElementById('eqc-'+qi);
     if(c && !c.hidden){ c.scrollIntoView({block:'start', behavior:'smooth'}); const o = c.querySelector('.eo'); if(o) o.focus({preventScroll:true}); }
+    if(typeof ROUGHPAD !== 'undefined' && ROUGHPAD.isOpen()) ROUGHPAD.syncQuestion(qi);
   },
   _exStep(delta){
     const vis = Array.from(document.querySelectorAll('#ex-qs .eqc:not([hidden])'))
@@ -766,6 +785,7 @@ const QUIZ = {
   },
 
   toggleMark(qi){
+    if(S.quiz) S.quiz.idx = qi;
     if(!S.quiz.marked) S.quiz.marked = new Set();
     if(S.quiz.marked.has(qi)) S.quiz.marked.delete(qi); else S.quiz.marked.add(qi);
     const b = document.querySelector(`#eqc-${qi} .ib.mark-btn`);
@@ -850,6 +870,7 @@ const QUIZ = {
   },
   goTo(i){
     closeMod();
+    if(S.quiz) S.quiz.idx = i;
     const secs = Array.isArray(S.quiz.sections) ? S.quiz.sections : null;
     if (secs && S.quiz.scope && S.quiz.scope.pageMode === 'free') {
       const owner = secs.findIndex(s => i >= s.start && i < s.start + s.count);
@@ -859,6 +880,7 @@ const QUIZ = {
     }
     const el = document.getElementById('eqc-' + i);
     if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+    if(typeof ROUGHPAD !== 'undefined' && ROUGHPAD.isOpen()) ROUGHPAD.syncQuestion(i);
   },
 
   _lastSnapAt: 0,
@@ -1147,7 +1169,18 @@ const QUIZ = {
       const reviewControls = S.quiz.reviewOnly ? '' : `
         <button class="ib ${isStarred?'bk-on':''}" data-on-click="QUIZ._star()" title="Save this question" aria-label="Save this question" aria-pressed="${isStarred?'true':'false'}"><i class="ph ph-star"></i></button>
       `;
+      const isWeeklyReview = !!(S.quiz.scope && S.quiz.scope.weeklyId && (S.quiz.reviewOnly || S.quiz.scope.weeklyReviewMode) && !S.quiz.scope.weeklyPracticeMissed);
+      const wkMissedCount = isWeeklyReview
+        ? S.quiz.qs.reduce((n, qq, idx) => {
+            const aa = S.quiz.ans[idx];
+            return n + (aa === null || aa === undefined || !isOk(aa, qq.correct) ? 1 : 0);
+          }, 0)
+        : 0;
+      const weeklyMissedBtn = (isWeeklyReview && wkMissedCount > 0)
+        ? `<button type="button" class="btn btn-sm btn-quiet" id="fc-wk-missed" data-on-click="QUIZ.practiceWeeklyMissed()"><i class="ph ph-target"></i> ${esc(QUIZ_T('Drill {n} missed', { n: wkMissedCount }))}</button>`
+        : '';
       document.getElementById('fc-acts').innerHTML = `
+        ${weeklyMissedBtn}
         ${reviewControls}
         <button class="ib" data-on-click="USER_REPORT.current()" title="Report an issue with this question" aria-label="Report an issue with this question"><i class="ph ph-warning-circle"></i></button>
         <button class="ib" data-on-click="OBJ_QNA.fromCurrent()" title="Open Objective Worked Q&amp;As for this question" aria-label="Open Objective Worked Q&amp;As for this question"><i class="ph ph-text-columns"></i></button>
@@ -1192,8 +1225,25 @@ const QUIZ = {
       });
 
       const expl = document.getElementById('fc-expl');
+      const fSlot = document.getElementById('fc-expl-formula');
       if(answered && q.explanation){ expl.textContent = q.explanation; expl.classList.add('show'); }
       else { expl.classList.remove('show'); expl.textContent=''; }
+      if(fSlot){
+        const chInfo = QUIZ._chapterInfo(q);
+        const fMatch = (answered && typeof FORMULAS !== 'undefined' && FORMULAS.matchForQuestion)
+          ? FORMULAS.matchForQuestion(q, chInfo && chInfo.label)
+          : null;
+        if(fMatch){
+          fSlot.hidden = false;
+          fSlot.innerHTML =
+            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openForCategory(\'' + escAttrJs(fMatch.cat) + '\')">' +
+              '<i class="ph ph-function"></i> ' + esc(QUIZ_T('Open formula: {cat}', { cat: fMatch.cat })) +
+            '</button>';
+        } else {
+          fSlot.hidden = true;
+          fSlot.innerHTML = '';
+        }
+      }
 
       document.getElementById('fc-hint').textContent = S.quiz.reviewOnly
         ? 'Review mode — answers locked'
@@ -1233,6 +1283,7 @@ const QUIZ = {
       } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
 
       renderMath(document.getElementById('fc-wrap'));
+      if (typeof ROUGHPAD !== 'undefined' && ROUGHPAD.isOpen()) ROUGHPAD.syncQuestion(S.quiz.idx);
 
       try {
         if (typeof QNOTE !== 'undefined'){
@@ -1841,9 +1892,28 @@ const QUIZ = {
     QUIZ._announce(nextSec.title);
   },
 
+  _syncNegBtn(){
+    const btn = document.getElementById('ex-neg-btn');
+    if(!btn || !S.quiz) return;
+    const sc = S.quiz.scope || {};
+    const forced = !!(sc.weeklyId || sc.loksewaMock || sc.hourlySprint);
+    btn.hidden = forced || S.quiz.mode !== 'exam';
+    const on = !!sc.simulateNegative;
+    btn.classList.toggle('is-on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+  },
+  toggleNegSim(){
+    if(!S.quiz || S.quiz.mode !== 'exam') return;
+    S.quiz.scope = Object.assign({}, S.quiz.scope || {}, { simulateNegative: !(S.quiz.scope && S.quiz.scope.simulateNegative) });
+    const on = !!S.quiz.scope.simulateNegative;
+    try { localStorage.setItem('abhyas_sim_neg', on ? '1' : '0'); } catch (e) { /* storage optional */ }
+    QUIZ._syncNegBtn();
+    toast(QUIZ_T(on ? 'Loksewa −0.2 negative marking enabled for this exam.' : 'Negative marking simulation turned off.'));
+  },
   _renderExam(){
     document.getElementById('ex-chip').textContent = '📝 ' + S.quiz.ch;
     document.getElementById('ex-tmr').textContent = fmt(S.quiz.left);
+    QUIZ._syncNegBtn();
     QUIZ._renderSectionStrip();
     const el = document.getElementById('ex-qs');
 
@@ -1877,6 +1947,7 @@ const QUIZ = {
   },
   exAnswer(qi, oi){
     if(!S.quiz.active)return;
+    S.quiz.idx = qi;
     if (navigator.vibrate) navigator.vibrate(5);
     const next = (S.quiz.ans[qi] === oi) ? null : oi;
     S.quiz.ans[qi] = next;
@@ -1894,6 +1965,7 @@ const QUIZ = {
     QUIZ._snapshotExam();
     QUIZ._updateSkippedNav();
     if(document.getElementById('pal-grid')) QUIZ.showPalette(true);
+    if(typeof ROUGHPAD !== 'undefined' && ROUGHPAD.isOpen()) ROUGHPAD.syncQuestion(qi);
   },
   clearAnswer(qi){
     if(!S.quiz || !S.quiz.active || S.quiz.mode !== 'exam') return;
@@ -2015,6 +2087,22 @@ const QUIZ = {
   practiceWeeklyMissed(){
     const scope = S.quiz && S.quiz.scope;
     if(!scope || !scope.weeklyId){ toast(QUIZ_T('This is not a weekly result.')); return; }
+    const saved = (typeof WEEKLY !== 'undefined' && WEEKLY._missedPaper) ? WEEKLY._missedPaper({ id: scope.weeklyId }) : null;
+    if (saved && typeof WEEKLY.practiceMissedById === 'function') {
+      WEEKLY.practiceMissedById(scope.weeklyId);
+      return;
+    }
+    if (Array.isArray(S.quiz.qs) && S.quiz.qs.length) {
+      const ans = Array.isArray(S.quiz.ans) ? S.quiz.ans : [];
+      const missedQs = S.quiz.qs.filter((q, i) => ans[i] === null || ans[i] === undefined || !isOk(ans[i], q.correct));
+      if (!missedQs.length) { toast(QUIZ_T('Nothing missed in this attempt — a clean paper.')); return; }
+      const title = (scope.weeklyTitle || S.quiz.ch || 'Weekly test') + ' — Practice missed';
+      QUIZ._doStart(missedQs, 'flashcard', title, false, {
+        weeklyTitle: scope.weeklyTitle || S.quiz.ch || '',
+        weeklyPracticeMissed: true
+      });
+      return;
+    }
     if(typeof WEEKLY === 'undefined' || !WEEKLY.practiceMissedById){ toast(QUIZ_T('Weekly practice is unavailable.')); return; }
     WEEKLY.practiceMissedById(scope.weeklyId);
   },
@@ -2135,18 +2223,25 @@ const QUIZ = {
       /* An exam-day rehearsal shows what negative marking actually cost, not just
          the scheme: "+1 / -0.2" says nothing about 17 wrong answers. */
       const deduction = (Number(wrong) || 0) * LOKSEWA_NEGATIVE;
-      const examBit = (S.quiz.scope && S.quiz.scope.examDay)
+      const showCost = !!(S.quiz.scope && (S.quiz.scope.examDay || S.quiz.scope.simulateNegative || S.quiz.scope.loksewaMock || S.quiz.scope.weeklyId));
+      const examBit = showCost
         ? '<br><span class="t-cap" id="res-deduction">' +
             esc(QUIZ_T('Negative marking cost you {n} marks.', { n: deduction.toFixed(1) })) + ' ' +
             esc(QUIZ_T('({w} wrong, {s} blank)', { w: wrong, s: skipped })) +
           '</span>'
         : '';
       negEl.innerHTML =
-        'Loksewa score: <b>' + score.toFixed(1) + ' / ' + total + '</b> (' + pctLok + '%) \u2014 ' + verdict +
+        'Loksewa score: <b class="mono">' + score.toFixed(1) + ' / ' + total + '</b> (<span class="mono">' + pctLok + '%</span>) \u2014 ' + verdict +
         '<br><span class="t-cap">+1 correct \u00b7 \u22120.2 wrong \u00b7 0 skipped</span>' +
         examBit;
       negEl.style.fontSize = 'var(--fs-foot)';
       negEl.style.lineHeight = '1.55';
+      negEl.style.textAlign = 'center';
+    } else if (S.quiz.mode === 'exam' && total > 0) {
+      const sim = loksewaScore(correct, wrong, total);
+      negEl.innerHTML = '<span class="t-cap">' +
+        esc(QUIZ_T('Loksewa −0.2 simulation: {s} / {t} ({p}%)', { s: sim.score.toFixed(1), t: total, p: Math.max(0, sim.pct) })) +
+        '</span>';
       negEl.style.textAlign = 'center';
     } else {
       negEl.textContent = '';
@@ -2448,6 +2543,14 @@ const QUIZ = {
             return `<div class="${cls}" style="cursor:default;pointer-events:none"><div class="ok">${String.fromCharCode(65+oi)}</div><div>${esc(opt)}</div></div>`;
           }).join('')}
           ${q.explanation?`<div class="expl show">${esc(q.explanation)}</div>`:''}
+          ${(() => {
+            const fMatch = (typeof FORMULAS !== 'undefined' && FORMULAS.matchForQuestion)
+              ? FORMULAS.matchForQuestion(q, chapter.label)
+              : null;
+            return fMatch
+              ? `<div class="expl-formula"><button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openForCategory('${escAttrJs(fMatch.cat)}', { q: S.quiz.qs[${i}], resIdx: ${i} })"><i class="ph ph-function"></i> ${esc(QUIZ_T('Open formula: {cat}', { cat: fMatch.cat }))}</button></div>`
+              : '';
+          })()}
           <div class="qnote-slot" style="margin-top:.3rem" id="res-note-${i}"></div>
         </div>`;
       }).join('');
@@ -2706,5 +2809,30 @@ document.addEventListener('keydown', e=>{
     }
   }
 });
+
+/* Horizontal touch swipe navigation on mobile flashcard cards. */
+(function initQuizSwipe(){
+  let startX = 0, startY = 0, tracking = false;
+  document.addEventListener('touchstart', e => {
+    if(!S.quiz || !S.quiz.active || S.quiz.mode === 'exam') return;
+    if(!e.touches || e.touches.length !== 1) return;
+    const card = e.target && e.target.closest ? e.target.closest('#fc-wrap .qcard') : null;
+    if(!card || (e.target.closest && e.target.closest('button, input, textarea, select, a'))) return;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    tracking = true;
+  }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if(!tracking || !S.quiz || !S.quiz.active || S.quiz.mode === 'exam') { tracking = false; return; }
+    tracking = false;
+    const t = e.changedTouches && e.changedTouches[0];
+    if(!t) return;
+    const dx = t.clientX - startX;
+    const dy = t.clientY - startY;
+    if(Math.abs(dx) >= 56 && Math.abs(dx) > Math.abs(dy) * 1.4){
+      QUIZ.fcNav(dx < 0 ? 1 : -1);
+    }
+  }, { passive: true });
+})();
 
 window.QUIZ = QUIZ;

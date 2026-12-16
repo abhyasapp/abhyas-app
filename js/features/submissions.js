@@ -286,13 +286,11 @@ window.MY_SUBJ = {
       const bytes = new Uint8Array(chars.length);
       for (let i = 0; i < chars.length; i++) bytes[i] = chars.charCodeAt(i);
       const blobUrl = URL.createObjectURL(new Blob([bytes], { type: res.mimeType || 'application/pdf' }));
-      const tab = window.open(blobUrl, '_blank');
-      if (!tab) {
-        const a = document.createElement('a');
-        a.href = blobUrl;
-        a.download = res.filename || 'answer.pdf';
-        document.body.appendChild(a); a.click(); a.remove();
-      }
+      const a = document.createElement('a');
+      a.href = blobUrl;
+      a.download = res.filename || 'answer.pdf';
+      document.body.appendChild(a); a.click(); a.remove();
+      toast('PDF downloaded.');
       setTimeout(() => URL.revokeObjectURL(blobUrl), 300000);
     } catch(e){
       toast(e.message || 'Could not open that PDF.', 5000);

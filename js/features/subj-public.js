@@ -62,6 +62,27 @@ const SUBJ = {
   _qotdClearFile,
   _qotdSubmit,
 
+  _toggleRubric(kind, key, inputEl) {
+    const state = kind === 'exam' ? EXAM : QOTD;
+    if (!state) return;
+    if (!state.rubric || typeof state.rubric !== 'object') state.rubric = {};
+    state.rubric[key] = !!(inputEl && inputEl.checked);
+    if (kind === 'exam' && typeof _persistExam === 'function') _persistExam();
+    else if (typeof _persistQotd === 'function') _persistQotd();
+    if (inputEl && inputEl.closest) {
+      const row = inputEl.closest('.rubric-row');
+      if (row) row.classList.toggle('checked', !!inputEl.checked);
+    }
+    const items = (typeof SUBJ_RUBRIC_ITEMS !== 'undefined') ? SUBJ_RUBRIC_ITEMS : [];
+    const total = items.length || 4;
+    const count = items.filter(it => !!state.rubric[it.key]).length;
+    const badge = document.getElementById('subj-rubric-score-' + kind);
+    if (badge) {
+      badge.textContent = count + '/' + total;
+      badge.classList.toggle('done', count === total);
+    }
+  },
+
   _examGenerate,
   _examPrint() {
     if (!EXAM) { toast('Generate a paper first.'); return; }

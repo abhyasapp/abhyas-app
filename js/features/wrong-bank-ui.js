@@ -48,12 +48,14 @@ window.WRONGBY = {
       const fid = this._fidOf(q);
       const ref = this._ref(fid);
       if (!ref) return;
-      const g = byFid[fid] || (byFid[fid] = { fid: fid, ref: ref, items: [], due: 0, careless: 0, concept: 0 });
+      const g = byFid[fid] || (byFid[fid] = { fid: fid, ref: ref, items: [], due: 0, careless: 0, concept: 0, formula: 0, time: 0 });
       g.items.push(q);
       if (this._due(q)) g.due++;
       const r = this._reason(q);
       if (r === 'careless') g.careless++;
       else if (r === 'concept') g.concept++;
+      else if (r === 'formula') g.formula++;
+      else if (r === 'time') g.time++;
     });
     const byCh = {};
     Object.values(byFid).forEach(g => {
@@ -61,13 +63,15 @@ window.WRONGBY = {
       const c = byCh[k] || (byCh[k] = {
         key: k, lv: g.ref.lv, ch: g.ref.ch,
         name: ChapterData.chapterName(g.ref.lv, g.ref.ch),
-        files: [], n: 0, due: 0, careless: 0, concept: 0
+        files: [], n: 0, due: 0, careless: 0, concept: 0, formula: 0, time: 0
       });
       c.files.push(g);
       c.n += g.items.length;
       c.due += g.due;
       c.careless += g.careless;
       c.concept += g.concept;
+      c.formula += g.formula;
+      c.time += g.time;
     });
     return Object.values(byCh).sort((a, b) => b.due - a.due || b.n - a.n);
   },
@@ -221,7 +225,10 @@ window.WRONGBY = {
     return c ? (m.counts[c] || 0) : 0;
   },
   _reasonLabel(r){
-    return r === 'concept' ? 'Concept gap' : r === 'careless' ? 'Careless' : '';
+    return r === 'concept' ? 'Concept gap'
+      : r === 'formula' ? 'Formula / Unit'
+      : r === 'careless' ? 'Careless'
+      : r === 'time' ? 'Time pressure' : '';
   },
 
   /* `uid` only tells us which file to load; `key` (QKEY.of) says which question. */
@@ -275,8 +282,8 @@ window.WRONGBY = {
     const q = QKEY.find(S.wr || [], who);
     if (!q) return;
     q._reason = reason || '';
-    if (reason === 'careless') q._misconception = true;
-    else if (reason === 'concept') q._misconception = false;
+    if (reason === 'careless' || reason === 'time') q._misconception = true;
+    else if (reason === 'concept' || reason === 'formula') q._misconception = false;
     _save(LS.WR, S.wr);
     this.render();
   },
@@ -317,9 +324,14 @@ window.WRONGBY = {
     QUIZ.startWith(shuf(items.slice()), 'flashcard', label);
   },
   startReason(r){
-    const want = r === 'concept' ? 'concept' : r === 'careless' ? 'careless' : '';
+    const want = (r === 'concept' || r === 'formula' || r === 'careless' || r === 'time') ? r : '';
     const items = WRONGBY._items().filter(q => (WRONGBY._reason(q) || '') === want);
-    WRONGBY.startList(items, (want === 'concept' ? 'Concept gaps' : want === 'careless' ? 'Careless mistakes' : 'Not sorted yet') + ' \u00b7 Missed');
+    const lbl = want === 'concept' ? 'Concept gaps'
+      : want === 'formula' ? 'Formula / Unit misses'
+      : want === 'careless' ? 'Careless mistakes'
+      : want === 'time' ? 'Time pressure'
+      : 'Not sorted yet';
+    WRONGBY.startList(items, lbl + ' \u00b7 Missed');
   },
   _hardest(){
     return WRONGBY._items().map(q => ({ q: q, n: WRONGBY.missCount(q) })).filter(x => x.n > 0)
@@ -339,9 +351,10 @@ window.WRONGBY = {
       const overdueDays = Number.isFinite(dueAt) ? Math.max(0, Math.floor((now - dueAt) / day)) : 0;
       const reason = this._reason(q);
       const missed = this.missCount(q);
+      const reasonScore = reason === 'concept' ? 6 : reason === 'formula' ? 5 : reason === 'time' ? 3 : reason === 'careless' ? 2 : 0;
       return {
         q: q, overdueDays: overdueDays, reason: reason, missed: missed,
-        score: overdueDays * 100 + missed * 10 + (reason === 'concept' ? 5 : reason === 'careless' ? 2 : 0)
+        score: overdueDays * 100 + missed * 10 + reasonScore
       };
     }).sort((a, b) =>
       b.score - a.score ||
@@ -349,14 +362,17 @@ window.WRONGBY = {
       String(a.q.uid).localeCompare(String(b.q.uid)));
     const n = Number(limit);
     const picked = n > 0 ? ranked.slice(0, n) : ranked;
+    const isTagged = r => r === 'concept' || r === 'formula' || r === 'careless' || r === 'time';
     return {
       items: picked.map(x => x.q),
       all: ranked.map(x => x.q),
       total: ranked.length,
       overdue: ranked.filter(x => x.overdueDays > 0).length,
       concept: ranked.filter(x => x.reason === 'concept').length,
+      formula: ranked.filter(x => x.reason === 'formula').length,
       careless: ranked.filter(x => x.reason === 'careless').length,
-      unsorted: ranked.filter(x => x.reason !== 'concept' && x.reason !== 'careless').length,
+      time: ranked.filter(x => x.reason === 'time').length,
+      unsorted: ranked.filter(x => !isTagged(x.reason)).length,
       details: picked.map(x => ({ q: x.q, overdueDays: x.overdueDays, reason: x.reason, missed: x.missed }))
     };
   },
@@ -392,12 +408,16 @@ window.WRONGBY = {
         '<button class="btn btn-sm btn-quiet" type="button" data-on-click="WRONGBY.notesQuestion(\'' + escAttrJs(x.q.uid) + '\')" title="Open notes for this question" aria-label="Open notes for this question"><i class="ph ph-text-columns"></i></button>' +
       '</div>';
     }).join('');
+    const dueMeta = [
+      plan.overdue + ' overdue',
+      plan.concept + ' concept gap' + (plan.concept === 1 ? '' : 's'),
+      plan.formula ? (plan.formula + ' formula/unit') : '',
+      plan.time ? (plan.time + ' time') : '',
+      plan.careless + ' careless'
+    ].filter(Boolean).join(' \u00b7 ');
     el.innerHTML = this._wNote() + '<div class="card" style="margin-bottom:var(--sp-3);background:var(--accent-soft);border-color:var(--accent-line)">' +
-        '<div class="t-callout" style="color:var(--ink)"><b>' + dueTotal + '</b> ready for review now, in ' + due.length + ' chapter' + (due.length === 1 ? '' : 's') + '.</div>' +
-        '<div class="t-foot mt2" style="color:var(--ink-2)">' +
-          plan.overdue + ' overdue \u00b7 ' + plan.concept + ' concept gap' + (plan.concept === 1 ? '' : 's') +
-          ' \u00b7 ' + plan.careless + ' careless' +
-        '</div>' +
+        '<div class="t-callout" style="color:var(--ink)"><b>' + dueTotal + '</b> due today across ' + due.length + ' chapter' + (due.length === 1 ? '' : 's') + '.</div>' +
+        '<div class="t-foot mt2" style="color:var(--ink-2)">' + dueMeta + '</div>' +
         (preview ? '<div class="t-cap" style="margin-top:var(--sp-3);color:var(--ink-3);font-weight:750">Next in line</div>' + preview : '') +
         '<div class="bg mt3">' +
           (smart ? '<button class="btn btn-solid" data-on-click="WRONGBY.smartStart()" title="Start with the most overdue and hardest questions"><i class="ph ph-target"></i> Smart review ' + plan.items.length + ' first</button>' : '') +
@@ -410,19 +430,25 @@ window.WRONGBY = {
   },
 
   _renderReasons(el){
-    const by = { concept: [], careless: [], other: [] };
-    this._items().forEach(q => { const r = this._reason(q); by[r === 'concept' ? 'concept' : r === 'careless' ? 'careless' : 'other'].push(q); });
-    const cards = [
-      ['concept',  'Concept gaps',      'ph-book',      'You did not know it or had the idea wrong. Revise the idea, then practise.'],
-      ['careless', 'Careless mistakes', 'ph-lightning', 'You knew it but slipped. Slow down and re-read the question.'],
-      ['other',    'Not sorted yet',    'ph-question',  'Open All missed, choose Show every question, and say why you missed one. It moves into a group above.']
-    ].filter(c => by[c[0]].length);
+    const by = { concept: [], formula: [], careless: [], time: [], other: [] };
+    this._items().forEach(q => {
+      const r = this._reason(q);
+      by[r === 'concept' || r === 'formula' || r === 'careless' || r === 'time' ? r : 'other'].push(q);
+    });
+    const meta = [
+      ['concept',  'Concept gaps',      'ph-book',      'You did not know the principle or had the idea wrong. Revise the core topic, then practise.'],
+      ['formula',  'Formula / Unit',    'ph-function',  'Wrong equation, IS/NBC clause, or unit conversion slip. Check the Formula Drawer first.'],
+      ['time',     'Time pressure',     'ph-timer',     'Rushed near the clock or misread under timed pressure. Drill with short sets.'],
+      ['careless', 'Careless mistakes', 'ph-lightning', 'You knew it well but slipped. Slow down and double-check the stem before tapping.'],
+      ['other',    'Not sorted yet',    'ph-question',  'Open All missed, choose Show every question, and tag why you missed it to move it above.']
+    ];
+    const cards = meta.filter(c => by[c[0]].length);
     if (!cards.length) { el.innerHTML = this._wNote() + '<div class="card"><div class="t-callout" style="color:var(--ink)">Nothing here yet. Missed questions are grouped by why you missed them.</div></div>'; return; }
-    const total = by.concept.length + by.careless.length + by.other.length;
+    const total = by.concept.length + by.formula.length + by.careless.length + by.time.length + by.other.length;
     const radar = '<div class="miscon-radar">' +
-      '<div class="miscon-radar-tile"><div class="t-cap">Concept gaps</div><div class="miscon-radar-n">' + by.concept.length + '</div><div class="t-cap">' + Math.round(by.concept.length * 100 / total) + '% of misses</div></div>' +
-      '<div class="miscon-radar-tile"><div class="t-cap">Careless slips</div><div class="miscon-radar-n">' + by.careless.length + '</div><div class="t-cap">' + Math.round(by.careless.length * 100 / total) + '% of misses</div></div>' +
-      '<div class="miscon-radar-tile"><div class="t-cap">Untagged</div><div class="miscon-radar-n">' + by.other.length + '</div><div class="t-cap">' + Math.round(by.other.length * 100 / total) + '% of misses</div></div>' +
+      meta.filter(m => m[0] !== 'other' || by.other.length > 0).map(m =>
+        '<div class="miscon-radar-tile"><div class="t-cap">' + m[1] + '</div><div class="miscon-radar-n">' + by[m[0]].length + '</div><div class="t-cap">' + Math.round(by[m[0]].length * 100 / total) + '% of misses</div></div>'
+      ).join('') +
     '</div>';
     el.innerHTML = this._wNote() + radar + cards.map(c => '<div class="card" style="margin-bottom:var(--sp-2)"><div class="card-hd"><h3><i class="ph ' + c[2] + '"></i> ' + c[1] + '</h3>' +
       '<span class="ctag ' + (c[0] === 'other' ? 'ta' : 'tr') + '">' + by[c[0]].length + '</span></div>' +
@@ -468,19 +494,23 @@ window.WRONGBY = {
     const dueTotal = this._last.reduce((n, c) => n + c.due, 0);
     const careless = this._last.reduce((n, c) => n + c.careless, 0);
     const concept = this._last.reduce((n, c) => n + c.concept, 0);
+    const formula = this._last.reduce((n, c) => n + (c.formula || 0), 0);
+    const time = this._last.reduce((n, c) => n + (c.time || 0), 0);
     const withdrawn = (S.wr || []).filter(x => x._withdrawn).length;
+    const reasonParts = [
+      concept ? '<i class="ph ph-book"></i> ' + concept + ' concept gap' : '',
+      formula ? '<i class="ph ph-function"></i> ' + formula + ' formula/unit' : '',
+      time ? '<i class="ph ph-timer"></i> ' + time + ' time' : '',
+      careless ? '<i class="ph ph-lightning"></i> ' + careless + ' careless' : ''
+    ].filter(Boolean);
 
     const head =
       '<div class="card" style="margin-bottom:var(--sp-3);background:var(--accent-soft);border-color:var(--accent-line)">' +
         '<div class="t-callout" style="color:var(--ink)">' + total + ' missed question' + (total === 1 ? '' : 's') +
         ' across ' + this._last.length + ' chapter' + (this._last.length === 1 ? '' : 's') + '.' +
         (dueTotal ? ' <button type="button" class="btn btn-sm btn-quiet" data-on-click="WRONGBY.tab(\'due\')"><b>' + dueTotal + '</b> due now</button>' : '') + '</div>' +
-        (careless || concept
-          ? '<div class="t-foot mt2" style="color:var(--ink-2)">' +
-              (careless ? '<i class="ph ph-lightning"></i> ' + careless + ' careless' : '') +
-              (careless && concept ? ' · ' : '') +
-              (concept ? '<i class="ph ph-book"></i> ' + concept + ' concept gap' : '') +
-            '</div>'
+        (reasonParts.length
+          ? '<div class="t-foot mt2" style="color:var(--ink-2)">' + reasonParts.join(' · ') + '</div>'
           : '') +
         (withdrawn ? '<div class="t-foot mt2" style="color:var(--ink-2)"><i class="ph ph-prohibit"></i> ' + withdrawn + ' withdrawn question' + (withdrawn === 1 ? '' : 's') + ' (removed from the question bank) ' + (withdrawn === 1 ? 'is' : 'are') + ' kept in the full list and left out of practice.</div>' : '') +
         '<div class="bg" style="margin-top:var(--sp-3)">' +
