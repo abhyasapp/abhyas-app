@@ -327,20 +327,12 @@ window.STUDYDOCS = {
   },
 
   render(note){
-    const box = $('studydocs-body'), chips = $('sd-chips');
+    const box = $('studydocs-body');
     if (!box) return;
     
-    const cats = studyDocsCategories(this.docs);
     const allPacks = this._mcqPacks();
-    if (allPacks.length) cats.push({ category: 'objq', label: 'MCQ Packs', count: allPacks.length });
-    if (this.cat !== 'all' && !cats.some(c => c.category === this.cat)) this.cat = 'all';
-    
-    if (chips) {
-      const totalAll = this._noteDocs().length + allPacks.length;
-      chips.innerHTML = cats.length < 2 ? '' :
-        '<button type="button" class="sd-chip' + (this.cat === 'all' ? ' on' : '') + '" data-on-click="STUDYDOCS.setCat(\'all\')">All<small>' + totalAll + '</small></button>' +
-        cats.map(c => '<button type="button" class="sd-chip' + (this.cat === c.category ? ' on' : '') + '" data-on-click="STUDYDOCS.setCat(\'' + c.category + '\')">' + esc(c.label) + '<small>' + c.count + '</small></button>').join('');
-    }
+    if (this.cat !== 'all' && this.cat !== 'objq') this.cat = 'all';
+    if (this.cat === 'objq' && !allPacks.length) this.cat = 'all';
     
     const chapBar = this.chapter
       ? '<div class="banner" style="margin-bottom:var(--sp-2)"><i class="ph ph-funnel"></i><span>Showing PDFs for <b>' + esc(subjChapterName(this.chapter) || 'this chapter') + '</b>. <button class="btn btn-sm btn-quiet" data-on-click="STUDYDOCS.clearChapter()">Show all</button></span></div>' : '';
