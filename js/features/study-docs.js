@@ -5,7 +5,7 @@
 window.STUDYDOCS = {
   LIST_KEY: 'abhyas_studydocs', SEEN_KEY: 'abhyas_studydocs_seen', CACHE_KEY: 'abhyas_studydocs_cache',
   MAX_CACHE_BYTES: 25 * 1024 * 1024, STALE_MS: 10 * 60 * 1000,
-  docs: [], loaded: false, loading: false, cat: 'all', q: '', chapter: '', newIds: new Set(), _at: 0,
+  docs: [], loaded: false, loading: false, cat: 'all', q: '', chapter: '', group: '', newIds: new Set(), _expanded: new Set(), _at: 0,
   _cacheIdx: null, _cacheById: null,
 
   _user(){ try { return (typeof S !== 'undefined' && S.user) ? S.user : null; } catch(e){ return null; } },
@@ -237,6 +237,36 @@ window.STUDYDOCS = {
 
   setCat(c){ this.cat = c || 'all'; this.render(); },
   setQuery(v){ this.q = String(v || ''); clearTimeout(this._qt); this._qt = setTimeout(() => this.render(), 120); },
+  setGroup(g){ this.group = String(g || ''); this.render(); },
+  toggleChapter(id){ id = String(id || ''); if (this._expanded.has(id)) this._expanded.delete(id); else this._expanded.add(id); this.render(); },
+
+  _chapterMeta(d){
+    const id = String((d && d.chapterId) || '');
+    let list;
+    try { list = window.SUBJECTIVE_CHAPTERS || []; } catch (e) { list = []; }
+    const ch = list.find(c => c.id === id);
+    if (ch) return { chapterId: ch.id, name: ch.name, icon: ch.icon || '', group: String(ch.group || '') };
+    return { chapterId: id || '_none', name: id ? (subjChapterName(id) || id) : 'General', icon: '', group: '' };
+  },
+
+  _cardHtml(d){
+    const off = this._isCached(d);
+    const readAt = (this._readPosition(d) || {}).page || 0;
+    return '<div class="card sd-card">' +
+      '<div class="sd-ic"><i class="ph ph-file-pdf"></i></div>' +
+      '<div class="sd-main">' +
+        '<div class="sd-title">' + esc(d.title) + '</div>' +
+        (d.description ? '<div class="sd-desc">' + esc(d.description) + '</div>' : '') +
+        '<div class="sd-meta"><span class="sd-tag">' + esc(STUDYDOC_LABELS[d.category] || 'Other') + '</span>' +
+          (d.chapterId && subjChapterName(d.chapterId) ? '<span class="sd-tag">' + esc(subjChapterName(d.chapterId)) + '</span>' : '') +
+          (this.newIds.has(d.id) ? '<span class="sd-new">New</span>' : '') +
+          '<span>' + esc(formatBytes(d.sizeBytes)) + '</span>' +
+          (off ? '<span class="sd-off"><i class="ph ph-check-circle"></i> Works offline</span>' : '') + '</div>' +
+        '<div class="sd-acts"><button class="btn btn-solid btn-sm" data-on-click="STUDYDOCS.open(\'' + escAttrJs(d.id) + '\')" title="' + (readAt > 1 ? 'Continue reading at page ' + readAt : 'Open this PDF') + '"><i class="ph ph-book-open"></i> ' + (readAt > 1 ? 'Continue p. ' + readAt : 'Read') + '</button>' +
+          (off ? '<button class="btn btn-quiet btn-sm" data-on-click="STUDYDOCS.removeOffline(\'' + escAttrJs(d.id) + '\')"><i class="ph ph-trash"></i> Free up space</button>' : '') +
+        '</div>' +
+      '</div></div>';
+  },
 
   /* The list asks whether every row is cached. Parsing the same JSON index
      once per row was the expensive part; keep the parsed list and a fid map
@@ -318,6 +348,25 @@ window.STUDYDOCS = {
     
     let list = this.cat === 'objq' ? [] : studyDocsFilter(this.docs, { cat: this.cat, q: this.q });
     if (this.chapter) list = list.filter(d => d.chapterId === this.chapter);
+    if (this.group === '__other') {
+      if (!list.some(d => !this._chapterMeta(d).group)) this.group = '';
+    } else if (this.group && !list.some(d => this._chapterMeta(d).group === this.group)) {
+      this.group = '';
+    }
+
+    const groupCounts = {};
+    list.forEach(d => { const g = this._chapterMeta(d).group || ''; groupCounts[g] = (groupCounts[g] || 0) + 1; });
+    const groupKeys = ['A', 'B', 'C', 'D', ''].filter(g => groupCounts[g]);
+    const gChips = $('sd-group-chips');
+    if (gChips) {
+      gChips.innerHTML = (this.cat === 'objq' || groupKeys.length < 2) ? '' :
+        '<button type="button" class="sd-chip' + (this.group === '' ? ' on' : '') + '" data-on-click="STUDYDOCS.setGroup(\'\')">All<small>' + list.length + '</small></button>' +
+        groupKeys.map(g => {
+          const key = g || '__other';
+          return '<button type="button" class="sd-chip' + (this.group === key ? ' on' : '') + '" data-on-click="STUDYDOCS.setGroup(\'' + esc(key) + '\')">' +
+            (g ? 'Group ' + esc(g) : esc(qnaGroupName(''))) + '<small>' + groupCounts[g] + '</small></button>';
+        }).join('');
+    }
 
     const words = String(this.q || '').trim().toLowerCase().split(/\s+/).filter(Boolean);
     let packs = (this.cat === 'all' || this.cat === 'objq') && !this.chapter ? allPacks : [];
@@ -339,24 +388,45 @@ window.STUDYDOCS = {
       const packsHtml = (packs.length && typeof OBJ_QNA !== 'undefined' && typeof OBJ_QNA._renderPacksHtml === 'function')
         ? OBJ_QNA._renderPacksHtml(packs)
         : '';
+      const chapters = (() => { try { return window.SUBJECTIVE_CHAPTERS || []; } catch (e) { return []; } })();
+      const chOrder = chapters.map(c => c.id);
+      const byGroup = {};
+      list.forEach(d => {
+        const meta = this._chapterMeta(d);
+        const g = meta.group || '';
+        if (this.group === '__other') { if (g) return; }
+        else if (this.group && g !== this.group) return;
+        (byGroup[g] = byGroup[g] || []).push({ d, meta });
+      });
+      const grpOrder = ['A', 'B', 'C', 'D', ''];
       const listHtml = list.length
-        ? '<div class="sd-list">' + list.map(d => {
-            const off = this._isCached(d);
-            const readAt = (this._readPosition(d) || {}).page || 0;
-            return '<div class="card sd-card">' +
-              '<div class="sd-ic"><i class="ph ph-file-pdf"></i></div>' +
-              '<div class="sd-main">' +
-                '<div class="sd-title">' + esc(d.title) + '</div>' +
-                (d.description ? '<div class="sd-desc">' + esc(d.description) + '</div>' : '') +
-                '<div class="sd-meta"><span class="sd-tag">' + esc(STUDYDOC_LABELS[d.category] || 'Other') + '</span>' +
-                  (d.chapterId && subjChapterName(d.chapterId) ? '<span class="sd-tag">' + esc(subjChapterName(d.chapterId)) + '</span>' : '') +
-                  (this.newIds.has(d.id) ? '<span class="sd-new">New</span>' : '') +
-                  '<span>' + esc(formatBytes(d.sizeBytes)) + '</span>' +
-                  (off ? '<span class="sd-off"><i class="ph ph-check-circle"></i> Works offline</span>' : '') + '</div>' +
-                '<div class="sd-acts"><button class="btn btn-solid btn-sm" data-on-click="STUDYDOCS.open(\'' + escAttrJs(d.id) + '\')" title="' + (readAt > 1 ? 'Continue reading at page ' + readAt : 'Open this PDF') + '"><i class="ph ph-book-open"></i> ' + (readAt > 1 ? 'Continue p. ' + readAt : 'Read') + '</button>' +
-                  (off ? '<button class="btn btn-quiet btn-sm" data-on-click="STUDYDOCS.removeOffline(\'' + escAttrJs(d.id) + '\')"><i class="ph ph-trash"></i> Free up space</button>' : '') +
+        ? '<div class="qna-tree">' + grpOrder.filter(g => byGroup[g] && byGroup[g].length).map(g => {
+            const grpName = (typeof qnaGroupName === 'function') ? qnaGroupName(g) : (g ? 'Group ' + g : 'Other');
+            const byCh = new Map();
+            byGroup[g].forEach(x => {
+              const id = x.meta.chapterId;
+              if (!byCh.has(id)) byCh.set(id, []);
+              byCh.get(id).push(x);
+            });
+            const ids = [...byCh.keys()].sort((a, b) => {
+              const ia = chOrder.indexOf(a), ib = chOrder.indexOf(b);
+              return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib) || String(a).localeCompare(String(b));
+            });
+            const chHtml = ids.map(id => {
+              const items = byCh.get(id);
+              const meta = items[0].meta;
+              const open = !!this.q || !!this.group || this._expanded.has(id);
+              return '<div class="subj-group qna-group' + (open ? ' open' : '') + '">' +
+                '<div class="subj-group-hd" data-on-click="STUDYDOCS.toggleChapter(\'' + escAttrJs(id) + '\')">' +
+                  '<div><div>' + (meta.icon ? esc(meta.icon) + ' ' : '') + esc(meta.name) +
+                    (meta.group ? ' <span style="color:var(--t3);font-weight:400">· Group ' + esc(meta.group) + '</span>' : '') + '</div>' +
+                    '<div class="meta">' + items.length + ' PDF' + (items.length === 1 ? '' : 's') + '</div></div>' +
+                  '<i class="ph ph-caret-right chev"></i>' +
                 '</div>' +
-              '</div></div>';
+                '<div class="subj-group-body"><div class="sd-list">' + items.map(x => this._cardHtml(x.d)).join('') + '</div></div>' +
+              '</div>';
+            }).join('');
+            return '<section class="qna-sec-group"><h3 class="qna-sec-h">' + esc(grpName) + '</h3>' + chHtml + '</section>';
           }).join('') + '</div>'
         : '';
       box.innerHTML = banner +

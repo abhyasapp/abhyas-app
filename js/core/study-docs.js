@@ -30,7 +30,8 @@ function studyDocsFilter(docs, opts) {
     if (studyDocsIsSpecial(d)) return false;
     if (cat && d.category !== cat) return false;
     if (!words.length) return true;
-    const hay = ((d.title || '') + ' ' + (d.description || '') + ' ' + (STUDYDOC_LABELS[d.category] || '')).toLowerCase();
+    const chap = d.chapterId ? (subjChapterName(d.chapterId) || '') : '';
+    const hay = ((d.title || '') + ' ' + (d.description || '') + ' ' + (STUDYDOC_LABELS[d.category] || '') + ' ' + chap).toLowerCase();
     return words.every(w => hay.indexOf(w) !== -1);
   });
 }
