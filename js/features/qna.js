@@ -62,7 +62,7 @@ window.QNA = {
          means there is nothing at all to show. */
       box.innerHTML = '<div class="card"><div class="banner banner-warning"><i class="ph ph-wifi-slash"></i><span>' +
         esc(e && e.message ? e.message : 'Could not load the questions.') +
-        ' <button class="btn btn-sm btn-quiet" data-on-click="QNA.load(true)">Try again</button></span></div></div>';
+        ' <button type="button" class="btn btn-sm btn-quiet" data-on-click="QNA.load(true)">Try again</button></span></div></div>';
       this.loading = false;
       return;
     }
@@ -129,7 +129,7 @@ window.QNA = {
         '<p>No question PDFs yet</p>' +
         '<p>Your teacher can split a question paper into one PDF per question, each with its worked solution. ' +
         'Until then, whole-chapter model answers are under <b>Model answers &amp; notes</b>.</p>' +
-        '<div class="a"><button class="btn btn-solid" data-on-click="UI.go(\'studydocs\')"><i class="ph ph-file-pdf"></i> Open notes &amp; model answers</button></div>' +
+        '<div class="a"><button type="button" class="btn btn-solid" data-on-click="UI.go(\'studydocs\')"><i class="ph ph-file-pdf"></i> Open notes &amp; model answers</button></div>' +
         '</div></div>';
       return;
     }
@@ -140,7 +140,7 @@ window.QNA = {
         '<div class="empty-i"><i class="ph ph-magnifying-glass"></i></div>' +
         '<p>Nothing matches' + (this.q ? ' “' + esc(this.q) + '”' : '') + '</p>' +
         '<p>Try a word from the question, or pick another group.</p>' +
-        '<div class="a"><button class="btn btn-solid" data-on-click="QNA.clearFilters()">Show everything</button></div>' +
+        '<div class="a"><button type="button" class="btn btn-solid" data-on-click="QNA.clearFilters()">Show everything</button></div>' +
         '</div></div>';
       return;
     }

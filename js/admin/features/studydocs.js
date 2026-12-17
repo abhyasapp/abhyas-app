@@ -94,7 +94,7 @@ const STUDYDOCS = {
       this.render();
     } catch(e){
       box.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>' + esc(e.message) +
-        ' <button class="btn btn-quiet btn-sm" data-on-click="STUDYDOCS.load(true)">Try again</button></span></div>';
+        ' <button type="button" class="btn btn-quiet btn-sm" data-on-click="STUDYDOCS.load(true)">Try again</button></span></div>';
     }
   },
 
@@ -147,7 +147,7 @@ const STUDYDOCS = {
       this._updateCount(0, 0);
       box.innerHTML = '<div class="empty"><i class="ph ph-file-pdf"></i><div class="t">No study PDFs yet</div>' +
         '<div class="d">Upload a model-answer PDF and students will find it under Written answers.</div>' +
-        '<div class="a"><button class="btn btn-primary" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openUpload()">Upload a PDF</button></div></div>';
+        '<div class="a"><button type="button" class="btn btn-primary" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openUpload()">Upload a PDF</button></div></div>';
       ADMIN._applyPermissions();
       return;
     }
@@ -156,7 +156,7 @@ const STUDYDOCS = {
     if (!docs.length) {
       box.innerHTML = '<div class="empty"><i class="ph ph-magnifying-glass"></i><div class="t">No study PDFs match</div>' +
         '<div class="d">Try another keyword, or reset the type, level, and status filters.</div>' +
-        '<div class="a"><button class="btn btn-quiet" data-on-click="STUDYDOCS.clearFilters()">Reset filters</button></div></div>';
+        '<div class="a"><button type="button" class="btn btn-quiet" data-on-click="STUDYDOCS.clearFilters()">Reset filters</button></div></div>';
       return;
     }
     const canManage = ADMIN.can('studydocs_manage');
@@ -169,10 +169,10 @@ const STUDYDOCS = {
           ' · added ' + esc(fullTime(d.uploadedAt)) + (d.uploadedBy ? ' by ' + esc(d.uploadedBy) : '') +
           (d.description ? '<br>' + esc(d.description) : '') + '</div></div>' +
         '<div class="row-actions">' +
-          '<button class="icon-btn sm" data-on-click="STUDYDOCS.preview(\'' + id + '\',\'' + escAttrJs(d.title) + '\')" aria-label="Open ' + esc(d.title) + '" title="Open"><i class="ph ph-eye"></i></button>' +
-          (canManage ? '<button class="icon-btn sm" data-on-click="STUDYDOCS.openEdit(\'' + id + '\')" aria-label="Edit ' + esc(d.title) + '" title="Edit"><i class="ph ph-pencil-simple"></i></button>' +
-            '<button class="icon-btn sm" data-on-click="STUDYDOCS.setStatus(\'' + id + '\',\'' + (hidden ? 'published' : 'hidden') + '\')" aria-label="' + (hidden ? 'Show to students' : 'Hide from students') + '" title="' + (hidden ? 'Show to students' : 'Hide from students') + '"><i class="ph ph-' + (hidden ? 'eye-slash' : 'eye-closed') + '"></i></button>' +
-            '<button class="icon-btn sm danger" data-on-click="STUDYDOCS.del(\'' + id + '\',\'' + escAttrJs(d.title) + '\')" aria-label="Delete ' + esc(d.title) + '" title="Delete"><i class="ph ph-trash"></i></button>' : '') +
+          '<button type="button" class="icon-btn sm" data-on-click="STUDYDOCS.preview(\'' + id + '\',\'' + escAttrJs(d.title) + '\')" aria-label="Open ' + esc(d.title) + '" title="Open"><i class="ph ph-eye"></i></button>' +
+          (canManage ? '<button type="button" class="icon-btn sm" data-on-click="STUDYDOCS.openEdit(\'' + id + '\')" aria-label="Edit ' + esc(d.title) + '" title="Edit"><i class="ph ph-pencil-simple"></i></button>' +
+            '<button type="button" class="icon-btn sm" data-on-click="STUDYDOCS.setStatus(\'' + id + '\',\'' + (hidden ? 'published' : 'hidden') + '\')" aria-label="' + (hidden ? 'Show to students' : 'Hide from students') + '" title="' + (hidden ? 'Show to students' : 'Hide from students') + '"><i class="ph ph-' + (hidden ? 'eye-slash' : 'eye-closed') + '"></i></button>' +
+            '<button type="button" class="icon-btn sm danger" data-on-click="STUDYDOCS.del(\'' + id + '\',\'' + escAttrJs(d.title) + '\')" aria-label="Delete ' + esc(d.title) + '" title="Delete"><i class="ph ph-trash"></i></button>' : '') +
         '</div></div>';
     }).join('') + '</div>';
   },
@@ -184,8 +184,8 @@ const STUDYDOCS = {
       box.innerHTML = '<div class="empty"><i class="ph ph-list-checks"></i><div class="t">No objective Q&amp;As or topic notes yet</div>' +
         '<div class="d">Upload chapter MCQs with worked explanations or topic PDF notes tied to a Level, Chapter, and Subtopic — students see them in Objective Q&amp;As and can launch them directly in Quiz.</div>' +
         '<div class="a flex g2 wrap" style="justify-content:center">' +
-          '<button class="btn btn-primary" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjQnaUpload()"><i class="ph ph-list-checks"></i> Upload Objective Q&amp;As</button>' +
-          '<button class="btn btn-secondary" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjUpload()"><i class="ph ph-note-pencil"></i> Upload Objective Note</button>' +
+          '<button type="button" class="btn btn-primary" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjQnaUpload()"><i class="ph ph-list-checks"></i> Upload Objective Q&amp;As</button>' +
+          '<button type="button" class="btn btn-secondary" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjUpload()"><i class="ph ph-note-pencil"></i> Upload Objective Note</button>' +
         '</div></div>';
       ADMIN._applyPermissions();
       return;
@@ -195,7 +195,7 @@ const STUDYDOCS = {
     if (!docs.length) {
       box.innerHTML = '<div class="empty"><i class="ph ph-magnifying-glass"></i><div class="t">No objective Q&amp;As or notes match</div>' +
         '<div class="d">Try another keyword, or reset the type, level, and status filters.</div>' +
-        '<div class="a"><button class="btn btn-quiet" data-on-click="STUDYDOCS.clearFilters()">Reset filters</button></div></div>';
+        '<div class="a"><button type="button" class="btn btn-quiet" data-on-click="STUDYDOCS.clearFilters()">Reset filters</button></div></div>';
       return;
     }
     const canManage = ADMIN.can('studydocs_manage');
@@ -213,10 +213,10 @@ const STUDYDOCS = {
           ' · added ' + esc(fullTime(d.uploadedAt)) +
           (e.note ? '<br>' + esc(e.note) : '') + '</div></div>' +
         '<div class="row-actions">' +
-          '<button class="icon-btn sm" data-on-click="STUDYDOCS.preview(\'' + id + '\',\'' + escAttrJs(e.title) + '\')" aria-label="Open ' + esc(e.title) + '" title="Open PDF"><i class="ph ph-eye"></i></button>' +
-          (canManage ? '<button class="icon-btn sm" data-on-click="STUDYDOCS.openObjEdit(\'' + id + '\')" aria-label="Edit ' + esc(e.title) + '" title="Edit"><i class="ph ph-pencil-simple"></i></button>' +
-            '<button class="icon-btn sm" data-on-click="STUDYDOCS.setStatus(\'' + id + '\',\'' + (hidden ? 'published' : 'hidden') + '\')" aria-label="' + (hidden ? 'Show to students' : 'Hide from students') + '" title="' + (hidden ? 'Show to students' : 'Hide from students') + '"><i class="ph ph-' + (hidden ? 'eye-slash' : 'eye-closed') + '"></i></button>' +
-            '<button class="icon-btn sm danger" data-on-click="STUDYDOCS.del(\'' + id + '\',\'' + escAttrJs(e.title) + '\')" aria-label="Delete ' + esc(e.title) + '" title="Delete"><i class="ph ph-trash"></i></button>' : '') +
+          '<button type="button" class="icon-btn sm" data-on-click="STUDYDOCS.preview(\'' + id + '\',\'' + escAttrJs(e.title) + '\')" aria-label="Open ' + esc(e.title) + '" title="Open PDF"><i class="ph ph-eye"></i></button>' +
+          (canManage ? '<button type="button" class="icon-btn sm" data-on-click="STUDYDOCS.openObjEdit(\'' + id + '\')" aria-label="Edit ' + esc(e.title) + '" title="Edit"><i class="ph ph-pencil-simple"></i></button>' +
+            '<button type="button" class="icon-btn sm" data-on-click="STUDYDOCS.setStatus(\'' + id + '\',\'' + (hidden ? 'published' : 'hidden') + '\')" aria-label="' + (hidden ? 'Show to students' : 'Hide from students') + '" title="' + (hidden ? 'Show to students' : 'Hide from students') + '"><i class="ph ph-' + (hidden ? 'eye-slash' : 'eye-closed') + '"></i></button>' +
+            '<button type="button" class="icon-btn sm danger" data-on-click="STUDYDOCS.del(\'' + id + '\',\'' + escAttrJs(e.title) + '\')" aria-label="Delete ' + esc(e.title) + '" title="Delete"><i class="ph ph-trash"></i></button>' : '') +
         '</div></div>';
     }).join('') + '</div>';
   },
@@ -374,8 +374,8 @@ const STUDYDOCS = {
       '</div>' +
       '<div class="t-foot mt2" id="sd-objq-status" aria-live="polite"></div>' +
       '<label class="flex g2 mt3" style="align-items:center;cursor:pointer"><input type="checkbox" id="sd-obj-publish" checked> <span class="t-callout">Visible to students immediately</span></label>' +
-      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-        '<button class="btn btn-primary" style="flex:2" id="sd-objq-save" data-on-click="STUDYDOCS.saveObjQnaPack()"><i class="ph ph-check"></i> Save Objective Q&amp;As</button></div>'
+      '<div class="flex g2 mt4"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" style="flex:2" id="sd-objq-save" data-on-click="STUDYDOCS.saveObjQnaPack()"><i class="ph ph-check"></i> Save Objective Q&amp;As</button></div>'
     );
     const rowsBox = $('sd-objq-rows');
     if (rowsBox && !rowsBox._pasteBound) {
@@ -673,8 +673,8 @@ const STUDYDOCS = {
           '<span class="fd-sub">Under 9 MB. Appears inside Objective Q&amp;As and Chapters.</span>' +
         '</label><div class="t-foot mt2" id="sd-obj-status" aria-live="polite"></div></div>' +
       '<label class="flex g2 mt2" style="align-items:center;cursor:pointer"><input type="checkbox" id="sd-obj-publish" checked> <span class="t-callout">Visible to students now</span></label>' +
-      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-        '<button class="btn btn-primary" style="flex:2" id="sd-obj-save" data-on-click="STUDYDOCS.uploadObjNote()">Save objective note</button></div>');
+      '<div class="flex g2 mt4"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" style="flex:2" id="sd-obj-save" data-on-click="STUDYDOCS.uploadObjNote()">Save objective note</button></div>');
   },
 
   onObjFilePicked(){
@@ -820,8 +820,8 @@ const STUDYDOCS = {
       '<div class="field mt2"><label for="sd-obj-state">Visibility</label><select class="select" id="sd-obj-state">' +
         '<option value="published"' + (d.status !== 'hidden' ? ' selected' : '') + '>Visible to students</option>' +
         '<option value="hidden"' + (d.status === 'hidden' ? ' selected' : '') + '>Hidden</option></select></div>' +
-      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-        '<button class="btn btn-primary" style="flex:2" id="sd-obj-save" data-on-click="STUDYDOCS.saveObjEdit(\'' + escAttrJs(id) + '\')">Save</button></div>');
+      '<div class="flex g2 mt4"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" style="flex:2" id="sd-obj-save" data-on-click="STUDYDOCS.saveObjEdit(\'' + escAttrJs(id) + '\')">Save</button></div>');
   },
 
   async saveObjEdit(id){
@@ -859,8 +859,8 @@ const STUDYDOCS = {
           '<span class="fd-sub">Under 9 MB. Scanned pages are fine, but smaller files open faster on phones.</span>' +
         '</label><div class="t-foot mt2" id="sd-status" aria-live="polite"></div></div>' +
       '<label class="flex g2 mt2" style="align-items:center;cursor:pointer"><input type="checkbox" id="sd-publish" checked> <span class="t-callout">Visible to students now</span></label>' +
-      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-        '<button class="btn btn-primary" style="flex:2" id="sd-save" data-on-click="STUDYDOCS.upload()">Upload</button></div>');
+      '<div class="flex g2 mt4"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" style="flex:2" id="sd-save" data-on-click="STUDYDOCS.upload()">Upload</button></div>');
   },
 
   onFilePicked(){
@@ -955,8 +955,8 @@ const STUDYDOCS = {
         '<option value="published"' + (d.status !== 'hidden' ? ' selected' : '') + '>Visible to students</option>' +
         '<option value="hidden"' + (d.status === 'hidden' ? ' selected' : '') + '>Hidden</option></select></div>' +
       '<div class="t-foot mt2">To replace the file itself, upload the new PDF and delete this one.</div>' +
-      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-        '<button class="btn btn-primary" style="flex:2" id="sd-save" data-on-click="STUDYDOCS.saveEdit(\'' + escAttrJs(id) + '\')">Save</button></div>');
+      '<div class="flex g2 mt4"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" style="flex:2" id="sd-save" data-on-click="STUDYDOCS.saveEdit(\'' + escAttrJs(id) + '\')">Save</button></div>');
   },
 
   async saveEdit(id){

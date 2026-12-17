@@ -97,12 +97,12 @@ function _renderList(){
   const summary = active
     ? `<div class="t-cap" style="display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);margin:0 0 var(--sp-2)">` +
         `<span>Filters are on — only matching questions are shown.</span>` +
-        `<button class="btn btn-quiet btn-sm" data-on-click="SUBJ._clearListFilters()">Clear filters</button>` +
+        `<button type="button" class="btn btn-quiet btn-sm" data-on-click="SUBJ._clearListFilters()">Clear filters</button>` +
       `</div>`
     : '';
   body.innerHTML = summary + (tree || _emptyCard('ph-list-dashes','No matching questions',
     active ? 'Try clearing the filters or choosing a different chapter.' : 'Once questions are added, this becomes a chapter-by-chapter index.',
-    active ? `<button class="btn btn-a" style="margin-top:.9rem" data-on-click="SUBJ._clearListFilters()"><i class="ph ph-x-circle"></i> Clear filters</button>` : ''));
+    active ? `<button type="button" class="btn btn-a" style="margin-top:.9rem" data-on-click="SUBJ._clearListFilters()"><i class="ph ph-x-circle"></i> Clear filters</button>` : ''));
 }
 
 window._renderList = _renderList;

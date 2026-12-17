@@ -288,23 +288,23 @@ function gradeCard(s, ns, defaultMarks, showQuestion){
     (showQuestion && s.questionText ? '<div class="sub-q">' + esc(s.questionText) + '</div>' : '') +
     '<div class="sub-acts">' +
       (hasPdf
-        ? '<button class="btn btn-secondary btn-sm" data-on-click="openPdf(\'' + id + '\',\'' + escAttrJs(s.username || '') + '\')"><i class="ph ph-file-pdf"></i> Open answer PDF</button>'
-        : '<button class="btn btn-secondary btn-sm" disabled><i class="ph ph-file-pdf"></i> No PDF attached</button>') +
+        ? '<button type="button" class="btn btn-secondary btn-sm" data-on-click="openPdf(\'' + id + '\',\'' + escAttrJs(s.username || '') + '\')"><i class="ph ph-file-pdf"></i> Open answer PDF</button>'
+        : '<button type="button" class="btn btn-secondary btn-sm" disabled><i class="ph ph-file-pdf"></i> No PDF attached</button>') +
       (hasPdf && canGrade
-        ? '<button class="btn btn-quiet btn-sm" data-on-click="SUBJ_PDF.open(\'' + id + '\',\'' + escAttrJs(s.username || '') + '\',\'' + escAttrJs(s.pdfUrl || '') + '\')" title="Overwrite the Drive file with an uploaded copy"><i class="ph ph-upload-simple"></i> Replace PDF</button>'
+        ? '<button type="button" class="btn btn-quiet btn-sm" data-on-click="SUBJ_PDF.open(\'' + id + '\',\'' + escAttrJs(s.username || '') + '\',\'' + escAttrJs(s.pdfUrl || '') + '\')" title="Overwrite the Drive file with an uploaded copy"><i class="ph ph-upload-simple"></i> Replace PDF</button>'
         : '') +
       (hasPdf && canGrade
-        ? '<button class="btn btn-quiet btn-sm" data-on-click="PDF_ANNOTATE.open(\'' + id + '\',\'' + escAttrJs(s.username || '') + '\',\'' + escAttrJs(s.pdfUrl || '') + '\')" title="Read and mark the paper in the browser"><i class="ph ph-highlighter-circle"></i> Mark the paper</button>'
+        ? '<button type="button" class="btn btn-quiet btn-sm" data-on-click="PDF_ANNOTATE.open(\'' + id + '\',\'' + escAttrJs(s.username || '') + '\',\'' + escAttrJs(s.pdfUrl || '') + '\')" title="Read and mark the paper in the browser"><i class="ph ph-highlighter-circle"></i> Mark the paper</button>'
         : '') +
       (graded
         ? '<span class="sub-score">' + s.score + ' / ' + marks + '</span>' +
           '<span class="t-cap">by ' + esc(s.gradedBy || 'admin') + '</span>' +
-          '<button class="btn btn-quiet btn-sm" style="margin-left:auto" data-on-click="' + ns + '.regrade(\'' + id + '\')"><i class="ph ph-pencil-simple"></i> Change score</button>'
+          '<button type="button" class="btn btn-quiet btn-sm" style="margin-left:auto" data-on-click="' + ns + '.regrade(\'' + id + '\')"><i class="ph ph-pencil-simple"></i> Change score</button>'
         : '<label class="sr-only" for="' + ns + '-score-' + id + '">Score out of ' + marks + '</label>' +
           '<input class="input grade-input" type="number" inputmode="decimal" step="0.5" min="0" max="' + marks + '" placeholder="0–' + marks + '" id="' + ns + '-score-' + id + '" data-on-keydown="_gradeKey(event,\'' + ns + '\',\'' + id + '\',' + marks + ')">' +
           '<label class="sr-only" for="' + ns + '-fb-' + id + '">Feedback</label>' +
           '<input class="input feedback-input" type="text" placeholder="Feedback for the student (Ctrl+Enter saves)" id="' + ns + '-fb-' + id + '" data-on-keydown="_gradeKey(event,\'' + ns + '\',\'' + id + '\',' + marks + ')">' +
-          '<button class="btn btn-primary btn-sm" data-on-click="' + ns + '.save(\'' + id + '\',' + marks + ')">Save score</button>') +
+          '<button type="button" class="btn btn-primary btn-sm" data-on-click="' + ns + '.save(\'' + id + '\',' + marks + ')">Save score</button>') +
     '</div>' +
     rubricRow +
     (graded && s.feedback ? '<div class="sub-feedback">' + esc(s.feedback) + '</div>' : '') +
@@ -339,8 +339,8 @@ function regradeSheet(ns, id, defaultMarks, rerender){
     '<input class="input mono" type="number" inputmode="decimal" step="0.5" id="rg-score" min="0" max="' + marks + '" value="' + (s.score ?? '') + '"></div>' +
     '<div class="field"><label for="rg-fb">Feedback</label>' +
     '<textarea class="textarea" id="rg-fb" placeholder="Optional note for the student">' + esc(s.feedback || '') + '</textarea></div>' +
-    '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-    '<button class="btn btn-primary" style="flex:1" id="rg-save" data-on-click="_regradeCommit(\'' + escAttrJs(id) + '\',' + marks + ')">Save score</button></div>',
+    '<div class="flex g2 mt4"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+    '<button type="button" class="btn btn-primary" style="flex:1" id="rg-save" data-on-click="_regradeCommit(\'' + escAttrJs(id) + '\',' + marks + ')">Save score</button></div>',
     { wide:false });
   window._regradeAfter = rerender;
 }

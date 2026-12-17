@@ -398,8 +398,8 @@ const QUIZ = {
       <div id="quiz-err-title" style="font-family:var(--fd);font-size:.92rem;font-weight:700;color:var(--ros);margin-bottom:.6rem">Failed to Load</div>
       <div style="font-size:.78rem;color:var(--t2);line-height:1.6;margin-bottom:1rem">${esc(msg)}</div>
       <div style="display:flex;gap:.5rem">
-        <button id="quiz-err-retry" style="flex:1;padding:.58rem;background:linear-gradient(135deg,var(--amb2),var(--amb));border:none;border-radius:var(--r1);color:var(--on-accent);font-weight:700;font-size:.82rem;cursor:pointer;font-family:var(--ff)"><i class="ph ph-arrow-clockwise"></i> Retry</button>
-        <button id="quiz-err-close" style="padding:.58rem .9rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r1);color:var(--t2);font-size:.82rem;cursor:pointer;font-family:var(--ff)"><i class="ph ph-x"></i> Close</button>
+        <button type="button" id="quiz-err-retry" style="flex:1;padding:.58rem;background:linear-gradient(135deg,var(--amb2),var(--amb));border:none;border-radius:var(--r1);color:var(--on-accent);font-weight:700;font-size:.82rem;cursor:pointer;font-family:var(--ff)"><i class="ph ph-arrow-clockwise"></i> Retry</button>
+        <button type="button" id="quiz-err-close" style="padding:.58rem .9rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r1);color:var(--t2);font-size:.82rem;cursor:pointer;font-family:var(--ff)"><i class="ph ph-x"></i> Close</button>
       </div>
     </div>`;
     el.style.display = 'flex';
@@ -468,8 +468,8 @@ const QUIZ = {
         <div id="qlm-title" style="font-family:var(--fd);font-size:.92rem;font-weight:700;color:var(--t1);margin-bottom:.2rem">${esc(chapterName||'Quiz')}</div>
         <div style="font-size:.74rem;color:var(--t3);margin-bottom:1rem">${pluralize(total,'question')} available (unseen ones come first). How many do you want to do?</div>
         <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.75rem">
-          ${presets.map(n=>`<button data-qn="${n}" class="qlm-preset" style="padding:.35rem .7rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r1);color:var(--t2);font-size:.76rem;cursor:pointer;font-family:var(--ff)">${n}</button>`).join('')}
-          <button data-qn="${total}" class="qlm-preset" style="padding:.35rem .7rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r1);color:var(--t2);font-size:.76rem;cursor:pointer;font-family:var(--ff)">All ${total}</button>
+          ${presets.map(n=>`<button type="button" data-qn="${n}" class="qlm-preset" style="padding:.35rem .7rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r1);color:var(--t2);font-size:.76rem;cursor:pointer;font-family:var(--ff)">${n}</button>`).join('')}
+          <button type="button" data-qn="${total}" class="qlm-preset" style="padding:.35rem .7rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r1);color:var(--t2);font-size:.76rem;cursor:pointer;font-family:var(--ff)">All ${total}</button>
         </div>
         <input id="qlm-inp" type="number" min="1" max="${total}" value="${isWeekly ? total : Math.min(20,total)}"
           style="width:100%;background:var(--c1);border:1.5px solid var(--b1);border-radius:var(--r2);padding:.5rem .75rem;color:var(--t1);font-size:.9rem;font-family:var(--ff);outline:none;box-sizing:border-box;margin-bottom:.6rem" ${isWeekly ? 'readonly' : ''}>
@@ -483,8 +483,8 @@ const QUIZ = {
           <i class="ph ph-percent"></i> Simulate Loksewa −0.2 negative marking
         </label>` : ''}
         <div style="display:flex;gap:.4rem">
-          <button id="qlm-start" style="flex:1;padding:.62rem;background:linear-gradient(135deg,var(--amb2),var(--amb));border:none;border-radius:var(--r2);color:var(--on-accent);font-weight:700;font-size:.85rem;cursor:pointer;font-family:var(--ff)">Start →</button>
-          <button id="qlm-cancel" style="padding:.62rem .9rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r2);color:var(--t2);font-size:.83rem;cursor:pointer;font-family:var(--ff)"><i class="ph ph-x"></i></button>
+          <button type="button" id="qlm-start" style="flex:1;padding:.62rem;background:linear-gradient(135deg,var(--amb2),var(--amb));border:none;border-radius:var(--r2);color:var(--on-accent);font-weight:700;font-size:.85rem;cursor:pointer;font-family:var(--ff)">Start →</button>
+          <button type="button" id="qlm-cancel" style="padding:.62rem .9rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r2);color:var(--t2);font-size:.83rem;cursor:pointer;font-family:var(--ff)"><i class="ph ph-x"></i></button>
         </div>
       </div>`;
     document.body.appendChild(modal);
@@ -1041,8 +1041,8 @@ const QUIZ = {
         <div style="font-family:var(--fd);font-size:.92rem;font-weight:700;color:var(--t1);margin-bottom:.2rem">Unfinished exam found</div>
         <div style="font-size:.78rem;color:var(--t3);margin-bottom:1rem">${esc(snap.ch)} — ${answered}/${snap.qs.length} answered, ${fmt(adjustedLeft)} left on the clock. This was probably interrupted by a reload or a closed tab.</div>
         <div style="display:flex;gap:.4rem">
-          <button id="exam-resume-btn" style="flex:1;padding:.62rem;background:linear-gradient(135deg,var(--amb2),var(--amb));border:none;border-radius:var(--r2);color:var(--on-accent);font-weight:700;font-size:.85rem;cursor:pointer;font-family:var(--ff)">▶️ Resume</button>
-          <button id="exam-discard-btn" style="padding:.62rem .9rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r2);color:var(--t2);font-size:.83rem;cursor:pointer;font-family:var(--ff)">Discard</button>
+          <button type="button" id="exam-resume-btn" style="flex:1;padding:.62rem;background:linear-gradient(135deg,var(--amb2),var(--amb));border:none;border-radius:var(--r2);color:var(--on-accent);font-weight:700;font-size:.85rem;cursor:pointer;font-family:var(--ff)">▶️ Resume</button>
+          <button type="button" id="exam-discard-btn" style="padding:.62rem .9rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r2);color:var(--t2);font-size:.83rem;cursor:pointer;font-family:var(--ff)">Discard</button>
         </div>
       </div>`;
     document.body.appendChild(modal);
@@ -1129,10 +1129,10 @@ const QUIZ = {
         <div style="font-family:var(--fd);font-size:.95rem;font-weight:700;color:var(--t1);margin-bottom:.3rem">${heading}</div>
         <div style="font-size:.76rem;color:var(--t3);margin-bottom:1.1rem">${body}</div>
         <div style="display:flex;flex-direction:column;gap:.45rem">
-          ${isExam && !isReview ? '<button id="qem-finish" style="padding:.62rem;background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:var(--r2);color:var(--grn);font-weight:700;font-size:.83rem;cursor:pointer;font-family:var(--ff);text-align:left"><i class="ph ph-check-circle"></i> Submit & See Results — grade what I have answered so far</button>' : ''}
-          ${canResume ? '<button id="qem-leave" style="padding:.62rem;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r2);color:var(--accent);font-weight:700;font-size:.83rem;cursor:pointer;font-family:var(--ff);text-align:left"><i class="ph ph-arrow-clockwise"></i> Leave & resume later</button>' : ''}
-          <button id="qem-quit" style="padding:.62rem;background:var(--bad-bg);border:1px solid var(--bad-bd);border-radius:var(--r2);color:var(--ros);font-weight:700;font-size:.83rem;cursor:pointer;font-family:var(--ff);text-align:left"><i class="ph ph-door"></i> ${isReview ? 'Exit review' : canResume ? 'Discard this session' : 'Quit — discard this session'}</button>
-          <button id="qem-cancel" style="padding:.62rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r2);color:var(--t2);font-weight:600;font-size:.83rem;cursor:pointer;font-family:var(--ff);text-align:left">↩ Cancel — keep studying</button>
+          ${isExam && !isReview ? '<button type="button" id="qem-finish" style="padding:.62rem;background:var(--ok-bg);border:1px solid var(--ok-bd);border-radius:var(--r2);color:var(--grn);font-weight:700;font-size:.83rem;cursor:pointer;font-family:var(--ff);text-align:left"><i class="ph ph-check-circle"></i> Submit & See Results — grade what I have answered so far</button>' : ''}
+          ${canResume ? '<button type="button" id="qem-leave" style="padding:.62rem;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r2);color:var(--accent);font-weight:700;font-size:.83rem;cursor:pointer;font-family:var(--ff);text-align:left"><i class="ph ph-arrow-clockwise"></i> Leave & resume later</button>' : ''}
+          <button type="button" id="qem-quit" style="padding:.62rem;background:var(--bad-bg);border:1px solid var(--bad-bd);border-radius:var(--r2);color:var(--ros);font-weight:700;font-size:.83rem;cursor:pointer;font-family:var(--ff);text-align:left"><i class="ph ph-door"></i> ${isReview ? 'Exit review' : canResume ? 'Discard this session' : 'Quit — discard this session'}</button>
+          <button type="button" id="qem-cancel" style="padding:.62rem;background:var(--b0);border:1px solid var(--b1);border-radius:var(--r2);color:var(--t2);font-weight:600;font-size:.83rem;cursor:pointer;font-family:var(--ff);text-align:left">↩ Cancel — keep studying</button>
         </div>
       </div>`;
     document.body.appendChild(modal);
@@ -1239,7 +1239,7 @@ const QUIZ = {
 
       const isStarred = REV.has('bk', q);
       const reviewControls = S.quiz.reviewOnly ? '' : `
-        <button class="ib ${isStarred?'bk-on':''}" data-on-click="QUIZ._star()" title="Save this question" aria-label="Save this question" aria-pressed="${isStarred?'true':'false'}"><i class="ph ph-star"></i></button>
+        <button type="button" class="ib ${isStarred?'bk-on':''}" data-on-click="QUIZ._star()" title="Save this question" aria-label="Save this question" aria-pressed="${isStarred?'true':'false'}"><i class="ph ph-star"></i></button>
       `;
       const isWeeklyReview = !!(S.quiz.scope && S.quiz.scope.weeklyId && (S.quiz.reviewOnly || S.quiz.scope.weeklyReviewMode) && !S.quiz.scope.weeklyPracticeMissed);
       const wkMissedCount = isWeeklyReview
@@ -1254,8 +1254,8 @@ const QUIZ = {
       document.getElementById('fc-acts').innerHTML = `
         ${weeklyMissedBtn}
         ${reviewControls}
-        <button class="ib" data-on-click="USER_REPORT.current()" title="Report an issue with this question" aria-label="Report an issue with this question"><i class="ph ph-warning-circle"></i></button>
-        <button class="ib" data-on-click="OBJ_QNA.fromCurrent()" title="Open Objective Worked Q&amp;As for this question" aria-label="Open Objective Worked Q&amp;As for this question"><i class="ph ph-text-columns"></i></button>
+        <button type="button" class="ib" data-on-click="USER_REPORT.current()" title="Report an issue with this question" aria-label="Report an issue with this question"><i class="ph ph-warning-circle"></i></button>
+        <button type="button" class="ib" data-on-click="OBJ_QNA.fromCurrent()" title="Open Objective Worked Q&amp;As for this question" aria-label="Open Objective Worked Q&amp;As for this question"><i class="ph ph-text-columns"></i></button>
         ${qSearchHtml(q)}
         ${S.quiz.reviewOnly ? '' : `<select class="sel-c" aria-label="Tag this question" style="font-size:.68rem;padding:.2rem .35rem;width:auto" data-on-change="QUIZ._tagCurrent(this.value)">
           <option value="">🏷 Tag…</option>
@@ -1289,7 +1289,7 @@ const QUIZ = {
             else if(isSelected) cls += ' bad2';
           }
           const blocked = answered || S.quiz.reviewOnly;
-          // Changed to <button> for better accessibility
+          // Changed to <button type="button"> for better accessibility
           return `<button type="button" class="${cls}" aria-pressed="${isSelected}" aria-label="${String.fromCharCode(65+i)} ${esc(opt)} (option ${String.fromCharCode(65+i)})${isSelected?', selected':''}" data-on-click="${blocked?'':'QUIZ.fcAnswer('+i+')'}" data-on-keydown="!${blocked}&&ACT.enterOrSpace(event)&&QUIZ.fcAnswer(${i})" style="width:100%;text-align:left;font-family:inherit;background:inherit;border:inherit;color:inherit;padding:inherit;margin:inherit;display:flex;align-items:center;${blocked?'cursor:default;pointer-events:none':''}">
             <div class="ok">${String.fromCharCode(65+i)}</div> <div>${esc(opt)}</div>
           </button>`;
@@ -2506,7 +2506,7 @@ const QUIZ = {
           '<i class="ph ph-target"></i>' +
           '<div style="flex:1"><div style="font-weight:700">Confidence check</div>' +
             '<div class="t-foot" style="line-height:1.55;margin-top:.2rem">' + lines.join('<br>') + '</div>' +
-            '<button class="btn btn-sm btn-quiet" style="margin-top:var(--sp-2)" data-on-click="' + action + '">' +
+            '<button type="button" class="btn btn-sm btn-quiet" style="margin-top:var(--sp-2)" data-on-click="' + action + '">' +
               '<i class="ph ph-warning-circle"></i> ' + actionText +
             '</button>' +
           '</div>' +
@@ -2715,7 +2715,7 @@ const QUIZ = {
         const isMarked = S.quiz.marked instanceof Set && S.quiz.marked.has(i);
         const chapter = chapterInfo[i] || QUIZ._chapterInfo(q);
         return `<div class="qcard" data-qi="${i}" data-state="${skipped ? 'skipped' : correctPick ? 'correct' : 'wrong'}" data-conf="${conf}" data-marked="${isMarked ? '1' : '0'}" data-chapter="${esc(chapter.key)}" data-chapter-label="${esc(chapter.label)}" style="border-left-color:${correctPick?'var(--ok)':'var(--bad)'}">
-                     <div class="qm"><span class="qn mono">Q${i+1}</span><span class="ctag ${correctPick?'tg':'tr'}">${status}</span>${qReportHtml(q, `USER_REPORT.result(${i})`, `Report an issue with question ${i+1}`)}<button class="ib" data-on-click="FORMULAS.openForResult(${i})" title="Open formulas, chapter PDFs &amp; note" aria-label="Open reference drawer for question ${i+1}"><i class="ph ph-book-open-text"></i></button><button class="ib" data-on-click="OBJ_QNA.fromResult(${i})" title="Open Objective Worked Q&amp;A for this question" aria-label="Open Objective Worked Q&amp;A for question ${i+1}"><i class="ph ph-text-columns"></i></button>${qSearchHtml(q)}</div>
+                     <div class="qm"><span class="qn mono">Q${i+1}</span><span class="ctag ${correctPick?'tg':'tr'}">${status}</span>${qReportHtml(q, `USER_REPORT.result(${i})`, `Report an issue with question ${i+1}`)}<button type="button" class="ib" data-on-click="FORMULAS.openForResult(${i})" title="Open formulas, chapter PDFs &amp; note" aria-label="Open reference drawer for question ${i+1}"><i class="ph ph-book-open-text"></i></button><button type="button" class="ib" data-on-click="OBJ_QNA.fromResult(${i})" title="Open Objective Worked Q&amp;A for this question" aria-label="Open Objective Worked Q&amp;A for question ${i+1}"><i class="ph ph-text-columns"></i></button>${qSearchHtml(q)}</div>
           ${qMetaHtml(q)}
            ${showChapter ? '<div class="t-cap" style="color:var(--ink-3);margin:0 0 var(--sp-1)"><i class="ph ph-book-open"></i> ' + esc(chapter.label) + '</div>' : ''}
           <div class="qt" style="font-size:.82rem">${esc(q.q)}</div>

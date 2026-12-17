@@ -12,7 +12,7 @@ function _emptyCard(icon, title, subtitle, action){
     ${action || ''}
   </div>`;
 }
-const _retryBtn = '<button class="btn btn-a" style="margin-top:.9rem" data-on-click="SUBJ.refreshBank()"><i class="ph ph-arrow-clockwise"></i> Try again</button>';
+const _retryBtn = '<button type="button" class="btn btn-a" style="margin-top:.9rem" data-on-click="SUBJ.refreshBank()"><i class="ph ph-arrow-clockwise"></i> Try again</button>';
 
 function _chapterNameOf(chapterId){
   const c = (window.SUBJECTIVE_CHAPTERS || []).find(x => x.id === chapterId);

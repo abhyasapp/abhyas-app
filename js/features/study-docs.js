@@ -231,7 +231,7 @@ window.STUDYDOCS = {
         } else {
           box.innerHTML = '<div class="card"><div class="banner banner-' + (e.offline ? 'warning' : 'danger') + '"><i class="ph ph-' + (e.offline ? 'wifi-slash' : 'warning-circle') + '"></i><span>' +
             esc(e.offline ? 'You are offline. Connect once to download the list; PDFs you open are kept for offline reading.' : (e.message || 'Could not load.')) +
-            ' <button class="btn btn-sm btn-quiet" data-on-click="STUDYDOCS.load(true)">Try again</button></span></div></div>';
+            ' <button type="button" class="btn btn-sm btn-quiet" data-on-click="STUDYDOCS.load(true)">Try again</button></span></div></div>';
           this.loading = false; return;
         }
       }
@@ -290,8 +290,8 @@ window.STUDYDOCS = {
           (this.newIds.has(d.id) ? '<span class="sd-new">New</span>' : '') +
           '<span>' + esc(formatBytes(d.sizeBytes)) + '</span>' +
           (off ? '<span class="sd-off"><i class="ph ph-check-circle"></i> Works offline' + (offSize ? ' · ' + esc(formatBytes(offSize)) : '') + '</span>' : '') + '</div>' +
-        '<div class="sd-acts"><button class="btn btn-solid btn-sm" data-on-click="STUDYDOCS.open(\'' + escAttrJs(d.id) + '\')" title="' + (readAt > 1 ? 'Continue reading at page ' + readAt : 'Open this PDF') + '"><i class="ph ph-book-open"></i> ' + (readAt > 1 ? 'Continue p. ' + readAt : 'Read') + '</button>' +
-          (off ? '<button class="btn btn-quiet btn-sm" data-on-click="STUDYDOCS.removeOffline(\'' + escAttrJs(d.id) + '\')"><i class="ph ph-trash"></i> Free up space</button>' : '') +
+        '<div class="sd-acts"><button type="button" class="btn btn-solid btn-sm" data-on-click="STUDYDOCS.open(\'' + escAttrJs(d.id) + '\')" title="' + (readAt > 1 ? 'Continue reading at page ' + readAt : 'Open this PDF') + '"><i class="ph ph-book-open"></i> ' + (readAt > 1 ? 'Continue p. ' + readAt : 'Read') + '</button>' +
+          (off ? '<button type="button" class="btn btn-quiet btn-sm" data-on-click="STUDYDOCS.removeOffline(\'' + escAttrJs(d.id) + '\')"><i class="ph ph-trash"></i> Free up space</button>' : '') +
         '</div>' +
       '</div></div>';
   },
@@ -383,7 +383,7 @@ window.STUDYDOCS = {
     if (this.cat === 'objq' && !allPacks.length) this.cat = 'all';
     
     const chapBar = this.chapter
-      ? '<div class="banner" style="margin-bottom:var(--sp-2)"><i class="ph ph-funnel"></i><span>Showing PDFs for <b>' + esc(subjChapterName(this.chapter) || 'this chapter') + '</b>. <button class="btn btn-sm btn-quiet" data-on-click="STUDYDOCS.clearChapter()">Show all</button></span></div>' : '';
+      ? '<div class="banner" style="margin-bottom:var(--sp-2)"><i class="ph ph-funnel"></i><span>Showing PDFs for <b>' + esc(subjChapterName(this.chapter) || 'this chapter') + '</b>. <button type="button" class="btn btn-sm btn-quiet" data-on-click="STUDYDOCS.clearChapter()">Show all</button></span></div>' : '';
     const banner = chapBar + (note ? '<div class="banner banner-warning" style="margin-bottom:var(--sp-2)"><i class="ph ph-wifi-slash"></i><span>' + esc(note) + '</span></div>' : '');
     
     let list = this.cat === 'objq' ? [] : studyDocsFilter(this.docs, { cat: this.cat, q: this.q });
@@ -703,7 +703,7 @@ window.RECOVER = {
       box.innerHTML = snaps.length ? snaps.map((s, i) =>
         '<div class="rec-row"><div class="rec-main"><div class="rec-t">' + esc(this._when(s.at)) + '</div>' +
         '<div class="rec-s">' + esc(this.REASONS[s.reason] || 'Before a sync') + '<br>' + esc(this._line(s.counts || {wr:0,bk:0,fl:0,sessions:0})) + '</div></div>' +
-        '<button class="btn btn-a btn-sm" data-on-click="RECOVER.addLocal(' + i + ')">Add back</button></div>').join('')
+        '<button type="button" class="btn btn-a btn-sm" data-on-click="RECOVER.addLocal(' + i + ')">Add back</button></div>').join('')
         : '<div class="t-foot">Nothing yet. A copy is saved here automatically before any sync changes your data.</div>';
     });
   },
@@ -724,11 +724,11 @@ window.RECOVER = {
         box.innerHTML = entries.length ? entries.map(e =>
           '<div class="rec-row"><div class="rec-main"><div class="rec-t">' + esc(this._when(new Date(e.savedAt).getTime())) + '</div>' +
           '<div class="rec-s">Earlier cloud copy \u00b7 ' + esc(formatBytes(e.chars)) + '</div></div>' +
-          '<button class="btn btn-a btn-sm" data-on-click="RECOVER.addCloud(' + Number(e.slot) + ')">Add back</button></div>').join('')
+          '<button type="button" class="btn btn-a btn-sm" data-on-click="RECOVER.addCloud(' + Number(e.slot) + ')">Add back</button></div>').join('')
           : '<div class="t-foot">No earlier cloud copies yet. The server starts keeping them from your next backup.</div>';
       });
     } catch (e) {
-      box.innerHTML = '<button class="btn btn-quiet btn-sm" data-on-click="RECOVER.loadCloud()"><i class="ph ph-cloud-arrow-down"></i> Check earlier cloud copies</button>';
+      box.innerHTML = '<button type="button" class="btn btn-quiet btn-sm" data-on-click="RECOVER.loadCloud()"><i class="ph ph-cloud-arrow-down"></i> Check earlier cloud copies</button>';
       this._msg(e.message || 'Could not load earlier cloud copies.', true);
     }
   },

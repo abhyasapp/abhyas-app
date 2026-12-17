@@ -194,7 +194,7 @@ const TT = {
           <div class="tt-row" style="${isNow?'background:rgba(30,122,76,.08);border-radius:8px;padding-left:.4rem;border-left:3px solid var(--accent)':''}">
             <div class="tt-ti">${sessionStart(s)}${s.end?'–'+s.end:''}</div>
             <div class="tt-na">${isNow?'<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--success);margin-right:.35rem;animation:npulse 2s infinite"></span>':''}${esc(sessionName(s))}</div>
-            <button class="ib" data-on-click='TT.remove(${JSON.stringify(String(s.id))})' title="Remove this slot" aria-label="Remove this slot"><i class="ph ph-trash"></i></button>
+            <button type="button" class="ib" data-on-click='TT.remove(${JSON.stringify(String(s.id))})' title="Remove this slot" aria-label="Remove this slot"><i class="ph ph-trash"></i></button>
           </div>`;
         }).join('') : '<div class="empty"><div class="empty-i"><i class="ph ph-calendar-blank"></i></div><p>Nothing scheduled today</p></div>';
       });
@@ -221,7 +221,7 @@ const TT = {
                   <div class="tt-chip" title="${esc(sessionName(s))} ${sessionStart(s)}${s.end?'–'+s.end:''}">
                     <div class="tt-chip-t">${sessionStart(s)}</div>
                     <div class="tt-chip-n">${esc(sessionName(s))}</div>
-                    <button data-on-click='TT.remove(${JSON.stringify(String(s.id))})' class="tt-chip-x"><i class="ph ph-x"></i></button>
+                    <button type="button" data-on-click='TT.remove(${JSON.stringify(String(s.id))})' class="tt-chip-x"><i class="ph ph-x"></i></button>
                   </div>
                 `).join('') : `<div class="tt-empty-col">—</div>`}
               </div>`;

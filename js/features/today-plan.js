@@ -353,7 +353,7 @@ window.DAILY10 = {
           (streak ? '<span class="daily10-streak"><i class="ph ph-flame"></i> ' + streak + '-day streak</span>' : '') +
           (weak ? '<span><i class="ph ph-target"></i> ' + Math.min(weak, this.COUNT) + ' missed questions included</span>' : '') +
         '</div>' +
-        '<button class="btn btn-solid btn-blk" data-on-click="DAILY10.start()">' +
+        '<button type="button" class="btn btn-solid btn-blk" data-on-click="DAILY10.start()">' +
           '<i class="ph ph-play-circle"></i> Start today\u2019s ' + this.COUNT + '</button>' +
       '</section>';
   }

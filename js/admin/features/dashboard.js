@@ -123,10 +123,10 @@ const TRENDS = {
         chart('New students per day', 'signups', t.periodSignups || 0) +
         chart('Payments approved per day', 'paid', t.periodPaid || 0) +
         (t.notPaid ? '<div class="flex g2 wrap center"><span class="t-foot">' + plural(t.notPaid, 'student') + ' finished the trial without paying. A short message can win some back.</span>' +
-          '<button class="btn btn-secondary btn-sm" data-on-click="USERS.filterBy(\'expired\')">See them</button></div>' : '');
+          '<button type="button" class="btn btn-secondary btn-sm" data-on-click="USERS.filterBy(\'expired\')">See them</button></div>' : '');
     } catch(e){
       box.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>' + esc(e.message) +
-        ' <button class="btn btn-sm btn-quiet" style="margin-left:.5rem" data-on-click="TRENDS.load()">Try again</button></span></div>';
+        ' <button type="button" class="btn btn-sm btn-quiet" style="margin-left:.5rem" data-on-click="TRENDS.load()">Try again</button></span></div>';
     }
   },
 
@@ -228,7 +228,7 @@ const MISSED = {
       if (!this.lastResults.length) {
         box.innerHTML = trunc + '<div class="empty"><i class="ph ph-target"></i><div class="t">Nothing matches yet</div>' +
           '<div class="d">Widen the date range or lower the minimum attempts.</div>' +
-          '<div class="a"><button class="btn btn-quiet" data-on-click="MISSED.clearFilters()">Reset filters</button></div></div>';
+          '<div class="a"><button type="button" class="btn btn-quiet" data-on-click="MISSED.clearFilters()">Reset filters</button></div></div>';
         return;
       }
       const cache = {};

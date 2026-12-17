@@ -45,7 +45,7 @@
 
   function itemHtml(it, first) {
     /* The rail shows icons only; aria-label + title expose the name. */
-    return '<button class="rail-item' + (first ? ' active' : '') + '" ' +
+    return '<button type="button" class="rail-item' + (first ? ' active' : '') + '" ' +
       'id="nav-' + esc(it.view) + '" ' +
       'aria-label="' + esc(it.label) + '" ' +
       'title="' + esc(it.label) + '" ' +

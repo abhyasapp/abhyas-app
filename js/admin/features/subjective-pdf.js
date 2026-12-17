@@ -28,9 +28,9 @@ const SUBJ_PDF = {
       '</dl>' +
       '<div class="field"><span class="field-label">Step 1 — get the original</span>' +
         '<div class="flex g2 wrap mt2">' +
-          '<button class="btn btn-secondary btn-sm" data-on-click="SUBJ_PDF.downloadOriginal()"><i class="ph ph-download-simple"></i> Download original</button>' +
-          '<button class="btn btn-secondary btn-sm" data-on-click="openPdf(\'' + escAttrJs(id) + '\',\'' + escAttrJs(username) + '\')"><i class="ph ph-eye"></i> View the original</button>' +
-          '<button class="btn btn-primary btn-sm" data-on-click="MODAL.close(\'sheet\');PDF_ANNOTATE.open(\'' + escAttrJs(id) + '\',\'' + escAttrJs(username) + '\',\'' + escAttrJs(pdfUrl || '') + '\')"><i class="ph ph-highlighter-circle"></i> Mark it here instead</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-on-click="SUBJ_PDF.downloadOriginal()"><i class="ph ph-download-simple"></i> Download original</button>' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-on-click="openPdf(\'' + escAttrJs(id) + '\',\'' + escAttrJs(username) + '\')"><i class="ph ph-eye"></i> View the original</button>' +
+          '<button type="button" class="btn btn-primary btn-sm" data-on-click="MODAL.close(\'sheet\');PDF_ANNOTATE.open(\'' + escAttrJs(id) + '\',\'' + escAttrJs(username) + '\',\'' + escAttrJs(pdfUrl || '') + '\')"><i class="ph ph-highlighter-circle"></i> Mark it here instead</button>' +
         '</div>' +
         '<span class="field-hint mt2">Annotate in this console, or in any external PDF editor and save the copy to your device.</span>' +
       '</div>' +
@@ -43,8 +43,8 @@ const SUBJ_PDF = {
         '</label>' +
       '</div>' +
       '<div class="flex g2 mt4">' +
-        '<button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-        '<button class="btn btn-primary" style="flex:1" id="pdf-replace-go" disabled data-on-click="SUBJ_PDF.commit()">Upload &amp; replace</button>' +
+        '<button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" style="flex:1" id="pdf-replace-go" disabled data-on-click="SUBJ_PDF.commit()">Upload &amp; replace</button>' +
       '</div>',
       { wide:false });
   },

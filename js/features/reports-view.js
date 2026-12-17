@@ -16,7 +16,7 @@
         body.innerHTML = '<div class="empty"><i class="ph ph-flag"></i>' +
           '<div class="t">No reports yet</div>' +
           '<div class="d">When you tap the flag on a question, it appears here with its send status.</div>' +
-          '<div class="a"><button class="btn btn-quiet" data-on-click="UI.go(\'online\')">Browse chapters</button></div></div>';
+          '<div class="a"><button type="button" class="btn btn-quiet" data-on-click="UI.go(\'online\')">Browse chapters</button></div></div>';
         return;
       }
 

@@ -252,8 +252,8 @@ const CONFIRM = {
             '<input class="input" type="text" id="cnf-type" autocomplete="off" data-expect="' + escAttrJs(requireType) + '"></div>'
           : '') +
         '<div class="flex g2 mt4">' +
-          '<button class="btn btn-quiet" style="flex:1" data-on-click="CONFIRM._no()">Cancel</button>' +
-          '<button class="btn ' + (tone === 'danger' ? 'btn-danger' : 'btn-primary') + '" style="flex:1" id="cnf-ok" data-on-click="CONFIRM._ok()">' + esc(confirmText || 'Confirm') + '</button>' +
+          '<button type="button" class="btn btn-quiet" style="flex:1" data-on-click="CONFIRM._no()">Cancel</button>' +
+          '<button type="button" class="btn ' + (tone === 'danger' ? 'btn-danger' : 'btn-primary') + '" style="flex:1" id="cnf-ok" data-on-click="CONFIRM._ok()">' + esc(confirmText || 'Confirm') + '</button>' +
         '</div>';
       MODAL.open('confirm');
       const inp = $('cnf-type');
@@ -989,8 +989,8 @@ const ADMIN = {
       '<div class="field"><label for="pwd-confirm">Confirm new password</label>' +
         '<input class="input" type="password" id="pwd-confirm" autocomplete="new-password"></div>' +
       '<div class="flex g2 mt4">' +
-        (this._forcedPwChange ? '' : '<button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'pwd\')">Cancel</button>') +
-        '<button class="btn btn-primary" style="flex:2" id="pwd-save" data-on-click="ADMIN.doChangePassword()">Change password</button>' +
+        (this._forcedPwChange ? '' : '<button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'pwd\')">Cancel</button>') +
+        '<button type="button" class="btn btn-primary" style="flex:2" id="pwd-save" data-on-click="ADMIN.doChangePassword()">Change password</button>' +
       '</div>';
     MODAL.open('pwd');
   },

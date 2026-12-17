@@ -42,13 +42,13 @@ const EXPIRING = {
             '<div class="row-main"><div class="row-title">' + esc(u.name || u.username) + '</div>' +
             '<div class="row-sub mono">' + esc(u.username) + (u.email ? ' · ' + esc(u.email) : '') + '</div></div>' +
             '<span class="badge st-trial">' + esc(left) + '</span>' +
-            '<button class="icon-btn sm" data-on-click="USERS.view(\'' + escAttrJs(u.username) + '\')" aria-label="Open ' + esc(u.username) + '"><i class="ph ph-arrow-right"></i></button>' +
+            '<button type="button" class="icon-btn sm" data-on-click="USERS.view(\'' + escAttrJs(u.username) + '\')" aria-label="Open ' + esc(u.username) + '"><i class="ph ph-arrow-right"></i></button>' +
           '</div>';
         }).join('') + '</div>';
       if (typeof TODAY !== 'undefined') TODAY.render();
     } catch(e){
       box.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>' + esc(e.message) +
-        ' <button class="btn btn-sm btn-quiet" style="margin-left:.5rem" data-on-click="EXPIRING.load()">Try again</button></span></div>';
+        ' <button type="button" class="btn btn-sm btn-quiet" style="margin-left:.5rem" data-on-click="EXPIRING.load()">Try again</button></span></div>';
     }
   }
 };

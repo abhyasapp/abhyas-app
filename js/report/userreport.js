@@ -63,7 +63,7 @@ function _openSheet(q, ctx) {
         'placeholder="Anything that would help, e.g. which option you think is correct">' +
       '</textarea>' +
     '</div>' +
-    '<button class="btn" id="qr-send-btn">Send Report</button>'
+    '<button type="button" class="btn" id="qr-send-btn">Send Report</button>'
   );
   const b = $('qr-send-btn');
   if (b) b.onclick = () => _submit();

@@ -295,8 +295,8 @@ const WEEKLYSETS = {
         '<button type="button" class="btn btn-quiet btn-sm mt2" style="align-self:flex-start" data-on-click="WEEKLYSETS.fillNextWednesday()"><i class="ph ph-calendar-plus"></i> Next Wednesday, 8 am</button></div>' +
       '<div class="flex g2 mt4 wrap">' +
         '<button type="button" class="btn btn-secondary" data-on-click="WEEKLYSETS.openVisualEditor(WEEKLYSETS._localQs || [])"><i class="ph ph-sliders"></i> Visual MCQ Editor</button>' +
-        '<button class="btn btn-secondary" data-on-click="WEEKLYSETS.preview(document.getElementById(\'ws-fileid\').value.trim(), document.getElementById(\'ws-title\').value.trim())"><i class="ph ph-eye"></i> Preview questions</button>' +
-        '<button class="btn btn-primary grow" id="ws-create" data-on-click="WEEKLYSETS.create()">Schedule set</button>' +
+        '<button type="button" class="btn btn-secondary" data-on-click="WEEKLYSETS.preview(document.getElementById(\'ws-fileid\').value.trim(), document.getElementById(\'ws-title\').value.trim())"><i class="ph ph-eye"></i> Preview questions</button>' +
+        '<button type="button" class="btn btn-primary grow" id="ws-create" data-on-click="WEEKLYSETS.create()">Schedule set</button>' +
       '</div>'
     );
   },
@@ -847,7 +847,7 @@ const WEEKLYSETS = {
     if (!this.list.length) {
       box.innerHTML = '<div class="empty"><i class="ph ph-calendar-blank"></i><div class="t">No weekly sets yet</div>' +
         '<div class="d">Schedule one and it unlocks for every student at the time you choose.</div>' +
-        '<div class="a"><button class="btn btn-primary" data-perm="weeklysets_manage" data-on-click="WEEKLYSETS.openCreate()">Schedule a set</button></div></div>';
+        '<div class="a"><button type="button" class="btn btn-primary" data-perm="weeklysets_manage" data-on-click="WEEKLYSETS.openCreate()">Schedule a set</button></div></div>';
       if (typeof ADMIN._applyPermissions === 'function') ADMIN._applyPermissions();
       return;
     }
@@ -863,15 +863,15 @@ const WEEKLYSETS = {
         '<div class="row-sub">' + (s.chapterLabel ? esc(s.chapterLabel) + ' · ' : '') +
           (released ? 'Released ' : 'Unlocks ') + esc(fullTime(s.releaseAt)) + '</div></div>' +
         '<div class="row-actions">' +
-          '<button class="icon-btn sm" data-on-click="WEEKLYSETS.showResults(\'' + escAttrJs(s.id) + '\',\'' + escAttrJs(s.title || '') + '\')" aria-label="Results for ' + esc(s.title || '') + '" title="Results"><i class="ph ph-chart-bar"></i></button>' +
-          '<button class="icon-btn sm" data-on-click="WEEKLYSETS.preview(\'' + escAttrJs(s.fileId || '') + '\',\'' + escAttrJs(s.title || '') + '\')" aria-label="Preview ' + esc(s.title || '') + '" title="Preview"><i class="ph ph-eye"></i></button>' +
-          (canManage ? '<button class="icon-btn sm" data-on-click="WEEKLYSETS.editSetQuestions(\'' + escAttrJs(s.id) + '\')" aria-label="Edit questions for ' + esc(s.title || '') + '" title="Edit questions"><i class="ph ph-sliders"></i></button>' : '') +
-          (canManage ? '<button class="icon-btn sm" data-on-click="WEEKLYSETS.cloneSet(\'' + escAttrJs(s.id) + '\')" aria-label="Clone ' + esc(s.title || '') + '" title="Clone set"><i class="ph ph-copy"></i></button>' : '') +
-          (canManage ? '<button class="icon-btn sm" data-on-click="WEEKLYSETS.openEdit(\'' + escAttrJs(s.id) + '\')" aria-label="Edit ' + esc(s.title || '') + '" title="Edit schedule"><i class="ph ph-pencil-simple"></i></button>' : '') +
+          '<button type="button" class="icon-btn sm" data-on-click="WEEKLYSETS.showResults(\'' + escAttrJs(s.id) + '\',\'' + escAttrJs(s.title || '') + '\')" aria-label="Results for ' + esc(s.title || '') + '" title="Results"><i class="ph ph-chart-bar"></i></button>' +
+          '<button type="button" class="icon-btn sm" data-on-click="WEEKLYSETS.preview(\'' + escAttrJs(s.fileId || '') + '\',\'' + escAttrJs(s.title || '') + '\')" aria-label="Preview ' + esc(s.title || '') + '" title="Preview"><i class="ph ph-eye"></i></button>' +
+          (canManage ? '<button type="button" class="icon-btn sm" data-on-click="WEEKLYSETS.editSetQuestions(\'' + escAttrJs(s.id) + '\')" aria-label="Edit questions for ' + esc(s.title || '') + '" title="Edit questions"><i class="ph ph-sliders"></i></button>' : '') +
+          (canManage ? '<button type="button" class="icon-btn sm" data-on-click="WEEKLYSETS.cloneSet(\'' + escAttrJs(s.id) + '\')" aria-label="Clone ' + esc(s.title || '') + '" title="Clone set"><i class="ph ph-copy"></i></button>' : '') +
+          (canManage ? '<button type="button" class="icon-btn sm" data-on-click="WEEKLYSETS.openEdit(\'' + escAttrJs(s.id) + '\')" aria-label="Edit ' + esc(s.title || '') + '" title="Edit schedule"><i class="ph ph-pencil-simple"></i></button>' : '') +
           (canManage ? (archived
-            ? '<button class="icon-btn sm" data-on-click="WEEKLYSETS.setStatus(\'' + escAttrJs(s.id) + '\',\'active\')" aria-label="Restore" title="Restore"><i class="ph ph-arrow-counter-clockwise"></i></button>'
-            : '<button class="icon-btn sm" data-on-click="WEEKLYSETS.setStatus(\'' + escAttrJs(s.id) + '\',\'archived\')" aria-label="Archive" title="Archive"><i class="ph ph-archive"></i></button>') : '') +
-          (canManage ? '<button class="icon-btn sm danger" data-on-click="WEEKLYSETS.del(\'' + escAttrJs(s.id) + '\',\'' + escAttrJs(s.title || '') + '\')" aria-label="Delete ' + esc(s.title || '') + '" title="Delete"><i class="ph ph-trash"></i></button>' : '') +
+            ? '<button type="button" class="icon-btn sm" data-on-click="WEEKLYSETS.setStatus(\'' + escAttrJs(s.id) + '\',\'active\')" aria-label="Restore" title="Restore"><i class="ph ph-arrow-counter-clockwise"></i></button>'
+            : '<button type="button" class="icon-btn sm" data-on-click="WEEKLYSETS.setStatus(\'' + escAttrJs(s.id) + '\',\'archived\')" aria-label="Archive" title="Archive"><i class="ph ph-archive"></i></button>') : '') +
+          (canManage ? '<button type="button" class="icon-btn sm danger" data-on-click="WEEKLYSETS.del(\'' + escAttrJs(s.id) + '\',\'' + escAttrJs(s.title || '') + '\')" aria-label="Delete ' + esc(s.title || '') + '" title="Delete"><i class="ph ph-trash"></i></button>' : '') +
         '</div></div>';
     }).join('') + '</div>';
   },
@@ -972,7 +972,7 @@ const WEEKLYSETS = {
           '<div class="row-sub">' + (r.durationSec ? Math.round(r.durationSec / 60) + ' min · ' : '') + relTime(r.submittedAt) + '</div></div>' +
           badge((r.pct >= 70 ? 'graded' : r.pct >= 40 ? 'pending' : 'rejected'), (r.pct || 0) + '%') +
           '<span class="t-cap mono">' + (r.correct || 0) + '/' + (r.total || 0) + '</span></div>').join('') + '</div>' +
-        '<div class="flex mt4" style="justify-content:flex-end"><button class="btn btn-secondary btn-sm" data-on-click="WEEKLYSETS.exportResults()"><i class="ph ph-download-simple"></i> Export CSV</button></div>';
+        '<div class="flex mt4" style="justify-content:flex-end"><button type="button" class="btn btn-secondary btn-sm" data-on-click="WEEKLYSETS.exportResults()"><i class="ph ph-download-simple"></i> Export CSV</button></div>';
     } catch(e){
       const bd = $('bd-sheet');
       if (bd) bd.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>' + esc(e.message) + '</span></div>';
@@ -1036,8 +1036,8 @@ const WEEKLYSETS = {
         '<option value="active"' + (s.status !== 'archived' ? ' selected' : '') + '>Active</option>' +
         '<option value="archived"' + (s.status === 'archived' ? ' selected' : '') + '>Archived</option>' +
       '</select></div>' +
-      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-        '<button class="btn btn-primary" style="flex:2" id="ws-e-save" data-on-click="WEEKLYSETS.saveEdit(\'' + escAttrJs(id) + '\')">Save changes</button></div>'
+      '<div class="flex g2 mt4"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" style="flex:2" id="ws-e-save" data-on-click="WEEKLYSETS.saveEdit(\'' + escAttrJs(id) + '\')">Save changes</button></div>'
     );
   },
 

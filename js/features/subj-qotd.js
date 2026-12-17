@@ -175,7 +175,7 @@ function _renderQotd(){
           You get <b>${_fmtMins(_solveSecFor(q.marks))}</b> to write, then <b>${TIMERS.uploadSeconds/60} minutes</b>
           to photograph/scan and upload a PDF. Admin grades it after that. One attempt.
         </p>
-        <button class="btn btn-solid btn-lg btn-blk" data-on-click="SUBJ._qotdBegin()">
+        <button type="button" class="btn btn-solid btn-lg btn-blk" data-on-click="SUBJ._qotdBegin()">
           <i class="ph ph-play"></i> Start ${q.marks}-Mark Question
         </button>
       </div>`;
@@ -200,8 +200,8 @@ function _renderQotd(){
             : 'Your answer is saved locally and will be sent to admin the moment you are back online.'}</p>
           ${failed && qItem && qItem.lastError ? `<p style="font-size:.72rem;color:var(--t3);margin-top:.4rem">${esc(qItem.lastError)}</p>` : ''}
           <div class="bg mt3" style="justify-content:center">
-            <button class="btn btn-sm btn-a" data-on-click="SUBJ_QUEUE.retry('qotd','${escAttrJs(QOTD.questionId)}')"><i class="ph ph-paper-plane-tilt"></i> Try sending now</button>
-            <button class="btn btn-sm btn-quiet" data-on-click="SUBJ_QUEUE.discard('qotd','${escAttrJs(QOTD.questionId)}')">Discard</button>
+            <button type="button" class="btn btn-sm btn-a" data-on-click="SUBJ_QUEUE.retry('qotd','${escAttrJs(QOTD.questionId)}')"><i class="ph ph-paper-plane-tilt"></i> Try sending now</button>
+            <button type="button" class="btn btn-sm btn-quiet" data-on-click="SUBJ_QUEUE.discard('qotd','${escAttrJs(QOTD.questionId)}')">Discard</button>
           </div>
         </div>`;
       _stopQotdTick();
@@ -274,7 +274,7 @@ function _renderQotd(){
         </label>
         <div id="qotd-file-slot"></div>
         ${_subjRubricHtml('qotd', QOTD)}
-        <button class="btn btn-solid btn-lg btn-blk" id="qotd-submit" style="margin-top:.7rem" disabled data-on-click="SUBJ._qotdSubmit()">
+        <button type="button" class="btn btn-solid btn-lg btn-blk" id="qotd-submit" style="margin-top:.7rem" disabled data-on-click="SUBJ._qotdSubmit()">
           <i class="ph ph-paper-plane-tilt"></i> Submit for Review
         </button>
       </div>`;

@@ -90,7 +90,7 @@ function _renderDueStrip(){
   
   requestAnimationFrame(() => {
     box.innerHTML = items.slice(0, 2).map(i =>
-      '<button class="due-item' + (i.urgent ? ' urgent' : '') + '" data-on-click="' + i.go + '">' +
+      '<button type="button" class="due-item' + (i.urgent ? ' urgent' : '') + '" data-on-click="' + i.go + '">' +
         '<span class="due-ic"><i class="ph ' + i.icon + '"></i></span>' +
         '<span class="due-body">' +
           '<span class="due-title">' + esc(i.title) + '</span>' +

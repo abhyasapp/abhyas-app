@@ -33,7 +33,7 @@ window.BN = {
     try {
       if (typeof S !== 'undefined' && S.user && S.user.adminCapable) {
         adminCard =
-          '<button class="bn-sheet-item admin" data-on-click="BN.close();ACT.later(120,APP_SWITCH,\'toAdmin\')">' +
+          '<button type="button" class="bn-sheet-item admin" data-on-click="BN.close();ACT.later(120,APP_SWITCH,\'toAdmin\')">' +
             '<span class="bn-sheet-ic"><i class="ph ph-shield-check"></i></span>' +
             '<span class="bn-sheet-info"><span class="bn-sheet-name">Admin console</span>' +
             '<span class="bn-sheet-sub">Students, payments and grading</span></span>' +
@@ -44,7 +44,7 @@ window.BN = {
 
     const row = it => {
       const go = it.special === 'tutorial' ? 'BN.tour()' : "BN.go('" + it.view + "')";
-      return '<button class="bn-sheet-item" data-on-click="' + go + '">' +
+      return '<button type="button" class="bn-sheet-item" data-on-click="' + go + '">' +
         '<span class="bn-sheet-ic"><i class="ph ' + it.icon + '"></i></span>' +
         '<span class="bn-sheet-info"><span class="bn-sheet-name">' + esc(it.label) + '</span>' +
         (it.sub ? '<span class="bn-sheet-sub">' + esc(it.sub) + '</span>' : '') + '</span>' +
@@ -134,7 +134,7 @@ window.RESUME_UI = {
         '<div class="card-hd"><h3><i class="ph ' + item.icon + '"></i> ' + esc(item.title) + '</h3>' +
           '<span class="ctag tp">' + esc(item.tag) + '</span></div>' +
         '<p class="t-foot resume-sub">' + item.sub + '</p>' +
-        '<button class="btn btn-solid btn-blk" data-on-click="' + item.go + '">' +
+        '<button type="button" class="btn btn-solid btn-blk" data-on-click="' + item.go + '">' +
           '<i class="ph ph-play"></i> ' + esc(item.cta) + '</button>' +
       '</section>';
   }

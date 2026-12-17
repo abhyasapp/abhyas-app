@@ -45,8 +45,8 @@ const PSY = {
       return `<div class="sb-lbl" style="margin-top:.7rem;display:flex;align-items:center;justify-content:space-between;padding-right:.2rem">
           <span>${label}</span>
           <span style="display:flex;gap:.3rem">
-            <button class="btn btn-sm btn-c" style="font-size:.56rem;padding:.15rem .4rem" data-on-click="PSY.allLv('${lv}')"><i class="ph ph-check"></i> All</button>
-            <button class="btn btn-sm btn-r" style="font-size:.56rem;padding:.15rem .4rem" data-on-click="PSY.noneLv('${lv}')">✕</button>
+            <button type="button" class="btn btn-sm btn-c" style="font-size:.56rem;padding:.15rem .4rem" data-on-click="PSY.allLv('${lv}')"><i class="ph ph-check"></i> All</button>
+            <button type="button" class="btn btn-sm btn-r" style="font-size:.56rem;padding:.15rem .4rem" data-on-click="PSY.noneLv('${lv}')">✕</button>
           </span>
         </div>
         <div class="ch-list" id="psy-lv-${lv}">${items || '<div class="empty"><div class="empty-i"><i class="ph ph-book-open"></i></div><p>No chapters yet</p></div>'}</div>`;

@@ -1,4 +1,7 @@
 /* css/reset.css — Design reset v3: shared final rules, tokens only. */
+/* Buttons: surface buttons get a visible outline so they read as buttons. */
+.btn{border-color:var(--sep)}
+.btn-solid,.btn-primary{border-color:transparent}
 .btn-solid:hover:not(:disabled),.btn-primary:hover:not(:disabled){background:var(--accent-hover);background-image:none;box-shadow:none;transform:none}
 .btn-a{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line);box-shadow:none}
 .btn-a:hover:not(:disabled){background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}

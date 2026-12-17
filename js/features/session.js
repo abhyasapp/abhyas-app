@@ -200,9 +200,9 @@ window.SESSION = {
         '<div class="qotd-marks"><i class="ph ' + phaseIcon + '"></i></div></div>' +
       '<p class="t-callout" style="margin-bottom:var(--sp-3);line-height:1.55">' + this._why(phase) + '</p>' +
       '<div class="sprint-list" style="margin-bottom:var(--sp-4)">' + rows + '</div>' +
-      '<button class="btn btn-solid btn-lg btn-blk" data-on-click="MODAL.close(\'sheet\');SESSION._begin()">' +
+      '<button type="button" class="btn btn-solid btn-lg btn-blk" data-on-click="MODAL.close(\'sheet\');SESSION._begin()">' +
         '<i class="ph ph-play-circle"></i> Begin session</button>' +
-      '<button class="btn btn-quiet btn-blk mt2" data-on-click="MODAL.close(\'sheet\')">Cancel</button>';
+      '<button type="button" class="btn btn-quiet btn-blk mt2" data-on-click="MODAL.close(\'sheet\')">Cancel</button>';
     MODAL.sheet('Your 30-minute session', body, { wide: false });
   },
 

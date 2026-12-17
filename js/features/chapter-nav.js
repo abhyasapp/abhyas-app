@@ -679,7 +679,7 @@ window.CHAP_VERDICTS = {
         const pct = e.accuracy;
         const kind = pct >= 80 ? 'ready' : pct >= 60 ? 'needs' : 'weak';
         const icon = pct >= 80 ? 'ph-check-circle' : pct >= 60 ? 'ph-warning-circle' : 'ph-x-circle';
-        return '<button class="chap-verdict ' + kind + '" data-on-click="CHAP_VERDICTS.go(\'' + escAttrJs(e.chapter) + '\')">' +
+        return '<button type="button" class="chap-verdict ' + kind + '" data-on-click="CHAP_VERDICTS.go(\'' + escAttrJs(e.chapter) + '\')">' +
           '<i class="ph ' + icon + ' mark"></i>' +
           '<span class="lbl">' + esc(e.chapter) + '</span>' +
           '<span class="t-cap mono">' + e.correct + '/' + e.attempted + '</span>' +

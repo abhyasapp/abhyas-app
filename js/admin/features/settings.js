@@ -55,7 +55,7 @@ const LKS_ADMIN = {
             '<label class="perm-row"><input type="checkbox" class="lks-ch" value="' + esc(id) + '"' + (r.chapters.indexOf(id) !== -1 ? ' checked' : '') + ' data-on-change="LKS_ADMIN._changed()"><span>' + esc(name) + '</span></label>').join('')
             : '<span class="t-foot">No chapters are loaded for this level.</span>') + '</div>' +
         '</details>' +
-        (this.rows.length > 1 ? '<div class="mt2"><button class="btn btn-quiet btn-sm" data-on-click="LKS_ADMIN.removeRow(' + i + ')"><i class="ph ph-trash"></i> Remove this group</button></div>' : '') +
+        (this.rows.length > 1 ? '<div class="mt2"><button type="button" class="btn btn-quiet btn-sm" data-on-click="LKS_ADMIN.removeRow(' + i + ')"><i class="ph ph-trash"></i> Remove this group</button></div>' : '') +
       '</div>';
     }).join('');
     this._changed();

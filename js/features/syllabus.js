@@ -232,7 +232,7 @@ window.SYLLABUS_MOCK = {
         '<p class="t-foot" style="margin-bottom:var(--sp-3);line-height:1.55">' +
           '3-page Gandaki PPSC Paper I format: <b>Page 1 GK</b> (25) \u00b7 <b>Page 2 IQ</b> (25) \u00b7 <b>Page 3 Technicals</b> (50). Pass: <b>40</b>, <b>\u22120.2</b> wrong, <b>0</b> blank. Same paper all day; new one tomorrow.</p>' +
         scheme.groups.map(g => '<div class="syl-row"><span class="syl-label">' + esc(g.name) + ' <span class="t-cap">(' + partOf(g) + ')</span></span><span class="syl-marks">' + g.marks + '</span></div>').join('') +
-        '<button class="btn btn-solid btn-blk" style="margin-top:var(--sp-3)" data-on-click="SYLLABUS_MOCK.start()">' +
+        '<button type="button" class="btn btn-solid btn-blk" style="margin-top:var(--sp-3)" data-on-click="SYLLABUS_MOCK.start()">' +
           '<i class="ph ph-play-circle"></i> Start today\u2019s paper</button>' +
       '</section>';
   }

@@ -483,7 +483,7 @@ const REV = {
               ${(q._corrected && Date.now() - q._corrected < 14 * 24 * 60 * 60 * 1000) ? `<span class="ctag tg" style="margin-left:.3rem" title="Your teacher corrected this question"><i class="ph ph-check-circle"></i> Corrected</span>` : ''}
               ${qReportHtml(q, `USER_REPORT.reportList(${kindJson},${uidJson})`)}
               ${qSearchHtml(q)}
-              <button class="ib" data-on-click='REV._removeOne(${kindJson},${uidJson})' title="Remove from review" aria-label="Remove from review"><i class="ph ph-trash"></i></button>
+              <button type="button" class="ib" data-on-click='REV._removeOne(${kindJson},${uidJson})' title="Remove from review" aria-label="Remove from review"><i class="ph ph-trash"></i></button>
             </div>
             ${typeof qMetaHtml === 'function' ? qMetaHtml(q) : ''}
             <div class="qt" style="font-size:.82rem">${esc(q.q)}</div>

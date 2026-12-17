@@ -24,7 +24,7 @@ const SUBJADMIN = {
     const kept = this._preview.filter(x => x.keep).length;
     const skipped = this._preview.length - kept;
     wrap.innerHTML = '<div class="t-cap mb2">' + kept + ' of ' + this._preview.length + ' will be added. Low-confidence guesses have a red edge — check the chapter before adding.</div>' +
-      (skipped ? '<div class="mb2"><button class="btn btn-quiet btn-sm" data-on-click="SUBJADMIN._restoreAll()"><i class="ph ph-arrow-counter-clockwise"></i> Restore ' + skipped + ' skipped</button></div>' : '') +
+      (skipped ? '<div class="mb2"><button type="button" class="btn btn-quiet btn-sm" data-on-click="SUBJADMIN._restoreAll()"><i class="ph ph-arrow-counter-clockwise"></i> Restore ' + skipped + ' skipped</button></div>' : '') +
       this._preview.map((it, i) => {
         const conf = it.confidence >= 3 ? 'high' : it.confidence >= 1 ? 'mid' : 'low';
         const opts = CH.map(c => '<option value="' + escAttrJs(c.id) + '"' + (c.id === it.chapterId ? ' selected' : '') + '>' + esc(c.name) + '</option>').join('');
@@ -33,7 +33,7 @@ const SUBJADMIN = {
           '<div class="q">' + esc(it.question) + '</div>' +
           '<select class="select" aria-label="Chapter for question ' + (i + 1) + '" data-on-change="SUBJADMIN._setChapter(' + i + ', this.value)">' + opts + '</select>' +
           '<input class="input" type="number" min="1" max="40" step="0.5" value="' + it.marks + '" aria-label="Marks for question ' + (i + 1) + '" data-on-change="SUBJADMIN._setMarks(' + i + ', this.value)">' +
-          '<button class="icon-btn sm ' + (it.keep ? 'danger' : '') + '" data-on-click="SUBJADMIN._drop(' + i + ')" aria-label="' + (it.keep ? 'Skip' : 'Include') + ' question ' + (i + 1) + '"><i class="ph ' + (it.keep ? 'ph-x' : 'ph-arrow-counter-clockwise') + '"></i></button>' +
+          '<button type="button" class="icon-btn sm ' + (it.keep ? 'danger' : '') + '" data-on-click="SUBJADMIN._drop(' + i + ')" aria-label="' + (it.keep ? 'Skip' : 'Include') + ' question ' + (i + 1) + '"><i class="ph ' + (it.keep ? 'ph-x' : 'ph-arrow-counter-clockwise') + '"></i></button>' +
         '</div>';
       }).join('');
   },
@@ -210,7 +210,7 @@ const SUBJ_UPLOAD = {
         result.innerHTML =
           '<div class="banner banner-accent" style="align-items:center"><i class="ph ph-check-circle"></i>' +
           '<span>Uploaded ' + plural(r.questionCount, 'question') + '. File ID <code class="mono">' + esc(r.fileId) + '</code>' +
-          '<button class="copy-btn" data-on-click="copyText(\'' + escAttrJs(r.fileId) + '\',\'File ID copied\')" aria-label="Copy file ID"><i class="ph ph-copy"></i></button></span></div>';
+          '<button type="button" class="copy-btn" data-on-click="copyText(\'' + escAttrJs(r.fileId) + '\',\'File ID copied\')" aria-label="Copy file ID"><i class="ph ph-copy"></i></button></span></div>';
       }
       TOAST.show('Uploaded — paste the file ID into subjective-data.js', 'success', 6000);
     } catch(e){ TOAST.show(e.message, 'error', 6000); }

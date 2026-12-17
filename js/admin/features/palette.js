@@ -141,7 +141,7 @@ const PALETTE = {
     box.innerHTML = Object.keys(groups).map(g =>
       '<div class="palette-group">' + esc(g) + '</div>' +
       groups[g].map(({ it, i }) =>
-        '<button class="palette-item' + (i === this._idx ? ' sel' : '') + '" id="palette-opt-' + i + '" role="option" aria-selected="' + (i === this._idx) + '" data-on-click="PALETTE._pick(' + i + ')">' +
+        '<button type="button" class="palette-item' + (i === this._idx ? ' sel' : '') + '" id="palette-opt-' + i + '" role="option" aria-selected="' + (i === this._idx) + '" data-on-click="PALETTE._pick(' + i + ')">' +
           '<i class="ph ' + it.icon + '"></i>' +
           '<span class="p-title">' + esc(it.title) + '</span>' +
           (it.sub ? '<span class="p-sub">' + esc(it.sub) + '</span>' : '') +

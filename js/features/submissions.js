@@ -76,7 +76,7 @@ window.MY_SUBJ = {
       box.innerHTML = this._queueCard() + '<div class="card"><div class="banner banner-danger">' +
         '<i class="ph ph-warning-circle"></i>' +
         '<span>' + esc(e.message || 'Could not load.') +
-        ' <button class="btn btn-sm btn-quiet" data-on-click="MY_SUBJ.load(true)">Try again</button></span>' +
+        ' <button type="button" class="btn btn-sm btn-quiet" data-on-click="MY_SUBJ.load(true)">Try again</button></span>' +
         '</div></div>';
     }
     this._loading = false;
@@ -110,8 +110,8 @@ window.MY_SUBJ = {
           '<span class="badge ' + (item.failed ? 'badge--failed' : 'badge--pending') + '">' + (item.failed ? 'Not sent' : 'Waiting') + '</span>' +
         '</div>' +
         '<div class="bg" style="margin-top:.55rem">' +
-          '<button class="btn btn-sm btn-a" data-on-click="SUBJ_QUEUE.retry(\'' + escAttrJs(item.kind) + '\',\'' + escAttrJs(item.questionId) + '\')"><i class="ph ph-paper-plane-tilt"></i> Retry</button>' +
-          '<button class="btn btn-sm btn-quiet" data-on-click="SUBJ_QUEUE.discard(\'' + escAttrJs(item.kind) + '\',\'' + escAttrJs(item.questionId) + '\')">Discard</button>' +
+          '<button type="button" class="btn btn-sm btn-a" data-on-click="SUBJ_QUEUE.retry(\'' + escAttrJs(item.kind) + '\',\'' + escAttrJs(item.questionId) + '\')"><i class="ph ph-paper-plane-tilt"></i> Retry</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="SUBJ_QUEUE.discard(\'' + escAttrJs(item.kind) + '\',\'' + escAttrJs(item.questionId) + '\')">Discard</button>' +
         '</div>' +
       '</div>';
     }).join('');
@@ -124,8 +124,8 @@ window.MY_SUBJ = {
           : 'These answers are waiting to reach the server. They send automatically when you are online, and you can send one now without waiting.') +
       '</p>' +
       '<div class="bg" style="margin-bottom:.2rem">' +
-        '<button class="btn btn-sm btn-a" data-on-click="SUBJ_QUEUE.retryAll()"><i class="ph ph-paper-plane-tilt"></i> Retry all</button>' +
-        '<button class="btn btn-sm btn-quiet" data-on-click="SUBJ_QUEUE.discardAll()">Discard all</button>' +
+        '<button type="button" class="btn btn-sm btn-a" data-on-click="SUBJ_QUEUE.retryAll()"><i class="ph ph-paper-plane-tilt"></i> Retry all</button>' +
+        '<button type="button" class="btn btn-sm btn-quiet" data-on-click="SUBJ_QUEUE.discardAll()">Discard all</button>' +
       '</div>' +
       rows +
     '</div>';
@@ -160,8 +160,8 @@ window.MY_SUBJ = {
         '<p>No submissions yet</p>' +
         '<p>Send in a written answer and it will show up here with the PDF you uploaded.</p>' +
         '<div class="bg" style="justify-content:center;margin-top:var(--sp-4)">' +
-          '<button class="btn btn-a" data-on-click="UI.go(\'subj-qotd\')"><i class="ph ph-sun-horizon"></i> Today\'s question</button>' +
-          '<button class="btn btn-quiet" data-on-click="UI.go(\'subj-list\')"><i class="ph ph-list-dashes"></i> Browse written questions</button>' +
+          '<button type="button" class="btn btn-a" data-on-click="UI.go(\'subj-qotd\')"><i class="ph ph-sun-horizon"></i> Today\'s question</button>' +
+          '<button type="button" class="btn btn-quiet" data-on-click="UI.go(\'subj-list\')"><i class="ph ph-list-dashes"></i> Browse written questions</button>' +
         '</div>' +
         '</div></div>';
       return;
@@ -185,7 +185,7 @@ window.MY_SUBJ = {
 
     const marked = !!s.pdfReplacedAt;
     const pdfBtn = s.pdfUrl
-      ? '<button class="subm-pdf-btn" data-on-click="MY_SUBJ.openPdf(\'' + escAttrJs(s.id) + '\',\'' + escAttrJs(kind) + '\')">' +
+      ? '<button type="button" class="subm-pdf-btn" data-on-click="MY_SUBJ.openPdf(\'' + escAttrJs(s.id) + '\',\'' + escAttrJs(kind) + '\')">' +
           '<i class="ph ph-file-pdf"></i> ' + (marked ? 'Open the marked paper' : 'Open my answer') + '</button>' +
         (marked ? '<span class="ctag tc"><i class="ph ph-highlighter-circle"></i> Marked by hand</span>' : '')
       : '<span class="t-cap">No PDF attached</span>';
@@ -226,14 +226,14 @@ window.MY_SUBJ = {
 
     const modelDocs = (typeof STUDYDOCS !== 'undefined' && s.chapterId) ? studyDocsForChapter(STUDYDOCS.docs, s.chapterId) : [];
     const compareBtn = (graded || modelDocs.length || s.feedback)
-      ? '<button class="subm-pdf-btn" data-on-click="MY_SUBJ.compare(\'' + escAttrJs(s.id) + '\')">' +
+      ? '<button type="button" class="subm-pdf-btn" data-on-click="MY_SUBJ.compare(\'' + escAttrJs(s.id) + '\')">' +
           '<i class="ph ph-columns"></i> Compare &amp; rubric</button>'
       : '';
     const modelBtn = (modelDocs.length || compareBtn)
       ? '<div class="subm-pdf-row">' +
           compareBtn +
           (modelDocs.length
-            ? '<button class="subm-pdf-btn" data-on-click="STUDYDOCS.showChapter(\'' + escAttrJs(s.chapterId) + '\')">' +
+            ? '<button type="button" class="subm-pdf-btn" data-on-click="STUDYDOCS.showChapter(\'' + escAttrJs(s.chapterId) + '\')">' +
                 '<i class="ph ph-book-open-text"></i> ' + (modelDocs.length === 1 ? 'Read the model answer' : 'Model answers for ' + esc(subjChapterName(s.chapterId) || 'this chapter') + ' (' + modelDocs.length + ')') + '</button>'
             : '') +
         '</div>'

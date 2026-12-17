@@ -62,13 +62,13 @@ const PAGINATION = {
     const el = $(containerId);
     if (!el) return;
     if (total <= 1) { el.innerHTML = ''; return; }
-    let html = '<button ' + (current === 1 ? 'disabled' : '') + ' data-on-click="' + cb + '(' + (current - 1) + ')" aria-label="Previous page"><i class="ph ph-caret-left"></i></button>';
+    let html = '<button type="button" ' + (current === 1 ? 'disabled' : '') + ' data-on-click="' + cb + '(' + (current - 1) + ')" aria-label="Previous page"><i class="ph ph-caret-left"></i></button>';
     for (let i = 1; i <= total; i++) {
       if (i === 1 || i === total || (i >= current - 1 && i <= current + 1)) {
-        html += '<button class="' + (i === current ? 'active' : '') + '"' + (i === current ? ' aria-current="page"' : '') + ' data-on-click="' + cb + '(' + i + ')">' + i + '</button>';
+        html += '<button type="button" class="' + (i === current ? 'active' : '') + '"' + (i === current ? ' aria-current="page"' : '') + ' data-on-click="' + cb + '(' + i + ')">' + i + '</button>';
       } else if (i === current - 2 || i === current + 2) html += '<span class="gap">…</span>';
     }
-    html += '<button ' + (current === total ? 'disabled' : '') + ' data-on-click="' + cb + '(' + (current + 1) + ')" aria-label="Next page"><i class="ph ph-caret-right"></i></button>';
+    html += '<button type="button" ' + (current === total ? 'disabled' : '') + ' data-on-click="' + cb + '(' + (current + 1) + ')" aria-label="Next page"><i class="ph ph-caret-right"></i></button>';
     html += '<span class="info">' + (count != null ? plural(count, 'result') : 'Page ' + current + ' of ' + total) + '</span>';
     el.innerHTML = html;
   }

@@ -424,18 +424,18 @@ const WEEKLY = {
         : '') +
       '<p class="t-callout mb4" style="text-align:center">Review your answers, or sit the exam again?</p>' +
       '<div class="flex g2 mt4">' +
-        '<button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\');WEEKLY.reviewById(\'' + escAttrJs(s.id) + '\')">' +
+        '<button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\');WEEKLY.reviewById(\'' + escAttrJs(s.id) + '\')">' +
           '<i class="ph ph-eye"></i> Review' +
         '</button>' +
-        '<button class="btn btn-solid" style="flex:1" data-on-click="MODAL.close(\'sheet\');WEEKLY._startRetake(\'' + escAttrJs(s.id) + '\')">' +
+        '<button type="button" class="btn btn-solid" style="flex:1" data-on-click="MODAL.close(\'sheet\');WEEKLY._startRetake(\'' + escAttrJs(s.id) + '\')">' +
           '<i class="ph ph-repeat"></i> Retest' +
         '</button>' +
       '</div>' +
       (missedCount
-        ? '<button class="btn btn-quiet btn-blk mt2" data-on-click="MODAL.close(\'sheet\');WEEKLY.reviewMissedById(\'' + escAttrJs(s.id) + '\')">' +
+        ? '<button type="button" class="btn btn-quiet btn-blk mt2" data-on-click="MODAL.close(\'sheet\');WEEKLY.reviewMissedById(\'' + escAttrJs(s.id) + '\')">' +
             '<i class="ph ph-target"></i> Review ' + missedCount + ' missed answer' + (missedCount === 1 ? '' : 's') +
           '</button>' +
-          '<button class="btn btn-solid btn-blk mt2" data-on-click="MODAL.close(\'sheet\');WEEKLY.practiceMissedById(\'' + escAttrJs(s.id) + '\')">' +
+          '<button type="button" class="btn btn-solid btn-blk mt2" data-on-click="MODAL.close(\'sheet\');WEEKLY.practiceMissedById(\'' + escAttrJs(s.id) + '\')">' +
             '<i class="ph ph-repeat"></i> Practice ' + missedCount + ' missed' +
           '</button>'
         : ''),

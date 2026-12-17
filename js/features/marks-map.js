@@ -242,7 +242,7 @@ const MARKS_MAP = {
           sortChip('gap', 'Best gap') + sortChip('weakest', 'Weakest first') +
         '</div>' +
         rowsHtml +
-        '<button class="btn btn-solid btn-blk" style="margin-top:var(--sp-3)" data-on-click="MARKS_MAP.start(\'' + escAttrJs(top[0].lv) + '\',\'' + escAttrJs(top[0].ch) + '\')"><i class="ph ph-play-circle"></i> Start with ' + esc(top[0].name) + '</button>' +
+        '<button type="button" class="btn btn-solid btn-blk" style="margin-top:var(--sp-3)" data-on-click="MARKS_MAP.start(\'' + escAttrJs(top[0].lv) + '\',\'' + escAttrJs(top[0].ch) + '\')"><i class="ph ph-play-circle"></i> Start with ' + esc(top[0].name) + '</button>' +
       '</section>';
   },
 

@@ -188,7 +188,7 @@ window.HEALTH = {
     } catch (e) {
       box.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>' +
         esc(e.message || 'Could not load content health.') +
-        ' <button class="btn btn-sm btn-quiet" data-on-click="HEALTH.load(true)">Try again</button></span></div>';
+        ' <button type="button" class="btn btn-sm btn-quiet" data-on-click="HEALTH.load(true)">Try again</button></span></div>';
     } finally {
       this._loading = false;
     }
@@ -224,7 +224,7 @@ window.HEALTH = {
     const title = r.text || r.questionSnapshot || ('Question ' + (r.uid || r.qid || ''));
     const reasons = Object.keys(r.reasons).map(k => this._reason(k) + ' \u00d7' + r.reasons[k]).join(' \u00b7 ');
     const reportAction = r.reportId
-      ? '<button class="btn btn-secondary btn-sm" data-on-click="HEALTH.fix(\'' + escAttrJs(r.reportId) + '\')"><i class="ph ph-pencil-simple"></i> Fix the question</button>'
+      ? '<button type="button" class="btn btn-secondary btn-sm" data-on-click="HEALTH.fix(\'' + escAttrJs(r.reportId) + '\')"><i class="ph ph-pencil-simple"></i> Fix the question</button>'
       : '';
     const crit = this._isCritical(r);
     return '<div class="miss">' +
@@ -248,8 +248,8 @@ window.HEALTH = {
         (r.latest ? '<span>last ' + esc(relTime(r.latest)) + '</span>' : '') +
       '</div>' +
       '<div class="bg mt3">' + reportAction +
-        (r.open ? '<button class="btn btn-quiet btn-sm" data-on-click="HEALTH.showReports()">Open reports</button>' : '') +
-        (r.hasMissed ? '<button class="btn btn-quiet btn-sm" data-on-click="HEALTH.showMissed()">Most-missed list</button>' : '') +
+        (r.open ? '<button type="button" class="btn btn-quiet btn-sm" data-on-click="HEALTH.showReports()">Open reports</button>' : '') +
+        (r.hasMissed ? '<button type="button" class="btn btn-quiet btn-sm" data-on-click="HEALTH.showMissed()">Most-missed list</button>' : '') +
       '</div>' +
     '</div>';
   },

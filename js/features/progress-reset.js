@@ -541,8 +541,8 @@ const RESET_SNAPSHOT = {
           'A safety copy was kept on this device. Restore it to bring everything back?' +
         '</p>' +
         '<div class="bg">' +
-          '<button class="btn btn-solid" data-on-click="RESET_SNAPSHOT._doRestore()"><i class="ph ph-arrow-counter-clockwise"></i> Restore</button>' +
-          '<button class="btn btn-quiet" data-on-click="RESET_SNAPSHOT._dismiss()">Discard</button>' +
+          '<button type="button" class="btn btn-solid" data-on-click="RESET_SNAPSHOT._doRestore()"><i class="ph ph-arrow-counter-clockwise"></i> Restore</button>' +
+          '<button type="button" class="btn btn-quiet" data-on-click="RESET_SNAPSHOT._dismiss()">Discard</button>' +
         '</div>' +
       '</section>';
   },
@@ -624,8 +624,8 @@ const AUTO_SNAPSHOT = {
         '<div class="card-hd"><h3><i class="ph ph-cloud-arrow-up"></i> Automatic safety copy</h3></div>' +
         '<p class="t-callout" style="color:var(--ink);margin-bottom:var(--sp-3)">A copy was saved ' + esc(ago) + '. Restore it if your progress looks wrong.</p>' +
         '<div class="bg">' +
-          '<button class="btn btn-solid" data-on-click="AUTO_SNAPSHOT._doRestore()"><i class="ph ph-arrow-counter-clockwise"></i> Restore</button>' +
-          '<button class="btn btn-quiet" data-on-click="AUTO_SNAPSHOT._dismiss()">Discard</button>' +
+          '<button type="button" class="btn btn-solid" data-on-click="AUTO_SNAPSHOT._doRestore()"><i class="ph ph-arrow-counter-clockwise"></i> Restore</button>' +
+          '<button type="button" class="btn btn-quiet" data-on-click="AUTO_SNAPSHOT._dismiss()">Discard</button>' +
         '</div>' +
       '</section>';
   },

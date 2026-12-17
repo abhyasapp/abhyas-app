@@ -88,7 +88,7 @@ const PAYMENTS = {
     if (!page.length) {
       tb.innerHTML = '<tr><td colspan="7">' + ((ADMIN.data.payments || []).length
         ? '<div class="empty"><i class="ph ph-magnifying-glass"></i><div class="t">No payments match</div><div class="d">Try a different status, or search the transaction ID.</div>' +
-          '<div class="a"><button class="btn btn-quiet" data-on-click="PAYMENTS.clearFilters()">Reset filters</button></div></div>'
+          '<div class="a"><button type="button" class="btn btn-quiet" data-on-click="PAYMENTS.clearFilters()">Reset filters</button></div></div>'
         : '<div class="empty"><i class="ph ph-credit-card"></i><div class="t">No payments yet</div><div class="d">Transfers submitted from the app land here for review.</div></div>')
         + '</td></tr>';
       const pg = $('p-pg'); if (pg) pg.innerHTML = '';
@@ -104,7 +104,7 @@ const PAYMENTS = {
       return '<tr class="' + (this.selected.has(p.username) ? 'selected' : '') + '">' +
         '<td class="td-check"><input type="checkbox"' + (this.selected.has(p.username) ? ' checked' : '') +
           ' data-on-click="PAYMENTS.toggle(\'' + un + '\', event)" aria-label="Select payment from ' + esc(p.username) + '"></td>' +
-        '<td class="td-user"><button class="cell-user" data-on-click="PAYMENTS.review(\'' + un + '\')" style="text-align:left">' +
+        '<td class="td-user"><button type="button" class="cell-user" data-on-click="PAYMENTS.review(\'' + un + '\')" style="text-align:left">' +
           '<span class="avatar">' + esc(initials(p.name || p.username)) + '</span>' +
           '<span style="min-width:0"><span class="nm truncate" style="display:block">' + esc(p.name || p.username) + '</span>' +
           '<span class="un truncate" style="display:block">' + esc(p.username) + '</span></span></button></td>' +
@@ -114,9 +114,9 @@ const PAYMENTS = {
         '<td data-label="Submitted"><span title="' + esc(fullTime(p.submittedAt)) + '">' + relTime(p.submittedAt) + '</span></td>' +
         '<td class="td-actions"><div class="row-actions">' +
           (p.status === 'pending' && canReview
-            ? '<button class="btn btn-primary btn-sm" data-on-click="PAYMENTS.review(\'' + un + '\')">Review</button>'
-            : '<button class="icon-btn sm" data-on-click="PAYMENTS.review(\'' + un + '\')" aria-label="Open payment from ' + esc(p.username) + '" title="Open"><i class="ph ph-arrow-right"></i></button>') +
-          (canReview ? '<button class="icon-btn sm danger" data-on-click="PAYMENTS.del(\'' + un + '\')" aria-label="Delete payment record" title="Delete record"><i class="ph ph-trash"></i></button>' : ADMIN.lockedBtn('payments_review', 'Delete record')) +
+            ? '<button type="button" class="btn btn-primary btn-sm" data-on-click="PAYMENTS.review(\'' + un + '\')">Review</button>'
+            : '<button type="button" class="icon-btn sm" data-on-click="PAYMENTS.review(\'' + un + '\')" aria-label="Open payment from ' + esc(p.username) + '" title="Open"><i class="ph ph-arrow-right"></i></button>') +
+          (canReview ? '<button type="button" class="icon-btn sm danger" data-on-click="PAYMENTS.del(\'' + un + '\')" aria-label="Delete payment record" title="Delete record"><i class="ph ph-trash"></i></button>' : ADMIN.lockedBtn('payments_review', 'Delete record')) +
         '</div></td></tr>';
     }).join('');
     PAGINATION.render('p-pg', ADMIN.state.pPage, total, 'PAYMENTS.goPage', rows.length);
@@ -180,8 +180,8 @@ const PAYMENTS = {
       (batchConfirm ? '<span class="field-hint">Type <b>REJECT</b> below to confirm a batch this large.</span>' : '') + '</div>' +
       (batchConfirm ? '<div class="field"><label for="bulk-typed">Type <b>REJECT</b></label>' +
         '<input class="input" type="text" id="bulk-typed" autocomplete="off"></div>' : '') +
-      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-      '<button class="btn btn-danger" style="flex:1" id="bulk-reject-go" data-on-click="PAYMENTS._bulkRejectGo(' + (batchConfirm ? 'true' : 'false') + ')">Reject ' + n + '</button></div>',
+      '<div class="flex g2 mt4"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+      '<button type="button" class="btn btn-danger" style="flex:1" id="bulk-reject-go" data-on-click="PAYMENTS._bulkRejectGo(' + (batchConfirm ? 'true' : 'false') + ')">Reject ' + n + '</button></div>',
       { wide:false });
   },
   _bulkRejectGo(requireType){
@@ -296,7 +296,7 @@ MODAL.openReview = function(username){
       '<span style="margin-left:auto">' + badge(p.status || 'pending') + '</span></div>' +
     '<dl class="dl mb4">' +
       '<div><dt>Transaction ID</dt><dd class="mono">' + esc(p.txId || '') +
-        '<button class="copy-btn" data-on-click="copyText(\'' + escAttrJs(p.txId || '') + '\',\'Transaction ID copied\')" aria-label="Copy transaction ID"><i class="ph ph-copy"></i></button></dd></div>' +
+        '<button type="button" class="copy-btn" data-on-click="copyText(\'' + escAttrJs(p.txId || '') + '\',\'Transaction ID copied\')" aria-label="Copy transaction ID"><i class="ph ph-copy"></i></button></dd></div>' +
       '<div><dt>Amount</dt><dd class="mono">Rs ' + esc(amount) + '</dd></div>' +
       '<div><dt>Submitted</dt><dd>' + esc(fullTime(p.submittedAt)) + '</dd></div>' +
       '<div><dt>Remarks</dt><dd>' + (esc(p.remarks) || '—') + '</dd></div>' +
@@ -304,18 +304,18 @@ MODAL.openReview = function(username){
     (p.screenshotUrl && p.screenshotUrl.startsWith('http')
       ? '<h4 class="t-cap mb2">Screenshot</h4>' +
         '<div id="rev-shot" class="mb2"><span class="inline-loader">Loading the screenshot</span></div>' +
-        '<button class="btn btn-quiet btn-sm mb4" data-on-click="ADMIN.downloadScreenshot(\'' + escAttrJs(p.screenshotUrl) + '\',\'' + un + '_payment.png\')"><i class="ph ph-download-simple"></i> Download</button>'
+        '<button type="button" class="btn btn-quiet btn-sm mb4" data-on-click="ADMIN.downloadScreenshot(\'' + escAttrJs(p.screenshotUrl) + '\',\'' + un + '_payment.png\')"><i class="ph ph-download-simple"></i> Download</button>'
       : '<p class="t-foot mb4">No screenshot was attached.</p>') +
     (settled || !canReview
-      ? '<div class="flex g2"><button class="btn btn-quiet btn-block" data-on-click="MODAL.close(\'review\')">Close</button></div>'
+      ? '<div class="flex g2"><button type="button" class="btn btn-quiet btn-block" data-on-click="MODAL.close(\'review\')">Close</button></div>'
       : '<div class="banner banner-info mb3"><i class="ph ph-sparkle"></i><span>Verifying this payment upgrades the student from <b>Trial (Limited)</b> to <b>Paid Verified (Unlimited)</b> immediately.</span></div>' +
         '<div class="field"><label for="grant-duration">If verified, give them</label>' +
         '<select class="select" id="grant-duration"><option value="permanent">Permanent access</option><option value="year">One year</option></select></div>' +
         '<div class="field"><label for="rej-reason">If rejected, tell them why</label>' +
         '<input class="input" type="text" id="rej-reason" placeholder="Students see this message"></div>' +
         '<div class="flex g2 mt4">' +
-          '<button class="btn btn-danger" style="flex:1" id="rev-reject" data-on-click="MODAL.confirmReview(\'' + un + '\',\'rejected\')"><i class="ph ph-x"></i> Reject</button>' +
-          '<button class="btn btn-primary" style="flex:1" id="rev-verify" data-on-click="MODAL.confirmReview(\'' + un + '\',\'verified\')"><i class="ph ph-check"></i> Verify</button>' +
+          '<button type="button" class="btn btn-danger" style="flex:1" id="rev-reject" data-on-click="MODAL.confirmReview(\'' + un + '\',\'rejected\')"><i class="ph ph-x"></i> Reject</button>' +
+          '<button type="button" class="btn btn-primary" style="flex:1" id="rev-verify" data-on-click="MODAL.confirmReview(\'' + un + '\',\'verified\')"><i class="ph ph-check"></i> Verify</button>' +
         '</div>');
   MODAL.open('review');
   if (p.screenshotUrl && p.screenshotUrl.startsWith('http')) {

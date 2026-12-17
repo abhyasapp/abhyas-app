@@ -73,7 +73,7 @@ const QNA_ADMIN = {
       this.render();
     } catch (e){
       box.innerHTML = '<div class="banner banner-danger"><i class="ph ph-warning-circle"></i><span>' + esc(e.message) +
-        ' <button class="btn btn-quiet btn-sm" data-on-click="QNA_ADMIN.load(true)">Try again</button></span></div>';
+        ' <button type="button" class="btn btn-quiet btn-sm" data-on-click="QNA_ADMIN.load(true)">Try again</button></span></div>';
     }
   },
 
@@ -99,9 +99,9 @@ const QNA_ADMIN = {
         '<div class="t">No subjective Q&amp;As yet</div>' +
         '<div class="d">Add solved questions with Qn # &amp; group/topic tagging, batch import from text/JSON, or split an existing question paper PDF.</div>' +
         '<div class="a flex g2 wrap" style="justify-content:center">' +
-          '<button class="btn btn-primary" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openAddSingle()"><i class="ph ph-plus"></i> Add solved Q&amp;A</button>' +
-          '<button class="btn btn-secondary" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openBatchAdd()"><i class="ph ph-list-plus"></i> Batch add Q&amp;As</button>' +
-          '<button class="btn btn-secondary" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openSplit()"><i class="ph ph-scissors"></i> Split PDF paper</button>' +
+          '<button type="button" class="btn btn-primary" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openAddSingle()"><i class="ph ph-plus"></i> Add solved Q&amp;A</button>' +
+          '<button type="button" class="btn btn-secondary" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openBatchAdd()"><i class="ph ph-list-plus"></i> Batch add Q&amp;As</button>' +
+          '<button type="button" class="btn btn-secondary" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openSplit()"><i class="ph ph-scissors"></i> Split PDF paper</button>' +
         '</div></div>';
       ADMIN._applyPermissions();
       return;
@@ -113,7 +113,7 @@ const QNA_ADMIN = {
       box.innerHTML = '<div class="empty"><i class="ph ph-magnifying-glass"></i>' +
         '<div class="t">No subjective Q&amp;As match</div>' +
         '<div class="d">Try clearing your search term or switching group filter.</div>' +
-        '<div class="a"><button class="btn btn-quiet" data-on-click="QNA_ADMIN.clearFilters()">Reset filters</button></div></div>';
+        '<div class="a"><button type="button" class="btn btn-quiet" data-on-click="QNA_ADMIN.clearFilters()">Reset filters</button></div></div>';
       return;
     }
 
@@ -147,10 +147,10 @@ const QNA_ADMIN = {
                       '<div class="row-sub">' + esc(t.name) + ' · ' + esc(formatBytes(e.sizeBytes)) +
                       (e.note ? '<br>' + esc(e.note) : '') + '</div></div>' +
                     '<div class="row-actions">' +
-                      '<button class="icon-btn sm" aria-label="Open ' + esc(e.title) + '" title="Open PDF" data-on-click="QNA_ADMIN.open(\'' + id + '\',\'' + escAttrJs(e.title) + '\')"><i class="ph ph-eye"></i></button>' +
-                      (canManage ? '<button class="icon-btn sm" aria-label="Edit ' + esc(e.title) + '" title="Edit" data-on-click="QNA_ADMIN.openEdit(\'' + id + '\')"><i class="ph ph-pencil-simple"></i></button>' +
-                        '<button class="icon-btn sm" aria-label="' + (hidden ? 'Show to students' : 'Hide from students') + '" title="' + (hidden ? 'Show to students' : 'Hide from students') + '" data-on-click="QNA_ADMIN.setStatus(\'' + id + '\',\'' + (hidden ? 'published' : 'hidden') + '\')"><i class="ph ph-' + (hidden ? 'eye-slash' : 'eye-closed') + '"></i></button>' +
-                        '<button class="icon-btn sm danger" aria-label="Delete ' + esc(e.title) + '" title="Delete" data-on-click="QNA_ADMIN.del(\'' + id + '\',\'' + escAttrJs(e.title) + '\')"><i class="ph ph-trash"></i></button>' : '') +
+                      '<button type="button" class="icon-btn sm" aria-label="Open ' + esc(e.title) + '" title="Open PDF" data-on-click="QNA_ADMIN.open(\'' + id + '\',\'' + escAttrJs(e.title) + '\')"><i class="ph ph-eye"></i></button>' +
+                      (canManage ? '<button type="button" class="icon-btn sm" aria-label="Edit ' + esc(e.title) + '" title="Edit" data-on-click="QNA_ADMIN.openEdit(\'' + id + '\')"><i class="ph ph-pencil-simple"></i></button>' +
+                        '<button type="button" class="icon-btn sm" aria-label="' + (hidden ? 'Show to students' : 'Hide from students') + '" title="' + (hidden ? 'Show to students' : 'Hide from students') + '" data-on-click="QNA_ADMIN.setStatus(\'' + id + '\',\'' + (hidden ? 'published' : 'hidden') + '\')"><i class="ph ph-' + (hidden ? 'eye-slash' : 'eye-closed') + '"></i></button>' +
+                        '<button type="button" class="icon-btn sm danger" aria-label="Delete ' + esc(e.title) + '" title="Delete" data-on-click="QNA_ADMIN.del(\'' + id + '\',\'' + escAttrJs(e.title) + '\')"><i class="ph ph-trash"></i></button>' : '') +
                     '</div></div>';
                 }).join('') + '</div></div>';
             }).join('') +
@@ -254,8 +254,8 @@ const QNA_ADMIN = {
     MODAL.sheet('Edit subjective Q&A',
       this._fields(e) +
       '<div class="t-foot mt2">The PDF itself cannot be replaced here. Delete this question and add/split again if the pages are wrong.</div>' +
-      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-      '<button class="btn btn-primary" style="flex:2" id="qna-e-save" data-on-click="QNA_ADMIN.saveEdit(\'' + escAttrJs(id) + '\')">Save</button></div>');
+      '<div class="flex g2 mt4"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+      '<button type="button" class="btn btn-primary" style="flex:2" id="qna-e-save" data-on-click="QNA_ADMIN.saveEdit(\'' + escAttrJs(id) + '\')">Save</button></div>');
   },
 
   async saveEdit(id){
@@ -331,8 +331,8 @@ const QNA_ADMIN = {
         '</label></div>' +
       '<label class="flex g2 mt3" style="align-items:center;cursor:pointer"><input type="checkbox" id="qna-s-publish" checked> <span class="t-callout">Visible to students immediately</span></label>' +
       '<div class="t-foot mt2" id="qna-s-status" aria-live="polite"></div>' +
-      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-        '<button class="btn btn-primary" style="flex:2" id="qna-s-save" data-on-click="QNA_ADMIN.saveAddSingle()"><i class="ph ph-check"></i> Save solved Q&amp;A</button></div>'
+      '<div class="flex g2 mt4"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" style="flex:2" id="qna-s-save" data-on-click="QNA_ADMIN.saveAddSingle()"><i class="ph ph-check"></i> Save solved Q&amp;A</button></div>'
     );
   },
 
@@ -463,8 +463,8 @@ const QNA_ADMIN = {
       '<div id="qna-b-preview" class="stack2 mt2"></div>' +
       '<label class="flex g2 mt3" style="align-items:center;cursor:pointer"><input type="checkbox" id="qna-b-publish" checked> <span class="t-callout">Visible to students immediately</span></label>' +
       '<div class="t-foot mt2" id="qna-b-status" aria-live="polite"></div>' +
-      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-        '<button class="btn btn-primary" style="flex:2" id="qna-b-save" data-on-click="QNA_ADMIN.saveBatchAdd()"><i class="ph ph-check"></i> Publish batch</button></div>'
+      '<div class="flex g2 mt4"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" style="flex:2" id="qna-b-save" data-on-click="QNA_ADMIN.saveBatchAdd()"><i class="ph ph-check"></i> Publish batch</button></div>'
     );
   },
 
@@ -659,9 +659,9 @@ const QNA_ADMIN = {
         '<div class="field mt4"><span class="field-label">Step 2 — where does each question start?</span>' +
           '<div class="t-foot">Tap a page to mark it. A question runs from its page up to the page before the next mark.</div>' +
           '<div class="flex g2 wrap mt2">' +
-            '<button class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.preset(\'each\')">One question per page</button>' +
-            '<button class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.preset(\'pairs\')">Every two pages</button>' +
-            '<button class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.preset(\'reset\')">Start over</button>' +
+            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.preset(\'each\')">One question per page</button>' +
+            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.preset(\'pairs\')">Every two pages</button>' +
+            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.preset(\'reset\')">Start over</button>' +
             '<span class="t-foot" id="qna-split-count"></span>' +
           '</div>' +
           '<div class="qna-pages" id="qna-pages"></div>' +
@@ -676,14 +676,14 @@ const QNA_ADMIN = {
           '<div class="t-foot">One per line, in page order. Each line fills the next question above.</div>' +
           '<textarea class="input mt2" id="qna-bulk" rows="3" placeholder="Define bearing capacity of soil.&#10;Compute the transmissivity of an 8 m confined aquifer.&#10;Design a singly reinforced beam for Mu = 120 kNm."></textarea>' +
           '<div class="flex g2" style="align-items:center">' +
-            '<button class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.applyBulk()">Fill the questions</button>' +
+            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.applyBulk()">Fill the questions</button>' +
             '<span class="t-foot" id="qna-bulk-msg" aria-live="polite"></span>' +
           '</div>' +
         '</div>' +
         '<label class="flex g2 mt3" style="align-items:center;cursor:pointer"><input type="checkbox" id="qna-publish" checked> ' +
           '<span class="t-callout">Visible to students as soon as it is created</span></label>' +
-        '<div class="flex g2 mt3"><button class="btn btn-quiet" style="flex:1" data-on-click="QNA_ADMIN.closeSplit()">Cancel</button>' +
-          '<button class="btn btn-primary" style="flex:2" id="qna-split-go" data-on-click="QNA_ADMIN.commit()"><i class="ph ph-scissors"></i> Create the question PDFs</button></div>' +
+        '<div class="flex g2 mt3"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="QNA_ADMIN.closeSplit()">Cancel</button>' +
+          '<button type="button" class="btn btn-primary" style="flex:2" id="qna-split-go" data-on-click="QNA_ADMIN.commit()"><i class="ph ph-scissors"></i> Create the question PDFs</button></div>' +
         '<div class="t-foot mt2" id="qna-split-log" aria-live="polite"></div>' +
       '</div>');
   },
@@ -1026,8 +1026,8 @@ const QNA_ADMIN = {
     return '<div class="banner banner-info mt3" id="qna-draft"><i class="ph ph-clock-counter-clockwise"></i><span>' +
       'Unfinished split: <b>' + esc(d.fileName || 'a paper') + '</b> · ' + d.pages + ' page' + (Number(d.pages) === 1 ? '' : 's') +
       ' · ' + n + ' question' + (n === 1 ? '' : 's') + '. ' +
-      '<button class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.resumeDraft()">Continue it</button> ' +
-      '<button class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.discardDraft()">Throw it away</button></span></div>';
+      '<button type="button" class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.resumeDraft()">Continue it</button> ' +
+      '<button type="button" class="btn btn-sm btn-quiet" data-on-click="QNA_ADMIN.discardDraft()">Throw it away</button></span></div>';
   },
 
   resumeDraft(){

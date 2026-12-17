@@ -360,7 +360,7 @@ html.boot-session #boot-wait{display:block}
 .btn:active:not(:disabled){transform:scale(.985);background:var(--accent-pressed)}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-sec{
-  background:var(--bg-sunken);color:var(--ink-2);border-color:transparent;
+  background:var(--bg-sunken);color:var(--ink-2);border-color:var(--sep);
   font-weight:600;margin-top:var(--sp-2)
 }
 .btn-sec:hover:not(:disabled){background:var(--sep);color:var(--ink)}
@@ -787,10 +787,10 @@ details.faq p{padding-top:var(--sp-1)}
     <a href="civil-engineering-loksewa.html">Civil Engineering Loksewa guide</a>
   </nav>
   <div class="top-actions">
-    <button class="lang-toggle" data-on-click="I18N.toggleLang()" title="Change language">
+    <button type="button" class="lang-toggle" data-on-click="I18N.toggleLang()" title="Change language">
       <i class="ph ph-translate" aria-hidden="true"></i><span data-lang-label lang="ne">नेपाली</span>
     </button>
-    <button class="theme-toggle" data-on-click="toggleTheme()" aria-label="Switch theme" title="Switch theme" data-i18n-aria="Switch theme">
+    <button type="button" class="theme-toggle" data-on-click="toggleTheme()" aria-label="Switch theme" title="Switch theme" data-i18n-aria="Switch theme">
       <i class="ph ph-circle-half" aria-hidden="true"></i>
     </button>
   </div>
@@ -814,7 +814,7 @@ details.faq p{padding-top:var(--sp-1)}
   <div class="auth-col">
   <div class="cookie-banner" id="cookie-banner" hidden role="region" aria-label="Cookie notice" data-i18n-aria="Cookie notice">
     <p><span data-i18n>Abhyas keeps you signed in and saves your progress on this device. No ads, no tracking.</span> <a href="privacy.html" data-i18n>Privacy</a></p>
-    <button class="btn" data-on-click="COOKIE_NOTICE.accept()" data-i18n>Got it</button>
+    <button type="button" class="btn" data-on-click="COOKIE_NOTICE.accept()" data-i18n>Got it</button>
   </div>
 
   <div class="card" id="main-card">
@@ -823,7 +823,7 @@ details.faq p{padding-top:var(--sp-1)}
       <div class="redirect-card">
         <div class="spin-lg"></div>
         <p>Welcome back<span id="redir-name"></span> — opening your dashboard.</p>
-        <button class="btn btn-sec" data-on-click="APP.logout()" data-i18n>Not you? Log out</button>
+        <button type="button" class="btn btn-sec" data-on-click="APP.logout()" data-i18n>Not you? Log out</button>
       </div>
     </div>
 
@@ -950,7 +950,7 @@ details.faq p{padding-top:var(--sp-1)}
         <i class="ph ph-envelope-simple"></i>
         <div style="flex:1">
           <div id="verify-text">Confirm your email address so you can reset your password later.</div>
-          <button class="btn btn-sm btn-sec" style="width:auto;margin-top:var(--sp-2)" id="verify-resend" data-on-click="APP.resendVerification()">Send the link again</button>
+          <button type="button" class="btn btn-sm btn-sec" style="width:auto;margin-top:var(--sp-2)" id="verify-resend" data-on-click="APP.resendVerification()">Send the link again</button>
         </div>
       </div>
       <div class="banner banner-info" id="mobile-prompt-trial" style="display:none">
@@ -959,14 +959,14 @@ details.faq p{padding-top:var(--sp-1)}
           <div style="margin-bottom:var(--sp-2)">Add a mobile number so we can reach you about your payment.</div>
           <div style="display:flex;gap:var(--sp-2)">
             <input class="input" type="tel" id="mp-trial-mobile" placeholder="98XXXXXXXX" inputmode="numeric" style="min-height:38px">
-            <button class="btn btn-sm" data-on-click="APP.saveMobile('mp-trial-mobile')">Save</button>
+            <button type="button" class="btn btn-sm" data-on-click="APP.saveMobile('mp-trial-mobile')">Save</button>
           </div>
         </div>
       </div>
-      <button class="btn" data-on-click="APP.goUser()">Start studying</button>
-      <button class="btn btn-sec" data-on-click="APP.setMode('payment')">Pay now for permanent access</button>
-      <button class="btn btn-sec" data-on-click="APP.logout()">Log out</button>
-      <button class="btn btn-sec" style="color:var(--danger); border-color:var(--danger-line);" data-on-click="AUTH.logoutOtherDevices()">Log out all other devices</button>
+      <button type="button" class="btn" data-on-click="APP.goUser()">Start studying</button>
+      <button type="button" class="btn btn-sec" data-on-click="APP.setMode('payment')">Pay now for permanent access</button>
+      <button type="button" class="btn btn-sec" data-on-click="APP.logout()">Log out</button>
+      <button type="button" class="btn btn-sec" style="color:var(--danger); border-color:var(--danger-line);" data-on-click="AUTH.logoutOtherDevices()">Log out all other devices</button>
     </div>
 
     <!-- Payment -->
@@ -985,7 +985,7 @@ details.faq p{padding-top:var(--sp-1)}
           <div style="margin-bottom:var(--sp-2)">Add a mobile number so we can reach you if there's a problem with the payment.</div>
           <div style="display:flex;gap:var(--sp-2)">
             <input class="input" type="tel" id="mp-pay-mobile" placeholder="98XXXXXXXX" inputmode="numeric" style="min-height:38px">
-            <button class="btn btn-sm" data-on-click="APP.saveMobile('mp-pay-mobile')">Save</button>
+            <button type="button" class="btn btn-sm" data-on-click="APP.saveMobile('mp-pay-mobile')">Save</button>
           </div>
         </div>
       </div>
@@ -1015,10 +1015,10 @@ details.faq p{padding-top:var(--sp-1)}
         </label>
       </div>
       <div class="banner banner-warning" id="pay-queue-note" hidden></div>
-      <button class="btn" id="btn-pay" data-on-click="APP.submitPayment()">Send for verification</button>
-      <button class="btn btn-sec" id="pay-back-trial" style="display:none" data-on-click="APP.setMode('trial')">Back to trial</button>
-      <button class="btn btn-sec" data-on-click="APP.logout()">Back to sign in</button>
-      <button class="btn btn-sec" style="color:var(--danger); border-color:var(--danger-line);" data-on-click="AUTH.logoutOtherDevices()">Log out all other devices</button>
+      <button type="button" class="btn" id="btn-pay" data-on-click="APP.submitPayment()">Send for verification</button>
+      <button type="button" class="btn btn-sec" id="pay-back-trial" style="display:none" data-on-click="APP.setMode('trial')">Back to trial</button>
+      <button type="button" class="btn btn-sec" data-on-click="APP.logout()">Back to sign in</button>
+      <button type="button" class="btn btn-sec" style="color:var(--danger); border-color:var(--danger-line);" data-on-click="AUTH.logoutOtherDevices()">Log out all other devices</button>
     </div>
 
     <!-- Awaiting review -->
@@ -1027,9 +1027,9 @@ details.faq p{padding-top:var(--sp-1)}
         <div class="big" id="st-icon"><i class="ph ph-clock-countdown"></i></div>
         <h2 id="st-title">Payment sent</h2>
         <p id="st-msg">We've got it. An admin will check it and your access opens as soon as it's approved.</p>
-        <button class="btn" id="btn-recheck" data-on-click="APP.refreshAccess(false)">Check if it's approved</button>
-        <button class="btn btn-sec" data-on-click="APP.logout()">Back to sign in</button>
-        <button class="btn btn-sec" style="color:var(--danger); border-color:var(--danger-line);" data-on-click="AUTH.logoutOtherDevices()">Log out all other devices</button>
+        <button type="button" class="btn" id="btn-recheck" data-on-click="APP.refreshAccess(false)">Check if it's approved</button>
+        <button type="button" class="btn btn-sec" data-on-click="APP.logout()">Back to sign in</button>
+        <button type="button" class="btn btn-sec" style="color:var(--danger); border-color:var(--danger-line);" data-on-click="AUTH.logoutOtherDevices()">Log out all other devices</button>
       </div>
     </div>
   </div>

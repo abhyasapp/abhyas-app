@@ -5,7 +5,7 @@
 //
 //   Static markup   <label data-i18n>Password</label>
 //                   <input data-i18n-ph placeholder="Your password">
-//                   <button data-i18n-aria aria-label="Show password">
+//                   <button type="button" data-i18n-aria aria-label="Show password">
 //                   <div data-i18n-title title="Switch theme">
 //
 //   Generated text  I18N.t('Sign in')

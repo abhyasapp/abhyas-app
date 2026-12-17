@@ -41,9 +41,9 @@ const EXAM_MODE = {
         '<div class="card-hd"><h3><i class="ph ph-hourglass-high"></i> Exam ' + when + '</h3><span class="ctag ta">Final stretch</span></div>' +
         '<p class="t-foot" style="line-height:1.55;margin-bottom:var(--sp-2)">No new chapters now. Clear due reviews, read one revision sheet, then finish with a timed paper so nothing feels unfamiliar.</p>' +
         '<div class="bg">' +
-          (due ? '<button class="btn btn-solid" data-on-click="REV.start(\'wr\',\'flashcard\',true)"><i class="ph ph-arrow-counter-clockwise"></i> Review ' + due + ' due</button>' : '') +
-          '<button class="btn btn-quiet" data-on-click="SYLLABUS_MOCK.start()"><i class="ph ph-note-pencil"></i> Final mock</button>' +
-          '<button class="btn btn-quiet" data-on-click="UI.go(\'sprint\')"><i class="ph ph-calendar-check"></i> Plan</button>' +
+          (due ? '<button type="button" class="btn btn-solid" data-on-click="REV.start(\'wr\',\'flashcard\',true)"><i class="ph ph-arrow-counter-clockwise"></i> Review ' + due + ' due</button>' : '') +
+          '<button type="button" class="btn btn-quiet" data-on-click="SYLLABUS_MOCK.start()"><i class="ph ph-note-pencil"></i> Final mock</button>' +
+          '<button type="button" class="btn btn-quiet" data-on-click="UI.go(\'sprint\')"><i class="ph ph-calendar-check"></i> Plan</button>' +
         '</div>' +
       '</section>';
   }

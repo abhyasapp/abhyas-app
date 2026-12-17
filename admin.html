@@ -94,17 +94,17 @@
     <div id="rail-nav"></div>
 
     <div class="rail-foot">
-      <button class="rail-item" id="rail-switch" aria-labelledby="rail-switch-label" data-on-click="ADMIN.goToStudentApp()"><i class="ph ph-arrow-square-out"></i><span id="rail-switch-label">Student app</span></button>
+      <button type="button" class="rail-item" id="rail-switch" aria-labelledby="rail-switch-label" data-on-click="ADMIN.goToStudentApp()"><i class="ph ph-arrow-square-out"></i><span id="rail-switch-label">Student app</span></button>
       <div class="rail-version" id="rail-version">Abhyas</div>
     </div>
   </nav>
 
   <div id="main-col">
     <header id="topbar">
-      <button class="icon-btn" id="rail-toggle" data-on-click="UI.railOpen()" aria-label="Open navigation"><i class="ph ph-list"></i></button>
+      <button type="button" class="icon-btn" id="rail-toggle" data-on-click="UI.railOpen()" aria-label="Open navigation"><i class="ph ph-list"></i></button>
       <div id="crumb">Today</div>
 
-      <button id="search-pill" data-on-click="PALETTE.open()" aria-label="Search or run a command Ctrl K">
+      <button type="button" id="search-pill" data-on-click="PALETTE.open()" aria-label="Search or run a command Ctrl K">
         <i class="ph ph-magnifying-glass"></i>
         <span class="grow">Search or run a command</span>
         <kbd id="kbd-hint">Ctrl K</kbd>
@@ -113,10 +113,10 @@
       <div id="topbar-actions">
         <span id="offline-pill" role="status"><i class="ph ph-wifi-slash"></i> Offline</span>
         <span id="sync-note" aria-live="polite"></span>
-        <button class="icon-btn" data-on-click="ADMIN.refresh()" title="Refresh data (Ctrl R)" aria-label="Refresh data"><i class="ph ph-arrow-clockwise"></i></button>
-        <button class="icon-btn" data-on-click="toggleTheme()" title="Switch theme" aria-label="Switch theme"><i class="ph ph-circle-half"></i></button>
+        <button type="button" class="icon-btn" data-on-click="ADMIN.refresh()" title="Refresh data (Ctrl R)" aria-label="Refresh data"><i class="ph ph-arrow-clockwise"></i></button>
+        <button type="button" class="icon-btn" data-on-click="toggleTheme()" title="Switch theme" aria-label="Switch theme"><i class="ph ph-circle-half"></i></button>
         <div class="menu-wrap">
-          <button class="icon-btn" id="account-btn" data-on-click="UI.toggleMenu(event)" aria-haspopup="menu" aria-expanded="false">
+          <button type="button" class="icon-btn" id="account-btn" data-on-click="UI.toggleMenu(event)" aria-haspopup="menu" aria-expanded="false">
             <span class="avatar" id="account-avatar">AD</span>
             <span class="sr-only">Account menu</span>
           </button>
@@ -125,16 +125,16 @@
               <div class="t-callout" style="font-weight:600" id="account-name">admin</div>
               <div class="t-cap" id="account-role">Signed in</div>
             </div>
-            <button class="menu-item" role="menuitem" data-perm="settings_view" data-on-click="UI.closeMenu();UI.nav('settings')"><i class="ph ph-gear"></i>Settings</button>
-            <button class="menu-item" role="menuitem" data-on-click="UI.closeMenu();ADMIN.changePassword()"><i class="ph ph-key"></i>Change password</button>
-            <button class="menu-item" role="menuitem" data-on-click="UI.closeMenu();PALETTE.open()"><i class="ph ph-magnifying-glass"></i>Search<kbd class="kb">Ctrl K</kbd></button>
-            <button class="menu-item" role="menuitem" data-on-click="UI.closeMenu();UI.shortcuts()"><i class="ph ph-keyboard"></i>Keyboard shortcuts<kbd class="kb">?</kbd></button>
+            <button type="button" class="menu-item" role="menuitem" data-perm="settings_view" data-on-click="UI.closeMenu();UI.nav('settings')"><i class="ph ph-gear"></i>Settings</button>
+            <button type="button" class="menu-item" role="menuitem" data-on-click="UI.closeMenu();ADMIN.changePassword()"><i class="ph ph-key"></i>Change password</button>
+            <button type="button" class="menu-item" role="menuitem" data-on-click="UI.closeMenu();PALETTE.open()"><i class="ph ph-magnifying-glass"></i>Search<kbd class="kb">Ctrl K</kbd></button>
+            <button type="button" class="menu-item" role="menuitem" data-on-click="UI.closeMenu();UI.shortcuts()"><i class="ph ph-keyboard"></i>Keyboard shortcuts<kbd class="kb">?</kbd></button>
             <div class="menu-sep"></div>
             <div class="menu-head" style="border:none;margin:0;padding-top:0">
               <div class="t-cap" id="backend-version">Backend —</div>
               <div class="t-cap" id="backend-sync" style="margin-top:2px">Not synced yet</div>
             </div>
-            <button class="menu-item danger" role="menuitem" data-on-click="UI.closeMenu();ADMIN.logout()"><i class="ph ph-sign-out"></i>Sign out</button>
+            <button type="button" class="menu-item danger" role="menuitem" data-on-click="UI.closeMenu();ADMIN.logout()"><i class="ph ph-sign-out"></i>Sign out</button>
           </div>
         </div>
       </div>
@@ -159,7 +159,7 @@
             <p id="today-date">—</p>
           </div>
           <div class="acts">
-            <button class="btn btn-secondary btn-sm" data-on-click="ADMIN.refresh()"><i class="ph ph-arrow-clockwise"></i> Refresh</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-on-click="ADMIN.refresh()"><i class="ph ph-arrow-clockwise"></i> Refresh</button>
           </div>
         </div>
 
@@ -174,7 +174,7 @@
               <option value="72">Next 3 days</option>
               <option value="168">Next 7 days</option>
             </select>
-            <button class="icon-btn sm" data-on-click="EXPIRING.load()" aria-label="Reload trials"><i class="ph ph-arrow-clockwise"></i></button>
+            <button type="button" class="icon-btn sm" data-on-click="EXPIRING.load()" aria-label="Reload trials"><i class="ph ph-arrow-clockwise"></i></button>
           </div>
         </div>
         <div class="panel" id="expiring-panel">
@@ -190,26 +190,26 @@
             <p>Where students stand, and which questions are hurting them most.</p>
           </div>
           <div class="acts">
-            <button class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="ADMIN.exportUsers()"><i class="ph ph-download-simple"></i> Students CSV</button>
-            <button class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="ADMIN.exportPayments()"><i class="ph ph-download-simple"></i> Payments CSV</button>
-            <button class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="TRENDS.exportReport()"><i class="ph ph-file-csv"></i> Business report</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="ADMIN.exportUsers()"><i class="ph ph-download-simple"></i> Students CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="ADMIN.exportPayments()"><i class="ph ph-download-simple"></i> Payments CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="TRENDS.exportReport()"><i class="ph ph-file-csv"></i> Business report</button>
           </div>
         </div>
 
         <div class="section-head"><h2>Accounts</h2><span class="hint">Tap a figure to filter the list</span></div>
         <div class="metrics mb4">
-          <button class="metric" data-perm="users_view" data-on-click="UI.nav('users')"><div class="v" id="st-users">0</div><div class="l">All students</div></button>
-          <button class="metric" data-on-click="USERS.filterBy('trial')"><div class="v" id="st-trial">0</div><div class="l">On trial</div></button>
-          <button class="metric" data-on-click="USERS.filterBy('active')"><div class="v" id="st-active">0</div><div class="l">Paid</div></button>
-          <button class="metric" data-on-click="USERS.filterBy('expired')"><div class="v" id="st-expired">0</div><div class="l">Expired</div></button>
+          <button type="button" class="metric" data-perm="users_view" data-on-click="UI.nav('users')"><div class="v" id="st-users">0</div><div class="l">All students</div></button>
+          <button type="button" class="metric" data-on-click="USERS.filterBy('trial')"><div class="v" id="st-trial">0</div><div class="l">On trial</div></button>
+          <button type="button" class="metric" data-on-click="USERS.filterBy('active')"><div class="v" id="st-active">0</div><div class="l">Paid</div></button>
+          <button type="button" class="metric" data-on-click="USERS.filterBy('expired')"><div class="v" id="st-expired">0</div><div class="l">Expired</div></button>
         </div>
 
         <div class="section-head"><h2>Payments</h2></div>
         <div class="metrics mb4">
-          <button class="metric" data-on-click="PAYMENTS.filterBy('pending')"><div class="v" id="st-pending">0</div><div class="l">Awaiting review</div></button>
-          <button class="metric" data-perm="payments_view" data-on-click="UI.nav('payments')"><div class="v" id="st-payments">0</div><div class="l">Submitted</div></button>
-          <button class="metric" data-on-click="PAYMENTS.filterBy('verified')"><div class="v" id="st-verified">0</div><div class="l">Verified</div></button>
-          <button class="metric" data-on-click="PAYMENTS.filterBy('rejected')"><div class="v" id="st-rejected">0</div><div class="l">Rejected</div></button>
+          <button type="button" class="metric" data-on-click="PAYMENTS.filterBy('pending')"><div class="v" id="st-pending">0</div><div class="l">Awaiting review</div></button>
+          <button type="button" class="metric" data-perm="payments_view" data-on-click="UI.nav('payments')"><div class="v" id="st-payments">0</div><div class="l">Submitted</div></button>
+          <button type="button" class="metric" data-on-click="PAYMENTS.filterBy('verified')"><div class="v" id="st-verified">0</div><div class="l">Verified</div></button>
+          <button type="button" class="metric" data-on-click="PAYMENTS.filterBy('rejected')"><div class="v" id="st-rejected">0</div><div class="l">Rejected</div></button>
         </div>
 
         <div class="tabbar mb4" id="dash-tabs" role="tablist">
@@ -229,7 +229,7 @@
             <div class="toolbar">
               <select class="select" id="cohort-level" data-on-change="COHORT_HM.render()" aria-label="Filter cohort level"><option value="">All levels</option></select>
               <input class="input search" type="search" id="cohort-search" placeholder="Filter chapters" data-on-input="COHORT_HM.render()" aria-label="Search cohort chapters">
-              <button class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="COHORT_HM.exportCSV()"><i class="ph ph-download-simple"></i> CSV</button>
+              <button type="button" class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="COHORT_HM.exportCSV()"><i class="ph ph-download-simple"></i> CSV</button>
             </div>
             <div id="cohort-heatmap" class="cohort-hm"><div class="skeleton sk-80"></div><div class="skeleton sk-60"></div></div>
           </div>
@@ -247,9 +247,9 @@
               <select class="select" id="miss-limit" aria-label="How many">
                 <option value="20">Top 20</option><option value="50">Top 50</option><option value="100">Top 100</option>
               </select>
-              <button class="btn btn-primary btn-sm" data-on-click="MISSED.load()"><i class="ph ph-funnel"></i> Apply</button>
-              <button class="btn btn-quiet btn-sm" data-on-click="MISSED.clearFilters()">Reset</button>
-              <button class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="MISSED.exportCSV()"><i class="ph ph-download-simple"></i> CSV</button>
+              <button type="button" class="btn btn-primary btn-sm" data-on-click="MISSED.load()"><i class="ph ph-funnel"></i> Apply</button>
+              <button type="button" class="btn btn-quiet btn-sm" data-on-click="MISSED.clearFilters()">Reset</button>
+              <button type="button" class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="MISSED.exportCSV()"><i class="ph ph-download-simple"></i> CSV</button>
             </div>
             <div id="missed-list" class="stack2"></div>
           </div>
@@ -260,7 +260,7 @@
       <section class="view" id="view-users" aria-label="Students">
         <div class="page-head">
           <div><h2>Students</h2><p>Every registered account, with access and payment state.</p></div>
-          <div class="acts"><button class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="ADMIN.exportUsers()"><i class="ph ph-download-simple"></i> Export CSV</button></div>
+          <div class="acts"><button type="button" class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="ADMIN.exportUsers()"><i class="ph ph-download-simple"></i> Export CSV</button></div>
         </div>
         <div class="toolbar">
           <input class="input search" type="search" id="u-search" placeholder="Search name, username, email or mobile" data-on-input="USERS.debouncedFilter()" aria-label="Search students">
@@ -273,17 +273,17 @@
             <option value="rejected">Rejected</option>
           </select>
           <span class="spacer t-cap" id="u-result-count" role="status" aria-live="polite"></span>
-          <button class="btn btn-quiet btn-sm" data-perm="exports" data-on-click="USERS.exportCohortCSV()" title="Export currently filtered cohort"><i class="ph ph-download-simple"></i> Cohort CSV</button>
-          <button class="btn btn-quiet btn-sm" data-on-click="USERS.clearFilters()" aria-label="Reset student filters">Reset</button>
+          <button type="button" class="btn btn-quiet btn-sm" data-perm="exports" data-on-click="USERS.exportCohortCSV()" title="Export currently filtered cohort"><i class="ph ph-download-simple"></i> Cohort CSV</button>
+          <button type="button" class="btn btn-quiet btn-sm" data-on-click="USERS.clearFilters()" aria-label="Reset student filters">Reset</button>
         </div>
         <div id="u-trunc"></div>
         <div class="bulk-bar" id="u-bulk" role="region" aria-live="polite">
           <span class="count" id="u-bulk-count">0 selected</span>
-          <button class="btn btn-primary btn-sm" data-perm="users_bulk" data-on-click="USERS.bulkVerifyPaid('permanent')"><i class="ph ph-seal-check"></i> Verify Paid (Permanent)</button>
-          <button class="btn btn-secondary btn-sm" data-perm="users_bulk" data-on-click="USERS.bulkVerifyPaid('year')"><i class="ph ph-calendar-check"></i> Verify Paid (1 yr)</button>
-          <button class="btn btn-secondary btn-sm" data-perm="users_bulk" data-on-click="USERS.bulkExtendTrial(7)"><i class="ph ph-clock-clockwise"></i> Extend trial (+7d)</button>
-          <button class="btn btn-danger btn-sm" data-perm="users_bulk" data-on-click="USERS.bulkDelete()"><i class="ph ph-trash"></i> Delete</button>
-          <button class="btn btn-quiet btn-sm spacer" data-on-click="USERS.clearSelection()">Clear</button>
+          <button type="button" class="btn btn-primary btn-sm" data-perm="users_bulk" data-on-click="USERS.bulkVerifyPaid('permanent')"><i class="ph ph-seal-check"></i> Verify Paid (Permanent)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-perm="users_bulk" data-on-click="USERS.bulkVerifyPaid('year')"><i class="ph ph-calendar-check"></i> Verify Paid (1 yr)</button>
+          <button type="button" class="btn btn-secondary btn-sm" data-perm="users_bulk" data-on-click="USERS.bulkExtendTrial(7)"><i class="ph ph-clock-clockwise"></i> Extend trial (+7d)</button>
+          <button type="button" class="btn btn-danger btn-sm" data-perm="users_bulk" data-on-click="USERS.bulkDelete()"><i class="ph ph-trash"></i> Delete</button>
+          <button type="button" class="btn btn-quiet btn-sm spacer" data-on-click="USERS.clearSelection()">Clear</button>
         </div>
         <div class="table-wrap">
           <table id="users-tbl">
@@ -306,7 +306,7 @@
       <section class="view" id="view-payments" aria-label="Payments">
         <div class="page-head">
           <div><h2>Payments</h2><p>Verify or reject transfers students have submitted.</p></div>
-          <div class="acts"><button class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="ADMIN.exportPayments()"><i class="ph ph-download-simple"></i> Export CSV</button></div>
+          <div class="acts"><button type="button" class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="ADMIN.exportPayments()"><i class="ph ph-download-simple"></i> Export CSV</button></div>
         </div>
         <div class="toolbar">
           <input class="input search" type="search" id="p-search" placeholder="Search username or transaction ID" data-on-input="PAYMENTS.debouncedFilter()" aria-label="Search payments">
@@ -317,15 +317,15 @@
             <option value="rejected">Rejected</option>
           </select>
           <span class="spacer t-cap" id="p-result-count" role="status" aria-live="polite"></span>
-          <button class="btn btn-quiet btn-sm" data-perm="exports" data-on-click="PAYMENTS.exportFilteredCSV()" title="Export currently filtered payments"><i class="ph ph-download-simple"></i> Filtered CSV</button>
-          <button class="btn btn-quiet btn-sm" data-on-click="PAYMENTS.clearFilters()" aria-label="Reset payment filters">Reset</button>
+          <button type="button" class="btn btn-quiet btn-sm" data-perm="exports" data-on-click="PAYMENTS.exportFilteredCSV()" title="Export currently filtered payments"><i class="ph ph-download-simple"></i> Filtered CSV</button>
+          <button type="button" class="btn btn-quiet btn-sm" data-on-click="PAYMENTS.clearFilters()" aria-label="Reset payment filters">Reset</button>
         </div>
         <div id="p-trunc"></div>
         <div class="bulk-bar" id="p-bulk" role="region" aria-live="polite">
           <span class="count" id="p-bulk-count">0 selected</span>
-          <button class="btn btn-primary btn-sm" data-perm="payments_bulk" data-on-click="PAYMENTS.bulkVerify()"><i class="ph ph-check"></i> Verify</button>
-          <button class="btn btn-danger btn-sm" data-perm="payments_bulk" data-on-click="PAYMENTS.bulkReject()"><i class="ph ph-x"></i> Reject</button>
-          <button class="btn btn-quiet btn-sm spacer" data-on-click="PAYMENTS.clearSelection()">Clear</button>
+          <button type="button" class="btn btn-primary btn-sm" data-perm="payments_bulk" data-on-click="PAYMENTS.bulkVerify()"><i class="ph ph-check"></i> Verify</button>
+          <button type="button" class="btn btn-danger btn-sm" data-perm="payments_bulk" data-on-click="PAYMENTS.bulkReject()"><i class="ph ph-x"></i> Reject</button>
+          <button type="button" class="btn btn-quiet btn-sm spacer" data-on-click="PAYMENTS.clearSelection()">Clear</button>
         </div>
         <div class="table-wrap">
           <table id="payments-tbl">
@@ -348,7 +348,7 @@
       <section class="view" id="view-admins" aria-label="Admins">
         <div class="page-head">
           <div><h2>Admins</h2><p>Give trusted people access to parts of this console. Only the owner can change this list.</p></div>
-          <div class="acts"><button class="btn btn-secondary btn-sm" id="btn-add-admin" data-on-click="ADMINS.openPromote()"><i class="ph ph-user-plus"></i> Add admin</button></div>
+          <div class="acts"><button type="button" class="btn btn-secondary btn-sm" id="btn-add-admin" data-on-click="ADMINS.openPromote()"><i class="ph ph-user-plus"></i> Add admin</button></div>
         </div>
         <div class="panel"><div id="admins-list"></div></div>
       </section>
@@ -357,7 +357,7 @@
       <section class="view" id="view-weeklysets" aria-label="Weekly sets">
         <div class="page-head">
           <div><h2>Weekly sets</h2><p>Upload a question set now; it unlocks for students at the time you choose.</p></div>
-          <div class="acts"><button class="btn btn-primary btn-sm" data-perm="weeklysets_manage" data-on-click="WEEKLYSETS.openCreate()"><i class="ph ph-plus"></i> New set</button></div>
+          <div class="acts"><button type="button" class="btn btn-primary btn-sm" data-perm="weeklysets_manage" data-on-click="WEEKLYSETS.openCreate()"><i class="ph ph-plus"></i> New set</button></div>
         </div>
         <div id="ws-trunc"></div>
         <div class="panel" id="ws-panel"><div id="weeklysets-list" class="stack2"></div></div>
@@ -368,9 +368,9 @@
         <div class="page-head">
           <div><h2>Study PDFs &amp; Objective Q&amp;As</h2><p>Subjective model answers plus objective chapter Q&amp;As and topic notes synced to students.</p></div>
           <div class="acts">
-            <button class="btn btn-secondary btn-sm" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjQnaUpload()"><i class="ph ph-list-checks"></i> Upload Objective Q&amp;As</button>
-            <button class="btn btn-secondary btn-sm" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjUpload()"><i class="ph ph-note-pencil"></i> Upload Objective Note</button>
-            <button class="btn btn-primary btn-sm" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openUpload()"><i class="ph ph-upload-simple"></i> Upload PDF</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjQnaUpload()"><i class="ph ph-list-checks"></i> Upload Objective Q&amp;As</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openObjUpload()"><i class="ph ph-note-pencil"></i> Upload Objective Note</button>
+            <button type="button" class="btn btn-primary btn-sm" data-perm="studydocs_manage" data-on-click="STUDYDOCS.openUpload()"><i class="ph ph-upload-simple"></i> Upload PDF</button>
           </div>
         </div>
         <div class="admin-hub-pills" role="navigation" aria-label="PDF tools">
@@ -417,9 +417,9 @@
         <div class="page-head">
           <div><h2>Questions &amp; answers</h2><p>Upload solved questions &amp; answers with Qn numbers and Group / Topic separation, or split an existing PDF paper.</p></div>
           <div class="acts">
-            <button class="btn btn-secondary btn-sm" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openBatchAdd()"><i class="ph ph-stack-plus"></i> Batch add Q&amp;As</button>
-            <button class="btn btn-secondary btn-sm" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openAddSingle()"><i class="ph ph-plus"></i> Add solved Q&amp;A</button>
-            <button class="btn btn-primary btn-sm" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openSplit()"><i class="ph ph-scissors"></i> Split paper PDF</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openBatchAdd()"><i class="ph ph-stack-plus"></i> Batch add Q&amp;As</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openAddSingle()"><i class="ph ph-plus"></i> Add solved Q&amp;A</button>
+            <button type="button" class="btn btn-primary btn-sm" data-perm="studydocs_manage" data-on-click="QNA_ADMIN.openSplit()"><i class="ph ph-scissors"></i> Split paper PDF</button>
           </div>
         </div>
         <div class="admin-hub-pills" role="navigation" aria-label="PDF tools">
@@ -444,8 +444,8 @@
         <div class="page-head">
           <div><h2>Content health</h2><p>Questions that are reported, heavily missed, or both — ranked by how much attention they need.</p></div>
           <div class="acts">
-            <button class="btn btn-secondary btn-sm" data-on-click="HEALTH.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
-            <button class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="HEALTH.exportCSV()"><i class="ph ph-download-simple"></i> Export CSV</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-on-click="HEALTH.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
+            <button type="button" class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="HEALTH.exportCSV()"><i class="ph ph-download-simple"></i> Export CSV</button>
           </div>
         </div>
         <div class="admin-hub-pills" role="navigation" aria-label="Question quality tools">
@@ -468,7 +468,7 @@
               <option value="reported">Reported only</option>
               <option value="missed">Heavily missed only</option>
             </select>
-            <button class="btn btn-quiet btn-sm spacer" data-on-click="HEALTH.clearFilters()">Reset</button>
+            <button type="button" class="btn btn-quiet btn-sm spacer" data-on-click="HEALTH.clearFilters()">Reset</button>
           </div>
           <div id="ch-list" class="stack2"></div>
         </div>
@@ -499,7 +499,7 @@
       <section class="view" id="view-qreports" aria-label="Question reports">
         <div class="page-head">
           <div><h2>Reports</h2><p>Questions students have flagged as wrong, unclear or broken.</p></div>
-          <div class="acts"><button class="btn btn-secondary btn-sm" data-perm="qreports_manage" data-on-click="QREPORTS.refreshFile()"><i class="ph ph-arrows-clockwise"></i> Refresh a file</button><button class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="QREPORTS.exportCSV()"><i class="ph ph-download-simple"></i> Export CSV</button></div>
+          <div class="acts"><button type="button" class="btn btn-secondary btn-sm" data-perm="qreports_manage" data-on-click="QREPORTS.refreshFile()"><i class="ph ph-arrows-clockwise"></i> Refresh a file</button><button type="button" class="btn btn-secondary btn-sm" data-perm="exports" data-on-click="QREPORTS.exportCSV()"><i class="ph ph-download-simple"></i> Export CSV</button></div>
         </div>
         <div class="admin-hub-pills" role="navigation" aria-label="Question quality tools">
           <button type="button" class="btn btn-secondary btn-sm" data-on-click="UI.nav('content-health')">Content health</button>
@@ -528,8 +528,8 @@
             <option value="image_problem">Image or table problem</option>
             <option value="other">Other</option>
           </select>
-          <button class="btn btn-quiet btn-sm spacer" data-on-click="QREPORTS.clearFilters()" aria-label="Reset report filters">Reset</button>
-          <button class="btn btn-quiet btn-sm" data-on-click="QREPORTS.load()"><i class="ph ph-arrow-clockwise"></i> Reload</button>
+          <button type="button" class="btn btn-quiet btn-sm spacer" data-on-click="QREPORTS.clearFilters()" aria-label="Reset report filters">Reset</button>
+          <button type="button" class="btn btn-quiet btn-sm" data-on-click="QREPORTS.load()"><i class="ph ph-arrow-clockwise"></i> Reload</button>
         </div>
         <div id="qr-trunc"></div>
         <div id="qreports-list" class="stack2"></div>
@@ -542,18 +542,18 @@
           <div><h2>Grading</h2><p>Score written answers and add questions to the subjective bank.</p></div>
         </div>
         <div class="tabbar" role="tablist">
-          <button class="active" data-tab="qotd" role="tab" aria-selected="true" aria-controls="subj-panel-qotd" data-on-click="SUBJ_TABS.go('qotd')">Question of the day <span class="tab-count" id="tab-count-qotd" hidden>0</span></button>
-          <button data-tab="hourly" role="tab" aria-selected="false" aria-controls="subj-panel-hourly" data-on-click="SUBJ_TABS.go('hourly')">Hourly <span class="tab-count" id="tab-count-hourly" hidden>0</span></button>
-          <button data-tab="exam" role="tab" aria-selected="false" aria-controls="subj-panel-exam" data-on-click="SUBJ_TABS.go('exam')">Exam papers <span class="tab-count" id="tab-count-exam" hidden>0</span></button>
-          <button data-tab="add" role="tab" aria-selected="false" aria-controls="subj-panel-add" data-on-click="SUBJ_TABS.go('add')">Add questions</button>
+          <button type="button" class="active" data-tab="qotd" role="tab" aria-selected="true" aria-controls="subj-panel-qotd" data-on-click="SUBJ_TABS.go('qotd')">Question of the day <span class="tab-count" id="tab-count-qotd" hidden>0</span></button>
+          <button type="button" data-tab="hourly" role="tab" aria-selected="false" aria-controls="subj-panel-hourly" data-on-click="SUBJ_TABS.go('hourly')">Hourly <span class="tab-count" id="tab-count-hourly" hidden>0</span></button>
+          <button type="button" data-tab="exam" role="tab" aria-selected="false" aria-controls="subj-panel-exam" data-on-click="SUBJ_TABS.go('exam')">Exam papers <span class="tab-count" id="tab-count-exam" hidden>0</span></button>
+          <button type="button" data-tab="add" role="tab" aria-selected="false" aria-controls="subj-panel-add" data-on-click="SUBJ_TABS.go('add')">Add questions</button>
         </div>
 
         <div id="subj-panel-qotd" role="tabpanel">
           <div class="toolbar">
-            <button class="icon-btn sm" data-on-click="SUBJ_QOTD.shiftDate(-1)" aria-label="Previous day" title="Previous day"><i class="ph ph-caret-left"></i></button>
+            <button type="button" class="icon-btn sm" data-on-click="SUBJ_QOTD.shiftDate(-1)" aria-label="Previous day" title="Previous day"><i class="ph ph-caret-left"></i></button>
             <label class="inline">Date <input class="input" type="date" id="qotd-date" data-on-change="SUBJ_QOTD.render()"></label>
-            <button class="icon-btn sm" data-on-click="SUBJ_QOTD.shiftDate(1)" aria-label="Next day" title="Next day"><i class="ph ph-caret-right"></i></button>
-            <button class="btn btn-quiet btn-sm" data-on-click="SUBJ_QOTD.goToday()">Today</button>
+            <button type="button" class="icon-btn sm" data-on-click="SUBJ_QOTD.shiftDate(1)" aria-label="Next day" title="Next day"><i class="ph ph-caret-right"></i></button>
+            <button type="button" class="btn btn-quiet btn-sm" data-on-click="SUBJ_QOTD.goToday()">Today</button>
             <select class="select" id="qotd-status" data-on-change="SUBJ_QOTD.render()" aria-label="Status">
               <option value="all">All</option><option value="pending">Ungraded</option><option value="graded">Graded</option>
             </select>
@@ -561,8 +561,8 @@
               <button type="button" class="active" data-sg-mode="list" aria-pressed="true" data-on-click="SPEED_GRADE.setMode('SUBJ_QOTD','list')">List</button>
               <button type="button" data-sg-mode="speed" aria-pressed="false" data-on-click="SPEED_GRADE.setMode('SUBJ_QOTD','speed')">Speed grade</button>
             </div>
-            <button class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="BULK_GRADE.exportCSV('SUBJ_QOTD',10)"><i class="ph ph-download-simple"></i> Export CSV</button>
-            <button class="btn btn-quiet btn-sm" data-on-click="SUBJ_QOTD.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
+            <button type="button" class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="BULK_GRADE.exportCSV('SUBJ_QOTD',10)"><i class="ph ph-download-simple"></i> Export CSV</button>
+            <button type="button" class="btn btn-quiet btn-sm" data-on-click="SUBJ_QOTD.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
           </div>
           <div id="qotd-banner"></div>
           <div id="qotd-list" class="stack2"></div>
@@ -580,8 +580,8 @@
               <button type="button" class="active" data-sg-mode="list" aria-pressed="true" data-on-click="SPEED_GRADE.setMode('SUBJ_HOURLY','list')">List</button>
               <button type="button" data-sg-mode="speed" aria-pressed="false" data-on-click="SPEED_GRADE.setMode('SUBJ_HOURLY','speed')">Speed grade</button>
             </div>
-            <button class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="BULK_GRADE.exportCSV('SUBJ_HOURLY',10)"><i class="ph ph-download-simple"></i> Export CSV</button>
-            <button class="btn btn-quiet btn-sm" data-on-click="SUBJ_HOURLY.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
+            <button type="button" class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="BULK_GRADE.exportCSV('SUBJ_HOURLY',10)"><i class="ph ph-download-simple"></i> Export CSV</button>
+            <button type="button" class="btn btn-quiet btn-sm" data-on-click="SUBJ_HOURLY.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
           </div>
           <div id="hourly-list" class="stack2"></div>
         </div>
@@ -596,8 +596,8 @@
               <button type="button" class="active" data-sg-mode="list" aria-pressed="true" data-on-click="SPEED_GRADE.setMode('SUBJ_EXAM','list')">List</button>
               <button type="button" data-sg-mode="speed" aria-pressed="false" data-on-click="SPEED_GRADE.setMode('SUBJ_EXAM','speed')">Speed grade</button>
             </div>
-            <button class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="BULK_GRADE.exportCSV('SUBJ_EXAM',100)"><i class="ph ph-download-simple"></i> Export CSV</button>
-            <button class="btn btn-quiet btn-sm" data-on-click="SUBJ_EXAM.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
+            <button type="button" class="btn btn-quiet btn-sm spacer" data-perm="exports" data-on-click="BULK_GRADE.exportCSV('SUBJ_EXAM',100)"><i class="ph ph-download-simple"></i> Export CSV</button>
+            <button type="button" class="btn btn-quiet btn-sm" data-on-click="SUBJ_EXAM.load(true)"><i class="ph ph-arrow-clockwise"></i> Reload</button>
           </div>
           <div id="exam-list" class="stack2"></div>
         </div>
@@ -630,9 +630,9 @@
               </div>
             </div>
             <div class="flex g2 wrap center">
-              <button class="btn btn-secondary" data-on-click="SUBJADMIN.parse()"><i class="ph ph-magnifying-glass"></i> Preview</button>
-              <button class="btn btn-primary" id="sp-commit" disabled data-on-click="SUBJADMIN.commit()"><i class="ph ph-check"></i> Add to file</button>
-              <button class="btn btn-quiet" data-on-click="SUBJADMIN.clear()">Clear</button>
+              <button type="button" class="btn btn-secondary" data-on-click="SUBJADMIN.parse()"><i class="ph ph-magnifying-glass"></i> Preview</button>
+              <button type="button" class="btn btn-primary" id="sp-commit" disabled data-on-click="SUBJADMIN.commit()"><i class="ph ph-check"></i> Add to file</button>
+              <button type="button" class="btn btn-quiet" data-on-click="SUBJADMIN.clear()">Clear</button>
               <span class="t-cap spacer" id="sp-status" aria-live="polite"></span>
             </div>
             <div id="sp-preview" class="stack2 mt4"></div>
@@ -645,7 +645,7 @@
                 <div class="sub">Checks each configured chapter file on the server: question count, empty topics and the exam years stored. It reads only; nothing is changed.</div>
               </div>
             </div>
-            <button class="btn btn-secondary" data-on-click="SUBJ_COVERAGE.run()"><i class="ph ph-chart-bar"></i> Run coverage audit</button>
+            <button type="button" class="btn btn-secondary" data-on-click="SUBJ_COVERAGE.run()"><i class="ph ph-chart-bar"></i> Run coverage audit</button>
             <div id="subj-coverage" class="mt3"></div>
           </div>
 
@@ -663,8 +663,8 @@
               <span class="fd-sub">Up to 5 MB</span>
             </label>
             <div class="flex g2 mt3">
-              <button class="btn btn-primary" data-on-click="SUBJ_UPLOAD.upload()"><i class="ph ph-cloud-arrow-up"></i> Upload to Drive</button>
-              <button class="btn btn-quiet" data-on-click="SUBJ_UPLOAD.clear()">Clear</button>
+              <button type="button" class="btn btn-primary" data-on-click="SUBJ_UPLOAD.upload()"><i class="ph ph-cloud-arrow-up"></i> Upload to Drive</button>
+              <button type="button" class="btn btn-quiet" data-on-click="SUBJ_UPLOAD.clear()">Clear</button>
             </div>
             <div id="subj-upload-result" class="mt3"></div>
           </div>
@@ -689,7 +689,7 @@
             <option value="admin">Admin actions</option>
             <option value="import">Import</option>
           </select>
-          <button class="btn btn-quiet btn-sm" data-on-click="LOGS.clearFilters()" aria-label="Reset activity filters">Reset</button>
+          <button type="button" class="btn btn-quiet btn-sm" data-on-click="LOGS.clearFilters()" aria-label="Reset activity filters">Reset</button>
         </div>
         <div class="panel"><div id="logs-list"></div></div>
         <div class="pagination" id="l-pg"></div>
@@ -721,8 +721,8 @@
               </select>
             </div>
             <div class="flex g2">
-              <button class="btn btn-primary" data-on-click="IMPORT.run()"><i class="ph ph-play"></i> Run</button>
-              <button class="btn btn-quiet" data-on-click="IMPORT.clear()">Clear</button>
+              <button type="button" class="btn btn-primary" data-on-click="IMPORT.run()"><i class="ph ph-play"></i> Run</button>
+              <button type="button" class="btn btn-quiet" data-on-click="IMPORT.clear()">Clear</button>
             </div>
             <div id="imp-result" class="mt3"></div>
           </div>
@@ -734,20 +734,20 @@
             <div class="maint">
               <div class="info"><div class="t">Prune old progress backups</div><div class="d">Deletes backup rows older than the cutoff. Newer ones stay.</div></div>
               <div class="field num"><label for="maint-backup-days">Keep days</label><input class="input" type="number" id="maint-backup-days" value="30" min="1" max="3650"></div>
-              <button class="btn btn-secondary" data-on-click="MAINTENANCE.pruneOldBackups()">Prune</button>
+              <button type="button" class="btn btn-secondary" data-on-click="MAINTENANCE.pruneOldBackups()">Prune</button>
             </div>
             <div class="maint">
               <div class="info"><div class="t">Delete all progress backups</div><div class="d">Removes every pre-replace snapshot. This cannot be undone.</div></div>
-              <button class="btn btn-danger" data-on-click="MAINTENANCE.clearAllBackups()">Delete all</button>
+              <button type="button" class="btn btn-danger" data-on-click="MAINTENANCE.clearAllBackups()">Delete all</button>
             </div>
             <div class="maint">
               <div class="info"><div class="t">Trim activity log</div><div class="d">Keeps the most recent rows and deletes the rest.</div></div>
               <div class="field num"><label for="maint-logs-keep">Keep rows</label><input class="input" type="number" id="maint-logs-keep" value="5000" min="100" max="100000"></div>
-              <button class="btn btn-secondary" data-on-click="MAINTENANCE.trimLogs()">Trim</button>
+              <button type="button" class="btn btn-secondary" data-on-click="MAINTENANCE.trimLogs()">Trim</button>
             </div>
             <div class="maint">
               <div class="info"><div class="t">Make old payment screenshots private</div><div class="d">Screenshots before v1.02 were shared with anyone holding the link. This pulls each one back to private; this console can still open them.</div></div>
-              <button class="btn btn-secondary" data-on-click="MAINTENANCE.revokeScreenshotSharing()">Make private</button>
+              <button type="button" class="btn btn-secondary" data-on-click="MAINTENANCE.revokeScreenshotSharing()">Make private</button>
             </div>
           </div>
         </div>
@@ -797,14 +797,14 @@
             <textarea class="textarea" id="set-inst" placeholder="Scan the QR code, then submit your transaction ID."></textarea>
           </div>
           <div class="flex g2 mt4 wrap">
-            <button class="btn btn-primary" id="btn-save-settings" data-perm="settings_manage" data-on-click="SETTINGS.save()"><i class="ph ph-check"></i> Save changes</button>
-            <button class="btn btn-quiet" data-on-click="SETTINGS.load()">Discard</button>
+            <button type="button" class="btn btn-primary" id="btn-save-settings" data-perm="settings_manage" data-on-click="SETTINGS.save()"><i class="ph ph-check"></i> Save changes</button>
+            <button type="button" class="btn btn-quiet" data-on-click="SETTINGS.load()">Discard</button>
           </div>
         </div>
 
         <div class="panel">
           <div class="panel-hd"><div><h2>Your account</h2><div class="sub" id="settings-account-line">—</div></div></div>
-          <button class="btn btn-secondary" data-on-click="ADMIN.changePassword()"><i class="ph ph-key"></i> Change password</button>
+          <button type="button" class="btn btn-secondary" data-on-click="ADMIN.changePassword()"><i class="ph ph-key"></i> Change password</button>
         </div>
 
         <div class="panel" id="lks-panel">
@@ -819,12 +819,12 @@
           <p class="t-foot mb3">How the <b>daily paper</b> is built and how <b>marks by group</b> are shown on the results of the weekly test, the daily paper and the hourly 50. Enter the groups and their marks from the PSC syllabus. If nothing is saved, the daily paper defaults to Gandaki PPSC Paper I: 25 General Awareness + 25 IQ + 50 Level 7 Civil Engineering (90 min, −20%).</p>
           <div id="lks-rows"></div>
           <div class="flex between center wrap g2 mt2">
-            <button class="btn btn-quiet btn-sm" data-on-click="LKS_ADMIN.addRow()"><i class="ph ph-plus"></i> Add a group</button>
+            <button type="button" class="btn btn-quiet btn-sm" data-on-click="LKS_ADMIN.addRow()"><i class="ph ph-plus"></i> Add a group</button>
             <span class="t-callout" id="lks-total" aria-live="polite"></span>
           </div>
           <div class="flex g2 mt4 wrap">
-            <button class="btn btn-primary" id="lks-save" data-perm="settings_manage" data-on-click="LKS_ADMIN.save()"><i class="ph ph-check"></i> Save mark scheme</button>
-            <button class="btn btn-quiet" data-perm="settings_manage" data-on-click="LKS_ADMIN.useDefault()">Go back to the default (topic-wise)</button>
+            <button type="button" class="btn btn-primary" id="lks-save" data-perm="settings_manage" data-on-click="LKS_ADMIN.save()"><i class="ph ph-check"></i> Save mark scheme</button>
+            <button type="button" class="btn btn-quiet" data-perm="settings_manage" data-on-click="LKS_ADMIN.useDefault()">Go back to the default (topic-wise)</button>
           </div>
         </div>
       </section>
@@ -838,35 +838,35 @@
 <!-- ═══════════════════════════ DIALOGS ═══════════════════════════ -->
 <div class="overlay" id="ov-review" role="dialog" aria-modal="true" aria-labelledby="tt-review" data-on-click="event.target===this?MODAL.close('review'):null">
   <div class="dialog">
-    <div class="dialog-hd"><h3 id="tt-review">Review payment</h3><button class="icon-btn" data-on-click="MODAL.close('review')" aria-label="Close"><i class="ph ph-x"></i></button></div>
+    <div class="dialog-hd"><h3 id="tt-review">Review payment</h3><button type="button" class="icon-btn" data-on-click="MODAL.close('review')" aria-label="Close"><i class="ph ph-x"></i></button></div>
     <div class="dialog-body" id="bd-review"></div>
   </div>
 </div>
 
 <div class="overlay" id="ov-user" role="dialog" aria-modal="true" aria-labelledby="tt-user" data-on-click="event.target===this?MODAL.close('user'):null">
   <div class="dialog wide">
-    <div class="dialog-hd"><h3 id="tt-user">Student</h3><button class="icon-btn" data-on-click="MODAL.close('user')" aria-label="Close"><i class="ph ph-x"></i></button></div>
+    <div class="dialog-hd"><h3 id="tt-user">Student</h3><button type="button" class="icon-btn" data-on-click="MODAL.close('user')" aria-label="Close"><i class="ph ph-x"></i></button></div>
     <div class="dialog-body" id="bd-user"></div>
   </div>
 </div>
 
 <div class="overlay" id="ov-sheet" role="dialog" aria-modal="true" aria-labelledby="tt-sheet" data-on-click="event.target===this?MODAL.close('sheet'):null">
   <div class="dialog wide">
-    <div class="dialog-hd"><h3 id="tt-sheet">Details</h3><button class="icon-btn" data-on-click="MODAL.close('sheet')" aria-label="Close"><i class="ph ph-x"></i></button></div>
+    <div class="dialog-hd"><h3 id="tt-sheet">Details</h3><button type="button" class="icon-btn" data-on-click="MODAL.close('sheet')" aria-label="Close"><i class="ph ph-x"></i></button></div>
     <div class="dialog-body" id="bd-sheet"></div>
   </div>
 </div>
 
 <div class="overlay" id="ov-confirm" role="dialog" aria-modal="true" aria-labelledby="tt-confirm" data-on-click="event.target===this?CONFIRM._no():null">
   <div class="dialog" style="max-width:400px">
-    <div class="dialog-hd"><h3 id="tt-confirm">Confirm</h3><button class="icon-btn" data-on-click="CONFIRM._no()" aria-label="Close"><i class="ph ph-x"></i></button></div>
+    <div class="dialog-hd"><h3 id="tt-confirm">Confirm</h3><button type="button" class="icon-btn" data-on-click="CONFIRM._no()" aria-label="Close"><i class="ph ph-x"></i></button></div>
     <div class="dialog-body" id="bd-confirm"></div>
   </div>
 </div>
 
 <div class="overlay" id="ov-pwd" role="dialog" aria-modal="true" aria-labelledby="tt-pwd" data-on-click="event.target===this?MODAL.close('pwd'):null">
   <div class="dialog">
-    <div class="dialog-hd"><h3 id="tt-pwd">Change password</h3><button class="icon-btn" id="pwd-close" data-on-click="MODAL.close('pwd')" aria-label="Close"><i class="ph ph-x"></i></button></div>
+    <div class="dialog-hd"><h3 id="tt-pwd">Change password</h3><button type="button" class="icon-btn" id="pwd-close" data-on-click="MODAL.close('pwd')" aria-label="Close"><i class="ph ph-x"></i></button></div>
     <div class="dialog-body">
       <div class="banner banner-warning" id="pwd-forced-note" hidden><i class="ph ph-warning"></i><span>This account is still on the default password. Set a new one to continue.</span></div>
       <div class="field"><label for="pwd-current">Current password</label>
@@ -880,8 +880,8 @@
       </div>
     </div>
     <div class="dialog-foot">
-      <button class="btn btn-quiet" id="pwd-cancel" data-on-click="MODAL.close('pwd')">Cancel</button>
-      <button class="btn btn-primary" id="pwd-save" data-on-click="ADMIN.doChangePassword()">Save password</button>
+      <button type="button" class="btn btn-quiet" id="pwd-cancel" data-on-click="MODAL.close('pwd')">Cancel</button>
+      <button type="button" class="btn btn-primary" id="pwd-save" data-on-click="ADMIN.doChangePassword()">Save password</button>
     </div>
   </div>
 </div>

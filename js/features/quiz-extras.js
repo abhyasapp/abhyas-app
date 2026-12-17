@@ -85,7 +85,7 @@ window.MISCONCEPTIONS = {
         '<div class="head"><i class="ph ph-warning-circle"></i> Misconceptions to fix' +
           '<span class="count">' + items.length + '</span></div>' +
         '<p>You were <b>sure</b> of the wrong answer on these. Fixing a misconception raises your score faster than anything else \u2014 the idea is already in your head, it just needs correcting.</p>' +
-        '<button class="btn btn-solid btn-blk" data-on-click="MISCONCEPTIONS.start()">' +
+        '<button type="button" class="btn btn-solid btn-blk" data-on-click="MISCONCEPTIONS.start()">' +
           '<i class="ph ph-target"></i> Review these ' + items.length + ' now' +
         '</button>' +
       '</section>';
@@ -125,8 +125,8 @@ window.RECOVERY = {
         '<div class="head"><i class="ph ph-hand-waving"></i> Welcome back</div>' +
         '<p>It\u2019s been ' + days + ' day' + (days === 1 ? '' : 's') + '. Nothing is lost \u2014 your progress and streak are safe. Let\u2019s start with 5 gentle questions from the chapters you\u2019re strongest at.</p>' +
         '<div class="bg">' +
-          '<button class="btn btn-solid" data-on-click="RECOVERY.start()"><i class="ph ph-play-circle"></i> Start gently</button>' +
-          '<button class="btn btn-quiet" data-on-click="RECOVERY.dismiss()">Skip for now</button>' +
+          '<button type="button" class="btn btn-solid" data-on-click="RECOVERY.start()"><i class="ph ph-play-circle"></i> Start gently</button>' +
+          '<button type="button" class="btn btn-quiet" data-on-click="RECOVERY.dismiss()">Skip for now</button>' +
         '</div>' +
       '</section>';
   },

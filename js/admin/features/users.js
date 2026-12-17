@@ -101,7 +101,7 @@ const USERS = {
     if (!page.length) {
       tb.innerHTML = '<tr><td colspan="7">' + ((ADMIN.data.users || []).length
         ? '<div class="empty"><i class="ph ph-magnifying-glass"></i><div class="t">No students match</div><div class="d">Try a shorter search, or reset the status filter.</div>' +
-          '<div class="a"><button class="btn btn-quiet" data-on-click="USERS.clearFilters()">Reset filters</button></div></div>'
+          '<div class="a"><button type="button" class="btn btn-quiet" data-on-click="USERS.clearFilters()">Reset filters</button></div></div>'
         : '<div class="empty"><i class="ph ph-users-three"></i><div class="t">No students yet</div><div class="d">Accounts appear here as soon as someone signs up in the app.</div></div>')
         + '</td></tr>';
       const pg = $('u-pg'); if (pg) pg.innerHTML = '';
@@ -116,7 +116,7 @@ const USERS = {
       return '<tr class="' + (this.selected.has(u.username) ? 'selected' : '') + '">' +
         '<td class="td-check"><input type="checkbox"' + (this.selected.has(u.username) ? ' checked' : '') +
           ' data-on-click="USERS.toggle(\'' + un + '\', event)" aria-label="Select ' + esc(u.username) + '"></td>' +
-        '<td class="td-user"><button class="cell-user" data-on-click="USERS.view(\'' + un + '\')" style="text-align:left">' +
+        '<td class="td-user"><button type="button" class="cell-user" data-on-click="USERS.view(\'' + un + '\')" style="text-align:left">' +
           '<span class="avatar">' + esc(initials(u.name || u.username)) + '</span>' +
           '<span style="min-width:0"><span class="nm truncate" style="display:block">' + esc(u.name || u.username) + '</span>' +
           '<span class="un truncate" style="display:block">' + esc(u.username) + '</span></span></button></td>' +
@@ -126,10 +126,10 @@ const USERS = {
         '<td data-label="Joined"><span title="' + esc(fullTime(u.createdAt)) + '">' + relTime(u.createdAt) + '</span></td>' +
         '<td data-label="Access" class="t-foot">' + esc(this.accessLabel(u)) + '</td>' +
         '<td class="td-actions"><div class="row-actions">' +
-          (canQuickVerify ? '<button class="icon-btn sm verify-paid-btn" data-on-click="USERS.quickVerify(\'' + un + '\')" aria-label="Verify paid access for ' + esc(u.username) + '" title="Verify Paid"><i class="ph ph-check-circle"></i></button>' : '') +
-          '<button class="icon-btn sm" data-on-click="USERS.view(\'' + un + '\')" aria-label="Open ' + esc(u.username) + '" title="Open"><i class="ph ph-arrow-right"></i></button>' +
-          (canManage ? '<button class="icon-btn sm" data-on-click="USERS.edit(\'' + un + '\')" aria-label="Edit ' + esc(u.username) + '" title="Edit"><i class="ph ph-pencil-simple"></i></button>' : ADMIN.lockedBtn('users_manage', 'Edit')) +
-          (canManage ? '<button class="icon-btn sm danger" data-on-click="USERS.del(\'' + un + '\')" aria-label="Delete ' + esc(u.username) + '" title="Delete"><i class="ph ph-trash"></i></button>' : ADMIN.lockedBtn('users_manage', 'Delete')) +
+          (canQuickVerify ? '<button type="button" class="icon-btn sm verify-paid-btn" data-on-click="USERS.quickVerify(\'' + un + '\')" aria-label="Verify paid access for ' + esc(u.username) + '" title="Verify Paid"><i class="ph ph-check-circle"></i></button>' : '') +
+          '<button type="button" class="icon-btn sm" data-on-click="USERS.view(\'' + un + '\')" aria-label="Open ' + esc(u.username) + '" title="Open"><i class="ph ph-arrow-right"></i></button>' +
+          (canManage ? '<button type="button" class="icon-btn sm" data-on-click="USERS.edit(\'' + un + '\')" aria-label="Edit ' + esc(u.username) + '" title="Edit"><i class="ph ph-pencil-simple"></i></button>' : ADMIN.lockedBtn('users_manage', 'Edit')) +
+          (canManage ? '<button type="button" class="icon-btn sm danger" data-on-click="USERS.del(\'' + un + '\')" aria-label="Delete ' + esc(u.username) + '" title="Delete"><i class="ph ph-trash"></i></button>' : ADMIN.lockedBtn('users_manage', 'Delete')) +
         '</div></td></tr>';
     }).join('');
     PAGINATION.render('u-pg', ADMIN.state.uPage, total, 'USERS.goPage', rows.length);
@@ -381,7 +381,7 @@ const USERS = {
         '<span class="avatar lg">' + esc(initials(u.name || u.username)) + '</span>' +
         '<div><div class="t-t3">' + esc(u.name || u.username) + '</div>' +
         '<div class="t-cap mono">' + esc(u.username) +
-        '<button class="copy-btn" data-on-click="copyText(\'' + un + '\',\'Username copied\')" aria-label="Copy username"><i class="ph ph-copy"></i></button></div></div>' +
+        '<button type="button" class="copy-btn" data-on-click="copyText(\'' + un + '\',\'Username copied\')" aria-label="Copy username"><i class="ph ph-copy"></i></button></div></div>' +
         '<span style="margin-left:auto">' + badge(u.status || 'trial') + '</span>' +
       '</div>' +
       scopeBanner +
@@ -401,18 +401,18 @@ const USERS = {
           '<div><dt>Status</dt><dd>' + badge(pay.status) + '</dd></div>' +
           (pay.remarks ? '<div><dt>Remarks</dt><dd>' + esc(pay.remarks) + '</dd></div>' : '') + '</dl>' +
           (pay.screenshotUrl && pay.screenshotUrl.startsWith('http')
-            ? '<button class="btn btn-secondary btn-sm mt3" data-on-click="ADMIN.downloadScreenshot(\'' + escAttrJs(pay.screenshotUrl) + '\',\'' + un + '_payment.png\')"><i class="ph ph-download-simple"></i> Download screenshot</button>' : '') +
+            ? '<button type="button" class="btn btn-secondary btn-sm mt3" data-on-click="ADMIN.downloadScreenshot(\'' + escAttrJs(pay.screenshotUrl) + '\',\'' + un + '_payment.png\')"><i class="ph ph-download-simple"></i> Download screenshot</button>' : '') +
           '</div>'
         : '<p class="t-foot mb4">No payment on record.</p>') +
       (canManage
         ? '<h4 class="t-cap mb2">Grant access</h4><div class="flex g2 mb4 wrap">' +
-          '<button class="btn btn-primary grow" data-on-click="USERS.grantAccess(\'' + un + '\',\'permanent\')"><i class="ph ph-infinity"></i> Permanent</button>' +
-          '<button class="btn btn-secondary grow" data-on-click="USERS.grantAccess(\'' + un + '\',\'year\')"><i class="ph ph-calendar"></i> One year</button></div>'
+          '<button type="button" class="btn btn-primary grow" data-on-click="USERS.grantAccess(\'' + un + '\',\'permanent\')"><i class="ph ph-infinity"></i> Permanent</button>' +
+          '<button type="button" class="btn btn-secondary grow" data-on-click="USERS.grantAccess(\'' + un + '\',\'year\')"><i class="ph ph-calendar"></i> One year</button></div>'
         : '') +
       '<div class="flex g2 wrap">' +
-        (canManage ? '<button class="btn btn-secondary" data-on-click="USERS.edit(\'' + un + '\')"><i class="ph ph-pencil-simple"></i> Edit details</button>' : ADMIN.lockedBtn('users_manage', 'Edit details', 'btn')) +
-        (canManage ? '<button class="btn btn-danger" data-on-click="USERS.del(\'' + un + '\')"><i class="ph ph-trash"></i> Delete student</button>' : ADMIN.lockedBtn('users_manage', 'Delete student', 'btn')) +
-        '<button class="btn btn-quiet" style="margin-left:auto" data-on-click="MODAL.close(\'user\')">Close</button>' +
+        (canManage ? '<button type="button" class="btn btn-secondary" data-on-click="USERS.edit(\'' + un + '\')"><i class="ph ph-pencil-simple"></i> Edit details</button>' : ADMIN.lockedBtn('users_manage', 'Edit details', 'btn')) +
+        (canManage ? '<button type="button" class="btn btn-danger" data-on-click="USERS.del(\'' + un + '\')"><i class="ph ph-trash"></i> Delete student</button>' : ADMIN.lockedBtn('users_manage', 'Delete student', 'btn')) +
+        '<button type="button" class="btn btn-quiet" style="margin-left:auto" data-on-click="MODAL.close(\'user\')">Close</button>' +
       '</div>';
     MODAL.open('user');
     this._viewUser = username;
@@ -583,8 +583,8 @@ const USERS = {
       '<div class="field"><label for="edit-password">Reset password</label>' +
         '<input class="input" type="text" id="edit-password" placeholder="Leave blank to keep the current one" autocomplete="off">' +
         '<span class="field-hint">Share the new password with them yourself — they are not notified.</span></div>' +
-      '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="USERS.view(\'' + un + '\')">Cancel</button>' +
-      '<button class="btn btn-primary" style="flex:1" id="edit-save" data-on-click="USERS.saveEdit(\'' + un + '\')">Save changes</button></div>';
+      '<div class="flex g2 mt4"><button type="button" class="btn btn-quiet" style="flex:1" data-on-click="USERS.view(\'' + un + '\')">Cancel</button>' +
+      '<button type="button" class="btn btn-primary" style="flex:1" id="edit-save" data-on-click="USERS.saveEdit(\'' + un + '\')">Save changes</button></div>';
     MODAL.open('user');
   },
 
@@ -635,7 +635,7 @@ const USERS = {
               (pay.remarks ? '<div><dt>Remarks</dt><dd>' + esc(pay.remarks) + '</dd></div>' : '') +
             '</dl>' +
             (pay.screenshotUrl && pay.screenshotUrl.startsWith('http')
-              ? '<button class="btn btn-secondary btn-sm mt3" data-on-click="ADMIN.downloadScreenshot(\'' + escAttrJs(pay.screenshotUrl) + '\',\'' + un + '_payment.png\')"><i class="ph ph-download-simple"></i> Download screenshot</button>'
+              ? '<button type="button" class="btn btn-secondary btn-sm mt3" data-on-click="ADMIN.downloadScreenshot(\'' + escAttrJs(pay.screenshotUrl) + '\',\'' + un + '_payment.png\')"><i class="ph ph-download-simple"></i> Download screenshot</button>'
               : '') +
           '</div>'
         : '<p class="t-foot mb4">No payment transfer on record — verifying now grants Paid Verified (Unlimited) access directly.</p>') +

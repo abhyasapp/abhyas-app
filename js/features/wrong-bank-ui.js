@@ -393,7 +393,7 @@ window.WRONGBY = {
     if (!dueTotal) {
       el.innerHTML = this._wNote() + '<div class="card"><div class="t-callout" style="color:var(--ink)"><b>Nothing is due right now.</b></div>' +
         '<div class="t-foot mt2" style="color:var(--ink-2)">' + total + ' missed question' + (total === 1 ? ' is' : 's are') + ' waiting. Each comes back for review on a spaced schedule.</div>' +
-        '<button class="btn btn-quiet btn-blk mt3" data-on-click="WRONGBY.tab(\'all\')">See all missed questions</button></div>';
+        '<button type="button" class="btn btn-quiet btn-blk mt3" data-on-click="WRONGBY.tab(\'all\')">See all missed questions</button></div>';
       return;
     }
     const plan = this.reviewPlan(10);
@@ -420,13 +420,13 @@ window.WRONGBY = {
         '<div class="t-foot mt2" style="color:var(--ink-2)">' + dueMeta + '</div>' +
         (preview ? '<div class="t-cap" style="margin-top:var(--sp-3);color:var(--ink-3);font-weight:750">Next in line</div>' + preview : '') +
         '<div class="bg mt3">' +
-          (smart ? '<button class="btn btn-solid" data-on-click="WRONGBY.smartStart()" title="Start with the most overdue and hardest questions"><i class="ph ph-target"></i> Smart review ' + plan.items.length + ' first</button>' : '') +
-          '<button class="btn btn-' + (smart ? 'quiet' : 'solid') + '" data-on-click="WRONGBY.dueAll()"><i class="ph ph-repeat"></i> Review all ' + dueTotal + ' due now</button>' +
+          (smart ? '<button type="button" class="btn btn-solid" data-on-click="WRONGBY.smartStart()" title="Start with the most overdue and hardest questions"><i class="ph ph-target"></i> Smart review ' + plan.items.length + ' first</button>' : '') +
+          '<button type="button" class="btn btn-' + (smart ? 'quiet' : 'solid') + '" data-on-click="WRONGBY.dueAll()"><i class="ph ph-repeat"></i> Review all ' + dueTotal + ' due now</button>' +
         '</div></div>' +
       due.map(x => '<div class="card" style="margin-bottom:var(--sp-2)"><div class="card-hd"><h3>' + esc(x.c.name) + '</h3><span class="ctag tr">' + x.c.due + ' due</span></div>' +
-        '<div class="bg"><button class="btn btn-sm btn-solid" data-on-click="WRONGBY.startChapter(' + x.i + ',true)">Do what\'s due</button>' +
-        '<button class="btn btn-sm btn-quiet" data-on-click="WRONGBY.notesChapter(' + x.i + ')" title="Open notes and Q&A for this chapter" aria-label="Open notes and Q&A for this chapter"><i class="ph ph-text-columns"></i> Notes</button>' +
-        '<button class="btn btn-sm btn-quiet" data-on-click="WRONGBY.downloadChapter(' + x.i + ')" title="Download missed questions for this chapter" aria-label="Download missed questions for this chapter"><i class="ph ph-download-simple"></i> Download</button></div></div>').join('');
+        '<div class="bg"><button type="button" class="btn btn-sm btn-solid" data-on-click="WRONGBY.startChapter(' + x.i + ',true)">Do what\'s due</button>' +
+        '<button type="button" class="btn btn-sm btn-quiet" data-on-click="WRONGBY.notesChapter(' + x.i + ')" title="Open notes and Q&A for this chapter" aria-label="Open notes and Q&A for this chapter"><i class="ph ph-text-columns"></i> Notes</button>' +
+        '<button type="button" class="btn btn-sm btn-quiet" data-on-click="WRONGBY.downloadChapter(' + x.i + ')" title="Download missed questions for this chapter" aria-label="Download missed questions for this chapter"><i class="ph ph-download-simple"></i> Download</button></div></div>').join('');
   },
 
   _renderReasons(el){
@@ -453,7 +453,7 @@ window.WRONGBY = {
     el.innerHTML = this._wNote() + radar + cards.map(c => '<div class="card" style="margin-bottom:var(--sp-2)"><div class="card-hd"><h3><i class="ph ' + c[2] + '"></i> ' + c[1] + '</h3>' +
       '<span class="ctag ' + (c[0] === 'other' ? 'ta' : 'tr') + '">' + by[c[0]].length + '</span></div>' +
       '<p class="t-callout mb4">' + c[3] + '</p>' +
-      '<div class="bg"><button class="btn btn-sm btn-solid" data-on-click="WRONGBY.startReason(\'' + c[0] + '\')">Practise these ' + by[c[0]].length + '</button></div></div>').join('');
+      '<div class="bg"><button type="button" class="btn btn-sm btn-solid" data-on-click="WRONGBY.startReason(\'' + c[0] + '\')">Practise these ' + by[c[0]].length + '</button></div></div>').join('');
   },
 
   _renderHardest(el){
@@ -461,7 +461,7 @@ window.WRONGBY = {
     if (!top.length) { el.innerHTML = this._wNote() + '<div class="card"><div class="t-callout" style="color:var(--ink)">No question has beaten you more than once yet.</div><div class="t-foot mt2" style="color:var(--ink-2)">Questions you miss again and again appear here, hardest first.</div><div class="bg mt3"><button class="btn btn-sm btn-solid" type="button" data-on-click="UI.go(\'online\')"><i class="ph ph-books" aria-hidden="true"></i> ' + esc(WRONGBY_T('Practise a chapter')) + '</button></div></div>'; return; }
     el.innerHTML = this._wNote() + '<div class="card" style="margin-bottom:var(--sp-3);background:var(--accent-soft);border-color:var(--accent-line)">' +
         '<div class="t-callout" style="color:var(--ink)">Your <b>' + top.length + '</b> hardest question' + (top.length === 1 ? '' : 's') + ', most missed first.</div>' +
-        '<button class="btn btn-solid btn-blk mt3" data-on-click="WRONGBY.startHardest()"><i class="ph ph-target"></i> Practise these ' + top.length + '</button></div>' +
+        '<button type="button" class="btn btn-solid btn-blk mt3" data-on-click="WRONGBY.startHardest()"><i class="ph ph-target"></i> Practise these ' + top.length + '</button></div>' +
       '<div class="card">' + top.map(x => '<div class="row" style="padding:var(--sp-2) 0"><div class="row-main"><div class="t-callout" style="color:var(--ink)">' + esc(this._text(x.q).slice(0, 120) || 'Question') +
         '</div><div class="t-cap">missed ' + x.n + ' time' + (x.n === 1 ? '' : 's') + '</div></div></div>').join('') + '</div>';
   },
@@ -514,7 +514,7 @@ window.WRONGBY = {
           : '') +
         (withdrawn ? '<div class="t-foot mt2" style="color:var(--ink-2)"><i class="ph ph-prohibit"></i> ' + withdrawn + ' withdrawn question' + (withdrawn === 1 ? '' : 's') + ' (removed from the question bank) ' + (withdrawn === 1 ? 'is' : 'are') + ' kept in the full list and left out of practice.</div>' : '') +
         '<div class="bg" style="margin-top:var(--sp-3)">' +
-          '<button class="btn btn-quiet" data-on-click="WRONGBY.downloadAll()" title="Download every missed question as one printable sheet" aria-label="Download all missed questions"><i class="ph ph-download-simple"></i> Download all ' + total + '</button>' +
+          '<button type="button" class="btn btn-quiet" data-on-click="WRONGBY.downloadAll()" title="Download every missed question as one printable sheet" aria-label="Download all missed questions"><i class="ph ph-download-simple"></i> Download all ' + total + '</button>' +
         '</div>' +
       '</div>';
 
@@ -526,9 +526,9 @@ window.WRONGBY = {
             '<div class="t-callout" style="color:var(--ink);font-weight:600">' + esc(prettySub(f.ref.subtopic)) + '</div>' +
             '<div class="t-cap">' + f.items.length + ' missed · ' + f.due + ' due' + '</div>' +
           '</div>' +
-          '<button class="btn btn-sm btn-a" data-on-click="WRONGBY.startFile(\'' + escAttrJs(f.fid) + '\',false)">Practise</button>' +
-          '<button class="btn btn-sm btn-quiet" data-on-click="WRONGBY.startFile(\'' + escAttrJs(f.fid) + '\',false,\'exam\')">Test</button>' +
-          '<button class="btn btn-sm btn-quiet" data-on-click="WRONGBY.notesFile(\'' + escAttrJs(f.fid) + '\')" title="Open notes and Q&A for this topic" aria-label="Open notes and Q&A for this topic"><i class="ph ph-text-columns"></i> Notes</button>' +
+          '<button type="button" class="btn btn-sm btn-a" data-on-click="WRONGBY.startFile(\'' + escAttrJs(f.fid) + '\',false)">Practise</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="WRONGBY.startFile(\'' + escAttrJs(f.fid) + '\',false,\'exam\')">Test</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="WRONGBY.notesFile(\'' + escAttrJs(f.fid) + '\')" title="Open notes and Q&A for this topic" aria-label="Open notes and Q&A for this topic"><i class="ph ph-text-columns"></i> Notes</button>' +
         '</div>'
       ).join('') : '';
       return '<div class="card" style="margin-bottom:var(--sp-2)">' +
@@ -536,15 +536,15 @@ window.WRONGBY = {
           '<span class="ctag ' + (c.due ? 'tr' : 'ta') + '">' + c.n + ' missed' + (c.due ? ' · ' + c.due + ' due' : '') + '</span>' +
         '</div>' +
         '<div class="bg">' +
-          (c.due ? '<button class="btn btn-sm btn-solid" data-on-click="WRONGBY.startChapter(' + i + ',true)">Do what\'s due</button>' : '') +
-          '<button class="btn btn-sm btn-a" data-on-click="WRONGBY.startChapter(' + i + ',false)">All ' + c.n + '</button>' +
-          '<button class="btn btn-sm btn-quiet" data-on-click="WRONGBY.notesChapter(' + i + ')" title="Open notes and Q&A for this chapter" aria-label="Open notes and Q&A for this chapter"><i class="ph ph-text-columns"></i> Notes</button>' +
-          '<button class="btn btn-sm btn-quiet" data-on-click="WRONGBY.downloadChapter(' + i + ')" title="Download missed questions for this chapter" aria-label="Download missed questions for this chapter"><i class="ph ph-download-simple"></i> Download</button>' +
-          '<button class="btn btn-sm btn-quiet" data-on-click="WRONGBY.toggle(' + i + ')">' + (open ? 'Hide files' : 'By file (' + c.files.length + ')') + '</button>' +
+          (c.due ? '<button type="button" class="btn btn-sm btn-solid" data-on-click="WRONGBY.startChapter(' + i + ',true)">Do what\'s due</button>' : '') +
+          '<button type="button" class="btn btn-sm btn-a" data-on-click="WRONGBY.startChapter(' + i + ',false)">All ' + c.n + '</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="WRONGBY.notesChapter(' + i + ')" title="Open notes and Q&A for this chapter" aria-label="Open notes and Q&A for this chapter"><i class="ph ph-text-columns"></i> Notes</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="WRONGBY.downloadChapter(' + i + ')" title="Download missed questions for this chapter" aria-label="Download missed questions for this chapter"><i class="ph ph-download-simple"></i> Download</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="WRONGBY.toggle(' + i + ')">' + (open ? 'Hide files' : 'By file (' + c.files.length + ')') + '</button>' +
         '</div>' +
         files +
       '</div>';
-    }).join('') + '<button class="btn btn-quiet btn-blk" data-on-click="WRONGBY._plain(\'wr\')">Show every question (to report or remove one)</button>';
+    }).join('') + '<button type="button" class="btn btn-quiet btn-blk" data-on-click="WRONGBY._plain(\'wr\')">Show every question (to report or remove one)</button>';
   }
 };
 

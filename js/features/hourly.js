@@ -231,10 +231,10 @@ window.HOURLY = {
           '<span class="dn">Choose photos or a PDF of your answer</span>' +
           '<span class="ds">All page photos at once, or one PDF · under 8 MB</span>' +
         '</label>' +
-        '<button class="btn btn-solid btn-lg btn-blk" id="hourly-subj-submit" style="margin-top:var(--sp-3)"' +
+        '<button type="button" class="btn btn-solid btn-lg btn-blk" id="hourly-subj-submit" style="margin-top:var(--sp-3)"' +
           (this._pendingFile ? '' : ' disabled') +
           ' data-on-click="HOURLY.submitSubj()"><i class="ph ph-paper-plane-tilt"></i> Submit for review</button>' +
-        '<button class="btn btn-quiet btn-blk mt2" data-on-click="HOURLY.abandonSubj()">Give up this hour\'s attempt</button>';
+        '<button type="button" class="btn btn-quiet btn-blk mt2" data-on-click="HOURLY.abandonSubj()">Give up this hour\'s attempt</button>';
       this._tickSubj();
       return;
     }
@@ -248,7 +248,7 @@ window.HOURLY = {
           '<p>Written bank not available</p>' +
           '<p>Connect to the internet once so this device can save the questions.</p>' +
           '<div class="bg" style="justify-content:center;margin-top:var(--sp-3)">' +
-            '<button class="btn btn-a" data-on-click="HOURLY.render()"><i class="ph ph-arrow-clockwise"></i> Try again</button>' +
+            '<button type="button" class="btn btn-a" data-on-click="HOURLY.render()"><i class="ph ph-arrow-clockwise"></i> Try again</button>' +
           '</div>' +
         '</div>';
       return;
@@ -266,7 +266,7 @@ window.HOURLY = {
         'You get <b>' + Math.round(this.SUBJ_SECONDS/60) + ' minutes</b> from the moment you tap Start to write and upload. ' +
         'This question changes at <b>' + esc(this._nextHourLabel()) + '</b>.' +
       '</div>' +
-      '<button class="btn btn-solid btn-lg btn-blk" data-on-click="HOURLY.startSubj()">' +
+      '<button type="button" class="btn btn-solid btn-lg btn-blk" data-on-click="HOURLY.startSubj()">' +
         '<i class="ph ph-play"></i> Start ' + q.marks + '-mark question' +
       '</button>' +
       '<p class="t-cap text-center" style="margin-top:var(--sp-2)">Written bank is the Loksewa L7 Civil set.</p>';
@@ -424,7 +424,7 @@ window.HOURLY = {
     box.innerHTML =
       '<div class="t-foot" style="margin-bottom:var(--sp-3)">' + esc(lvLabel) + ' · 50 questions in 60 minutes</div>' +
       '<div class="t-callout" style="margin-bottom:var(--sp-3)">A timed, graded run through the level you picked. One attempt per hour.</div>' +
-      '<button class="btn btn-solid btn-lg btn-blk" data-on-click="HOURLY.startObj()">' +
+      '<button type="button" class="btn btn-solid btn-lg btn-blk" data-on-click="HOURLY.startObj()">' +
         '<i class="ph ph-play-circle"></i> Start the 50-question sprint' +
       '</button>' +
       '<p class="t-cap text-center" style="margin-top:var(--sp-2)">Level: ' + esc(lvLabel) + ' · refreshes at ' + esc(this._nextHourLabel()) + '</p>';

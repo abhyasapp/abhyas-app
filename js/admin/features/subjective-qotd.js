@@ -42,7 +42,7 @@ const SUBJ_QOTD = {
       ? '<div class="banner banner-warning"><i class="ph ph-warning"></i><span>' +
         'The most recent ' + SUBJ_STORE.all.length + ' of ' + SUBJ_STORE.totalCount +
         ' submissions are loaded, so this day may be further back than that. ' +
-        '<button class="btn btn-sm btn-secondary" style="margin-left:.4rem" data-on-click="SUBJ_QOTD.loadDay()">Fetch ' +
+        '<button type="button" class="btn btn-sm btn-secondary" style="margin-left:.4rem" data-on-click="SUBJ_QOTD.loadDay()">Fetch ' +
         esc(dateStr) + ' from the server</button></span></div>'
       : '';
 

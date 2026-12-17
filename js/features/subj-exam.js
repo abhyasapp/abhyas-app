@@ -150,10 +150,10 @@ function _renderExam(){
         </p>
         ${failed && qItem && qItem.lastError ? `<p style="font-size:.72rem;color:var(--t3);margin-top:-.4rem;margin-bottom:.85rem">${esc(qItem.lastError)}</p>` : ''}
         ${EXAM.queued ? `<div class="bg" style="margin-bottom:.55rem">
-          <button class="btn btn-sm btn-a" data-on-click="SUBJ_QUEUE.retry('exam','${escAttrJs('exam_' + EXAM.generatedAt)}')"><i class="ph ph-paper-plane-tilt"></i> Try sending now</button>
-          <button class="btn btn-sm btn-quiet" data-on-click="SUBJ_QUEUE.discard('exam','${escAttrJs('exam_' + EXAM.generatedAt)}')">Discard</button>
+          <button type="button" class="btn btn-sm btn-a" data-on-click="SUBJ_QUEUE.retry('exam','${escAttrJs('exam_' + EXAM.generatedAt)}')"><i class="ph ph-paper-plane-tilt"></i> Try sending now</button>
+          <button type="button" class="btn btn-sm btn-quiet" data-on-click="SUBJ_QUEUE.discard('exam','${escAttrJs('exam_' + EXAM.generatedAt)}')">Discard</button>
         </div>` : ''}
-        <button class="btn btn-r btn-blk" data-on-click="SUBJ._examReset()">
+        <button type="button" class="btn btn-r btn-blk" data-on-click="SUBJ._examReset()">
           <i class="ph ph-arrow-counter-clockwise"></i> Discard &amp; Start a Fresh Paper
         </button>
       </div>`;
@@ -179,7 +179,7 @@ function _renderExam(){
           <b>3 hours</b> to write, then <b>20 minutes</b> to photograph your answers and
           upload a single PDF. Submit before the upload window closes.
         </p>
-        <button class="btn btn-solid btn-lg btn-blk" data-on-click="SUBJ._examGenerate()">
+        <button type="button" class="btn btn-solid btn-lg btn-blk" data-on-click="SUBJ._examGenerate()">
           <i class="ph ph-dice-five"></i> Generate a Random Paper
         </button>
         ${cooldownNote}
@@ -226,7 +226,7 @@ function _renderExam(){
         <input type="checkbox" id="exam-print-instr" checked>
         <span>Include exam instructions</span>
       </label>
-      <button class="btn btn-secondary btn-blk" data-on-click="SUBJ._examPrint()">
+      <button type="button" class="btn btn-secondary btn-blk" data-on-click="SUBJ._examPrint()">
         <i class="ph ph-printer"></i> Print full paper
       </button>
     </div>`);
@@ -254,7 +254,7 @@ function _renderExam(){
           <i class="ph ph-clock-countdown"></i>
           <span>The 3-hour writing window and the ${Math.round(TIMERS.examUploadSeconds/60)}-minute upload window for this paper have both closed. Start a fresh paper to try again.</span>
         </div>
-        <button class="btn btn-r btn-blk" data-on-click="SUBJ._examReset()">
+        <button type="button" class="btn btn-r btn-blk" data-on-click="SUBJ._examReset()">
           <i class="ph ph-arrow-counter-clockwise"></i> Start a Fresh Paper
         </button>
       </div>`);
@@ -275,10 +275,10 @@ function _renderExam(){
         </label>
         <div id="exam-file-slot"></div>
         ${typeof _subjRubricHtml === 'function' ? _subjRubricHtml('exam', EXAM) : ''}
-        <button class="btn btn-solid btn-lg btn-blk" id="exam-submit" style="margin-top:.7rem" ${(_pendingExamFile || hasStage) ? '' : 'disabled'} data-on-click="SUBJ._examSubmit()">
+        <button type="button" class="btn btn-solid btn-lg btn-blk" id="exam-submit" style="margin-top:.7rem" ${(_pendingExamFile || hasStage) ? '' : 'disabled'} data-on-click="SUBJ._examSubmit()">
           <i class="ph ph-paper-plane-tilt"></i> Submit Paper for Grading
         </button>
-        <button class="btn btn-r btn-blk" style="margin-top:.5rem" data-on-click="SUBJ._examReset()">
+        <button type="button" class="btn btn-r btn-blk" style="margin-top:.5rem" data-on-click="SUBJ._examReset()">
           <i class="ph ph-arrow-counter-clockwise"></i> Discard &amp; Start Over
         </button>
       </div>`);

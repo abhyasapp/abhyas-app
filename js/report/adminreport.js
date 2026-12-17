@@ -185,7 +185,7 @@ const ADMIN_DRAFTS = {
           '. Students get them after you push.</span>' +
         '<label class="perm-row" style="margin:0"><input type="checkbox" ' + (this.auto ? 'checked ' : '') +
           'data-on-change="ADMIN_DRAFTS.setAuto(this.checked)"><span>Push automatically</span></label>' +
-        '<button class="btn btn-primary btn-sm" ' + (this.busy ? 'disabled ' : '') +
+        '<button type="button" class="btn btn-primary btn-sm" ' + (this.busy ? 'disabled ' : '') +
           'data-on-click="ADMIN_DRAFTS.pushAll()">' +
           (this.busy ? 'Pushing\u2026' : 'Push all (' + (waiting + retryable) + ')') + '</button>' +
       '</div>' +
@@ -198,7 +198,7 @@ const ADMIN_DRAFTS = {
               : 'Not pushed: ') +
             esc(d.error || 'unknown error') + '<br>' +
             '<span class="t-cap">' + esc(String((d.after && d.after.question) || '').slice(0, 90)) + '</span></span>' +
-          '<button class="btn btn-quiet btn-sm" ' +
+          '<button type="button" class="btn btn-quiet btn-sm" ' +
             'data-on-click="ADMIN_DRAFTS.discard(\'' + escAttrJs(d.key) + '\')">Discard</button>' +
         '</div>').join('');
   },
@@ -648,7 +648,7 @@ const ADMIN_REPORT = {
         ? '<div class="empty"><i class="ph ph-magnifying-glass"></i>' +
           '<div class="t">No reports match</div>' +
           '<div class="d">Try a different status, level or chapter.</div>' +
-          '<div class="a"><button class="btn btn-quiet" ' +
+          '<div class="a"><button type="button" class="btn btn-quiet" ' +
             'data-on-click="ADMIN_REPORT.setFilter(\'all\')">Show all reports</button></div></div>'
         : '<div class="empty"><i class="ph ph-flag"></i>' +
           '<div class="t">Nothing flagged</div>' +
@@ -705,35 +705,35 @@ const ADMIN_REPORT = {
         (r.note ? '<div class="sub-feedback">' + esc(r.note) + '</div>' : '') +
         (canManage
           ? '<div class="sub-acts">' +
-            '<button class="btn btn-secondary btn-sm" ' +
+            '<button type="button" class="btn btn-secondary btn-sm" ' +
               'data-on-click="ADMIN_REPORT.editQ(\'' + escAttrJs(r.id) + '\')">' +
               '<i class="ph ph-pencil-simple"></i> ' + (ADMIN_DRAFTS.forReport(r) ? 'Edit queued fix' : 'Fix the question') + '</button>' +
-            '<button class="icon-btn sm" ' +
+            '<button type="button" class="icon-btn sm" ' +
               'data-on-click="ADMIN_REPORT.history(\'' + escAttrJs(r.fileId) + '\')" ' +
               'title="Correction history for this file" ' +
               'aria-label="Correction history for this file">' +
               '<i class="ph ph-clock-counter-clockwise"></i></button>' +
             (r.status !== 'resolved'
-              ? '<button class="btn btn-primary btn-sm" ' +
+              ? '<button type="button" class="btn btn-primary btn-sm" ' +
                 'title="You corrected the question file. Every student\'s app replaces its copy." ' +
                 'data-on-click="ADMIN_REPORT.setStatus(\'' + escAttrJs(r.id) + '\',\'resolved\')">' +
                 'Mark fixed</button>' +
-                '<button class="btn btn-secondary btn-sm" ' +
+                '<button type="button" class="btn btn-secondary btn-sm" ' +
                 'title="The question was already right. Nothing changes for students." ' +
                 'data-on-click="ADMIN_REPORT.setStatus(\'' + escAttrJs(r.id) + '\',\'resolved\',false)">' +
                 'No change needed</button>'
               : '') +
             (r.status !== 'dismissed'
-              ? '<button class="btn btn-secondary btn-sm" ' +
+              ? '<button type="button" class="btn btn-secondary btn-sm" ' +
                 'data-on-click="ADMIN_REPORT.setStatus(\'' + escAttrJs(r.id) + '\',\'dismissed\')">' +
                 'Dismiss</button>'
               : '') +
             (r.status !== 'open'
-              ? '<button class="btn btn-quiet btn-sm" ' +
+              ? '<button type="button" class="btn btn-quiet btn-sm" ' +
                 'data-on-click="ADMIN_REPORT.setStatus(\'' + escAttrJs(r.id) + '\',\'open\')">' +
                 'Reopen</button>'
               : '') +
-            '<button class="icon-btn sm danger" style="margin-left:auto" ' +
+            '<button type="button" class="icon-btn sm danger" style="margin-left:auto" ' +
               'data-on-click="ADMIN_REPORT.del(\'' + escAttrJs(r.id) + '\')" ' +
               'aria-label="Delete report"><i class="ph ph-trash"></i></button>' +
             '</div>'
@@ -853,9 +853,9 @@ const ADMIN_REPORT = {
         '<label class="perm-row mb4"><input type="checkbox" id="eq-next"' + (ADMIN_DRAFTS.advance ? ' checked' : '') + '>' +
           '<span>Open the next report after saving</span></label>' +
         '<div class="flex g2">' +
-          '<button class="btn btn-quiet" style="flex:1" ' +
+          '<button type="button" class="btn btn-quiet" style="flex:1" ' +
             'data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-          '<button class="btn btn-primary" style="flex:1" id="eq-save" ' +
+          '<button type="button" class="btn btn-primary" style="flex:1" id="eq-save" ' +
             'data-on-click="ADMIN_REPORT.saveQ()">Queue the fix</button>' +
         '</div>';
     } catch (e) {
@@ -1027,7 +1027,7 @@ const ADMIN_REPORT = {
                 (r.diff.reportId ? '<span>from report</span>' : '') +
               '</div>' +
             '</div>' +
-            '<button class="btn btn-quiet btn-sm" ' +
+            '<button type="button" class="btn btn-quiet btn-sm" ' +
               'data-on-click="ADMIN_REPORT.restore(\'' + escAttrJs(fileId) + '\',' + i + ')" ' +
               'title="Revert this edit (a backup is taken, and the revert is logged)">' +
               '<i class="ph ph-arrow-counter-clockwise"></i> Restore before' +
@@ -1171,9 +1171,9 @@ const ADMIN_REPORT = {
         'placeholder="the long code in the file\'s Drive link" autocomplete="off">' +
       '</div>' +
       '<div class="flex g2 mt4">' +
-        '<button class="btn btn-quiet" style="flex:1" ' +
+        '<button type="button" class="btn btn-quiet" style="flex:1" ' +
           'data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-        '<button class="btn btn-primary" style="flex:2" id="rf-go" ' +
+        '<button type="button" class="btn btn-primary" style="flex:2" id="rf-go" ' +
           'data-on-click="ADMIN_REPORT.doRefreshFile()">' +
           'Refresh on students\' phones</button>' +
       '</div>');

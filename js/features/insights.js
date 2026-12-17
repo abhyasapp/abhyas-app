@@ -684,7 +684,7 @@ window.SERVER_PROG = {
         esc(/JSON|token|Unexpected/i.test(e.message || '')
           ? 'Your server progress could not be decoded. Your local progress is still safe; try again.'
           : (e.message || 'Could not load your coverage.')) +
-        ' <button class="btn btn-sm btn-quiet" data-on-click="SERVER_PROG.load(true)">Try again</button></span></div>';
+        ' <button type="button" class="btn btn-sm btn-quiet" data-on-click="SERVER_PROG.load(true)">Try again</button></span></div>';
       this._loading = false;
       return;
     }

@@ -324,8 +324,8 @@ window.LIBRARY = {
       '<div class="field"><label for="lib-note-edit">Write something you want to remember</label>' +
       '<textarea class="textarea" id="lib-note-edit" maxlength="500" style="min-height:140px">' + esc(note) + '</textarea></div>' +
       '<div class="flex g2 mt4">' +
-        '<button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
-        '<button class="btn btn-primary" style="flex:1" data-on-click="LIBRARY.saveNote(\'' + safe + '\')">Save note</button>' +
+        '<button type="button" class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+        '<button type="button" class="btn btn-primary" style="flex:1" data-on-click="LIBRARY.saveNote(\'' + safe + '\')">Save note</button>' +
       '</div>');
   },
 

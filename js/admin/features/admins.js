@@ -62,7 +62,7 @@ const ADMINS = {
     if (!this._list.length) {
       box.innerHTML = '<div class="empty"><i class="ph ph-shield-check"></i><div class="t">No admin accounts yet</div>' +
         '<div class="d">Add one so you are not the only person who can verify payments.</div>' +
-        (this._isOwner ? '<div class="a"><button class="btn btn-primary" data-on-click="ADMINS.openPromote()">Add admin</button></div>' : '') + '</div>';
+        (this._isOwner ? '<div class="a"><button type="button" class="btn btn-primary" data-on-click="ADMINS.openPromote()">Add admin</button></div>' : '') + '</div>';
       return;
     }
 
@@ -90,8 +90,8 @@ const ADMINS = {
           '<div class="admin-perms" id="perms-' + escAttrJs(a.username) + '">' + this._permEditor(a.username, perms, isOwnerRow) + '</div>' +
         '</div>' +
         '<div class="flex g2" style="flex-shrink:0">' +
-          ((!isMe && this._isOwner) ? '<button class="btn btn-quiet btn-sm" data-on-click="ADMINS.togglePerms(\'' + escAttrJs(a.username) + '\')" data-perms-for="' + esc(a.username) + '" aria-controls="perms-' + escAttrJs(a.username) + '" aria-expanded="false"><i class="ph ph-sliders-horizontal"></i> Access</button>' : '') +
-          ((!isMe && this._isOwner && !isOwnerRow) ? '<button class="icon-btn sm danger" data-on-click="ADMINS.demote(\'' + escAttrJs(a.username) + '\')" aria-label="Remove admin role from ' + esc(a.username) + '"><i class="ph ph-user-minus"></i></button>' : '') +
+          ((!isMe && this._isOwner) ? '<button type="button" class="btn btn-quiet btn-sm" data-on-click="ADMINS.togglePerms(\'' + escAttrJs(a.username) + '\')" data-perms-for="' + esc(a.username) + '" aria-controls="perms-' + escAttrJs(a.username) + '" aria-expanded="false"><i class="ph ph-sliders-horizontal"></i> Access</button>' : '') +
+          ((!isMe && this._isOwner && !isOwnerRow) ? '<button type="button" class="icon-btn sm danger" data-on-click="ADMINS.demote(\'' + escAttrJs(a.username) + '\')" aria-label="Remove admin role from ' + esc(a.username) + '"><i class="ph ph-user-minus"></i></button>' : '') +
         '</div>' +
       '</div>';
     }).join('') + '</div>';
@@ -105,8 +105,8 @@ const ADMINS = {
         g.keys.map(k => '<label class="perm-row"><input type="checkbox" data-admin="' + escAttrJs(username) + '" data-feat="' + escAttrJs(k) + '"' + (has.has(k) ? ' checked' : '') + '><span>' + esc(this._label(k)) + '</span></label>').join('') +
       '</div>';
     }).join('') + '</div>' +
-    '<div class="flex g2 mt4"><button class="btn btn-primary btn-sm" data-on-click="ADMINS.savePerms(\'' + escAttrJs(username) + '\')">Save access</button>' +
-    '<button class="btn btn-quiet btn-sm" data-on-click="ADMINS.togglePerms(\'' + escAttrJs(username) + '\')">Cancel</button></div>';
+    '<div class="flex g2 mt4"><button type="button" class="btn btn-primary btn-sm" data-on-click="ADMINS.savePerms(\'' + escAttrJs(username) + '\')">Save access</button>' +
+    '<button type="button" class="btn btn-quiet btn-sm" data-on-click="ADMINS.togglePerms(\'' + escAttrJs(username) + '\')">Cancel</button></div>';
   },
 
   togglePerms(username){
@@ -139,8 +139,8 @@ const ADMINS = {
     const starter = ['dashboard','users_view','payments_view','subjective_view','weeklysets_view','studydocs_view','qreports_view','logs_view'];
     MODAL.sheet('Add an admin',
       '<div class="segmented mb4" role="tablist">' +
-        '<button class="active" id="ap-tab-existing" data-on-click="ADMINS._mode(\'existing\')">Existing student</button>' +
-        '<button id="ap-tab-new" data-on-click="ADMINS._mode(\'new\')">New account</button>' +
+        '<button type="button" class="active" id="ap-tab-existing" data-on-click="ADMINS._mode(\'existing\')">Existing student</button>' +
+        '<button type="button" id="ap-tab-new" data-on-click="ADMINS._mode(\'new\')">New account</button>' +
       '</div>' +
       '<div id="ap-existing">' +
         '<p class="t-callout mb4">They keep their password and their study access — you are only adding an admin role.</p>' +
@@ -164,7 +164,7 @@ const ADMINS = {
           '</div>';
         }).join('')) + '</div>' +
       '</div>' +
-      '<div class="flex g2 mt4"><button class="btn btn-primary btn-block" id="ap-submit" data-on-click="ADMINS.submit()">Add admin</button></div>'
+      '<div class="flex g2 mt4"><button type="button" class="btn btn-primary btn-block" id="ap-submit" data-on-click="ADMINS.submit()">Add admin</button></div>'
     );
   },
   _mode(m){
@@ -196,7 +196,7 @@ const ADMINS = {
       return;
     }
     list.innerHTML = matches.map(u =>
-      '<button class="picker-item" data-on-click="ADMINS._selectPromote(\'' + escAttrJs(u.username) + '\')">' +
+      '<button type="button" class="picker-item" data-on-click="ADMINS._selectPromote(\'' + escAttrJs(u.username) + '\')">' +
         '<span class="flex center g2" style="min-width:0">' +
           '<span class="avatar">' + esc(initials(u.name || u.username)) + '</span>' +
           '<span style="min-width:0"><span class="nm truncate" style="display:block">' + esc(u.name || u.username) + '</span>' +
@@ -219,7 +219,7 @@ const ADMINS = {
       '<span class="avatar">' + esc(initials(u.name || u.username)) + '</span>' +
       '<div class="row-main"><div class="row-title">' + esc(u.name || u.username) + '</div>' +
       '<div class="row-sub mono">' + esc(u.username) + '</div></div>' +
-      '<button class="btn btn-quiet btn-sm" data-on-click="ADMINS._clearPromote()">Change</button></div>';
+      '<button type="button" class="btn btn-quiet btn-sm" data-on-click="ADMINS._clearPromote()">Change</button></div>';
   },
   _clearPromote(){
     this._selected = null;

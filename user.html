@@ -73,7 +73,7 @@
     <div class="tb-r">
       <div class="uchip" id="uchip">—</div>
       <button class="tb-btn tb-streak" id="tb-streak" type="button" data-on-click="UI.go('progress')" title="Current study streak" aria-label="Current study streak" hidden><i class="ph ph-flame"></i><span id="tb-streak-txt">0d</span></button>
-      <button class="tb-btn tb-search" data-on-click="QUICK.open()" title="Search screens, actions and questions (Ctrl+K)" aria-label="Search the app and the questions"><i class="ph ph-magnifying-glass"></i></button>
+      <button type="button" class="tb-btn tb-search" data-on-click="QUICK.open()" title="Search screens, actions and questions (Ctrl+K)" aria-label="Search the app and the questions"><i class="ph ph-magnifying-glass"></i></button>
       <div class="tb-more">
         <button class="tb-btn" id="tb-more-btn" type="button" data-on-click="HEADERMENU.toggle()" aria-haspopup="menu" aria-expanded="false" aria-controls="tb-menu-pop" aria-label="More options" title="More"><i class="ph ph-dots-three-vertical"></i></button>
         <div class="tb-pop" id="tb-menu-pop" role="menu" aria-label="More options" hidden>
@@ -97,7 +97,7 @@
     <div id="ov" data-on-click="UI.sidebarClose()"></div>
 
     <nav id="sb" aria-label="Sections">
-      <button class="sb-close" data-on-click="UI.sidebarClose()" aria-label="Close menu"><i class="ph ph-x"></i></button>
+      <button type="button" class="sb-close" data-on-click="UI.sidebarClose()" aria-label="Close menu"><i class="ph ph-x"></i></button>
 
       <div class="sb-you">
         <div class="sb-avatar" id="sb-avatar" aria-hidden="true">S</div>
@@ -111,7 +111,7 @@
       <div class="sb-admin-card" id="sb-admin-promo" hidden>
         <h4><i class="ph ph-shield-check"></i> Admin access</h4>
         <p>This account can also manage students, payments and grading.</p>
-        <button data-on-click="APP_SWITCH.toAdmin()"><i class="ph ph-arrow-square-out"></i> Open admin console</button>
+        <button type="button" data-on-click="APP_SWITCH.toAdmin()"><i class="ph ph-arrow-square-out"></i> Open admin console</button>
       </div>
 
       <div id="sb-nav"></div>
@@ -160,9 +160,9 @@
             <i class="ph ph-envelope-simple" aria-hidden="true"></i>
             <div class="u-flex-1">
               <div>Your email address isn't confirmed yet. Confirm it so you can reset your password if you ever lose it.</div>
-              <button class="btn btn-sm btn-quiet u-mt-2" id="verify-resend" data-on-click="VERIFY.resend()">Send the link again</button>
+              <button type="button" class="btn btn-sm btn-quiet u-mt-2" id="verify-resend" data-on-click="VERIFY.resend()">Send the link again</button>
             </div>
-            <button class="ib" data-on-click="VERIFY.dismiss()" aria-label="Hide this for now"><i class="ph ph-x"></i></button>
+            <button type="button" class="ib" data-on-click="VERIFY.dismiss()" aria-label="Hide this for now"><i class="ph ph-x"></i></button>
           </div>
           <div class="banner banner-accent" id="announce-bar" hidden role="status">
             <i class="ph ph-megaphone-simple" aria-hidden="true"></i>
@@ -327,9 +327,9 @@
                   <div class="card-hd">
                     <h3>Today</h3>
                     <div class="bg">
-                      <button class="btn btn-sm btn-quiet" data-on-click="TT.exportICS()" aria-label="Add study plan to your calendar" title="Add to your calendar for reminders that always work"><i class="ph ph-calendar-plus"></i></button>
-                      <button class="btn btn-sm btn-quiet" data-on-click="TT.exportJ()" aria-label="Export study plan"><i class="ph ph-download-simple"></i></button>
-                      <button class="btn btn-sm btn-quiet" data-on-click="TT.importJ()" aria-label="Import study plan"><i class="ph ph-upload-simple"></i></button>
+                      <button type="button" class="btn btn-sm btn-quiet" data-on-click="TT.exportICS()" aria-label="Add study plan to your calendar" title="Add to your calendar for reminders that always work"><i class="ph ph-calendar-plus"></i></button>
+                      <button type="button" class="btn btn-sm btn-quiet" data-on-click="TT.exportJ()" aria-label="Export study plan"><i class="ph ph-download-simple"></i></button>
+                      <button type="button" class="btn btn-sm btn-quiet" data-on-click="TT.importJ()" aria-label="Import study plan"><i class="ph ph-upload-simple"></i></button>
                     </div>
                   </div>
                   <div id="tt-today"></div>
@@ -349,7 +349,7 @@
                       <input type="time" id="tt-s" aria-label="Start time">
                       <input type="time" id="tt-e" aria-label="End time">
                     </div>
-                    <button class="btn btn-a btn-blk mt2" data-on-click="TT.add(this)"><i class="ph ph-plus"></i> Add session</button>
+                    <button type="button" class="btn btn-a btn-blk mt2" data-on-click="TT.add(this)"><i class="ph ph-plus"></i> Add session</button>
                   </div>
                 </div>
                 <div class="card">
@@ -544,8 +544,8 @@
             <div class="card-hd">
               <h3>Choose chapters</h3>
               <div class="bg">
-                <button class="btn btn-sm btn-quiet" data-on-click="PSY.all()">All</button>
-                <button class="btn btn-sm btn-quiet" data-on-click="PSY.none()">Clear</button>
+                <button type="button" class="btn btn-sm btn-quiet" data-on-click="PSY.all()">All</button>
+                <button type="button" class="btn btn-sm btn-quiet" data-on-click="PSY.none()">Clear</button>
               </div>
             </div>
             <div class="toolbar">
@@ -555,10 +555,10 @@
             <div id="psy-info" class="t-foot text-center u-my-2"></div>
             <hr>
             <div class="g2-grid mb3">
-              <button class="btn btn-p btn-lg" data-on-click="PSY.start('flashcard')"><i class="ph ph-cards"></i> Practise the mix</button>
-              <button class="btn btn-a btn-lg" data-on-click="PSY.start('exam')"><i class="ph ph-note-pencil"></i> 100 under time</button>
+              <button type="button" class="btn btn-p btn-lg" data-on-click="PSY.start('flashcard')"><i class="ph ph-cards"></i> Practise the mix</button>
+              <button type="button" class="btn btn-a btn-lg" data-on-click="PSY.start('exam')"><i class="ph ph-note-pencil"></i> 100 under time</button>
             </div>
-            <button class="btn btn-solid btn-lg btn-blk" data-on-click="PSY.start('weak')"><i class="ph ph-target"></i> Only what I get wrong</button>
+            <button type="button" class="btn btn-solid btn-lg btn-blk" data-on-click="PSY.start('weak')"><i class="ph ph-target"></i> Only what I get wrong</button>
           </div>
         </div>
 
@@ -581,15 +581,15 @@
               <div class="field-label">Chapters</div>
               <div id="exam-builder-chapters" class="stack2 exam-chapters-box"></div>
               <div class="bg mb3">
-                <button class="btn btn-sm btn-quiet" data-on-click="SUBJ_BUILDER.selectAll()">Select all</button>
-                <button class="btn btn-sm btn-quiet" data-on-click="SUBJ_BUILDER.clear()">Clear</button>
+                <button type="button" class="btn btn-sm btn-quiet" data-on-click="SUBJ_BUILDER.selectAll()">Select all</button>
+                <button type="button" class="btn btn-sm btn-quiet" data-on-click="SUBJ_BUILDER.clear()">Clear</button>
               </div>
               <div class="fld-row mb3">
                 <div class="sf u-mb-0"><label for="exam-builder-marks">Total marks</label><input type="number" id="exam-builder-marks" value="100" min="20" max="150" step="5" inputmode="numeric" data-on-input="SUBJ_BUILDER.updateSummary()"></div>
                 <div class="sf u-mb-0"><label for="exam-builder-mode">Question size</label><select id="exam-builder-mode" data-on-change="SUBJ_BUILDER.updateSummary()"><option value="both">Any size (2.5, 5 and 10)</option><option value="2.5">2.5 mark only</option><option value="5">5 mark only</option><option value="10">10 mark only</option></select></div>
               </div>
               <div id="exam-builder-summary" class="eb-summary" aria-live="polite"></div>
-              <button class="btn btn-solid btn-lg btn-blk" id="exam-builder-go" data-on-click="SUBJ_BUILDER.generate()"><i class="ph ph-shuffle"></i> Build the paper</button>
+              <button type="button" class="btn btn-solid btn-lg btn-blk" id="exam-builder-go" data-on-click="SUBJ_BUILDER.generate()"><i class="ph ph-shuffle"></i> Build the paper</button>
               <p class="t-cap text-center u-mt-2" id="exam-builder-note"></p>
             </div>
           </div>
@@ -630,8 +630,8 @@
           <div class="written-pane" id="view-subj-mine" role="tabpanel" aria-labelledby="written-tab-btn-mine">
             <div class="card u-mb-3">
               <div class="bg">
-                <button class="btn btn-a" data-on-click="MY_SUBJ.load(true)"><i class="ph ph-arrow-clockwise"></i> Refresh</button>
-                <button class="btn btn-quiet" data-on-click="UI.go('subj-qotd')"><i class="ph ph-sun-horizon"></i> Today's question</button>
+                <button type="button" class="btn btn-a" data-on-click="MY_SUBJ.load(true)"><i class="ph ph-arrow-clockwise"></i> Refresh</button>
+                <button type="button" class="btn btn-quiet" data-on-click="UI.go('subj-qotd')"><i class="ph ph-sun-horizon"></i> Today's question</button>
               </div>
             </div>
             <div id="subj-mine-body">
@@ -661,29 +661,29 @@
         <div id="lib-hub-panel-personal" role="tabpanel" aria-labelledby="lib-hub-btn-personal">
           <div class="lib-head">
             <div class="lib-actions">
-              <button class="btn btn-solid" data-on-click="LIBRARY.start()"><i class="ph ph-cards"></i> Review these</button>
-              <button class="btn btn-quiet" data-on-click="LIBRARY.exportNotes()"><i class="ph ph-download-simple"></i> Export notes</button>
+              <button type="button" class="btn btn-solid" data-on-click="LIBRARY.start()"><i class="ph ph-cards"></i> Review these</button>
+              <button type="button" class="btn btn-quiet" data-on-click="LIBRARY.exportNotes()"><i class="ph ph-download-simple"></i> Export notes</button>
             </div>
           </div>
           <div class="card lib-card">
             <div class="tabbar" id="lib-tabs" role="group" aria-label="Filter your library">
-              <button class="active" data-tab="all" data-on-click="LIBRARY.setTab('all')" aria-pressed="true">All</button>
-              <button data-tab="notes" data-on-click="LIBRARY.setTab('notes')" aria-pressed="false">Notes</button>
-              <button data-tab="saved" data-on-click="LIBRARY.setTab('saved')" aria-pressed="false">Saved</button>
+              <button type="button" class="active" data-tab="all" data-on-click="LIBRARY.setTab('all')" aria-pressed="true">All</button>
+              <button type="button" data-tab="notes" data-on-click="LIBRARY.setTab('notes')" aria-pressed="false">Notes</button>
+              <button type="button" data-tab="saved" data-on-click="LIBRARY.setTab('saved')" aria-pressed="false">Saved</button>
             </div>
             <div class="toolbar lib-toolbar">
               <input type="search" id="lib-search" placeholder="Search notes, questions and options" data-on-input="LIBRARY.search(this.value)" aria-label="Search your library">
-              <button class="btn btn-sm btn-quiet" data-on-click="LIBRARY.clearSearch()">Clear</button>
+              <button type="button" class="btn btn-sm btn-quiet" data-on-click="LIBRARY.clearSearch()">Clear</button>
             </div>
             <div id="lib-saved-bar" class="bg u-mb-2" hidden>
-              <button class="btn btn-sm btn-a" data-on-click="REV.start('bk','flashcard')"><i class="ph ph-cards"></i> Practise saved</button>
-              <button class="btn btn-sm btn-quiet" data-on-click="REV.start('bk','exam')"><i class="ph ph-note-pencil"></i> Test</button>
-              <button class="btn btn-sm btn-r" data-on-click="REV.clearAll('bk')" aria-label="Clear saved questions"><i class="ph ph-trash"></i></button>
+              <button type="button" class="btn btn-sm btn-a" data-on-click="REV.start('bk','flashcard')"><i class="ph ph-cards"></i> Practise saved</button>
+              <button type="button" class="btn btn-sm btn-quiet" data-on-click="REV.start('bk','exam')"><i class="ph ph-note-pencil"></i> Test</button>
+              <button type="button" class="btn btn-sm btn-r" data-on-click="REV.clearAll('bk')" aria-label="Clear saved questions"><i class="ph ph-trash"></i></button>
             </div>
             <div id="lib-summary" class="t-foot u-mb-2"></div>
             <div id="lib-list" class="stack2"></div>
           </div>
-          <button class="btn btn-quiet btn-blk lib-weak" data-on-click="UI.go('wrong')"><i class="ph ph-target"></i> Missed questions are in Weak spots <span id="lib-weak-count" class="t-foot"></span></button>
+          <button type="button" class="btn btn-quiet btn-blk lib-weak" data-on-click="UI.go('wrong')"><i class="ph ph-target"></i> Missed questions are in Weak spots <span id="lib-weak-count" class="t-foot"></span></button>
         </div>
 
         <div id="lib-hub-panel-pdfs" role="tabpanel" aria-labelledby="lib-hub-btn-pdfs" hidden>
@@ -723,25 +723,25 @@
       <div class="view" id="view-wrong">
         <div class="pg-head" data-head="wrong"></div>
         <div class="tabbar" id="ws-tabs" role="group" aria-label="Weak spot filters">
-          <button class="active" data-tab="due" data-on-click="WRONGBY.tab('due')" aria-pressed="true">Due now</button>
-          <button data-tab="all" data-on-click="WRONGBY.tab('all')" aria-pressed="false">All missed</button>
-          <button data-tab="misconceptions" data-on-click="WRONGBY.tab('misconceptions')" aria-pressed="false">Misconceptions</button>
-          <button data-tab="hardest" data-on-click="WRONGBY.tab('hardest')" aria-pressed="false">Hardest 20</button>
-          <button data-tab="reports" data-on-click="WRONGBY.tab('reports')" aria-pressed="false">My reports</button>
+          <button type="button" class="active" data-tab="due" data-on-click="WRONGBY.tab('due')" aria-pressed="true">Due now</button>
+          <button type="button" data-tab="all" data-on-click="WRONGBY.tab('all')" aria-pressed="false">All missed</button>
+          <button type="button" data-tab="misconceptions" data-on-click="WRONGBY.tab('misconceptions')" aria-pressed="false">Misconceptions</button>
+          <button type="button" data-tab="hardest" data-on-click="WRONGBY.tab('hardest')" aria-pressed="false">Hardest 20</button>
+          <button type="button" data-tab="reports" data-on-click="WRONGBY.tab('reports')" aria-pressed="false">My reports</button>
         </div>
         <div id="wr-weak-pane">
         <div class="card">
           <div class="card-hd">
             <h3>Your miss list</h3>
             <div class="bg">
-              <button class="btn btn-sm btn-a" id="wr-adaptive-btn" data-on-click="REV.startAdaptiveDrill(10)"><i class="ph ph-sparkle"></i> Adaptive drill (10)</button>
-              <button class="btn btn-sm btn-solid" data-on-click="REV.start('wr','flashcard',true)"><i class="ph ph-repeat"></i> Do what's due</button>
-              <button class="btn btn-sm btn-quiet" data-on-click="REV.start('wr','flashcard')">All of them</button>
-              <button class="btn btn-sm btn-quiet" data-on-click="REV.start('wr','exam')"><i class="ph ph-note-pencil"></i> Test</button>
-              <button class="btn btn-sm btn-quiet" data-on-click="WRONGBY.downloadAll()" title="Download every missed question as one printable sheet" aria-label="Download all missed questions"><i class="ph ph-download-simple"></i> Download all</button>
-              <button class="btn btn-sm btn-quiet" id="wr-mastered-btn" data-on-click="REV.restoreMastered()" hidden>Bring back mastered (0)</button>
-              <button class="btn btn-sm btn-quiet" id="wr-leeches-btn" data-on-click="REV.startLeeches()" hidden>Focus repeated misses (0)</button>
-              <button class="btn btn-sm btn-r" data-on-click="REV.clearAll('wr')" aria-label="Clear the miss list"><i class="ph ph-trash"></i></button>
+              <button type="button" class="btn btn-sm btn-a" id="wr-adaptive-btn" data-on-click="REV.startAdaptiveDrill(10)"><i class="ph ph-sparkle"></i> Adaptive drill (10)</button>
+              <button type="button" class="btn btn-sm btn-solid" data-on-click="REV.start('wr','flashcard',true)"><i class="ph ph-repeat"></i> Do what's due</button>
+              <button type="button" class="btn btn-sm btn-quiet" data-on-click="REV.start('wr','flashcard')">All of them</button>
+              <button type="button" class="btn btn-sm btn-quiet" data-on-click="REV.start('wr','exam')"><i class="ph ph-note-pencil"></i> Test</button>
+              <button type="button" class="btn btn-sm btn-quiet" data-on-click="WRONGBY.downloadAll()" title="Download every missed question as one printable sheet" aria-label="Download all missed questions"><i class="ph ph-download-simple"></i> Download all</button>
+              <button type="button" class="btn btn-sm btn-quiet" id="wr-mastered-btn" data-on-click="REV.restoreMastered()" hidden>Bring back mastered (0)</button>
+              <button type="button" class="btn btn-sm btn-quiet" id="wr-leeches-btn" data-on-click="REV.startLeeches()" hidden>Focus repeated misses (0)</button>
+              <button type="button" class="btn btn-sm btn-r" data-on-click="REV.clearAll('wr')" aria-label="Clear the miss list"><i class="ph ph-trash"></i></button>
             </div>
           </div>
           <div class="toolbar u-mb-2"><input type="search" id="wr-search" placeholder="Search your missed questions" data-on-input="REV.filterList('wr', this.value)" aria-label="Search missed questions"></div>
@@ -761,9 +761,9 @@
       <div class="view" id="view-progress">
         <div class="pg-head" data-head="progress"></div>
         <div class="tabbar" id="prog-tabs" role="tablist" aria-label="Progress views">
-          <button class="active" id="prog-tab-btn-accuracy" data-tab="accuracy" role="tab" aria-controls="prog-tab-accuracy" aria-selected="true">Overview</button>
-          <button id="prog-tab-btn-heatmap" data-tab="heatmap" role="tab" aria-controls="prog-tab-heatmap" aria-selected="false">Trends</button>
-          <button id="prog-tab-btn-coverage" data-tab="coverage" role="tab" aria-controls="prog-tab-coverage" aria-selected="false">Chapters</button>
+          <button type="button" class="active" id="prog-tab-btn-accuracy" data-tab="accuracy" role="tab" aria-controls="prog-tab-accuracy" aria-selected="true">Overview</button>
+          <button type="button" id="prog-tab-btn-heatmap" data-tab="heatmap" role="tab" aria-controls="prog-tab-heatmap" aria-selected="false">Trends</button>
+          <button type="button" id="prog-tab-btn-coverage" data-tab="coverage" role="tab" aria-controls="prog-tab-coverage" aria-selected="false">Chapters</button>
         </div>
         <div id="prog-tab-accuracy" role="tabpanel" aria-labelledby="prog-tab-btn-accuracy">
           <div class="g4 u-mb-4" id="prog-stats"></div>
@@ -794,9 +794,9 @@
           <div class="card">
             <div class="card-hd"><h3><i class="ph ph-wrench"></i> Your tools</h3></div>
             <div class="bg">
-              <button class="btn btn-secondary" data-on-click="SHARECARD.weeklyCard()"><i class="ph ph-share-network"></i> Share this week</button>
-              <button class="btn btn-secondary" data-on-click="SHARECARD.run()"><i class="ph ph-share-network"></i> Share my progress</button>
-              <button class="btn btn-secondary" data-on-click="EXPORTNOTES.run()"><i class="ph ph-download-simple"></i> Export my notes</button>
+              <button type="button" class="btn btn-secondary" data-on-click="SHARECARD.weeklyCard()"><i class="ph ph-share-network"></i> Share this week</button>
+              <button type="button" class="btn btn-secondary" data-on-click="SHARECARD.run()"><i class="ph ph-share-network"></i> Share my progress</button>
+              <button type="button" class="btn btn-secondary" data-on-click="EXPORTNOTES.run()"><i class="ph ph-download-simple"></i> Export my notes</button>
             </div>
           </div>
         </div>
@@ -810,7 +810,7 @@
             <select id="srv-filter-level" data-on-change="SERVER_PROG.render()" aria-label="Filter by level"><option value="">All levels</option></select>
             <input type="search" id="srv-search" placeholder="Search chapter, book or subtopic" data-on-input="SERVER_PROG.render()" aria-label="Search files">
             <label class="t-foot u-chk-row"><input type="checkbox" id="srv-only-started" data-on-change="SERVER_PROG.render()"> Started only</label>
-            <button class="btn btn-sm btn-quiet spacer" data-on-click="SERVER_PROG.toggleSort()"><i class="ph ph-sort-ascending"></i> <span id="srv-sort-label">Most done first</span></button>
+            <button type="button" class="btn btn-sm btn-quiet spacer" data-on-click="SERVER_PROG.toggleSort()"><i class="ph ph-sort-ascending"></i> <span id="srv-sort-label">Most done first</span></button>
           </div>
           <div id="srv-summary" class="srv-summary-grid"></div>
           <div id="srv-list" class="stack2"></div>
@@ -826,8 +826,8 @@
           <div class="cpb" id="cpb"><div class="cpf" id="cpf"></div></div>
           <div id="cptxt" class="t-foot u-my-1" aria-live="polite"></div>
           <div id="dl-ctl" class="bg" style="display:none">
-            <button class="btn btn-quiet btn-sm" id="dl-pause-btn" data-on-click="CACHE.togglePause()"><i class="ph ph-pause"></i> Pause</button>
-            <button class="btn btn-r btn-sm" data-on-click="CACHE.stopDl()"><i class="ph ph-stop"></i> Stop</button>
+            <button type="button" class="btn btn-quiet btn-sm" id="dl-pause-btn" data-on-click="CACHE.togglePause()"><i class="ph ph-pause"></i> Pause</button>
+            <button type="button" class="btn btn-r btn-sm" data-on-click="CACHE.stopDl()"><i class="ph ph-stop"></i> Stop</button>
           </div>
           <label class="u-toggle-row" for="autosync-toggle">
             <span class="t-callout u-flex-1">Save new chapters automatically on Wi-Fi<br><span class="t-foot">Off by default, so it never uses your mobile data.</span></span>
@@ -838,9 +838,9 @@
             <input type="checkbox" id="online-only-toggle" data-on-change="ACT.onlineOnly(this)">
           </label>
           <div class="bg mt3">
-            <button class="btn btn-solid btn-lg" data-on-click="CACHE.dl()"><i class="ph ph-download-simple"></i> Download everything</button>
-            <button class="btn btn-quiet" data-on-click="CACHE.purgeStale()"><i class="ph ph-broom"></i> Fix failed downloads</button>
-            <button class="btn btn-r" data-on-click="CACHE.clr()"><i class="ph ph-trash"></i> Remove all</button>
+            <button type="button" class="btn btn-solid btn-lg" data-on-click="CACHE.dl()"><i class="ph ph-download-simple"></i> Download everything</button>
+            <button type="button" class="btn btn-quiet" data-on-click="CACHE.purgeStale()"><i class="ph ph-broom"></i> Fix failed downloads</button>
+            <button type="button" class="btn btn-r" data-on-click="CACHE.clr()"><i class="ph ph-trash"></i> Remove all</button>
           </div>
         </div>
 
@@ -860,8 +860,8 @@
             <p class="t-foot mb2">Tick the groups you want, then download only those. Sets already on this device are skipped.</p>
             <div class="cg" id="cache-grid"></div>
             <div class="bg mt3">
-              <button class="btn btn-solid" id="dl-selected-btn" data-on-click="CACHE.dlSelected()" disabled><i class="ph ph-download-simple"></i> Pick a group to download</button>
-              <button class="btn btn-quiet" data-on-click="CACHE.removeSelected()"><i class="ph ph-trash"></i> Remove selected</button>
+              <button type="button" class="btn btn-solid" id="dl-selected-btn" data-on-click="CACHE.dlSelected()" disabled><i class="ph ph-download-simple"></i> Pick a group to download</button>
+              <button type="button" class="btn btn-quiet" data-on-click="CACHE.removeSelected()"><i class="ph ph-trash"></i> Remove selected</button>
             </div>
           </div>
         </div>
@@ -895,8 +895,8 @@
             <div id="loc-info" class="t-foot mt3 u-status-ok" style="display:none"></div>
             <hr>
             <div class="bg">
-              <button class="btn btn-solid btn-lg grow" id="loc-pr" disabled data-on-click="LOC.start('flashcard')"><i class="ph ph-cards"></i> Practise</button>
-              <button class="btn btn-a btn-lg grow" id="loc-ex" disabled data-on-click="LOC.start('exam')"><i class="ph ph-note-pencil"></i> Timed test</button>
+              <button type="button" class="btn btn-solid btn-lg grow" id="loc-pr" disabled data-on-click="LOC.start('flashcard')"><i class="ph ph-cards"></i> Practise</button>
+              <button type="button" class="btn btn-a btn-lg grow" id="loc-ex" disabled data-on-click="LOC.start('exam')"><i class="ph ph-note-pencil"></i> Timed test</button>
             </div>
           </div>
         </div>
@@ -920,14 +920,14 @@
             <!-- One tab strip drives all eight sections; the tab is remembered per
                  device and named in the address bar, so #settings/storage opens directly. -->
             <div class="tabbar set-tabs" id="data-tabs" role="tablist" aria-label="Settings sections">
-              <button class="active" id="data-tab-btn-account" data-tab="account" role="tab" aria-controls="data-tab-account" aria-selected="true">Account</button>
-              <button id="data-tab-btn-display" data-tab="display" role="tab" aria-controls="data-tab-display" aria-selected="false">Appearance</button>
-              <button id="data-tab-btn-plan" data-tab="plan" role="tab" aria-controls="data-tab-plan" aria-selected="false">Study plan</button>
-              <button id="data-tab-btn-storage" data-tab="storage" role="tab" aria-controls="data-tab-storage" aria-selected="false">Offline &amp; storage</button>
-              <button id="data-tab-btn-backup" data-tab="backup" role="tab" aria-controls="data-tab-backup" aria-selected="false">Backup &amp; sync</button>
-              <button id="data-tab-btn-security" data-tab="security" role="tab" aria-controls="data-tab-security" aria-selected="false">Security &amp; privacy</button>
-              <button id="data-tab-btn-recover" data-tab="recover" role="tab" aria-controls="data-tab-recover" aria-selected="false">Restore &amp; reset</button>
-              <button id="data-tab-btn-help" data-tab="help" role="tab" aria-controls="data-tab-help" aria-selected="false">Help &amp; about</button>
+              <button type="button" class="active" id="data-tab-btn-account" data-tab="account" role="tab" aria-controls="data-tab-account" aria-selected="true">Account</button>
+              <button type="button" id="data-tab-btn-display" data-tab="display" role="tab" aria-controls="data-tab-display" aria-selected="false">Appearance</button>
+              <button type="button" id="data-tab-btn-plan" data-tab="plan" role="tab" aria-controls="data-tab-plan" aria-selected="false">Study plan</button>
+              <button type="button" id="data-tab-btn-storage" data-tab="storage" role="tab" aria-controls="data-tab-storage" aria-selected="false">Offline &amp; storage</button>
+              <button type="button" id="data-tab-btn-backup" data-tab="backup" role="tab" aria-controls="data-tab-backup" aria-selected="false">Backup &amp; sync</button>
+              <button type="button" id="data-tab-btn-security" data-tab="security" role="tab" aria-controls="data-tab-security" aria-selected="false">Security &amp; privacy</button>
+              <button type="button" id="data-tab-btn-recover" data-tab="recover" role="tab" aria-controls="data-tab-recover" aria-selected="false">Restore &amp; reset</button>
+              <button type="button" id="data-tab-btn-help" data-tab="help" role="tab" aria-controls="data-tab-help" aria-selected="false">Help &amp; about</button>
             </div>
         <div id="data-tab-account" role="tabpanel" aria-labelledby="data-tab-btn-account">
           <h3 class="set-sec-title">Account</h3>
@@ -940,7 +940,7 @@
             <div class="card-hd"><h3>Sign in on other devices</h3><span class="ctag tr">Careful</span></div>
             <p class="t-callout mb3">If you've signed in on another device or a shared computer, you can sign out of all other sessions. Your current session will remain active.</p>
             <div class="bg">
-              <button class="btn btn-r" data-on-click="AUTH.logoutOtherDevices()"><i class="ph ph-devices"></i> Log out of all other devices</button>
+              <button type="button" class="btn btn-r" data-on-click="AUTH.logoutOtherDevices()"><i class="ph ph-devices"></i> Log out of all other devices</button>
             </div>
           </div>
           <div class="list-group">
@@ -957,8 +957,8 @@
               <p class="t-callout mb3">Your totals, chapter stats and coverage save to your Abhyas account automatically. Your <b>wrong bank, saved questions and notes</b> stay on this device and travel through your own Google Drive backup.</p>
               <div id="psync-status" class="t-foot mb3">Not backed up yet this session.</div>
               <div class="bg">
-                <button class="btn btn-a" data-on-click="DATA.syncNow()"><i class="ph ph-cloud-arrow-up"></i> Back up now</button>
-                <button class="btn btn-quiet" data-on-click="DATA.restoreCloud()"><i class="ph ph-cloud-arrow-down"></i> Add missing from cloud</button>
+                <button type="button" class="btn btn-a" data-on-click="DATA.syncNow()"><i class="ph ph-cloud-arrow-up"></i> Back up now</button>
+                <button type="button" class="btn btn-quiet" data-on-click="DATA.restoreCloud()"><i class="ph ph-cloud-arrow-down"></i> Add missing from cloud</button>
               </div>
             </div>
 
@@ -976,11 +976,11 @@
                 <input type="checkbox" id="cloud-cache-toggle" checked data-on-change="CLOUD_UI.setIncludeCache(this.checked)">
               </label>
               <div class="bg u-mt-2" id="cloud-btn-row">
-                <button class="btn btn-p" id="cloud-signin-btn" data-on-click="CLOUD_UI.signIn()"><i class="ph ph-google-logo"></i> Sign in with Google</button>
-                <button class="btn btn-a" id="cloud-backup-btn" style="display:none" data-on-click="CLOUD_UI.backup()"><i class="ph ph-cloud-arrow-up"></i> Back up to Drive</button>
-                <button class="btn btn-quiet" id="cloud-restore-btn" style="display:none" data-on-click="CLOUD_UI.restore()"><i class="ph ph-cloud-arrow-down"></i> Restore from Drive…</button>
-                <button class="btn btn-quiet" id="cloud-pull-notes-btn" style="display:none" data-on-click="CLOUD_UI.pullNotesOnly()"><i class="ph ph-note"></i> Get notes + missed only</button>
-                <button class="btn btn-r btn-sm" id="cloud-signout-btn" style="display:none" data-on-click="CLOUD_UI.signOut()">Sign out</button>
+                <button type="button" class="btn btn-p" id="cloud-signin-btn" data-on-click="CLOUD_UI.signIn()"><i class="ph ph-google-logo"></i> Sign in with Google</button>
+                <button type="button" class="btn btn-a" id="cloud-backup-btn" style="display:none" data-on-click="CLOUD_UI.backup()"><i class="ph ph-cloud-arrow-up"></i> Back up to Drive</button>
+                <button type="button" class="btn btn-quiet" id="cloud-restore-btn" style="display:none" data-on-click="CLOUD_UI.restore()"><i class="ph ph-cloud-arrow-down"></i> Restore from Drive…</button>
+                <button type="button" class="btn btn-quiet" id="cloud-pull-notes-btn" style="display:none" data-on-click="CLOUD_UI.pullNotesOnly()"><i class="ph ph-note"></i> Get notes + missed only</button>
+                <button type="button" class="btn btn-r btn-sm" id="cloud-signout-btn" style="display:none" data-on-click="CLOUD_UI.signOut()">Sign out</button>
               </div>
               <!-- the last seven daily copies, each restorable -->
               <div id="cloud-copies" class="u-mt-3"></div>
@@ -990,10 +990,10 @@
             <div class="card-hd"><h3>Backup file</h3></div>
             <p class="t-callout mb4">Progress, saved questions, flags, your miss list and your study plan all live on this device. Export keeps a copy you control.</p>
             <div class="bg">
-              <button class="btn btn-a" data-on-click="BACKUP_PICK.open('all')"><i class="ph ph-download-simple"></i> Choose what to export</button>
-              <button class="btn btn-quiet" data-on-click="DATA.imp()"><i class="ph ph-upload-simple"></i> Load a backup</button>
-              <button class="btn btn-quiet" data-on-click="EXPORTNOTES.run()"><i class="ph ph-note"></i> Export my notes</button>
-              <button class="btn btn-quiet" data-on-click="EXPORTNOTES.runText()"><i class="ph ph-file-text"></i> Notes as text</button>
+              <button type="button" class="btn btn-a" data-on-click="BACKUP_PICK.open('all')"><i class="ph ph-download-simple"></i> Choose what to export</button>
+              <button type="button" class="btn btn-quiet" data-on-click="DATA.imp()"><i class="ph ph-upload-simple"></i> Load a backup</button>
+              <button type="button" class="btn btn-quiet" data-on-click="EXPORTNOTES.run()"><i class="ph ph-note"></i> Export my notes</button>
+              <button type="button" class="btn btn-quiet" data-on-click="EXPORTNOTES.runText()"><i class="ph ph-file-text"></i> Notes as text</button>
             </div>
           </div>
           <div id="backup-nudge-slot-data"></div>
@@ -1018,7 +1018,7 @@
           <div class="card">
             <div class="card-hd"><h3>Notifications</h3></div>
             <p class="t-callout mb3" id="push-status-desc">Get told when your trial is about to end, when a payment is verified, and when a written answer is graded.</p>
-            <div class="bg"><button class="btn btn-a" id="push-enable-btn" data-on-click="PUSH.enable()"><i class="ph ph-bell"></i> Turn on notifications</button></div>
+            <div class="bg"><button type="button" class="btn btn-a" id="push-enable-btn" data-on-click="PUSH.enable()"><i class="ph ph-bell"></i> Turn on notifications</button></div>
           </div>
         </div>
 
@@ -1040,7 +1040,7 @@
             <div class="t-foot mb2"><b>Saved on this device</b> before a sync changed anything</div>
             <div id="recover-local" class="mb3"></div>
             <div class="t-foot mb2"><b>Earlier cloud copies</b></div>
-            <div id="recover-cloud"><button class="btn btn-quiet btn-sm" data-on-click="RECOVER.loadCloud()"><i class="ph ph-cloud-arrow-down"></i> Check earlier cloud copies</button></div>
+            <div id="recover-cloud"><button type="button" class="btn btn-quiet btn-sm" data-on-click="RECOVER.loadCloud()"><i class="ph ph-cloud-arrow-down"></i> Check earlier cloud copies</button></div>
             <div class="bg u-mt-3"><button class="btn btn-quiet btn-sm" type="button" data-on-click="SYNC_DIAG.open()"><i class="ph ph-pulse"></i> Sync diagnostics &amp; log</button></div>
             <div id="recover-msg" class="t-foot u-mt-2" aria-live="polite"></div>
           </div>
@@ -1048,15 +1048,15 @@
             <div class="card-hd"><h3><i class="ph ph-sliders-horizontal"></i> Reset &amp; delete data</h3><span class="ctag tr">Careful</span></div>
             <p class="t-callout mb4">Reset one area cleanly (wrong bank, sprint, chapter, or history) with a local safety snapshot, or clear data selectively across this device, your account, and Google Drive.</p>
             <div class="bg mb3">
-              <button class="btn btn-r" data-on-click="PROGRESS_RESET.open()"><i class="ph ph-arrow-counter-clockwise"></i> Selective progress reset…</button>
-              <button class="btn btn-quiet" data-on-click="RESET_CENTER.open()"><i class="ph ph-sliders-horizontal"></i> Reset center (Device / Account / Drive)</button>
-              <button class="btn btn-quiet" data-on-click="DATA.reset()"><i class="ph ph-warning"></i> Clear everything on this device</button>
+              <button type="button" class="btn btn-r" data-on-click="PROGRESS_RESET.open()"><i class="ph ph-arrow-counter-clockwise"></i> Selective progress reset…</button>
+              <button type="button" class="btn btn-quiet" data-on-click="RESET_CENTER.open()"><i class="ph ph-sliders-horizontal"></i> Reset center (Device / Account / Drive)</button>
+              <button type="button" class="btn btn-quiet" data-on-click="DATA.reset()"><i class="ph ph-warning"></i> Clear everything on this device</button>
             </div>
             <details class="danger-fold">
               <summary>Server reset &amp; delete account</summary>
               <div class="card-hd u-mt-3"><h3>Your data on the server</h3><span class="ctag tr">Permanent</span></div>
               <p class="t-callout mb4">Clearing only this browser restores your cloud backup on next login. Reset server progress everywhere below, or permanently delete your account.</p>
-              <div class="bg"><button class="btn btn-r" data-on-click="DATA.resetCloud()"><i class="ph ph-arrow-counter-clockwise"></i> Reset my progress everywhere</button></div>
+              <div class="bg"><button type="button" class="btn btn-r" data-on-click="DATA.resetCloud()"><i class="ph ph-arrow-counter-clockwise"></i> Reset my progress everywhere</button></div>
               <p class="t-callout mb3 u-mt-5"><b>Delete my account.</b> Removes your login, progress, payment record, weekly-set attempts and written answers, including uploaded files. It cannot be undone. Signed up with Google and never set a password? Use "Forgot password" on the login page first. A backup in your own Google Drive is not touched. <a href="privacy.html" target="_blank" rel="noopener">What we store</a>.</p>
               <div class="sf">
                 <label for="del-pw">Password</label>
@@ -1066,7 +1066,7 @@
                 <label for="del-typed">Type DELETE to confirm</label>
                 <input class="input" type="text" id="del-typed" autocomplete="off">
               </div>
-              <div class="bg"><button class="btn btn-r" data-on-click="DATA.deleteAccount()"><i class="ph ph-trash"></i> Delete my account</button></div>
+              <div class="bg"><button type="button" class="btn btn-r" data-on-click="DATA.deleteAccount()"><i class="ph ph-trash"></i> Delete my account</button></div>
             </details>
           </div>
         </div>
@@ -1128,7 +1128,7 @@
             <div class="qb-l2">
               <div class="qbz qbz-l">
                 <div class="qb-ctr" id="fc-ctr">1<em>/0</em></div>
-                <button class="qb-btn quit" data-on-click="QUIZ.quit()"><i class="ph ph-x"></i> Quit</button>
+                <button type="button" class="qb-btn quit" data-on-click="QUIZ.quit()"><i class="ph ph-x"></i> Quit</button>
                 <button class="qb-btn" type="button" data-on-click="QUIZ.shortcuts()" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><i class="ph ph-keyboard"></i> Keys</button>
               </div>
               <div class="qbz qbz-c">
@@ -1140,7 +1140,7 @@
               </div>
               <div class="qbz qbz-r">
                 <div class="qb-time"><span class="qb-timer-lbl">Elapsed</span><div class="qb-timer" id="fc-tmr">00:00</div></div>
-                <button class="qb-btn ok" data-on-click="QUIZ.fcFinish()"><i class="ph ph-check"></i> Finish</button>
+                <button type="button" class="qb-btn ok" data-on-click="QUIZ.fcFinish()"><i class="ph ph-check"></i> Finish</button>
               </div>
             </div>
             <div class="qb-l3"><div class="qprog"><div class="qpf" id="fc-pf"></div></div></div>
@@ -1164,11 +1164,11 @@
             <div class="kbd-hint"><kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>Enter</kbd> next · <kbd>J</kbd>/<kbd>K</kbd> step · <kbd>N</kbd> unanswered · <kbd>B</kbd> save · <kbd>S</kbd> rough pad · <kbd>R</kbd> reference · <kbd>?</kbd> keys · <kbd>Esc</kbd> quit</div>
           </div>
           <div class="fc-nav" id="fc-nav">
-            <button class="btn btn-quiet" id="fc-prev" data-on-click="QUIZ.fcNav(-1)" aria-label="Back to the previous question"><i class="ph ph-arrow-left"></i> <span class="fc-nav-lbl">Back</span></button>
-            <button class="btn btn-quiet fc-unanswered-btn" id="fc-unanswered" data-on-click="QUIZ.fcNextUnanswered()" aria-label="Jump to the next unanswered question" title="Jump to the next unanswered question" hidden><i class="ph ph-arrow-down"></i> <span id="fc-unanswered-n">0</span> left</button>
+            <button type="button" class="btn btn-quiet" id="fc-prev" data-on-click="QUIZ.fcNav(-1)" aria-label="Back to the previous question"><i class="ph ph-arrow-left"></i> <span class="fc-nav-lbl">Back</span></button>
+            <button type="button" class="btn btn-quiet fc-unanswered-btn" id="fc-unanswered" data-on-click="QUIZ.fcNextUnanswered()" aria-label="Jump to the next unanswered question" title="Jump to the next unanswered question" hidden><i class="ph ph-arrow-down"></i> <span id="fc-unanswered-n">0</span> left</button>
             <span class="fc-hint" id="fc-hint">Tap an option to answer</span>
             <span class="fc-nav-ctr" id="fc-nav-ctr" role="status" aria-live="polite"><span class="fc-nav-word">Question </span><span id="fc-nav-n">1 / 1</span></span>
-            <button class="btn btn-solid" id="fc-next" data-on-click="QUIZ.fcNav(1)">Next <i class="ph ph-arrow-right"></i></button>
+            <button type="button" class="btn btn-solid" id="fc-next" data-on-click="QUIZ.fcNav(1)">Next <i class="ph ph-arrow-right"></i></button>
           </div>
         </div>
 
@@ -1198,7 +1198,7 @@
               <div class="qbz qbz-r">
                 <span class="qb-neg" id="ex-neg-note" hidden><i class="ph ph-percent" aria-hidden="true"></i></span>
                 <div class="qb-time"><span class="qb-timer-lbl">Time left</span><div class="qb-timer" id="ex-tmr">00:00</div></div>
-                <button class="qb-btn quit" data-on-click="QUIZ.quit()"><i class="ph ph-x"></i> Quit</button>
+                <button type="button" class="qb-btn quit" data-on-click="QUIZ.quit()"><i class="ph ph-x"></i> Quit</button>
               </div>
             </div>
             <div class="qb-l3"><div class="qprog"><div class="qpf" id="ex-pf"></div></div></div>
@@ -1213,9 +1213,9 @@
           </div>
           <div id="ex-page-footer"></div>
           <div class="ex-bottom" id="ex-bottom">
-            <button class="btn btn-quiet" id="ex-bottom-skip" data-on-click="QUIZ.jumpToUnanswered()" hidden><i class="ph ph-arrow-down"></i> <span id="ex-bottom-left">0</span> left</button>
+            <button type="button" class="btn btn-quiet" id="ex-bottom-skip" data-on-click="QUIZ.jumpToUnanswered()" hidden><i class="ph ph-arrow-down"></i> <span id="ex-bottom-left">0</span> left</button>
             <span class="ex-bottom-count mono" id="ex-bottom-count" role="status" aria-live="polite">0 / 0</span>
-            <button class="btn btn-solid btn-lg" data-on-click="QUIZ.submitExam()"><i class="ph ph-check-circle"></i> Submit</button>
+            <button type="button" class="btn btn-solid btn-lg" data-on-click="QUIZ.submitExam()"><i class="ph ph-check-circle"></i> Submit</button>
           </div>
           <div class="kbd-hint"><kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>↓</kbd>/<kbd>↑</kbd> or <kbd>J</kbd>/<kbd>K</kbd> step · <kbd>V</kbd> focus view · <kbd>F</kbd> mark · <kbd>C</kbd> clear · <kbd>G</kbd> grid · <kbd>N</kbd> unanswered · <kbd>S</kbd> rough pad · <kbd>?</kbd> keys</div>
         </div>
@@ -1229,12 +1229,12 @@
             </div>
             <div class="g4 u-my-4" id="res-stats"></div>
             <div class="bg u-just-center">
-              <button class="btn btn-p btn-lg" id="res-wrong" data-on-click="QUIZ.retryWrong()"><i class="ph ph-repeat"></i> Try wrong only</button>
-              <button class="btn btn-quiet btn-lg" id="res-skipped" data-on-click="QUIZ.retrySkipped()" hidden><i class="ph ph-arrow-down"></i> Practice skipped (<span id="res-skipped-n">0</span>)</button>
-              <button class="btn btn-quiet btn-lg" id="res-missed" data-on-click="QUIZ.practiceMissed()" hidden><i class="ph ph-target"></i> Practice missed (<span id="res-missed-n">0</span>)</button>
-              <button class="btn btn-quiet btn-lg" id="res-marked" data-on-click="QUIZ.retryMarked()" hidden><i class="ph ph-flag"></i> Practice marked (<span id="res-marked-n">0</span>)</button>
-              <button class="btn btn-quiet btn-lg" id="res-again" data-on-click="QUIZ.practiceAgain()"><i class="ph ph-arrows-clockwise"></i> Practice again</button>
-              <button class="btn btn-quiet btn-lg" data-on-click="UI.go('home')"><i class="ph ph-house"></i> Home</button>
+              <button type="button" class="btn btn-p btn-lg" id="res-wrong" data-on-click="QUIZ.retryWrong()"><i class="ph ph-repeat"></i> Try wrong only</button>
+              <button type="button" class="btn btn-quiet btn-lg" id="res-skipped" data-on-click="QUIZ.retrySkipped()" hidden><i class="ph ph-arrow-down"></i> Practice skipped (<span id="res-skipped-n">0</span>)</button>
+              <button type="button" class="btn btn-quiet btn-lg" id="res-missed" data-on-click="QUIZ.practiceMissed()" hidden><i class="ph ph-target"></i> Practice missed (<span id="res-missed-n">0</span>)</button>
+              <button type="button" class="btn btn-quiet btn-lg" id="res-marked" data-on-click="QUIZ.retryMarked()" hidden><i class="ph ph-flag"></i> Practice marked (<span id="res-marked-n">0</span>)</button>
+              <button type="button" class="btn btn-quiet btn-lg" id="res-again" data-on-click="QUIZ.practiceAgain()"><i class="ph ph-arrows-clockwise"></i> Practice again</button>
+              <button type="button" class="btn btn-quiet btn-lg" data-on-click="UI.go('home')"><i class="ph ph-house"></i> Home</button>
             </div>
             <h3 class="t-t3 mb3">Every question</h3>
             <div id="res-search-row" class="res-search-row" hidden>
@@ -1262,12 +1262,12 @@
 
   <!-- BOTTOM TABS -->
   <nav id="bnav" role="navigation" aria-label="Main">
-    <button class="bn-item active" id="bn-home" data-on-click="UI.go('home')"><span class="bn-ic"><i class="ph ph-house"></i></span>Today</button>
-    <button class="bn-item" id="bn-study" data-on-click="BN.tab('study')"><span class="bn-ic"><i class="ph ph-target"></i><span class="bn-dot" id="bn-resume-dot" hidden aria-hidden="true"></span></span>Study</button>
-    <button class="bn-item" id="bn-library" data-on-click="BN.tab('library')"><span class="bn-ic"><i class="ph ph-books"></i></span>Library</button>
-    <button class="bn-item" id="bn-progress" data-on-click="BN.tab('progress')"><span class="bn-ic"><i class="ph ph-chart-bar"></i><span id="bn-badge" style="display:none"></span></span>Progress</button>
-    <button class="bn-item" id="bn-settings" data-on-click="BN.tab('settings')"><span class="bn-ic"><i class="ph ph-gear"></i></span>Settings</button>
-    <button class="bn-item bn-admin" id="bn-admin" data-on-click="APP_SWITCH.toAdmin()" hidden><span class="bn-ic"><i class="ph ph-shield-check"></i></span>Admin</button>
+    <button type="button" class="bn-item active" id="bn-home" data-on-click="UI.go('home')"><span class="bn-ic"><i class="ph ph-house"></i></span>Today</button>
+    <button type="button" class="bn-item" id="bn-study" data-on-click="BN.tab('study')"><span class="bn-ic"><i class="ph ph-target"></i><span class="bn-dot" id="bn-resume-dot" hidden aria-hidden="true"></span></span>Study</button>
+    <button type="button" class="bn-item" id="bn-library" data-on-click="BN.tab('library')"><span class="bn-ic"><i class="ph ph-books"></i></span>Library</button>
+    <button type="button" class="bn-item" id="bn-progress" data-on-click="BN.tab('progress')"><span class="bn-ic"><i class="ph ph-chart-bar"></i><span id="bn-badge" style="display:none"></span></span>Progress</button>
+    <button type="button" class="bn-item" id="bn-settings" data-on-click="BN.tab('settings')"><span class="bn-ic"><i class="ph ph-gear"></i></span>Settings</button>
+    <button type="button" class="bn-item bn-admin" id="bn-admin" data-on-click="APP_SWITCH.toAdmin()" hidden><span class="bn-ic"><i class="ph ph-shield-check"></i></span>Admin</button>
   </nav>
 </div>
 
@@ -1280,7 +1280,7 @@
 </div>
 
 <div id="img-fullscreen" class="img-fullscreen" role="dialog" aria-modal="true" aria-label="Question image" data-on-click="IMGZOOM.close()">
-  <button class="close" aria-label="Close image" data-on-click="event.stopPropagation();IMGZOOM.close()"><i class="ph ph-x"></i></button>
+  <button type="button" class="close" aria-label="Close image" data-on-click="event.stopPropagation();IMGZOOM.close()"><i class="ph ph-x"></i></button>
   <img id="img-fullscreen-img" alt="" data-on-click="event.stopPropagation()">
 </div>
 
@@ -1288,7 +1288,7 @@
 
 <div class="mbg" id="mbg" role="dialog" aria-modal="true" aria-labelledby="mtitle" data-on-click="closeMod()">
   <div class="mbox" data-on-click="event.stopPropagation()">
-    <div class="mhd"><h3 id="mtitle">—</h3><button class="mcl" data-on-click="closeMod()" aria-label="Close"><i class="ph ph-x"></i></button></div>
+    <div class="mhd"><h3 id="mtitle">—</h3><button type="button" class="mcl" data-on-click="closeMod()" aria-label="Close"><i class="ph ph-x"></i></button></div>
     <div class="mbody" id="mbody"></div>
   </div>
 </div>
