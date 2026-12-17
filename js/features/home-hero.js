@@ -58,7 +58,7 @@ window.HOME_HERO = (function () {
       const p = S.prog || {};
       const total = Number(p.total) || 0;
       const correct = Number(p.correct) || 0;
-      if (!total) return null;
+      if (!total) return 0;
       return Math.round(correct / total * 100);
     } catch (e) { return null; }
   }
@@ -189,11 +189,11 @@ window.HOME_HERO = (function () {
     /* The numbers live in the tiles to the right, so the heading is not
        repeated as a sentence underneath it. */
     const stats = [];
-    if (streak) stats.push(stat(streak, T('day streak')));
+    stats.push(stat(streak, T('day streak')));
     if (acc !== null) stats.push(stat(acc + '%', T('accuracy')));
     try {
       const p = (S.prog || {});
-      if (p.total) stats.push(stat(p.total, T('questions answered')));
+      stats.push(stat(Number(p.total) || 0, T('questions answered')));
     } catch (e) { /* no progress yet */ }
 
     box.innerHTML =

@@ -5,7 +5,7 @@ window.BN = {
   _activeKey: null,
   /* Where a tab lands on the first tap. "More" has no single home screen, so it
      keeps opening its sheet. */
-  PRIMARY: { study: 'online', subjective: 'subj-qotd', progress: 'progress' },
+  PRIMARY: { study: 'online', library: 'library', progress: 'progress', settings: 'data' },
 
   /* Bottom bar: go straight to the tab's main screen. Tapping the tab you are
      already on opens its sheet, so every destination is still one tap away. */
@@ -53,7 +53,7 @@ window.BN = {
     };
     $('bn-sheet-grid').innerHTML = sec.sections.map(sc =>
       (sc.label ? '<div class="bn-sheet-lbl">' + esc(sc.label) + '</div>' : '') + sc.items.map(row).join('')
-    ).join('') + (key === 'more' ? adminCard : '');
+    ).join('') + (key === 'settings' ? adminCard : '');
 
     $('bn-sheet').classList.add('show');
     $('bn-sheet-backdrop').classList.add('show');

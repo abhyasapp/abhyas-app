@@ -328,11 +328,12 @@ const AUTH = {
       } catch (e) {
         console.warn('[AUTH.logout] pushNow did not complete in 1.5s — falling back to beacon:', e && e.message);
       }
-      if (!confirmed) PSYNC._beaconSync();
+      if (!confirmed) { try { PSYNC._beaconSync(); } catch (e) { window.warnCaught && window.warnCaught('js/core/auth.js', e); } }
     }
-    localStorage.removeItem(LS.USER);
-    localStorage.removeItem('abhyas_applock');     // a PIN belongs to the signed-in student
-    window.location.href = 'index.html';
+    try { localStorage.removeItem(LS.USER); } catch (e) { window.warnCaught && window.warnCaught('js/core/auth.js', e); }
+    try { localStorage.removeItem('abhyas_applock'); } catch (e) { window.warnCaught && window.warnCaught('js/core/auth.js', e); }     // a PIN belongs to the signed-in student
+    try { S.user = null; } catch (e) { window.warnCaught && window.warnCaught('js/core/auth.js', e); }
+    window.location.replace('index.html');
   },
 
   async logoutOtherDevices() {

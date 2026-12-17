@@ -18,15 +18,16 @@ function _updateNetBtn() {
   const effectivelyOnline = S.online && !S.forcedOffline;
   const btn = document.getElementById('net-mode-btn');
   if (btn) {
-    btn.innerHTML = `<i class="ph ${effectivelyOnline ? 'ph-wifi-high' : 'ph-wifi-slash'}"></i>`;
+    btn.innerHTML = `<i class="ph ${effectivelyOnline ? 'ph-wifi-high' : 'ph-wifi-slash'}" aria-hidden="true"></i><span class="tb-menu-label">${effectivelyOnline ? 'Online mode' : (S.forcedOffline ? 'Offline mode' : 'No connection')}</span>`;
     btn.title = effectivelyOnline ? 'Online mode — click to force offline'
               : S.forcedOffline ? 'Forced offline mode — click to go online'
               : 'Network offline — no connection';
     btn.setAttribute('aria-label', btn.title);
-    btn.style.color = effectivelyOnline ? 'var(--grn)' : 'var(--ros)';
-    btn.style.borderColor = effectivelyOnline ? 'rgba(34,197,94,.35)' : 'var(--bad-bd)';
-    btn.style.background = effectivelyOnline ? 'rgba(34,197,94,.08)' : 'var(--bad-bg)';
+    btn.style.color = '';
+    btn.style.borderColor = '';
+    btn.style.background = '';
     btn.classList.toggle('forced', S.forcedOffline);
+    btn.classList.toggle('is-offline', !effectivelyOnline);
     btn.setAttribute('aria-pressed', String(!!S.forcedOffline));
   }
 }

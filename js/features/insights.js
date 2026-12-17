@@ -56,7 +56,7 @@ window.INSIGHTS = {
     const W = 320, H = 110, p = 10, n = points.length;
     const x = i => p + (i / (n - 1)) * (W - p * 2), y = v => p + (1 - v / 100) * (H - p * 2);
     const path = points.map((pt, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(pt.pct).toFixed(1)).join(' ');
-    const dots = points.map((pt, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(pt.pct).toFixed(1)}" r="${i === n - 1 ? 4 : 2.5}" fill="${pt.pct >= 70 ? 'var(--grn)' : pt.pct >= 50 ? 'var(--amb)' : 'var(--ros)'}"><title>Session ${i + 1}: ${pt.pct}%${pt.at ? ' · ' + new Date(pt.at).toLocaleDateString() : ''}</title></circle>`).join('');
+    const dots = points.map((pt, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(pt.pct).toFixed(1)}" r="${i === n - 1 ? 4 : 2.5}" fill="${pt.pct >= 70 ? 'var(--grn)' : pt.pct >= 50 ? 'var(--amb)' : 'var(--ros)'}"><title>Session ${i + 1}: ${pt.pct}%${pt.at ? ' · ' + fmtDate(pt.at, { day: 'numeric', month: 'short' }) : ''}</title></circle>`).join('');
     const py = y(70).toFixed(1);
     return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Score trend: accuracy of your last ${n} sessions, dashed line at 70 percent target" style="overflow:visible">` +
       `<line x1="${p}" x2="${W - p}" y1="${py}" y2="${py}" stroke="var(--grn)" stroke-width=".8" stroke-dasharray="3 3" opacity=".6"></line>` +

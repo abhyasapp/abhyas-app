@@ -19,7 +19,7 @@ describe('Phone bottom bar', () => {
 
   it('opens a sheet for each tab, with rows the handler parser can run', () => {
     const tabs = p.ev(`
-      ['study', 'subjective', 'progress', 'more'].map(key => {
+      ['study', 'library', 'progress', 'settings', 'today'].map(key => {
         BN.open(key);
         const rows = [...document.querySelectorAll('#bn-sheet-grid .bn-sheet-item')];
         const handlers = rows.map(b => b.getAttribute('data-on-click') || '');
@@ -27,7 +27,7 @@ describe('Phone bottom bar', () => {
         return { key, rows: rows.length, handlers };
       })
     `);
-    expect(tabs.map(t => t.key)).toEqual(['study', 'subjective', 'progress', 'more']);
+    expect(tabs.map(t => t.key)).toEqual(['study', 'library', 'progress', 'settings', 'today']);
     tabs.forEach(t => {
       expect(t.rows).toBeGreaterThan(0);
       t.handlers.forEach(h => {
@@ -71,7 +71,7 @@ describe('Phone bottom bar', () => {
   it('the how-it-works row opens the tour from the Tools sheet', async () => {
     expect(p.ev(`typeof BN.tour`)).toBe('function');
     p.ev(`
-      BN.open('more');
+      BN.open('settings');
       const tourRow = [...document.querySelectorAll('#bn-sheet-grid .bn-sheet-item')]
         .find(b => b.getAttribute('data-on-click') === 'BN.tour()');
       tourRow.click();

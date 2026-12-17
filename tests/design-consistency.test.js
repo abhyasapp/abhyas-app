@@ -91,14 +91,22 @@ describe('the Written status grammar', () => {
 });
 
 describe('one header per screen', () => {
-  it('every view has a page header or its own documented hero', () => {
-    const views = [...html.matchAll(/<div class="view[^"]*" id="(view-[a-z-]+)">([\s\S]*?)(?=<div class="view|<\/main>)/g)];
-    expect(views.length).toBeGreaterThanOrEqual(14); // local->offline, timetable->sprint, studydocs/qna->library
+  it('every screen has one header: top-level views own one, panes share the host header', () => {
+    const views = [...html.matchAll(/<div class="(?:view|today-pane|study-pane|written-pane)[^"]*" id="(view-[a-z-]+)"[^>]*>([\s\S]*?)(?=<div class="(?:view|today-pane|study-pane|written-pane)|<\/main>)/g)];
+    expect(views.length).toBeGreaterThanOrEqual(14); // local->offline, timetable->sprint, studydocs/qna->library; Today and Study host their panes
+    const top = new Set(['view-home', 'view-online', 'view-library', 'view-wrong', 'view-progress', 'view-offline', 'view-data']);
     for (const [, id, body] of views) {
+      if (!top.has(id)) continue;
       const hasHeader = body.includes('class="pg-head"');
-      const ownHero = ['view-home', 'view-sprint'].includes(id);
+      const ownHero = id === 'view-home';
       expect(hasHeader || ownHero, id).toBe(true);
     }
+  });
+  it('Today and Study panes have no second page header', () => {
+    for (const head of ['sprint', 'weekly', 'subj-qotd', 'psycho', 'subj-exam', 'subj-list', 'subj-mine']) {
+      expect(html, head).not.toContain('data-head="' + head + '"');
+    }
+    expect(html).toContain('data-head="online"');
   });
   it('keeps inline layout styles out of the page', () => {
     const styles = html.match(/style="[^"]*"/g) || [];

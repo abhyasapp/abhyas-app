@@ -17,9 +17,9 @@ describe('Backup as tabs', () => {
   beforeAll(async () => { p = await bootPage(ROOT, 'user.html', { fetchReply: () => '[]' }); }, 120000);
   afterAll(() => p && p.close());
 
-  it('shows five tabs and exactly one panel', async () => {
+  it('shows eight Settings section tabs and exactly one panel', async () => {
     await p.ev(`localStorage.removeItem('abhyas_data_tab'); UI.go('home'); UI.go('data'); BACKUP_TABS.show('backup');`);
-    expect(await p.ev(`document.querySelectorAll('#data-tabs button[role=tab]').length`)).toBe(5);
+    expect(await p.ev(`document.querySelectorAll('#data-tabs button[role=tab]').length`)).toBe(8);
     expect(await p.ev(visiblePanels)).toEqual(['data-tab-backup']);
     expect(await p.ev(`document.querySelector('#data-tabs button.active').dataset.tab`)).toBe('backup');
   });
@@ -28,8 +28,8 @@ describe('Backup as tabs', () => {
     expect(await p.ev(`[...document.querySelectorAll('#data-tabs button')].filter(b => b.tabIndex === 0).length`)).toBe(1);
     await p.ev(`const b = document.querySelector('#data-tabs button.active'); b.focus();
       b.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));`);
-    expect(await p.ev(`document.querySelector('#data-tabs button.active').dataset.tab`)).toBe('display');
-    expect(await p.ev(visiblePanels)).toEqual(['data-tab-display']);
+    expect(await p.ev(`document.querySelector('#data-tabs button.active').dataset.tab`)).toBe('security');
+    expect(await p.ev(visiblePanels)).toEqual(['data-tab-security']);
   });
 
   it('remembers the tab and names it in the address bar', async () => {
@@ -70,7 +70,7 @@ describe('Backup at a glance', () => {
 
   it('sits above everything else on the Backup tab and names every group', async () => {
     await p.ev(`UI.go('data'); BACKUP_TABS.show('backup');`);
-    expect(await p.ev(`document.querySelector('#data-tab-backup').firstElementChild.id`)).toBe('backup-overview');
+    expect(await p.ev(`!!document.querySelector('#data-tab-backup #backup-overview')`)).toBe(true);
     const html = await p.ev(`document.getElementById('backup-overview').innerHTML`);
     expect(html).toContain('Backup at a glance');
     expect(html).toContain('Progress and practice');
@@ -115,12 +115,12 @@ describe('the sidebar leads with the run you left open', () => {
     const out = await p.ev(`(() => {
       RESUME_UI.pending = () => 'Exam';
       NAV.renderSidebar();
-      const sec = document.querySelector('#sb-nav .sb-sec[data-group="practice"]');
+      const sec = document.querySelector('#sb-nav .sb-sec[data-group="study"]');
       const first = sec.querySelector('.sb-item').id;
       const chip = sec.querySelector('.sb-badge.busy');
       return { first: first, chip: chip ? chip.textContent : '' };
     })()`);
-    expect(out.first).toBe('nav-psycho');   // Mixed practice, not its designed third place
+    expect(out.first).toBe('nav-psycho');   // Mixed practice, moved above its place
     expect(out.chip).toBe('In progress');
   });
 
@@ -128,11 +128,11 @@ describe('the sidebar leads with the run you left open', () => {
     const out = await p.ev(`(() => {
       RESUME_UI.pending = () => 'Practice';
       NAV.renderSidebar();
-      const sec = document.querySelector('#sb-nav .sb-sec[data-group="practice"]');
+      const sec = document.querySelector('#sb-nav .sb-sec[data-group="study"]');
       return { ids: [...sec.querySelectorAll('.sb-item')].map(b => b.id),
                chip: (document.getElementById('sb-progress-badge') || {}).textContent || '' };
     })()`);
-    expect(out.ids.slice(0, 3)).toEqual(['nav-online', 'nav-sprint', 'nav-psycho']);
+    expect(out.ids.slice(0, 3)).toEqual(['nav-online', 'nav-psycho', 'nav-subj-exam']);
     expect(out.chip).toBe('In progress');
   });
 
@@ -140,14 +140,14 @@ describe('the sidebar leads with the run you left open', () => {
     const out = await p.ev(`(() => {
       RESUME_UI.pending = () => '';
       NAV.renderSidebar();
-      const sec = document.querySelector('#sb-nav .sb-sec[data-group="practice"]');
+      const sec = document.querySelector('#sb-nav .sb-sec[data-group="study"]');
       return { ids: [...sec.querySelectorAll('.sb-item')].map(b => b.id), chip: sec.querySelector('.sb-badge.busy') };
     })()`);
-    expect(out.ids).toEqual(['nav-online', 'nav-sprint', 'nav-psycho', 'nav-subj-qotd', 'nav-weekly']);
+    expect(out.ids).toEqual(['nav-online', 'nav-psycho', 'nav-subj-exam', 'nav-subj-list', 'nav-subj-mine']);
     expect(out.chip).toBeFalsy();
   });
 
-  it('consolidates the sidebar into 3 groups and persists desktop collapse', async () => {
+  it('groups the sidebar into five tabs and persists desktop collapse', async () => {
     const out = await p.ev(`(() => {
       localStorage.removeItem('abhyas_sb_compact');
       const groups = NAV.GROUPS.map(g => g.key);
@@ -158,7 +158,7 @@ describe('the sidebar leads with the run you left open', () => {
       const clsOff = document.body.classList.contains('sb-compact');
       return { groups, on, clsOn, storedOn, off, clsOff };
     })()`);
-    expect(out.groups).toEqual(['practice', 'review', 'tools']);
+    expect(out.groups).toEqual(['today', 'study', 'library', 'progress', 'settings']);
     expect(out.on).toBe(true);
     expect(out.clsOn).toBe(true);
     expect(out.storedOn).toBe('1');

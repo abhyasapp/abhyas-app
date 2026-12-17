@@ -234,18 +234,224 @@ window.SETTINGS = (function () {
     renderStorage();
   }
 
-  function refresh() { renderDisplay(); renderStorage(); }
+  function refresh() { renderHome(); renderAccount(); renderPlan(); renderDisplay(); renderStorage(); }
 
-  if (typeof UI !== 'undefined' && UI.onEnter) UI.onEnter('data', refresh);
+  /* ── Settings home (Slice 1): one list of eight sections, values on the right ── */
+  const SECTIONS = [
+    { key: 'account', icon: 'ph-user-circle', tint: '', title: 'Account', sub: 'Profile, plan and sign in' },
+    { key: 'display', icon: 'ph-circle-half', tint: '', title: 'Appearance', sub: 'Theme, text size, language, motion' },
+    { key: 'plan', icon: 'ph-rocket', tint: '', title: 'Study plan and reminders', sub: 'Exam date, goal, daily caps, notifications' },
+    { key: 'storage', icon: 'ph-download-simple', tint: '', title: 'Offline and storage', sub: 'Saved PDFs, downloads, cache' },
+    { key: 'backup', icon: 'ph-cloud-check', tint: '', title: 'Backup and sync', sub: 'Account backup, Drive, export' },
+    { key: 'security', icon: 'ph-lock-key', tint: '', title: 'Security and privacy', sub: 'App lock, privacy, terms' },
+    { key: 'recover', icon: 'ph-lifebuoy', tint: '', title: 'Restore and reset', sub: 'Snapshots, reset progress, delete data' },
+    { key: 'help', icon: 'ph-question', tint: '', title: 'Help and about', sub: 'Tour, what\'s new, version, install' }
+  ];
+  const ALIAS = { appearance: 'display', offline: 'storage', sync: 'backup', data: 'backup', privacy: 'security', reset: 'recover', about: 'help', notifications: 'plan' };
+
+  function sectionValue(key) {
+    if (key === 'account') return '';
+    if (key === 'display') {
+      const m = themeMode();
+      return m === 'auto' ? T('Automatic') : (m === 'dark' ? T('Dark') : T('Light'));
+    }
+    if (key === 'plan') {
+      const g = (typeof PROG !== 'undefined' && PROG.weeklyGoal) ? PROG.weeklyGoal() : 140;
+      return g + ' ' + T('questions');
+    }
+    if (key === 'storage') {
+      let st = { count: 0, bytes: 0 };
+      try { if (typeof STUDYDOCS !== 'undefined' && STUDYDOCS.cacheStats) st = STUDYDOCS.cacheStats(); } catch (e) { /* not loaded */ }
+      return st.count ? T('{n} PDFs', { n: st.count }) : T('On this device');
+    }
+    if (key === 'backup') {
+      try {
+        if (typeof PSYNC !== 'undefined' && PSYNC.lastSync && PSYNC.lastSync()) return T('Backed up');
+      } catch (e) { /* ignore */ }
+      return T('Not backed up yet');
+    }
+    if (key === 'security') {
+      const ls = $('lock-state');
+      const on = ls && /on|चालु/i.test(ls.textContent || '');
+      return on ? T('App lock on') : T('App lock off');
+    }
+    if (key === 'recover') {
+      const n = (typeof S !== 'undefined' && Array.isArray(S.prog && S.prog.sessions)) ? S.prog.sessions.length : 0;
+      return T('{n} sessions', { n });
+    }
+    if (key === 'help') {
+      const v = $('set-app-version');
+      return v && v.textContent ? 'v' + v.textContent : T('Guide and info');
+    }
+    return '';
+  }
+
+  function renderHome() {
+    const list = $('set-list');
+    if (!list) return;
+    const prof = $('set-profile');
+    const u = (typeof S !== 'undefined' && S.user) ? S.user : {};
+    const nm = u.name || u.username || T('Student');
+    if (prof) {
+      prof.innerHTML =
+        '<span class="set-avatar" aria-hidden="true">' + E(String(nm).slice(0, 1).toUpperCase()) + '</span>' +
+        '<span class="set-account-main"><span class="set-account-name">' + E(nm) + '</span>' +
+        '<span class="set-account-sub">' + E(u.email || u.username || T('Signed in')) + '</span></span>';
+    }
+    list.innerHTML = '<div class="list-group">' + SECTIONS.map(s =>
+      '<button type="button" class="list-row" data-section="' + s.key + '" data-on-click="SETTINGS.open(\'' + s.key + '\')">' +
+        '<span class="lr-ic ' + s.tint + '"><i class="ph ' + s.icon + '" aria-hidden="true"></i></span>' +
+        '<span class="lr-main"><span class="lr-title">' + E(T(s.title)) + '</span>' +
+        '<span class="lr-sub">' + E(T(s.sub)) + '</span></span>' +
+        '<span class="lr-val" id="set-val-' + s.key + '">' + E(sectionValue(s.key)) + '</span>' +
+        '<i class="ph ph-caret-right lr-chev" aria-hidden="true"></i>' +
+      '</button>').join('') + '</div>';
+    const q = ($('set-search') || {}).value || '';
+    if (q) filter(q);
+  }
+
+  function filter(q) {
+    const list = $('set-list');
+    if (!list) return;
+    const needle = String(q || '').trim().toLowerCase();
+    let shown = 0;
+    list.querySelectorAll('.list-row').forEach(b => {
+      const hit = !needle || b.textContent.toLowerCase().includes(needle);
+      b.hidden = !hit;
+      if (hit) shown++;
+    });
+    const empty = $('set-empty');
+    if (empty) empty.hidden = shown > 0;
+  }
+
+  function openLayout(key) {
+    const lay = $('set-layout');
+    if (!lay) return;
+    lay.classList.add('set-open');
+    lay.dataset.section = key || '';
+    const main = $('main');
+    if (main) main.scrollTop = 0;
+    window.scrollTo(0, 0);
+  }
+
+  function open(key) {
+    const k = ALIAS[key] || key;
+    openLayout(k);
+    if (typeof BACKUP_TABS !== 'undefined' && BACKUP_TABS.show) BACKUP_TABS.show(k);
+    else renderSection(k);
+  }
+
+  function back() {
+    const lay = $('set-layout');
+    if (lay) lay.classList.remove('set-open');
+    try { if (typeof UI !== 'undefined' && UI.cur === 'data' && history.replaceState) history.replaceState(history.state, '', '#data'); } catch (e) { /* ignore */ }
+    renderHome();
+    const first = document.querySelector('#set-list .list-row');
+    if (first && first.focus) first.focus();
+  }
+
+  function renderSection(k) {
+    if (k === 'account') renderAccount();
+    else if (k === 'display') renderDisplay();
+    else if (k === 'plan') renderPlan();
+    else if (k === 'storage') renderStorage();
+    else if (k === 'recover' && typeof RECOVER !== 'undefined' && RECOVER.render) RECOVER.render();
+  }
+
+  function renderAccount() {
+    const box = $('set-account-body');
+    if (!box) return;
+    const u = (typeof S !== 'undefined' && S.user) ? S.user : {};
+    const nm = u.name || u.username || T('Student');
+    const em = u.email || u.username || '—';
+    const plan = (typeof ACCESS !== 'undefined' && ACCESS.label) ? ACCESS.label() : (u.plan || T('Free trial'));
+    box.innerHTML =
+      row(T('Name'), '', '<span class="t-callout">' + E(nm) + '</span>') +
+      row(T('Email'), '', '<span class="t-callout">' + E(em) + '</span>') +
+      row(T('Plan'), '', '<span class="t-callout">' + E(plan) + '</span>');
+    const admin = $('set-admin-btn');
+    const bnAdmin = $('bn-admin');
+    if (admin && bnAdmin) admin.hidden = !!bnAdmin.hidden;
+  }
+
+  function renderPlan() {
+    const box = $('set-plan-list');
+    if (!box) return;
+    let exam = '';
+    try { exam = localStorage.getItem('abhyas_exam_date') || ''; } catch (e) { /* ignore */ }
+    const examTxt = exam ? (typeof fmtDate === 'function' ? fmtDate(exam, { day: 'numeric', month: 'short', year: 'numeric' }) : exam) : T('Not set');
+    const goals = (typeof PROG !== 'undefined' && PROG._goalChoices) ? PROG._goalChoices : [70, 140, 210, 350, 500];
+    const cur = (typeof PROG !== 'undefined' && PROG.weeklyGoal) ? PROG.weeklyGoal() : 140;
+    const remOn = !!(typeof S !== 'undefined' && S.tt && S.tt.reminders && S.tt.reminders.enabled);
+    const nSess = (typeof S !== 'undefined' && S.tt && Array.isArray(S.tt.sessions)) ? S.tt.sessions.length : 0;
+    box.innerHTML =
+      '<button type="button" class="list-row" data-on-click="SPRINT.examDialog()">' +
+        '<span class="lr-ic is-blue"><i class="ph ph-calendar" aria-hidden="true"></i></span>' +
+        '<span class="lr-main"><span class="lr-title">' + E(T('Exam date')) + '</span>' +
+        '<span class="lr-sub">' + E(T('Shortens the plan to finish before it')) + '</span></span>' +
+        '<span class="lr-val">' + E(examTxt) + '</span><i class="ph ph-caret-right lr-chev"></i></button>' +
+      '<div class="list-row"><span class="lr-ic"><i class="ph ph-flag" aria-hidden="true"></i></span>' +
+        '<span class="lr-main"><span class="lr-title">' + E(T('Weekly goal')) + '</span>' +
+        '<span class="lr-sub">' + E(T('Questions you aim to answer each week')) + '</span></span>' +
+        '<select id="set-weekly-goal" class="input input-sm" aria-label="' + E(T('Weekly goal')) + '" data-on-change="SETTINGS.weeklyGoal(this.value)">' +
+        goals.map(n => '<option value="' + n + '"' + (n === cur ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></div>' +
+      '<button type="button" class="list-row" data-on-click="SETTINGS.openTimetable()">' +
+        '<span class="lr-ic is-violet"><i class="ph ph-calendar-blank" aria-hidden="true"></i></span>' +
+        '<span class="lr-main"><span class="lr-title">' + E(T('Study timetable')) + '</span>' +
+        '<span class="lr-sub">' + E(T('Sessions, study days and calendar export')) + '</span></span>' +
+        '<span class="lr-val">' + E(T('{n} sessions', { n: nSess })) + '</span><i class="ph ph-caret-right lr-chev"></i></button>' +
+      '<div class="list-row"><span class="lr-ic is-amber"><i class="ph ph-bell" aria-hidden="true"></i></span>' +
+        '<span class="lr-main"><span class="lr-title">' + E(T('Session reminders')) + '</span>' +
+        '<span class="lr-sub">' + E(T('A nudge just before each study session')) + '</span></span>' +
+        '<button type="button" class="set-switch" role="switch" aria-checked="' + remOn + '" aria-label="' + E(T('Session reminders')) + '" data-on-click="SETTINGS.toggleReminders()"></button></div>';
+  }
+
+  function weeklyGoal(v) {
+    if (typeof PROG !== 'undefined' && PROG.setWeeklyGoal) PROG.setWeeklyGoal(v);
+    renderPlan(); renderHome();
+  }
+  function openTimetable() {
+    if (typeof UI !== 'undefined') UI.go('sprint');
+    setTimeout(() => { try { if (typeof SPRINT_TABS !== 'undefined') SPRINT_TABS.show('timetable'); } catch (e) { /* ignore */ } }, 80);
+  }
+  function openPlan() {
+    if (typeof UI !== 'undefined') UI.go('sprint');
+    setTimeout(() => { try { if (typeof SPRINT_TABS !== 'undefined') SPRINT_TABS.show('reports'); } catch (e) { /* ignore */ } }, 80);
+  }
+  function toggleReminders() {
+    if (typeof TT === 'undefined' || !TT.toggleReminders) return;
+    const cur = !!(typeof S !== 'undefined' && S.tt && S.tt.reminders && S.tt.reminders.enabled);
+    try { TT.toggleReminders(!cur); } catch (e) { window.warnCaught && window.warnCaught('js/features/settings-ui.js', e); }
+    setTimeout(() => { renderPlan(); renderHome(); }, 120);
+  }
+
+  /* Back-compat wrapper: BACKUP_TABS.show(...) also opens the detail page. */
+  if (typeof window.BACKUP_TABS !== 'undefined' && !window.BACKUP_TABS.__setWrapped) {
+    const origShow = window.BACKUP_TABS.show;
+    window.BACKUP_TABS.show = function (name) {
+      const k = ALIAS[name] || name;
+      const r = origShow(k);
+      openLayout(k);
+      return r;
+    };
+    window.BACKUP_TABS.__setWrapped = true;
+  }
+
+  if (typeof UI !== 'undefined' && UI.onEnter) UI.onEnter('data', () => {
+    const lay = $('set-layout');
+    if (lay) lay.classList.remove('set-open');
+    refresh();
+  });
   /* Re-draw labels when the language changes while this screen is open. */
   document.addEventListener('abhyas:lang', refresh);
 
   return {
-    refresh, renderDisplay, renderStorage, protect, removeDownloads, toggleMotion, toggleQMeta,
-    downloadAll, refreshQuestions, cleanup,
+    refresh, renderHome, renderAccount, renderPlan, renderDisplay, renderStorage, filter,
+    open, back, openLayout, openPlan, openTimetable, toggleReminders, weeklyGoal,
+    protect, removeDownloads, toggleMotion, toggleQMeta, downloadAll, refreshQuestions, cleanup,
     theme: setTheme,
-    textSize(v) { if (typeof FONT !== 'undefined') { FONT.set(Number(v)); renderDisplay(); } },
+    textSize(v) { if (typeof FONT !== 'undefined') { FONT.set(Number(v)); renderDisplay(); renderHome(); } },
     language(l) { if (typeof I18N !== 'undefined') { I18N.setLang(l); } refresh(); },
-    toggleFocus() { if (typeof FOCUSMODE !== 'undefined') { FOCUSMODE.toggle(); renderDisplay(); } }
+    toggleFocus() { if (typeof FOCUSMODE !== 'undefined') { FOCUSMODE.toggle(); renderDisplay(); renderHome(); } }
   };
 })();

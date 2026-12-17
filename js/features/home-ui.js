@@ -661,15 +661,14 @@ window.DAILY_LOOP = (function () {
     const pct = Math.round((doneCount / list.length) * 100);
     const nextIdx = list.findIndex(s => !s.done);
     const nextStep = nextIdx >= 0 ? list[nextIdx] : null;
+    const allDone = doneCount === list.length;
 
     box.innerHTML =
-      '<section class="card dloop-card" aria-labelledby="dloop-h">' +
+      '<section class="card dloop-card' + (allDone ? ' is-done' : '') + '" aria-labelledby="dloop-h">' +
         '<div class="dloop-hd">' +
           '<div>' +
             '<h2 id="dloop-h"><i class="ph ph-path" aria-hidden="true"></i> <span>Daily study loop</span></h2>' +
-            '<p class="t-foot dloop-sub">' +
-              (nextStep ? ('Next: <b>' + esc(nextStep.title) + '</b>') : 'All four targets complete for today.') +
-            '</p>' +
+            (allDone ? '' : '<p class="t-foot dloop-sub">Today\u2019s four targets</p>') +
           '</div>' +
           '<span class="dloop-count">' + doneCount + ' / ' + list.length + ' done</span>' +
         '</div>' +
@@ -679,7 +678,7 @@ window.DAILY_LOOP = (function () {
             const isNext = idx === nextIdx;
             return '<li class="dloop-row' + (s.done ? ' is-done' : isNext ? ' is-next' : '') + '">' +
               '<span class="dloop-num" aria-hidden="true">' +
-                (s.done ? '<i class="ph ph-check-circle"></i>' : String(idx + 1)) +
+                (s.done ? '<i class="ph ph-check" aria-hidden="true"></i>' : String(idx + 1)) +
               '</span>' +
               '<div class="dloop-info">' +
                 '<div class="dloop-title">' + esc(s.title) + '</div>' +
@@ -687,11 +686,12 @@ window.DAILY_LOOP = (function () {
               '</div>' +
               (s.done
                 ? '<span class="dloop-done-lbl"><i class="ph ph-check" aria-hidden="true"></i> Done</span>'
-                : '<button type="button" class="btn btn-sm ' + (isNext ? 'btn-solid' : 'btn-quiet') + '" data-on-click="' + s.go + '">' + esc(s.cta) + '</button>') +
+                : '<button type="button" class="btn btn-sm ' + (isNext ? 'dloop-cta' : 'btn-quiet') + '" data-on-click="' + s.go + '">' + esc(s.cta) + '</button>') +
             '</li>';
           }).join('') +
         '</ol>' +
-      '</section>';
+        (allDone ? '<p class="dloop-done">All four targets complete for today. <a class="quiet-btn" href="#progress/accuracy">See progress</a></p>' : '') +
+        '</section>';
   }
 
   document.addEventListener('abhyas:progress', render);

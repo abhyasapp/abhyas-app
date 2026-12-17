@@ -58,15 +58,18 @@
   --danger-ring:0 0 0 3px rgba(178,48,41,.16);
   --card-hover-border:rgba(21,32,26,.15);
   /* fonts */
-  --font:'Inter',-apple-system,BlinkMacSystemFont,'SF Pro Text',system-ui,sans-serif;
-  --mono:'JetBrains Mono',ui-monospace,'SF Mono',monospace;
+  --font:-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter',system-ui,sans-serif;
+  --mono:'SF Mono',ui-monospace,'JetBrains Mono',monospace;
   /* type scale */
   --fs-hero:1.5rem;
+  --fs-large:1.75rem;
+  --fs-title:1.25rem;
   --fs-t1:1.1875rem;
   --fs-t2:1.0625rem;
   --fs-t3:.9375rem;
-  --fs-body:.875rem;
-  --fs-callout:.8125rem;
+  --fs-row:1rem;
+  --fs-body:.9375rem;
+  --fs-callout:.875rem;
   --fs-foot:.75rem;
   --fs-cap:.6875rem;
   --fs-sect:.6875rem;
@@ -95,9 +98,18 @@
   --halo-accent:rgba(30,122,76,.10);
   /* motion */
   --dur-fast:150ms; --dur-base:220ms; --dur-slow:320ms;
+  --dur-push:320ms; --ease-push:cubic-bezier(.32,.72,0,1);
+  --dur-pop:260ms;  --ease-pop:cubic-bezier(.34,1.4,.64,1);
   --ease:cubic-bezier(.4,0,.2,1);
   --ease-out:cubic-bezier(0,0,.2,1);
   --ease-spring:cubic-bezier(.32,1.35,.5,1);
+  /* iOS-style translucent bars and sheets */
+  --bar-bg:color-mix(in srgb,var(--bg) 82%,transparent);
+  --bar-blur:saturate(1.6) blur(18px);
+  --bar-line:var(--sep);
+  --sheet-bg:var(--surface);
+  --backdrop:var(--scrim);
+  --press-tint:color-mix(in srgb,var(--ink) 6%,transparent);
   /* layout */
   --rail-w:236px; --topbar-h:52px; --tabbar-h:60px; --content-max:1080px;
   --safe-b:env(safe-area-inset-bottom,0px);
@@ -108,6 +120,8 @@
   --gutter:16px;
   --gutter-row:var(--sp-3);
   --tap-min:44px;
+  --r-ios-card:20px;
+  --r-ios-control:14px;
   --content-measure:68ch;
   --card-pad:var(--sp-4);
   --card-gap:var(--sp-3);
@@ -176,6 +190,11 @@
    froze to light-theme values and dark mode inherited them (e.g. text #556059 on #121829, 2.7:1).
    Re-declaring them under .dark makes them resolve against the dark tokens. */
 .dark{
+  --bar-bg:color-mix(in srgb,var(--bg) 78%,transparent);
+  --bar-line:var(--sep);
+  --sheet-bg:var(--surface-2);
+  --backdrop:var(--scrim);
+  --press-tint:color-mix(in srgb,var(--ink) 10%,transparent);
   --amb:var(--accent);       --amb2:var(--accent-pressed);
   --neon:var(--accent);
   --b0:var(--hairline);      --b1:var(--sep);        --bd:var(--sep);

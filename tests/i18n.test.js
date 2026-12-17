@@ -88,7 +88,7 @@ describe('language switch (user.html)', () => {
     p.ev(`I18N.setLang('ne', { silent: true })`);
 
     expect(p.ev(`document.querySelector('#nav-online').textContent.trim()`)).toBe('अध्याय');
-    expect(p.ev(`document.querySelector('#nav-home').textContent.trim()`)).toBe('गृहपृष्ठ');
+    expect(p.ev(`document.querySelector('#nav-home').textContent.trim()`)).toBe('आज');
 
     p.ev(`S.wr = []; S.prog = S.prog || {};
           S.prog.sessions = [{ chapter: 'Chapter one', at: Date.now(), total: 4, durationSec: 120 }];

@@ -79,8 +79,9 @@ const bundle = parts.join('\n');
    Raised from 1335 -> 1345 KB for 3-page GK/IQ/Tech Daily Paper navigation, Gandaki Paper I weighted readiness + negative-marking projection, unified Study Library/Reset center, and adaptive weak-chapter prioritization (~1339 KB measured).
    Raised from 1345 -> 1370 KB for Quick Rough Pad (canvas + scratchpad), expanded exam shortcuts, topic-wise result analytics + review search, live Sync Diagnostics drawer, and expanded NE translations (~1359 KB measured).
    Raised from 1370 -> 1395 KB for Objective Q&A packs, Subjective Group A–D + inline PDF JSON answer decoding, and Trial vs Paid ACCESS_GATE controls (~1389 KB measured).
-   Raised from 1395 -> 1410 KB for v3.12 Koshi/Sangh/Gandaki readiness tracks, -0.2 simulator, formula matching, 4-tag SRS, subjective rubric, PDF zoom/dark contrast, and NE translations (~1397 KB measured). */
-const BUDGET_KB = 1410;
+   Raised from 1395 -> 1410 KB for v3.12 Koshi/Sangh/Gandaki readiness tracks, -0.2 simulator, formula matching, 4-tag SRS, subjective rubric, PDF zoom/dark contrast, and NE translations (~1397 KB measured).
+   Raised from 1410 -> 1490 KB for Batch 1/2 UI/UX work: tutorial rewrite, empty states, library unified search, PDF bookmarks, weekly goal and share card, Insights labels, and the matching Nepali lines (~1462 KB measured). Leaves room for the Settings home shell. */
+const BUDGET_KB = 1490;
 const bundleKb = Buffer.byteLength(bundle) / 1024;
 if (bundleKb > BUDGET_KB) {
   throw new Error('build-dist: js/bundle.js is ' + bundleKb.toFixed(0) + ' KB, over the ' + BUDGET_KB +

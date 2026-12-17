@@ -12,10 +12,22 @@
     });
     const b = document.getElementById(NAV.tabForView(v));
     if (b) { b.classList.add('active'); b.setAttribute('aria-current', 'page'); }
+    /* Inner tab bars follow the active pane. */
+    syncInnerTabs('#today-tabs', { home: 'today', sprint: 'plan', 'subj-qotd': 'daily', weekly: 'weekly' }[v]);
+    syncInnerTabs('#study-tabs', { online: 'online', psycho: 'psycho', 'subj-exam': 'subj-exam', 'subj-list': 'written', 'subj-mine': 'written' }[v]);
+    syncInnerTabs('#written-tabs', { 'subj-list': 'list', 'subj-mine': 'mine' }[v]);
+  }
+  function syncInnerTabs(sel, key) {
+    document.querySelectorAll(sel + ' button').forEach(btn => {
+      const on = btn.dataset.tab === key;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-selected', on ? 'true' : 'false');
+      btn.tabIndex = on ? 0 : -1;
+    });
   }
   
   function _setAdminVisible(v) {
-    ['tb-admin-btn', 'sb-admin-promo', 'bn-admin'].forEach(id => {
+    ['tb-admin-btn', 'sb-admin-promo', 'bn-admin', 'set-admin-btn'].forEach(id => {
       const el = document.getElementById(id);
       if (el) el.hidden = !v;
     });
@@ -78,6 +90,29 @@
   
   UI.onLeave('subj-qotd', () => { try { if (typeof HOURLY !== 'undefined') HOURLY.unmount(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); } });
   UI.onLeave('sprint', () => { try { if (typeof TT !== 'undefined' && TT._clockTimer) { clearInterval(TT._clockTimer); TT._clockTimer = null; } } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); } });
+
+  /* ── Inner tab bars: arrow keys move between their panes ── */
+  function wireBarKeys(barId) {
+    const bar = document.getElementById(barId);
+    if (!bar) return;
+    bar.addEventListener('keydown', e => {
+      const btns = [...bar.querySelectorAll('button[role=tab]')];
+      const i = btns.indexOf(document.activeElement);
+      if (i < 0) return;
+      let next = -1;
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % btns.length;
+      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + btns.length) % btns.length;
+      else if (e.key === 'Home') next = 0;
+      else if (e.key === 'End') next = btns.length - 1;
+      if (next < 0) return;
+      e.preventDefault();
+      btns[next].click();
+      /* The router moves focus to <main> after a screen change; put the tab
+         stop back on the tab the keyboard user just chose. */
+      setTimeout(() => { try { if (document.contains(btns[next])) btns[next].focus(); } catch (err) { /* ignore */ } }, 120);
+    });
+  }
+  ['today-tabs', 'study-tabs', 'written-tabs'].forEach(wireBarKeys);
 
   /* ── Touch swipe to open the sidebar ── */
   let _tx = 0, _ty = 0;
@@ -247,8 +282,12 @@
       if (btn) btn.focus();
     });
     if (typeof UI !== 'undefined' && UI.onEnter) UI.onEnter(cfg.view, () => {
-      if (UI.hashTab && TABS.indexOf(UI.hashTab) !== -1) show(wanted());
+      const fromHash = !!(UI.hashTab && TABS.indexOf(UI.hashTab) !== -1);
+      if (fromHash) show(wanted());
       else setTimeout(() => show(wanted()), 80);
+      if (fromHash && cfg.view === 'data' && typeof SETTINGS !== 'undefined' && SETTINGS.openLayout) {
+        setTimeout(() => { try { SETTINGS.openLayout(current()); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); } }, 0);
+      }
     });
     return { show, current, wanted };
   }
@@ -306,27 +345,30 @@
          accordions nobody could compare) ── */
   (function backupTabs() {
     const P = tabStrip({
-      bar: 'data-tabs', panel: 'data-tab-', tabs: ['backup', 'display', 'storage', 'recover', 'security'],
+      bar: 'data-tabs', panel: 'data-tab-', tabs: ['account', 'display', 'plan', 'storage', 'backup', 'security', 'recover', 'help'],
       key: 'abhyas_data_tab', view: 'data', hash: 'backup',
       onShow(name) {
+        if (name === 'account' && typeof SETTINGS !== 'undefined' && SETTINGS.renderAccount) SETTINGS.renderAccount();
         if (name === 'backup') {
           if (typeof BACKUP_OVERVIEW !== 'undefined' && BACKUP_OVERVIEW.render) BACKUP_OVERVIEW.render();
           if (typeof CLOUD_UI !== 'undefined' && CLOUD_UI.render) CLOUD_UI.render();
         }
         if (name === 'display' && typeof SETTINGS !== 'undefined' && SETTINGS.renderDisplay) SETTINGS.renderDisplay();
+        if (name === 'plan' && typeof SETTINGS !== 'undefined' && SETTINGS.renderPlan) SETTINGS.renderPlan();
         if (name === 'storage' && typeof SETTINGS !== 'undefined' && SETTINGS.renderStorage) SETTINGS.renderStorage();
         if (name === 'recover' && typeof RECOVER !== 'undefined' && RECOVER.render) RECOVER.render();
-        if (name === 'security') {
+        if (name === 'security' && typeof APPLOCK !== 'undefined' && APPLOCK.renderSettings) APPLOCK.renderSettings();
+        if (name === 'help') {
           if (typeof WHATS_NEW !== 'undefined' && WHATS_NEW.render) WHATS_NEW.render();
-          if (typeof APPLOCK !== 'undefined' && APPLOCK.renderSettings) APPLOCK.renderSettings();
           if (typeof PUSH !== 'undefined' && PUSH.refreshButtonUI) PUSH.refreshButtonUI();
           if (typeof ChapterDataStatus !== 'undefined' && ChapterDataStatus.render) ChapterDataStatus.render();
         }
       }
     });
     if (!P) return;
+    const LEGACY = { appearance: 'display', offline: 'storage', sync: 'backup', data: 'backup', privacy: 'security', reset: 'recover', about: 'help', notifications: 'plan' };
     window.BACKUP_TABS = {
-      show: (name) => P.show(name, { write: true }),
+      show: (name) => P.show(LEGACY[name] || name, { write: true }),
       current: P.current
     };
     P.show(P.wanted());
@@ -516,4 +558,85 @@
     }
   });
   setTimeout(() => { try { _refreshHints(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', e); } }, 800);
+
+  /* ── Shell polish (Slice 2): scroll-edge hairline, pull to refresh, sheet drag ── */
+  (function shellPolish() {
+    /* Top bar gets a hairline once the page scrolls under it. */
+    let sTick = false;
+    function paintScroll() {
+      sTick = false;
+      const tb = document.getElementById('tb');
+      if (!tb) return;
+      const y = window.scrollY || (document.getElementById('main') && document.getElementById('main').scrollTop) || 0;
+      tb.classList.toggle('scrolled', y > 6);
+    }
+    function onScroll() { if (!sTick) { sTick = true; requestAnimationFrame(paintScroll); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const mainScroll = document.getElementById('main');
+    if (mainScroll) mainScroll.addEventListener('scroll', onScroll, { passive: true });
+    paintScroll();
+
+    /* Pull to refresh on Today and Progress (phone touch only). */
+    let py = 0, pulling = false;
+    const reduced = () => { try { return document.documentElement.classList.contains('reduce-motion') || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) { return false; } };
+    function ptrChip(show, txt) {
+      let el = document.getElementById('ptr-chip');
+      if (!el && show) {
+        el = document.createElement('div'); el.id = 'ptr-chip'; el.className = 'ptr-chip'; el.setAttribute('role', 'status');
+        document.body.appendChild(el);
+      }
+      if (!el) return;
+      if (!show) { el.remove(); return; }
+      el.textContent = txt;
+    }
+    document.addEventListener('touchstart', e => {
+      if (reduced() || !e.touches || e.touches.length !== 1) { pulling = false; return; }
+      const cur = (typeof UI !== 'undefined') ? UI.cur : '';
+      const y = window.scrollY || (mainScroll && mainScroll.scrollTop) || 0;
+      pulling = (cur === 'home' || cur === 'progress') && y <= 0;
+      py = e.touches[0].clientY;
+    }, { passive: true });
+    document.addEventListener('touchmove', e => {
+      if (!pulling || !e.touches) return;
+      const dy = e.touches[0].clientY - py;
+      if (dy > 12) ptrChip(true, dy > 64 ? 'Release to refresh' : 'Pull to refresh');
+    }, { passive: true });
+    document.addEventListener('touchend', e => {
+      if (!pulling) return;
+      pulling = false;
+      const dy = (e.changedTouches && e.changedTouches[0] ? e.changedTouches[0].clientY : py) - py;
+      ptrChip(false);
+      if (dy > 64 && typeof REFRESH !== 'undefined' && REFRESH.run) {
+        try { REFRESH.run(); } catch (err) { window.warnCaught && window.warnCaught('js/features/shell-hooks.js', err); }
+      }
+    }, { passive: true });
+
+    /* Drag the bottom sheet down to close (handled by pointer events, mouse works too). */
+    const sheet = document.getElementById('bn-sheet');
+    if (sheet) {
+      let sy = 0, drag = false;
+      const start = e => {
+        if (!sheet.classList.contains('show') || reduced()) return;
+        if (e.target && e.target.closest && e.target.closest('button,input,select,a')) return;
+        drag = true; sy = e.clientY; sheet.style.transition = 'none';
+      };
+      const move = e => {
+        if (!drag) return;
+        const dy = Math.max(0, e.clientY - sy);
+        sheet.style.transform = 'translateY(' + dy + 'px)';
+      };
+      const end = e => {
+        if (!drag) return;
+        drag = false;
+        const dy = Math.max(0, (e.clientY || sy) - sy);
+        sheet.style.transition = '';
+        sheet.style.transform = '';
+        if (dy > 80 && typeof BN !== 'undefined' && BN.close) BN.close();
+      };
+      sheet.addEventListener('pointerdown', start);
+      sheet.addEventListener('pointermove', move);
+      sheet.addEventListener('pointerup', end);
+      sheet.addEventListener('pointercancel', end);
+    }
+  })();
 })();

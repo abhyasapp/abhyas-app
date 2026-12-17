@@ -3,7 +3,15 @@
 
 const UI = {
   cur: 'home',
-  ALIAS: { 'subjective': 'subj-qotd', 'hourly': 'subj-qotd', 'daily': 'subj-qotd', 'heatmap': 'progress', 'server-progress': 'progress', 'local': 'offline', 'timetable': 'sprint', 'studydocs': 'library', 'qna': 'library', 'pdfs': 'library', 'obj-qna': 'library', 'objective-qna': 'library' },
+  ALIAS: {     'subjective': 'subj-qotd', 'hourly': 'subj-qotd', 'daily': 'subj-qotd', 'heatmap': 'progress', 'server-progress': 'progress', 'local': 'offline', 'timetable': 'sprint', 'studydocs': 'library', 'qna': 'library', 'pdfs': 'library', 'obj-qna': 'library', 'objective-qna': 'library', 'settings': 'data' },
+  /* Slice 3: these screens are panes of Today. Their logical view names stay
+     the same so links, hooks, tests and saved state keep working; the DOM
+     host is always #view-home. */
+  TODAY_PANES: { home: 'today-pane-home', sprint: 'view-sprint', weekly: 'view-weekly', 'subj-qotd': 'view-subj-qotd' },
+  /* Slice 4: Study tabs (Chapters, Mixed practice, Full paper, Written) share
+     the #view-online host. Logical view names stay the same. */
+  STUDY_PANES: { online: 'study-pane-online', psycho: 'view-psycho', 'subj-exam': 'view-subj-exam', 'subj-list': 'study-pane-written', 'subj-mine': 'study-pane-written' },
+  STUDY_SUBPANES: { 'subj-list': 'view-subj-list', 'subj-mine': 'view-subj-mine' },
   /* The tab a deep link such as #progress/coverage asked for. */
   hashTab: '',
   _enter: {},
@@ -126,13 +134,30 @@ const UI = {
       });
     }
 
-    // 2. Hide all views and show the new one
+    // 2. Hide all views and show the new one. Today's four logical screens
+    //    (home, sprint, weekly, subj-qotd) share #view-home and switch panes.
     const qw = document.getElementById('quiz-wrap');
     if (qw) qw.style.display = 'none';
-    
+    const todayPane = UI.TODAY_PANES[v] || '';
+    const studyPane = UI.STUDY_PANES[v] || '';
+    const host = todayPane ? 'home' : (studyPane ? 'online' : v);
     document.querySelectorAll('.view').forEach(e => e.classList.remove('on'));
-    const el = document.getElementById('view-' + v);
+    const el = document.getElementById('view-' + host);
     if (el) el.classList.add('on');
+    document.querySelectorAll('.today-pane').forEach(p => p.classList.remove('on'));
+    if (todayPane) {
+      const pane = document.getElementById(todayPane);
+      if (pane) pane.classList.add('on');
+    }
+    document.querySelectorAll('.study-pane').forEach(p => p.classList.remove('on'));
+    document.querySelectorAll('.written-pane').forEach(p => p.classList.remove('on'));
+    if (studyPane) {
+      const pane = document.getElementById(studyPane);
+      if (pane) pane.classList.add('on');
+      const subId = UI.STUDY_SUBPANES[v];
+      const sub = subId ? document.getElementById(subId) : null;
+      if (sub) sub.classList.add('on');
+    }
     
     // 3. Update sidebar active state. aria-current is what a screen reader
     // announces; the colour alone is not enough.
@@ -219,17 +244,18 @@ const UI = {
     subjective: 'subj-qotd', hourly: 'subj-qotd', daily: 'subj-qotd',
     weak: 'wrong', favourites: 'library', saved: 'library', notes: 'library', bookmarks: 'library',
     studydocs: 'library', pdfs: 'library', qna: 'library', worked: 'library', 'obj-qna': 'library', 'objective-qna': 'library',
-    /* The page is called Backup everywhere a student sees it; #backup/storage
-       is what a link should say. */
-    backup: 'data'
+    /* Old links keep working: #backup/storage and #settings/storage open the
+       same Settings section; #offline and #downloads open Offline and storage. */
+    backup: 'data', settings: 'data', appearance: 'data',
+    today: 'home', plan: 'sprint'
   },
 
   _VIEW_TITLES: {
-    home: 'Home', sprint: '60-day sprint', weekly: 'Weekly test', hourly: 'Daily & hourly', 'subj-qotd': 'Daily & hourly',
-    'subj-mine': 'My submissions', studydocs: 'Model answers and notes', qna: 'Subjective Q&As', 'obj-qna': 'Objective Notes', 'subj-exam': 'Full paper', 'subj-list': 'Browse questions',
-    online: 'Chapters', local: 'Local files', psycho: 'Mixed practice', bookmarks: 'Saved questions', wrong: 'Wrong bank',
-    library: 'Study library',
-    progress: 'Progress', offline: 'Offline downloads', data: 'Data and backup', timetable: 'Study timetable',
+    home: 'Today', sprint: 'Your plan', weekly: 'Weekly test', hourly: 'Daily and hourly', 'subj-qotd': 'Daily and hourly',
+    'subj-mine': 'My submissions', studydocs: 'Model answers and notes', qna: 'Subjective Q&As', 'obj-qna': 'Objective notes', 'subj-exam': 'Full paper', 'subj-list': 'Browse questions',
+    online: 'Study', local: 'Local files', psycho: 'Mixed practice', bookmarks: 'Saved questions', wrong: 'Weak spots',
+    library: 'Library',
+    progress: 'Progress', offline: 'Offline and storage', data: 'Settings', timetable: 'Study plan',
   },
   _syncViewTitle(v, el) {
     const h = document.getElementById('view-title');
@@ -283,6 +309,18 @@ const UI = {
     if (S.quiz.active && qw && qw.style.display !== 'none') {
       QUIZ._exitGuard(() => UI._goRaw(v));
       return;
+    }
+    /* View Transitions give tab and page changes a native cross-fade where
+       the browser supports it. Skipped for reduced motion, tests and
+       browsers without the API; the screen still changes at once. */
+    let vt;
+    try {
+      vt = typeof document.startViewTransition === 'function' &&
+        !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) &&
+        !(window.matchMedia && window.matchMedia('(prefers-reduced-transparency: reduce)').matches);
+    } catch (e) { vt = false; }
+    if (vt) {
+      try { document.startViewTransition(() => UI._goRaw(v)); return; } catch (e) { /* fall back */ }
     }
     UI._goRaw(v);
   },
