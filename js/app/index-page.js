@@ -994,6 +994,7 @@
 
     _cookieCheck();
     _tryRender();
+    _initIosPolish();
   }
 
   /* ================================================================ */
@@ -1018,9 +1019,51 @@
     }
   }
 
+  function _isStandalone() {
+    try {
+      return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+    } catch (e) { return false; }
+  }
+
+  function _initIosPolish() {
+    var nav = document.querySelector('.top-nav');
+    if (nav) {
+      var tick = false;
+      var paint = function () { tick = false; nav.classList.toggle('scrolled', (window.scrollY || 0) > 8); };
+      window.addEventListener('scroll', function () {
+        if (!tick) { tick = true; requestAnimationFrame(paint); }
+      }, { passive: true });
+      paint();
+    }
+    var btn = _get('idx-install-btn');
+    if (btn && !_isStandalone()) btn.hidden = false;
+  }
+
+  function _openInstallGuide() {
+    var bg = _get('idx-install-sheet');
+    if (!bg) return;
+    bg.hidden = false;
+    requestAnimationFrame(function () { bg.classList.add('show'); });
+    document.addEventListener('keydown', _onInstallKey, true);
+  }
+
+  function _closeInstallGuide() {
+    var bg = _get('idx-install-sheet');
+    if (!bg) return;
+    bg.classList.remove('show');
+    document.removeEventListener('keydown', _onInstallKey, true);
+    setTimeout(function () { if (!bg.classList.contains('show')) bg.hidden = true; }, 240);
+  }
+
+  function _onInstallKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); _closeInstallGuide(); }
+  }
+
   window.APP = {
     setMode: _setMode,
     share: _shareApp,
+    openInstallGuide: _openInstallGuide,
+    closeInstallGuide: _closeInstallGuide,
     logout: function () {
       _stopTrialTimer();
       _clearSession();

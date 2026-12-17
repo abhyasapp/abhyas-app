@@ -748,7 +748,71 @@ const QUIZ = {
     if(!el){ el = document.createElement('div'); el.id = 'sr-live'; el.className = 'sr-only'; el.setAttribute('role','status'); el.setAttribute('aria-live','assertive'); document.body.appendChild(el); }
     el.textContent = ''; setTimeout(()=>{ el.textContent = msg; }, 50);
   },
+  _examFocus: (() => { try { return localStorage.getItem('abhyas_exam_focus') === '1'; } catch (e) { return false; } })(),
+  _sectionEligibleIndices(){
+    const total = (S.quiz && Array.isArray(S.quiz.qs)) ? S.quiz.qs.length : 0;
+    if (!total) return [];
+    const secs = Array.isArray(S.quiz.sections) ? S.quiz.sections : null;
+    if (secs && secs.length) {
+      const cur = secs[S.quiz.sectionIdx || 0];
+      if (cur) {
+        const out = [];
+        const end = Math.min(total, cur.start + cur.count);
+        for (let i = Math.max(0, cur.start); i < end; i++) out.push(i);
+        return out;
+      }
+    }
+    return S.quiz.qs.map((_, i) => i);
+  },
+  _syncExamFocusUi(){
+    const wrap = document.getElementById('ex-wrap');
+    const on = !!(QUIZ._examFocus && S.quiz && S.quiz.mode === 'exam');
+    if (wrap) wrap.classList.toggle('is-exam-focus', on);
+    const btn = document.getElementById('ex-focus-btn');
+    if (btn) {
+      btn.classList.toggle('is-on', on);
+      btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      btn.innerHTML = '<i class="ph ' + (on ? 'ph-rows' : 'ph-frame-corners') + '"></i> ' + esc(QUIZ_T(on ? 'Full paper' : 'Focus view'));
+    }
+    const nav = document.getElementById('ex-focus-nav');
+    if (!nav) return;
+    const vis = QUIZ._sectionEligibleIndices();
+    nav.hidden = !on || !vis.length;
+    if (!on || !vis.length) return;
+    const cur = QUIZ._exCurrent();
+    const pos = Math.max(0, vis.indexOf(cur));
+    const prevBtn = document.getElementById('ex-focus-prev');
+    const nextBtn = document.getElementById('ex-focus-next');
+    const posEl = document.getElementById('ex-focus-pos');
+    const unansBtn = document.getElementById('ex-focus-unans');
+    if (prevBtn) prevBtn.disabled = pos <= 0;
+    if (nextBtn) nextBtn.disabled = pos >= vis.length - 1;
+    if (posEl) posEl.textContent = 'Q' + (vis[pos] + 1) + ' (' + (pos + 1) + ' / ' + vis.length + ')';
+    if (unansBtn) {
+      const hasBlank = vis.some(i => S.quiz.ans[i] === null || S.quiz.ans[i] === undefined);
+      unansBtn.disabled = !hasBlank;
+    }
+  },
+  toggleExamFocus(){
+    if (!S.quiz || S.quiz.mode !== 'exam') return;
+    const cur = QUIZ._exCurrent();
+    QUIZ._examFocus = !QUIZ._examFocus;
+    try { localStorage.setItem('abhyas_exam_focus', QUIZ._examFocus ? '1' : '0'); } catch (e) { /* ignore */ }
+    if (S.quiz) S.quiz.idx = cur;
+    QUIZ._applySectionVisibility();
+    const targetCard = document.getElementById('eqc-' + (S.quiz ? S.quiz.idx : cur));
+    if (targetCard && !targetCard.hidden && targetCard.scrollIntoView) {
+      try { targetCard.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) { /* ignore */ }
+    }
+    toast(QUIZ_T(QUIZ._examFocus ? 'Focus view: showing one question at a time' : 'Full paper view: showing all questions'));
+  },
   _exCurrent(){
+    if (QUIZ._examFocus && S.quiz && Array.isArray(S.quiz.qs) && S.quiz.qs.length) {
+      const vis = QUIZ._sectionEligibleIndices();
+      const idx = Number(S.quiz.idx);
+      if (Number.isFinite(idx) && vis.indexOf(idx) !== -1) return idx;
+      if (vis.length) return vis[0];
+    }
     const cards = Array.from(document.querySelectorAll('#ex-qs .eqc')).filter(c => !c.hidden);
     let anyLayout = false;
     for(let i=0;i<cards.length;i++){
@@ -768,14 +832,20 @@ const QUIZ = {
   },
   _exGo(qi){
     if(S.quiz) S.quiz.idx = qi;
+    if (QUIZ._examFocus) QUIZ._applySectionVisibility();
     const c = document.getElementById('eqc-'+qi);
-    if(c && !c.hidden){ c.scrollIntoView({block:'start', behavior:'smooth'}); const o = c.querySelector('.eo'); if(o) o.focus({preventScroll:true}); }
+    if(c && !c.hidden){
+      if (c.scrollIntoView) c.scrollIntoView({block:'start', behavior:'smooth'});
+      const o = c.querySelector('.eo'); if(o) o.focus({preventScroll:true});
+    }
     if(typeof ROUGHPAD !== 'undefined' && ROUGHPAD.isOpen()) ROUGHPAD.syncQuestion(qi);
   },
   _exStep(delta){
-    const vis = Array.from(document.querySelectorAll('#ex-qs .eqc:not([hidden])'))
-      .map(el => parseInt(String(el.id || '').replace('eqc-', ''), 10))
-      .filter(Number.isFinite);
+    const vis = QUIZ._examFocus
+      ? QUIZ._sectionEligibleIndices()
+      : Array.from(document.querySelectorAll('#ex-qs .eqc:not([hidden])'))
+          .map(el => parseInt(String(el.id || '').replace('eqc-', ''), 10))
+          .filter(Number.isFinite);
     if(!vis.length) return;
     const cur = QUIZ._exCurrent();
     let idx = vis.indexOf(cur);
@@ -876,10 +946,12 @@ const QUIZ = {
       const owner = secs.findIndex(s => i >= s.start && i < s.start + s.count);
       if (owner !== -1 && owner !== (S.quiz.sectionIdx || 0)) {
         QUIZ.switchPage(owner);
+        if(S.quiz) S.quiz.idx = i;
       }
     }
+    if (QUIZ._examFocus) QUIZ._applySectionVisibility();
     const el = document.getElementById('eqc-' + i);
-    if(el) el.scrollIntoView({behavior:'smooth', block:'center'});
+    if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'center'});
     if(typeof ROUGHPAD !== 'undefined' && ROUGHPAD.isOpen()) ROUGHPAD.syncQuestion(i);
   },
 
@@ -1876,14 +1948,19 @@ const QUIZ = {
   },
 
   _applySectionVisibility(){
-    const secs = Array.isArray(S.quiz.sections) ? S.quiz.sections : null;
-    if(!secs || !secs.length) return;
-    const cur = secs[S.quiz.sectionIdx || 0];
-    if(!cur) return;
+    const vis = QUIZ._sectionEligibleIndices();
+    const visSet = new Set(vis);
+    let focusIdx = -1;
+    if (QUIZ._examFocus && vis.length) {
+      const raw = Number(S.quiz && S.quiz.idx);
+      focusIdx = (Number.isFinite(raw) && visSet.has(raw)) ? raw : vis[0];
+      if (S.quiz) S.quiz.idx = focusIdx;
+    }
     document.querySelectorAll('#ex-qs .eqc').forEach(card => {
       const qi = parseInt(String(card.id || '').replace('eqc-', ''), 10);
-      card.hidden = !(qi >= cur.start && qi < cur.start + cur.count);
+      card.hidden = focusIdx !== -1 ? (qi !== focusIdx) : (visSet.size ? !visSet.has(qi) : false);
     });
+    QUIZ._syncExamFocusUi();
   },
 
   async nextSection(auto){
@@ -1954,7 +2031,25 @@ const QUIZ = {
     const on = !!S.quiz.scope.simulateNegative;
     try { localStorage.setItem('abhyas_sim_neg', on ? '1' : '0'); } catch (e) { /* storage optional */ }
     QUIZ._syncNegBtn();
+    QUIZ.toggleToolsMenu(false);
     toast(QUIZ_T(on ? 'Loksewa −0.2 negative marking enabled for this exam.' : 'Negative marking simulation turned off.'));
+  },
+  toggleToolsMenu(force){
+    const pop = document.getElementById('ex-tools-pop');
+    const btn = document.getElementById('ex-tools-btn');
+    if(!pop || !btn) return;
+    const open = (typeof force === 'boolean') ? force : pop.hidden;
+    pop.hidden = !open;
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.classList.toggle('is-on', open);
+  },
+  openExamRef(){
+    QUIZ.toggleToolsMenu(false);
+    if(S.quiz && S.quiz.scope && S.quiz.scope.weeklyId){
+      toast(QUIZ_T('Reference formulas are locked during weekly exams.'));
+      return;
+    }
+    if(typeof FORMULAS !== 'undefined') FORMULAS.open();
   },
   _renderExam(){
     document.getElementById('ex-chip').textContent = '📝 ' + S.quiz.ch;
@@ -2036,15 +2131,20 @@ const QUIZ = {
   },
   jumpToUnanswered(){
     if(!S.quiz || !S.quiz.qs) return;
-    const cards = Array.from(document.querySelectorAll('#ex-qs .eqc')).filter(c => !c.hidden);
-    const idxs = cards.map(c => parseInt(String(c.id || '').replace('eqc-', ''), 10)).filter(Number.isFinite);
-    const viewTop = window.scrollY + 80;
-    let startPos = 0;
-    for(let i=0;i<cards.length;i++){ if(cards[i].offsetTop > viewTop){ startPos = i; break; } }
+    const idxs = QUIZ._sectionEligibleIndices();
+    if (!idxs.length) return;
+    const curIdx = QUIZ._exCurrent();
+    let startPos = Math.max(0, idxs.indexOf(curIdx) + 1);
+    if (!QUIZ._examFocus) {
+      const cards = Array.from(document.querySelectorAll('#ex-qs .eqc')).filter(c => !c.hidden);
+      const viewTop = window.scrollY + 80;
+      startPos = 0;
+      for(let i=0;i<cards.length;i++){ if(cards[i].offsetTop > viewTop){ startPos = i; break; } }
+    }
     for(let step=0; step<idxs.length; step++){
       const idx = idxs[(startPos + step) % idxs.length];
-      if(S.quiz.ans[idx]===null){
-        document.getElementById('eqc-'+idx)?.scrollIntoView({behavior:'smooth', block:'center'});
+      if(S.quiz.ans[idx] === null || S.quiz.ans[idx] === undefined){
+        QUIZ._exGo(idx);
         return;
       }
     }
@@ -2136,6 +2236,19 @@ const QUIZ = {
     const skipped = S.quiz.qs.filter((q, i) => S.quiz.ans[i] === null || S.quiz.ans[i] === undefined);
     if(!skipped.length){ toast(QUIZ_T('You answered every question in this set.')); return; }
     QUIZ.startWith(skipped, 'flashcard', S.quiz.ch + ' (Skipped)');
+  },
+
+  practiceMissed(){
+    if(!S.quiz || !Array.isArray(S.quiz.qs) || !S.quiz.qs.length) return;
+    const scope = S.quiz.scope || {};
+    if(scope.weeklyId) return QUIZ.practiceWeeklyMissed();
+    const ans = Array.isArray(S.quiz.ans) ? S.quiz.ans : [];
+    const missedQs = S.quiz.qs.filter((q, i) => {
+      const a = ans[i];
+      return a === null || a === undefined || !isOk(a, q.correct);
+    });
+    if(!missedQs.length){ toast(QUIZ_T('Nothing missed — clean score!')); return; }
+    QUIZ.startWith(missedQs, 'flashcard', (S.quiz.ch || 'Quiz') + ' (Missed)');
   },
 
   practiceWeeklyMissed(){
@@ -2333,6 +2446,17 @@ const QUIZ = {
       text: 'Sure answers: ' + cal.sureCorrect + '/' + cal.sure + ' right',
       cls: cal.sureCorrect === cal.sure ? 'up' : 'down'
     });
+    if(isWeekly && typeof WEEKLY !== 'undefined' && typeof WEEKLY.peerPercentile === 'function'){
+      const wSet = (WEEKLY.sets || []).find(x => x && x.id === S.quiz.scope.weeklyId) || null;
+      const peer = WEEKLY.peerPercentile(wSet, { total, correct, skipped, pct });
+      if(peer){
+        recapBits.push({
+          icon: 'ph-chart-line-up',
+          text: (peer.estimated ? '~' : '') + peer.percentile + 'th percentile' + (peer.rank && peer.total ? ' · #' + peer.rank + '/' + peer.total : ''),
+          cls: peer.percentile >= 70 ? 'up' : peer.percentile < 40 ? 'down' : ''
+        });
+      }
+    }
 
     let recapEl = document.getElementById('res-recap');
     if(!recapEl){
@@ -2636,7 +2760,8 @@ const QUIZ = {
       const missedBtn = document.getElementById('res-missed');
       if(missedBtn){
         const missedCount = wrong + skipped;
-        missedBtn.hidden = !isWeekly || missedCount === 0;
+        const showForExam = S.quiz.mode === 'exam' || (wrong > 0 && skipped > 0);
+        missedBtn.hidden = missedCount === 0 || (!isWeekly && !showForExam);
         const missedN = document.getElementById('res-missed-n');
         if(missedN) missedN.textContent = String(missedCount);
       }
@@ -2762,6 +2887,7 @@ const QUIZ = {
     }
   },
   shortcuts(){
+    if(QUIZ.toggleToolsMenu) QUIZ.toggleToolsMenu(false);
     const isExam = S.quiz && S.quiz.mode === 'exam';
     const row = (keys, label) =>
       '<div class="ks-row"><span class="ks-keys">' + keys.map(k => '<kbd>' + esc(k) + '</kbd>').join(' ') + '</span><span>' + esc(QUIZ_T(label)) + '</span></div>';
@@ -2772,6 +2898,7 @@ const QUIZ = {
           row(['C'], 'Clear selected response') +
           row(['F', '/', 'M'], 'Mark question for review') +
           row(['N'], 'Jump to next unanswered question') +
+          row(['V'], 'Toggle single-question Focus view') +
           row(['G'], 'Open question grid') +
           row(['S'], 'Toggle quick rough pad') +
           row(['R'], 'Open reference & formula drawer') +
@@ -2794,6 +2921,13 @@ const QUIZ = {
     openMod(QUIZ_T('Quiz keyboard shortcuts'), body);
   }
 };
+
+document.addEventListener('click', e => {
+  const pop = document.getElementById('ex-tools-pop');
+  if(!pop || pop.hidden) return;
+  const wrap = document.getElementById('ex-tools-wrap');
+  if(wrap && !wrap.contains(e.target)) QUIZ.toggleToolsMenu(false);
+});
 
 document.addEventListener('keydown', e=>{
   if(!S.quiz.active) return;
@@ -2836,6 +2970,7 @@ document.addEventListener('keydown', e=>{
     if(k==='m' || k==='f'){ e.preventDefault(); QUIZ.toggleMark(cur); return; }
     if(k==='g'){ e.preventDefault(); QUIZ.showPalette(); return; }
     if(k==='n'){ e.preventDefault(); QUIZ.jumpToUnanswered(); return; }
+    if(k==='v'){ e.preventDefault(); QUIZ.toggleExamFocus(); return; }
     if(k==='p'){ e.preventDefault(); QUIZ._exStep(-1); return; }
     if(k==='r'){
       e.preventDefault();

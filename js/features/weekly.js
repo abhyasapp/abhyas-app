@@ -94,6 +94,28 @@ const WEEKLY = {
     };
   },
 
+  peerPercentile(setObj, attempt) {
+    if (!attempt) return null;
+    const st = attempt.standing;
+    if (st && st.percentile != null && isFinite(Number(st.percentile))) {
+      const p = Math.max(1, Math.min(99, Math.round(Number(st.percentile))));
+      return { percentile: p, rank: st.rank || null, total: st.total || null, cohortAvg: null, estimated: false };
+    }
+    const lk = this.loksewaScore(attempt);
+    const pct = lk ? lk.pct : (Number(attempt.pct) || 0);
+    const mean = (setObj && setObj.stats && isFinite(Number(setObj.stats.avgPct))) ? Number(setObj.stats.avgPct) : 52;
+    const sd = 16;
+    const z = (pct - mean) / sd;
+    // Abramowitz & Stegun 7.1.26 standard normal CDF
+    const sign = z < 0 ? -1 : 1;
+    const ax = Math.abs(z) / Math.SQRT2;
+    const t = 1 / (1 + 0.3275911 * ax);
+    const erf = 1 - (((((1.061405429 * t - 1.453152027) * t + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t) * Math.exp(-ax * ax);
+    const cdf = 0.5 * (1 + sign * erf);
+    const percentile = Math.max(1, Math.min(99, Math.round(cdf * 100)));
+    return { percentile, rank: null, total: null, cohortAvg: Math.round(mean), estimated: true };
+  },
+
   sets: [],
   attempts: S.weeklyAttempts || {},
   _tickTimer: null,
@@ -174,9 +196,11 @@ const WEEKLY = {
           const lkOff  = this.loksewaScore(attempted);
           const lastPct = lkLast ? lkLast.pct : (Number(shown.pct) || 0);
           const offPct  = lkOff  ? lkOff.pct  : (Number(attempted.pct) || 0);
+          const peer = this.peerPercentile(s, attempted);
+          const peerBit = peer ? (' · ' + (peer.estimated ? '~' : '') + peer.percentile + 'th %ile') : '';
           const tag = isRetake
-            ? '↻ Last practice ' + lastPct + '% · Official ' + offPct + '%'
-            : '✓ ' + lastPct + '%' + (attempted.standing ? ' · Rank ' + attempted.standing.rank + '/' + attempted.standing.total : '');
+            ? '↻ Last practice ' + lastPct + '% · Official ' + offPct + '%' + peerBit
+            : '✓ ' + lastPct + '%' + (attempted.standing ? ' · Rank ' + attempted.standing.rank + '/' + attempted.standing.total : '') + peerBit;
           const hint = canRetake ? ' · Tap to review or retest' : ' · Tap to review';
           const missed = this._missedPaper(s);
           const missedN = missed ? missed.qs.length : 0;
@@ -387,6 +411,14 @@ const WEEKLY = {
         '<div class="scard"><div class="sv">' + total + '</div><div class="stat-lbl">Total</div></div>' +
       '</div>' +
       '<p class="t-cap text-center" style="margin-bottom:var(--sp-3)">Loksewa marking: +1 per correct, −0.2 per wrong, 0 for skipped.</p>' +
+      (() => {
+        const p = this.peerPercentile(s, attempt);
+        if (!p) return '';
+        const msg = p.estimated
+          ? 'Estimated <b>' + p.percentile + 'th percentile</b> against Loksewa cohort average (~' + p.cohortAvg + '%).'
+          : 'Official standing: <b>' + p.percentile + 'th percentile</b>' + (p.rank && p.total ? ' (Rank ' + p.rank + ' of ' + p.total + ')' : '') + '.';
+        return '<div class="wk-peer-note"><i class="ph ph-chart-line-up" aria-hidden="true"></i><span>' + msg + '</span></div>';
+      })() +
       (isRetake
         ? '<div class="banner banner-info" style="margin-bottom:var(--sp-3)"><i class="ph ph-info"></i><span>Your <b>official score</b> for this set is <b>' + officialPct + '%</b> — the first attempt. Retests are practice only and are never recorded for the admin.</span></div>'
         : '') +

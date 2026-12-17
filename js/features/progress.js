@@ -371,7 +371,12 @@ const PROG = {
       }
 
       if(!entries.length){
-        chapEl.innerHTML = '<div class="empty"><div class="empty-i"><i class="ph ph-chart-bar"></i></div><p>Complete a quiz to see chapter breakdowns</p></div>';
+        const T = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
+        chapEl.innerHTML = '<div class="empty"><div class="empty-i"><i class="ph ph-chart-bar"></i></div>' +
+          '<p>' + esc(T('Complete a quiz to see chapter breakdowns')) + '</p>' +
+          '<p>' + esc(T('Your chapter accuracy and weak-topic pointers build automatically after your first practice set.')) + '</p>' +
+          '<div class="empty-actions"><button type="button" class="btn btn-sm btn-solid" data-on-click="UI.go(\'online\')"><i class="ph ph-books" aria-hidden="true"></i> ' + esc(T('Start a chapter')) + '</button></div>' +
+        '</div>';
       } else {
         const weak = entries.filter(e=> e.attempted>=5 && e.accuracy<60);
         const weakHtml = weak.length ? `

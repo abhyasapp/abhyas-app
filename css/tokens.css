@@ -104,8 +104,8 @@
   --ease-out:cubic-bezier(0,0,.2,1);
   --ease-spring:cubic-bezier(.32,1.35,.5,1);
   /* iOS-style translucent bars and sheets */
-  --bar-bg:color-mix(in srgb,var(--bg) 82%,transparent);
-  --bar-blur:saturate(1.6) blur(18px);
+  --bar-bg:color-mix(in srgb,var(--bg) 78%,transparent);
+  --bar-blur:saturate(1.85) blur(20px);
   --bar-line:var(--sep);
   --sheet-bg:var(--surface);
   --backdrop:var(--scrim);

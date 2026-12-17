@@ -468,6 +468,83 @@ window.OBJ_QNA = {
     this._sessionLabel = String(label || '');
   },
 
+  async _buildIndex(){
+    const refs = (typeof ChapterData !== 'undefined' && ChapterData.allFileRefs)
+      ? ChapterData.allFileRefs() : [];
+    this._totalSetCount = refs.length;
+
+    let keySet = new Set();
+    if (typeof QDB !== 'undefined' && typeof QDB.keys === 'function') {
+      const ks = await QDB.keys();
+      keySet = new Set(Array.isArray(ks) ? ks : []);
+    }
+
+    const byKey = new Map();
+    let cachedSets = 0;
+
+    // Seed active quiz questions first so live sessions are immediately searchable
+    const liveQs = (typeof S !== 'undefined' && S.quiz && Array.isArray(S.quiz.qs) && S.quiz.qs.length)
+      ? S.quiz.qs : this._sessionQs;
+    const liveScope = (typeof S !== 'undefined' && S.quiz && S.quiz.scope) ? S.quiz.scope : {};
+    if (Array.isArray(liveQs) && liveQs.length) {
+      liveQs.forEach(q => {
+        if (!q || !q.q) return;
+        const refMeta = (q.fileId && typeof chapterRef === 'function') ? (chapterRef(q.fileId) || {}) : {};
+        const item = this._toItem(q, {
+          fid: q.fileId || refMeta.fid || '',
+          lv: refMeta.lv || liveScope.lv || '',
+          ch: refMeta.ch || liveScope.ch || '',
+          book: refMeta.book || liveScope.book || '',
+          subtopic: refMeta.subtopic || liveScope.sub || '',
+          chapterName: refMeta.lv && refMeta.ch ? '' : this._sessionLabel
+        });
+        if (!byKey.has(item.key)) byKey.set(item.key, item);
+      });
+    }
+
+    for (const ref of refs) {
+      if (!ref || !keySet.has(ref.key)) continue;
+      try {
+        const raw = await QDB.get(ref.key);
+        if (!raw) continue;
+        const list = (typeof normQ === 'function') ? normQ(raw, ref.fid) : [];
+        if (!list.length) continue;
+        cachedSets++;
+        list.forEach(q => {
+          if (!q || !q.q) return;
+          const item = this._toItem(q, {
+            fid: ref.fid,
+            lv: ref.lv,
+            ch: ref.ch,
+            book: ref.book,
+            subtopic: ref.subtopic
+          });
+          if (!byKey.has(item.key)) byKey.set(item.key, item);
+        });
+      } catch (e) { /* skip unreadable cache entry */ }
+    }
+
+    if (typeof STUDYDOCS !== 'undefined' && typeof STUDYDOCS.ensureLoaded === 'function') {
+      try { await STUDYDOCS.ensureLoaded(); } catch (e) { /* offline or guest */ }
+    }
+    this._syncNotes();
+    await this._unpackQnaPacks(byKey);
+    this._cachedSetCount = cachedSets;
+    this._items = [...byKey.values()];
+    this._loaded = true;
+  },
+
+  async ensureIndex(force){
+    if (this._loading) return;
+    if (this._loaded && !force) return;
+    this._loading = true;
+    try {
+      await this._buildIndex();
+    } finally {
+      this._loading = false;
+    }
+  },
+
   async load(force){
     const box = $('obj-qna-body');
     if (!box) return;
@@ -480,69 +557,7 @@ window.OBJ_QNA = {
     }
 
     try {
-      const refs = (typeof ChapterData !== 'undefined' && ChapterData.allFileRefs)
-        ? ChapterData.allFileRefs() : [];
-      this._totalSetCount = refs.length;
-
-      let keySet = new Set();
-      if (typeof QDB !== 'undefined' && typeof QDB.keys === 'function') {
-        const ks = await QDB.keys();
-        keySet = new Set(Array.isArray(ks) ? ks : []);
-      }
-
-      const byKey = new Map();
-      let cachedSets = 0;
-
-      // Seed active quiz questions first so live sessions are immediately searchable
-      const liveQs = (typeof S !== 'undefined' && S.quiz && Array.isArray(S.quiz.qs) && S.quiz.qs.length)
-        ? S.quiz.qs : this._sessionQs;
-      const liveScope = (typeof S !== 'undefined' && S.quiz && S.quiz.scope) ? S.quiz.scope : {};
-      if (Array.isArray(liveQs) && liveQs.length) {
-        liveQs.forEach(q => {
-          if (!q || !q.q) return;
-          const refMeta = (q.fileId && typeof chapterRef === 'function') ? (chapterRef(q.fileId) || {}) : {};
-          const item = this._toItem(q, {
-            fid: q.fileId || refMeta.fid || '',
-            lv: refMeta.lv || liveScope.lv || '',
-            ch: refMeta.ch || liveScope.ch || '',
-            book: refMeta.book || liveScope.book || '',
-            subtopic: refMeta.subtopic || liveScope.sub || '',
-            chapterName: refMeta.lv && refMeta.ch ? '' : this._sessionLabel
-          });
-          if (!byKey.has(item.key)) byKey.set(item.key, item);
-        });
-      }
-
-      for (const ref of refs) {
-        if (!ref || !keySet.has(ref.key)) continue;
-        try {
-          const raw = await QDB.get(ref.key);
-          if (!raw) continue;
-          const list = (typeof normQ === 'function') ? normQ(raw, ref.fid) : [];
-          if (!list.length) continue;
-          cachedSets++;
-          list.forEach(q => {
-            if (!q || !q.q) return;
-            const item = this._toItem(q, {
-              fid: ref.fid,
-              lv: ref.lv,
-              ch: ref.ch,
-              book: ref.book,
-              subtopic: ref.subtopic
-            });
-            if (!byKey.has(item.key)) byKey.set(item.key, item);
-          });
-        } catch (e) { /* skip unreadable cache entry */ }
-      }
-
-      if (typeof STUDYDOCS !== 'undefined' && typeof STUDYDOCS.ensureLoaded === 'function') {
-        try { await STUDYDOCS.ensureLoaded(); } catch (e) { /* offline or guest */ }
-      }
-      this._syncNotes();
-      await this._unpackQnaPacks(byKey);
-      this._cachedSetCount = cachedSets;
-      this._items = [...byKey.values()];
-      this._loaded = true;
+      await this._buildIndex();
     } catch (e) {
       box.innerHTML = '<div class="card"><div class="banner banner-warning"><i class="ph ph-warning"></i><span>' +
         esc(this._t('Could not build the objective Q&A index.')) +
@@ -1055,8 +1070,10 @@ window.OBJ_QNA = {
       const explHtml = (isRev && q.explanation)
         ? '<div class="oqna-expl">' + esc(q.explanation) + '</div>'
         : '';
+      const imgHtml = (typeof qImgHtml === 'function') ? qImgHtml(q) : '';
       return '<div class="objq-prev-item">' +
         '<div class="objq-prev-q"><span class="objq-prev-n">' + (qi + 1) + '.</span><span>' + esc(q.q) + '</span></div>' +
+        imgHtml +
         optsHtml +
         explHtml +
         '<div class="objq-prev-acts">' +

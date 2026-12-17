@@ -11,37 +11,101 @@ const STREAK = {
     _save(LS.STK, S.stk);
     if (typeof HOME !== 'undefined') HOME.render();
   },
-  currentStreak(){
+  _validDays(){
     const days = Array.isArray(S.stk && S.stk.days) ? S.stk.days : [];
-    const set = new Set(days.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)));
-    if(!set.size) return 0;
+    return [...new Set(days.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
+  },
+  analyze(){
+    const validDays = STREAK._validDays();
+    const earned = Math.min(3, Math.floor(validDays.length / 7));
+    const rem = validDays.length % 7;
+    const nextInDays = earned >= 3 ? 0 : (7 - rem);
+    if(!validDays.length){
+      return { current: 0, longest: 0, earned, used: 0, available: earned, max: 3, nextInDays, protectedDates: [] };
+    }
+    const set = new Set(validDays);
     const hasToday = set.has(today());
     const hasYesterday = set.has(localDateOffset(new Date(), -1));
-    if(!hasToday && !hasYesterday){
-      if(!set.has(localDateOffset(new Date(), -2))) return 0;
-    }
-    let n = 0;
-    let offset = hasToday ? 0 : 1;
-    let skipBudget = 1;
-    while(n <= 400){
-      if(set.has(localDateOffset(new Date(), -offset))){
-        n++;
-        offset++;
-        continue;
+
+    // Confirm there is at least one active day within the grace (1) + earned shields window.
+    let firstActive = -1;
+    const maxStartGap = 2 + earned;
+    if (hasToday) firstActive = 0;
+    else if (hasYesterday) firstActive = 1;
+    else {
+      for (let k = 2; k <= maxStartGap; k++) {
+        if (set.has(localDateOffset(new Date(), -k))) { firstActive = k; break; }
       }
-      if(skipBudget > 0){
-        skipBudget--;
-        offset++;
-        continue;
-      }
-      break;
     }
-    return n;
+
+    let current = 0;
+    let freezeUsed = 0;
+    const protectedDates = [];
+    if (firstActive !== -1) {
+      let offset = hasToday ? 0 : 1;
+      let graceLeft = 1;
+      let shieldsLeft = earned;
+      let pendingGrace = 0;
+      const pendingShieldDates = [];
+
+      while (offset <= 420) {
+        const ds = localDateOffset(new Date(), -offset);
+        if (set.has(ds)) {
+          // Commit any pending grace/shield bridges now that an active day connects them.
+          if (pendingShieldDates.length) {
+            freezeUsed += pendingShieldDates.length;
+            protectedDates.push(...pendingShieldDates);
+            pendingShieldDates.length = 0;
+          }
+          pendingGrace = 0;
+          current++;
+          offset++;
+          continue;
+        }
+        if (graceLeft > 0) {
+          graceLeft--;
+          pendingGrace++;
+          offset++;
+          continue;
+        }
+        if (shieldsLeft > 0) {
+          shieldsLeft--;
+          pendingShieldDates.push(ds);
+          offset++;
+          continue;
+        }
+        break;
+      }
+    }
+
+    return {
+      current,
+      longest: STREAK.longest(),
+      earned,
+      used: freezeUsed,
+      available: Math.max(0, earned - freezeUsed),
+      max: 3,
+      nextInDays,
+      protectedDates
+    };
+  },
+  currentStreak(){
+    return STREAK.analyze().current;
+  },
+  shields(){
+    const a = STREAK.analyze();
+    return {
+      available: a.available,
+      earned: a.earned,
+      used: a.used,
+      max: a.max,
+      nextInDays: a.nextInDays,
+      protectedDates: a.protectedDates
+    };
   },
   current(){ return STREAK.currentStreak(); },
   longest(){
-    const days = Array.isArray(S.stk && S.stk.days) ? S.stk.days : [];
-    const validDays = [...new Set(days.filter(d => typeof d === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(d)))].sort();
+    const validDays = STREAK._validDays();
     if(!validDays.length) return 0;
     let longest = 1, cur = 1;
     for(let i=1;i<validDays.length;i++){
@@ -62,25 +126,46 @@ const STREAK = {
     const el = document.getElementById(barId);
     if(!el) return;
     const days = Array.isArray(S.stk && S.stk.days) ? S.stk.days : [];
+    const info = STREAK.analyze();
+    const freezeSet = new Set(info.protectedDates || []);
     const week = [];
     const d = new Date();
     for(let i=6;i>=0;i--) week.push(localDateOffset(d,-i));
     const done = week.filter(ds => days.includes(ds)).length;
     el.innerHTML = week.map(ds=>{
       const isDone = days.includes(ds);
+      const isFreeze = !isDone && freezeSet.has(ds);
       const isToday = ds===today();
       const [yy,mm,dd] = ds.split('-').map(Number);
       const labelDate = new Date(yy,mm-1,dd);
       const label = isNaN(labelDate.getTime()) ? '?' : fmtDate(labelDate,{weekday:'short'})[0];
-      return `<div class="sk-d ${isDone?'done':''} ${isToday?'today':''}">${label}</div>`;
+      const title = isFreeze ? ' title="Protected by Streak Shield"' : '';
+      return `<div class="sk-d ${isDone?'done':isFreeze?'freeze':''} ${isToday?'today':''}"${title}>${label}</div>`;
     }).join('');
     /* Seven coloured squares mean nothing read aloud, so the strip describes
        itself: five of the last seven days, and the streak it adds up to. */
     el.setAttribute('role', 'img');
     el.setAttribute('aria-label',
-      `${done} of the last 7 days studied · ${STREAK.currentStreak()} day streak`);
+      `${done} of the last 7 days studied · ${info.current} day streak` +
+      (info.available > 0 ? ` · ${info.available} streak shield${info.available === 1 ? '' : 's'} ready` : ''));
     const tag = document.getElementById(tagId);
-    if(tag) tag.textContent = `🔥 ${STREAK.currentStreak()} day streak`;
+    if(tag) tag.textContent = `🔥 ${info.current} day streak`;
+
+    let shieldRow = document.getElementById(barId + '-shield');
+    if(!shieldRow && el.parentNode){
+      shieldRow = document.createElement('div');
+      shieldRow.id = barId + '-shield';
+      shieldRow.className = 'stk-shield-row';
+      el.after(shieldRow);
+    }
+    if(shieldRow){
+      const msg = info.available > 0
+        ? `${info.available}/${info.max} streak shield${info.available === 1 ? '' : 's'} ready` + (info.used ? ` · ${info.used} protecting gap` : '')
+        : info.used > 0
+          ? `Shield active — protecting your streak · next in ${info.nextInDays} study day${info.nextInDays === 1 ? '' : 's'}`
+          : `Earn a streak shield in ${info.nextInDays} study day${info.nextInDays === 1 ? '' : 's'}`;
+      shieldRow.innerHTML = `<i class="ph ph-shield-check" aria-hidden="true"></i><span>${esc(msg)}</span>`;
+    }
   },
   renderBar(){
     STREAK._paint('sk-bar', 'stk-tag');

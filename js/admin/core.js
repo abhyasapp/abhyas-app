@@ -907,14 +907,16 @@ const ADMIN = {
     ), 'students_' + localISODate(new Date()) + '.csv');
   },
   exportPayments() {
+    const defAmt = (this.data.settings && this.data.settings.paymentAmount) || '100';
     const rows = (this.data.payments || []).map(p => [
-      p.username, p.name || '', p.txId || '', p.status || '',
+      p.username, p.name || '', p.txId || '', p.amount || defAmt, p.status || '',
       p.submittedAt ? new Date(p.submittedAt).toISOString() : '',
       p.reviewedAt ? new Date(p.reviewedAt).toISOString() : '',
+      p.reviewedBy || p.reviewer || '',
       p.remarks || ''
     ]);
     this.downloadCSV(this.toCSV(
-      ['Username','Name','Transaction ID','Status','Submitted','Reviewed','Remarks'],
+      ['Username','Name','Transaction ID','Amount','Status','Submitted','Reviewed','Reviewer','Remarks'],
       rows
     ), 'payments_' + localISODate(new Date()) + '.csv');
   },

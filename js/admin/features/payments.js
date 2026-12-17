@@ -252,6 +252,27 @@ const PAYMENTS = {
       ADMIN.refresh(['stats','payments']);
     } catch(e){ TOAST.show(e.message, 'error'); }
     BUSY.stop();
+  },
+
+  exportFilteredCSV(){
+    const list = this._visibleRows();
+    if (!list.length) return TOAST.show('No payments match the current filter', 'warning');
+    const defAmt = (ADMIN.data.settings && ADMIN.data.settings.paymentAmount) || '100';
+    const rows = list.map(p => [
+      p.username || '',
+      p.name || '',
+      p.txId || '',
+      p.amount || defAmt,
+      p.status || '',
+      p.submittedAt ? new Date(p.submittedAt).toISOString() : '',
+      p.reviewedAt ? new Date(p.reviewedAt).toISOString() : '',
+      p.reviewedBy || p.reviewer || '',
+      p.remarks || ''
+    ]);
+    ADMIN.downloadCSV(ADMIN.toCSV(
+      ['Username','Name','Transaction ID','Amount','Status','Submitted','Reviewed','Reviewer','Remarks'],
+      rows
+    ), 'payments_filtered_' + localISODate(new Date()) + '.csv');
   }
 };
 

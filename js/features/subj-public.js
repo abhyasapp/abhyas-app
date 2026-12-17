@@ -98,6 +98,44 @@ const SUBJ = {
   _examSubmit,
   _examReset,
 
+  _stageMove(slotName, idx, dir) {
+    if (typeof SUBJ_STAGE === 'undefined' || !SUBJ_STAGE.move(slotName, idx, dir)) return;
+    if (slotName === 'exam') _pendingExamFile = null;
+    else _pendingQotdFile = null;
+    const slot = document.getElementById(slotName === 'exam' ? 'exam-file-slot' : 'qotd-file-slot');
+    if (slot) slot.innerHTML = SUBJ_STAGE.renderHtml(slotName);
+  },
+  _stageRemove(slotName, idx) {
+    if (typeof SUBJ_STAGE === 'undefined' || !SUBJ_STAGE.remove(slotName, idx)) return;
+    if (slotName === 'exam') _pendingExamFile = null;
+    else _pendingQotdFile = null;
+    const slot = document.getElementById(slotName === 'exam' ? 'exam-file-slot' : 'qotd-file-slot');
+    if (slot) slot.innerHTML = SUBJ_STAGE.renderHtml(slotName);
+    const btn = document.getElementById(slotName === 'exam' ? 'exam-submit' : 'qotd-submit');
+    if (btn) btn.disabled = !SUBJ_STAGE.hasReady(slotName);
+  },
+  _stageAddMore(slotName) {
+    const inp = document.getElementById(slotName === 'exam' ? 'exam-pdf' : 'qotd-pdf');
+    if (inp) inp.click();
+  },
+  async _stageBuild(slotName) {
+    if (typeof SUBJ_STAGE === 'undefined') return;
+    const T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
+    try {
+      toast(T('Building combined PDF…'), 2000);
+      const built = await SUBJ_STAGE.ensureBuilt(slotName, slotName);
+      if (slotName === 'exam') _pendingExamFile = built;
+      else _pendingQotdFile = built;
+      const slot = document.getElementById(slotName === 'exam' ? 'exam-file-slot' : 'qotd-file-slot');
+      if (slot) slot.innerHTML = SUBJ_STAGE.renderHtml(slotName);
+      const btn = document.getElementById(slotName === 'exam' ? 'exam-submit' : 'qotd-submit');
+      if (btn) btn.disabled = !built;
+      if (built) toast(T('PDF ready ({kb} KB)', { kb: Math.round(built.size / 1024) }));
+    } catch (e) {
+      toast(T('Could not build PDF: {msg}', { msg: e.message || 'error' }));
+    }
+  },
+
   _renderQotd,
   _renderExam,
   _renderList,

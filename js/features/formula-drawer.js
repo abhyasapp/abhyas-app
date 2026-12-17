@@ -7,6 +7,7 @@
 
   const FORMULAS_T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
   const PIN_KEY = 'abhyas_pinned_formulas';
+  const CUSTOM_KEY = 'abhyas_custom_formulas';
 
   const BANK = [
     { id: 'som-bend', cat: 'Structures', title: 'Flexural (Bending) Stress', tex: '\\sigma = \\frac{M y}{I}', note: 'y = distance from neutral axis; Z = I / y_max' },
@@ -74,16 +75,46 @@
       .filter(w => w.length >= 3 && !['the', 'and', 'for', 'with', 'from', 'that', 'this', 'what', 'which', 'when', 'where', 'into', 'are', 'was', 'question', 'study', 'practice', 'level'].includes(w));
   }
 
+  function loadCustom() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(CUSTOM_KEY) || '[]');
+      return Array.isArray(raw) ? raw.filter(x => x && x.id && x.title) : [];
+    } catch (e) {
+      return [];
+    }
+  }
+
+  function saveCustom(list) {
+    try { localStorage.setItem(CUSTOM_KEY, JSON.stringify(Array.isArray(list) ? list : [])); } catch (e) { /* storage full */ }
+  }
+
   window.FORMULAS = {
     _tab: 'formulas',
     _cat: 'All',
     _q: '',
     _pdfQ: '',
+    _allQ: '',
     _pins: loadPins(),
+    _composerOpen: false,
+    _lastSearchObj: [],
     _box: null,
     _targetQ: null,
     _targetResIdx: -1,
     _docsBusy: false,
+    _searchBusy: false,
+
+    _loadCustom() {
+      return loadCustom();
+    },
+
+    _saveCustom(list) {
+      saveCustom(list);
+    },
+
+    allFormulas() {
+      const custom = loadCustom().map(c => Object.assign({}, c, { custom: true }));
+      return custom.concat(BANK);
+    },
 
     _ensureBox() {
       if (this._box) return this._box;
@@ -97,21 +128,29 @@
       el.innerHTML =
         '<div class="fd-sheet" data-on-click="event.stopPropagation()">' +
           '<div class="fd-hd">' +
-            '<div class="fd-title-wrap"><i class="ph ph-book-open-text" aria-hidden="true"></i><div><h3 id="fd-title">Study reference</h3><div class="fd-ctx" id="fd-ctx" hidden></div></div></div>' +
-            '<button type="button" class="mcl" data-on-click="FORMULAS.close()" aria-label="Close reference drawer"><i class="ph ph-x"></i></button>' +
+            '<div class="fd-title-wrap"><i class="ph ph-book-open-text" aria-hidden="true"></i><div><h3 id="fd-title">' + esc(FORMULAS_T('Study reference')) + '</h3><div class="fd-ctx" id="fd-ctx" hidden></div></div></div>' +
+            '<button type="button" class="mcl" data-on-click="FORMULAS.close()" aria-label="' + esc(FORMULAS_T('Close reference drawer')) + '"><i class="ph ph-x"></i></button>' +
           '</div>' +
-          '<div class="tabbar fd-tabs" id="fd-tabs" role="tablist" aria-label="Reference sections">' +
-            '<button type="button" class="active" data-tab="formulas" role="tab" aria-selected="true" data-on-click="FORMULAS.setTab(\'formulas\')">Formulas</button>' +
-            '<button type="button" data-tab="objqna" role="tab" aria-selected="false" data-on-click="FORMULAS.setTab(\'objqna\')">Obj. Q&amp;A</button>' +
-            '<button type="button" data-tab="pdfs" role="tab" aria-selected="false" data-on-click="FORMULAS.setTab(\'pdfs\')">Chapter PDFs</button>' +
-            '<button type="button" data-tab="note" role="tab" aria-selected="false" data-on-click="FORMULAS.setTab(\'note\')">My Note</button>' +
+          '<div class="tabbar fd-tabs" id="fd-tabs" role="tablist" aria-label="' + esc(FORMULAS_T('Reference sections')) + '">' +
+            '<button type="button" class="active" data-tab="formulas" role="tab" aria-selected="true" data-on-click="FORMULAS.setTab(\'formulas\')">' + esc(FORMULAS_T('Formulas')) + '</button>' +
+            '<button type="button" data-tab="search" role="tab" aria-selected="false" data-on-click="FORMULAS.setTab(\'search\')">' + esc(FORMULAS_T('Search all')) + '</button>' +
+            '<button type="button" data-tab="objqna" role="tab" aria-selected="false" data-on-click="FORMULAS.setTab(\'objqna\')">' + esc(FORMULAS_T('Obj. Q&A')) + '</button>' +
+            '<button type="button" data-tab="pdfs" role="tab" aria-selected="false" data-on-click="FORMULAS.setTab(\'pdfs\')">' + esc(FORMULAS_T('Chapter PDFs')) + '</button>' +
+            '<button type="button" data-tab="note" role="tab" aria-selected="false" data-on-click="FORMULAS.setTab(\'note\')">' + esc(FORMULAS_T('My Note')) + '</button>' +
           '</div>' +
           '<div class="fd-controls" id="fd-controls-formulas">' +
-            '<input type="search" class="input" id="fd-search" placeholder="Search formula, code or symbol" aria-label="Search formulas" data-on-input="FORMULAS.setQuery(this.value)">' +
-            '<div class="chg-tabs fd-cats" id="fd-cats" role="group" aria-label="Formula categories"></div>' +
+            '<div class="fd-search-row">' +
+              '<input type="search" class="input" id="fd-search" placeholder="' + esc(FORMULAS_T('Search formula, code or symbol')) + '" aria-label="' + esc(FORMULAS_T('Search formulas')) + '" data-on-input="FORMULAS.setQuery(this.value)">' +
+              '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openCustomComposer()" title="' + esc(FORMULAS_T('Add custom formula')) + '"><i class="ph ph-plus"></i> ' + esc(FORMULAS_T('Add')) + '</button>' +
+              '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openCheatSheet()" title="' + esc(FORMULAS_T('Pinned & custom cheat-sheet')) + '"><i class="ph ph-note-pencil"></i> ' + esc(FORMULAS_T('Cheat-sheet')) + '</button>' +
+            '</div>' +
+            '<div class="chg-tabs fd-cats" id="fd-cats" role="group" aria-label="' + esc(FORMULAS_T('Formula categories')) + '"></div>' +
+          '</div>' +
+          '<div class="fd-controls" id="fd-controls-search" hidden>' +
+            '<input type="search" class="input" id="fd-all-search" placeholder="' + esc(FORMULAS_T('Search formulas, Obj. Q&As, Subj. Q&As, PDFs')) + '" aria-label="' + esc(FORMULAS_T('Search all study libraries')) + '" data-on-input="FORMULAS.setAllQuery(this.value)">' +
           '</div>' +
           '<div class="fd-controls" id="fd-controls-pdfs" hidden>' +
-            '<input type="search" class="input" id="fd-pdf-search" placeholder="Filter chapter notes or worked Q&amp;A PDFs" aria-label="Filter reference PDFs" data-on-input="FORMULAS.setPdfQuery(this.value)">' +
+            '<input type="search" class="input" id="fd-pdf-search" placeholder="' + esc(FORMULAS_T('Filter chapter notes or worked Q&A PDFs')) + '" aria-label="' + esc(FORMULAS_T('Filter reference PDFs')) + '" data-on-input="FORMULAS.setPdfQuery(this.value)">' +
           '</div>' +
           '<div class="fd-list" id="fd-list"></div>' +
         '</div>';
@@ -168,7 +207,7 @@
       const o = opts || {};
       this._targetQ = o.q || null;
       this._targetResIdx = typeof o.resIdx === 'number' ? o.resIdx : -1;
-      if (tab && (tab === 'formulas' || tab === 'objqna' || tab === 'pdfs' || tab === 'note')) this._tab = tab;
+      if (tab && (tab === 'formulas' || tab === 'search' || tab === 'objqna' || tab === 'pdfs' || tab === 'note')) this._tab = tab;
       else if (!o.keepTab) this._tab = 'formulas';
 
       const sug = this._suggestedCat();
@@ -180,7 +219,8 @@
       requestAnimationFrame(() => box.classList.add('show'));
       this.render();
       if (typeof DIALOG !== 'undefined') DIALOG.open(box, { onEscape: () => FORMULAS.close() });
-      const inp = document.getElementById(this._tab === 'pdfs' ? 'fd-pdf-search' : 'fd-search');
+      const inpId = this._tab === 'pdfs' ? 'fd-pdf-search' : (this._tab === 'search' ? 'fd-all-search' : 'fd-search');
+      const inp = document.getElementById(inpId);
       if (inp && this._tab !== 'note' && this._tab !== 'objqna') setTimeout(() => inp.focus(), 60);
     },
 
@@ -190,7 +230,7 @@
       if (!text) return null;
       const hit = CAT_HINTS.find(h => h.re.test(text));
       if (hit) {
-        const count = BANK.filter(f => f.cat === hit.cat).length;
+        const count = this.allFormulas().filter(f => f.cat === hit.cat).length;
         return { cat: hit.cat, count };
       }
       return null;
@@ -224,9 +264,13 @@
     },
 
     setTab(tab) {
-      if (tab !== 'formulas' && tab !== 'objqna' && tab !== 'pdfs' && tab !== 'note') return;
+      if (tab !== 'formulas' && tab !== 'search' && tab !== 'objqna' && tab !== 'pdfs' && tab !== 'note') return;
       this._tab = tab;
       this.render();
+      if (tab === 'search') {
+        const inp = document.getElementById('fd-all-search');
+        if (inp) setTimeout(() => inp.focus(), 40);
+      }
     },
 
     setCategory(cat) {
@@ -237,6 +281,11 @@
     setQuery(q) {
       this._q = String(q || '').trim().toLowerCase();
       this.renderList();
+    },
+
+    setAllQuery(q) {
+      this._allQ = String(q || '').trim().toLowerCase();
+      this._ensureSearchDataAndRender();
     },
 
     setPdfQuery(q) {
@@ -251,17 +300,129 @@
       this.render();
     },
 
+    openCustomComposer() {
+      this._tab = 'formulas';
+      this._composerOpen = true;
+      this.render();
+      const inp = document.getElementById('fd-c-title');
+      if (inp) setTimeout(() => inp.focus(), 40);
+    },
+
+    closeCustomComposer() {
+      this._composerOpen = false;
+      this.renderList();
+    },
+
+    saveCustomFormula() {
+      const title = (document.getElementById('fd-c-title')?.value || '').trim();
+      const cat = (document.getElementById('fd-c-cat')?.value || 'Custom').trim() || 'Custom';
+      const tex = (document.getElementById('fd-c-tex')?.value || '').trim();
+      const note = (document.getElementById('fd-c-note')?.value || '').trim();
+      if (!title) {
+        if (typeof toast === 'function') toast(FORMULAS_T('Enter a formula title first.'));
+        return;
+      }
+      const list = loadCustom();
+      const id = 'cust_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+      list.unshift({ id, cat, title, tex: tex || title, note: note || '' });
+      saveCustom(list);
+      this._pins.add(id);
+      savePins(this._pins);
+      this._composerOpen = false;
+      if (typeof toast === 'function') toast(FORMULAS_T('Formula saved and pinned'));
+      this.render();
+    },
+
+    deleteCustom(id) {
+      const list = loadCustom().filter(x => x && x.id !== id);
+      saveCustom(list);
+      if (this._pins.has(id)) {
+        this._pins.delete(id);
+        savePins(this._pins);
+      }
+      if (typeof toast === 'function') toast(FORMULAS_T('Custom formula removed'));
+      this.render();
+    },
+
     async copyFormula(id) {
-      const f = BANK.find(x => x.id === id);
+      const f = this.allFormulas().find(x => x.id === id);
       if (!f) return;
-      const txt = f.title + ': ' + f.tex.replace(/\\(frac|sqrt|left|right|text|quad|times|ge|le)/g, '$1') + ' (' + f.note + ')';
+      const txt = f.title + ': ' + String(f.tex || '').replace(/\\(frac|sqrt|left|right|text|quad|times|ge|le)/g, '$1') + (f.note ? ' (' + f.note + ')' : '');
       try {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          await navigator.clipboard.writeText(f.title + ' — ' + f.note);
+          await navigator.clipboard.writeText(f.title + (f.note ? ' — ' + f.note : ''));
         }
         if (typeof toast === 'function') toast(FORMULAS_T('Formula copied'));
       } catch (e) {
         if (typeof toast === 'function') toast(FORMULAS_T(txt));
+      }
+    },
+
+    _cheatSheetItems() {
+      const all = this.allFormulas();
+      const pinned = all.filter(f => this._pins.has(f.id) || f.custom);
+      return pinned.length ? pinned : all.slice(0, 8);
+    },
+
+    openCheatSheet() {
+      const all = this.allFormulas();
+      const hasPinsOrCustom = all.some(f => this._pins.has(f.id) || f.custom);
+      const items = this._cheatSheetItems();
+      const banner = hasPinsOrCustom
+        ? '<p class="t-callout">' + esc(FORMULAS_T('Your pinned and custom formulas ready for quick revision or printing.')) + '</p>'
+        : '<p class="t-callout">' + esc(FORMULAS_T('Pin formulas or add your own to customise this cheat-sheet. Showing starter highlights below.')) + '</p>';
+      const cards = items.map(f =>
+        '<div class="cs-card">' +
+          '<div class="cs-cat">' + esc(f.cat || 'Formula') + (f.custom ? ' · ' + esc(FORMULAS_T('Custom')) : '') + '</div>' +
+          '<div class="cs-title">' + esc(f.title) + '</div>' +
+          (f.tex ? '<div class="fd-tex">$$' + esc(f.tex) + '$$</div>' : '') +
+          (f.note ? '<div class="fd-note">' + esc(f.note) + '</div>' : '') +
+        '</div>'
+      ).join('');
+      const html =
+        '<div class="cs-head">' +
+          banner +
+          '<div class="bg">' +
+            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.copyCheatSheet()"><i class="ph ph-copy"></i> ' + esc(FORMULAS_T('Copy all')) + '</button>' +
+            '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.printCheatSheet()"><i class="ph ph-printer"></i> ' + esc(FORMULAS_T('Print')) + '</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cs-grid" id="cs-grid">' + cards + '</div>';
+      if (typeof openMod === 'function') {
+        openMod(FORMULAS_T('Formula Cheat-Sheet'), html, { wide: true });
+        try {
+          const mb = document.getElementById('mbody');
+          if (mb && typeof renderMath === 'function') renderMath(mb);
+        } catch (e) { window.warnCaught && window.warnCaught('js/features/formula-drawer.js', e); }
+      }
+    },
+
+    async copyCheatSheet() {
+      const items = this._cheatSheetItems();
+      const text = items.map((f, i) => (i + 1) + '. [' + (f.cat || 'Formula') + '] ' + f.title + (f.tex ? ' | ' + f.tex : '') + (f.note ? ' — ' + f.note : '')).join('\n');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          await navigator.clipboard.writeText(text);
+        }
+        if (typeof toast === 'function') toast(FORMULAS_T('Cheat-sheet copied'));
+      } catch (e) {
+        if (typeof toast === 'function') toast(FORMULAS_T('Could not access clipboard.'));
+      }
+    },
+
+    printCheatSheet() {
+      try {
+        document.body.classList.add('cheat-sheet-print');
+        const clear = () => {
+          document.body.classList.remove('cheat-sheet-print');
+          window.removeEventListener('afterprint', clear);
+        };
+        window.addEventListener('afterprint', clear);
+        if (typeof window.print === 'function') window.print();
+        setTimeout(clear, 1500);
+      } catch (e) {
+        document.body.classList.remove('cheat-sheet-print');
+        if (typeof toast === 'function') toast(FORMULAS_T('Print dialog is not available here.'));
       }
     },
 
@@ -310,20 +471,25 @@
       }
 
       const fc = document.getElementById('fd-controls-formulas');
+      const sc = document.getElementById('fd-controls-search');
       const pc = document.getElementById('fd-controls-pdfs');
       if (fc) fc.hidden = this._tab !== 'formulas';
+      if (sc) sc.hidden = this._tab !== 'search';
       if (pc) pc.hidden = this._tab !== 'pdfs';
 
       if (this._tab === 'formulas') {
         const catsEl = document.getElementById('fd-cats');
         if (catsEl) {
-          const cats = ['All', 'Pinned', 'Structures', 'RCC', 'Geotech', 'Hydraulics', 'Surveying & Hwy', 'Estimating & Units'];
+          const customCount = loadCustom().length;
+          const cats = ['All', 'Pinned', ...(customCount ? ['Custom'] : []), 'Structures', 'RCC', 'Geotech', 'Hydraulics', 'Surveying & Hwy', 'Estimating & Units'];
           catsEl.innerHTML = cats.map(c => {
-            const count = c === 'Pinned' ? ' (' + this._pins.size + ')' : '';
+            const count = c === 'Pinned' ? ' (' + this._pins.size + ')' : (c === 'Custom' ? ' (' + customCount + ')' : '');
             return '<button type="button" class="' + (this._cat === c ? 'active' : '') + '" aria-pressed="' + (this._cat === c) + '" data-on-click="FORMULAS.setCategory(\'' + escAttrJs(c) + '\')">' + esc(FORMULAS_T(c)) + count + '</button>';
           }).join('');
         }
         this.renderList();
+      } else if (this._tab === 'search') {
+        this._ensureSearchDataAndRender();
       } else if (this._tab === 'objqna') {
         this.renderObjQnaTab();
       } else if (this._tab === 'pdfs') {
@@ -331,6 +497,149 @@
       } else {
         this.renderNoteTab();
       }
+    },
+
+    openObjItem(idx) {
+      const it = this._lastSearchObj[idx];
+      if (!it || !it.rawQ) return;
+      this.close();
+      if (typeof OBJ_QNA !== 'undefined' && typeof OBJ_QNA._openFromQuestion === 'function') {
+        OBJ_QNA._openFromQuestion(it.rawQ, { lv: it.lv, ch: it.ch, sub: it.subtopic });
+      } else if (typeof UI !== 'undefined' && UI.go) {
+        UI.go('obj-qna');
+      }
+    },
+
+    openSubjTerm(term) {
+      this.close();
+      if (typeof QNA !== 'undefined' && typeof QNA.openQuery === 'function') {
+        QNA.openQuery(term || '');
+      } else if (typeof UI !== 'undefined' && UI.go) {
+        UI.go('qna');
+      }
+    },
+
+    async _ensureSearchDataAndRender() {
+      const listEl = document.getElementById('fd-list');
+      if (!listEl) return;
+      const needDocs = typeof STUDYDOCS !== 'undefined' && !STUDYDOCS.loaded && typeof STUDYDOCS.ensureLoaded === 'function';
+      const needObj = typeof OBJ_QNA !== 'undefined' && !OBJ_QNA._loaded && typeof OBJ_QNA.ensureIndex === 'function';
+      if ((needDocs || needObj) && !this._searchBusy) {
+        this._searchBusy = true;
+        if (this._allQ) {
+          listEl.innerHTML = '<div class="fd-card"><div class="skel w60"></div><div class="skel w100"></div></div>';
+        }
+        try {
+          await Promise.all([
+            needDocs ? STUDYDOCS.ensureLoaded().catch(() => {}) : Promise.resolve(),
+            needObj ? OBJ_QNA.ensureIndex().catch(() => {}) : Promise.resolve()
+          ]);
+        } finally {
+          this._searchBusy = false;
+        }
+      }
+      if (this._tab === 'search') this.renderUnifiedSearch();
+    },
+
+    renderUnifiedSearch() {
+      const listEl = document.getElementById('fd-list');
+      if (!listEl) return;
+      const q = this._allQ;
+      const words = q.split(/\s+/).filter(Boolean);
+      const matchAll = (hay) => words.every(w => hay.includes(w));
+
+      if (!words.length) {
+        const customN = loadCustom().length;
+        const objN = (typeof OBJ_QNA !== 'undefined' && Array.isArray(OBJ_QNA._items)) ? OBJ_QNA._items.length : 0;
+        const docs = (typeof STUDYDOCS !== 'undefined' && Array.isArray(STUDYDOCS.docs)) ? STUDYDOCS.docs : [];
+        const subjN = typeof qnaDocs === 'function' ? qnaDocs(docs).length : 0;
+        listEl.innerHTML =
+          '<div class="fd-card">' +
+            '<div class="fd-card-title">' + esc(FORMULAS_T('Search across every study library')) + '</div>' +
+            '<div class="fd-note">' + esc(FORMULAS_T('Type keywords like "Manning", "Terzaghi", "IS 456", or "curb" to search {f} formulas, {o} Objective MCQs, {s} Subjective Q&As, and {p} Study PDFs.', { f: this.allFormulas().length, o: objN, s: subjN, p: docs.length })) + '</div>' +
+            '<div class="bg" style="margin-top:6px">' +
+              '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openCheatSheet()"><i class="ph ph-note-pencil"></i> ' + esc(FORMULAS_T('Cheat-sheet')) + ' (' + (this._pins.size + customN) + ')</button>' +
+              '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openCustomComposer()"><i class="ph ph-plus"></i> ' + esc(FORMULAS_T('Add formula')) + '</button>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      const fHits = this.allFormulas().filter(f => {
+        const hay = (f.title + ' ' + f.cat + ' ' + (f.note || '') + ' ' + (f.tex || '')).toLowerCase();
+        return matchAll(hay);
+      }).slice(0, 8);
+
+      const objItems = (typeof OBJ_QNA !== 'undefined' && Array.isArray(OBJ_QNA._items)) ? OBJ_QNA._items : [];
+      const oHits = objItems.filter(it => it && matchAll(it.hay || '')).slice(0, 8);
+      this._lastSearchObj = oHits;
+
+      const docs = (typeof STUDYDOCS !== 'undefined' && Array.isArray(STUDYDOCS.docs)) ? STUDYDOCS.docs : [];
+      const subjAll = typeof qnaDocs === 'function' ? qnaDocs(docs) : [];
+      const sHits = subjAll.filter(e => e && matchAll((e._hay || (e.title + ' ' + e.note + ' ' + e.chapterName)).toLowerCase())).slice(0, 8);
+
+      const pdfAll = docs.filter(d => d && !(typeof studyDocsIsQna === 'function' && studyDocsIsQna(d)));
+      const pHits = pdfAll.filter(d => {
+        const chName = (d.chapterId && typeof subjChapterName === 'function') ? subjChapterName(d.chapterId) : '';
+        const hay = ((d.title || '') + ' ' + (d.description || '') + ' ' + chName).toLowerCase();
+        return matchAll(hay);
+      }).slice(0, 8);
+
+      if (!fHits.length && !oHits.length && !sHits.length && !pHits.length) {
+        listEl.innerHTML = '<div class="empty"><p>' + esc(FORMULAS_T('No formulas, Q&As, or PDFs match "{q}".', { q: this._allQ })) + '</p></div>';
+        return;
+      }
+
+      let out = '';
+      if (fHits.length) {
+        out += '<div class="fd-ctx-hint"><span>' + esc(FORMULAS_T('Formulas')) + ' (' + fHits.length + ')</span></div>' +
+          fHits.map(f =>
+            '<div class="fd-card' + (this._pins.has(f.id) ? ' is-pinned' : '') + '">' +
+              '<div class="fd-card-top"><div><span class="fd-cat">' + esc(f.cat) + '</span><div class="fd-card-title">' + esc(f.title) + '</div></div>' +
+              '<button type="button" class="ib" data-on-click="FORMULAS.copyFormula(\'' + escAttrJs(f.id) + '\')" aria-label="' + esc(FORMULAS_T('Copy formula note')) + '"><i class="ph ph-copy"></i></button></div>' +
+              (f.tex ? '<div class="fd-tex">$$' + esc(f.tex) + '$$</div>' : '') +
+              (f.note ? '<div class="fd-note">' + esc(f.note) + '</div>' : '') +
+            '</div>'
+          ).join('');
+      }
+      if (oHits.length) {
+        out += '<div class="fd-ctx-hint"><span>' + esc(FORMULAS_T('Objective Q&As')) + ' (' + oHits.length + ')</span></div>' +
+          oHits.map((it, idx) => {
+            const ansTxt = (it.correct >= 0 && it.options && it.options[it.correct] != null)
+              ? String.fromCharCode(65 + it.correct) + '. ' + it.options[it.correct]
+              : '';
+            return '<div class="fd-card">' +
+              '<div class="fd-card-top"><div><span class="fd-cat">' + esc(it.chapterName || it.lvLabel || 'MCQ') + '</span><div class="fd-card-title">' + esc(it.q) + '</div></div>' +
+              '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.openObjItem(' + idx + ')">' + esc(FORMULAS_T('Open')) + '</button></div>' +
+              (ansTxt ? '<div class="fd-note"><b>' + esc(FORMULAS_T('Ans')) + ':</b> ' + esc(ansTxt) + '</div>' : '') +
+              (it.explanation ? '<div class="fd-note">' + esc(it.explanation) + '</div>' : '') +
+            '</div>';
+          }).join('');
+      }
+      if (sHits.length) {
+        out += '<div class="fd-ctx-hint"><span>' + esc(FORMULAS_T('Subjective Q&As')) + ' (' + sHits.length + ')</span></div>' +
+          sHits.map(s =>
+            '<div class="fd-card">' +
+              '<div class="fd-card-top"><div><span class="fd-cat">' + esc(s.chapterName || 'Subjective') + (s.marks ? ' · ' + s.marks + 'M' : '') + '</span><div class="fd-card-title">' + esc(s.title) + '</div></div>' +
+              '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openDoc(\'' + escAttrJs(s.id) + '\')">' + esc(FORMULAS_T('Read')) + '</button></div>' +
+              (s.note ? '<div class="fd-note">' + esc(s.note) + '</div>' : '') +
+            '</div>'
+          ).join('');
+      }
+      if (pHits.length) {
+        out += '<div class="fd-ctx-hint"><span>' + esc(FORMULAS_T('Chapter PDFs')) + ' (' + pHits.length + ')</span></div>' +
+          pHits.map(d =>
+            '<div class="fd-card">' +
+              '<div class="fd-card-top"><div><span class="fd-cat">' + esc((typeof STUDYDOC_LABELS !== 'undefined' && STUDYDOC_LABELS[d.category]) || 'PDF') + '</span><div class="fd-card-title">' + esc(d.title || 'Untitled PDF') + '</div></div>' +
+              '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.openDoc(\'' + escAttrJs(d.id) + '\')">' + esc(FORMULAS_T('Open')) + '</button></div>' +
+            '</div>'
+          ).join('');
+      }
+
+      listEl.innerHTML = out;
+      try {
+        if (typeof renderMath === 'function') renderMath(listEl);
+      } catch (e) { window.warnCaught && window.warnCaught('js/features/formula-drawer.js', e); }
     },
 
     renderObjQnaTab() {
@@ -414,16 +723,37 @@
       } catch (e) { window.warnCaught && window.warnCaught('js/features/formula-drawer.js', e); }
     },
 
+    _composerHtml() {
+      if (!this._composerOpen) return '';
+      const catOpts = ['Custom', 'Structures', 'RCC', 'Geotech', 'Hydraulics', 'Surveying & Hwy', 'Estimating & Units']
+        .map(c => '<option value="' + esc(c) + '">' + esc(FORMULAS_T(c)) + '</option>').join('');
+      return '<div class="fd-card fd-custom-form">' +
+        '<div class="fd-card-top"><div class="fd-card-title">' + esc(FORMULAS_T('Add personal formula')) + '</div>' +
+          '<button type="button" class="ib" data-on-click="FORMULAS.closeCustomComposer()" aria-label="' + esc(FORMULAS_T('Cancel')) + '"><i class="ph ph-x"></i></button>' +
+        '</div>' +
+        '<input type="text" class="input" id="fd-c-title" placeholder="' + esc(FORMULAS_T('Title (e.g. Lacey Silt Factor)')) + '">' +
+        '<select class="select" id="fd-c-cat" aria-label="' + esc(FORMULAS_T('Category')) + '">' + catOpts + '</select>' +
+        '<input type="text" class="input" id="fd-c-tex" placeholder="' + esc(FORMULAS_T('Formula or LaTeX (e.g. f = 1.76 \\sqrt{d_{50}})')) + '">' +
+        '<input type="text" class="input" id="fd-c-note" placeholder="' + esc(FORMULAS_T('Short revision note or units')) + '">' +
+        '<div class="bg">' +
+          '<button type="button" class="btn btn-sm btn-solid" data-on-click="FORMULAS.saveCustomFormula()">' + esc(FORMULAS_T('Save formula')) + '</button>' +
+          '<button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.closeCustomComposer()">' + esc(FORMULAS_T('Cancel')) + '</button>' +
+        '</div>' +
+      '</div>';
+    },
+
     renderList() {
       const listEl = document.getElementById('fd-list');
       if (!listEl) return;
       const q = this._q;
       const sug = this._suggested || '';
-      const items = BANK.filter(f => {
+      const composerHtml = this._composerHtml();
+      const items = this.allFormulas().filter(f => {
         if (this._cat === 'Pinned' && !this._pins.has(f.id)) return false;
-        if (this._cat !== 'All' && this._cat !== 'Pinned' && f.cat !== this._cat) return false;
+        if (this._cat === 'Custom' && !f.custom) return false;
+        if (this._cat !== 'All' && this._cat !== 'Pinned' && this._cat !== 'Custom' && f.cat !== this._cat) return false;
         if (q) {
-          const hay = (f.title + ' ' + f.cat + ' ' + f.note + ' ' + f.tex).toLowerCase();
+          const hay = (f.title + ' ' + f.cat + ' ' + (f.note || '') + ' ' + (f.tex || '')).toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -437,26 +767,27 @@
       });
 
       if (!items.length) {
-        listEl.innerHTML = '<div class="empty"><p>' + esc(FORMULAS_T('No formulas match this filter.')) + '</p></div>';
+        listEl.innerHTML = composerHtml + '<div class="empty"><p>' + esc(FORMULAS_T('No formulas match this filter.')) + '</p></div>';
         return;
       }
 
       const hintBar = (sug && this._cat === 'All' && !q)
-        ? '<div class="fd-ctx-hint"><span>Matched topic: <b>' + esc(sug) + '</b></span><button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.setCategory(\'' + escAttrJs(sug) + '\')">Filter</button></div>'
+        ? '<div class="fd-ctx-hint"><span>' + esc(FORMULAS_T('Matched topic')) + ': <b>' + esc(sug) + '</b></span><button type="button" class="btn btn-sm btn-quiet" data-on-click="FORMULAS.setCategory(\'' + escAttrJs(sug) + '\')">' + esc(FORMULAS_T('Filter')) + '</button></div>'
         : '';
 
-      listEl.innerHTML = hintBar + items.map(f => {
+      listEl.innerHTML = composerHtml + hintBar + items.map(f => {
         const pinned = this._pins.has(f.id);
         return '<div class="fd-card' + (pinned ? ' is-pinned' : '') + '">' +
           '<div class="fd-card-top">' +
-            '<div><span class="fd-cat">' + esc(f.cat) + '</span><div class="fd-card-title">' + esc(f.title) + '</div></div>' +
+            '<div><span class="fd-cat">' + esc(f.cat) + (f.custom ? ' · ' + esc(FORMULAS_T('Custom')) : '') + '</span><div class="fd-card-title">' + esc(f.title) + '</div></div>' +
             '<div class="fd-card-acts">' +
               '<button type="button" class="ib' + (pinned ? ' on' : '') + '" data-on-click="FORMULAS.togglePin(\'' + escAttrJs(f.id) + '\')" aria-label="' + esc(pinned ? FORMULAS_T('Unpin formula') : FORMULAS_T('Pin formula')) + '" title="' + esc(pinned ? FORMULAS_T('Unpin') : FORMULAS_T('Pin')) + '"><i class="ph ' + (pinned ? 'ph-push-pin-fill' : 'ph-push-pin') + '"></i></button>' +
               '<button type="button" class="ib" data-on-click="FORMULAS.copyFormula(\'' + escAttrJs(f.id) + '\')" aria-label="' + esc(FORMULAS_T('Copy formula note')) + '" title="' + esc(FORMULAS_T('Copy')) + '"><i class="ph ph-copy"></i></button>' +
+              (f.custom ? '<button type="button" class="ib" data-on-click="FORMULAS.deleteCustom(\'' + escAttrJs(f.id) + '\')" aria-label="' + esc(FORMULAS_T('Delete custom formula')) + '" title="' + esc(FORMULAS_T('Delete')) + '"><i class="ph ph-trash"></i></button>' : '') +
             '</div>' +
           '</div>' +
-          '<div class="fd-tex">$$' + esc(f.tex) + '$$</div>' +
-          '<div class="fd-note">' + esc(f.note) + '</div>' +
+          (f.tex ? '<div class="fd-tex">$$' + esc(f.tex) + '$$</div>' : '') +
+          (f.note ? '<div class="fd-note">' + esc(f.note) + '</div>' : '') +
         '</div>';
       }).join('');
 

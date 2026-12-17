@@ -15,7 +15,7 @@ describe('settings cards (user.html)', () => {
   it('fills the display card with every control', async () => {
     p.ev('SETTINGS.refresh()'); await tick();
     const t = await text('#display-card-body');
-    for (const w of ['Theme', 'Text size', 'Language', 'Reduce motion', 'Focus mode']) expect(t).toContain(w);
+    for (const w of ['Theme', 'Text size', 'Language', 'Reduce motion', 'Haptics', 'Focus mode']) expect(t).toContain(w);
   });
 
   it('theme: dark is stored, automatic clears the stored choice', () => {
@@ -49,7 +49,7 @@ describe('settings cards (user.html)', () => {
   it('the switches use aria-checked, not aria-pressed (a switch role allows only the former)', async () => {
     p.ev('SETTINGS.renderDisplay()');
     expect(p.ev("document.querySelectorAll('#display-card-body [role=switch][aria-pressed]').length")).toBe(0);
-    expect(p.ev("document.querySelectorAll('#display-card-body [role=switch][aria-checked]').length")).toBe(3);
+    expect(p.ev("document.querySelectorAll('#display-card-body [role=switch][aria-checked]').length")).toBe(4);
   });
 
   it('storage card: meter, counts, backup, and removal disabled while nothing is saved', async () => {

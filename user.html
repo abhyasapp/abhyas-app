@@ -12,7 +12,7 @@
 <meta name="format-detection" content="telephone=no">
 <meta name="robots" content="noindex,follow">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="description" content="Offline-first Loksewa Civil Engineering practice — study on the bus, during load-shedding, anywhere.">
 <title>Abhyas — Your path to mastery</title>
@@ -30,7 +30,9 @@
 <link rel="preload" href="tools/vendor/phosphor/phosphor-regular.css" as="style">
 <noscript><link rel="stylesheet" href="tools/vendor/phosphor/phosphor-regular.css"></noscript>
 <link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
+<link rel="apple-touch-startup-image" href="splash-ios.png" media="(prefers-color-scheme: light)">
+<link rel="apple-touch-startup-image" href="splash-ios-dark.png" media="(prefers-color-scheme: dark)">
 <!-- Google Identity Services for Drive Backup -->
 <script src="https://accounts.google.com/gsi/client" async defer></script>
 <link rel="stylesheet" href="css/tokens.css">
@@ -62,10 +64,11 @@
     <button class="tb-btn tb-menu" type="button" id="tb-menu" data-on-click="UI.sidebarToggle()" aria-label="Open menu" aria-controls="sb" aria-expanded="false"><i class="ph ph-list"></i></button>
     <button class="tb-brand" type="button" data-on-click="UI.go('home')">
       <span class="bd-mark"><img src="icon-192.png" alt=""></span>
-      <span class="tb-name">
+      <span class="tb-name" id="tb-brand-wordmark">
         <span class="tb-name-main">Abhyas</span>
       </span>
     </button>
+    <div class="tb-inline-title" id="tb-inline-title" aria-hidden="true">Today</div>
 
     <div class="tb-r">
       <div class="uchip" id="uchip">—</div>
@@ -153,10 +156,6 @@
         <div id="home-alerts">
           <div id="trial-quota-bar" hidden></div>
           <div id="backup-nudge-slot"></div>
-          <div id="home-marquee" class="marquee-bar" style="display:none" role="status" aria-live="polite">
-            <i class="ph ph-megaphone-simple marquee-icon" aria-hidden="true"></i>
-            <div class="marquee-viewport"><div class="marquee-track" id="marquee-track"></div></div>
-          </div>
           <div class="banner banner-warning" id="verify-banner" hidden>
             <i class="ph ph-envelope-simple" aria-hidden="true"></i>
             <div class="u-flex-1">
@@ -735,6 +734,7 @@
           <div class="card-hd">
             <h3>Your miss list</h3>
             <div class="bg">
+              <button class="btn btn-sm btn-a" id="wr-adaptive-btn" data-on-click="REV.startAdaptiveDrill(10)"><i class="ph ph-sparkle"></i> Adaptive drill (10)</button>
               <button class="btn btn-sm btn-solid" data-on-click="REV.start('wr','flashcard',true)"><i class="ph ph-repeat"></i> Do what's due</button>
               <button class="btn btn-sm btn-quiet" data-on-click="REV.start('wr','flashcard')">All of them</button>
               <button class="btn btn-sm btn-quiet" data-on-click="REV.start('wr','exam')"><i class="ph ph-note-pencil"></i> Test</button>
@@ -1179,12 +1179,19 @@
               <div class="qbz qbz-l">
                 <div class="qb-ctr" id="ex-ctr">0<em>/0</em></div>
                 <div class="qb-left-actions">
-                  <button class="qb-btn ok" data-on-click="QUIZ.submitExam()"><i class="ph ph-check"></i> Submit</button>
+                  <button class="qb-btn ok" type="button" data-on-click="QUIZ.submitExam()"><i class="ph ph-check"></i> Submit</button>
                   <button class="qb-btn" type="button" data-on-click="QUIZ.showPalette()"><i class="ph ph-squares-four"></i> Grid</button>
                   <button class="qb-btn" type="button" data-on-click="ROUGHPAD.toggle()" title="Quick rough pad (S)" aria-label="Open quick rough pad"><i class="ph ph-pencil-line"></i> Rough pad</button>
-                  <button class="qb-btn" type="button" id="ex-neg-btn" data-on-click="QUIZ.toggleNegSim()" title="Toggle Loksewa −0.2 negative marking simulator" aria-pressed="false" hidden><i class="ph ph-percent"></i> −0.2 Sim</button>
-                  <button class="qb-btn" type="button" data-on-click="QUIZ.shortcuts()" title="Keyboard shortcuts (?)" aria-label="Keyboard shortcuts"><i class="ph ph-keyboard"></i> Keys</button>
-                  <button class="qb-btn skip" id="ex-skip-nav" data-on-click="QUIZ.jumpToUnanswered()" style="display:none" title="Jump to the next unanswered question">Unanswered (<span id="ex-skip-count">0</span>)</button>
+                  <button class="qb-btn" type="button" id="ex-focus-btn" data-on-click="QUIZ.toggleExamFocus()" title="Toggle single-question Focus view (V)" aria-pressed="false"><i class="ph ph-frame-corners"></i> Focus view</button>
+                  <button class="qb-btn skip" type="button" id="ex-skip-nav" data-on-click="QUIZ.jumpToUnanswered()" style="display:none" title="Jump to the next unanswered question">Unanswered (<span id="ex-skip-count">0</span>)</button>
+                  <div class="ex-tools-wrap" id="ex-tools-wrap">
+                    <button class="qb-btn" type="button" id="ex-tools-btn" data-on-click="QUIZ.toggleToolsMenu()" aria-haspopup="menu" aria-expanded="false" aria-controls="ex-tools-pop" title="More exam tools"><i class="ph ph-sliders-horizontal"></i> Tools</button>
+                    <div class="ex-tools-pop" id="ex-tools-pop" role="menu" hidden>
+                      <button class="ex-tool-item" type="button" role="menuitem" id="ex-neg-btn" data-on-click="QUIZ.toggleNegSim()" title="Toggle Loksewa −0.2 negative marking simulator" aria-pressed="false" hidden><i class="ph ph-percent"></i> −0.2 Sim</button>
+                      <button class="ex-tool-item" type="button" role="menuitem" data-on-click="QUIZ.openExamRef()" title="Open reference &amp; formulas (R)"><i class="ph ph-book-open-text"></i> Reference</button>
+                      <button class="ex-tool-item" type="button" role="menuitem" data-on-click="QUIZ.shortcuts()" title="Keyboard shortcuts (?)"><i class="ph ph-keyboard"></i> Keys (?)</button>
+                    </div>
+                  </div>
                 </div>
               </div>
               <div class="qbz qbz-c"><div class="qb-tiles"><div class="qtile qt-ans"><span class="qt-sym">✓</span><span class="qt-num" id="ex-ans">0</span><span class="qt-lbl">Answered</span></div></div></div>
@@ -1198,13 +1205,19 @@
           </div>
           <div id="ex-sec-slot"></div>
           <div id="ex-qs"></div>
+          <div id="ex-focus-nav" class="ex-focus-nav" hidden>
+            <button type="button" class="btn btn-quiet" id="ex-focus-prev" data-on-click="QUIZ._exStep(-1)"><i class="ph ph-arrow-left"></i> Prev</button>
+            <button type="button" class="btn btn-quiet" id="ex-focus-unans" data-on-click="QUIZ.jumpToUnanswered()"><i class="ph ph-arrow-down"></i> Next blank</button>
+            <span class="fc-nav-ctr mono" id="ex-focus-pos" role="status" aria-live="polite">Q1 / 1</span>
+            <button type="button" class="btn btn-solid" id="ex-focus-next" data-on-click="QUIZ._exStep(1)">Next <i class="ph ph-arrow-right"></i></button>
+          </div>
           <div id="ex-page-footer"></div>
           <div class="ex-bottom" id="ex-bottom">
             <button class="btn btn-quiet" id="ex-bottom-skip" data-on-click="QUIZ.jumpToUnanswered()" hidden><i class="ph ph-arrow-down"></i> <span id="ex-bottom-left">0</span> left</button>
             <span class="ex-bottom-count mono" id="ex-bottom-count" role="status" aria-live="polite">0 / 0</span>
             <button class="btn btn-solid btn-lg" data-on-click="QUIZ.submitExam()"><i class="ph ph-check-circle"></i> Submit</button>
           </div>
-          <div class="kbd-hint"><kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>↓</kbd>/<kbd>↑</kbd> or <kbd>J</kbd>/<kbd>K</kbd> step · <kbd>F</kbd> mark · <kbd>C</kbd> clear · <kbd>G</kbd> grid · <kbd>N</kbd> unanswered · <kbd>S</kbd> rough pad · <kbd>?</kbd> keys</div>
+          <div class="kbd-hint"><kbd>A</kbd>–<kbd>E</kbd> or <kbd>1</kbd>–<kbd>5</kbd> answer · <kbd>↓</kbd>/<kbd>↑</kbd> or <kbd>J</kbd>/<kbd>K</kbd> step · <kbd>V</kbd> focus view · <kbd>F</kbd> mark · <kbd>C</kbd> clear · <kbd>G</kbd> grid · <kbd>N</kbd> unanswered · <kbd>S</kbd> rough pad · <kbd>?</kbd> keys</div>
         </div>
 
         <div id="res-wrap" style="display:none">
@@ -1218,7 +1231,7 @@
             <div class="bg u-just-center">
               <button class="btn btn-p btn-lg" id="res-wrong" data-on-click="QUIZ.retryWrong()"><i class="ph ph-repeat"></i> Try wrong only</button>
               <button class="btn btn-quiet btn-lg" id="res-skipped" data-on-click="QUIZ.retrySkipped()" hidden><i class="ph ph-arrow-down"></i> Practice skipped (<span id="res-skipped-n">0</span>)</button>
-              <button class="btn btn-quiet btn-lg" id="res-missed" data-on-click="QUIZ.practiceWeeklyMissed()" hidden><i class="ph ph-target"></i> Practice missed (<span id="res-missed-n">0</span>)</button>
+              <button class="btn btn-quiet btn-lg" id="res-missed" data-on-click="QUIZ.practiceMissed()" hidden><i class="ph ph-target"></i> Practice missed (<span id="res-missed-n">0</span>)</button>
               <button class="btn btn-quiet btn-lg" id="res-marked" data-on-click="QUIZ.retryMarked()" hidden><i class="ph ph-flag"></i> Practice marked (<span id="res-marked-n">0</span>)</button>
               <button class="btn btn-quiet btn-lg" id="res-again" data-on-click="QUIZ.practiceAgain()"><i class="ph ph-arrows-clockwise"></i> Practice again</button>
               <button class="btn btn-quiet btn-lg" data-on-click="UI.go('home')"><i class="ph ph-house"></i> Home</button>
@@ -1404,6 +1417,7 @@
 <!-- tail -->
 <script defer src="js/report/userreport.js"></script>
 <script defer src="js/features/reports-view.js"></script>
+<script defer src="js/features/ios-ux.js"></script>
 <script defer src="js/core/expose.js"></script>
 <script defer src="js/app.js"></script>
 </body>

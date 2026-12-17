@@ -347,9 +347,11 @@ const STUDYDOCS = {
   _objQnaRows: [],
 
   openObjQnaUpload(){
-    this._objQnaRows = [{ q: '', options: ['', '', '', ''], correct: 0, explanation: '' }];
+    this._objQnaRows = [{ q: '', options: ['', '', '', ''], correct: 0, explanation: '', img: '', imgCaption: '' }];
+    this._objQnaShowAll = false;
+    this._objQnaFocusIdx = 0;
     MODAL.sheet('Upload Objective Chapter Q&As',
-      '<p class="t-foot mb3">Upload an MCQ <code>.json</code> or <code>.csv</code> file, paste questions, or add worked explanations below. A printable solution PDF is auto-generated and synced live to <b>Objective Q&amp;As</b> and <b>Quiz</b>.</p>' +
+      '<p class="t-foot mb3">Upload an MCQ <code>.json</code> or <code>.csv</code> file, paste questions, or add worked explanations and diagrams below. A printable solution PDF is auto-generated and synced live to <b>Objective Q&amp;As</b> and <b>Quiz</b>.</p>' +
       this._objFields(null).replace('Note title', 'Q&A Pack title').replace('Concrete Workability & Slump Limits', 'e.g. Level 7 Structural — Beam & Slab MCQs').replace('Summary / key points <span class="dim">(shown inline on Objective Q&amp;A cards · max 400 chars)</span>', 'Short summary <span class="dim">(optional)</span>') +
       '<div class="field mt3"><span class="field-label">Option A — Upload .json / .csv / .txt MCQ bank</span>' +
         '<label class="file-drop" for="sd-objq-file" style="padding:var(--sp-4)">' +
@@ -366,8 +368,8 @@ const STUDYDOCS = {
           '<span class="t-cap" id="sd-objq-paste-status" aria-live="polite"></span>' +
         '</div>' +
       '</details>' +
-      '<div class="field mt3"><div class="flex between center mb2"><span class="field-label">Questions &amp; Worked Answers (<span id="sd-objq-count">1</span>)</span>' +
-        '<button type="button" class="btn btn-secondary btn-sm" data-on-click="STUDYDOCS.addObjQnaRow()"><i class="ph ph-plus"></i> Add MCQ</button></div>' +
+      '<div class="field mt3"><div class="flex between center mb2 wrap g2"><span class="field-label">Questions &amp; Worked Answers (<span id="sd-objq-count">1</span>)</span>' +
+        '<div class="flex g2"><span class="t-cap">Ctrl+V pastes figure to focused card</span><button type="button" class="btn btn-secondary btn-sm" data-on-click="STUDYDOCS.addObjQnaRow()"><i class="ph ph-plus"></i> Add MCQ</button></div></div>' +
         '<div id="sd-objq-rows" class="stack2"></div>' +
       '</div>' +
       '<div class="t-foot mt2" id="sd-objq-status" aria-live="polite"></div>' +
@@ -375,7 +377,30 @@ const STUDYDOCS = {
       '<div class="flex g2 mt4"><button class="btn btn-quiet" style="flex:1" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
         '<button class="btn btn-primary" style="flex:2" id="sd-objq-save" data-on-click="STUDYDOCS.saveObjQnaPack()"><i class="ph ph-check"></i> Save Objective Q&amp;As</button></div>'
     );
+    const rowsBox = $('sd-objq-rows');
+    if (rowsBox && !rowsBox._pasteBound) {
+      rowsBox._pasteBound = true;
+      rowsBox.addEventListener('paste', e => {
+        const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];
+        const imgItem = items.find(it => it.type && it.type.indexOf('image/') === 0);
+        if (!imgItem) return;
+        const file = imgItem.getAsFile && imgItem.getAsFile();
+        if (!file) return;
+        e.preventDefault();
+        this._attachObjQnaImgFile(this._objQnaFocusIdx || 0, file);
+      });
+    }
     this._paintObjQnaRows();
+  },
+
+  toggleObjQnaShowAll(force){
+    this._objQnaShowAll = force !== undefined ? !!force : !this._objQnaShowAll;
+    this._paintObjQnaRows();
+  },
+
+  focusObjQnaRow(i){
+    const idx = Math.max(0, Math.min(this._objQnaRows.length - 1, Number(i) || 0));
+    this._objQnaFocusIdx = idx;
   },
 
   _paintObjQnaRows(){
@@ -383,44 +408,113 @@ const STUDYDOCS = {
     const countEl = $('sd-objq-count');
     if (countEl) countEl.textContent = String(this._objQnaRows.length);
     if (!box) return;
-    if (this._objQnaRows.length > 15) {
-      box.innerHTML = '<div class="banner banner-accent"><i class="ph ph-check-circle"></i><span><b>' + this._objQnaRows.length + ' MCQs loaded</b> and ready to publish. Preview first ' + Math.min(5, this._objQnaRows.length) + ':</span></div>' +
+    if (this._objQnaRows.length > 15 && !this._objQnaShowAll) {
+      box.innerHTML = '<div class="banner banner-accent"><i class="ph ph-check-circle"></i><span><b>' + this._objQnaRows.length + ' MCQs loaded</b> and ready to publish.</span>' +
+        '<button type="button" class="btn btn-quiet btn-sm spacer" data-on-click="STUDYDOCS.toggleObjQnaShowAll(true)">Edit all visually</button></div>' +
         this._objQnaRows.slice(0, 5).map((r, i) =>
-          '<div class="sub-card"><div class="t-callout" style="font-weight:600">' + (i + 1) + '. ' + esc(String(r.q || '').slice(0, 180)) + '</div>' +
+          '<div class="sub-card"><div class="t-callout" style="font-weight:600">' + (i + 1) + '. ' + esc(String(r.q || '').slice(0, 180)) + (r.img ? ' <span class="badge badge-accent flat">Figure</span>' : '') + '</div>' +
           '<div class="t-foot mt1">' + (r.options || []).map((o, oi) => String.fromCharCode(65 + oi) + ') ' + esc(o) + (Number(r.correct) === oi ? ' ✓' : '')).join(' · ') + '</div>' +
           (r.explanation ? '<div class="t-cap mt1">' + esc(String(r.explanation).slice(0, 140)) + '</div>' : '') + '</div>'
         ).join('');
       return;
     }
-    box.innerHTML = this._objQnaRows.map((r, i) => {
+    const collapseHdr = this._objQnaRows.length > 15
+      ? '<div class="flex between center mb2"><span class="t-cap">Showing all ' + this._objQnaRows.length + ' MCQs in visual editor</span>' +
+          '<button type="button" class="btn btn-quiet btn-sm" data-on-click="STUDYDOCS.toggleObjQnaShowAll(false)">Collapse preview</button></div>'
+      : '';
+    box.innerHTML = collapseHdr + this._objQnaRows.map((r, i) => {
       const opts = r.options || ['', '', '', ''];
-      return '<div class="sub-card">' +
-        '<div class="flex between center mb2"><b class="t-foot">MCQ ' + (i + 1) + '</b>' +
-          (this._objQnaRows.length > 1 ? '<button type="button" class="icon-btn sm danger" data-on-click="STUDYDOCS.removeObjQnaRow(' + i + ')" aria-label="Remove MCQ ' + (i + 1) + '"><i class="ph ph-trash"></i></button>' : '') +
+      return '<div class="sub-card" data-on-click="STUDYDOCS.focusObjQnaRow(' + i + ')">' +
+        '<div class="flex between center mb2"><b class="t-foot">MCQ ' + (i + 1) + (r.img ? ' · <i class="ph ph-image"></i> Figure' : '') + '</b>' +
+          '<div class="flex g1">' +
+            (i > 0 ? '<button type="button" class="icon-btn sm" data-on-click="STUDYDOCS.moveObjQnaRow(' + i + ',-1);return false" aria-label="Move MCQ ' + (i + 1) + ' up"><i class="ph ph-arrow-up"></i></button>' : '') +
+            (i < this._objQnaRows.length - 1 ? '<button type="button" class="icon-btn sm" data-on-click="STUDYDOCS.moveObjQnaRow(' + i + ',1);return false" aria-label="Move MCQ ' + (i + 1) + ' down"><i class="ph ph-arrow-down"></i></button>' : '') +
+            (this._objQnaRows.length > 1 ? '<button type="button" class="icon-btn sm danger" data-on-click="STUDYDOCS.removeObjQnaRow(' + i + ');return false" aria-label="Remove MCQ ' + (i + 1) + '"><i class="ph ph-trash"></i></button>' : '') +
+          '</div>' +
         '</div>' +
-        '<textarea class="input" rows="2" placeholder="Question stem…" data-on-input="STUDYDOCS.setObjQnaField(' + i + ',\'q\',this.value)">' + esc(r.q || '') + '</textarea>' +
+        '<textarea class="input" rows="2" placeholder="Question stem…" data-on-focus="STUDYDOCS.focusObjQnaRow(' + i + ')" data-on-input="STUDYDOCS.setObjQnaField(' + i + ',\'q\',this.value)">' + esc(r.q || '') + '</textarea>' +
         '<div class="fld-row mt2">' +
-          [0, 1, 2, 3].map(oi => '<input class="input" type="text" placeholder="Option ' + String.fromCharCode(65 + oi) + '" value="' + esc(opts[oi] || '') + '" data-on-input="STUDYDOCS.setObjQnaOpt(' + i + ',' + oi + ',this.value)">').join('') +
+          [0, 1, 2, 3].map(oi => '<input class="input" type="text" placeholder="Option ' + String.fromCharCode(65 + oi) + '" value="' + esc(opts[oi] || '') + '" data-on-focus="STUDYDOCS.focusObjQnaRow(' + i + ')" data-on-input="STUDYDOCS.setObjQnaOpt(' + i + ',' + oi + ',this.value)">').join('') +
         '</div>' +
         '<div class="fld-row mt2">' +
-          '<div class="sf" style="margin-bottom:0"><label>Correct option</label><select class="select" data-on-change="STUDYDOCS.setObjQnaField(' + i + ',\'correct\',this.value)">' +
+          '<div class="sf" style="margin-bottom:0"><label>Correct option</label><select class="select" data-on-focus="STUDYDOCS.focusObjQnaRow(' + i + ')" data-on-change="STUDYDOCS.setObjQnaField(' + i + ',\'correct\',this.value)">' +
             [0, 1, 2, 3].map(oi => '<option value="' + oi + '"' + (Number(r.correct) === oi ? ' selected' : '') + '>' + String.fromCharCode(65 + oi) + '</option>').join('') +
           '</select></div>' +
           '<div class="sf" style="margin-bottom:0"><label>Worked explanation <span class="dim">(optional)</span></label>' +
-            '<input class="input" type="text" placeholder="Why this option is right + formula…" value="' + esc(r.explanation || '') + '" data-on-input="STUDYDOCS.setObjQnaField(' + i + ',\'explanation\',this.value)"></div>' +
+            '<input class="input" type="text" placeholder="Why this option is right + formula…" value="' + esc(r.explanation || '') + '" data-on-focus="STUDYDOCS.focusObjQnaRow(' + i + ')" data-on-input="STUDYDOCS.setObjQnaField(' + i + ',\'explanation\',this.value)"></div>' +
+        '</div>' +
+        '<div class="ws-ed-fig mt2">' +
+          '<label class="btn btn-quiet btn-sm"><i class="ph ph-image"></i> ' + (r.img ? 'Replace figure' : 'Attach figure') +
+            '<input type="file" accept="image/*" hidden data-on-change="STUDYDOCS.attachObjQnaImg(' + i + ',this)">' +
+          '</label>' +
+          (r.img
+            ? '<img class="ws-ed-thumb" src="' + esc(r.img) + '" alt="MCQ ' + (i + 1) + ' figure">' +
+              '<input class="input ws-ed-cap" type="text" placeholder="Caption (optional)" value="' + esc(r.imgCaption || '') + '" data-on-input="STUDYDOCS.setObjQnaField(' + i + ',\'imgCaption\',this.value)">' +
+              '<button type="button" class="btn btn-quiet btn-sm" data-on-click="STUDYDOCS.clearObjQnaImg(' + i + ');return false">Clear</button>'
+            : '<span class="t-cap">No diagram</span>') +
         '</div>' +
       '</div>';
     }).join('');
   },
 
   addObjQnaRow(){
-    this._objQnaRows.push({ q: '', options: ['', '', '', ''], correct: 0, explanation: '' });
+    this._objQnaRows.push({ q: '', options: ['', '', '', ''], correct: 0, explanation: '', img: '', imgCaption: '' });
+    this._objQnaFocusIdx = this._objQnaRows.length - 1;
+    this._paintObjQnaRows();
+  },
+
+  moveObjQnaRow(i, dir){
+    const from = Number(i), to = from + Number(dir);
+    if (to < 0 || to >= this._objQnaRows.length) return;
+    const [item] = this._objQnaRows.splice(from, 1);
+    this._objQnaRows.splice(to, 0, item);
+    this._objQnaFocusIdx = to;
     this._paintObjQnaRows();
   },
 
   removeObjQnaRow(i){
     if (this._objQnaRows.length <= 1) return;
     this._objQnaRows.splice(Number(i), 1);
+    this._objQnaFocusIdx = Math.max(0, Math.min(this._objQnaFocusIdx || 0, this._objQnaRows.length - 1));
+    this._paintObjQnaRows();
+  },
+
+  async attachObjQnaImg(i, input){
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    await this._attachObjQnaImgFile(i, file);
+  },
+
+  async _attachObjQnaImgFile(i, file){
+    const idx = Math.max(0, Math.min(this._objQnaRows.length - 1, Number(i) || 0));
+    const r = this._objQnaRows[idx];
+    if (!r || !file) return;
+    const status = $('sd-objq-status');
+    try {
+      let dataUrl = '';
+      if (typeof WEEKLYSETS !== 'undefined' && typeof WEEKLYSETS._compressImgFile === 'function') {
+        dataUrl = await WEEKLYSETS._compressImgFile(file, 900, 0.78);
+      } else {
+        dataUrl = await new Promise((res, rej) => {
+          const fr = new FileReader();
+          fr.onload = () => res(String(fr.result || ''));
+          fr.onerror = () => rej(new Error('Could not read image.'));
+          fr.readAsDataURL(file);
+        });
+      }
+      r.img = dataUrl;
+      this._objQnaFocusIdx = idx;
+      this._paintObjQnaRows();
+      if (status) status.textContent = 'Diagram attached to MCQ ' + (idx + 1) + '.';
+    } catch (e) {
+      if (status) status.innerHTML = '<span style="color:var(--danger)">' + esc(e && e.message || 'Could not attach image') + '</span>';
+    }
+  },
+
+  clearObjQnaImg(i){
+    const r = this._objQnaRows[Number(i)];
+    if (!r) return;
+    r.img = ''; r.imgCaption = '';
     this._paintObjQnaRows();
   },
 
@@ -447,7 +541,9 @@ const STUDYDOCS = {
       q: String(x.q || x.question || x.stem || '').trim(),
       options: Array.isArray(x.options || x.opts || x.choices) ? (x.options || x.opts || x.choices).slice(0, 6).map(String) : ['', '', '', ''],
       correct: Math.max(0, Number(x.correct) || 0),
-      explanation: String(x.explanation || x.exp || x.rationale || '').trim()
+      explanation: String(x.explanation || x.exp || x.rationale || '').trim(),
+      img: x.img ? String(x.img).trim() : '',
+      imgCaption: x.imgCaption ? String(x.imgCaption).trim() : ''
     }));
     return { questions, warnings: [], skipped: 0, format: 'json' };
   },
@@ -461,8 +557,11 @@ const STUDYDOCS = {
         q: x.q,
         options: (x.options || []).slice(0, 6),
         correct: Math.max(0, Number(x.correct) || 0),
-        explanation: x.explanation || ''
+        explanation: x.explanation || '',
+        img: x.img || '',
+        imgCaption: x.imgCaption || ''
       }));
+      this._objQnaShowAll = false;
       this._paintObjQnaRows();
       const skipMsg = bulk.skipped ? ' (' + bulk.skipped + ' skipped)' : '';
       if (pStat) pStat.innerHTML = '<span style="color:var(--success)">Imported ' + bulk.questions.length + ' MCQs' + esc(skipMsg) + '</span>';
@@ -484,6 +583,7 @@ const STUDYDOCS = {
       const valid = bulk.questions;
       if (!valid.length) throw new Error(bulk.warnings[0] || 'No valid MCQ items found in that file.');
       this._objQnaRows = valid;
+      this._objQnaShowAll = false;
       const t = $('sd-obj-title');
       if (t && !t.value.trim()) t.value = f.name.replace(/\.(json|csv|tsv|txt)$/i, '').replace(/[_-]+/g, ' ').trim();
       this._paintObjQnaRows();
@@ -501,12 +601,17 @@ const STUDYDOCS = {
     const chapterId = this._selectedObjChapterId(true);
     if (!chapterId) return TOAST.show('Choose an objective level and chapter', 'warning');
     if (!title) { if (titleEl) titleEl.classList.add('invalid'); return TOAST.show('Give this Q&A pack a title', 'warning'); }
-    const cleanQs = (this._objQnaRows || []).map(r => ({
-      q: String(r.q || '').trim(),
-      options: (r.options || []).map(o => String(o || '').trim()).filter(Boolean),
-      correct: Math.max(0, Number(r.correct) || 0),
-      explanation: String(r.explanation || '').trim()
-    })).filter(r => r.q && r.options.length >= 2);
+    const cleanQs = (this._objQnaRows || []).map(r => {
+      const item = {
+        q: String(r.q || '').trim(),
+        options: (r.options || []).map(o => String(o || '').trim()).filter(Boolean),
+        correct: Math.max(0, Number(r.correct) || 0),
+        explanation: String(r.explanation || '').trim()
+      };
+      if (r.img) item.img = String(r.img).trim();
+      if (r.imgCaption) item.imgCaption = String(r.imgCaption).trim();
+      return item;
+    }).filter(r => r.q && r.options.length >= 2);
     if (!cleanQs.length) return TOAST.show('Enter at least one question with 2+ options', 'warning');
 
     const btn = $('sd-objq-save'), status = $('sd-objq-status');
@@ -517,7 +622,8 @@ const STUDYDOCS = {
       const topicVal = (($('sd-obj-topic') || {}).value || '').trim();
       const sub = [parsed.lv.toUpperCase(), parsed.ch, topicVal].filter(Boolean).join(' · ');
       const bodyLines = cleanQs.map((r, i) =>
-        'Q' + (i + 1) + '. ' + r.q + '\n' +
+        'Q' + (i + 1) + '. ' + r.q +
+        (r.img ? '\n  [Diagram figure attached' + (r.imgCaption ? ': ' + r.imgCaption : '') + ']' : '') + '\n' +
         r.options.map((o, oi) => '  ' + String.fromCharCode(65 + oi) + ') ' + o + (oi === r.correct ? '  [Correct]' : '')).join('\n') +
         (r.explanation ? '\nExplanation: ' + r.explanation : '')
       ).join('\n\n');

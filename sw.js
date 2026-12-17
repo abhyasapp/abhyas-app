@@ -154,7 +154,12 @@ const SHELL = [
   './js/core/levels.js',
   './js/features/formula-drawer.js',
   './js/features/mock-builder.js',
-  './js/features/pomodoro.js'
+  './js/features/pomodoro.js',
+  './css/reset.css',
+  './icon-180.png',
+  './js/features/ios-ux.js',
+  './splash-ios-dark.png',
+  './splash-ios.png'
 ];
 
 function offlinePage() {
@@ -362,7 +367,7 @@ self.addEventListener('fetch', e => {
   if (url.pathname.endsWith('/admin.html')) return;
   if (url.pathname.indexOf('/api/') === 0) return;
 
-  if (/\/tools\/vendor\//.test(url.pathname) || /\/(icon-\d+|favicon)\.png$/.test(url.pathname)) {
+  if (/\/tools\/vendor\//.test(url.pathname) || /\/(icon-[^/]+|splash-[^/]+|favicon)\.png$/.test(url.pathname)) {
     e.respondWith(localCacheFirst(req)); return;
   }
 

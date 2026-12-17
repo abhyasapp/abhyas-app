@@ -759,6 +759,10 @@ window.ROUGHPAD = {
   _visibleIndices(){
     if (typeof S === 'undefined' || !S.quiz || !Array.isArray(S.quiz.qs) || !S.quiz.qs.length) return [];
     if (S.quiz.mode === 'exam') {
+      if (typeof QUIZ !== 'undefined' && typeof QUIZ._sectionEligibleIndices === 'function') {
+        const eligible = QUIZ._sectionEligibleIndices();
+        if (eligible.length) return eligible;
+      }
       const vis = Array.from(document.querySelectorAll('#ex-qs .eqc:not([hidden])'))
         .map(el => parseInt(String(el.id || '').replace('eqc-', ''), 10))
         .filter(n => Number.isFinite(n) && n >= 0 && n < S.quiz.qs.length);

@@ -50,6 +50,46 @@ const ADMIN_RUBRICS = {
     this._saveCustom(next);
     if (ns && window[ns] && typeof window[ns].render === 'function') window[ns].render();
   },
+  CRITERIA: ['Concept', 'Steps', 'Units & Diagram', 'Presentation'],
+  setCriterion(ns, id, crit, rating){
+    const el = $(ns + '-fb-' + id);
+    if (!el) return;
+    const raw = String(el.value || '');
+    const m = raw.match(/\[Rubric:\s*([^\]]*)\]/i);
+    const map = new Map();
+    if (m && m[1]) {
+      m[1].split(';').forEach(part => {
+        const kv = part.split('=');
+        if (kv.length === 2) {
+          const k = kv[0].trim();
+          const v = kv[1].trim();
+          if (k && v) map.set(k.toLowerCase(), { k, v });
+        }
+      });
+    }
+    const key = String(crit || '').toLowerCase();
+    const cur = map.get(key);
+    if (cur && cur.v.toLowerCase() === String(rating || '').toLowerCase()) {
+      map.delete(key);
+    } else {
+      map.set(key, { k: crit, v: rating });
+    }
+    const withoutTag = raw.replace(/\s*\[Rubric:\s*[^\]]*\]/gi, '').trim();
+    const tagStr = map.size ? '[Rubric: ' + [...map.values()].map(x => x.k + '=' + x.v).join('; ') + ']' : '';
+    el.value = [withoutTag, tagStr].filter(Boolean).join(withoutTag && tagStr ? ' ' : '');
+    const box = document.getElementById(ns + '-crit-' + id);
+    if (box) {
+      box.querySelectorAll('button[data-crit]').forEach(btn => {
+        const cKey = String(btn.dataset.crit || '').toLowerCase();
+        const rVal = String(btn.dataset.rate || '').toLowerCase();
+        const hit = map.get(cKey);
+        const on = !!(hit && hit.v.toLowerCase() === rVal);
+        btn.classList.toggle('is-on', on);
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    el.focus();
+  },
   renderHtml(ns, id){
     const list = this.list();
     return '<div class="rubric-chips" aria-label="Quick feedback chips">' +
@@ -60,7 +100,22 @@ const ADMIN_RUBRICS = {
         '</span>'
       ).join('') +
       '<button type="button" class="rubric-chip rubric-chip-add" data-on-click="ADMIN_RUBRICS.openAdd(\'' + ns + '\')">+ Custom preset</button>' +
-    '</div>';
+    '</div>' +
+    '<details class="sg-rubric-details">' +
+      '<summary><i class="ph ph-list-checks"></i> Criterion rubric tags (optional)</summary>' +
+      '<div class="sg-crit-grid" id="' + ns + '-crit-' + id + '">' +
+        this.CRITERIA.map(c =>
+          '<div class="sg-crit-row">' +
+            '<span class="sg-crit-lbl">' + esc(c) + '</span>' +
+            '<div class="sg-crit-btns">' +
+              ['Good', 'Fair', 'Fix'].map(rate =>
+                '<button type="button" class="sg-crit-btn is-' + rate.toLowerCase() + '" data-crit="' + esc(c) + '" data-rate="' + rate + '" aria-pressed="false" data-on-click="ADMIN_RUBRICS.setCriterion(\'' + ns + '\',\'' + id + '\',\'' + escAttrJs(c) + '\',\'' + rate + '\')">' + rate + '</button>'
+              ).join('') +
+            '</div>' +
+          '</div>'
+        ).join('') +
+      '</div>' +
+    '</details>';
   }
 };
 

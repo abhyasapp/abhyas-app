@@ -57,6 +57,19 @@ window.SETTINGS = (function () {
     renderDisplay();
   }
 
+  /* ── Haptics & subtle tap feedback ── */
+  function hapticsOn() {
+    if (typeof HAPTICS !== 'undefined' && HAPTICS.enabled) return HAPTICS.enabled();
+    try { return localStorage.getItem('abhyas_haptics') !== '0'; } catch (e) { return true; }
+  }
+  function toggleHaptics() {
+    if (typeof HAPTICS !== 'undefined' && HAPTICS.toggle) HAPTICS.toggle();
+    else {
+      try { localStorage.setItem('abhyas_haptics', hapticsOn() ? '0' : '1'); } catch (e) { window.warnCaught && window.warnCaught('js/features/settings-ui.js', e); }
+    }
+    renderDisplay();
+  }
+
   /* ── Small builders ─────────────────────────────────────────────────────────────────────── */
   function seg(label, opts, current, call) {
     return '<div class="seg" role="group" aria-label="' + E(label) + '">' +
@@ -98,6 +111,7 @@ window.SETTINGS = (function () {
       row(T('Language'), T('Menus and buttons. Questions stay in English.'),
         seg(T('Language'), [{ v: 'en', t: 'English', lang: 'en' }, { v: 'ne', t: 'नेपाली', lang: 'ne' }], lang, 'language')) +
       row(T('Reduce motion'), T('Turns off animations and transitions.'), switchBtn(T('Reduce motion'), motionOn(), 'toggleMotion')) +
+      row(T('Haptics & tap feedback'), T('Subtle vibration and tap click while studying.'), switchBtn(T('Haptics & tap feedback'), hapticsOn(), 'toggleHaptics')) +
       row(T('Question details'), T('Shows the question ID, set, year and topic on each question.'), switchBtn(T('Question details'), (typeof qMetaOn === 'function' ? qMetaOn() : true), 'toggleQMeta')) +
       (typeof FOCUSMODE !== 'undefined' ? row(T('Focus mode'), T('Hides streaks and badges while you study.'), switchBtn(T('Focus mode'), focus, 'toggleFocus')) : '') +
       '</div>';
@@ -161,6 +175,10 @@ window.SETTINGS = (function () {
             persisted ? T('Your browser will not clear Abhyas data when the device runs low on space.') : T('Ask the browser not to clear Abhyas data when the device runs low on space.'),
             persisted ? '<span class="ctag tg">' + E(T('Protected')) + '</span>'
                       : '<button type="button" class="btn btn-sm btn-quiet" data-on-click="SETTINGS.protect()">' + E(T('Protect')) + '</button>')
+        : '') +
+      ((typeof PWA !== 'undefined' && PWA.openInstallGuide && !PWA.isStandalone())
+        ? row(T('Install on iPhone'), T('Add to your Home Screen for full-screen launch and offline study.'),
+            '<button type="button" class="btn btn-sm btn-quiet" data-on-click="PWA.openInstallGuide()">' + E(T('Install on iPhone')) + '</button>')
         : '') +
       '</div>' +
       '<div class="set-sect-head"><h3>' + E(T('Data tools')) + '</h3><span>' + E(T('Everything here asks first, or only touches cached files')) + '</span></div>' +
@@ -448,7 +466,7 @@ window.SETTINGS = (function () {
   return {
     refresh, renderHome, renderAccount, renderPlan, renderDisplay, renderStorage, filter,
     open, back, openLayout, openPlan, openTimetable, toggleReminders, weeklyGoal,
-    protect, removeDownloads, toggleMotion, toggleQMeta, downloadAll, refreshQuestions, cleanup,
+    protect, removeDownloads, toggleMotion, toggleQMeta, toggleHaptics, downloadAll, refreshQuestions, cleanup,
     theme: setTheme,
     textSize(v) { if (typeof FONT !== 'undefined') { FONT.set(Number(v)); renderDisplay(); renderHome(); } },
     language(l) { if (typeof I18N !== 'undefined') { I18N.setLang(l); } refresh(); },

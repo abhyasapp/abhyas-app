@@ -4,6 +4,7 @@
 
 const WEEKLYSETS = {
   list: [], uploadedFileId: '', _lastResults: null, _pendingFile: null, _localQs: null,
+  _edList: [], _edIdx: 0, _edCtx: null,
 
   _b64Utf8(str){
     if (typeof TextEncoder !== 'undefined') {
@@ -149,6 +150,8 @@ const WEEKLYSETS = {
       if (item.group) out.group = String(item.group).trim();
       if (item.lv) out.lv = String(item.lv).trim();
       if (item.chapter) out.chapter = String(item.chapter).trim();
+      if (item.img && typeof item.img === 'string') out.img = item.img.trim();
+      if (item.imgCaption && typeof item.imgCaption === 'string') out.imgCaption = item.imgCaption.trim();
       return out;
     };
 
@@ -291,10 +294,355 @@ const WEEKLYSETS = {
         '<input class="input" type="datetime-local" id="ws-release">' +
         '<button type="button" class="btn btn-quiet btn-sm mt2" style="align-self:flex-start" data-on-click="WEEKLYSETS.fillNextWednesday()"><i class="ph ph-calendar-plus"></i> Next Wednesday, 8 am</button></div>' +
       '<div class="flex g2 mt4 wrap">' +
+        '<button type="button" class="btn btn-secondary" data-on-click="WEEKLYSETS.openVisualEditor(WEEKLYSETS._localQs || [])"><i class="ph ph-sliders"></i> Visual MCQ Editor</button>' +
         '<button class="btn btn-secondary" data-on-click="WEEKLYSETS.preview(document.getElementById(\'ws-fileid\').value.trim(), document.getElementById(\'ws-title\').value.trim())"><i class="ph ph-eye"></i> Preview questions</button>' +
         '<button class="btn btn-primary grow" id="ws-create" data-on-click="WEEKLYSETS.create()">Schedule set</button>' +
       '</div>'
     );
+  },
+
+  async _compressImgFile(file, maxSide = 900, quality = 0.78){
+    if (!file) throw new Error('No image selected.');
+    const readUrl = () => new Promise((res, rej) => {
+      const fr = new FileReader();
+      fr.onload = () => res(String(fr.result || ''));
+      fr.onerror = () => rej(new Error('Could not read image.'));
+      fr.readAsDataURL(file);
+    });
+    const rawUrl = await readUrl();
+    if (typeof Image === 'undefined' || typeof document === 'undefined') return rawUrl;
+    try {
+      const img = await new Promise((res, rej) => {
+        const im = new Image();
+        im.onload = () => res(im);
+        im.onerror = () => rej(new Error('Unsupported image format.'));
+        im.src = rawUrl;
+      });
+      const w = img.naturalWidth || img.width || 0;
+      const h = img.naturalHeight || img.height || 0;
+      if (!w || !h) return rawUrl;
+      const scale = Math.min(1, maxSide / Math.max(w, h));
+      const tw = Math.max(1, Math.round(w * scale));
+      const th = Math.max(1, Math.round(h * scale));
+      const cv = document.createElement('canvas');
+      cv.width = tw; cv.height = th;
+      const ctx = cv.getContext && cv.getContext('2d');
+      if (!ctx) return rawUrl;
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, tw, th);
+      ctx.drawImage(img, 0, 0, tw, th);
+      const out = cv.toDataURL('image/jpeg', quality);
+      return out && out.startsWith('data:image/') ? out : rawUrl;
+    } catch (e) {
+      return rawUrl;
+    }
+  },
+
+  _cleanEditorList(){
+    return (this._edList || []).map(q => {
+      const opts = (Array.isArray(q.options) ? q.options : ['', '', '', ''])
+        .map(o => String(o == null ? '' : o).trim());
+      const nonEmptyOpts = opts.filter(Boolean);
+      const out = {
+        q: String(q.q || '').trim(),
+        options: nonEmptyOpts.length >= 2 ? nonEmptyOpts : opts.slice(0, 4),
+        correct: Math.max(0, Math.min(Math.max(0, (nonEmptyOpts.length || 4) - 1), Number(q.correct) || 0))
+      };
+      const expl = String(q.explanation || '').trim();
+      if (expl) out.explanation = expl;
+      if (q.group) out.group = String(q.group).trim();
+      if (q.lv) out.lv = String(q.lv).trim();
+      if (q.chapter) out.chapter = String(q.chapter).trim();
+      if (q.img) out.img = String(q.img).trim();
+      if (q.imgCaption) out.imgCaption = String(q.imgCaption).trim();
+      return out;
+    }).filter(q => q.q && q.options.filter(Boolean).length >= 2);
+  },
+
+  openVisualEditor(qs, ctx){
+    const src = Array.isArray(qs) && qs.length ? qs : [{ q: '', options: ['', '', '', ''], correct: 0, explanation: '', group: 'Technical' }];
+    this._edCtx = ctx || { mode: 'draft', title: (($('ws-title') || {}).value || '').trim() };
+    this._edList = src.map(item => {
+      const rawOpts = item.options || item.opts || item.choices || [];
+      const opts = Array.isArray(rawOpts) ? rawOpts.slice(0, 5).map(o => String(o == null ? '' : o)) : ['', '', '', ''];
+      while (opts.length < 4) opts.push('');
+      return {
+        q: String(item.q || item.question || item.stem || ''),
+        options: opts,
+        correct: Math.max(0, Number(item.correct) || 0),
+        explanation: String(item.explanation || item.exp || item.rationale || ''),
+        group: String(item.group || ''),
+        lv: String(item.lv || ''),
+        chapter: String(item.chapter || ''),
+        img: String(item.img || ''),
+        imgCaption: String(item.imgCaption || '')
+      };
+    });
+    this._edIdx = 0;
+    const isEditSet = this._edCtx && this._edCtx.mode === 'edit-set';
+    const heading = isEditSet ? ('Edit questions: ' + (this._edCtx.title || 'Weekly set')) : 'Visual MCQ Editor';
+    MODAL.sheet(heading,
+      '<div id="ws-ed-wrap" class="ws-ed-wrap">' +
+        '<div class="ws-ed-bar">' +
+          '<button type="button" class="btn btn-secondary btn-sm" data-on-click="WEEKLYSETS.edAdd()"><i class="ph ph-plus"></i> Add question</button>' +
+          '<span class="t-cap">Tip: click any card and press <b>Ctrl+V</b> to paste a diagram image directly</span>' +
+          '<button type="button" class="btn btn-quiet btn-sm spacer" data-on-click="WEEKLYSETS.edDownloadJson()"><i class="ph ph-download-simple"></i> Download JSON</button>' +
+        '</div>' +
+        '<div id="ws-ed-health" class="mt2 mb2"></div>' +
+        '<div id="ws-ed-cards" class="ws-ed-cards"></div>' +
+        '<div class="t-foot mt2" id="ws-ed-status" aria-live="polite"></div>' +
+        '<div class="flex g2 mt4 wrap">' +
+          '<button type="button" class="btn btn-quiet" data-on-click="MODAL.close(\'sheet\')">Cancel</button>' +
+          '<button type="button" class="btn btn-primary grow" id="ws-ed-save" data-on-click="WEEKLYSETS.edSaveUpload()">' +
+            '<i class="ph ph-cloud-arrow-up"></i> ' + (isEditSet ? 'Save & update weekly set' : 'Save & attach to weekly set') +
+          '</button>' +
+        '</div>' +
+      '</div>',
+      { wide: true }
+    );
+    const wrap = $('ws-ed-wrap');
+    if (wrap && !wrap._pasteBound) {
+      wrap._pasteBound = true;
+      wrap.addEventListener('paste', e => {
+        const items = e.clipboardData && e.clipboardData.items ? Array.from(e.clipboardData.items) : [];
+        const imgItem = items.find(it => it.type && it.type.indexOf('image/') === 0);
+        if (!imgItem) return;
+        const file = imgItem.getAsFile && imgItem.getAsFile();
+        if (!file) return;
+        e.preventDefault();
+        this.edAttachImgFile(this._edIdx || 0, file);
+      });
+    }
+    this._paintEditor();
+  },
+
+  _paintEditor(){
+    const cardsEl = $('ws-ed-cards');
+    const healthEl = $('ws-ed-health');
+    if (healthEl) healthEl.innerHTML = this.renderHealthHtml(this.analyzeBank(this._edList));
+    if (!cardsEl) return;
+    cardsEl.innerHTML = this._edList.map((q, i) => {
+      const opts = q.options || ['', '', '', ''];
+      const optIndices = opts.length > 4 || opts[4] ? [0, 1, 2, 3, 4] : [0, 1, 2, 3];
+      const active = i === this._edIdx ? ' is-active' : '';
+      return '<div class="ws-ed-card' + active + '" data-ed-idx="' + i + '" data-on-click="WEEKLYSETS.edFocus(' + i + ')">' +
+        '<div class="ws-ed-card-hd">' +
+          '<span class="ws-ed-num">Q' + (i + 1) + (q.img ? ' · <i class="ph ph-image"></i> Figure' : '') + '</span>' +
+          '<div class="flex g1 wrap">' +
+            (i > 0 ? '<button type="button" class="icon-btn sm" data-on-click="WEEKLYSETS.edMove(' + i + ',-1);return false" aria-label="Move question up" title="Move up"><i class="ph ph-arrow-up"></i></button>' : '') +
+            (i < this._edList.length - 1 ? '<button type="button" class="icon-btn sm" data-on-click="WEEKLYSETS.edMove(' + i + ',1);return false" aria-label="Move question down" title="Move down"><i class="ph ph-arrow-down"></i></button>' : '') +
+            '<button type="button" class="icon-btn sm" data-on-click="WEEKLYSETS.edDuplicate(' + i + ');return false" aria-label="Duplicate question" title="Duplicate"><i class="ph ph-copy"></i></button>' +
+            (this._edList.length > 1 ? '<button type="button" class="icon-btn sm danger" data-on-click="WEEKLYSETS.edRemove(' + i + ');return false" aria-label="Remove question" title="Delete"><i class="ph ph-trash"></i></button>' : '') +
+          '</div>' +
+        '</div>' +
+        '<textarea class="input" rows="2" placeholder="Enter question stem…" data-on-focus="WEEKLYSETS.edFocus(' + i + ')" data-on-input="WEEKLYSETS.edSet(' + i + ',\'q\',this.value)">' + esc(q.q || '') + '</textarea>' +
+        '<div class="ws-ed-opts mt2">' +
+          optIndices.map(oi => '<input class="input" type="text" placeholder="Option ' + String.fromCharCode(65 + oi) + (oi === 4 ? ' (optional)' : '') + '" value="' + esc(opts[oi] || '') + '" data-on-focus="WEEKLYSETS.edFocus(' + i + ')" data-on-input="WEEKLYSETS.edSetOpt(' + i + ',' + oi + ',this.value)">').join('') +
+        '</div>' +
+        '<div class="fld-row mt2">' +
+          '<div class="sf"><label>Answer key</label><select class="select" data-on-focus="WEEKLYSETS.edFocus(' + i + ')" data-on-change="WEEKLYSETS.edSet(' + i + ',\'correct\',this.value)">' +
+            optIndices.map(oi => '<option value="' + oi + '"' + (Number(q.correct) === oi ? ' selected' : '') + '>' + String.fromCharCode(65 + oi) + '</option>').join('') +
+          '</select></div>' +
+          '<div class="sf"><label>Group</label><select class="select" data-on-focus="WEEKLYSETS.edFocus(' + i + ')" data-on-change="WEEKLYSETS.edSet(' + i + ',\'group\',this.value)">' +
+            ['', 'Technical', 'GK', 'IQ', 'Other'].map(g => '<option value="' + esc(g) + '"' + (q.group === g ? ' selected' : '') + '>' + (g || 'Auto') + '</option>').join('') +
+          '</select></div>' +
+          '<div class="sf"><label>Chapter <span class="dim">(opt)</span></label><input class="input" type="text" placeholder="e.g. Structural" value="' + esc(q.chapter || '') + '" data-on-focus="WEEKLYSETS.edFocus(' + i + ')" data-on-input="WEEKLYSETS.edSet(' + i + ',\'chapter\',this.value)"></div>' +
+        '</div>' +
+        '<div class="sf mt2" style="margin-bottom:0"><label>Explanation <span class="dim">(optional)</span></label>' +
+          '<input class="input" type="text" placeholder="Brief formula or justification…" value="' + esc(q.explanation || '') + '" data-on-focus="WEEKLYSETS.edFocus(' + i + ')" data-on-input="WEEKLYSETS.edSet(' + i + ',\'explanation\',this.value)">' +
+        '</div>' +
+        '<div class="ws-ed-fig mt2">' +
+          '<label class="btn btn-quiet btn-sm"><i class="ph ph-image"></i> ' + (q.img ? 'Replace diagram' : 'Attach diagram') +
+            '<input type="file" accept="image/*" hidden data-on-change="WEEKLYSETS.edPickImg(' + i + ',this)">' +
+          '</label>' +
+          (q.img
+            ? '<img class="ws-ed-thumb" src="' + esc(q.img) + '" alt="Question ' + (i + 1) + ' figure">' +
+              '<input class="input ws-ed-cap" type="text" placeholder="Figure caption (optional)" value="' + esc(q.imgCaption || '') + '" data-on-input="WEEKLYSETS.edSet(' + i + ',\'imgCaption\',this.value)">' +
+              '<button type="button" class="btn btn-quiet btn-sm" data-on-click="WEEKLYSETS.edClearImg(' + i + ');return false">Clear</button>'
+            : '<span class="t-cap">No diagram attached</span>') +
+        '</div>' +
+      '</div>';
+    }).join('');
+  },
+
+  edFocus(i){
+    const idx = Math.max(0, Math.min(this._edList.length - 1, Number(i) || 0));
+    if (this._edIdx === idx) return;
+    this._edIdx = idx;
+    const cards = $('ws-ed-cards');
+    if (!cards) return;
+    Array.from(cards.children).forEach((el, k) => el.classList.toggle('is-active', k === idx));
+  },
+  edSet(i, field, val){
+    const q = this._edList[Number(i)];
+    if (!q) return;
+    q[field] = field === 'correct' ? (Number(val) || 0) : String(val || '');
+    const healthEl = $('ws-ed-health');
+    if (healthEl && (field === 'q' || field === 'correct' || field === 'explanation' || field === 'group')) {
+      healthEl.innerHTML = this.renderHealthHtml(this.analyzeBank(this._edList));
+    }
+  },
+  edSetOpt(i, oi, val){
+    const q = this._edList[Number(i)];
+    if (!q) return;
+    if (!Array.isArray(q.options)) q.options = ['', '', '', ''];
+    q.options[Number(oi)] = String(val || '');
+  },
+  edAdd(){
+    this._edList.push({ q: '', options: ['', '', '', ''], correct: 0, explanation: '', group: 'Technical', lv: '', chapter: '', img: '', imgCaption: '' });
+    this._edIdx = this._edList.length - 1;
+    this._paintEditor();
+  },
+  edDuplicate(i){
+    const src = this._edList[Number(i)];
+    if (!src) return;
+    const copy = Object.assign({}, src, { options: (src.options || []).slice() });
+    this._edList.splice(Number(i) + 1, 0, copy);
+    this._edIdx = Number(i) + 1;
+    this._paintEditor();
+  },
+  edMove(i, dir){
+    const from = Number(i), to = from + Number(dir);
+    if (to < 0 || to >= this._edList.length) return;
+    const [item] = this._edList.splice(from, 1);
+    this._edList.splice(to, 0, item);
+    this._edIdx = to;
+    this._paintEditor();
+  },
+  edRemove(i){
+    if (this._edList.length <= 1) return;
+    this._edList.splice(Number(i), 1);
+    this._edIdx = Math.max(0, Math.min(this._edIdx, this._edList.length - 1));
+    this._paintEditor();
+  },
+  async edPickImg(i, input){
+    const file = input && input.files && input.files[0];
+    if (!file) return;
+    await this.edAttachImgFile(i, file);
+  },
+  async edAttachImgFile(i, file){
+    const idx = Math.max(0, Math.min(this._edList.length - 1, Number(i) || 0));
+    const q = this._edList[idx];
+    if (!q || !file) return;
+    const st = $('ws-ed-status');
+    if (st) st.innerHTML = '<span class="inline-loader">Compressing diagram for Q' + (idx + 1) + '…</span>';
+    try {
+      const dataUrl = await this._compressImgFile(file);
+      q.img = dataUrl;
+      this._edIdx = idx;
+      this._paintEditor();
+      const stAfter = $('ws-ed-status');
+      if (stAfter) stAfter.textContent = 'Diagram attached to Q' + (idx + 1) + '.';
+    } catch (e) {
+      if (st) st.innerHTML = '<span style="color:var(--danger)">' + esc(e.message || 'Could not read diagram.') + '</span>';
+    }
+  },
+  edClearImg(i){
+    const q = this._edList[Number(i)];
+    if (!q) return;
+    q.img = ''; q.imgCaption = '';
+    this._paintEditor();
+  },
+  edDownloadJson(){
+    const clean = this._cleanEditorList();
+    if (!clean.length) return TOAST.show('Add at least one complete MCQ first', 'warning');
+    const json = JSON.stringify(clean, null, 2);
+    const blob = new Blob([json], { type: 'application/json;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'weekly-set-edited.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 4000);
+  },
+  async edSaveUpload(){
+    const clean = this._cleanEditorList();
+    if (!clean.length) return TOAST.show('Enter at least one question with 2+ options', 'warning');
+    const st = $('ws-ed-status');
+    const btn = $('ws-ed-save');
+    if (btn) btn.classList.add('loading');
+    if (st) st.innerHTML = '<span class="inline-loader">Uploading ' + clean.length + ' questions…</span>';
+    try {
+      const json = JSON.stringify(clean, null, 2);
+      const rawTitle = (this._edCtx && this._edCtx.title) || (($('ws-title') || {}).value || '').trim() || 'weekly-set';
+      const fname = rawTitle.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.json';
+      const fileData = 'data:application/json;base64,' + this._b64Utf8(json);
+      const timeoutMs = (typeof RETRY_CONFIG !== 'undefined' && RETRY_CONFIG.timeouts && RETRY_CONFIG.timeouts.upload) || 45000;
+      const r = await ADMIN.post('adminUploadWeeklySetFile', { fileData, filename: fname }, { timeoutMs, fallback: false });
+      if (!r.success) throw new Error(r.error || 'Upload failed.');
+      this._localQs = clean;
+      this.uploadedFileId = r.fileId;
+      if (this._edCtx && this._edCtx.mode === 'edit-set' && this._edCtx.id) {
+        const up = await ADMIN.post('adminUpdateWeeklySet', { id: this._edCtx.id, fileId: r.fileId }, { fallback: false });
+        if (!up.success) throw new Error(up.error || 'Saved file, but could not link it to the set.');
+        MODAL.close('sheet');
+        TOAST.show('Updated ' + clean.length + ' questions in "' + (this._edCtx.title || 'Weekly set') + '"', 'success');
+        ADMIN.refresh(['weeklysets']);
+        return;
+      }
+      MODAL.close('sheet');
+      this.openCreate();
+      const titleEl = $('ws-title'); if (titleEl && rawTitle && rawTitle !== 'weekly-set') titleEl.value = rawTitle;
+      const fileIdEl = $('ws-fileid'); if (fileIdEl) fileIdEl.value = r.fileId;
+      const statusEl = $('ws-upload-status');
+      if (statusEl) statusEl.innerHTML = '<span style="color:var(--success)">Uploaded ' + clean.length + ' edited questions · file ID ' + esc(r.fileId) + '</span>';
+      const healthEl = $('ws-health');
+      if (healthEl) healthEl.innerHTML = this.renderHealthHtml(this.analyzeBank(clean));
+      TOAST.show('Question bank ready — choose unlock time and schedule', 'success');
+    } catch (e) {
+      if (st) st.innerHTML = '<span style="color:var(--danger)">' + esc(e && e.message ? e.message : 'Save failed.') + '</span>';
+      TOAST.show(e && e.message || 'Save failed', 'error');
+    } finally {
+      if (btn) btn.classList.remove('loading');
+    }
+  },
+
+  async editSetQuestions(id){
+    const s = (this.list || []).find(x => x.id === id);
+    if (!s) return TOAST.show('Weekly set not found', 'warning');
+    if (!s.fileId) return this.openVisualEditor([], { mode: 'edit-set', id, title: s.title });
+    BUSY.start();
+    try {
+      const res = await ADMIN.post('getFile', { fileId: s.fileId });
+      if (!res.success) throw new Error(res.error || 'Could not load that question file.');
+      const qs = this.extractQuestions(this._unwrap(res));
+      BUSY.stop();
+      this.openVisualEditor(qs, { mode: 'edit-set', id, title: s.title });
+    } catch (e) {
+      BUSY.stop();
+      TOAST.show(e && e.message || 'Could not open set questions', 'error');
+    }
+  },
+
+  async cloneSet(id){
+    const s = (this.list || []).find(x => x.id === id);
+    if (!s) return TOAST.show('Weekly set not found', 'warning');
+    this.openCreate();
+    const titleEl = $('ws-title');
+    if (titleEl) titleEl.value = (s.title || 'Weekly set') + ' (Copy)';
+    const chEl = $('ws-chapter');
+    if (chEl && s.chapterLabel) chEl.value = s.chapterLabel;
+    this.uploadedFileId = s.fileId || '';
+    const fileIdEl = $('ws-fileid');
+    if (fileIdEl && s.fileId) fileIdEl.value = s.fileId;
+    this.fillNextWednesday();
+    const status = $('ws-upload-status');
+    if (status && s.fileId) {
+      status.innerHTML = '<span style="color:var(--success)">Cloned source bank · file ID ' + esc(s.fileId) + ' (edit in Visual MCQ Editor or upload a new file to customize)</span>';
+    }
+    if (s.fileId) {
+      try {
+        const res = await ADMIN.post('getFile', { fileId: s.fileId });
+        if (res && res.success) {
+          const qs = this.extractQuestions(this._unwrap(res));
+          if (qs.length) {
+            this._localQs = qs;
+            const healthEl = $('ws-health');
+            if (healthEl) healthEl.innerHTML = this.renderHealthHtml(this.analyzeBank(qs));
+          }
+        }
+      } catch (e) { /* keep cloned fileId even if background preview fails */ }
+    }
   },
 
   async parsePasted(){
@@ -517,6 +865,8 @@ const WEEKLYSETS = {
         '<div class="row-actions">' +
           '<button class="icon-btn sm" data-on-click="WEEKLYSETS.showResults(\'' + escAttrJs(s.id) + '\',\'' + escAttrJs(s.title || '') + '\')" aria-label="Results for ' + esc(s.title || '') + '" title="Results"><i class="ph ph-chart-bar"></i></button>' +
           '<button class="icon-btn sm" data-on-click="WEEKLYSETS.preview(\'' + escAttrJs(s.fileId || '') + '\',\'' + escAttrJs(s.title || '') + '\')" aria-label="Preview ' + esc(s.title || '') + '" title="Preview"><i class="ph ph-eye"></i></button>' +
+          (canManage ? '<button class="icon-btn sm" data-on-click="WEEKLYSETS.editSetQuestions(\'' + escAttrJs(s.id) + '\')" aria-label="Edit questions for ' + esc(s.title || '') + '" title="Edit questions"><i class="ph ph-sliders"></i></button>' : '') +
+          (canManage ? '<button class="icon-btn sm" data-on-click="WEEKLYSETS.cloneSet(\'' + escAttrJs(s.id) + '\')" aria-label="Clone ' + esc(s.title || '') + '" title="Clone set"><i class="ph ph-copy"></i></button>' : '') +
           (canManage ? '<button class="icon-btn sm" data-on-click="WEEKLYSETS.openEdit(\'' + escAttrJs(s.id) + '\')" aria-label="Edit ' + esc(s.title || '') + '" title="Edit schedule"><i class="ph ph-pencil-simple"></i></button>' : '') +
           (canManage ? (archived
             ? '<button class="icon-btn sm" data-on-click="WEEKLYSETS.setStatus(\'' + escAttrJs(s.id) + '\',\'active\')" aria-label="Restore" title="Restore"><i class="ph ph-arrow-counter-clockwise"></i></button>'
@@ -546,7 +896,7 @@ const WEEKLYSETS = {
       '<div class="stack2">' + qs.slice(0, 8).map((q, i) => {
         const text = q.q || q.question || q.stem || '(no text)';
         const opts = q.options || q.opts || q.choices || [];
-        return '<div class="sub-card"><div class="t-callout" style="font-weight:600">' + (i + 1) + '. ' + esc(String(text).slice(0, 220)) + '</div>' +
+        return '<div class="sub-card"><div class="t-callout" style="font-weight:600">' + (i + 1) + '. ' + esc(String(text).slice(0, 220)) + (q.img ? ' <span class="badge badge-accent flat">Figure</span>' : '') + '</div>' +
           (Array.isArray(opts) && opts.length ? '<div class="t-foot mt2">' + opts.map((o, oi) =>
             String.fromCharCode(65 + oi) + ') ' + esc(String(o)) +
             (q.correct != null && Number(q.correct) === oi ? ' \u2713' : '')

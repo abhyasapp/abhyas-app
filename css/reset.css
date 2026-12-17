@@ -319,3 +319,146 @@
   .set-detail{min-width:0}
   .set-sec-title{margin-bottom:var(--sp-4)}
 }
+
+/* ── iOS-native Polish Layer (tokens only) ──────────────────────────── */
+/* Smooth spring tap compression across interactive controls */
+.btn:active:not(:disabled),.hh-cta:active,.chg-card:active:not([disabled]),
+.list-row:active,.due-item:active,.bn-sheet-item:active,.bn-item:active,
+.opt:active:not(:disabled),.eo:active:not(:disabled){
+  transform:scale(.975);
+  transition:transform 110ms var(--ease-out);
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:active:not(:disabled),.hh-cta:active,.chg-card:active:not([disabled]),
+  .list-row:active,.due-item:active,.bn-sheet-item:active,.bn-item:active,
+  .opt:active:not(:disabled),.eo:active:not(:disabled){transform:none}
+}
+
+/* Authentic iOS Pill Toggle Switches replacing text-pill switch buttons */
+.seg-opt[role="switch"],button.ios-switch[role="switch"]{
+  position:relative;flex:none;width:50px;min-width:50px;height:30px;min-height:30px;
+  padding:0;border:0;border-radius:var(--r-full);
+  background:var(--sep-strong);color:transparent;font-size:0;overflow:hidden;
+  box-shadow:none;transition:background var(--dur-fast) var(--ease);
+}
+.seg-opt[role="switch"]::after,button.ios-switch[role="switch"]::after{
+  content:'';position:absolute;top:2px;left:2px;width:26px;height:26px;
+  border-radius:50%;background:var(--surface);box-shadow:var(--sh-1);
+  transition:transform var(--dur-fast) var(--ease-spring);
+}
+.seg-opt[role="switch"][aria-checked="true"],button.ios-switch[role="switch"][aria-checked="true"]{
+  background:var(--accent);
+}
+.seg-opt[role="switch"][aria-checked="true"]::after,button.ios-switch[role="switch"][aria-checked="true"]::after{
+  transform:translateX(20px);
+}
+.seg-opt[role="switch"]:focus-visible,button.ios-switch[role="switch"]:focus-visible{
+  outline:2px solid var(--focus);outline-offset:2px;
+}
+
+/* Frosted Translucent Bar & Collapsing Large Title */
+#tb{
+  position:sticky;top:0;
+  border-bottom:var(--hairline-w) solid transparent;
+  transition:border-color var(--dur-fast) var(--ease),background var(--dur-fast) var(--ease);
+}
+#tb.scrolled{border-bottom-color:var(--sep)}
+.tb-inline-title{
+  position:absolute;left:50%;top:calc(50% + var(--safe-t) * .5);
+  transform:translate(-50%,-42%);
+  max-width:44vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  font-size:17px;font-weight:650;letter-spacing:-.02em;color:var(--ink);
+  opacity:0;pointer-events:none;
+  transition:opacity var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease-out);
+}
+#tb.scrolled .tb-inline-title{opacity:1;transform:translate(-50%,-50%)}
+@media (min-width:961px){.tb-inline-title{display:none}}
+
+/* Mobile Single-Nav Anchor: let Bottom Tab Bar own phone navigation */
+@media (max-width:768px){
+  .tb-menu,.uchip{display:none!important}
+  #tb-brand-wordmark{transition:opacity var(--dur-fast) var(--ease)}
+  #tb.scrolled .tb-brand{opacity:.32}
+  .pg-head h2{font-size:30px;font-weight:750;letter-spacing:-.03em}
+  #today-tabs,#study-tabs{
+    background:color-mix(in srgb,var(--bg-sunken) 88%,transparent);
+    -webkit-backdrop-filter:var(--bar-blur);backdrop-filter:var(--bar-blur);
+  }
+}
+
+/* Grouped Inset Card Polish for Settings, Written & Home */
+.list-group{border-radius:var(--r-panel);overflow:hidden}
+.list-row{min-height:54px}
+.set-profile{border-radius:var(--r-panel)}
+.card,.home-hero,.due-item,.chg-card{border-radius:var(--r-card)}
+.card-hd h2,.card-hd h3{letter-spacing:-.015em}
+
+/* Adaptive Bottom Pull Sheet on Mobile (replaces cramped centered modal popups) */
+@media (max-width:768px){
+  .mbg{
+    align-items:flex-end;justify-content:center;padding:0;
+    background:var(--scrim);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+    opacity:0;visibility:hidden;pointer-events:none;display:flex;
+    transition:opacity var(--dur-base) var(--ease),visibility var(--dur-base) var(--ease);
+  }
+  .mbg.show{opacity:1;visibility:visible;pointer-events:auto}
+  .mbg .mbox,.mbg .mbox.wide{
+    width:100%;max-width:100%;margin:0;
+    border-radius:var(--r-sheet) var(--r-sheet) 0 0;
+    border-left:0;border-right:0;border-bottom:0;
+    max-height:90dvh;display:flex;flex-direction:column;
+    transform:translate3d(0,100%,0);
+    transition:transform var(--dur-push) var(--ease-push);
+    box-shadow:var(--sh-modal);
+    padding-bottom:calc(var(--sp-4) + var(--safe-b));
+  }
+  .mbg.show .mbox{transform:translate3d(0,0,0)}
+  .mbg .mhd{
+    position:relative;padding-top:var(--sp-4);cursor:grab;touch-action:none;
+  }
+  .mbg .mhd::before{
+    content:'';position:absolute;top:8px;left:50%;transform:translateX(-50%);
+    width:38px;height:4px;border-radius:var(--r-full);background:var(--sep-strong);
+  }
+  .mbg .mbody{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;min-height:0}
+}
+
+/* Native Pull-to-Refresh elastic spinner */
+.ios-ptr{
+  position:fixed;left:50%;top:calc(var(--topbar-h) + var(--safe-t) + 8px);
+  z-index:var(--z-toast);display:inline-flex;align-items:center;gap:8px;
+  padding:6px 14px;border-radius:var(--r-full);
+  background:var(--bar-bg);-webkit-backdrop-filter:var(--bar-blur);backdrop-filter:var(--bar-blur);
+  border:var(--hairline-w) solid var(--sep);box-shadow:var(--sh-2);
+  color:var(--ink);font-size:12px;font-weight:600;pointer-events:none;
+  opacity:0;transform:translate3d(-50%,-16px,0) scale(.9);
+  transition:opacity var(--dur-fast) var(--ease),transform var(--dur-fast) var(--ease-out);
+}
+.ios-ptr.show{opacity:1;transform:translate3d(-50%,0,0) scale(1)}
+.ios-ptr i{font-size:15px;color:var(--accent)}
+.ios-ptr.is-spin i{animation:spin .7s linear infinite}
+
+/* Safari Add-to-Home-Screen guide sheet steps */
+.pwa-guide-steps{display:flex;flex-direction:column;gap:var(--sp-2);margin:var(--sp-3) 0}
+.pwa-guide-step{
+  display:flex;align-items:center;gap:var(--sp-3);padding:var(--sp-3);
+  border-radius:var(--r-input);background:var(--surface-alt);border:var(--hairline-w) solid var(--sep);
+}
+.pwa-guide-ic{
+  width:36px;height:36px;border-radius:var(--r-control);flex:none;
+  display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-size:18px;
+}
+.pwa-guide-txt{font-size:13px;line-height:1.45;color:var(--ink-2)}
+.pwa-guide-txt b{color:var(--ink)}
+
+/* Destructive confirmation dialog adapts into a bottom sheet on phones */
+@media (max-width:768px){
+  .ask-wrap{align-items:flex-end!important;padding:0!important}
+  .ask-box{
+    max-width:100%!important;
+    border-radius:var(--r-sheet) var(--r-sheet) 0 0!important;
+    border-left:0!important;border-right:0!important;border-bottom:0!important;
+    padding:var(--sp-5) var(--sp-4) calc(var(--sp-5) + var(--safe-b))!important;
+  }
+}
+

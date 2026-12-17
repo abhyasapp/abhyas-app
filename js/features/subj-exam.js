@@ -259,19 +259,23 @@ function _renderExam(){
         </button>
       </div>`);
   } else {
+    const hasStage = typeof SUBJ_STAGE !== 'undefined' && SUBJ_STAGE.hasReady('exam');
+    const warnHtml = (_uploading && typeof SUBJ_ALERT !== 'undefined') ? SUBJ_ALERT.warnBannerHtml('exam', uploadLeftSec) : '';
+    if (_uploading && typeof SUBJ_ALERT !== 'undefined') SUBJ_ALERT.checkCutoff5m('exam', 'exam_' + EXAM.generatedAt, uploadLeftSec);
     parts.push(`
       <div class="card">
         <div class="card-hd"><h3><i class="ph ph-file-arrow-up"></i> Upload Answer PDF</h3></div>
+        <div id="exam-warn-slot">${warnHtml}</div>
         ${_uploading ? '<div class="banner banner-warning" style="margin-bottom:var(--sp-3)"><i class="ph ph-hourglass"></i><span><b>Writing time is over.</b> Upload your paper \u2014 the window closes in ' + formatTime(uploadLeftSec, true) + '.</span></div>' : ''}
         <label class="qotd-drop" for="exam-pdf">
           <input type="file" id="exam-pdf" accept="application/pdf,.pdf,image/*" multiple data-on-change="SUBJ._examFile(this)">
           <span class="ii"><i class="ph ph-file-pdf"></i></span>
           <span class="dn">Choose photos or a PDF of your paper</span>
-          <span class="ds">Select all page photos at once (or one PDF), under 8 MB</span>
+          <span class="ds">Select all page photos at once — preview &amp; reorder before submitting (under 8 MB)</span>
         </label>
         <div id="exam-file-slot"></div>
         ${typeof _subjRubricHtml === 'function' ? _subjRubricHtml('exam', EXAM) : ''}
-        <button class="btn btn-solid btn-lg btn-blk" id="exam-submit" style="margin-top:.7rem" ${_pendingExamFile ? '' : 'disabled'} data-on-click="SUBJ._examSubmit()">
+        <button class="btn btn-solid btn-lg btn-blk" id="exam-submit" style="margin-top:.7rem" ${(_pendingExamFile || hasStage) ? '' : 'disabled'} data-on-click="SUBJ._examSubmit()">
           <i class="ph ph-paper-plane-tilt"></i> Submit Paper for Grading
         </button>
         <button class="btn btn-r btn-blk" style="margin-top:.5rem" data-on-click="SUBJ._examReset()">
@@ -289,6 +293,9 @@ function _renderExam(){
       <span style="font-size:.66rem;color:var(--t3)">${Math.round(_pendingExamFile.size/1024)} KB</span>
       <button type="button" aria-label="Remove file" data-on-click="SUBJ._examClearFile()"><i class="ph ph-x"></i></button>
     </div>`;
+  } else if (typeof SUBJ_STAGE !== 'undefined' && SUBJ_STAGE.getPages('exam').length) {
+    const slot = document.getElementById('exam-file-slot');
+    if (slot) slot.innerHTML = SUBJ_STAGE.renderHtml('exam');
   }
   _startExamTick();
 }
@@ -328,6 +335,14 @@ function _startExamTick(){
       el.classList.add('upload');
       el.classList.toggle('urgent', left < 120);
       if(lbl) lbl.textContent = 'Upload window closes in';
+      if (typeof SUBJ_ALERT !== 'undefined') {
+        SUBJ_ALERT.checkCutoff5m('exam', 'exam_' + EXAM.generatedAt, left);
+        const warnSlot = document.getElementById('exam-warn-slot');
+        if (warnSlot) {
+          const html = SUBJ_ALERT.warnBannerHtml('exam', left);
+          if (warnSlot.innerHTML !== html) warnSlot.innerHTML = html;
+        }
+      }
       if(!EXAM._enteredUpload){
         EXAM._enteredUpload = true;
         _persistExam();
@@ -382,8 +397,29 @@ async function _examReset(){
 async function _examFile(input){
   const files = Array.from(input.files || []);
   if(!files.length) return;
-  if(files.some(f => /^image\//i.test(f.type || ''))) toast(SUBJEX_T('Preparing your PDF…'), 2500);
   try{
+    if (typeof SUBJ_STAGE !== 'undefined') {
+      const res = await SUBJ_STAGE.addFiles('exam', files);
+      input.value = '';
+      if (res.mode === 'pdf') {
+        _pendingExamFile = res.file;
+        const slot = document.getElementById('exam-file-slot');
+        if(slot) slot.innerHTML = `<div class="qotd-file-chip">
+          <i class="ph ph-file-pdf" style="color:var(--grn);font-size:1.1rem"></i>
+          <span class="fn">${esc(res.file.filename)}</span>
+          <span style="font-size:.66rem;color:var(--t3)">${Math.round(res.file.size/1024)} KB</span>
+          <button type="button" aria-label="Remove file" data-on-click="SUBJ._examClearFile()"><i class="ph ph-x"></i></button>
+        </div>`;
+      } else if (res.mode === 'images') {
+        _pendingExamFile = null;
+        const slot = document.getElementById('exam-file-slot');
+        if (slot) slot.innerHTML = SUBJ_STAGE.renderHtml('exam');
+      }
+      const btn = document.getElementById('exam-submit');
+      if (btn) btn.disabled = !SUBJ_STAGE.hasReady('exam');
+      return;
+    }
+    if(files.some(f => /^image\//i.test(f.type || ''))) toast(SUBJEX_T('Preparing your PDF…'), 2500);
     const picked = await _prepareUpload(files);
     _pendingExamFile = picked;
     const slot = document.getElementById('exam-file-slot');
@@ -430,19 +466,30 @@ function _examFileLegacy(input){
 }
 function _examClearFile(){
   _pendingExamFile = null;
+  if (typeof SUBJ_STAGE !== 'undefined') SUBJ_STAGE.clear('exam');
   const input = document.getElementById('exam-pdf'); if(input) input.value = '';
   const slot = document.getElementById('exam-file-slot'); if(slot) slot.innerHTML = '';
   const btn = document.getElementById('exam-submit'); if(btn) btn.disabled = true;
 }
 
 async function _examSubmit(){
-  if(!EXAM || !_pendingExamFile){ toast(SUBJEX_T('Attach the PDF first')); return; }
-  /* v1.32: the exam now has two windows — 3 hours to write, then 20 minutes
-     to upload. Submitting past the upload window is refused. */
+  if(!EXAM){ toast(SUBJEX_T('Attach the PDF first')); return; }
   if(EXAM.uploadEndsAt && Date.now() > EXAM.uploadEndsAt){
     toast(SUBJEX_T('❌ The upload window for this paper has closed. Start a fresh paper from the Full paper tab.'), 7000);
     return;
   }
+  if(!_pendingExamFile && typeof SUBJ_STAGE !== 'undefined' && SUBJ_STAGE.hasReady('exam')){
+    const btn0 = document.getElementById('exam-submit');
+    if(btn0){ btn0.disabled = true; btn0.innerHTML = '<span class="spin"></span>Building PDF…'; }
+    try {
+      _pendingExamFile = await SUBJ_STAGE.ensureBuilt('exam', 'exam');
+    } catch (e) {
+      if(btn0){ btn0.disabled = false; btn0.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Submit Paper for Grading'; }
+      toast(SUBJEX_T('❌ {msg}', { msg: e.message || SUBJEX_T('Could not read that file') }));
+      return;
+    }
+  }
+  if(!_pendingExamFile){ toast(SUBJEX_T('Attach the PDF first')); return; }
   const btn = document.getElementById('exam-submit');
   if(btn){ btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Uploading…'; }
 
@@ -480,6 +527,7 @@ async function _examSubmit(){
     EXAM.queued = true;
     _persistExam();
     _pendingExamFile = null;
+    if (typeof SUBJ_STAGE !== 'undefined') SUBJ_STAGE.clear('exam');
     _stopExamTick();
     toast(SUBJEX_T('💾 Saved on this device — it will send automatically when you are back online.'), 6000);
     _renderExam();
@@ -513,6 +561,7 @@ async function _examSubmit(){
   EXAM.submittedAt = Date.now();
   _persistExam();
   _pendingExamFile = null;
+  if (typeof SUBJ_STAGE !== 'undefined') SUBJ_STAGE.clear('exam');
   _stopExamTick();
   toast(SUBJEX_T('✅ Paper submitted for grading'));
   _renderExam();

@@ -603,6 +603,79 @@ const REV = {
     if (!arr.length) { toast(dueOnly ? REV_T('Nothing due for review right now 🎉') : REV_T('Nothing to study here yet')); return; }
     QUIZ.startWith(shuf(arr), mode, kind === 'bk' ? '⭐ Bookmarks' : kind === 'fl' ? '🚩 Flagged' : (dueOnly ? '🔁 Wrong Bank (Due Today)' : '❌ Wrong Bank'),
       { sessionKind: 'review' });
+  },
+
+  /* Adaptive weak-topic drill: prioritizes due wrong-bank items, repeat misses /
+     confident misses, then fills up to `limit` from flagged questions or the
+     weakest high-mark chapters in MARKS_MAP. */
+  async adaptiveCandidates(limit) {
+    const cap = Math.max(1, Math.min(30, Number(limit) || 10));
+    const picked = [];
+    const seen = new Set();
+    const pushQ = (q) => {
+      if (!q || q._withdrawn || picked.length >= cap) return false;
+      const k = (typeof QKEY !== 'undefined' && QKEY.of) ? QKEY.of(q) : String(q.uid || q.qid || q.q || '');
+      if (!k || seen.has(k)) return false;
+      seen.add(k);
+      picked.push(q);
+      return true;
+    };
+
+    const scoreMiss = (q) => {
+      const mc = (typeof WRONGBY !== 'undefined' && WRONGBY.missCount) ? (WRONGBY.missCount(q) || 0) : 1;
+      const confBoost = q._reason === 'careless' || q._misconception ? 2 : 0;
+      return mc * 2 + confBoost;
+    };
+
+    const due = REV.dueWrong().slice().sort((a, b) => scoreMiss(b) - scoreMiss(a) || (a._nextDue || 0) - (b._nextDue || 0));
+    for (const q of due) { if (!pushQ(q) && picked.length >= cap) break; }
+
+    if (picked.length < cap) {
+      const restWrong = REV._store('wr').filter(x => x && !x._withdrawn).slice().sort((a, b) => scoreMiss(b) - scoreMiss(a));
+      for (const q of restWrong) { if (!pushQ(q) && picked.length >= cap) break; }
+    }
+
+    if (picked.length < cap) {
+      for (const q of REV._store('fl')) { if (!pushQ(q) && picked.length >= cap) break; }
+    }
+
+    if (picked.length < cap && typeof MARKS_MAP !== 'undefined' && typeof MARKS_MAP.rows === 'function' && typeof ChapterData !== 'undefined') {
+      try {
+        const weakRows = MARKS_MAP._sortRows(MARKS_MAP.rows().filter(r => r && r.marks > 0)).slice(0, 3);
+        const refs = ChapterData.allFileRefs ? (ChapterData.allFileRefs() || []) : [];
+        for (const r of weakRows) {
+          if (picked.length >= cap) break;
+          const matchingFids = refs.filter(f => f.lv === r.lv && f.ch === r.ch).map(f => f.fid).filter(Boolean);
+          for (const fid of matchingFids.slice(0, 2)) {
+            if (picked.length >= cap) break;
+            if (typeof QUIZ !== 'undefined' && typeof QUIZ._fetch === 'function') {
+              try {
+                const raw = await QUIZ._fetch(fid);
+                const list = Array.isArray(raw) ? raw : [];
+                const shuffled = typeof shuf === 'function' ? shuf(list.slice()) : list;
+                for (const q of shuffled) { if (!pushQ(q) && picked.length >= cap) break; }
+              } catch (e) { /* offline / uncached chapter file skipped gracefully */ }
+            }
+          }
+        }
+      } catch (e) { window.warnCaught && window.warnCaught('js/features/review.js', e); }
+    }
+
+    return picked;
+  },
+
+  async startAdaptiveDrill(limit) {
+    const cap = Math.max(1, Math.min(30, Number(limit) || 10));
+    const picked = await REV.adaptiveCandidates(cap);
+    if (!picked.length) {
+      toast(REV_T('Complete a few practice questions or add weak spots first to unlock an adaptive drill.'));
+      return false;
+    }
+    if (typeof QUIZ !== 'undefined' && QUIZ.startWith) {
+      QUIZ.startWith(picked, 'flashcard', REV_T('🎯 Adaptive weak-topic drill'), { sessionKind: 'drill', adaptive: true });
+      return true;
+    }
+    return false;
   }
 };
 

@@ -249,6 +249,9 @@ function _renderQotd(){
   if(phase === 'upload'){
     const left = Math.max(0, Math.round((QOTD.uploadEndsAt - Date.now()) / 1000));
     const total = TIMERS.uploadSeconds;
+    const warnHtml = (typeof SUBJ_ALERT !== 'undefined') ? SUBJ_ALERT.warnBannerHtml('qotd', left) : '';
+    const hasStage = typeof SUBJ_STAGE !== 'undefined' && SUBJ_STAGE.hasReady('qotd');
+    if (typeof SUBJ_ALERT !== 'undefined') SUBJ_ALERT.checkCutoff5m('qotd', 'qotd_' + QOTD.date, left);
     body.innerHTML = `
       <div class="card">
         ${_qotdStepper(phase, false)}
@@ -262,11 +265,12 @@ function _renderQotd(){
         <div class="qotd-timer upload ${left < 60 ? 'urgent' : ''}" id="qotd-tmr">${formatTime(left)}</div>
         <div class="qotd-timer-lbl">Upload closes in</div>
         <div class="qotd-phase-bar"><div class="qotd-phase-fill upload" id="qotd-bar" style="width:${(left/total)*100}%"></div></div>
+        <div id="qotd-warn-slot">${warnHtml}</div>
         <label class="qotd-drop" for="qotd-pdf">
           <input type="file" id="qotd-pdf" accept="application/pdf,.pdf,image/*" multiple data-on-change="SUBJ._qotdFile(this)">
           <span class="ii"><i class="ph ph-file-pdf"></i></span>
           <span class="dn">Choose photos or a PDF of your answer</span>
-          <span class="ds">Select all your page photos at once. We turn them into one PDF for you.</span>
+          <span class="ds">Select all your page photos at once — preview &amp; reorder before submitting.</span>
         </label>
         <div id="qotd-file-slot"></div>
         ${_subjRubricHtml('qotd', QOTD)}
@@ -276,6 +280,10 @@ function _renderQotd(){
       </div>`;
     if(_pendingQotdFile){
       _renderQotdFileChip(_pendingQotdFile);
+      const b = document.getElementById('qotd-submit'); if(b) b.disabled = false;
+    } else if (hasStage && typeof SUBJ_STAGE !== 'undefined' && SUBJ_STAGE.getPages('qotd').length) {
+      const slot = document.getElementById('qotd-file-slot');
+      if (slot) slot.innerHTML = SUBJ_STAGE.renderHtml('qotd');
       const b = document.getElementById('qotd-submit'); if(b) b.disabled = false;
     }
     _startQotdTick();
@@ -316,6 +324,14 @@ function _paintQotdTimer(){
     left = Math.max(0, Math.round((QOTD.uploadEndsAt - Date.now()) / 1000));
     total = TIMERS.uploadSeconds;
     el.classList.toggle('urgent', left < 60);
+    if (typeof SUBJ_ALERT !== 'undefined') {
+      SUBJ_ALERT.checkCutoff5m('qotd', 'qotd_' + QOTD.date, left);
+      const warnSlot = document.getElementById('qotd-warn-slot');
+      if (warnSlot) {
+        const html = SUBJ_ALERT.warnBannerHtml('qotd', left);
+        if (warnSlot.innerHTML !== html) warnSlot.innerHTML = html;
+      }
+    }
   } else return;
   el.textContent = formatTime(left);
   const bar = document.getElementById('qotd-bar');
@@ -361,8 +377,23 @@ function _qotdBegin(){
 async function _qotdFile(input){
   const files = Array.from(input.files || []);
   if(!files.length) return;
-  if(files.some(f => /^image\//i.test(f.type || ''))) toast('Preparing your PDF…', 2500);
   try{
+    if (typeof SUBJ_STAGE !== 'undefined') {
+      const res = await SUBJ_STAGE.addFiles('qotd', files);
+      input.value = '';
+      if (res.mode === 'pdf') {
+        _pendingQotdFile = res.file;
+        _renderQotdFileChip(res.file);
+      } else if (res.mode === 'images') {
+        _pendingQotdFile = null;
+        const slot = document.getElementById('qotd-file-slot');
+        if (slot) slot.innerHTML = SUBJ_STAGE.renderHtml('qotd');
+      }
+      const btn = document.getElementById('qotd-submit');
+      if (btn) btn.disabled = !SUBJ_STAGE.hasReady('qotd');
+      return;
+    }
+    if(files.some(f => /^image\//i.test(f.type || ''))) toast('Preparing your PDF…', 2500);
     const picked = await _prepareUpload(files);
     _pendingQotdFile = picked;
     _renderQotdFileChip(picked);
@@ -374,6 +405,7 @@ async function _qotdFile(input){
 }
 function _qotdClearFile(){
   _pendingQotdFile = null;
+  if (typeof SUBJ_STAGE !== 'undefined') SUBJ_STAGE.clear('qotd');
   const input = document.getElementById('qotd-pdf'); if(input) input.value = '';
   const slot = document.getElementById('qotd-file-slot'); if(slot) slot.innerHTML = '';
   const btn = document.getElementById('qotd-submit'); if(btn) btn.disabled = true;
@@ -386,7 +418,19 @@ async function _qotdSubmit(){
   try { return await _qotdSubmitInner(); } finally { _qotdSubmitting = false; }
 }
 async function _qotdSubmitInner(){
-  if(!QOTD || !QOTD.date || !_pendingQotdFile){ toast('Attach a PDF first'); return; }
+  if(!QOTD || !QOTD.date){ toast('Attach a PDF first'); return; }
+  if(!_pendingQotdFile && typeof SUBJ_STAGE !== 'undefined' && SUBJ_STAGE.hasReady('qotd')){
+    const btn0 = document.getElementById('qotd-submit');
+    if(btn0){ btn0.disabled = true; btn0.innerHTML = '<span class="spin"></span>Building PDF…'; }
+    try {
+      _pendingQotdFile = await SUBJ_STAGE.ensureBuilt('qotd', 'qotd');
+    } catch (e) {
+      if(btn0){ btn0.disabled = false; btn0.innerHTML = '<i class="ph ph-paper-plane-tilt"></i> Submit for Review'; }
+      toast('❌ ' + (e.message || 'Could not prepare PDF'));
+      return;
+    }
+  }
+  if(!_pendingQotdFile){ toast('Attach a PDF first'); return; }
   const q = _allQuestions().find(x => x.id === QOTD.questionId);
   if(!q){ toast('❌ Question no longer available'); return; }
   const btn = document.getElementById('qotd-submit');
@@ -422,6 +466,7 @@ async function _qotdSubmitInner(){
     QOTD.queued = true;
     _persistQotd();
     _pendingQotdFile = null;
+    if (typeof SUBJ_STAGE !== 'undefined') SUBJ_STAGE.clear('qotd');
     _stopQotdTick();
     toast('💾 Saved on this device — it will send automatically when you are back online.', 6000);
     _renderQotd();
@@ -452,6 +497,7 @@ async function _qotdSubmitInner(){
   QOTD.submittedAt = Date.now();
   _persistQotd();
   _pendingQotdFile = null;
+  if (typeof SUBJ_STAGE !== 'undefined') SUBJ_STAGE.clear('qotd');
   _stopQotdTick();
   toast('✅ Submitted — admin will grade it');
   _renderQotd();

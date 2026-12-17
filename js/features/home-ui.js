@@ -89,7 +89,7 @@ function _renderDueStrip(){
   box.hidden = false;
   
   requestAnimationFrame(() => {
-    box.innerHTML = items.slice(0, 3).map(i =>
+    box.innerHTML = items.slice(0, 2).map(i =>
       '<button class="due-item' + (i.urgent ? ' urgent' : '') + '" data-on-click="' + i.go + '">' +
         '<span class="due-ic"><i class="ph ' + i.icon + '"></i></span>' +
         '<span class="due-body">' +
@@ -97,6 +97,7 @@ function _renderDueStrip(){
           '<span class="due-sub">' + esc(i.sub) + '</span>' +
         '</span>' +
         (i.meta ? '<span class="due-meta">' + esc(i.meta) + '</span>' : '') +
+        '<i class="ph ph-caret-right due-chev" aria-hidden="true"></i>' +
       '</button>'
     ).join('');
     if (window.ALERTS_BAR) window.ALERTS_BAR.sync();
@@ -135,27 +136,12 @@ window.ALERTS_BAR = {
     });
     if (moreWrap) moreWrap.hidden = active.length <= 1;
     if (btn) {
-      btn.textContent = this._open ? T('Hide extra notices') : T('Show all notices');
+      const hiddenCount = Math.max(0, active.length - 1);
+      btn.textContent = this._open ? T('Hide extra notices') : T('Notices ({n})', { n: hiddenCount });
       btn.setAttribute('aria-expanded', String(!!this._open));
     }
   }
 };
-
-function _renderMarquee(){
-  const bar = $('home-marquee'), track = $('marquee-track');
-  if (!bar || !track) return;
-  const items = _dueItems().filter(i => i.urgent);
-  
-  if (!items.length) { 
-    bar.style.display = 'none'; 
-    return; 
-  }
-  
-  const i = items[0];
-  bar.style.display = '';
-  bar.classList.add('urgent');
-  track.innerHTML = '<span class="marquee-item"><strong>' + esc(i.title) + '</strong> — ' + esc(i.meta || i.sub) + '</span>';
-}
 
 window.SB_HINTS = {
   refresh(){
@@ -197,7 +183,7 @@ window.SB_HINTS = {
     if (typeof SUBJ_BUILDER !== 'undefined') SUBJ_BUILDER._updateCooldownUI();
 
     _renderDueStrip();
-    _renderMarquee();
+    if (window.ALERTS_BAR) window.ALERTS_BAR.sync();
   }
 };
 

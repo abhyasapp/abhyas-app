@@ -8,15 +8,7 @@ const PWA = {
       e.preventDefault();
       S.dpi = e;
       const btn = document.getElementById('installBtn');
-      if (btn) { btn.style.display = ''; btn.title = 'Install App'; }
-      // Banner shows at most once (first login/prompt). After that, or once
-      // dismissed, install is available only via the menu button.
-      try {
-        if (localStorage.getItem('pwa_banner_dismissed') === '1') return;
-        if (localStorage.getItem('pwa_banner_shown') === '1') return;
-        localStorage.setItem('pwa_banner_shown', '1');
-      } catch (e) { window.warnCaught && window.warnCaught('js/features/pwa.js', e); }
-      PWA._showInstallBanner();
+      if (btn) { btn.style.display = ''; btn.title = PWA_T('Install App'); }
     });
     window.addEventListener('appinstalled', () => {
       S.dpi = null;
@@ -134,29 +126,46 @@ const PWA = {
     } catch (e) { window.warnCaught && window.warnCaught('js/features/pwa.js', e); return false; }
   },
   reloadForUpdate() { try { location.reload(); } catch (e) { window.warnCaught && window.warnCaught('js/features/pwa.js', e); } },
-  _showInstallBanner() {
-    try { if (localStorage.getItem('pwa_banner_dismissed') === '1') return; } catch (e) {}
-    if (document.getElementById('pwa-install-banner')) return;
-    const bar = document.createElement('div');
-    bar.id = 'pwa-install-banner';
-    bar.setAttribute('role', 'region');
-    bar.setAttribute('aria-label', 'Install Abhyas');
-    bar.style.cssText = 'position:fixed;left:.75rem;right:.75rem;bottom:calc(var(--bn-h,0px) + .75rem + var(--safe-b,0px));background:var(--c2);border:1px solid var(--bd);border-radius:var(--r2);padding:.7rem .9rem;display:flex;align-items:center;gap:.6rem;z-index:9997;box-shadow:var(--sh3)';
-    bar.innerHTML = `
-      <div style="font-size:1.3rem"><i class="ph ph-device-mobile"></i></div>
-      <div style="flex:1;font-size:.76rem;color:var(--t2);line-height:1.3">Install this app for faster, offline access</div>
-      <button id="pwa-install-go" style="padding:.4rem .75rem;background:linear-gradient(135deg,var(--amb2),var(--amb));border:none;border-radius:var(--r1);color:var(--on-accent,#0F0A00);font-weight:700;font-size:.76rem;cursor:pointer;font-family:var(--ff)">Install</button>
-      <button id="pwa-install-x" aria-label="Dismiss install prompt" style="display:inline-flex;align-items:center;justify-content:center;min-width:24px;min-height:24px;background:none;border:none;color:var(--t3);font-size:.9rem;cursor:pointer;padding:.2rem"><i class="ph ph-x"></i></button>
-    `;
-    document.body.appendChild(bar);
-    requestAnimationFrame(() => { try { FLOATSPACE.sync('pwa-banner', bar); } catch (e) { window.warnCaught && window.warnCaught('js/features/pwa.js', e); } });
-    document.getElementById('pwa-install-go').onclick = () => { PWA.install(); PWA._hideInstallBanner(); };
-    document.getElementById('pwa-install-x').onclick = () => { try { localStorage.setItem('pwa_banner_dismissed', '1'); } catch (e) {} PWA._hideInstallBanner(); };
+  isStandalone() {
+    try {
+      return window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    } catch (e) { return false; }
   },
+  isIOS() {
+    try {
+      return /iphone|ipad|ipod/i.test(navigator.userAgent || '') ||
+        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    } catch (e) { return false; }
+  },
+  _showInstallBanner() { /* Retired bottom floating bar to keep tab bar unobstructed */ },
   _hideInstallBanner() {
     const bar = document.getElementById('pwa-install-banner');
     if (bar) bar.remove();
-    try { FLOATSPACE.sync('pwa-banner', null); } catch (e) { window.warnCaught && window.warnCaught('js/features/pwa.js', e); }
+  },
+  openInstallGuide() {
+    if (PWA.isStandalone()) {
+      toast(PWA_T('Abhyas is already running as an installed app.'));
+      return;
+    }
+    if (S.dpi) {
+      PWA.install();
+      return;
+    }
+    const html =
+      '<p class="t-callout">' + esc(PWA_T('Add Abhyas to your iPhone Home Screen for full-screen launch, translucent status bar, and offline study.')) + '</p>' +
+      '<div class="pwa-guide-steps">' +
+        '<div class="pwa-guide-step">' +
+          '<span class="pwa-guide-ic"><i class="ph ph-export" aria-hidden="true"></i></span>' +
+          '<div class="pwa-guide-txt"><b>1. ' + esc(PWA_T('Tap Share in Safari')) + '</b><br>' + esc(PWA_T('Look for the square-and-arrow Share icon at the bottom of your browser.')) + '</div>' +
+        '</div>' +
+        '<div class="pwa-guide-step">' +
+          '<span class="pwa-guide-ic"><i class="ph ph-plus-square" aria-hidden="true"></i></span>' +
+          '<div class="pwa-guide-txt"><b>2. ' + esc(PWA_T('Add to Home Screen')) + '</b><br>' + esc(PWA_T('Scroll the share sheet, tap Add to Home Screen, then tap Add.')) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<button type="button" class="btn btn-solid btn-blk" data-on-click="closeMod()">' + esc(PWA_T('Got it')) + '</button>';
+    if (typeof openMod === 'function') openMod(PWA_T('Install on iPhone'), html);
+    else toast(PWA_T('Tap Safari Share → Add to Home Screen.'));
   },
   install() {
     if (S.dpi) {
@@ -164,7 +173,9 @@ const PWA = {
       S.dpi.userChoice.then(() => { S.dpi = null; });
       const b = document.getElementById('installBtn');
       if (b) b.style.display = 'none';
-    } else toast('Install option not available — try your browser\'s "Add to Home Screen" menu.');
+    } else {
+      PWA.openInstallGuide();
+    }
   },
   toggleFullscreen() {
     if (!document.fullscreenElement) {

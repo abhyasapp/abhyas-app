@@ -429,7 +429,12 @@ window.STUDYDOCS = {
     }
 
     if (!this._noteDocs().length && !allPacks.length) {
-      box.innerHTML = banner + '<div class="card"><div class="empty"><div class="empty-i"><i class="ph ph-file-pdf"></i></div><p>No PDFs yet</p><p>When your teacher adds model answers or notes, they will appear here.</p></div></div>';
+      const T = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
+      box.innerHTML = banner + '<div class="card"><div class="empty"><div class="empty-i"><i class="ph ph-file-pdf"></i></div>' +
+        '<p>' + esc(T('No PDFs yet')) + '</p>' +
+        '<p>' + esc(T('Model answers, chapter notes, and solved packs will appear here as they are published.')) + '</p>' +
+        '<div class="empty-actions"><button type="button" class="btn btn-sm btn-solid" data-on-click="UI.go(\'subj-list\')"><i class="ph ph-pen-nib" aria-hidden="true"></i> ' + esc(T('Browse written bank')) + '</button></div>' +
+      '</div></div>';
       return;
     }
     
