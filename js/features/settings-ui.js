@@ -134,6 +134,8 @@ window.SETTINGS = (function () {
       sets = refs.filter(r => have.has(r.key)).length;   // study documents and other cached files are not question sets
       if (!total) sets = keys.length;
     } catch (e) { /* question index not loaded yet */ }
+    let pdfStats = { count: 0, bytes: 0 };
+    try { if (typeof STUDYDOCS !== 'undefined' && typeof STUDYDOCS.cacheStats === 'function') pdfStats = STUDYDOCS.cacheStats(); } catch (e) { /* doc cache not loaded yet */ }
     const dev = await _deviceUsage();
     const persisted = await _persisted();
     const warn = pct >= 80;
@@ -149,6 +151,9 @@ window.SETTINGS = (function () {
       row(T('Downloaded question sets'),
         total ? T('{a} of {b} sets are saved for offline study.', { a: sets, b: total }) : T('{a} sets are saved for offline study.', { a: sets }),
         '<button type="button" class="btn btn-sm btn-quiet" data-on-click="UI.go(\'offline\')">' + E(T('Manage downloads')) + '</button>') +
+      row(T('Saved study PDFs'),
+        pdfStats.count ? T('{n} PDFs saved for offline reading ({a}).', { n: pdfStats.count, a: fmtBytes(pdfStats.bytes) }) : T('PDFs you open are kept here for offline reading.'),
+        '<button type="button" class="btn btn-sm btn-quiet" data-on-click="LIBRARY.openPdfs()">' + E(T('Manage PDFs')) + '</button>') +
       (dev ? row(T('Used on this device'),
         T('{a} of {b} available to Abhyas.', { a: fmtBytes(dev.usage), b: fmtBytes(dev.quota) }), '') : '') +
       ((persisted !== null && navigator.storage && navigator.storage.persist)

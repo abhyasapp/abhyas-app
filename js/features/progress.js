@@ -256,10 +256,82 @@ const PROG = {
     els.forEach(el => { el.innerHTML = html; });
   },
 
+  /* ── Weekly goal: a small target the student chooses, with a real plan ── */
+  _goalChoices: [70, 140, 210, 350, 500],
+  _goalKey(){
+    let u = 'guest';
+    try { u = (S.user && S.user.username) || 'guest'; } catch (e) {}
+    return 'abhyas_weekly_goal_' + u;
+  },
+  weeklyGoal(){
+    try {
+      const v = Number(localStorage.getItem(this._goalKey()));
+      if (this._goalChoices.indexOf(v) !== -1) return v;
+    } catch (e) {}
+    return 140;
+  },
+  setWeeklyGoal(v){
+    const n = Number(v);
+    if (this._goalChoices.indexOf(n) === -1) return;
+    try { localStorage.setItem(this._goalKey(), String(n)); } catch (e) { window.warnCaught && window.warnCaught('js/features/progress.js', e); }
+    PROG.renderWeeklyGoal();
+    if (typeof INSIGHTS !== 'undefined' && INSIGHTS.render) INSIGHTS.render();
+  },
+  weekStats(nowDate){
+    const now = nowDate ? new Date(nowDate) : new Date();
+    const dayIdx = (now.getDay() + 6) % 7;
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayIdx).getTime();
+    const end = start + 7 * 86400000;
+    let q = 0, correct = 0;
+    const days = {};
+    const sessions = (S.prog && Array.isArray(S.prog.sessions)) ? S.prog.sessions : [];
+    sessions.forEach(s => {
+      if (!s) return;
+      const at = Number(s.at) || 0;
+      if (at < start || at >= end) return;
+      q += Number(s.total) || 0;
+      correct += Number(s.correct) || 0;
+      const dt = new Date(at);
+      days[dt.getFullYear() + '-' + (dt.getMonth() + 1) + '-' + dt.getDate()] = 1;
+    });
+    return {
+      q, correct, pct: q ? Math.round(correct * 100 / q) : 0,
+      activeDays: Object.keys(days).length,
+      daysLeft: 7 - dayIdx, start, end,
+      goal: this.weeklyGoal()
+    };
+  },
+  renderWeeklyGoal(){
+    const box = document.getElementById('weekly-goal-card');
+    if (!box) return;
+    const T = (s, v) => (typeof I18N !== 'undefined' ? I18N.t(s, v) : s);
+    const st = this.weekStats();
+    const goal = st.goal;
+    const pct = goal ? Math.min(100, Math.round(st.q / goal * 100)) : 0;
+    const remain = Math.max(0, goal - st.q);
+    const perDay = remain > 0 ? Math.ceil(remain / Math.max(1, st.daysLeft)) : 0;
+    const opts = this._goalChoices.map(n => '<option value="' + n + '"' + (n === goal ? ' selected' : '') + '>' + n + ' ' + esc(T('questions')) + '</option>').join('');
+    const plan = remain > 0
+      ? T('{n} to go · about {p} questions a day for {d} day{s} left', { n: remain, p: perDay, d: st.daysLeft, s: st.daysLeft === 1 ? '' : 's' })
+      : T('Goal met · {d} day{s} left this week', { d: st.daysLeft, s: st.daysLeft === 1 ? '' : 's' });
+    box.innerHTML =
+      '<section class="card wgoal-card">' +
+        '<div class="card-hd"><h3><i class="ph ph-flag"></i> ' + esc(T('Weekly goal')) + '</h3>' +
+          '<span class="ctag ' + (remain > 0 ? 'ta' : 'tg') + '">' + esc(st.q + ' / ' + goal) + '</span></div>' +
+        '<div class="wgoal-top"><span class="wgoal-val">' + st.q + '</span><span class="t-foot">' + esc(T('questions this week')) + '</span></div>' +
+        '<div class="pb" role="progressbar" aria-valuemin="0" aria-valuemax="' + goal + '" aria-valuenow="' + Math.min(st.q, goal) + '" aria-label="' + esc(T('Weekly goal progress')) + '"><div class="pb-f" style="width:' + pct + '%;background:' + (remain > 0 ? 'var(--accent)' : 'var(--success)') + ';transition:width .4s"></div></div>' +
+        '<p class="t-foot wgoal-plan" role="status">' + esc(plan) + '</p>' +
+        '<div class="wgoal-row"><label class="t-foot" for="weekly-goal-sel">' + esc(T('Change weekly goal')) + '</label>' +
+          '<select id="weekly-goal-sel" class="input input-sm" data-on-change="PROG.setWeeklyGoal(this.value)" aria-label="' + esc(T('Weekly goal')) + '">' + opts + '</select>' +
+          '<button type="button" class="btn btn-sm btn-solid" data-on-click="SHARECARD.weeklyCard()"><i class="ph ph-share-network" aria-hidden="true"></i> ' + esc(T('Share this week')) + '</button></div>' +
+      '</section>';
+  },
+
   render(){
     if (typeof READINESS !== 'undefined') READINESS.render();
     PROG.renderPredict();
     PROG.renderCalibration();
+    PROG.renderWeeklyGoal();
 
     const total = S.prog.total || 0, correct = S.prog.correct || 0, wrong = total - correct;
     const pct = total ? Math.round((correct/total)*100) : 0;
@@ -306,7 +378,7 @@ const PROG = {
           <div style="background:var(--bad-bg);border:1px solid var(--bad-bd);border-radius:var(--r2);padding:.75rem 1rem;margin-bottom:.8rem">
             <div style="font-size:.72rem;font-weight:800;color:var(--ros);text-transform:uppercase;letter-spacing:.5px;margin-bottom:.4rem"><i class="ph ph-warning"></i> Weak Topics — needs attention</div>
             ${weak.map(e=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:.2rem 0;font-size:.76rem"><span style="color:var(--t2)">${esc(e.chapter)}</span><span class="ctag tr">${e.accuracy}%</span></div>`).join('')}
-            <div style="margin-top:.5rem;font-size:.7rem;color:var(--t3)">Tip: Use <i class="ph ph-x-circle"></i> Wrong Bank to drill these topics</div>
+            <div style="margin-top:.5rem;font-size:.7rem;color:var(--t3)">Next step: tap <b>Practise</b> on a weak chapter below, or open <button type="button" class="btn btn-xs btn-quiet" data-on-click="UI.go('wrong')"><i class="ph ph-target"></i> Weak spots</button></div>
           </div>` : '';
         
         /* A chapter can be reset from here too, not only from its sheet.
@@ -335,6 +407,12 @@ const PROG = {
             const reset = (canReset && ref)
               ? `<button class="btn btn-sm btn-quiet" type="button" title="${esc(resetLabel)}" aria-label="${esc(resetLabel + ': ' + e.chapter)}" data-on-click="CH_GRID.resetChapter('${escAttrJs(ref.lv)}','${escAttrJs(ref.ch)}')"><i class="ph ph-trash"></i></button>`
               : '';
+            const next = p < 60
+              ? `<div class="chap-next"><i class="ph ph-arrow-right" aria-hidden="true"></i><span>Next step: practise 10 questions from this chapter</span>` +
+                (ref && canReset
+                  ? `<button class="btn btn-xs btn-quiet" type="button" data-on-click="CH_GRID.open('${escAttrJs(ref.lv)}','${escAttrJs(ref.ch)}')"><i class="ph ph-target"></i> Practise</button>`
+                  : `<button class="btn btn-xs btn-quiet" type="button" data-on-click="UI.go('wrong')"><i class="ph ph-target"></i> Open Weak spots</button>`) + `</div>`
+              : '';
             return `<div class="pb-w">
               <div class="pb-l">
                 <span style="font-size:.78rem">${esc(e.chapter)}</span>
@@ -344,6 +422,7 @@ const PROG = {
                 </div>
               </div>
               <div class="pb"><div class="pb-f" style="width:${p}%;background:${barColor};transition:width 0.5s ease-out"></div></div>
+              ${next}
             </div>`;
           }).join('');
         });

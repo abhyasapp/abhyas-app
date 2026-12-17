@@ -48,7 +48,7 @@ const QUIZ = {
       if(data && data.rateLimited && attempt < 4){
         const waitSec = Math.min(20, Math.max(3, Number(data.retryAfterSec) || 6));
         if(typeof GETFILE_GATE !== 'undefined') GETFILE_GATE.backoff(waitSec * 1000 + 500);
-        toast(QUIZ_T('⏳ Server is busy — retrying in {s}s…', { s: waitSec }), 3000);
+        toast(QUIZ_T('Server is busy — retrying in {s}s…', { s: waitSec }), 3000);
         await new Promise(res => setTimeout(res, waitSec * 1000));
         return QUIZ._fetch(fileId, cacheKey, attempt + 1, kind);
       }
@@ -70,15 +70,15 @@ const QUIZ = {
         const ok = await QDB.set(cacheKey, data);
         if(!ok && !QUIZ._cacheWarned){
           QUIZ._cacheWarned = true;
-          toast(QUIZ_T('⚠️ Device storage is full — quizzes still work, but new sets won\'t be saved for offline use. Clear some cached sets from the Offline Cache tab to free space.'), 6000);
+          toast(QUIZ_T('Device storage is full — quizzes still work, but new sets won\'t be saved for offline use. Clear some cached sets in Downloads to free space.'), 6000);
         }
       }
       return data;
     } catch(err){
       const cached = kind === 'fresh' ? null : await QDB.get(cacheKey);
-      if(_validCache(cached)){ toast(QUIZ_T('📦 Loaded from cache (network error)')); return cached; }
+      if(_validCache(cached)){ toast(QUIZ_T('Loaded from cache (network error)')); return cached; }
       if(attempt < 2 && (err.message.includes('timed out') || err.message.includes('Failed to fetch') || err.message.includes('NetworkError'))){
-        toast(QUIZ_T('⚠️ Slow connection — retrying…'));
+        toast(QUIZ_T('Slow connection — retrying…'));
         await new Promise(res => setTimeout(res, 1500));
         return QUIZ._fetch(fileId, cacheKey, attempt + 1, kind);
       }
@@ -211,7 +211,7 @@ const QUIZ = {
       const ok = await QDB.set(ref.key, v);
       if(!ok && !QUIZ._cacheWarned){
         QUIZ._cacheWarned = true;
-        toast(QUIZ_T('⚠️ Device storage is full — quizzes still work, but new sets won\'t be saved for offline use.'), 6000);
+        toast(QUIZ_T('Device storage is full — quizzes still work, but new sets won\'t be saved for offline use.'), 6000);
       }
       if(ok) out.saved.push(ref);
       else out.failed.push({ ref, error:'Device storage is full.', storageFull:true });
@@ -357,7 +357,7 @@ const QUIZ = {
         return;
       }
       if(!online){
-        toast(QUIZ_T('❌ No valid questions found in this file. Check the file format.'));
+        toast(QUIZ_T('No valid questions found in this file. Check the file format.'));
         return;
       }
     }
@@ -370,7 +370,7 @@ const QUIZ = {
       QUIZ._activeLoad = { fileId, cacheKey, mode, chapterName, scope };
       const raw = await QUIZ._fetch(fileId, cacheKey);
       const qsArr = normQ(raw, fileId);
-      if(!qsArr.length){ toast(QUIZ_T('❌ No valid questions found in this file. Check the file format.')); return; }
+      if(!qsArr.length){ toast(QUIZ_T('No valid questions found in this file. Check the file format.')); return; }
       QUIZ.startWith(qsArr, mode, chapterName, scope);
       setTimeout(()=>{ try{ CACHE.prefetchNext(fileId); }catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); } }, 2000);
     } catch(err){
@@ -590,7 +590,7 @@ const QUIZ = {
       console.error('[QUIZ._doStart] render failed:', err);
       S.quiz.active = false;
       document.getElementById('quiz-wrap').style.display = 'none';
-      toast(QUIZ_T('❌ Could not display this quiz — one of the questions may be malformed. Try a different set.'), 5000);
+      toast(QUIZ_T('Could not display this quiz — one of the questions may be malformed. Try a different set.'), 5000);
       return;
     }
     if(!reviewMode) QUIZ._startTimer();
@@ -600,7 +600,7 @@ const QUIZ = {
   daily(){
     const refs = ChapterData.allFileRefs();
     if(!refs.length){ toast(QUIZ_T('No content configured yet')); return; }
-    toast(QUIZ_T('⏳ Building today\'s challenge…'));
+    toast(QUIZ_T('Building today\'s challenge…'));
     (async()=>{
       const picks = shuf(refs).slice(0, Math.min(10, refs.length));
       const all = [];
@@ -619,8 +619,8 @@ const QUIZ = {
         }
       };
       await Promise.all(Array.from({length: Math.min(4, picks.length)}, _dworker));
-      if(!all.length){ toast(QUIZ_T('❌ Could not load daily challenge — try caching data first')); return; }
-      if(failed>0) toast(QUIZ_T('⚠️ {f} files failed — challenge uses {n} questions', { f: failed, n: all.length }));
+      if(!all.length){ toast(QUIZ_T('Could not load daily challenge — try caching data first')); return; }
+      if(failed>0) toast(QUIZ_T('{f} files failed — challenge uses {n} questions', { f: failed, n: all.length }));
       let qsArr = shuf(all).slice(0,30);
       if (typeof partitionDailyPaperQuestions === 'function') {
         qsArr = partitionDailyPaperQuestions(qsArr).questions;
@@ -667,7 +667,7 @@ const QUIZ = {
       if (pool.length) { QUIZ.startWith(pool.slice(0, TARGET), 'flashcard', '🎯 Adaptive Practice'); return; }
       toast(QUIZ_T('No content configured yet')); return;
     }
-    toast(QUIZ_T('⏳ Building your adaptive practice set…'));
+    toast(QUIZ_T('Building your adaptive practice set…'));
     const need = TARGET - pool.length;
     const _refPriority = ref => {
       const chName = ChapterData.chapterName(ref.lv, ref.ch);
@@ -696,8 +696,8 @@ const QUIZ = {
         console.warn('[adaptive] Failed to load', ref.key, e.message);
       }
     }
-    if (!pool.length) { toast(QUIZ_T('❌ Could not build a practice set — try caching data first')); return; }
-    if (failed > 0) toast(QUIZ_T('⚠️ {f} files failed — practice set uses what loaded', { f: failed }));
+    if (!pool.length) { toast(QUIZ_T('Could not build a practice set — try caching data first')); return; }
+    if (failed > 0) toast(QUIZ_T('{f} files failed — practice set uses what loaded', { f: failed }));
     QUIZ.startWith(pool.slice(0, TARGET), 'flashcard', '🎯 Adaptive Practice');
   },
 
@@ -719,7 +719,7 @@ const QUIZ = {
             curSec.spentSec = Math.round((curSec.mins || 10) * 60);
             curSec.completed = true;
           }
-          toast(QUIZ_T('⏰ Time\'s up!')); QUIZ.submitExam(); return;
+          toast(QUIZ_T('Time\'s up!')); QUIZ.submitExam(); return;
         }
         QUIZ._timerWarn(S.quiz.left);
         if(S.quiz.left % 15 === 0) QUIZ._snapshotExam();
@@ -740,7 +740,7 @@ const QUIZ = {
     if(tEl) tEl.style.color = left <= 300 ? 'var(--danger)' : '';
     if(!r.fire) return;
     const msg = r.fire >= 60 && r.fire % 60 === 0 ? (r.fire/60) + (r.fire === 60 ? ' minute' : ' minutes') + ' left' : r.fire + ' seconds left';
-    toast('⏳ ' + msg);
+    toast(msg);
     QUIZ._announce(msg);
   },
   _announce(msg){
@@ -954,7 +954,7 @@ const QUIZ = {
 
     if(adjustedLeft <= 0){
       QUIZ._resumeSnapshot(snap, 0);
-      toast(QUIZ_T('⏰ Your exam timer ran out while you were away — showing your results.'));
+      toast(QUIZ_T('Your exam timer ran out while you were away — showing your results.'));
       QUIZ.submitExam();
       return;
     }
@@ -1022,7 +1022,7 @@ const QUIZ = {
     document.getElementById('res-wrap').style.display='none';
     QUIZ._renderExam();
     QUIZ._startTimer();
-    toast(QUIZ_T('▶️ Exam resumed'));
+    toast(QUIZ_T('Exam resumed'));
   },
     quit(){
     QUIZ._exitGuard(()=>{ UI._goRaw('home'); });
@@ -1315,7 +1315,7 @@ const QUIZ = {
       } catch (e) { window.warnCaught && window.warnCaught('js/features/quiz-engine.js', e); }
     } catch(err){
       console.error('[QUIZ._renderFlashcard] question at idx', S.quiz.idx, 'failed to render:', err, q);
-      toast(QUIZ_T('⚠️ Skipped a malformed question'), 2000);
+      toast(QUIZ_T('Skipped a malformed question'), 2000);
       if(S.quiz.idx < S.quiz.qs.length-1){ S.quiz.idx++; QUIZ._renderFlashcard(); }
       else QUIZ.fcFinish();
     }
@@ -1408,6 +1408,44 @@ const QUIZ = {
     ).join('');
     box.hidden = false;
   },
+  _renderResultMap(){
+    const box = document.getElementById('res-palette');
+    if(!box || !S.quiz || !Array.isArray(S.quiz.qs)) return;
+    const marked = S.quiz.marked instanceof Set ? S.quiz.marked : new Set();
+    let right = 0, wrong = 0, skipped = 0, flags = 0;
+    const tiles = S.quiz.qs.map((q, i) => {
+      const a = S.quiz.ans[i];
+      const st = (a === null || a === undefined) ? 'skipped' : (isOk(a, q.correct) ? 'correct' : 'wrong');
+      if(st === 'correct') right++; else if(st === 'wrong') wrong++; else skipped++;
+      const m = marked.has(i);
+      if(m) flags++;
+      return '<button type="button" class="res-map-tile is-' + st + (m ? ' is-flagged' : '') + '" data-map-qi="' + i + '" data-map-state="' + st + '" data-on-click="QUIZ.reviewJump(' + i + ')" aria-label="Question ' + (i + 1) + ', ' + st + (m ? ', marked for review' : '') + '" title="Question ' + (i + 1) + ': ' + st + (m ? ' · marked' : '') + '">' + (i + 1) + (m ? '<i class="ph ph-flag res-map-flag" aria-hidden="true"></i>' : '') + '</button>';
+    }).join('');
+    box.hidden = false;
+    box.innerHTML =
+      '<div class="res-map-hd"><span class="t-cap"><b>' + esc(QUIZ_T('Question map')) + '</b> · ' + esc(QUIZ_T('tap a number to open it')) + '</span>' +
+        '<span class="res-map-legend">' +
+          '<span><i class="is-correct"></i>' + right + ' ' + esc(QUIZ_T('right')) + '</span>' +
+          '<span><i class="is-wrong"></i>' + wrong + ' ' + esc(QUIZ_T('wrong')) + '</span>' +
+          '<span><i class="is-skipped"></i>' + skipped + ' ' + esc(QUIZ_T('skipped')) + '</span>' +
+          (flags ? '<span><i class="is-flagged"></i>' + flags + ' ' + esc(QUIZ_T('marked')) + '</span>' : '') +
+        '</span></div>' +
+      '<div class="res-map-grid">' + tiles + '</div>';
+  },
+  reviewJump(i){
+    if(!S.quiz || !Array.isArray(S.quiz.qs) || !S.quiz.qs[i]) return;
+    QUIZ._reviewChapter = '';
+    const chSel = document.getElementById('res-chapter-filter');
+    if(chSel) chSel.value = '';
+    QUIZ._reviewQuery = '';
+    const qInp = document.getElementById('res-review-search');
+    if(qInp) qInp.value = '';
+    QUIZ.filterReview('all');
+    const card = document.querySelector('#res-review .qcard[data-qi="' + i + '"]');
+    if(card && typeof card.scrollIntoView === 'function'){
+      requestAnimationFrame(() => card.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    }
+  },
   filterReviewChapter(val){
     QUIZ._reviewChapter = String(val || '');
     const sel = document.getElementById('res-chapter-filter');
@@ -1432,7 +1470,7 @@ const QUIZ = {
   },
   drillResultTopic(key){
     if(!S.quiz || !Array.isArray(S.quiz.qs)) return;
-    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('🔒 Weekly sets are one attempt only')); return; }
+    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('Weekly sets are one attempt only')); return; }
     const want = String(key || '');
     const allInTopic = [];
     const missedInTopic = [];
@@ -1901,6 +1939,14 @@ const QUIZ = {
     const on = !!sc.simulateNegative;
     btn.classList.toggle('is-on', on);
     btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.innerHTML = '<i class="ph ph-percent"></i> ' + (on ? '−0.2 ON' : '−0.2 Sim');
+    const note = document.getElementById('ex-neg-note');
+    if(note){
+      const active = forced || on;
+      note.hidden = !active || S.quiz.mode !== 'exam';
+      note.textContent = forced ? '−0.2 marking applies' : '−0.2 sim ON';
+      note.title = 'Each wrong answer costs 0.2 marks. Blank answers cost 0.';
+    }
   },
   toggleNegSim(){
     if(!S.quiz || S.quiz.mode !== 'exam') return;
@@ -2006,7 +2052,7 @@ const QUIZ = {
       const firstBlank = S.quiz.ans.findIndex(a => a === null || a === undefined);
       if(firstBlank !== -1){ QUIZ.goTo(firstBlank); return; }
     }
-    toast(QUIZ_T('🎉 Nothing left unanswered'));
+    toast(QUIZ_T('Nothing left unanswered'));
   },
   async submitExam(){
     if (!S.quiz.active) return;
@@ -2070,15 +2116,23 @@ const QUIZ = {
   },
 
   retryWrong(){
-    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('🔒 Weekly sets are one attempt only')); return; }
-    const wrongIdx = S.quiz.qs.map((q,i)=>({q,i})).filter(({i})=>!isOk(S.quiz.ans[i], S.quiz.qs[i].correct));
-    if(!wrongIdx.length){ toast(QUIZ_T('🎉 Nothing to retry — all correct!')); UI.go('home'); return; }
-    QUIZ.startWith(wrongIdx.map(x=>x.q), 'flashcard', S.quiz.ch + ' (Retry)');
+    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('Weekly sets are one attempt only')); return; }
+    const wrongIdx = S.quiz.qs.map((q,i)=>({q,i})).filter(({q,i}) => {
+      const a = S.quiz.ans[i];
+      return a !== null && a !== undefined && !isOk(a, q.correct);
+    });
+    if(!wrongIdx.length){
+      const anySkipped = S.quiz.qs.some((q, i) => S.quiz.ans[i] === null || S.quiz.ans[i] === undefined);
+      toast(QUIZ_T(anySkipped ? 'No wrong answers — practise the skipped questions below.' : 'Nothing to retry — all correct!'));
+      if(!anySkipped) UI.go('home');
+      return;
+    }
+    QUIZ.startWith(wrongIdx.map(x=>x.q), 'flashcard', S.quiz.ch + ' (Wrong only)');
   },
 
   retrySkipped(){
     if(!S.quiz || !Array.isArray(S.quiz.qs)) return;
-    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('🔒 Weekly sets are one attempt only')); return; }
+    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('Weekly sets are one attempt only')); return; }
     const skipped = S.quiz.qs.filter((q, i) => S.quiz.ans[i] === null || S.quiz.ans[i] === undefined);
     if(!skipped.length){ toast(QUIZ_T('You answered every question in this set.')); return; }
     QUIZ.startWith(skipped, 'flashcard', S.quiz.ch + ' (Skipped)');
@@ -2109,7 +2163,7 @@ const QUIZ = {
 
   retryMarked(){
     if(!S.quiz || !Array.isArray(S.quiz.qs)) return;
-    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('🔒 Weekly sets are one attempt only')); return; }
+    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('Weekly sets are one attempt only')); return; }
     const marked = (S.quiz.marked instanceof Set) ? S.quiz.marked : new Set();
     const qs = Array.from(marked).sort((a, b) => a - b).map(i => S.quiz.qs[i]).filter(Boolean);
     if(!qs.length){ toast(QUIZ_T('No questions were marked for review in this set.')); return; }
@@ -2119,7 +2173,7 @@ const QUIZ = {
   practiceAgain(){
     if(!S.quiz || !Array.isArray(S.quiz.qs) || !S.quiz.qs.length) return;
     if(S.quiz.reviewOnly){ toast(QUIZ_T('This is a recorded review.')); return; }
-    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('🔒 Weekly sets are one attempt only')); return; }
+    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('Weekly sets are one attempt only')); return; }
     const qs = S.quiz.qs.slice();
     const scope = S.quiz.scope ? Object.assign({}, S.quiz.scope) : null;
     if(scope){ delete scope.weeklyRetake; delete scope.weeklyAttempt; }
@@ -2131,7 +2185,7 @@ const QUIZ = {
   _reviewCalibration(key, label){
     if(!S.quiz || !Array.isArray(S.quiz.qs)) return;
     if(S.quiz.reviewOnly){ toast(QUIZ_T('This is a recorded review.')); return; }
-    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('🔒 Weekly sets are one attempt only')); return; }
+    if(S.quiz.scope && S.quiz.scope.weeklyId){ toast(QUIZ_T('Weekly sets are one attempt only')); return; }
     const cal = QUIZ._calibration();
     const list = Array.isArray(cal[key]) ? cal[key].slice() : [];
     if(!list.length){ toast(QUIZ_T('Nothing to review from this session.')); return; }
@@ -2223,7 +2277,7 @@ const QUIZ = {
       /* An exam-day rehearsal shows what negative marking actually cost, not just
          the scheme: "+1 / -0.2" says nothing about 17 wrong answers. */
       const deduction = (Number(wrong) || 0) * LOKSEWA_NEGATIVE;
-      const showCost = !!(S.quiz.scope && (S.quiz.scope.examDay || S.quiz.scope.simulateNegative || S.quiz.scope.loksewaMock || S.quiz.scope.weeklyId));
+      const showCost = !!(S.quiz.scope && (S.quiz.scope.examDay || S.quiz.scope.simulateNegative || S.quiz.scope.loksewaMock || S.quiz.scope.weeklyId || S.quiz.mode === 'exam'));
       const examBit = showCost
         ? '<br><span class="t-cap" id="res-deduction">' +
             esc(QUIZ_T('Negative marking cost you {n} marks.', { n: deduction.toFixed(1) })) + ' ' +
@@ -2239,10 +2293,16 @@ const QUIZ = {
       negEl.style.textAlign = 'center';
     } else if (S.quiz.mode === 'exam' && total > 0) {
       const sim = loksewaScore(correct, wrong, total);
+      const ded = (Number(wrong) || 0) * LOKSEWA_NEGATIVE;
       negEl.innerHTML = '<span class="t-cap">' +
         esc(QUIZ_T('Loksewa −0.2 simulation: {s} / {t} ({p}%)', { s: sim.score.toFixed(1), t: total, p: Math.max(0, sim.pct) })) +
-        '</span>';
+        '</span>' +
+        (ded > 0 ? '<br><span class="t-cap" id="res-deduction">' +
+          esc(QUIZ_T('Negative marking cost you {n} marks.', { n: ded.toFixed(1) })) + ' ' +
+          esc(QUIZ_T('({w} wrong, {s} blank)', { w: wrong, s: skipped })) + '</span>' : '');
       negEl.style.textAlign = 'center';
+      negEl.style.fontSize = 'var(--fs-foot)';
+      negEl.style.lineHeight = '1.55';
     } else {
       negEl.textContent = '';
     }
@@ -2292,7 +2352,7 @@ const QUIZ = {
       recapEl.remove();
     }
     if(newChapterBest && !practiceRetake){
-      toast(QUIZ_T('🏅 New best on {ch} — {pct}%', { ch: S.quiz.ch, pct }), 3200);
+      toast(QUIZ_T('New best on {ch} — {pct}%', { ch: S.quiz.ch, pct }), 3200);
     }
 
     document.getElementById('res-stats').innerHTML = `
@@ -2564,6 +2624,7 @@ const QUIZ = {
       wireQImgRetries(document.getElementById('res-review'));
       QUIZ._renderReviewChapters();
       QUIZ._renderReviewFilters();
+      QUIZ._renderResultMap();
       QUIZ.filterReview('all');
       const skippedCount = S.quiz.ans.filter(a => a === null || a === undefined).length;
       const skippedBtn = document.getElementById('res-skipped');

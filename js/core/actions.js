@@ -145,6 +145,15 @@
   function _fire(el, attrName, evt) {
     const code = el.getAttribute(attrName);
     if (!code) return;
+    /* A disabled control or one that is still busy must not run twice. */
+    if (attrName === 'data-on-click' && (el.disabled || el.getAttribute('aria-busy') === 'true')) return;
+    if (attrName === 'data-on-click' && el.hasAttribute('data-once')) {
+      const now = Date.now();
+      if (now - Number(el.dataset.onceAt || 0) < 1200) return;
+      el.dataset.onceAt = String(now);
+      el.setAttribute('aria-busy', 'true');
+      setTimeout(() => { try { el.setAttribute('aria-busy', 'false'); } catch (e) { /* element gone */ } }, 1200);
+    }
     let stopRequested = false;
     evt.stopPropagation = function () { stopRequested = true; evt.__actStopped = true; };
     let result;

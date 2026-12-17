@@ -5,13 +5,39 @@
 window.STUDYDOCS = {
   LIST_KEY: 'abhyas_studydocs', SEEN_KEY: 'abhyas_studydocs_seen', CACHE_KEY: 'abhyas_studydocs_cache',
   MAX_CACHE_BYTES: 25 * 1024 * 1024, STALE_MS: 10 * 60 * 1000,
-  docs: [], loaded: false, loading: false, cat: 'all', q: '', chapter: '', group: '', newIds: new Set(), _expanded: new Set(), _at: 0,
-  _cacheIdx: null, _cacheById: null,
+  docs: [], loaded: false, loading: false, cat: 'all', q: '', chapter: '', group: '', quick: 'all', newIds: new Set(), _expanded: new Set(), _at: 0,
+  _cacheIdx: null, _cacheById: null, _stateUser: null,
+  STATE_PREFIX: 'abhyas_sd_state_',
 
   _user(){ try { return (typeof S !== 'undefined' && S.user) ? S.user : null; } catch(e){ return null; } },
   _online(){ try { return !!(S.online && !S.forcedOffline); } catch(e){ return navigator.onLine; } },
   _read(key, dflt){ try { const v = JSON.parse(localStorage.getItem(key) || 'null'); return v == null ? dflt : v; } catch(e){ return dflt; } },
   _write(key, v){ try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) { window.warnCaught && window.warnCaught('js/features/study-docs.js', e); } },
+
+  /* The PDF list remembers its search, group, quick filter and open chapters
+     per user on this device, so coming back does not reset the list. */
+  _stateKey(){ const u = this._user(); return this.STATE_PREFIX + String((u && u.username) || 'guest'); },
+  _loadState(){
+    const key = this._stateKey();
+    if (this._stateUser === key) return;
+    this._stateUser = key;
+    const st = this._read(key, null) || {};
+    this.q = typeof st.q === 'string' ? st.q : '';
+    this.group = typeof st.group === 'string' ? st.group : '';
+    this.quick = ['all', 'recent', 'downloaded'].indexOf(st.quick) !== -1 ? st.quick : 'all';
+    this._expanded = new Set(Array.isArray(st.expanded) ? st.expanded.map(String) : []);
+  },
+  _saveState(){
+    if (!this._stateUser) this._stateUser = this._stateKey();
+    this._write(this._stateUser, {
+      q: this.q || '', group: this.group || '', quick: this.quick || 'all',
+      expanded: Array.from(this._expanded || [])
+    });
+  },
+  _syncStateInput(){
+    const el = $('sd-q');
+    if (el && el.value !== (this.q || '')) el.value = this.q || '';
+  },
 
   _urlFor(action, params){
     try {
@@ -236,9 +262,10 @@ window.STUDYDOCS = {
   clearChapter(){ this.chapter = ''; this.render(); },
 
   setCat(c){ this.cat = c || 'all'; this.render(); },
-  setQuery(v){ this.q = String(v || ''); clearTimeout(this._qt); this._qt = setTimeout(() => this.render(), 120); },
-  setGroup(g){ this.group = String(g || ''); this.render(); },
-  toggleChapter(id){ id = String(id || ''); if (this._expanded.has(id)) this._expanded.delete(id); else this._expanded.add(id); this.render(); },
+  setQuery(v){ this._loadState(); this.q = String(v || ''); this._saveState(); clearTimeout(this._qt); this._qt = setTimeout(() => this.render(), 120); },
+  setGroup(g){ this._loadState(); this.group = String(g || ''); this._saveState(); this.render(); },
+  setQuick(q){ this._loadState(); this.quick = ['recent', 'downloaded'].indexOf(q) !== -1 ? q : 'all'; this._saveState(); this.render(); },
+  toggleChapter(id){ this._loadState(); id = String(id || ''); if (this._expanded.has(id)) this._expanded.delete(id); else this._expanded.add(id); this._saveState(); this.render(); },
 
   _chapterMeta(d){
     const id = String((d && d.chapterId) || '');
@@ -251,6 +278,7 @@ window.STUDYDOCS = {
 
   _cardHtml(d){
     const off = this._isCached(d);
+    const offSize = off ? this._cachedSize(d) : 0;
     const readAt = (this._readPosition(d) || {}).page || 0;
     return '<div class="card sd-card">' +
       '<div class="sd-ic"><i class="ph ph-file-pdf"></i></div>' +
@@ -261,7 +289,7 @@ window.STUDYDOCS = {
           (d.chapterId && subjChapterName(d.chapterId) ? '<span class="sd-tag">' + esc(subjChapterName(d.chapterId)) + '</span>' : '') +
           (this.newIds.has(d.id) ? '<span class="sd-new">New</span>' : '') +
           '<span>' + esc(formatBytes(d.sizeBytes)) + '</span>' +
-          (off ? '<span class="sd-off"><i class="ph ph-check-circle"></i> Works offline</span>' : '') + '</div>' +
+          (off ? '<span class="sd-off"><i class="ph ph-check-circle"></i> Works offline' + (offSize ? ' · ' + esc(formatBytes(offSize)) : '') + '</span>' : '') + '</div>' +
         '<div class="sd-acts"><button class="btn btn-solid btn-sm" data-on-click="STUDYDOCS.open(\'' + escAttrJs(d.id) + '\')" title="' + (readAt > 1 ? 'Continue reading at page ' + readAt : 'Open this PDF') + '"><i class="ph ph-book-open"></i> ' + (readAt > 1 ? 'Continue p. ' + readAt : 'Read') + '</button>' +
           (off ? '<button class="btn btn-quiet btn-sm" data-on-click="STUDYDOCS.removeOffline(\'' + escAttrJs(d.id) + '\')"><i class="ph ph-trash"></i> Free up space</button>' : '') +
         '</div>' +
@@ -283,6 +311,24 @@ window.STUDYDOCS = {
     this._cacheIndex();
     const e = this._cacheById.get(d.id);
     return !!(e && e.updatedAt === d.updatedAt);
+  },
+  _cachedSize(d){
+    this._cacheIndex();
+    const e = this._cacheById.get(d.id);
+    return (e && Number(e.size)) ? Number(e.size) : 0;
+  },
+  cacheStats(){
+    const idx = this._cacheIndex();
+    let count = 0, bytes = 0;
+    idx.forEach(x => { if (x && x.id) { count++; bytes += Number(x.size) || 0; } });
+    return { count, bytes };
+  },
+  _activityAt(d){
+    const pos = this._readPosition(d);
+    let at = pos && Number(pos.at) ? Number(pos.at) : 0;
+    const u = Date.parse((d && (d.updatedAt || d.createdAt)) || '');
+    if (Number.isFinite(u) && u > at) at = u;
+    return at;
   },
   _readPosition(d){
     try {
@@ -329,6 +375,8 @@ window.STUDYDOCS = {
   render(note){
     const box = $('studydocs-body');
     if (!box) return;
+    this._loadState();
+    this._syncStateInput();
     
     const allPacks = this._mcqPacks();
     if (this.cat !== 'all' && this.cat !== 'objq') this.cat = 'all';
@@ -340,10 +388,24 @@ window.STUDYDOCS = {
     
     let list = this.cat === 'objq' ? [] : studyDocsFilter(this.docs, { cat: this.cat, q: this.q });
     if (this.chapter) list = list.filter(d => d.chapterId === this.chapter);
+    const pool = list.slice();
+    const recent = pool.slice().sort((a, b) => this._activityAt(b) - this._activityAt(a));
+    if (this.quick === 'downloaded') list = list.filter(d => this._isCached(d));
+    else if (this.quick === 'recent') list = recent.slice(0, 12);
     if (this.group === '__other') {
       if (!list.some(d => !this._chapterMeta(d).group)) this.group = '';
     } else if (this.group && !list.some(d => this._chapterMeta(d).group === this.group)) {
       this.group = '';
+    }
+    this._saveState();
+
+    const qChips = $('sd-quick-chips');
+    if (qChips) {
+      const qFiltered = this.cat === 'objq' ? [] : pool;
+      const qCount = (k) => k === 'recent' ? Math.min(12, qFiltered.length) : k === 'downloaded' ? qFiltered.filter(d => this._isCached(d)).length : qFiltered.length;
+      const qOpt = (k, label) => '<button type="button" class="sd-chip' + (this.quick === k ? ' on' : '') + '" data-on-click="STUDYDOCS.setQuick(\'' + k + '\')" aria-pressed="' + (this.quick === k) + '">' + label + '<small>' + qCount(k) + '</small></button>';
+      qChips.innerHTML = qFiltered.length ?
+        qOpt('all', 'All') + qOpt('recent', 'Recent') + qOpt('downloaded', 'Downloaded') : '';
     }
 
     const groupCounts = {};
@@ -372,7 +434,13 @@ window.STUDYDOCS = {
     }
     
     if (!list.length && !packs.length) {
-      box.innerHTML = banner + '<div class="card"><div class="empty"><div class="empty-i"><i class="ph ph-magnifying-glass"></i></div><p>Nothing matches</p><p>Try a different word, or choose All.</p></div></div>';
+      const quickEmpty = this.quick === 'downloaded'
+        ? ['No downloaded PDFs yet', 'Open a PDF once while online and it is saved here for offline reading.', 'Show all PDFs', 'STUDYDOCS.setQuick(\'all\')']
+        : this.quick === 'recent'
+          ? ['No recent PDFs yet', 'PDFs you open appear here first.', 'Show all PDFs', 'STUDYDOCS.setQuick(\'all\')']
+          : ['Nothing matches', 'Try a different word, or choose All.', 'Clear search', 'STUDYDOCS.setQClear()'];
+      box.innerHTML = banner + '<div class="card"><div class="empty"><div class="empty-i"><i class="ph ph-magnifying-glass"></i></div><p>' + esc(quickEmpty[0]) + '</p><p>' + esc(quickEmpty[1]) + '</p>' +
+        '<div class="empty-actions"><button type="button" class="btn btn-sm btn-quiet" data-on-click="' + quickEmpty[3] + '">' + esc(quickEmpty[2]) + '</button></div></div></div>';
       return;
     }
     
@@ -431,6 +499,8 @@ window.STUDYDOCS = {
     });
   },
 
+  setQClear(){ this.q = ''; this.chapter = ''; this.quick = 'all'; this._syncStateInput(); this._saveState(); this.render(); },
+
   async _cacheSet(d, res){
     try {
       if (typeof QDB === 'undefined' || !res.base64) return;
@@ -475,6 +545,7 @@ window.STUDYDOCS = {
     PDFVIEW.open({
       title: d.title,
       resumeKey: 'studydoc:' + d.id,
+      offlineSaved: this._isCached(d),
       nav: nav,
       load: async () => {
         if (this._isCached(d)) {
@@ -498,7 +569,7 @@ window.STUDYDOCS = {
           if (String(res.base64).slice(0, 6) !== 'JVBERi') {
             throw new Error('The server did not send a PDF for this document. Try again — if it keeps failing, ask your teacher to re-upload it.');
           }
-          this._cacheSet(d, res); return { base64: res.base64, filename: res.filename || d.fileName };
+          this._cacheSet(d, res); return { base64: res.base64, filename: res.filename || d.fileName, cachedNow: true };
         }
         if (!res.url) throw new Error('The server did not return a PDF URL.');
         const blob = await fetch(res.url).then(rr => {
@@ -516,7 +587,7 @@ window.STUDYDOCS = {
           throw new Error('That link did not return a PDF — it may have expired. Try again.');
         }
         this._cacheSet(d, { base64, filename: res.filename || d.fileName });
-        return { base64, filename: res.filename || d.fileName };
+        return { base64, filename: res.filename || d.fileName, cachedNow: true };
       },
       onError: (err, info) => {
         if (info && info.fromCache && !healed) {

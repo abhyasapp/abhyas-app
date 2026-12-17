@@ -112,32 +112,31 @@ window.ALERTS_BAR = {
   sync(){
     const box = $('home-alerts'), moreWrap = $('home-alerts-more'), btn = $('home-alerts-toggle');
     if (!box) return;
+    const T = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
     const order = ['due-strip', 'verify-banner', 'announce-bar', 'backup-nudge-slot', 'recovery-slot'];
     const active = [];
     order.forEach(id => {
       const el = $(id);
       if (!el) return;
-      el.dataset.alertCollapse = '';
       const hasBody = el.id === 'backup-nudge-slot' || el.id === 'recovery-slot'
         ? el.children.length > 0 && !el.hidden && el.style.display !== 'none'
         : !el.hidden && el.style.display !== 'none' && el.innerHTML.trim().length > 0;
       if (hasBody) active.push(el);
     });
-    if (active.length <= 1) {
-      order.forEach(id => { const el = $(id); if (el && el.dataset.alertCollapse === '1') el.style.display = ''; });
-      if (moreWrap) moreWrap.hidden = true;
-      return;
-    }
-    active.forEach((el, idx) => {
-      const hide = idx > 0 && !this._open;
+    /* Today's due strip stays visible. When it is absent, keep the first notice
+       so Home never hides everything important; the rest sit behind "Show all
+       notices" until the student opens them. */
+    const keepId = active.some(el => el.id === 'due-strip') ? 'due-strip' : (active[0] ? active[0].id : '');
+    active.forEach(el => {
+      const hide = !this._open && el.id !== keepId;
       el.style.display = hide ? 'none' : '';
       if (hide) el.dataset.alertCollapse = '1';
+      else delete el.dataset.alertCollapse;
     });
-    if (moreWrap && btn) {
-      moreWrap.hidden = false;
-      btn.textContent = this._open
-        ? 'Hide extra notices'
-        : 'Show ' + (active.length - 1) + ' more notice' + (active.length - 1 === 1 ? '' : 's');
+    if (moreWrap) moreWrap.hidden = active.length <= 1;
+    if (btn) {
+      btn.textContent = this._open ? T('Hide extra notices') : T('Show all notices');
+      btn.setAttribute('aria-expanded', String(!!this._open));
     }
   }
 };
@@ -365,6 +364,7 @@ window.EXAM_DATE = {
 };
 
 window.SHARECARD = {
+  _T(s, v){ return (typeof I18N !== 'undefined' ? I18N.t(s, v) : s); },
   text(){
     const p = S.prog || {}, total = Number(p.total) || 0, correct = Number(p.correct) || 0;
     const pct = total ? Math.round(correct * 100 / total) : 0;
@@ -380,6 +380,183 @@ window.SHARECARD = {
     } catch(e){ if (e && e.name === 'AbortError') return; }
     try { await navigator.clipboard.writeText(text); toast('Copied. Paste it in a message to share.'); }
     catch(e){ toast('Could not share here. Your summary: ' + text, 8000); }
+  },
+
+  /* The weekly card: a short text and a square-ish PNG made on the device,
+     so a weekly review can be shared without any server or account. */
+  weeklyData(){
+    const now = new Date();
+    const dayIdx = (now.getDay() + 6) % 7;
+    const start = new Date(now.getFullYear(), now.getMonth(), now.getDate() - dayIdx).getTime();
+    const end = start + 7 * 86400000;
+    let q = 0, correct = 0;
+    const days = {};
+    const sessions = (S.prog && Array.isArray(S.prog.sessions)) ? S.prog.sessions : [];
+    sessions.forEach(s => {
+      if (!s) return;
+      const at = Number(s.at) || 0;
+      if (at < start || at >= end) return;
+      q += Number(s.total) || 0;
+      correct += Number(s.correct) || 0;
+      const dt = new Date(at);
+      days[dt.getFullYear() + '-' + (dt.getMonth() + 1) + '-' + dt.getDate()] = 1;
+    });
+    let goal;
+    try {
+      if (typeof PROG !== 'undefined' && PROG.weeklyGoal) goal = PROG.weeklyGoal();
+      else goal = Number(localStorage.getItem('abhyas_weekly_goal_guest')) || 140;
+    } catch (e) { goal = 140; }
+    const mon = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const fmt = (ms) => { const dt = new Date(ms); return dt.getDate() + ' ' + mon[dt.getMonth()]; };
+    const endDt = new Date(end - 1);
+    const daysLeft = 7 - dayIdx;
+    const pct = q ? Math.round(correct * 100 / q) : 0;
+    return {
+      q, correct, pct, activeDays: Object.keys(days).length,
+      goal, daysLeft, start, end,
+      range: fmt(start) + ' \u2013 ' + fmt(end - 1) + ' ' + endDt.getFullYear(),
+      remain: Math.max(0, goal - q),
+      perDay: Math.max(0, goal - q) > 0 ? Math.ceil(Math.max(0, goal - q) / Math.max(1, daysLeft)) : 0
+    };
+  },
+  weeklyText(){
+    const T = (s, v) => this._T(s, v);
+    const d = this.weeklyData();
+    if (!d.q) return T('This week on Abhyas: starting my Loksewa preparation, with a {g}-question weekly goal.', { g: d.goal });
+    return T('This week on Abhyas: {q} questions, {p}% accuracy over {d} study day(s), weekly goal {g}. Loksewa preparation, one day at a time.', { q: d.q, p: d.pct, d: d.activeDays, g: d.goal });
+  },
+  async copyWeeklyText(){
+    const T = (s, v) => this._T(s, v);
+    const text = this.weeklyText();
+    try { await navigator.clipboard.writeText(text); toast(T('Copied. Paste it in a message to share.')); }
+    catch (e) { toast(T('Could not share here. Your summary: ') + text, 8000); }
+  },
+  _weeklyCanvas(){ return document.getElementById('share-weekly-canvas'); },
+  weeklyCard(){
+    const T = (s, v) => this._T(s, v);
+    MODAL.sheet(T('Share this week'),
+      '<div class="share-card-wrap"><canvas id="share-weekly-canvas" width="900" height="1120" role="img" aria-label="' + esc(T('Weekly progress card preview')) + '"></canvas></div>' +
+      '<p class="t-foot">' + esc(T('Share the image, or copy the text if your device cannot share images.')) + '</p>' +
+      '<div class="flex g2 mt3 share-card-actions">' +
+        '<button type="button" class="btn btn-primary" data-on-click="SHARECARD.weeklyRun()"><i class="ph ph-share-network"></i> ' + esc(T('Share')) + '</button>' +
+        '<button type="button" class="btn btn-quiet" data-on-click="SHARECARD.copyWeeklyText()"><i class="ph ph-copy"></i> ' + esc(T('Copy text')) + '</button>' +
+        '<button type="button" class="btn btn-quiet" data-on-click="SHARECARD.weeklyDownload()"><i class="ph ph-download-simple"></i> ' + esc(T('Download image')) + '</button>' +
+      '</div>');
+    setTimeout(() => { this.drawWeeklyCard(this._weeklyCanvas()); }, 40);
+  },
+  drawWeeklyCard(canvas){
+    if (!canvas || typeof canvas.getContext !== 'function') return false;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return false;
+    const d = this.weeklyData();
+    const W = canvas.width, H = canvas.height;
+    const bg = ctx.createLinearGradient(0, 0, W, H);
+    bg.addColorStop(0, '#0c3833'); bg.addColorStop(1, '#145449');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = 'rgba(255,255,255,.055)';
+    ctx.beginPath(); ctx.arc(W - 70, 90, 210, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(40, H - 30, 150, 0, Math.PI * 2); ctx.fill();
+    const rr = (x, y, w, h, r) => {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath();
+    };
+    ctx.fillStyle = '#ffd58a';
+    ctx.font = '700 26px Inter, system-ui, sans-serif';
+    ctx.fillText('A B H Y A S', 64, 98);
+    ctx.fillStyle = '#f6f2e9';
+    ctx.font = '700 66px Georgia, serif';
+    ctx.fillText('Weekly progress', 64, 190);
+    ctx.fillStyle = 'rgba(246,242,233,.72)';
+    ctx.font = '400 27px Inter, system-ui, sans-serif';
+    ctx.fillText(d.range, 64, 242);
+    ctx.fillStyle = 'rgba(0,0,0,.22)';
+    rr(64, 296, W - 128, 276, 28); ctx.fill();
+    ctx.fillStyle = '#f6f2e9';
+    ctx.font = '800 150px Inter, system-ui, sans-serif';
+    ctx.fillText(String(d.q), 100, 505);
+    ctx.font = '500 30px Inter, system-ui, sans-serif';
+    ctx.fillStyle = 'rgba(246,242,233,.78)';
+    ctx.fillText(this._T('questions this week'), 104, 548);
+    const stats = [
+      [d.pct + '%', this._T('accuracy')],
+      [String(d.activeDays), this._T('study days')],
+      [String(d.goal), this._T('weekly goal')]
+    ];
+    const colW = (W - 128 - 40) / 3;
+    ctx.font = '700 52px Inter, system-ui, sans-serif';
+    stats.forEach((s, i) => {
+      const x = 64 + i * (colW + 20);
+      ctx.fillStyle = 'rgba(255,255,255,.09)';
+      rr(x, 612, colW, 150, 22); ctx.fill();
+      ctx.fillStyle = '#f6f2e9';
+      ctx.fillText(s[0], x + 24, 692);
+      ctx.fillStyle = 'rgba(246,242,233,.7)';
+      ctx.font = '500 22px Inter, system-ui, sans-serif';
+      ctx.fillText(s[1], x + 24, 732);
+      ctx.font = '700 52px Inter, system-ui, sans-serif';
+    });
+    const barW = W - 128, barY = 830;
+    ctx.fillStyle = 'rgba(255,255,255,.14)';
+    rr(64, barY, barW, 26, 13); ctx.fill();
+    const pct = Math.max(0, Math.min(1, d.goal ? d.q / d.goal : 0));
+    if (pct > 0) {
+      ctx.fillStyle = d.remain > 0 ? '#ffd58a' : '#7fe0a4';
+      rr(64, barY, Math.max(26, barW * pct), 26, 13); ctx.fill();
+    }
+    ctx.fillStyle = '#f6f2e9';
+    ctx.font = '600 28px Inter, system-ui, sans-serif';
+    const plan = d.remain > 0
+      ? (d.remain + ' ' + this._T('to go') + ' \u00b7 ' + d.perDay + ' ' + this._T('questions a day for') + ' ' + d.daysLeft + ' ' + this._T('days left'))
+      : this._T('Weekly goal met!');
+    ctx.fillText(plan, 64, 906);
+    ctx.fillStyle = 'rgba(246,242,233,.6)';
+    ctx.font = '400 24px Inter, system-ui, sans-serif';
+    ctx.fillText(this._T('Loksewa preparation, one day at a time.'), 64, 1040);
+    ctx.textAlign = 'right';
+    ctx.fillText('app.mku.name.np', W - 64, 1040);
+    ctx.textAlign = 'left';
+    return true;
+  },
+  async weeklyRun(){
+    const T = (s, v) => this._T(s, v);
+    const text = this.weeklyText();
+    let file = null;
+    try {
+      const canvas = this._weeklyCanvas();
+      if (canvas && canvas.toBlob && typeof File === 'function') {
+        const blob = await new Promise(ok => canvas.toBlob(ok, 'image/png'));
+        if (blob) file = new File([blob], 'abhyas-week.png', { type: 'image/png' });
+      }
+    } catch (e) { file = null; }
+    try {
+      if (file && navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        await navigator.share({ files: [file], text }); return;
+      }
+      if (navigator.share) { await navigator.share({ text }); return; }
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+    await this.copyWeeklyText();
+  },
+  async weeklyDownload(){
+    const T = (s, v) => this._T(s, v);
+    const canvas = this._weeklyCanvas();
+    this.drawWeeklyCard(canvas);
+    if (!canvas || !canvas.toBlob) { toast(T('Image download is not available here. Text copied instead.')); await this.copyWeeklyText(); return; }
+    try {
+      const blob = await new Promise(ok => canvas.toBlob(ok, 'image/png'));
+      if (!blob) throw new Error('no image');
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = 'abhyas-weekly.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch (e) {} }, 2000);
+      toast(T('Progress card downloaded.'));
+    } catch (e) {
+      toast(T('Image download is not available here. Text copied instead.'));
+      await this.copyWeeklyText();
+    }
   }
 };
 

@@ -77,7 +77,7 @@ window.HOME_HERO = (function () {
         if (!ref) continue;
         let chapter = '';
         try { chapter = ChapterData.chapterName(ref.lv, ref.ch) || ''; } catch (e) { chapter = ''; }
-        return { fid: ref.fid, chapter: chapter };
+        return { fid: ref.fid, chapter: chapter, pct: Number(hit.pct) || 0, total: Number(hit.total) || 0 };
       }
       return null;
     } catch (e) { return null; }
@@ -144,10 +144,12 @@ window.HOME_HERO = (function () {
           '<i class="ph ph-books" aria-hidden="true"></i> ' + E(T('Pick a chapter and begin')) + '</button>';
 
     /* What that button will do, in one line, so the primary action is not a
-       bare verb. */
+       bare verb. A chapter with no open run still shows its last result. */
     const line = next
       ? '<p class="hh-next" id="hh-next"><b>' + E(next.title) + '</b> \u2014 ' + next.sub + '</p>'
-      : '';
+      : (last && last.total
+          ? '<p class="hh-next" id="hh-next">' + E(T('Last session: {ch} — {pct}% ({n} questions).', { ch: last.chapter || '', pct: last.pct, n: last.total })) + '</p>'
+          : '');
 
     return { next: next, cta: cta, line: line };
   }

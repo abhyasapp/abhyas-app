@@ -81,12 +81,24 @@ const CACHE = {
     this.renderSavedList();
   },
 
+  clearListQuery(){
+    this._listQuery = '';
+    this._listLimit = 40;
+    const el = document.getElementById('cache-list-q');
+    if(el) el.value = '';
+    this.renderSavedList();
+  },
+
   async renderSavedList(allKeys){
     const el = document.getElementById('cache-list');
     if(!el) return;
     const keys = allKeys || await QDB.keys();
     if(!keys.length){
-      el.innerHTML = `<div class="empty"><div class="empty-i"><i class="ph ph-cloud-slash"></i></div><p>Nothing cached yet</p><p class="t-cap u-mt-2">Open any chapter while online to cache it automatically, or download sets above.</p></div>`;
+      el.innerHTML = `<div class="empty"><div class="empty-i"><i class="ph ph-cloud-slash"></i></div><p>Nothing cached yet</p><p class="t-cap u-mt-2">Open any chapter while online to cache it automatically, or download sets above.</p>` +
+        `<div class="empty-actions">` +
+          `<button type="button" class="btn btn-sm btn-solid" data-on-click="UI.go('online')"><i class="ph ph-books" aria-hidden="true"></i> ${esc(CACHE_T('Browse chapters'))}</button>` +
+          `<button type="button" class="btn btn-sm btn-quiet" data-on-click="CACHE.dl()"><i class="ph ph-download-simple" aria-hidden="true"></i> ${esc(CACHE_T('Download everything'))}</button>` +
+        `</div></div>`;
       return;
     }
     const q = this._listQuery;
@@ -117,7 +129,8 @@ const CACHE = {
     }).filter(row => !q || row.label.toLowerCase().includes(q) || String(row.key).toLowerCase().includes(q));
 
     if (!labeled.length) {
-      el.innerHTML = `<div class="empty"><div class="empty-i"><i class="ph ph-magnifying-glass"></i></div><p>No saved sets match that filter</p></div>`;
+      el.innerHTML = `<div class="empty"><div class="empty-i"><i class="ph ph-magnifying-glass"></i></div><p>No saved sets match that filter</p>` +
+        `<div class="empty-actions"><button type="button" class="btn btn-sm btn-quiet" data-on-click="CACHE.clearListQuery()">${esc(CACHE_T('Clear filter'))}</button></div></div>`;
       return;
     }
 

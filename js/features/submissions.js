@@ -159,6 +159,7 @@ window.MY_SUBJ = {
         '<p>Send in a written answer and it will show up here with the PDF you uploaded.</p>' +
         '<div class="bg" style="justify-content:center;margin-top:var(--sp-4)">' +
           '<button class="btn btn-a" data-on-click="UI.go(\'subj-qotd\')"><i class="ph ph-sun-horizon"></i> Today\'s question</button>' +
+          '<button class="btn btn-quiet" data-on-click="UI.go(\'subj-list\')"><i class="ph ph-list-dashes"></i> Browse written questions</button>' +
         '</div>' +
         '</div></div>';
       return;
@@ -274,6 +275,7 @@ window.MY_SUBJ = {
     if (window.PDFVIEW) {
       PDFVIEW.open({
         title: label || 'My answer paper',
+        resumeKey: 'submission:' + String(label || 'paper'),
         load: fetchPdf
       });
       return;

@@ -140,7 +140,11 @@
 
       <!-- HOME -->
       <div class="view on" id="view-home">
-        <div id="home-hero"></div>
+        <div id="home-hero">
+          <section class="home-hero home-hero-skel" aria-hidden="true">
+            <div class="hh-lead"><div class="skeleton sk-40"></div><div class="skeleton sk-60 sk-lg"></div><div class="skeleton sk-80"></div></div>
+          </section>
+        </div>
         <div id="home-alerts">
           <div id="trial-quota-bar" hidden></div>
           <div id="backup-nudge-slot"></div>
@@ -164,7 +168,7 @@
           <div class="due-strip" id="due-strip" hidden></div>
           <div id="recovery-slot"></div>
           <div class="home-alerts-more" id="home-alerts-more" hidden>
-            <button type="button" class="btn btn-sm btn-quiet" id="home-alerts-toggle" data-on-click="ALERTS_BAR.toggle()">Show all notices</button>
+            <button type="button" class="btn btn-sm btn-quiet" id="home-alerts-toggle" data-on-click="ALERTS_BAR.toggle()" aria-expanded="false" aria-controls="home-alerts">Show all notices</button>
           </div>
         </div>
 
@@ -199,7 +203,9 @@
                 <span class="ctag tw" id="stk-tag">0 days</span>
               </div>
               <div class="sk-bar" id="sk-bar"></div>
-              <div id="home-teaser-body"></div>
+              <div id="home-teaser-body">
+                <div class="teaser-grid" aria-hidden="true"><div class="teaser-cell"><div class="skeleton sk-60"></div></div><div class="teaser-cell"><div class="skeleton sk-40"></div></div><div class="teaser-cell"><div class="skeleton sk-40"></div></div></div>
+              </div>
               <!-- A real link, so the address bar, Back and a shared URL all
                    open the number this card is about. -->
               <a class="quiet-btn" href="#progress/accuracy">
@@ -341,7 +347,7 @@
                       <input type="time" id="tt-s" aria-label="Start time">
                       <input type="time" id="tt-e" aria-label="End time">
                     </div>
-                    <button class="btn btn-a btn-blk mt2" data-on-click="TT.add()"><i class="ph ph-plus"></i> Add session</button>
+                    <button class="btn btn-a btn-blk mt2" data-on-click="TT.add(this)"><i class="ph ph-plus"></i> Add session</button>
                   </div>
                 </div>
                 <div class="card">
@@ -434,6 +440,10 @@
             <div class="empty-i"><i class="ph ph-calendar-blank"></i></div>
             <p>No weekly sets yet</p>
             <p>New sets usually unlock on Wednesdays. You'll see one here the moment it does.</p>
+            <div class="empty-actions">
+              <button type="button" class="btn btn-solid btn-sm" data-on-click="UI.go('subj-qotd')"><i class="ph ph-sun-horizon" aria-hidden="true"></i> Open today's practice</button>
+              <button type="button" class="btn btn-quiet btn-sm" data-on-click="UI.go('online')"><i class="ph ph-books" aria-hidden="true"></i> Browse chapters</button>
+            </div>
           </div>
         </div>
       </div>
@@ -624,6 +634,13 @@
       <!-- UNIFIED STUDY LIBRARY (My Notes & Saved | Model PDFs | Objective Q&As | Subjective Q&As) -->
       <div class="view" id="view-library">
         <div class="pg-head" data-head="library"></div>
+        <div class="card lib-unified u-mb-3">
+          <div class="toolbar">
+            <input type="search" id="lib-global-q" placeholder="Search all PDFs, Q&amp;As and your notes" autocomplete="off" data-on-input="LIBRARY.unifiedSearch(this.value)" aria-label="Search all PDFs, Q&amp;As and notes">
+            <button type="button" class="btn btn-sm btn-quiet" id="lib-global-clear" data-on-click="LIBRARY.clearUnified()" hidden>Clear</button>
+          </div>
+          <div id="lib-global-results" class="lib-unified-results" hidden aria-live="polite"></div>
+        </div>
         <div class="tabbar" id="lib-hub-tabs" role="tablist" aria-label="Study library sections">
           <button type="button" class="active" id="lib-hub-btn-personal" data-tab="personal" role="tab" aria-controls="lib-hub-panel-personal" aria-selected="true">My Notes &amp; Saved</button>
           <button type="button" id="lib-hub-btn-pdfs" data-tab="pdfs" role="tab" aria-controls="lib-hub-panel-pdfs" aria-selected="false" tabindex="-1">Notes &amp; Model PDFs <span class="sb-badge ok" id="sdc" hidden>0</span></button>
@@ -662,6 +679,7 @@
         <div id="lib-hub-panel-pdfs" role="tabpanel" aria-labelledby="lib-hub-btn-pdfs" hidden>
           <div class="card sd-bar u-mb-3">
             <div class="toolbar"><input type="search" id="sd-q" placeholder="Search by title or topic" autocomplete="off" data-on-input="STUDYDOCS.setQuery(this.value)" aria-label="Search study PDFs"></div>
+            <div class="sd-chips" id="sd-quick-chips" role="group" aria-label="Quick PDF filters"></div>
             <div class="sd-chips" id="sd-group-chips" role="group" aria-label="Filter by syllabus group"></div>
           </div>
           <div id="studydocs-body">
@@ -738,6 +756,7 @@
         </div>
         <div id="prog-tab-accuracy" role="tabpanel" aria-labelledby="prog-tab-btn-accuracy">
           <div class="g4 u-mb-4" id="prog-stats"></div>
+          <div id="weekly-goal-card" class="u-mb-4"></div>
           <!-- the day's paper: its mark, and the marks by subject -->
           <div id="daily-report-slot"></div>
           <section class="card readiness-card u-mb-4" id="readiness-card" hidden aria-live="polite"></section>
@@ -764,6 +783,7 @@
           <div class="card">
             <div class="card-hd"><h3><i class="ph ph-wrench"></i> Your tools</h3></div>
             <div class="bg">
+              <button class="btn btn-secondary" data-on-click="SHARECARD.weeklyCard()"><i class="ph ph-share-network"></i> Share this week</button>
               <button class="btn btn-secondary" data-on-click="SHARECARD.run()"><i class="ph ph-share-network"></i> Share my progress</button>
               <button class="btn btn-secondary" data-on-click="EXPORTNOTES.run()"><i class="ph ph-download-simple"></i> Export my notes</button>
             </div>
@@ -1055,7 +1075,7 @@
                 </div>
               </div>
               <div class="qbz qbz-r">
-                <div class="qb-timer" id="fc-tmr">00:00</div>
+                <div class="qb-time"><span class="qb-timer-lbl">Elapsed</span><div class="qb-timer" id="fc-tmr">00:00</div></div>
                 <button class="qb-btn ok" data-on-click="QUIZ.fcFinish()"><i class="ph ph-check"></i> Finish</button>
               </div>
             </div>
@@ -1105,7 +1125,8 @@
               </div>
               <div class="qbz qbz-c"><div class="qb-tiles"><div class="qtile qt-ans"><span class="qt-sym">✓</span><span class="qt-num" id="ex-ans">0</span><span class="qt-lbl">Answered</span></div></div></div>
               <div class="qbz qbz-r">
-                <div class="qb-timer" id="ex-tmr">00:00</div>
+                <span class="qb-neg" id="ex-neg-note" hidden><i class="ph ph-percent" aria-hidden="true"></i></span>
+                <div class="qb-time"><span class="qb-timer-lbl">Time left</span><div class="qb-timer" id="ex-tmr">00:00</div></div>
                 <button class="qb-btn quit" data-on-click="QUIZ.quit()"><i class="ph ph-x"></i> Quit</button>
               </div>
             </div>
@@ -1131,7 +1152,7 @@
             </div>
             <div class="g4 u-my-4" id="res-stats"></div>
             <div class="bg u-just-center">
-              <button class="btn btn-p btn-lg" data-on-click="QUIZ.retryWrong()"><i class="ph ph-repeat"></i> Retry what I missed</button>
+              <button class="btn btn-p btn-lg" id="res-wrong" data-on-click="QUIZ.retryWrong()"><i class="ph ph-repeat"></i> Try wrong only</button>
               <button class="btn btn-quiet btn-lg" id="res-skipped" data-on-click="QUIZ.retrySkipped()" hidden><i class="ph ph-arrow-down"></i> Practice skipped (<span id="res-skipped-n">0</span>)</button>
               <button class="btn btn-quiet btn-lg" id="res-missed" data-on-click="QUIZ.practiceWeeklyMissed()" hidden><i class="ph ph-target"></i> Practice missed (<span id="res-missed-n">0</span>)</button>
               <button class="btn btn-quiet btn-lg" id="res-marked" data-on-click="QUIZ.retryMarked()" hidden><i class="ph ph-flag"></i> Practice marked (<span id="res-marked-n">0</span>)</button>
@@ -1151,6 +1172,7 @@
               <span id="res-chapter-note" class="t-foot" role="status" aria-live="polite"></span>
             </div>
             <div id="res-filters" class="chg-tabs" role="group" aria-label="Filter reviewed questions" hidden></div>
+            <div id="res-palette" class="res-map-card" hidden></div>
             <p id="res-filter-empty" class="empty u-p-4" hidden></p>
             <div id="res-review"></div>
           </div>

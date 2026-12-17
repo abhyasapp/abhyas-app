@@ -443,7 +443,7 @@ window.WRONGBY = {
       ['other',    'Not sorted yet',    'ph-question',  'Open All missed, choose Show every question, and tag why you missed it to move it above.']
     ];
     const cards = meta.filter(c => by[c[0]].length);
-    if (!cards.length) { el.innerHTML = this._wNote() + '<div class="card"><div class="t-callout" style="color:var(--ink)">Nothing here yet. Missed questions are grouped by why you missed them.</div></div>'; return; }
+    if (!cards.length) { el.innerHTML = this._wNote() + '<div class="card"><div class="t-callout" style="color:var(--ink)">Nothing here yet. Missed questions are grouped by why you missed them.</div><div class="bg mt3"><button class="btn btn-sm btn-solid" type="button" data-on-click="UI.go(\'online\')"><i class="ph ph-books" aria-hidden="true"></i> ' + esc(WRONGBY_T('Practise a chapter')) + '</button></div></div>'; return; }
     const total = by.concept.length + by.formula.length + by.careless.length + by.time.length + by.other.length;
     const radar = '<div class="miscon-radar">' +
       meta.filter(m => m[0] !== 'other' || by.other.length > 0).map(m =>
@@ -458,7 +458,7 @@ window.WRONGBY = {
 
   _renderHardest(el){
     const top = this._hardest();
-    if (!top.length) { el.innerHTML = this._wNote() + '<div class="card"><div class="t-callout" style="color:var(--ink)">No question has beaten you more than once yet.</div><div class="t-foot mt2" style="color:var(--ink-2)">Questions you miss again and again appear here, hardest first.</div></div>'; return; }
+    if (!top.length) { el.innerHTML = this._wNote() + '<div class="card"><div class="t-callout" style="color:var(--ink)">No question has beaten you more than once yet.</div><div class="t-foot mt2" style="color:var(--ink-2)">Questions you miss again and again appear here, hardest first.</div><div class="bg mt3"><button class="btn btn-sm btn-solid" type="button" data-on-click="UI.go(\'online\')"><i class="ph ph-books" aria-hidden="true"></i> ' + esc(WRONGBY_T('Practise a chapter')) + '</button></div></div>'; return; }
     el.innerHTML = this._wNote() + '<div class="card" style="margin-bottom:var(--sp-3);background:var(--accent-soft);border-color:var(--accent-line)">' +
         '<div class="t-callout" style="color:var(--ink)">Your <b>' + top.length + '</b> hardest question' + (top.length === 1 ? '' : 's') + ', most missed first.</div>' +
         '<button class="btn btn-solid btn-blk mt3" data-on-click="WRONGBY.startHardest()"><i class="ph ph-target"></i> Practise these ' + top.length + '</button></div>' +

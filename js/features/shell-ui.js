@@ -393,7 +393,22 @@ window.QUICK = {
   _all: null,
   _results: [],
   _active: 0,
+  RECENT_KEY: 'abhyas_quick_recent',
   _tr(s) { return (typeof I18N !== 'undefined' && I18N.t) ? I18N.t(s) : s; },
+  _recent() {
+    try {
+      const a = JSON.parse(localStorage.getItem(this.RECENT_KEY) || '[]');
+      return Array.isArray(a) ? a.filter(x => typeof x === 'string') : [];
+    } catch (e) { return []; }
+  },
+  _remember(key) {
+    if (!key || key === 'action:qsearch') return;
+    try {
+      let a = this._recent().filter(k => k !== key);
+      a.unshift(key);
+      localStorage.setItem(this.RECENT_KEY, JSON.stringify(a.slice(0, 6)));
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); }
+  },
   _build() {
     const out = [];
     const seen = new Set();
@@ -458,19 +473,64 @@ window.QUICK = {
         });
       });
     }
-    if (typeof STUDYDOCS !== 'undefined' && Array.isArray(STUDYDOCS.docs)) {
-      STUDYDOCS.docs.slice(0, 30).forEach(d => {
+    if (typeof STUDYDOCS !== 'undefined') {
+      let docs = Array.isArray(STUDYDOCS.docs) ? STUDYDOCS.docs : [];
+      if (!docs.length && typeof STUDYDOCS._read === 'function') {
+        try { docs = STUDYDOCS._read(STUDYDOCS.LIST_KEY || 'abhyas_studydocs', []) || []; } catch (e) { docs = []; }
+      }
+      const isQna = (d) => (typeof studyDocsIsQna === 'function' && studyDocsIsQna(d));
+      docs.forEach(d => {
         if (!d || !d.id || !d.title) return;
+        const qna = isQna(d);
+        const bits = [];
+        if (d.chapterId && typeof subjChapterName === 'function') { const ch = subjChapterName(d.chapterId); if (ch) bits.push(ch); }
+        else if (d.category && typeof STUDYDOC_LABELS !== 'undefined' && STUDYDOC_LABELS[d.category]) bits.push(STUDYDOC_LABELS[d.category]);
+        if (d.pages) bits.push(d.pages + 'p');
+        if (d.sizeBytes && typeof formatBytes === 'function') bits.push(formatBytes(d.sizeBytes));
         add({
-          key: 'pdf:' + d.id,
+          key: (qna ? 'qna:' : 'pdf:') + d.id,
           label: d.title,
-          sub: (d.chapter || 'Study PDF') + (d.pages ? ' · ' + d.pages + 'p' : ''),
-          group: 'Study PDFs',
-          icon: 'ph-file-pdf',
+          sub: bits.join(' · ') || (qna ? 'Solved Q&A PDF' : 'Study PDF'),
+          group: qna ? 'Q&A PDFs' : 'Study PDFs',
+          icon: qna ? 'ph-question' : 'ph-file-pdf',
           run: () => {
-            UI.go('studydocs');
+            UI.go('library');
             setTimeout(() => { if (typeof STUDYDOCS !== 'undefined' && STUDYDOCS.open) STUDYDOCS.open(d.id); }, 80);
           }
+        });
+      });
+    }
+    if (typeof LIBRARY !== 'undefined' && typeof LIBRARY._noteMap === 'function') {
+      let notes = {};
+      try { notes = LIBRARY._noteMap() || {}; } catch (e) { notes = {}; }
+      Object.keys(notes).slice(0, 60).forEach(k => {
+        const note = String(notes[k] || '').trim();
+        if (!note) return;
+        let q;
+        try { const m = (typeof QNOTE !== 'undefined' && QNOTE.meta) ? QNOTE.meta(k) : null; q = String((m && m.q) || ''); } catch (e) { q = ''; }
+        add({
+          key: 'note:' + k,
+          label: q ? q.slice(0, 110) : 'Your note',
+          sub: 'Your note · ' + note.slice(0, 90),
+          group: 'Your notes',
+          icon: 'ph-note',
+          run: () => { if (typeof LIBRARY !== 'undefined' && LIBRARY.openItem) LIBRARY.openItem(k); }
+        });
+      });
+    }
+    if (typeof S !== 'undefined' && Array.isArray(S.bk)) {
+      S.bk.slice(0, 60).forEach((q, i) => {
+        if (!q || !q.q) return;
+        let key = '';
+        try { key = (typeof QKEY !== 'undefined' && QKEY.of) ? QKEY.of(q) : (q.uid || (q.qid != null ? 'q:' + q.qid : '')); } catch (e) { key = ''; }
+        if (!key) return;
+        add({
+          key: 'saved:' + key,
+          label: String(q.q).slice(0, 110),
+          sub: 'Saved question' + (q.pqn ? ' · ' + q.pqn : ''),
+          group: 'Saved questions',
+          icon: 'ph-star',
+          run: () => { if (typeof LIBRARY !== 'undefined' && LIBRARY.openItem) LIBRARY.openItem(key); }
         });
       });
     }
@@ -496,9 +556,14 @@ window.QUICK = {
             '<button class="mcl" type="button" aria-label="Close" data-on-click="QUICK.close()"><i class="ph ph-x"></i></button></div>' +
           '<div class="mbody quick-body">' +
             '<div class="quick-search"><i class="ph ph-magnifying-glass" aria-hidden="true"></i>' +
-              '<input class="input" id="quick-input" type="search" placeholder="Search screens, actions or questions\u2026" autocomplete="off" spellcheck="false" aria-label="Search screens and commands" aria-controls="quick-list" aria-autocomplete="list" role="combobox" aria-expanded="true">' +
+              '<input class="input" id="quick-input" type="search" placeholder="Search screens, PDFs, notes or questions\u2026" autocomplete="off" spellcheck="false" aria-label="Search screens, PDFs, notes and questions" aria-controls="quick-list" aria-autocomplete="list" role="combobox" aria-expanded="true">' +
             '</div>' +
             '<div id="quick-list" class="quick-list" role="listbox" aria-label="Quick switch results"></div>' +
+            '<div id="quick-hints" class="quick-hints">' +
+              '<p class="quick-hints-t"><i class="ph ph-info" aria-hidden="true"></i> Search screens, actions, PDFs, Q&amp;As, your notes and saved questions. Type 2+ letters to search inside questions.</p>' +
+              '<p class="quick-hints-k"><kbd>Ctrl</kbd> <kbd>K</kbd> open · <kbd>↑</kbd> <kbd>↓</kbd> move · <kbd>Enter</kbd> open · <kbd>Esc</kbd> close</p>' +
+              '<p class="quick-hints-ex">Try “weekly”, “timetable”, “dark” or a chapter name.</p>' +
+            '</div>' +
             '<div class="quick-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move <kbd>Enter</kbd> open</span><span id="quick-count"></span></div>' +
           '</div>' +
         '</div>';
@@ -514,6 +579,11 @@ window.QUICK = {
     }
     this._all = this._build();
     modal.classList.add('show');
+    if (typeof STUDYDOCS !== 'undefined' && typeof STUDYDOCS.ensureLoaded === 'function' && !(STUDYDOCS.docs && STUDYDOCS.docs.length) && STUDYDOCS._user && STUDYDOCS._user()) {
+      Promise.resolve(STUDYDOCS.ensureLoaded()).then(() => {
+        if (this.isOpen()) { this._all = this._build(); this._paint(); }
+      }).catch(() => {});
+    }
     document.body.style.overflow = 'hidden';
     const input = modal.querySelector('#quick-input');
     input.value = '';
@@ -542,6 +612,19 @@ window.QUICK = {
       if (!q) return true;
       return (it.label + ' ' + it.sub + ' ' + it.group).toLowerCase().includes(q);
     });
+    const hints = document.getElementById('quick-hints');
+    if (hints) hints.hidden = !!q;
+    if (!q) {
+      const recent = this._recent();
+      if (recent.length) {
+        const pos = new Map(recent.map((k, i) => [k, i]));
+        items = items.map(it => pos.has(it.key) ? Object.assign({}, it, { group: 'Recent', icon: it.icon }) : it)
+          .sort((a, b) => {
+            const ai = pos.has(a.key) ? pos.get(a.key) : 999, bi = pos.has(b.key) ? pos.get(b.key) : 999;
+            return ai - bi;
+          });
+      }
+    }
     if (q) {
       items = items.sort((a, b) => {
         const al = a.label.toLowerCase(), bl = b.label.toLowerCase();
@@ -602,6 +685,7 @@ window.QUICK = {
   pick(i) {
     const item = this._results[i];
     if (!item) return;
+    this._remember(item.key);
     this.close();
     setTimeout(() => { try { item.run(); } catch (e) { window.warnCaught && window.warnCaught('js/features/shell-ui.js', e); } }, 0);
   }

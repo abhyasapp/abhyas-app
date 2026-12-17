@@ -1,43 +1,52 @@
 // js/features/tutorial.js — interactive 4-step welcome sheet, seen once per account.
 // MUST load AFTER: core/storage.js (_load, _save), core/state.js (S).
+// Text and action labels follow the app language through I18N.
 
 const TUTORIAL = {
   _seenKey: 'abhyas_tut_seen',
   _idx: 0,
+  _lockAt: 0,
+
+  _T(s, v){ return (typeof I18N !== 'undefined' ? I18N.t(s, v) : s); },
+
   _steps: [
     {
       icon: '<i class="ph ph-compass"></i>',
-      kicker: 'Step 1 of 4 · Practice',
-      title: 'Smart Practice & 30-Minute Daily Mix',
-      body: `<p>Pick any chapter to drill, or hit the <b>30-minute daily session</b> on Home for an automatic blend of due reviews, weak spots, and fresh questions.</p>
-        <p>Need a targeted exam simulation? Open <b>Mock Tests</b> to build multi-section timed papers with Loksewa negative marking.</p>`
+      kicker: 'Step {n} of {t} · Practice',
+      title: 'Practice at your own pace',
+      body: '<p>' + 'Pick any chapter to drill, or tap the <b>30-minute session</b> on Home for a mix of due reviews, weak spots and new questions.' + '</p>' +
+            '<p>' + 'Use <b>Mixed practice</b> to build a full timed paper with Loksewa negative marking.' + '</p>'
     },
     {
-      icon: '<i class="ph ph-exam"></i>',
-      kicker: 'Step 2 of 4 · Written Papers',
-      title: 'Daily Written Prompts & Clean PDF Uploads',
-      body: `<p>Answer one timed subjective question every day plus full weekly papers to build exam-day speed.</p>
-        <p>Photograph your sheets, merge them in order, and upload as a single crisp PDF — even when signal drops, pending uploads queue safely.</p>`
+      icon: '<i class="ph ph-note-pencil"></i>',
+      kicker: 'Step {n} of {t} · Written answers',
+      title: 'Daily written question & PDF upload',
+      body: '<p>' + 'Answer one timed written question every day, or a full paper in <b>Full paper</b>.' + '</p>' +
+            '<p>' + 'Upload your answer as one PDF — even when signal drops, it waits on this device and sends when you are online.' + '</p>'
     },
     {
       icon: '<i class="ph ph-brain"></i>',
-      kicker: 'Step 3 of 4 · Recall & Speed',
-      title: 'Spaced Review, Formula Sheet & Shortcuts',
-      body: `<p>Questions you miss or mark <b>Guessed</b> return on a spaced schedule until you master them four times in a row.</p>
-        <p>During practice, press <b>R</b> for the Civil Engineering formula drawer, <b>P</b> for the Pomodoro timer, and <b>?</b> for all keyboard shortcuts.</p>`
+      kicker: 'Step {n} of {t} · Review & library',
+      title: 'Review, notes and model answers',
+      body: '<p>' + 'Questions you miss or mark <b>Guessed</b> return in <b>Weak spots</b> until you master them.' + '</p>' +
+            '<p>' + '<b>Study library</b> holds model answers, notes and question-and-answer PDFs by syllabus. During practice, press <b>R</b> for formulas, <b>P</b> for the Pomodoro timer and <b>?</b> for shortcuts.' + '</p>'
     },
     {
       icon: '<i class="ph ph-cloud-arrow-down"></i>',
-      kicker: 'Step 4 of 4 · Offline & Readiness',
-      title: 'Download Offline Packs & Track Readiness',
-      body: `<p>Save whole subject packs in <b>Offline Downloads</b> so every chapter opens instantaneously with zero internet.</p>
-        <p>Set your exam date in <b>Progress</b> to unlock your composite Readiness Score and weekly pacing targets.</p>`,
+      kicker: 'Step {n} of {t} · Downloads & exam date',
+      title: 'Study offline and set your exam date',
+      body: '<p>' + 'Save chapters and PDFs in <b>Downloads</b> so they open with no internet.' + '</p>' +
+            '<p>' + 'Set your exam date to shape your daily plan and readiness score.' + '</p>',
       actions: [
-        { label: 'Set exam date', view: 'progress' },
-        { label: 'Download packs', view: 'cache' }
+        { label: 'Set exam date', exam: true },
+        { label: 'Open Downloads', view: 'offline' }
       ]
     }
   ],
+
+  /* Every visible string goes through _T at render time, so a language switch
+     before opening the tour shows the right language. */
+  _translated(str){ return this._T(str).replace(/<b>/g, '<b>').replace(/<\/b>/g, '</b>'); },
 
   maybeAutoOpen(user){
     if(!user || !user.username) return;
@@ -51,22 +60,23 @@ const TUTORIAL = {
   open(){
     if(document.getElementById('tut-modal')) return;
     TUTORIAL._idx = 0;
+    const T = (s, v) => TUTORIAL._T(s, v);
     const modal = document.createElement('div');
     modal.id = 'tut-modal';
     modal.className = 'tut-backdrop';
     modal.innerHTML = `
       <div class="tut-card">
-        <div id="tut-dots" class="tut-dots" role="tablist" aria-label="Onboarding steps"></div>
+        <div id="tut-dots" class="tut-dots" role="tablist" aria-label="${escAttrJs(T('Onboarding steps'))}"></div>
         <div class="tut-scroll" id="tut-body"></div>
         <div class="tut-nav">
-          <button type="button" id="tut-prev" class="btn btn-quiet">Back</button>
-          <button type="button" id="tut-next" class="btn btn-solid tut-next">Next →</button>
+          <button type="button" id="tut-prev" class="btn btn-quiet">${esc(T('Back'))}</button>
+          <button type="button" id="tut-next" class="btn btn-solid tut-next">${esc(T('Next'))} →</button>
         </div>
-        <button type="button" id="tut-skip" class="tut-skip">Skip tour</button>
+        <button type="button" id="tut-skip" class="tut-skip">${esc(T('Skip tour'))}</button>
       </div>`;
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
-    modal.setAttribute('aria-label', 'Welcome to Abhyas');
+    modal.setAttribute('aria-label', T('Welcome to Abhyas'));
     modal.addEventListener('keydown', e => {
       if (e.key === 'Escape') { TUTORIAL._finish(); return; }
       if (e.key === 'ArrowRight') { e.preventDefault(); TUTORIAL._next(); return; }
@@ -81,6 +91,9 @@ const TUTORIAL = {
   },
 
   _go(i){
+    const now = Date.now();
+    if (now - TUTORIAL._lockAt < 180) return;
+    TUTORIAL._lockAt = now;
     TUTORIAL._idx = Math.max(0, Math.min(TUTORIAL._steps.length - 1, i));
     TUTORIAL._render();
   },
@@ -96,10 +109,22 @@ const TUTORIAL = {
 
   _jump(view){
     TUTORIAL._finish();
-    try { if (typeof NAV !== 'undefined' && NAV.go) NAV.go(view); } catch (e) { window.warnCaught && window.warnCaught('js/features/tutorial.js', e); }
+    try { if (typeof UI !== 'undefined' && UI.go) UI.go(view); else if (typeof NAV !== 'undefined' && NAV.go) NAV.go(view); }
+    catch (e) { window.warnCaught && window.warnCaught('js/features/tutorial.js', e); }
+  },
+
+  _exam(){
+    TUTORIAL._finish();
+    try {
+      if (typeof SPRINT !== 'undefined' && typeof SPRINT.examDialog === 'function') SPRINT.examDialog();
+      else if (typeof TODAY_PLAN !== 'undefined' && typeof TODAY_PLAN.examDialog === 'function') TODAY_PLAN.examDialog();
+      else if (typeof UI !== 'undefined' && UI.go) UI.go('sprint');
+    } catch (e) { window.warnCaught && window.warnCaught('js/features/tutorial.js', e); }
   },
 
   _render(){
+    const T = (s, v) => TUTORIAL._T(s, v);
+    const E = (s) => (typeof esc === 'function' ? esc(s) : String(s == null ? '' : s));
     const idx = TUTORIAL._idx;
     const total = TUTORIAL._steps.length;
     const step = TUTORIAL._steps[idx];
@@ -109,7 +134,7 @@ const TUTORIAL = {
     const next = document.getElementById('tut-next');
     if (dots) {
       dots.innerHTML = TUTORIAL._steps.map((s, i) =>
-        '<button type="button" class="tut-dot' + (i === idx ? ' on' : '') + '" aria-label="Step ' + (i + 1) + '" aria-selected="' + (i === idx ? 'true' : 'false') + '" data-tut-dot="' + i + '"></button>'
+        '<button type="button" class="tut-dot' + (i === idx ? ' on' : '') + '" aria-label="' + E(T('Step {n}', { n: i + 1 })) + '" aria-selected="' + (i === idx ? 'true' : 'false') + '" data-tut-dot="' + i + '"></button>'
       ).join('');
       dots.querySelectorAll('[data-tut-dot]').forEach(b => {
         b.onclick = () => TUTORIAL._go(Number(b.dataset.tutDot));
@@ -118,21 +143,29 @@ const TUTORIAL = {
     if (body) {
       const quickHtml = Array.isArray(step.actions) && step.actions.length
         ? '<div class="tut-actions">' + step.actions.map(a =>
-            '<button type="button" class="btn btn-sm btn-quiet" data-tut-jump="' + a.view + '">' + a.label + ' →</button>'
+            '<button type="button" class="btn btn-sm btn-quiet" ' +
+              (a.exam ? 'data-tut-exam="1"' : 'data-tut-jump="' + E(a.view) + '"') + '>' +
+              E(T(a.label)) + ' →</button>'
           ).join('') + '</div>'
         : '';
+      const kicker = T(step.kicker, { n: idx + 1, t: total });
       body.innerHTML = `
-        <div class="tut-kicker">${step.kicker}</div>
+        <div class="tut-kicker">${E(kicker)}</div>
         <div class="tut-ico">${step.icon}</div>
-        <div class="tut-title">${step.title}</div>
-        <div class="tut-copy">${step.body}</div>
+        <div class="tut-title">${E(T(step.title))}</div>
+        <div class="tut-copy">${TUTORIAL._translated(step.body)}</div>
         ${quickHtml}`;
       body.querySelectorAll('[data-tut-jump]').forEach(b => {
         b.onclick = () => TUTORIAL._jump(b.dataset.tutJump);
       });
+      body.querySelectorAll('[data-tut-exam]').forEach(b => {
+        b.onclick = () => TUTORIAL._exam();
+      });
     }
-    if (prev) prev.style.visibility = idx === 0 ? 'hidden' : 'visible';
-    if (next) next.textContent = idx === total - 1 ? "Got it — let's study! →" : 'Next →';
+    if (prev) { prev.style.visibility = idx === 0 ? 'hidden' : 'visible'; prev.textContent = T('Back'); }
+    if (next) next.textContent = idx === total - 1 ? T("Got it — let's study!") + ' →' : T('Next') + ' →';
+    const skip = document.getElementById('tut-skip');
+    if (skip) skip.textContent = T('Skip tour');
   },
 
   _finish(){

@@ -44,7 +44,8 @@ window.INSIGHTS = {
 
     const gy = y(target).toFixed(1);
     const targetLbl = m === 'acc' ? '70% target' : m === 'mins' ? '30m goal' : 'goal ' + this.GOAL;
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="14-day study trend" style="overflow:visible">` +
+    const aria = m === 'acc' ? 'Accuracy per day for the last 14 days, dashed line at 70 percent target' : m === 'mins' ? 'Study minutes per day for the last 14 days, dashed line at 30 minute goal' : 'Questions per day for the last 14 days, dashed line at goal ' + this.GOAL;
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${aria}" style="overflow:visible">` +
       `<line x1="0" x2="${W}" y1="${gy}" y2="${gy}" stroke="var(--t3)" stroke-width=".8" stroke-dasharray="3 3" opacity=".6"></line>` +
       `<text x="${W - 2}" y="${Number(gy) - 3}" text-anchor="end" font-size="8" fill="var(--t3)">${targetLbl}</text>` +
       bars + `</svg>`;
@@ -55,9 +56,9 @@ window.INSIGHTS = {
     const W = 320, H = 110, p = 10, n = points.length;
     const x = i => p + (i / (n - 1)) * (W - p * 2), y = v => p + (1 - v / 100) * (H - p * 2);
     const path = points.map((pt, i) => (i ? 'L' : 'M') + x(i).toFixed(1) + ' ' + y(pt.pct).toFixed(1)).join(' ');
-    const dots = points.map((pt, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(pt.pct).toFixed(1)}" r="${i === n - 1 ? 4 : 2.5}" fill="${pt.pct >= 70 ? 'var(--grn)' : pt.pct >= 50 ? 'var(--amb)' : 'var(--ros)'}"></circle>`).join('');
+    const dots = points.map((pt, i) => `<circle cx="${x(i).toFixed(1)}" cy="${y(pt.pct).toFixed(1)}" r="${i === n - 1 ? 4 : 2.5}" fill="${pt.pct >= 70 ? 'var(--grn)' : pt.pct >= 50 ? 'var(--amb)' : 'var(--ros)'}"><title>Session ${i + 1}: ${pt.pct}%${pt.at ? ' · ' + new Date(pt.at).toLocaleDateString() : ''}</title></circle>`).join('');
     const py = y(70).toFixed(1);
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Score of your last ${n} sessions" style="overflow:visible">` +
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Score trend: accuracy of your last ${n} sessions, dashed line at 70 percent target" style="overflow:visible">` +
       `<line x1="${p}" x2="${W - p}" y1="${py}" y2="${py}" stroke="var(--grn)" stroke-width=".8" stroke-dasharray="3 3" opacity=".6"></line>` +
       `<text x="${W - p}" y="${Number(py) - 3}" text-anchor="end" font-size="8" fill="var(--t3)">70% target</text>` +
       `<path d="${path}" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"></path>` + dots + `</svg>`;
@@ -71,7 +72,8 @@ window.INSIGHTS = {
       const fill = c.active ? (q >= this.GOAL ? 'var(--grn)' : 'var(--accent)') : 'var(--t3)';
       return `<rect x="${col * (size + gap)}" y="${row * (size + gap)}" width="${size}" height="${size}" rx="3" fill="${fill}" opacity="${c.active ? '1' : '.18'}"><title>${c.date}${c.active ? ' \u2713' : ''}</title></rect>`;
     }).join('');
-    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:260px" role="img" aria-label="Study days over the last 12 weeks">${out}</svg>`;
+    const active = cells.filter(c => c.active).length;
+    return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:260px" role="img" aria-label="Study days over the last 12 weeks: ${active} active days, filled when goal ${this.GOAL} questions is met">${out}</svg>`;
   },
 
   _delta(label, cur, prev, unit){
@@ -108,13 +110,16 @@ window.INSIGHTS = {
         `<div class="card-hd"><h3><i class="ph ph-chart-line-up"></i> Insights</h3>` +
           `<div class="mtabs" role="group" aria-label="14-day chart metric">${tabs}</div></div>` +
         `<div class="t-cap ins-sub"><b>${esc(INSIGHTS_T(subTitle))}</b> · ${esc(INSIGHTS_T('last 14 days'))}</div>` + this._bars(d.last14, m) +
+        `<div class="ins-legend t-cap"><span><i class="ins-sw is-bar"></i>${esc(INSIGHTS_T('Bar'))} = ${esc(INSIGHTS_T(subTitle))}</span><span><i class="ins-sw is-target"></i>${esc(INSIGHTS_T('Dashed line'))} = ${esc(INSIGHTS_T(m === 'acc' ? '70% target' : m === 'mins' ? '30m goal' : 'goal ' + this.GOAL))}</span></div>` +
         `<div class="ins-week-row">` +
           this._delta('This week Qs', d.weekQuestions, d.prevWeekQuestions, '') +
           this._delta('Accuracy', d.accWeek, d.accPrev, '%') +
           `<div class="ins-stat"><span class="t-cap">Study time</span><b>${timeFmt}</b></div>` +
         `</div>` +
-        (d.recent.length > 1 ? `<div class="t-cap ins-sub"><b>Score trend</b> · last ${d.recent.length} sessions</div>` + this._line(d.recent) : '') +
-        `<div class="t-cap ins-sub"><b>Consistency</b> · ${d.activeDays12w} study days in 12 weeks${d.streak ? ' · ' + d.streak + '-day streak' : ''}</div>` + this._strip(d.cells);
+        (d.recent.length > 1 ? `<div class="t-cap ins-sub"><b>Score trend</b> · last ${d.recent.length} sessions</div>` + this._line(d.recent) +
+          `<div class="ins-legend t-cap"><span><i class="ins-sw is-line"></i>${esc(INSIGHTS_T('Dot'))} = session score</span><span><i class="ins-sw is-target"></i>${esc(INSIGHTS_T('Dashed line'))} = 70% target</span></div>` : '') +
+        `<div class="t-cap ins-sub"><b>Consistency</b> · ${d.activeDays12w} study days in 12 weeks${d.streak ? ' · ' + d.streak + '-day streak' : ''}</div>` + this._strip(d.cells) +
+        `<div class="ins-legend t-cap"><span><i class="ins-sw is-active"></i>${esc(INSIGHTS_T('Filled day'))} = goal met (${this.GOAL} Q)</span><span><i class="ins-sw is-empty"></i>${esc(INSIGHTS_T('Faded day'))} = below goal or no study</span></div>`;
     });
   }
 };

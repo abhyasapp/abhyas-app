@@ -9,7 +9,24 @@ const TT_T = (s, v) => (typeof I18N !== 'undefined'
   : String(s).replace(/\{(\w+)\}/g, (m, k) => (v && v[k] != null ? String(v[k]) : m)));
 
 const TT = {
-  add(){
+  _busy(btn, on){
+    if(!btn) return;
+    btn.disabled = !!on;
+    btn.setAttribute('aria-busy', on ? 'true' : 'false');
+    btn.classList.toggle('is-busy', !!on);
+  },
+  _saved(btn){
+    if(!btn) return;
+    btn.classList.remove('is-busy');
+    btn.classList.add('is-done');
+    btn.setAttribute('aria-busy', 'false');
+    btn.disabled = false;
+    clearTimeout(btn._doneTimer);
+    btn._doneTimer = setTimeout(() => btn.classList.remove('is-done'), 1400);
+  },
+  add(btn){
+    if(btn && btn.disabled) return;
+    TT._busy(btn, true);
     const day = Number(document.getElementById('tt-day')?.value);
     const nameEl = document.getElementById('tt-name');
     const startEl = document.getElementById('tt-s');
@@ -19,12 +36,13 @@ const TT = {
       const name = nameEl.value.trim();
       const start = startEl.value;
       const end = endEl.value;
-      if(!name || !start || !end){ toast(TT_T('Fill in all fields')); return; }
+      if(!name || !start || !end){ TT._busy(btn, false); toast(TT_T('Fill in all fields')); return; }
       S.tt.sessions.push({id: Date.now()+'', day, name, start, end});
       _save(LS.TT, S.tt);
       nameEl.value = '';
       TT.render();
-      toast(TT_T('✅ Session added'));
+      TT._saved(btn);
+      toast(TT_T('Session added'));
       return;
     }
     const timeEl = document.getElementById('tt-time');
@@ -32,7 +50,7 @@ const TT = {
     if(timeEl && labelEl){
       const time = timeEl.value;
       const label = labelEl.value.trim();
-      if(!time){ toast(TT_T('Pick a time')); return; }
+      if(!time){ TT._busy(btn, false); toast(TT_T('Pick a time')); return; }
       S.tt.sessions.push({
         id: Date.now()+'_'+Math.random().toString(36).slice(2),
         day, time, label,
@@ -41,8 +59,11 @@ const TT = {
       _save(LS.TT, S.tt);
       labelEl.value = '';
       TT.render();
-      toast(TT_T('✅ Session added'));
+      TT._saved(btn);
+      toast(TT_T('Session added'));
+      return;
     }
+    TT._busy(btn, false);
   },
   remove(id){
     S.tt.sessions = (S.tt.sessions||[]).filter(s=>s.id!==id);
@@ -56,7 +77,7 @@ const TT = {
   async toggleReminders(enabled){
     if(enabled){
       if(!('Notification' in window)){
-        toast(TT_T('❌ Notifications aren\'t supported in this browser'));
+        toast(TT_T('Notifications aren\'t supported in this browser'));
         const t = document.getElementById('tt-remind-toggle'); if(t) t.checked = false;
         const t2 = document.getElementById('tt-reminders-toggle'); if(t2) t2.checked = false;
         return;
@@ -64,7 +85,7 @@ const TT = {
       let perm = Notification.permission;
       if(perm === 'default') perm = await Notification.requestPermission();
       if(perm !== 'granted'){
-        toast(TT_T('❌ Notifications blocked — enable them in your browser/site settings'));
+        toast(TT_T('Notifications blocked — enable them in your browser/site settings'));
         const t = document.getElementById('tt-remind-toggle'); if(t) t.checked = false;
         const t2 = document.getElementById('tt-reminders-toggle'); if(t2) t2.checked = false;
         return;
@@ -73,7 +94,7 @@ const TT = {
     S.tt.reminders.enabled = enabled;
     _save(LS.TT, S.tt);
     TT._startReminderChecker();
-    toast(enabled ? TT_T('🔔 Reminders on') : TT_T('🔕 Reminders off'));
+    toast(enabled ? TT_T('Reminders on') : TT_T('Reminders off'));
   },
   setLeadMinutes(mins){
     const n = Math.max(0, Math.min(60, Number(mins)||0));
@@ -291,9 +312,9 @@ const TT = {
             if(!S.tt.reminders) S.tt.reminders = {enabled:false, leadMinutes:5};
             _save(LS.TT, S.tt);
             TT.render();
-            toast(TT_T('✅ Timetable imported'));
-          } else toast(TT_T('❌ Invalid timetable file'));
-        }catch{ toast(TT_T('❌ Invalid JSON')); }
+            toast(TT_T('Timetable imported'));
+          } else toast(TT_T('Invalid timetable file'));
+        }catch{ toast(TT_T('Invalid JSON')); }
       };
       r.readAsText(f);
     };

@@ -31,6 +31,17 @@ const REV = {
       else this.renderList(kind);
     }, 180);
   },
+  clearFilter(kind) {
+    const id = kind === 'wr' ? 'wr-search' : kind === 'bk' ? 'bk-search' : 'fl-search';
+    const input = document.getElementById(id);
+    if (input) input.value = '';
+    this._filters[kind] = '';
+    this._saveFilters();
+    this._limit[kind] = this.PAGE;
+    clearTimeout(this._ft);
+    if (kind === 'wr' && typeof WRONGBY !== 'undefined' && WRONGBY.render) WRONGBY.render();
+    else this.renderList(kind);
+  },
   _matches(q, term) {
     if (!term) return true;
     if (!q) return false;
@@ -511,11 +522,17 @@ const REV = {
         : kind === 'fl'
         ? { i: '<i class="ph ph-flag"></i>', t: 'No flagged questions yet', s: 'Tap the flag on a question you want to come back to.' }
         : { i: '<i class="ph ph-x-circle"></i>', t: 'No wrong answers yet', s: 'Questions you miss land here automatically, ready for spaced review.' };
-      
+      const T = (s) => (typeof I18N !== 'undefined' ? I18N.t(s) : s);
+      const action = filter
+        ? `<div class="empty-actions"><button type="button" class="btn btn-sm btn-quiet" data-on-click="REV.clearFilter('${kind}')">${esc(T('Clear search'))}</button></div>`
+        : kind === 'wr'
+          ? `<div class="empty-actions"><button type="button" class="btn btn-sm btn-solid" data-on-click="UI.go('online')"><i class="ph ph-books" aria-hidden="true"></i> ${esc(T('Practise a chapter'))}</button></div>`
+          : '';
       el.innerHTML = `<div class="empty">
         <div class="empty-i">${copy.i}</div>
-        <p>${copy.t}</p>
-        <p style="font-size:.72rem;color:var(--t3);margin-top:.15rem">${copy.s}</p>
+        <p>${esc(T(copy.t))}</p>
+        <p style="font-size:.72rem;color:var(--t3);margin-top:.15rem">${esc(T(copy.s))}</p>
+        ${action}
       </div>`;
       return;
     }

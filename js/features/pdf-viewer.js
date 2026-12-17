@@ -70,6 +70,7 @@ const FIT_KEY = 'abhyas_pdf_fit'; // 'page' | 'width'
 const THEME_KEY = 'abhyas_pdf_theme'; // 'normal' | 'sepia' | 'night'
 const THUMBS_KEY = 'abhyas_pdf_thumbs'; // '1' | '0'
 const POS_KEY = 'abhyas_pdf_positions'; // per-document last page
+const BM_KEY = 'abhyas_pdf_bookmarks'; // per-document bookmarked pages
 const POS_KEEP = 120;
 const MIN_SCALE = 0.2, MAX_SCALE = 6, MAX_FIT_SCALE = 3.5;
 const SIDE_PAD = 12, GAP = 10, TOP_PAD = 8, BOTTOM_PAD = 24;
@@ -92,6 +93,20 @@ let prevFocus = null;
 let resizeTimer = null;
 let pendingDiscardAction = null;
 
+/* The app's offline banner sits behind this full-screen reader, so the reader
+   carries its own small offline chip in the toolbar. */
+function syncOfflineChip(){
+  if(!root) return;
+  const chip = root.querySelector('[data-el="offchip"]');
+  if(!chip) return;
+  const st = window.S || {};
+  const offline = st.online === false || !!st.forcedOffline || (typeof navigator !== 'undefined' && navigator.onLine === false);
+  chip.hidden = !offline;
+  chip.textContent = offline
+    ? ((window.I18N && window.I18N.t) ? window.I18N.t('Offline — showing saved copy') : 'Offline — showing saved copy')
+    : '';
+}
+
 /* ── styles (self-contained; no dependency on page CSS) ────────────── */
 const CSS = `
 .pdfv{position:fixed;inset:0;z-index:10010;display:none;flex-direction:column;background:#33383a;color:#eef1ef;
@@ -113,6 +128,11 @@ display:inline-flex;align-items:center;justify-content:center;gap:.25rem;touch-a
 .pdfv button.on{background:#2E8B57;border-color:#53c987;color:#fff;box-shadow:0 0 0 1px rgba(127,214,165,.45)}
 .pdfv button:disabled{opacity:.35;cursor:not-allowed}
 .pdfv button:focus-visible,.pdfv input:focus-visible,.pdfv select:focus-visible,.pdfv-scroll:focus-visible{outline:2px solid #7fd6a5;outline-offset:2px}
+.pdfv-off{display:inline-flex;align-items:center;gap:.25rem;padding:.18rem .45rem;border-radius:999px;background:rgba(224,160,72,.16);border:1px solid rgba(224,160,72,.45);color:#ffd58a;font-size:.66rem;font-weight:600;white-space:nowrap;flex-shrink:0}
+.pdfv-off[hidden]{display:none}
+.pdfv-saved{background:rgba(72,180,120,.16);border-color:rgba(83,201,135,.5);color:#9ee7bd}
+.pdfv-thumb.has-bm .pdfv-thumb-num::after{content:' \\2605';color:#ffd58a}
+.pdfv button[data-a="bm"].on{background:#8a6d1f;border-color:#ffd58a;color:#fff;box-shadow:0 0 0 1px rgba(255,213,138,.4)}
 .pdfv input,.pdfv select{height:32px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(0,0,0,.3);
 color:inherit;font-family:inherit;font-size:.74rem;padding:0 .45rem}
 .pdfv input{font-size:16px}
@@ -208,6 +228,11 @@ background:#4a2020;border-bottom:1px solid rgba(255,155,147,.4);color:#ffe9e7;fo
 .pdfv-ann{padding:.22rem .35rem;gap:.22rem;overflow-x:auto;scrollbar-width:none}
 .pdfv-ann::-webkit-scrollbar{display:none}
 .pdfv-ann.collapsed .pdfv-more{display:none}
+}
+@media(pointer:coarse){
+.pdfv button{min-width:44px;height:44px}
+.pdfv input,.pdfv select{height:44px}
+.pdfv input.pdfv-pgin{width:3.6rem}
 }
 `;
 
@@ -379,6 +404,8 @@ function ensureUI() {
         '<button type="button" data-a="thumbs" data-el="thumbsbtn" aria-label="Toggle thumbnails" aria-pressed="false" title="Thumbnails (T)">&#9783;</button>' +
       '</div>' +
       '<div class="pdfv-title" data-el="title">Document</div>' +
+      '<span class="pdfv-off" data-el="offchip" role="status" hidden></span>' +
+      '<span class="pdfv-off pdfv-saved" data-el="savedchip" role="status" hidden>Saved offline</span>' +
       '<div class="pdfv-grp pdfv-qnav" data-el="qnav" hidden>' +
         '<button type="button" data-a="qprev" aria-label="Previous question" title="Previous question">&#8249;</button>' +
         '<span class="pdfv-qlabel" data-el="qnavlabel"></span>' +
@@ -417,6 +444,7 @@ function ensureUI() {
       '</div>' +
       '<span class="pdfv-sep pdfv-hide-sm"></span>' +
       '<div class="pdfv-grp">' +
+        '<button type="button" data-a="bm" data-el="bmbtn" aria-label="Bookmark this page" aria-pressed="false" title="Bookmark page (B)">&#9734;</button>' +
         '<button type="button" data-a="find" aria-label="Find in this document" title="Find (Ctrl F)">&#9906;</button>' +
         '<button type="button" data-a="full" aria-label="Full screen" title="Full screen (F)">&#9974;</button>' +
         '<button type="button" data-a="dl" aria-label="Download this PDF" title="Download">&#8595;</button>' +
@@ -451,6 +479,7 @@ function ensureUI() {
         '<kbd>+ / &minus;</kbd><span>Zoom in / out (or Ctrl+Wheel)</span>' +
         '<kbd>0</kbd><span>Fit whole page</span>' +
         '<kbd>T</kbd><span>Toggle thumbnails</span>' +
+        '<kbd>B</kbd><span>Bookmark this page</span>' +
         '<kbd>D</kbd><span>Cycle reading theme</span>' +
         '<kbd>Ctrl + F</kbd><span>Find text in document</span>' +
         '<kbd>F</kbd><span>Full screen</span>' +
@@ -459,6 +488,8 @@ function ensureUI() {
     '</div>';
   document.body.appendChild(root);
   root.querySelectorAll('[data-el]').forEach(n => { els[n.dataset.el] = n; });
+  window.addEventListener('online', syncOfflineChip);
+  window.addEventListener('offline', syncOfflineChip);
   root.addEventListener('click', onClick);
   els.scroll.addEventListener('scroll', onScroll, { passive: true });
   els.scroll.addEventListener('wheel', e => {
@@ -572,9 +603,10 @@ async function open(opts) {
   const gen = ++GEN;
   prevFocus = document.activeElement;
   const ann = opts.annotate || null;
-  const resumeKey = String(opts.resumeKey || '');
+  const resumeKey = String(opts.resumeKey || (opts.title ? 'title:' + opts.title : ''));
   const nav = opts.nav || null;
   if (els.qnav) els.qnav.hidden = true;
+  if (els.savedchip) els.savedchip.hidden = true;
   if (ann && !els.ann.innerHTML) buildAnnToolbar();
   root.classList.toggle('annotate', !!ann);
   root.classList.remove('finding', 'drawing');
@@ -584,6 +616,7 @@ async function open(opts) {
   toggleThumbs(wantThumbs, false);
   applyTheme(readTheme(), false);
   root.classList.add('on');
+  syncOfflineChip();
   document.body.style.overflow = 'hidden';
   setTitle(opts.title);
   setBusy(true);
@@ -603,6 +636,8 @@ async function open(opts) {
     bytes = await toBytes(src);
     if (gen !== GEN) return;
     S = newState(gen, bytes, src.filename || opts.filename || 'document.pdf', ann, resumeKey, nav);
+    S.fromCache = !!(src._fromCache || opts._fromCache);
+    S.hasOfflineCopy = !!(S.fromCache || src.cachedNow || opts.offlineSaved);
   } catch (err) {
     if (gen !== GEN) return;
     S = null;
@@ -662,6 +697,8 @@ async function open(opts) {
   clearMsg();
   setBusy(false);
   paintQnav();
+  syncSavedChip();
+  syncBookmarks();
 
   let saved = null;
   try { saved = localStorage.getItem(FIT_KEY); } catch (e) { window.warnCaught && window.warnCaught('js/features/pdf-viewer.js', e); }
@@ -772,6 +809,65 @@ function buildThumbs() {
     p.thumbTask = null;
   }
   els.thumbs.appendChild(frag);
+  syncBookmarks();
+}
+
+/* ── Bookmarks: one saved page list per document on this device ───────── */
+function bookmarkKey(){
+  if (!S) return '';
+  return String(S.resumeKey || (S.filename ? 'file:' + S.filename : '')).trim();
+}
+function bookmarkRead(){
+  try {
+    const all = JSON.parse(localStorage.getItem(BM_KEY) || '{}');
+    return (all && typeof all === 'object' && !Array.isArray(all)) ? all : {};
+  } catch (e) { return {}; }
+}
+function bookmarkList(){
+  const k = bookmarkKey();
+  if (!k) return [];
+  const list = bookmarkRead()[k];
+  return Array.isArray(list) ? list.map(Number).filter(n => Number.isFinite(n) && n > 0) : [];
+}
+function bookmarkWrite(pages){
+  const k = bookmarkKey();
+  if (!k) return;
+  const all = bookmarkRead();
+  if (pages.length) all[k] = pages; else delete all[k];
+  try { localStorage.setItem(BM_KEY, JSON.stringify(all)); } catch (e) { window.warnCaught && window.warnCaught('js/features/pdf-viewer.js', e); }
+}
+function toggleBookmark(page){
+  if (!S || !S.pages.length) return false;
+  const p = Math.max(1, Math.min(S.pages.length, Number(page) || ((S.current || 0) + 1)));
+  let list = bookmarkList();
+  const had = list.indexOf(p) !== -1;
+  if (had) list = list.filter(n => n !== p);
+  else { list.push(p); list.sort((a, b) => a - b); }
+  bookmarkWrite(list);
+  syncBookmarks();
+  return !had;
+}
+function syncBookmarks(){
+  const list = bookmarkList();
+  const cur = S ? ((S.current || 0) + 1) : 0;
+  const btn = els.bmbtn;
+  if (btn) {
+    const on = list.indexOf(cur) !== -1;
+    btn.classList.toggle('on', on);
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    btn.setAttribute('aria-label', on ? 'Remove bookmark from page ' + cur : 'Bookmark page ' + cur);
+    btn.title = (on ? 'Remove bookmark from page ' + cur : 'Bookmark page ' + cur) + ' (B)' + (list.length ? ' · ' + list.length + ' bookmarked' : '');
+    btn.innerHTML = on ? '&#9733;' : '&#9734;';
+  }
+  if (els.thumbs) els.thumbs.querySelectorAll('.pdfv-thumb').forEach(t => {
+    t.classList.toggle('has-bm', list.indexOf(Number(t.dataset.page)) !== -1);
+  });
+}
+function syncSavedChip(){
+  const chip = els.savedchip;
+  if (!chip) return;
+  chip.hidden = !(S && S.hasOfflineCopy);
+  if (!chip.hidden) chip.textContent = S.fromCache ? 'Reading saved copy' : 'Saved offline';
 }
 
 function releaseThumb(p) {
@@ -1162,6 +1258,7 @@ function update() {
   updateZoomLabel();
   if (els.rotlabel) els.rotlabel.textContent = (S.rot || 0) + '\u00B0';
   syncThumbSelection(cur);
+  syncBookmarks();
   /* Render a margin of pages around the viewport; release the rest. */
   const margin = vh * 1.5, lo = top - margin, hi = top + vh + margin;
   for (const p of S.pages) {
@@ -1607,6 +1704,7 @@ function onClick(e) {
     }
   }
   else if (a === 'thumbs') toggleThumbs();
+  else if (a === 'bm') toggleBookmark();
   else if (a === 'thumb') {
     const pg = parseInt(btn.dataset.page, 10);
     if (pg >= 1) gotoPage(pg);
@@ -1666,6 +1764,7 @@ function onKey(e) {
   else if (e.key === '-' || e.key === '_') { e.preventDefault(); zoomBy(1 / 1.25); }
   else if (e.key === '0') { e.preventDefault(); setMode('page'); }
   else if (e.key.toLowerCase() === 't') { e.preventDefault(); toggleThumbs(); }
+  else if (e.key.toLowerCase() === 'b') { e.preventDefault(); toggleBookmark(); }
   else if (e.key.toLowerCase() === 'd') { e.preventDefault(); cycleTheme(); }
   else if (e.key === '?') { e.preventDefault(); toggleHelp(); }
   else if (e.key.toLowerCase() === 'f') { e.preventDefault(); toggleFull(); }
@@ -1708,6 +1807,8 @@ window.PDFVIEW = {
   close,
   position(key) { return positionGet(key); },
   rememberPosition(key, page, total, viewOpts) { positionSet(key, page, total, viewOpts); return positionGet(key); },
+  bookmarks(key) { if (key !== undefined) { const v = bookmarkRead()[String(key)]; return Array.isArray(v) ? v.slice() : []; } return bookmarkList(); },
+  toggleBookmark(page) { return toggleBookmark(page); },
   isOpen() { return !!(root && root.classList.contains('on')); },
   isAnnotating() { return !!(S && S.ann); },           // legacy alias
   hasUnsavedMarks() { return !!(S && S.ann && S.dirty); }, // legacy alias
