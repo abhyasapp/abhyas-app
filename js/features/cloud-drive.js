@@ -12,6 +12,7 @@ window.CLOUD_UI = {
   _accessToken: null,
   _backingUp: false,
   _initTries: 0,
+  _userInitiated: false,
 
   META_KEY: 'abhyas_drive_last_backup_v1',
   AUTO_KEY: 'abhyas_drive_auto_daily',
@@ -85,36 +86,47 @@ window.CLOUD_UI = {
       client_id: (typeof ABHYAS_CONFIG !== 'undefined' && ABHYAS_CONFIG.GOOGLE_CLIENT_ID) || '',
       scope: 'https://www.googleapis.com/auth/drive.appdata',
       callback: (tokenResponse) => {
+        const userInitiated = !!this._userInitiated;
+        this._userInitiated = false;
         if (!tokenResponse || tokenResponse.error !== undefined) {
-          if (typeof toast === 'function') toast(DRIVE_T('Google Drive connection failed.'), 4000);
+          if (userInitiated && typeof toast === 'function') toast(DRIVE_T('Google Drive connection failed.'), 4000);
+          this.render();
           return;
         }
         this._accessToken = tokenResponse.access_token;
         this.render();
         try { localStorage.setItem('abhyas_drive_autoconnected', '1'); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
-        if (typeof toast === 'function') toast(DRIVE_T('Connected to Google Drive.'));
+        if (userInitiated && typeof toast === 'function') toast(DRIVE_T('Connected to Google Drive.'));
         setTimeout(() => { this.maybeAutoBackup().catch(() => {}); }, 800);
+      },
+      error_callback: () => {
+        const userInitiated = !!this._userInitiated;
+        this._userInitiated = false;
+        if (userInitiated && typeof toast === 'function') toast(DRIVE_T('Google Drive connection failed.'), 4000);
+        this.render();
       }
     });
     this.render();
     try {
-      if (localStorage.getItem('abhyas_drive_autoconnect_pending') === '1') {
-        localStorage.removeItem('abhyas_drive_autoconnect_pending');
-        setTimeout(() => { try { this.signIn(); } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); } }, 1200);
-      } else if (localStorage.getItem('abhyas_drive_autoconnected') === '1' && this.autoEnabled() && !this._accessToken && !this._silentTried) {
-        const meta = this.lastBackupMeta();
-        const today = this.localDayKey(new Date());
-        const sameDay = meta && meta.day === today;
-        const online = typeof S === 'undefined' || !S || (S.online !== false && !S.forcedOffline);
-        if (!sameDay && online) {
-          this._silentTried = true;
-          setTimeout(() => {
-            try { if (this._tokenClient && !this._accessToken) this._tokenClient.requestAccessToken({ prompt: '' }); }
-            catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
-          }, 1800);
-        }
-      }
+      const pending = localStorage.getItem('abhyas_drive_autoconnect_pending') === '1';
+      if (pending) localStorage.removeItem('abhyas_drive_autoconnect_pending');
+      setTimeout(() => { this._tryBackgroundConnect(); }, pending ? 1200 : 1800);
     } catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); }
+  },
+
+  /* Try to connect to Google Drive without user action. prompt: 'none' asks
+     Google for a token with no UI; if the user must choose an account or
+     grant access, it fails quietly and the Sign in button stays available. */
+  _tryBackgroundConnect() {
+    if (this._accessToken || this._silentTried || !this._tokenClient) return false;
+    if (!this.autoEnabled()) return false;
+    if (typeof S === 'undefined' || !S || !S.user || !S.user.username) return false;
+    if (S.online === false || S.forcedOffline) return false;
+    if (typeof navigator !== 'undefined' && navigator.onLine === false) return false;
+    this._silentTried = true;
+    this._userInitiated = false;
+    try { this._tokenClient.requestAccessToken({ prompt: 'none' }); return true; }
+    catch (e) { window.warnCaught && window.warnCaught('js/features/cloud-drive.js', e); return false; }
   },
 
   signIn() {
@@ -122,6 +134,7 @@ window.CLOUD_UI = {
       if (typeof toast === 'function') toast(DRIVE_T('Google sign-in is still loading — try again in a moment.'), 3500);
       return;
     }
+    this._userInitiated = true;
     this._tokenClient.requestAccessToken();
   },
 
@@ -699,3 +712,10 @@ window.CLOUD_UI = {
 
 // Auto-initialize once Google Identity Services loads
 setTimeout(() => window.CLOUD_UI.init(), 2000);
+// Try again when the device comes back online.
+try {
+  window.addEventListener('online', () => {
+    window.CLOUD_UI._silentTried = false;
+    window.CLOUD_UI._tryBackgroundConnect();
+  });
+} catch (e) { /* no window (tests) */ }
